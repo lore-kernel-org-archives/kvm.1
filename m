@@ -1,74 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607656;
-	b=JrSxoDGZXYEcqIlCD5TcKtSEB8XL1lpWiVLmJ8jP2lwKJNxHfjjPX0u9Ds92HzM+sca8
-	 ugehk2kHouY7yPFNGfCUw7/kj/0E8fa6wo2BBqYqJSnh66SYXE9nhp4CYdbdYLfXttA8P
-	 Hpz9ZQD5jQLuYF7OSHrxxbUMu2FhP3qzSdZUm09o95GpvcuTd8Rk5ErhoiGU0iKE9HcRT
-	 Db6YqcbBlAT1kk5KXJE64IdkivUFKpgc3Vivbp/alccOQr+zbC9seV/qBzIbQTYZKfEgQ
-	 CSRMl09Ai+uliTdql2Wv+Q+7rh7Isg3+5GhJ+YqQa2xIR3R21ro/Z3FeTishHNnYViA==
+	t=1797608252;
+	b=H4x9DNvkjlqSlo7RZEeUVvwdd6a4UIMVEUgXlCdpgrukzG9sOppGYZCkhA2J3u5o/1CZ
+	 Tf80kV+YOxBSKJ9DUhhusG3DnoQXu/BkrHeeWTexD6O1NN5/+9LixDq4ZO/ctf51ZURzJ
+	 jQolEgcU9CAnCDABXUDmaazBHHVM1vwnFXUDh8ffi8FfoxPQa+CMx4leyT3gssUaX6mYr
+	 Wfch9+HC2YbCukuNo+teJef05TIJpFfsBImCQB6TOEzu3WYxjVdam90WymzYh0OemZLEW
+	 jlf2RB0aWW8aJS3rERsGNkwuW9kNChnfkIR61fWtPOuyW6o1ylI0BOhNxzbfX8KLejg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607656;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cfTI5uMbLoUd70zsQbPniZWQ1nT0a1wStQF0b5t0IVE=;
-	b=XtLICeiNos52ki368ZNfez/KDS/aIFgPI8/yvmOxCC+olCzLWq5S9/RA5x094jG5G0kI
-	 p9jY/3TxsQtoFSEEqdNKtuEuXdLWCfstsczQSD4UyAuQcrrU6AGodgFwC+fqZqeUVmFlF
-	 9SyAHuZE9r2fzC98JQUW0RmMtLxDpYz82jD06rcmqv+C0ELekflVSx7YVIv9FhOoBeaNO
-	 iAaPklkk6J89AF6TyoUMJZrjw0YlzWg5y/QmT5lzEr+q2eKF3NaorX5ThZ487As+RnRyT
-	 +dM8sKkuFUHeb3/EsuWm3RromXKjHQFoiM+wBHx9mDlhIDdd7WKD8EyC/I3J3F24uVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608252;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=a5OzAH5vlDOsfz3BM2hP4ovbw//gmvvDB5XaJ6ecDX4=;
+	b=xmSQwN5QXNduGuNJgnGfNUB5g9f2zKthbyc1rQZa/1Jpe9ZwawU3d4Ce4W/ziaO4F+ac
+	 At9AVomV0KuJq9MtQ63Vz+abngyTeH8en7YwNY3XF2FAegB2Efik39snh9vl2YXDbnnf7
+	 YhSQ7pDYo/dZdSNNIVyoFvyAolNmkBPfxra7XJzLixEztvk9owY1GAYdgkFxizlUdvuJb
+	 Aqkr3cA6SJcTGcmyRVHUp06xo8Nu8Xw+pMARqIQVF9lKmS/n1S/VBNkPg9/nGw3VNMaaW
+	 Jw573bH65/sqsZtmFteKTH3gcnh9nqjNwImTztyGB1yMOSh3Ey2v9eCeqMz3yd9O0kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="YG5pA/Np";
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B3E606A684
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 15:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B3E606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d3xB47cL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8341606A32E
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 15:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8341606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YG5pA/Np
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce3e6d577ffso643765a12.1
-        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 07:27:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797607655; x=1798212455; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cfTI5uMbLoUd70zsQbPniZWQ1nT0a1wStQF0b5t0IVE=;
-        b=YG5pA/NpHAGZGnnAyCNP3zpqPtgD+T4Psi73586pHeDxe3epTkZ/SmBfYyUacDGKtJ
-         EGgcInXXNaYz8OM5NsUXX6oP/5SBP7tNc8rYBntMPa7VwCzKGwDH2cOrqh5dmvuziQIV
-         0GSIKHp46MsPm5xKZTNaiqTx0n1s9+OsD3pP4L8axq0s2k4mvI9j/q0we8ISgFQ0XTlg
-         dBa3l/V0oMNkgI5wl+TtDhdyMyho7d3OZaB2UINQG16igzT4m5N/fxv3Ois3Szv22FAL
-         C/B6yMZzaoxoC1sv0kHk6/Tt31RQZqnU634HI7F/wRLTDB4d5nIWwJ5fjg/U26bbYIry
-         jsaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607655; x=1798212455;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cfTI5uMbLoUd70zsQbPniZWQ1nT0a1wStQF0b5t0IVE=;
-        b=Pv7Mdt/9ikpQSDYdE3v32JndJahczUYz5ilgE7QoeuI/u5Ndk7TEY+5duZYAGiq1NX
-         58KVEtzquW0Ias76gZ0jnZL83MqHf7cJkNwwD0TR/8SWnpyvlXv1t84jxNCp6HFGa5G3
-         a7g7CjleND01yAGu1Demibj/TZBIwsRN3XnKGS2L05ZL44bymP7QPsbznVrP6EuMO2ZL
-         FXXpUpvNukGzdwz0xXwVYQgmo3Vruym7RJ5o0Q1kiQwR0v+j6pZXyMpdFar7VgRAuQwW
-         NDIZj07C/Kv2happewf0yZHLEmzbSKi7EvF216WGK+LDiku9TgNfYsV8lHnMBoua8hDc
-         cvqg==
-X-Forwarded-Encrypted: i=1; AL+hErFT4n/bHvj2EU+55SNQlJulKBHJ5aOygm5ugrlJ8yMdPiOnoMFabTRMmL0aAg797LqZ9a4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnL2yb14eoRL6JEkKrSN4SOFV436aIm1gHc1Hgic89W1cfQmZH
-	mIBSDH4mJ+cjGq93pb1AOnv6RIm/6hNyTc7v2RK7jRXLxZGxYSGwGzIXuQt38qpWzsMyOu8iSBt
-	q6CP1gg==
-X-Received: from pgin17.prod.google.com ([2002:a05:6a02:8791:b0:cd6:23e7:ad7a])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:7d9a:b0:427:935d:3c9d
- with SMTP id adf61e73a8af0-42c3e49d358mr209735637.32.1797607654681; Fri, 18
- Dec 2026 07:27:34 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:27:33 -0800
-In-Reply-To: <sashiko-outbox-277968@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d3xB47cL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 332951476;
+	Fri, 18 Dec 2026 07:37:28 -0800 (PST)
+Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 527033F86F;
+	Fri, 18 Dec 2026 07:37:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797608250; bh=3SifK9HcplKJj6RtDOiG94yx13NYFBV482+89PZnQMw=;
+	h=From:Subject:Date:To:Cc:From;
+	b=d3xB47cLYj8J8N9r3SyMjVh/T47FalVtB3OSvFVMxSoMevV7wl5ul2qb8ESFPbcye
+	 Y/JrPCMo9bYC1WRy4KTsgalQqUtm/3jpSAnIkHpW1LqJ1H0OqKdJ8NIg9HDStKBtar
+	 itNO+wXr1O4Igsl3tk9adqY4vklg7Z404XtDvTvE=
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+Subject: [PATCH v2 00/10] KVM: arm64: Fix VGICv5 IRS setup and irqfd
+ capability reporting
+Date: Fri, 18 Dec 2026 15:36:50 +0000
+Message-Id: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,96 +55,123 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218-kvm-msr-filter-fastpath-v2-1-c57d1ac0b7d1@ahmedabdelfattah.dev>
- <sashiko-outbox-277968@kernel.org>
-Message-ID: <ayVQ5YckJPW_ubAT@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v2] KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't
- always be filtered
-From: Sean Christopherson <seanjc@google.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>, kvm@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABJTJWsC/2WNwQ6CMBBEf4Xs2TW0AQqe/A/DAeoCq4GaFhsN6
+ b/bYjx5fJmZNxs4skwOTtkGljw7NksEechAT90yEvI1MshcVkKKAu9+Rj+y9iUO/CKHg6JSVlK
+ pnnqIs4elPYirS/tl9+xvpNfkSY2J3Wrse//0IvV+evWv9wJzLEjUihrRUD2cOzsftZmhDSF8A
+ CHxFTLAAAAA
+X-Change-ID: 20261214-kvm-vgicv5-fixes-f7e526277beb
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, 
+ kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Sascha Bischoff <sascha.bischoff@arm.com>
+X-Mailer: b4 0.15.2
 
-On Fri, Dec 18, 2026, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: x86: TSC deadline filter doc contradicts
->   __handle_fastpath_wrmsr()
-> --
-> 
-> commit 5a2cb4ace8cfe8539c6731427f1f4e1f06c5e508
-> Author: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-> 
-> KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't always be filtered
-> 
-> This commit adds a warning under KVM_X86_SET_MSR_FILTER documenting that
-> MSR_IA32_TSC_DEADLINE accesses cannot be filtered when the local APIC is
-> emulated in-kernel and TSC deadline mode is advertised to the guest.
-> 
-> Link: https://lore.kernel.org/all/ayPosHeWqK0erOzy@seanjc-mac.roam.internal
-> 
-> > diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-> > index 03d5e1241196a..f454033badda9 100644
-> > --- a/Documentation/virt/kvm/api.rst
-> > +++ b/Documentation/virt/kvm/api.rst
-> > @@ -4355,6 +4355,10 @@ an error.
-> >     x2APIC MSR accesses cannot be filtered (KVM silently ignores filters that
-> >     cover any x2APIC MSRs).
-> >  
-> > +   MSR_IA32_TSC_DEADLINE accesses cannot be filtered if the local APIC is
-> > +   emulated in-kernel and TSC deadline mode is advertised to the guest (KVM
-> > +   may or may not honor such filters).
-> 
-> [Severity: Low]
-> Does __handle_fastpath_wrmsr() actually honor MSR_IA32_TSC_DEADLINE filters
-> when the local APIC is in userspace or TSC deadline mode is omitted from
-> guest CPUID?
-> 
-> Unlike the adjacent APIC_ICR case, __handle_fastpath_wrmsr() handles
-> MSR_IA32_TSC_DEADLINE unconditionally without checking lapic_in_kernel() or
-> whether TSC deadline mode is enabled:
-> 
-> arch/x86/kvm/msrs.c:__handle_fastpath_wrmsr() {
->     ...
-> 	case MSR_IA32_TSC_DEADLINE:
-> 		kvm_set_lapic_tscdeadline_msr(vcpu, data);
-> 		break;
->     ...
-> }
-> 
-> kvm_set_lapic_tscdeadline_msr() silently returns void when
-> !kvm_apic_present(vcpu) or !apic_lvtt_tscdeadline(apic), so
-> __handle_fastpath_wrmsr() still skips the instruction and returns
-> EXIT_FASTPATH_REENTER_GUEST instead of falling back to kvm_msr_allowed().
-> 
-> As a result, L1 WRMSR writes to MSR_IA32_TSC_DEADLINE bypass a userspace
-> deny filter even with a userspace local APIC or without
-> X86_FEATURE_TSC_DEADLINE_TIMER advertised, neither injecting #GP nor exiting
-> to userspace.
-> 
-> Should __handle_fastpath_wrmsr() return EXIT_FASTPATH_NONE in those cases,
-> or should this warning drop the in-kernel APIC and CPUID conditions?
+This series fixes three issues in VGICv5. The virtual IRS can
+advertise a wider physical address range than KVM supports. VPE setup
+writes the virtual 1ofN control even when the host IRS lacks that
+feature. KVM also advertises irqfd resampling on the VM fd even though
+hardware handles interrupt deactivation without notifying KVM. The
+series also simplifies the virtual IRS register emulation and adds
+selftests for the PA range and irqfd capability.
 
-Ya.  Untested, but this should do it.  Want to insert this as patch 1 for v3,
-assuming it works?
+Patch 1 adds a PA range helper for the IRS and ITS. KVM gives us the
+address width in bits, and the helper picks the largest PA_RANGE
+encoding that fits within that limit.
 
-diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
-index e91650af44c2..9c1cd2fa5940 100644
---- a/arch/x86/kvm/msrs.c
-+++ b/arch/x86/kvm/msrs.c
-@@ -918,9 +918,13 @@ static fastpath_t __handle_fastpath_wrmsr(struct kvm_vcpu *vcpu, u32 msr, u64 da
- 	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu))
- 		return EXIT_FASTPATH_NONE;
+Patch 2 uses the helper for the virtual IRS. The sanitised CPU PARange
+can be wider than the address range KVM can support for a guest. Use
+KVM's limit to choose the default IRS_IDR0.PA_RANGE and reject values
+above that limit when userspace restores IDR0.
 
-+	/* All other fastpath MSRs are contigent on an in-kernel local APIC. */
-+	if (!lapic_in_kernel(vcpu))
-+		return EXIT_FASTPATH_NONE;
-+
- 	switch (msr) {
- 	case APIC_BASE_MSR + (APIC_ICR >> 4):
--		if (!lapic_in_kernel(vcpu) || !apic_x2apic_mode(vcpu->arch.apic) ||
-+		if (!apic_x2apic_mode(vcpu->arch.apic) ||
- 		    kvm_x2apic_icr_write_fast(vcpu->arch.apic, data))
- 			return EXIT_FASTPATH_NONE;
- 		break;
+Patch 3 checks the default PA range against KVM_CAP_ARM_VM_IPA_SIZE
+and tries each encoding through the IRS register attributes. Accepted
+values should read back as written. Rejected writes should leave IDR0
+intact.
+
+Patch 4 simplifies SPI selection. The virtual IRS owns every SPI
+starting at ID zero, so its SPI count is the exclusive upper bound for
+SPI_SELR.  The same check rejects every ID when there are no SPIs.
+
+Patch 5 simplifies IST_CFGR validation to match what the virtual IRS
+advertises. It checks for a linear table with 4-byte entries and keeps
+checking the LPI ID width against the limits in IDR2.
+
+Patch 6 introduces a descriptor helper for unimplemented IRS registers
+that read as zero and ignore writes.
+
+Patch 7 keeps the virtual IRS registers in their encoded form. A split
+write to IST_BASER can then merge the new half directly into the
+stored value, and migration can compare the masked register values
+directly.
+
+Patch 8 checks for virtual 1ofN support before writing IRS_VPE_CR0.DPS
+during VPE setup. When the host IRS supports targeted routing only,
+there is no DPS write to wait for before setting up the doorbell.
+
+Patch 9 reports irqfd resampling as unavailable on the VM fd as soon
+as VGICv5 creation succeeds. Hardware handles interrupt deactivation
+without notifying KVM, so KVM has no way to deassert the resampled
+interrupt and signal the resamplefd. It also rejects userspace
+attempts to configure a resamplefd with a GICv5 guest.
+
+Patch 10 checks the resampling capability before and immediately after
+VGICv5 creation. It also checks that the system fd still reports
+resampling support. After VGICv5 initialisation, it checks that
+resampling assignments fail with EINVAL and that ordinary irqfd
+assignment and deassignment still work.
+
+These changes are based on the kvmarm-7.5 tag in the KVM/arm64 tree.
+
+I built each patch in turn and ran the arm64 KVM vgic_v5 selftests on
+the Arm GICv5 FVP. The tests passed at each step, including the new
+IRS PA range and irqfd resampling checks.
+
+Thanks,
+Sascha
+
+---
+Changes in v2:
+- Patch 9: Reject KVM_IRQFD assignments with KVM_IRQFD_FLAG_RESAMPLE
+  on VGICv5 with EINVAL.
+- Patch 10: Check that a resampling assignment with valid eventfds
+  fails with EINVAL, then assign and deassign a plain irqfd on the
+  same GSI.
+- Link to v1: https://patch.msgid.link/20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com
+
+---
+Sascha Bischoff (10):
+      KVM: arm64: gic-v5: Add a shared PA range helper
+      KVM: arm64: gic-v5: Derive IRS PA range from KVM's address limit
+      KVM: selftests: Check VGICv5 IRS PA range
+      KVM: arm64: gic-v5: Simplify SPI selection for the single virtual IRS
+      KVM: arm64: gic-v5: Simplify validation of the guest IST format
+      KVM: arm64: gic-v5: Add a helper for RAZ/WI IRS registers
+      KVM: arm64: gic-v5: Store encoded IRS register values
+      KVM: arm64: gic-v5: Gate VPE selection control on virtual 1ofN
+      KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
+      KVM: selftests: Check irqfd resampling capability on VGICv5
+
+ arch/arm64/kvm/arm.c                               |  17 +-
+ arch/arm64/kvm/vgic/vgic-init.c                    |   3 +
+ arch/arm64/kvm/vgic/vgic-irs-v5.c                  | 521 +++++++--------------
+ arch/arm64/kvm/vgic/vgic-v5-tables.c               |   7 +-
+ arch/arm64/kvm/vgic/vgic-v5.c                      |  34 +-
+ arch/arm64/kvm/vgic/vgic.h                         |   1 +
+ include/kvm/arm_vgic.h                             |  84 +---
+ tools/testing/selftests/kvm/arm64/vgic_v5.c        |  75 +++
+ tools/testing/selftests/kvm/include/arm64/gic_v5.h |   1 +
+ 9 files changed, 311 insertions(+), 432 deletions(-)
+---
+base-commit: fac859ecd6fe989a322ca8c9e8dfb2a3428bf207
+change-id: 20261214-kvm-vgicv5-fixes-f7e526277beb
+
+Best regards,
+--  
+Sascha Bischoff <sascha.bischoff@arm.com>
+
