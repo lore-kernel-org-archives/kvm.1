@@ -1,102 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797567469;
-	b=dhXaSoX2otxVHKibnGfyKk0mU1cB2nNs80jRsrMLVqkmE6UKZZ/GT5rfPwBiJF72tzyL
-	 HO3SdgqXnH3msUgPfyKKv6OoolCIuCNuoVAxvzqwcTBb1LOVAMuLHPXB9BRaWZr7fA4SU
-	 ds6iDuU98c1BcMqTVLafdSmPdFfAkx2yHIrUOQpCVSi4jFNBUlBrlvFot15c/xE+2wpIB
-	 kWX0sp2m099AMc/EVkMuDLy9+/MueMX8+uqjQXF4Ob6D/WcIz/rDUn8JRiK6w1P+CWltb
-	 JGub5sp8rze6XZgYJiAziPFP4TQFmx0jaCNUbGMEsSPqrfdnvtBMvl8EW915SiL2NMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797567469;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=piz7hRyKGxe8IWBOwK81ymlkEmQv+FnIO4YGQfXk3kI=;
-	b=Xoe6BByTvlWymY/s+/oeKvcthxluenMZnHtCziwIe+rMjFhQ/1R/e1lOALWQjll2+K2k
-	 VcFDMDbepEheiL9dEWY4cCnJqY1rdqbJz8z7B4VsqkSVd3/QLS9uJS/3ZNZzImwSzAvfv
-	 5s3dkNPf3qlLNOMzWrUeKycY0WI0upnCL5sNX5ulMcrmlghUAatIloIB0scnN/8FbFfLR
-	 zNiJWV6gppZdkXQqO3q6SEVJn3TsOymeftfhU1SoWCJxGkfEkKCzW47yFa25/f2cBtMX8
-	 oCPWnJVr6JyW++r4omcptW/ibsqfETXiyQhPptuO8q+rvS2ZXuCeZe/oNRtfrOU/nvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=RGDBsuCt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797569991;
+	b=lN5oUa1HOnTsD3p01wVfDF28kjA0NaYi63LefBZG+i4hjE3tC6TMXpHSjHIxjvil+QZA
+	 +4U4Dflg6Sllodo3KR1CJvWMECDtkXf6Za+RIKQyVsTTtBoo3NoJ3aS++sMtGp8cLO0Cf
+	 cERy/dxUToRN90xQVDZs31nfbXFmtK2R10zYP1ydIcWa8e3frWgOsWdhkg5JfSm3XbfHB
+	 +bk/NwRUUjsmpuLzyuGByCNpMpNHAa7gJvDOS0jrmCvzf+AEznvwP8Xc/C2931ZL0EiPN
+	 JAZ14Oy6vRMFDY8W7rrVliTN6TuvwCb4IgWGgVKYEZya2/+JaT0R9mjQ5iWbtTxu39w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569991;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LkURYk1a59lpeAPeo0l//EV1T0Migoiqh8DZE2DADLI=;
+	b=zt7dK82dq8/P8wyQp6aSpe4HVjYQS6U8L8JfDqsrOCd0ygQ4u8EmvzzviZD7jE0MwlCh
+	 pNIf7RwmtvNPz4gFjqz4wWzLMJf36irY/iMhPGEXD4kHIGXE8b6VSwyUFOAcrkAO7w9sB
+	 kwa6TxcMJygOl63GpGjvOQ4TBvB0Li8swd+AsGvB+X7ofa1w4oI+S6ZitwWj0n8ALIVBG
+	 BY/bPDtPX3S9TkTpoyhFkRJPV9Qg1Yc0vvH0suJewrJkFA4PnrtUUu15o3UZ/E3Qy9iiU
+	 urrAkf1x6JmiGR4tI7vu19OLiQChuVVLpp4MVtbG11SJIlno2Gye2jjHuy2Lfpd26BA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hCXLB8K1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0IqzN64n;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30A1606A33B
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 04:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30A1606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CBE606A31D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 04:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=RGDBsuCt
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4e8cea62795so88793f8f.0
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 20:17:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797567467; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MxkcsxJA49R1t7qsnc0XfNvjoDDzY/SHaHNNBDpYLcf9Xf0s5+x3HylKKMoze2HbcF
-         jwx8pltrvuuCYHp/WMClVw9myokzdXWRRUO7juA1Tc5YWdkuuaOys1BXp8kkf+vMB2ui
-         9aED8TS6o2cq5Ubzi91jmzgeiSNXoo+yi3NzNIlz1Ni7xoYeNTKdLe8oGIsAQMjhjQ/9
-         IqZnUslgGoa4pNxkDWAY4S7PpIh16PFsVs7BOE1oUs6W5Y028Z62p3zE1fKL+S+i70tp
-         JRJQYfCFGFaWYEAx5mZcIw7FAvhShQUx7vnfEdvejRyjTDz2/Nawn/ApKHrwsYg028XC
-         4a9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=piz7hRyKGxe8IWBOwK81ymlkEmQv+FnIO4YGQfXk3kI=;
-        fh=M4+Whd747cEHEmK66g0gjMJ0HZgDr4sfjCvZTh/1mw0=;
-        b=jUAGXJOrlQiAb3K/djSp9n+cKV9paXk0hUlMVucVNDkt7mW1CmL9QQZBM5OXpnAhqH
-         IanwAg4AGCaSnk0GWP18Rm5LxjAmFtxQILhE9A39sWBYCns7uo8XfAasepQz0CrrgclP
-         x/O1T+R28sJPGBTlKYxY4h6v60l9jbjiWRH9HIKA+D2Y1bCY7y+OX7h4eo7ODfiI2iXa
-         R2p6ZtTyTEE+UR40vfuSSt+GOshaOSY5e9pnJIX7dkgonmjeSTRoTCGZm835Ga4iT1+d
-         +L4IVH6O9Q7ifrvgAHS6xyeLvoKsMMtZ9K7nuqYgj+WwocsRmW7B030RdaEE51QHIVQz
-         YrTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1797567467; x=1798172267; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=piz7hRyKGxe8IWBOwK81ymlkEmQv+FnIO4YGQfXk3kI=;
-        b=RGDBsuCt3RjVV/MDYQaxr5FnYSBESE/ja53cRG/L+0RGMjjupoA5o18zxoe9/EwHdi
-         u0bjO8VM/d/kp37a8/VtSFn3Bmb5XWxd/hdwweJURndltZFa8OKnTK7ZPrDXj/9EAaco
-         aZGDV280OAfHDPztWfht7uOqF5URDsHL5ff2N14DId9mAE8jY6tOJ7OH+dpO2gMq+Qdo
-         sYaKWYLiSz3XcgUuDNrVDQb1woeldcbKpWyWgF8RxqlbRdb83/+leRLBthcfMHNSqEYU
-         35OvybH/eiex9XbPAnALo49/GuleOUwHJ0xOoUZl6kyOreVnwt/GopPvcL/yDvZaRNaG
-         2GtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797567467; x=1798172267;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=piz7hRyKGxe8IWBOwK81ymlkEmQv+FnIO4YGQfXk3kI=;
-        b=u3XMNTB/F836D1YcWWI+cACzXbyo/O64KwGlUX0s6N963gsbwNnbua30mb6oUK633P
-         vx2DFbB+E6p5tw21bFQX6n+dME1iGE0fjLRqFE2Jxjb2wmF3TL+w+XRjsWEO11PyhSWo
-         AGXYhq4vWBEkMvybV3c6x7DDqey01l/4n2vwCSeOzSe9Jz6Cm5P1fNsBElLNL7Xu470V
-         5Nm6TKNHvXKNrAHcpgs+aZT9e443nuchC1qCZrW27r0v4bK6z275idD+VtuHTkVRlG3l
-         gYNAClQiSRL8FWkIb4dftb9FFaxVkAP04JnUyCNli8cwbnfOtRtjH9+zFsq7AUosZnAi
-         UBkg==
-X-Forwarded-Encrypted: i=1; AL+hErFUclO+tlHvnmOFNsva/o+3kMhISIKVCycFRZ/pAMazeu3zzS3myl6kAIO43Teqa7X/zxA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPu+w1BQWbTjvUEIuA9apZgK/KwS/evYcJWpkPo1DGz5MoB1w3
-	tCsnXrBbZNa6OGfGXIC9cPgxDkZRNStJdudhKGcFOj3EYnVVFtLJJu8yXghy/aDDMhQWBsBhgJl
-	VQtofV6vbGLkhq6ZtP7/0IpLJgaUvj5hYZTYpvmuTWAHefmgVnw5ry6iTYQ==
-X-Gm-Gg: AZFdTZc1kkKFukfVu6jh7kFaeQ2ckI7P4sLONsUmVupb8cGFuWk+R0N2Mv+/YS/6dwt
-	xLrZ3IZIEz28ZSkSvG6c8HmKbP/4gqNbgvekBUU2Ok+ZdJHVtJ0DLW6HgJsnXEKg+NICTe5f4J+
-	h9cn9yTEM3T2hHORTyseWt9uZtFU9H2lA0xNf0OopwW8g4ToHydNaybqbryVNkTJBzqBalH8yX0
-	DfqwHcH2g3ftCTifauzHZ+Ox3k8ovA/EyUJXtnDrprKyflcwavJPbOB23dCKN7CYnpJ4zoBGaaz
-	bJIRiq3YMAC7psHYHwAvxIob8PDuaoIskJ/4yo7tmEjPbOnbE7noahqjpKucYnN7RjuSdwwwzsy
-	RnHAlr0kNhNZVHT0ieRjUkEP1LBAwd5n6XdbGftQVx2SB47YWXG/N4MhS6fISXHBCMOMZvJF0kL
-	xRKk8DwS/qTnqpwg8YMU+RfnxUka4Vjt8XbXbMm7ejRpAmFNgNcrsMnz5duGugZnn8LpJDhX9Db
-	hb0
-X-Received: by 2002:a5d:658b:0:b0:49b:f7e8:6f3d with SMTP id
- ffacd0b85a97d-4eb8483b2cfmr7826720f8f.18.1797567467132; Thu, 17 Dec 2026
- 20:17:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hCXLB8K1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0IqzN64n
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8B47414001D9
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 23:59:49 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 23:59:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797569989;
+	 x=1797656389; bh=LkURYk1a59lpeAPeo0l//EV1T0Migoiqh8DZE2DADLI=; b=
+	hCXLB8K1sDFCUOxHUBQIg8LcTNDgOwI0c9jBp1CzEg+UnLmvLBSMAgp9TAs7k4Js
+	lBSyYt94IHKNM7bPE2BSZMaYNhi2unTHqcl0vFGx5YI8bJ9Vthcf3OjjvAisCdt0
+	4X45RrhQ0GR8Uf19X9fTc+WgfDlbh/b48UZYhMYdjZ05gJV2x5XbKkX6+PXvRhsD
+	D9XHknKKizY1D4H+6gaiqgAmJN1mgsArtUrhisrKRJ/jfwqpONwfwvoNSV2RTJ6b
+	WjT+pG/ULMlJTP4yHDJfTkvbQkYNQgCYdSUIVo7nd16d3ryIKg2UXEuHCtmh/+FK
+	z14Ams76GyheOdoB2hS3YQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797569989; x=
+	1797656389; bh=LkURYk1a59lpeAPeo0l//EV1T0Migoiqh8DZE2DADLI=; b=0
+	IqzN64nH4BxjDKBzFVjrgoUSjC0d2owqmYiDSIMN7b8hl7WD9IQMTi04VXmryd26
+	lKQSgbwD5tdej7Lbaf2SaqZVhRqbmL8ewM77qo6oBGT0kszZhLUeZy77R2LqcHA8
+	b3UcjzH9IO9INLGZ0Dcp1LQuBYeT8vFtjMO40cHmWrGCQx+iy5c1Y6aTw53TPm6V
+	kDqyA4+Fdw89EFadQ7JMXwgBNg4MXyG2SiLtbArFe718f1YOQuU0fgizJRFYbiJR
+	JcHC4sEsOad8YOKGzAXXb5ihqgSvd1ngTzpDmmrq3uqwGgh4NiO76RSMTZUONfLE
+	Re+ONGxeC630VNUdK4c6Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797569989; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Rm+w9H0f9+JFiFFFodBGuUYh7+bT3ERZstm8P1eU/h3AQ1S
+	4kqpT9nLJqnVAFaLQspqs40wfkox/HmiLHbR+ndjYgujx/St/8KwU/jY+kNsoTxB
+	aVKpjmisqQSkPvbBcMWobA2+gsecLk7ckneQicTf58FAxQPGzocN2TDegyJbvjou
+	vBodxIXpA9DhlkgXjUQDc17FH45GPuKM6o3O6cpEIGMfux/gebuNQGs0dUdQNngl
+	TG9AXWXvH4T09dYU1UXWZ6cBS1L5ofWdX/ero1AoCiQrHo684giIUI7IuT+NwNdv
+	JvG7ZT2VbQDzSWyrA6SedEqBmSm7FX+ebx9PWog==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:2aWMxoY5JIbSW1PGVspM3Kom3HpCf6GybbxQs2EFD6M=:GS2kUYKaplHODHe4Xk5w+GO91NOxNEhqnIdb5GJhxDw=;
+X-ME-Sender: <xms:xb0ka3mfIod9GhSukTOMV1iTrf9JrUzjph3fkNyqrWqNu81h00xImA>
+    <xme:xb0kax1dv_mPljs7YQC9UdPLMbdRKbV6rpilLM2F1I_o_uLP_Mo8Z18Q2ZKGLlOaL
+    SI2-SgygvSFgk5Cu2KinR7zvNFDPtujVXXQBoX5xxPqgFBrrDy-5xA>
+X-ME-Received: <xmr:xb0kayrByK4Gc2cXitH9-kX72giTF3fUkrCW1BYcCbSeLKuWk7wzDOrYhDt66w>
+X-ME-Proxy-Cause: dmFkZTFR6JJCXLb+1Z94WvcI144QnrqpWGGnZmH6fSYzb5EnAlrkpxNdIArXc9kDxl00jX
+    PN6SmDwJO9MbfOqwV/fNi5ZoaJzywKmNUIpRWfb0ZAB0n0xDIZof942258E845dlhFYrH3
+    gj3potJn9qrOyDunBLrrGoTZicEOLGk58gIevSNETTFkRHY4IFAMnCSl9vlj46bEtEYZAw
+    ZcZTRB4Jb6VtkQOqdHKDUR9B0YzFIDJD/TeTghuU4viBg2IwJtCCCP7FC8IFRDJgns6hAx
+    Rp2mcKSqhDq7DsaP8bekI65c72a7/4kpeTIWYYCU04ndvWKgnIOGI95PdVUao0Jo7PmlYm
+    bt7csTaJhQmGJhr+q+Lvl7ddAtED4Xo7sg623qfpf0wvo9tr8D4sSITr84bjQB2asW7r7W
+    Ll/82LegPsQvNTru7q2FANk1fY3npUycV6AhAS0BPjEgoHqkHePZjfY1rv+eS7YwKBMrSe
+    FQwAC3H/9DAlPswdKn1ml8hf/x40jLw1Bn66aD3JUyzvxxQk1AG0wcxk+IR/8b9pF7gbPA
+    kA+qrGHlC+tOHlG6BtMSn9mACm/8BOE3nSUeo1ZPA4i4PNTmm1llJPTsSCNob6tMf9fUpF
+    iHgGTi/vPI+TWuzBzxXlqfj1iFQhA8Ux95lLcX+cvyI1TmrkNk6z6i+zdKoQ
+X-ME-Proxy: <xmx:xb0ka-cI3iBx4JXBedP4DOiPEG1BiKTt5eZ1lKEYt6iuymVe7Hwbjw>
+    <xmx:xb0kaxqKvq7w8FVGsxgfwEFVFDvxAk-IEAhImArdI922UCv_Ys49Jw>
+    <xmx:xb0ka_F2wsFcp6JrVW4XgRlJaf1ly5UVpB71EQdyxYYccq77hFQ9yg>
+    <xmx:xb0kaxs-wGLH-nE5FHQQKDt6ahh0s4HX5-v4nU58UKxVPSPV0ugHYw>
+    <xmx:xb0kayE-nHoHWOFtWzr9fsheqSRh8hBrvgfDWahMIyr1lkiMdcnoxmg8>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 23:59:48 -0500 (EST)
+Date: Thu, 17 Dec 2026 21:59:47 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: liulongfang <liulongfang@huawei.com>
+Cc: <kvm@vger.kernel.org>, alex@shazbot.org, "Simon Song (SW-GPU)"
+ <xinmengs@nvidia.com>
+Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2
+ through get_bar_len()
+Message-ID: <20261217215947.29c3dc31@shazbot.org>
+In-Reply-To: <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
+References: <20261211165300.3649359-1-xinmengs@nvidia.com>
+	<20261211165300.3649359-3-xinmengs@nvidia.com>
+	<20261214112338.7ffdf6e3@shazbot.org>
+	<99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,151 +128,55 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAAhSdy2LKvkjQ1ZjpsYQvNLbFZriboQfG5VwbOLGJZLBQ0eMyQ@mail.gmail.com>
-In-Reply-To: <CAAhSdy2LKvkjQ1ZjpsYQvNLbFZriboQfG5VwbOLGJZLBQ0eMyQ@mail.gmail.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Fri, 18 Dec 2026 09:47:36 +0530
-X-Gm-Features: Aa3M54rOeLJc0I_MXO1aRNAuLdXrI86LSGfwUrxxqDtI7Iiw37fh2YmKSwl7_wk
-Message-ID: <CAAhSdy3YBmenf7tOkibo_JgUu2vaiZHz7Aaxx7h1AOj9ppYyrA@mail.gmail.com>
-Subject: Re: [GIT PULL] KVM/riscv changes for 7.5
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Atish Patra <atish.patra@linux.dev>, 
-	"KVM RISC-V (KVM/riscv)" <kvm-riscv@lists.infradead.org>, KVM General <kvm@vger.kernel.org>, 
-	linux-riscv <linux-riscv@lists.infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Paolo,
+On Fri, 18 Dec 2026 11:56:14 +0800
+liulongfang <liulongfang@huawei.com> wrote:
 
-On Thu, Dec 17, 2026 at 6:34=E2=80=AFPM Anup Patel <anup@brainfault.org> wr=
-ote:
->
-> Hi Paolo,
->
-> This time we have quite a few G-stage and TLB related
-> fixes and improvements.
->
-> Following is the full list of KVM RISC-V changes for 7.5:
-> 1) Age G-stage PTEs locklessly
-> 2) XArray based hart-to-vCPU mapping for faster MSI injection
-> 3) Redirect misaligned MMIO fault to guest
-> 4) Convert IMSIC vsfile_lock to a raw spinlock for RT
-> 5) Lessen steal time update overhead
-> 6) Only fast-path dirty-log write faults on host-writable leaf PTEs
-> 7) Run vCPU timer callbacks in hardirq context on RT
-> 8) Account G-stage page table memory
-> 9) Sanitize TLB on both previous and next host CPU
-> 10) Introduce gstage TLB flush and yield callbacks
->
-> Please pull.
->
-> Regards,
-> Anup
->
-> The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce3=
-64:
->
->   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
->
-> are available in the Git repository at:
->
->   https://github.com/kvm-riscv/linux.git tags/kvm-riscv-7.5-1
->
-> for you to fetch changes up to 113be58dcf981c1f50232eb808b242d2bd96bc50:
->
->   RISC-V: KVM: Use cond_resched_rwlock_write() in
-> kvm_riscv_gstage_unmap_all() (2026-12-17 15:39:33 +0530)
->
-> ----------------------------------------------------------------
-> KVM/riscv changes for 7.5
->
-> - Age G-stage PTEs locklessly
-> - XArray based hart-to-vCPU mapping for faster MSI injection
-> - Redirect misaligned MMIO fault to guest
-> - Convert IMSIC vsfile_lock to a raw spinlock for RT
-> - Lessen steal time update overhead
-> - Only fast-path dirty-log write faults on host-writable leaf PTEs
-> - Run vCPU timer callbacks in hardirq context on RT
-> - Account G-stage page table memory
-> - Sanitize TLB on both previous and next host CPU
-> - Introduce gstage TLB flush and yield callbacks
->
-> ----------------------------------------------------------------
-> Anup Patel (4):
->       RISC-V: KVM: Convert IMSIC vsfile_lock to a raw spinlock
->       RISC-V: KVM: Sanitize TLB on both previous and next host CPU
->       RISC-V: KVM: Introduce gstage TLB flush and yield callbacks
->       RISC-V: KVM: Use cond_resched_rwlock_write() in
-> kvm_riscv_gstage_unmap_all()
->
-> BillXiang (1):
->       riscv: KVM: Add hart-to-vCPU mapping for faster MSI injection
->
-> Koichiro Den (4):
->       RISC-V: KVM: Order writes to the SBI STA shared structure
->       RISC-V: KVM: Batch user accesses when updating steal time
->       RISC-V: KVM: Skip steal-time updates when run_delay is unchanged
->       RISC-V: KVM: Run vCPU timer callbacks in hardirq context on RT
->
-> SeungJu Cheon (6):
->       KVM: riscv: Age all G-stage PTEs in a GFN range
->       KVM: riscv: Read G-stage PTEs once when walking page tables
->       KVM: riscv: Write-protect G-stage PTEs atomically
->       KVM: riscv: Free G-stage page tables after an RCU grace period
->       KVM: riscv: Age G-stage PTEs locklessly
->       KVM: riscv: Only fast-path dirty-log write faults on host-writable =
-leaves
->
-> Tan Chi (1):
->       RISC-V: KVM: Account G-stage page table memory
->
-> Yicong Yang (1):
->       RISC-V: KVM: Redirect misaligned MMIO fault to guest
->
->  Documentation/admin-guide/cgroup-v2.rst |   4 +-
->  Documentation/filesystems/proc.rst      |   2 +-
->  arch/riscv/include/asm/kvm_aia.h        |   4 +
->  arch/riscv/include/asm/kvm_gstage.h     |  17 +++-
->  arch/riscv/include/asm/kvm_host.h       |   4 +
->  arch/riscv/include/asm/kvm_vcpu_insn.h  |   4 +-
->  arch/riscv/kvm/Kconfig                  |   1 +
->  arch/riscv/kvm/aia_device.c             |  54 ++++++-----
->  arch/riscv/kvm/aia_imsic.c              |  82 ++++++++--------
->  arch/riscv/kvm/gstage.c                 | 159 ++++++++++++++++++++++++--=
-------
->  arch/riscv/kvm/mmu.c                    | 121 ++++++++++++------------
->  arch/riscv/kvm/tlb.c                    |  29 +++++-
->  arch/riscv/kvm/vcpu.c                   |   2 +
->  arch/riscv/kvm/vcpu_exit.c              |   4 +-
->  arch/riscv/kvm/vcpu_insn.c              |  38 ++++++--
->  arch/riscv/kvm/vcpu_sbi_sta.c           |  68 ++++++++------
->  arch/riscv/kvm/vcpu_timer.c             |   8 +-
->  arch/riscv/kvm/vm.c                     |   3 +
->  18 files changed, 397 insertions(+), 207 deletions(-)
+> On 2026/12/15 2:23, Alex Williamson wrote:
+> >=20
+> > Hi Longfang,
+> >=20
+> > This series looks good to me and offers a significant cleanup, removing
+> > all the custom handling of read/write/mmap, and closing gaps in config
+> > space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
+> > support for v7.5 and I'll bring this along unless you object or insist
+> > on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
+> >  =20
+> Sorry for the late reply. This approach has a problem. When I fixed that =
+issue earlier,
+> I did consider this fallback to the emulated access method.
+> However, this emulation method has a limitation: it only supports
+> 8-byte read/write operations. For some complex devices (such as our
+> hisilicon device), a direct 16-byte read/write is required, and
+> 8-byte read/write causes problems =E2=80=94 it directly leads to a
+> driver-load crash: "synchronous external abort in
+> hisi_qm_wait_mb_ready, ESR =3D 0x96000010, faulting instruction ldp
+> (0xa9400460)."
+>=20
+> Therefore, this solution is incomplete.
 
-I had rebased of riscv_kvm_next upon 7.6-rc6 to avoid conflict
-with some other patch which was merged in 7.6-rc6.
+Hi Longfang,
 
-A small change was missed in the above rebase attempt which is
-resulting in compile-time warning of unused variable. This can be
-easily fixed as follows:
+I'm a little lost.  My read of the changes here is that the exposed BAR
+size is the same as the current mainline code, including the PAGE_SIZE
+constraint for reducing the BAR size for migration.  The BAR should
+therefore have the same access through mmap.
 
-diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-index 6b7fd567d804..c2a151974166 100644
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@ -207,7 +207,6 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
-  gpa_t gpa =3D slot->base_gfn << PAGE_SHIFT;
-  phys_addr_t size =3D slot->npages << PAGE_SHIFT;
-  struct kvm_gstage gstage;
-- bool flush;
+The read/write access has always used the vfio-pci-core handlers, only
+bound by the reduced BAR size, now in the core rather than the variant
+driver.  None of these have ever supported 16-byte access.
 
-  kvm_riscv_gstage_init(&gstage, kvm);
-  gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
+The ioeventfd also only supports up to 8-byte writes, but this series
+is only limiting it to the exposed half of the BAR.  It's not a new
+access mechanism.
 
+The only other effect is that this change enables the emulated BAR
+sizing in config space, but it's governed by the same resulting BAR
+size, which appears to be identical to mainline.
 
-Please let me know if you want me to send v2 PR.
+Which if these is your concern, and can you identify exactly how the
+device is exposed differently?  Thanks,
 
-Regards,
-Anup
+Alex
