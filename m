@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605700;
-	b=r+zbwHERBrQCSXQLGSr2cwL69dywIXT+yOaTq98eA/8NyET2pvpgGFYkf15sC1Kaep1l
-	 4XWXBLMrFCe2SFvqVx7cJQviqa//oWHy6tDlagEtxCaHGjbR7IxpbQUS5gT6qdRPSkdXM
-	 0HNg1dZpy7YFL7TvgYfHnRC+XtpBxF75DUd3UqNOFRws54LMzHevMIBO/lWih4wwO2ofD
-	 t6LIU1h5k253zF/QOl0zoCSKwflcItCF6SKs1Db5wqzkhpMUw6vR9gOnVTpw+Zld53IbN
-	 FSxut7Bb8zVMGF9b1d2kJvgaNGZsC+H6oXuDlcs9pCxNg2LWuOqTCqce93zfc9bTH2Q==
+	t=1797605701;
+	b=K49edpX/cI3N0qmTA4un2JNxYCPEE2uWVr70AMsnwcK6V+LZyQPKv05xLGR4P7vP2mQZ
+	 6OBYDsqaXBrGz1Hm0UsC4sVSHnfIM8kifWyzG3T07YGZpGyHs5q7R/D3jXf+oW2YbhDug
+	 w/ns2YmYNviJGXzxKRXADYKgxgZOqpYcSQwqeo0zbS6jRDVVELyGTuqSEJ9TdwB58hnAb
+	 oxUwHpmJgjaK174xRogjyFrdkMu0SeoCJA0fuCly39C82ZTI89ABpzWVaB9zywL7WJ6aY
+	 u+6ICxXHDSfeVEOmzukOy7zJ+SbQXEqTYew/VeOs0l7BsOA/OmrgF58V/HX5XJT8a0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605701;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
 	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=AcoHuYSX2T73aLnrjvwrQIzIuKVY9Jy8mFuexvyTDDo=;
-	b=hkSbK6g6Tmy974u9HzHStJmInqo4f5mijakSCGWrHhWqSUc3L1DMqJkWO+QxzBoDhG3x
-	 7mRU4emWahWRl1v7B3f+hR7ry9rC7tpX+GsIemC96eK70z3JiawWLeI6MIPhfvo71B/wT
-	 0Ap/fBkHcyHId6htZbxeHcLeW/KsZEqabe8dnlTV75qfwg1WMy7DY9oAOYGga8xAL8SHF
-	 8bKAgVgzu0IOVHPv5GSnj4/bSiqOUB5lqYcan6+ucEN+Rh3ZkA9wVC6PTGXd93cVg3gOC
-	 RUk9nLw9e1Nxz9toQDFxBuo9sqcVXBmmYBGpK6iIiKoboDnkAdYxVH1vwVsYGJ5MttA==
+	bh=nFFpn2CbtMyLD6ax/DC2X290n4eQvBJsPNhxFk7HY4Q=;
+	b=arymL+jOJYpXCJADy1Y66QzyFxnITqvz/K4/y6bVZULmUDSJPHLbzoyZlHPqOCAVbbSA
+	 pkCYARilV/KMiWvaKoLtoQ3WFNxbMIIme8e89aekiQqSeu+2xsyqBAitjJo81Q606YFUh
+	 xHM6qWnADw0PMCJKf5XI+t6PfwYjpRfWOLoMq8Njh+7ljqfQNdgJKq17989sFF5r5SAD+
+	 FTjjPC25j2hqm+X6MR7cUvlMFSEKFdXHFYnBg6206YjO2dGMVM/p9+3DYZ251f8nzNBee
+	 1A0pBE3syfZ49/pOwQCzMUlZPHOO8RwAkETsqe0OPuEuGHSx8iL4+fJOOo80Bw06lqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxcse6Hl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tq79b/yL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B8A606A32E;
-	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAD4606A339;
+	Fri, 18 Dec 2026 14:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxcse6Hl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB94D1F000E4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tq79b/yL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B22211F000E8;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797605700;
-	bh=AcoHuYSX2T73aLnrjvwrQIzIuKVY9Jy8mFuexvyTDDo=;
+	bh=nFFpn2CbtMyLD6ax/DC2X290n4eQvBJsPNhxFk7HY4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qxcse6HlLXAQBIHxt/WeAN30Mzaz9dx3j+ZBTlLrY5r7lzd/GB31JTr87ATHiianx
-	 C5MVrhwDuZ0/K3j5/YUXtkPGK4PF5R0MSjP1MlZPj+d14LNQR+rPK3VQBRTkJJ91dC
-	 D/JgLnCikJBBIkVUV41sueUEJMexkpsqGLIm3USF0WO2EuIrphD7hQVS3jVCpv306p
-	 027DhO+RxwzLC0zJSrY5rF/MW7pOxwOVgfbMsWJ7SK16koJCZyPVHISyqCCV4TqhUf
-	 n2RW6hv94QsPU4WHHQ7Bx9l41QvRuKr4/KM+4gUz8X0ZpPZ6/bG0BXyaX3wdAnxXMT
-	 mOPW/2kc/yPcA==
+	b=Tq79b/yLamkzXVsMvYZEW3fsPwIFEuKTi10m7S+v+V2HR8/4JjHyEmm1dx0GBxyr+
+	 EEUve7sO379lfHWGYkUSMsiqDZC2+z4atiEppRHNazi4Jv81ohlt4e+1gciad5k9Wq
+	 bIjXqvqJgH/TI8mrXOZFfcj+LqQArD5ynECWmM421bDOWfXgkDk1gt1UFrLmJ1LUr9
+	 qney5wMz/zxCvrcimpBAAPsWGm9xZIifK4jReyAa1s1BgSNfsd0y3OOkiounriy5UH
+	 9+1HZ0Q/AjKPrszlCADxztsHcm+CdcH7lESGvlpWXDKPz3ZyKbBAOg8l3wECijvBgZ
+	 ZTM/BdbAA/tzQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xeZMI-0000000DBAg-2GxF;
-	Fri, 18 Dec 2026 14:54:58 +0000
+	id 1xeZMI-0000000DBAg-41LV;
+	Fri, 18 Dec 2026 14:54:59 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
@@ -59,9 +59,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Sascha Bischoff <sascha.bischoff@arm.com>,
 	Jia He <justin.he@arm.com>
-Subject: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency
-Date: Fri, 18 Dec 2026 14:54:49 +0000
-Message-ID: <20261218145455.3631025-4-maz@kernel.org>
+Subject: [PATCH 5/8] KVM: arm64: vgic-v5: Drop the vPE resident shadow state
+Date: Fri, 18 Dec 2026 14:54:51 +0000
+Message-ID: <20261218145455.3631025-6-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
@@ -80,98 +80,102 @@ X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Now that we can reliably rely on the global WFI handling to only
-call into the vgic backend code when strictly required, drop the
-custom tracking of residency, as it has become pretty useless.
+From: Sascha Bischoff <sascha.bischoff@arm.com>
 
+The WFI path now pairs one VGIC put with one load and skips VGIC work
+in scheduler callbacks while the vCPU is blocked. The resident flag
+only guarded against the duplicate WFI operations that this removes.
+
+Drop the flag and perform each load and put requested by the caller.
+If making a vPE resident fails, the vCPU can still reach vcpu_put().
+Use the fault bit already saved from ICH_CONTEXTR_EL2 to avoid saving
+state from a vPE that never became resident. Keep the barrier that
+publishes the doorbell state clear before making the vPE nonresident.
+
+Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/kvm/vgic/vgic-v4.c      |  4 ++--
- drivers/irqchip/irq-gic-v4.c       | 15 ++-------------
- include/linux/irqchip/arm-gic-v4.h |  2 --
- 3 files changed, 4 insertions(+), 17 deletions(-)
+ arch/arm64/kvm/hyp/vgic-v5-sr.c    | 10 +---------
+ arch/arm64/kvm/vgic/vgic-v5.c      | 18 ++----------------
+ include/linux/irqchip/arm-gic-v5.h |  1 -
+ 3 files changed, 3 insertions(+), 26 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-index a2672af98885f..272b0f599d43c 100644
---- a/arch/arm64/kvm/vgic/vgic-v4.c
-+++ b/arch/arm64/kvm/vgic/vgic-v4.c
-@@ -362,7 +362,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
- {
- 	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+diff --git a/arch/arm64/kvm/hyp/vgic-v5-sr.c b/arch/arm64/kvm/hyp/vgic-v5-sr.c
+index 94746317ca79f..706d7ffd5e704 100644
+--- a/arch/arm64/kvm/hyp/vgic-v5-sr.c
++++ b/arch/arm64/kvm/hyp/vgic-v5-sr.c
+@@ -14,10 +14,6 @@ void __vgic_v5_make_resident(struct vgic_v5_cpu_if *cpu_if)
  
--	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
-+	if (!vgic_supports_direct_irqs(vcpu->kvm))
- 		return 0;
- 
- 	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
-@@ -373,7 +373,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
- 	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
- 	int err;
- 
--	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
-+	if (!vgic_supports_direct_irqs(vcpu->kvm))
- 		return 0;
- 
- 	/*
-diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
-index 019aa0ded1bf9..72dd8e7d8cc67 100644
---- a/drivers/irqchip/irq-gic-v4.c
-+++ b/drivers/irqchip/irq-gic-v4.c
-@@ -262,7 +262,6 @@ int its_make_vpe_non_resident(struct its_vpe *vpe, bool db)
- {
- 	struct irq_desc *desc = irq_to_desc(vpe->irq);
- 	struct its_cmd_info info = { };
--	int ret;
- 
- 	WARN_ON(preemptible());
- 
-@@ -276,19 +275,13 @@ int its_make_vpe_non_resident(struct its_vpe *vpe, bool db)
- 			enable_irq(vpe->irq);
- 	}
- 
--	ret = its_send_vpe_cmd(vpe, &info);
--	if (!ret)
--		vpe->resident = false;
+ 	/* Catch any faults */
+ 	cpu_if->vgic_contextr = read_sysreg_s(SYS_ICH_CONTEXTR_EL2);
+-	if (!!FIELD_GET(ICH_CONTEXTR_EL2_F, cpu_if->vgic_contextr))
+-		return;
 -
- 	vpe->ready = false;
--
--	return ret;
-+	return its_send_vpe_cmd(vpe, &info);
+-	cpu_if->gicv5_vpe.resident = true;
  }
  
- int its_make_vpe_resident(struct its_vpe *vpe, bool g0en, bool g1en)
- {
- 	struct its_cmd_info info = { };
--	int ret;
+ void __vgic_v5_make_non_resident(struct vgic_v5_cpu_if *cpu_if)
+@@ -31,11 +27,7 @@ void __vgic_v5_make_non_resident(struct vgic_v5_cpu_if *cpu_if)
+ 	 */
+ 	WRITE_ONCE(cpu_if->gicv5_vpe.db_fired, false);
  
- 	WARN_ON(preemptible());
+-	/*
+-	 * Make as non-resident before actually making non-resident. Avoids race
+-	 * with doorbell arriving.
+-	 */
+-	cpu_if->gicv5_vpe.resident = false;
++	/* Publish the clear before a new doorbell can be generated. */
+ 	dsb(st);
  
-@@ -301,11 +294,7 @@ int its_make_vpe_resident(struct its_vpe *vpe, bool g0en, bool g1en)
- 		disable_irq_nosync(vpe->irq);
- 	}
+ 	write_sysreg_s(cpu_if->vgic_contextr, SYS_ICH_CONTEXTR_EL2);
+diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
+index 91810fbd99afa..c091be5c53722 100644
+--- a/arch/arm64/kvm/vgic/vgic-v5.c
++++ b/arch/arm64/kvm/vgic/vgic-v5.c
+@@ -1171,15 +1171,6 @@ void vgic_v5_load(struct kvm_vcpu *vcpu)
+ 	u16 vm = vgic_v5_vm_id(vcpu->kvm);
+ 	u16 vpe = vgic_v5_vpe_id(vcpu);
  
--	ret = its_send_vpe_cmd(vpe, &info);
--	if (!ret)
--		vpe->resident = true;
+-	/*
+-	 * On the WFI path, vgic_load is called a second time. The first is when
+-	 * scheduling in the vcpu thread again, and the second is when leaving
+-	 * WFI. Skip the second instance as it serves no purpose and just
+-	 * restores the same state again.
+-	 */
+-	if (cpu_if->gicv5_vpe.resident)
+-		return;
 -
--	return ret;
-+	return its_send_vpe_cmd(vpe, &info);
- }
+ 	kvm_call_hyp(__vgic_v5_restore_vmcr_apr, cpu_if);
  
- int its_commit_vpe(struct its_vpe *vpe)
-diff --git a/include/linux/irqchip/arm-gic-v4.h b/include/linux/irqchip/arm-gic-v4.h
-index 0b0887099fd7a..96a5a3346dd98 100644
---- a/include/linux/irqchip/arm-gic-v4.h
-+++ b/include/linux/irqchip/arm-gic-v4.h
-@@ -45,8 +45,6 @@ struct its_vpe {
- 	/* Doorbell interrupt */
- 	int			irq;
- 	irq_hw_number_t		vpe_db_lpi;
--	/* VPE resident */
+ 	cpu_if->vgic_contextr = FIELD_PREP(ICH_CONTEXTR_EL2_V, true) |
+@@ -1198,13 +1189,8 @@ void vgic_v5_put(struct kvm_vcpu *vcpu)
+ {
+ 	struct vgic_v5_cpu_if *cpu_if = &vcpu->arch.vgic_cpu.vgic_v5;
+ 
+-	/*
+-	 * Do nothing if we're not resident. This can happen in the WFI path
+-	 * where we do a vgic_put in the WFI path and again later when
+-	 * descheduling the thread. We risk losing VMCR state if we sync it
+-	 * twice, so instead return early in this case.
+-	 */
+-	if (!cpu_if->gicv5_vpe.resident)
++	/* A failed load still reaches vcpu_put(). There is no state to save. */
++	if (FIELD_GET(ICH_CONTEXTR_EL2_F, cpu_if->vgic_contextr))
+ 		return;
+ 
+ 	kvm_call_hyp(__vgic_v5_save_apr, cpu_if);
+diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
+index 299e75bc95255..84ea1c4583e6d 100644
+--- a/include/linux/irqchip/arm-gic-v5.h
++++ b/include/linux/irqchip/arm-gic-v5.h
+@@ -618,7 +618,6 @@ void gicv5_irs_syncr(void);
+ struct gicv5_vpe {
+ 	int			db;
+ 	bool			db_fired;
 -	bool			resident;
- 	/* VPT parse complete */
- 	bool			ready;
- 	union {
+ };
+ 
+ struct gicv5_its_devtab_cfg {
 -- 
 2.47.3
 
