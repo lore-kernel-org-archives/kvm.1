@@ -1,111 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633651;
-	b=T/Tjwhaq463HTYn+kUtQCcZE1UuMAK570U3VG4dvP2CmW0Z58ow/h3XLtlygxfVFBfKf
-	 0dxDMaf/6PdlBod0PUdB5YFYh2njYr0Xl8DdVWH/H999R6moIIFlU9X4si8mdiCONIsHi
-	 ykETqo77C6egFZ/tdVbrqXjyA/jE80Ghw+6UXI01vrTvRcbCx+AgbAwbKB2cwH1NUH5+7
-	 D3tragP9aVEq6ED3K1V81zNf0w7Hy4ir16VY0nHPG6jCQ9qfbd9npd9EJuViCS3PXNROt
-	 515XcJE51UqNEH6HfsJZtseOkZec2c1I9c4JgRMz68znBSCY7NX5M795qVEf+rVz/uA==
+	t=1797634967;
+	b=GCQ7La3bANdwuiYgx5my7V9LHyYLQmpNSL1lWnWaZpZV1r1wd8zeJgD4DCIPieBPfulw
+	 flEZqqBCudphOMD0PJ79tC6+xXvXT9ksRsJKP6yIS2N/9c+E/4J+EvRiY4PNwOXRs4cCa
+	 lOHru8/Y2GhU5h/PvhHI5owiMH7oeuXs9LIaF9O2dcAuYBCny1B5GiSmhEeyIo7oXFMV3
+	 Ih3/10oc134cdUR+wUhY2mc/iwC8ZZJCWg//7ESakIM0vzZ147FAHkTXC9rcEgpCYAbPT
+	 XNSSagTXm0zwq0E5w8+lPou0CS0tjEj0Fe9+/9kacSA3UX5SFmU6mqWHfmLo83eD/Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JIf2pgSQIyKYeU2D/dJluOIpiSmOqBw9pTbHipfgWdU=;
-	b=CjH3CTB0F3V0N36GVaFfpXgXr7FYMQuS38bou9/W37Kx2sJRnb++LzrnrkKrCLgzerNS
-	 0/k6O16xRlMklcd+aQJzcpi8gCkxRT+DY0DecgUq6Qxw5zY0OSleEQyuT4ylo6HajTyyu
-	 nRmuVvvK8WYh2XVnaus+vHt1aMbPopI3DojS+kh63B8d8rYNZAhpNf9ONha3NToYGBA2C
-	 HR0bN/4PUMKBhf+M++7H47Oj4OhdvdWmClMnhM80+qwdpDc2/7H3n4J8JIN0Wp2jdIzps
-	 KtLYzBOce+z0iKcth/47wetGpZOdW+78UlqLEr4w1M9w0yJ4fLxVRtn12cSZ0kFXLyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634967;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XdOZTj6Bb4/W+mj5KAfLHjZLUOFBJeG8ave0fxCa9mQ=;
+	b=3wnGBVNIf+HUekpyKmcT9UWbgBi8Un3jpEiSEDoJuqwB9PhNPwn9zax1DaNVLJ+XSc5X
+	 8/78N+TuB6LpCGGIdhE6VgdpbL6SlzjN2bm3mU0HDXbcsWZrQOqfLoZuILlMHrxyWmZCV
+	 8jv72Ed/qS+//rL6vQCBIW+uSRVOBP1l/378c+C3H0TuxUNpmIOkmBiuWIDtDpaw1nDqp
+	 Sr8Oa2SVRmc1g/02kf3slRjDqNN21ev3eZY36PpMezQ2Z6/RN2Ljww8EDMXeKoS6l7V+Y
+	 ZmHJdanDGboso/XblC5r3E3Ewi0QxRnF/6SGU5dB8NBd7i6QLpqPw/UGP8M5y9/OezA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFq3eou6;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=GhdkNBlf;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BhUvpxYR;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9650C606A32F
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 22:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9650C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9673B606A32E
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 23:02:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9673B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFq3eou6
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55eba406428so27478291cf.0
-        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 14:40:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797633650; x=1798238450; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JIf2pgSQIyKYeU2D/dJluOIpiSmOqBw9pTbHipfgWdU=;
-        b=XFq3eou6BspdBYWtHlcNY3YThB+ZZdWf30KYSd2aS/qck/aV4y3kR/VC16zoFSRXlC
-         ZoiZ73ELGud2gT2z97GmIwnB6CYf/oZ7ieNheVKiajdJrsoQitoDnwKjqBf6sp0m/xt3
-         vrHj+DIpoQskJV4mYZ2pCPn71jsf5Y9tubFuOYKP/N0NqaFN90zYvNbb8+SRhnpP/tuV
-         gXalAdff2UlwU3irDKZo/a8RUpK4jlp16l+5d7ZSmbeOrzHrY3uOIG0NII6OmVYgdcw/
-         ImI+IN7aCaozhsTu2YFEcI3nCV539YjIYAQfVMMwFLmCkwcCLJWvNxEZBrnm6QDj8VG+
-         /KGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633650; x=1798238450;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JIf2pgSQIyKYeU2D/dJluOIpiSmOqBw9pTbHipfgWdU=;
-        b=Q8wOSIxdRAeEqEHUmXPn8G11keaXcwXijeNg266CP2Zyj07Edt2W2T0wW8sR9ACCp2
-         faZK6ERImNa+vbnnJzUXNOJaAv8ipHZWBuD4ZU0K4zZPShGqXrNsPDhn1ZYYvGSRw6zv
-         AHfMCUEaKw+JStWxWhaJaqqxtsI3hdnMLWncpdbcFGvkdk+M3FiMKxqtL/uNpOavlIh/
-         2LX/aGMMDNqHxC7ZtAJtYpTt0X9Xg8NGfFtKQek0weMEf5gyiO72nBA5EPKOnIMRLYiU
-         ywY5Rlf5mRlQvBSH6bpp0KPBGaKR2nLoAiMSF4u8SxY5S5CQHW7WZ3FQWzrx6PL9Fq4A
-         plWA==
-X-Forwarded-Encrypted: i=1; AL+hErE2FZru1vKajS/759hVL983scwJT6DVqUDz88PAT9tHp4+0dsETpRg6vB4qoBj3mj0qlTs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN8xlDEWVSvK6rBicmm0PAtrHuPWGq1ZiIr8BhO2dlwuzQMUBM
-	dXMkiLakRTQzT1/3qOIj7vbEF70bTbE570AOMr38DTpRJw85AZhJZ+y9
-X-Gm-Gg: AZFdTZeXbPWyBx9RrI3tzg3W4a03XAJgrqKUTLEW7Vo4D5SAfuyCOtqEnNQGi96dCto
-	tNV8ehhgvQ+f3rEFBP/3oJTTaV2H8WpPs90wj5Q2AKhnQmXbO81e4VWnGtwLO1zzBHczpCYWMQW
-	QOzvJVpbcjcxq6+TNcyfYsSJM0uvnvw1hJ2n/URROb1o4s6uWSzqlnvglUXnuWzSE1lPP/Ym0HB
-	5UcvcEOg//KwPB18LHilGceNh7WrDA6OL5rXYR4hUhFy6ltg9AkQ4Ks20qke1bQ7G+Ti5zwJ1Hk
-	6pt+0UYAhk9sKtlDTX9tvVNMgCzo3vyAMs7HJXVczJGi0tUB8xgKO7aVt/XWj5StFEwr5UGtWU8
-	UoKh7CRTyjPspDU/6COBZulDzNrTs2Tlb7McwexFY2PLe/N+kKYx9h9r5HiA4P87jmvw/Ixv4l6
-	3q7pJ8MkubAHmwOfYX/XYzw7pUq8CQ2tTUxVwhNw0SlMKavmFhAzmEEiXiyhlH9LCtZlqwWlDIG
-	G4Pr/a67oekxhUeEGYLWzPVPDjqKh9GnDisWBCWSq/+lSVBMqj5cZ0U9j6Mr0IDsfBO2RPNd0Q1
-	ZXOKcbuiO/VEKtPmo7CP6+BbYW3w1Lm+d5Hg1iD0UgVfUg==
-X-Received: by 2002:ac8:5f8d:0:b0:55d:3122:d2d2 with SMTP id d75a77b69052e-560508e93admr122484731cf.2.1797633650436;
-        Fri, 18 Dec 2026 14:40:50 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:4::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0e58c2sm79716401cf.28.2026.12.18.14.40.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:40:50 -0800 (PST)
-Date: Fri, 18 Dec 2026 14:40:44 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	George Zhang <georgezhang@vmware.com>,
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	sargun@sargun.me, jlinbox@meta.com, sgarzare@osdev.it
-Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=GhdkNBlf;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BhUvpxYR
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 8EA977A00BD
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 18:02:45 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Fri, 18 Dec 2026 18:02:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1797634964; x=1797721364; bh=Xd
+	OZTj6Bb4/W+mj5KAfLHjZLUOFBJeG8ave0fxCa9mQ=; b=GhdkNBlfmckZXszo8N
+	bdm8HrPXPk5+2YzqLdrDDue6a7WDoin3q9oW+bAgPewXJrO4eBsO0acAGKmOFw0G
+	Uoacf0CXExqpoho3OuaKZdFhxHk9MVnIlXvmGURnEDfrWdPmZh5mQlLZCH/F/vnE
+	Dycm5kdpET0jar7GPAeN5pgATZWep6iFtlWhB9TXZz15oXghGLZTOgJYHsBX98po
+	0k0mm1UfTp6a+EXRyY0UblizEdRTKehbYUBamoKT9gYWUfndjP/gmel2GG21NHEq
+	dDLZ7pag6NKYcomsWeyyJ5Rpm2T8SCCpgoJXfVkZx1wvO2s8I099eOWEc/nCGaFy
+	KBQA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797634964; x=1797721364; bh=XdOZTj6Bb4/W+mj5KAfLHjZLUOFB
+	JeG8ave0fxCa9mQ=; b=BhUvpxYRdi7O4bDs1HRdYD7vmJZxQAntDZ9FRAUWIVis
+	WzieSzmEZsJ7Oa4j/SwwTMWX5udzlrNgFS97IceOUmkw5G8zS6MeLHAOJuZXR5Ym
+	LVp1igvZ/NHXQTWVetIXjfNQWlutGdZFPbKlAvuWBabpNka+jg6AEKO3i6Rdyo4r
+	iQ7P3xRMeHhaM03yZkotb+MdZ7cvA9oe+n7ea+NAbCiWmNwPfFFFi2/sXBUQcjiB
+	lXTMWquLpTyxjH81WxGOmAgnA8hxe7Fr2a/FRwP1PpAUl3gxBSv1AdjTpl/KSzBH
+	de7Mk8wbZIRu99dJyilofB+lZbRNsl6tJ06kxVorHw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797634964; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:betZh0/jywFTWUOy6Ll5Ic3gjWqvYeGYHR4QIfjm5oe9eKy
+	jZSC1eoHphs+nTTfEw8zhq5d1J9DA4Wg9jzqej/tM8ESEz/BNSF4NMl5yF5kBmYG
+	bsJSsKPq1LF0YAiKLC5xGpx3CvPAL8UCGlaWDVaBQECTwwzLy7rA8BMyDoiC5P1u
+	J+3dgLLVzXuCkw1WbSU0sSGnsiF/jTCCFKkzBZCZd8rjvkdgFV6/50Wrw1l8kDln
+	PlyaDMd+GL6o8xh3fKphRC6+CvJQZivjW+OZL3K2JAqqiHEcn5ci/lPsEMHVQ4Na
+	55CSfwkEt5qgy+HHHimRHBGTivHCP3ocH2Ufs5Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:Y9i8LVsAOJkmCL71q2kxhNeagiipZpgQBgUVtSTopJ4=:ocsMY+e4OCrJOIIY+z+LhFvEj7EFfXxR/XWN5TdJ22M=;
+X-ME-Sender: <xms:lLslayqG1gLfpGiSo7xGU6Eo1oGxaZMVPjmhbCmm-1q_A42p8V07pA>
+    <xme:lLsla-fpuOUMoAtRRvlR8tZGbiGvXyac8ojm82-R_zg8Ird_am32rDA6XT-T0AFAR
+    brYceRZoCldov2u2o0dlqG6lscfK6VSoY-imwR3FRFX2pktsUwL5iE>
+X-ME-Received: <xmr:lLslaxpXFpIo8AkuBApHHOYvrSX8UesH0j3NybpnrE7iw5eOSkVtTsgszyWRAw>
+X-ME-Proxy-Cause: dmFkZTGpVZj6V3NPwk4nua1W8MnO1KCdswfbEU2USNk3hrbSlllOCYgxTHAptxA2oWARSl
+    Bw5Kuxgv/ESETo87RopfHl6g3cBpcliYokN9WRfwhFizbnHc2xqBeXaNh5+PPUKtGMLOW7
+    0qLWJbn6JQS8sYDCzhYf7gqwu6RrYt90nEz3TT5KDCJ4VogG3rYkFY6sAGesGDrAQxBqD5
+    Ye2Ovkgnki6vflLElS5VVLkll1VWpJJJUNQWSjMtym3PdLGXk+WGkHPfzR4XpptXmrvxka
+    yVlO657YUII5d/dLRJj+W8A5Vh6UspndoTsIBpjVoCoa1o2wj1oFUNq/9KLShVujgNZ+B9
+    cvz6yA/QOhuYf1Kmfs0CLJwuG4unhGxGCjIzczd1DW+W+KPGpiXb2qylOg0WH6ffpZzniF
+    ZSrpgi2cA3BbojVkh2BAuma7d3+i7pI4qd6zUfuYhds30DDlMzXAKlu5MxBtRcwOZ8E98X
+    QFtUxeSRuGO11XJgkTZu8n8WbQ/Ys0MYEBYbeneM3ZeDoV2lxXXHMLyMmNueAKRtaUbuO0
+    ibebuvXVTx4vH7/TOVJOlvt9Fv06TGh/778Q13/Q3AzF+n+MZNbM10cf2QqFVi1Jp2PgW9
+    hyAkj0yV/EhmNVUaI27isN8wrqVtiZPRyI+oQMeg0nY3MfBq47oJgjyluV1Q
+X-ME-Proxy: <xmx:lLsla_G_UmzhVZS7lIfJkY1o5pU5pNdL-1Aot4Nun_c7wzxiuaa68g>
+    <xmx:lLslaxtTxe9u35A6wecKYQna_ezOJl1OXgakcPlHRpYAjBOqcHx2mQ>
+    <xmx:lLslaxWLv4FjI_ulv6RhVV50KEOsbeWFGnxukrxWZKA8-o6GXu7cCA>
+    <xmx:lLsla9Go8WXY7FIWQxJhhKmdHjvL48JBh8ayjXJeaH9Lad1R9HkZJQ>
+    <xmx:lLsla_BBjpUgKe2CEomERfq4rH0RRRGjRd0Uaoy3b3teUBPKwM6QGS0N>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 18:02:43 -0500 (EST)
+Date: Fri, 18 Dec 2026 16:02:42 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: alex@shazbot.org, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+Subject: [GIT PULL] VFIO updates for v7.5-rc1
+Message-ID: <20261218160242.7ecf0b20@shazbot.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,72 +121,182 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
-> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
-> > vsock network namespaces let a host put each VM in a namespace of its
-> > own. A guest has no equivalent yet. It has a single G2H device that
-> > cannot be assigned to a network namespace.
-> > 
-> > This series lets a guest move that device into a network namespace. A
-> > new generic netlink family, "vsock", supports the command
-> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> > by fd or PID, or else to the namespace the request was sent from. The
-> > namespace's existing ns_mode then decides who may use it: a "global"
-> > namespace shares the device with every other global namespace, and a
-> > "local" namespace keeps the host connection to itself. The device starts
-> > out in the initial namespace, so until the command is issued global
-> > namespaces see no change, and local namespaces still cannot use it.
-> > There is no explicit unassign as assigning the device back to the
-> > initial namespace is equivalent.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace, so
-> > that an unprivileged user namespace cannot claim the device.
-> > 
-> > Connections that can no longer reach the device after a move are reset,
-> > so that a namespace which has lost access cannot keep using a socket it
-> > opened while it still had access. They are reset the same way as when
-> > the device is removed, so to the old namespace a move looks like an
-> > unplug. The assignment holds a reference on the namespace, so deleting
-> > that namespace does not move the device; only another assignment does.
-> > 
-> > Because a move looks like an unplug, swept sockets share two known
-> > issues with unplug and replug: connect() can fail with ECONNRESET and
-> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> > still be sent once the device is reachable again. These will be
-> > addressed in a separate series.
-> > 
-> > A socket swept while connect() sleeps hits the same connect() vs reset
-> > race as on unplug, which is fixed separately in net. This series builds
-> > and applies without it:
-> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> > 
-> > Transports opt in through a new netns_assign_allow flag. Only
-> > virtio-vsock sets it here, because it is the only guest transport
-> > that I am able to test against.
-> > 
-> > Based off of Stefano's original series:
-> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > ---
-> 
-> [...]
-> 
-> @Stefano, @Michal: do you want to give this version a look or do you
-> want me to send out v10 with the Sashiko changes?
-> 
-> The only kernel change in v10 will be the tap device net (pick
-> sock_net() for tx, the device's net for rx).
-> 
-> The rest is other odds and ends in vmtest.sh.
-> 
-> Best,
-> Bobby
+Hi Linus,
 
-CC'ing Stefano's new email.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://github.com/awilliam/linux-vfio.git tags/vfio-v7.5-rc1
+
+for you to fetch changes up to f920bde87fe6c62b993e72e9a1eeb4cff7cf4268:
+
+  vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud() (2026-12-16 09:37:43 -0700)
+
+----------------------------------------------------------------
+VFIO updates for v7.5-rc1
+
+ - Teach vfio selftests to automatically detect available IOMMU modes
+   and skip tests when IOMMU modes are not available.  Adopt feature in
+   KVM irq_test selftest and help listing to report available IOMMU
+   modes. (David Matlack)
+
+ - Improve locking rigor around power state management, fixing a race
+   between device close and SR-IOV enable.  Add vfio selftest to
+   exercise race scenario and enhance SR-IOV selftests to gracefully
+   skip when SR-IOV is not enabled. (David Matlack)
+
+ - Drop the libuuid build dependency from vfio selftests, replaced with
+   minimal implementation to better support cross-compiled sysroots.
+   (Samiullah Khawaja)
+
+ - Fix an error-path unwind precedence issue in the mlx5 variant driver.
+   (Hungyu Lin)
+
+ - Fix unsafe migration buffer and file position accesses outside of
+   migf->lock in mlx5 and virtio variant drivers. (Qican Ma)
+
+ - Protect the container composition with the group_lock across ioctl
+   passthrough calls. (Jeff Barnes)
+
+ - Fix missing detach_ioas ops wiring in cdx bus driver. (Ian Rogers)
+
+ - Require a force option (-f) to unbind drivers in vfio selftest
+   helpers and introduce a new helper that reports local hardware
+   with vfio selftest driver support. (Josh Hilke)
+
+ - Fix error path migration file leak in hisi_acc variant driver.
+   (Haoxiang Li)
+
+ - Harden iommu_unmap() usage, bounding iterations and unpin extents
+   in vfio_iommu_replay() unwind and warning for incomplete operations
+   during unmap, and map unwind.  Squelch potentially noisy warnings.
+   (James Houghton)
+
+ - Enhance vfio-pci-core to allow variant drivers to override the
+   PCI BAR size, providing a common means to expose only a portion of
+   the physical BAR.  Apply simplification to hisi_acc driver.
+   (Simon Song)
+
+ - Add per-BAR excluded range support to vfio-pci-core, including and
+   generalizing MSI-X, to allow variant drivers to specify restricted
+   access ranges to a PCI BAR. (Manish Honap)
+
+ - Fix vfio-pci huge_fault handling to propagate the write flag to
+   vmf_insert_pfn_{pmd,pud}(), avoiding an infinite write fault loop
+   when the mapping starts read-only, such as after soft-dirty
+   clearing. (Mina Almasry)
+
+----------------------------------------------------------------
+David Matlack (13):
+      vfio: selftests: Automatically detect the IOMMU mode in iommu_init()
+      vfio: selftests: Skip tests when the IOMMU mode is not available
+      vfio: selftests: Print the IOMMU modes when a requested mode can't be used
+      KVM: selftests: Use VFIO selftests library to pick IOMMU mode in irq_test
+      KVM: selftests: List the IOMMU modes in irq_test's help output
+      vfio/pci: Hold memory_lock for all calls to vfio_pci_set_power_state()
+      vfio/pci: Annotate lockless accesses to vdev->sriov_active
+      vfio: selftests: Add __sysfs_sriov_numvfs_set()
+      vfio: selftests: Skip vfio_pci_sriov_uapi_test if SR-IOV can't be enabled
+      vfio: selftests: Add vfio_pci_find_capability()
+      vfio: selftests: Add sysfs_kernel_warn_count_get()
+      vfio: selftests: Add helpers to print kernel warnings from /dev/kmsg
+      vfio: selftests: Add test for device power state transitions
+
+Haoxiang Li (1):
+      vfio/hisilicon: Fix migration file leak on stop_copy failure
+
+Hungyu Lin (1):
+      vfio/mlx5: Fix an unwind issue in mlx5vf_add_pages()
+
+Ian Rogers (1):
+      vfio/cdx: Fix missing detach_ioas op
+
+James Houghton (3):
+      vfio/type1: Check iommu_unmap() return value in vfio_iommu_replay()
+      vfio/type1: Warn on iommu_unmap() failure in vfio_unmap_unpin() and vfio_iommu_map()
+      vfio/type1: Use WARN_ON_ONCE() instead of WARN_ON()
+
+Jeff Barnes (1):
+      vfio/container: hold group_lock across backend ioctl passthrough
+
+Josh Hilke (2):
+      vfio: selftests: Require -f in setup.sh to unbind a bound device
+      vfio: selftests: Find devices that have VFIO selftest drivers
+
+Manish Honap (9):
+      vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+      vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+      vfio/nvgrace-gpu: Return 0 for a successful resmem access
+      vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+      vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a range
+      vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+      vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+      vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+      vfio/pci: Refuse ioeventfds over write-excluded ranges
+
+Mina Almasry (1):
+      vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
+
+Qican Ma (2):
+      vfio/mlx5: Read the resume buffer pointers under migf->lock
+      vfio/virtio: read migration buffers and f_pos under migf->lock
+
+Samiullah Khawaja (1):
+      vfio: selftests: Remove libuuid dependency
+
+Simon Song (2):
+      vfio/pci: let a variant driver report the size of a BAR
+      hisi_acc_vfio_pci: report the size of BAR2 through get_bar_len()
+
+ Documentation/driver-api/vfio-selftests.rst        |  25 +-
+ drivers/vfio/cdx/main.c                            |   1 +
+ drivers/vfio/container.c                           |   3 +
+ drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c     | 131 ++-------
+ drivers/vfio/pci/mlx5/cmd.c                        |   2 +-
+ drivers/vfio/pci/mlx5/main.c                       |  17 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c                |   8 +-
+ drivers/vfio/pci/vfio_pci_config.c                 |   7 +-
+ drivers/vfio/pci/vfio_pci_core.c                   | 193 +++++++++++--
+ drivers/vfio/pci/vfio_pci_dmabuf.c                 |   2 +-
+ drivers/vfio/pci/vfio_pci_rdwr.c                   | 168 +++++++----
+ drivers/vfio/pci/virtio/main.c                     |   6 +-
+ drivers/vfio/pci/virtio/migrate.c                  |  13 +-
+ drivers/vfio/vfio_iommu_type1.c                    |  57 ++--
+ include/linux/vfio_pci_core.h                      |  44 ++-
+ tools/testing/selftests/kvm/irq_test.c             |  32 +--
+ tools/testing/selftests/vfio/Makefile              |   2 +
+ tools/testing/selftests/vfio/lib/include/libvfio.h |   2 +
+ .../selftests/vfio/lib/include/libvfio/iommu.h     |  43 ++-
+ .../selftests/vfio/lib/include/libvfio/kmsg.h      |   8 +
+ .../selftests/vfio/lib/include/libvfio/sysfs.h     |   2 +
+ .../selftests/vfio/lib/include/libvfio/uuid.h      |  16 ++
+ .../vfio/lib/include/libvfio/vfio_pci_device.h     |   2 +
+ tools/testing/selftests/vfio/lib/iommu.c           | 139 ++++++++-
+ tools/testing/selftests/vfio/lib/kmsg.c            | 134 +++++++++
+ tools/testing/selftests/vfio/lib/libvfio.mk        |   4 +-
+ tools/testing/selftests/vfio/lib/sysfs.c           |  66 ++++-
+ tools/testing/selftests/vfio/lib/uuid.c            |  42 +++
+ tools/testing/selftests/vfio/lib/vfio_pci_device.c |  38 ++-
+ .../vfio/scripts/list_supported_devices.sh         | 310 +++++++++++++++++++++
+ tools/testing/selftests/vfio/scripts/setup.sh      |  41 ++-
+ .../selftests/vfio/vfio_dma_mapping_mmio_test.c    |   2 +
+ .../testing/selftests/vfio/vfio_dma_mapping_test.c |   4 +
+ .../selftests/vfio/vfio_iommufd_setup_test.c       |   2 +
+ .../vfio/vfio_pci_device_init_perf_test.c          |   2 +
+ .../testing/selftests/vfio/vfio_pci_device_test.c  |   8 +-
+ .../testing/selftests/vfio/vfio_pci_driver_test.c  |   9 +-
+ .../selftests/vfio/vfio_pci_power_state_test.c     | 256 +++++++++++++++++
+ .../selftests/vfio/vfio_pci_sriov_uapi_test.c      |  12 +-
+ 39 files changed, 1548 insertions(+), 305 deletions(-)
+ create mode 100644 tools/testing/selftests/vfio/lib/include/libvfio/kmsg.h
+ create mode 100644 tools/testing/selftests/vfio/lib/include/libvfio/uuid.h
+ create mode 100644 tools/testing/selftests/vfio/lib/kmsg.c
+ create mode 100644 tools/testing/selftests/vfio/lib/uuid.c
+ create mode 100755 tools/testing/selftests/vfio/scripts/list_supported_devices.sh
+ create mode 100644 tools/testing/selftests/vfio/vfio_pci_power_state_test.c
