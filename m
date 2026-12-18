@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797626193;
-	b=xGPe/Z2XCmOIprTEHx7A5Lygt24LfW4zH3m+BTGGRjekOcochi4jz8+hEyXIxzOfqrx5
-	 NkuEfBkvSXyyTtk3zFsgTERGuCNxstfVqMwKaIqe7PfI+eefaYSbR53SKvFcc4DXGq5TC
-	 XGkLroG6SZQmKaHg3lhnTJwIgAzpnchUZWZLlCqQAEYtwIjFliFS06hNd80r60djDIeK/
-	 KEumGKb52gSYDWSj7sVuvDXGe1HfHDgyv/3lqnQ8UviygSlws5UOkWhXMbu49jj+Wne7o
-	 0ETjUCMUWSE+Z3nn66ExZ8kDZJ+n/5+WxXrRrE4HVDe6cc1iqnNTcnND5rJpPpAbwMg==
+	b=zbQr4DXQalI47wblsTLEcNTf0Xg7DIt9/iEtsOBm+YcAIgBAoftVXFNDFT24lNazyMxw
+	 LzLIGncOLPhXF/DZmJHS4A7zbkQXsUfYBnncGsN+K/hsFcqLnE+coZIfpqQ3BzCB4RGJv
+	 lHtcGEQFuzVKFui5ImKKmYYhRqNPzZ3phPOIaeCPpxRVqoR6BeeFrfGQZxyDMbOQluHIM
+	 WVag+GagXAaZo8Pnu/pJCx9HxOaVgJwJ81ozDq7ksejVBwFjgj/2SY1N8fRjG+XNCmnvg
+	 0CjJLlQMg70+5wNvejY2reTFfFJ/Oua7rDB7E/AQDYGkcPGoT0Mc1osl+0FjaPapPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797626193;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WEQ0TenD5djTQIVlBtlIdqVlXYBhiheosQnyoj595ok=;
-	b=jeFxqlSjUHcIPkotjfgC0DR6UHgv36LjprcUdoDCWCkrHuEm2mJao1b89eF2jpHhwmG5
-	 IRhGEFO0C3EcZSXaa7ljxrDhuT7H+ZBWj5Mq++p3+5b16xuQMZx/7/JfATPW1OttBpmUZ
-	 SDBatyB1DH5NCK4+HBXaC4kyTKkBPJYtAka5wCRNrwhzaqQvYXQsUbqpsmD7Ey/63CHVV
-	 9nyH1AwzGf21NEYY7e8pA9jdHDkqVlHvjBaaFAaRQHEi/ZAA7aRVVyhGoHPibK2hi5mGM
-	 MEzWx/W79AfqRA1TxSIR+gcbwIzvPloYGqXR4TaZBYm0njRpw+4If9bK1y9Bh0GM8eQ==
+	bh=NyLt5NfsmM8WyLntsj7OVEmG2Qg64re823SLdhX8/DA=;
+	b=ovKAeq4Eg6MfvR1zvQzKrbTlmKDN+sA7NiZ9LoLm3+Q/UaNEqCE52gq9rcYypRS0Q071
+	 MA73Ibpi/gwni+FciNRnqeBlszcp6m7/mpnI4j1Hwkvh0pZ/o5A/vtfAQKcXkVFo9C+gn
+	 i4w1SYshvFGyFKAtcjBsxKouGT8YqFQuTxD9NKIuYPJVi6Aub4XSGYBM58aPHBrAS6ZOI
+	 3lVxvGFpsdyybCNoC5wCZEGmyifePD7XwVpLT3DmLtJXKKqryNl+YByGrUR8a36uzbOKH
+	 Gt0WLmnVoxm7Z2FY/dXf2xNoQqt2EEwFssGRmiz5dDw8BVTtyVii4Eb/ElWvv2lNTsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcaxUiBF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3989DXY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA7D606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7DB606A32F;
 	Fri, 18 Dec 2026 20:36:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcaxUiBF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C5E1F000DB;
-	Fri, 18 Dec 2026 20:36:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3989DXY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C681F000DA;
+	Fri, 18 Dec 2026 20:36:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797626193;
-	bh=WEQ0TenD5djTQIVlBtlIdqVlXYBhiheosQnyoj595ok=;
+	bh=NyLt5NfsmM8WyLntsj7OVEmG2Qg64re823SLdhX8/DA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BcaxUiBFroXHgMSh+WC2EHbNl+fu0Hj7vRCYCMvSg9k4QlGMkH56ieLWp6549BrxS
-	 xRynTuA9YCeoZbWMl7+ct5mfPf+G9dlPFCrAXJU/q5fOFh1idfynmrHVerSTE/ZDC3
-	 H6eyHsvychh9Y2eRiCOkHNB64oPatCNQOXwt4ZD0UDeKLjPF3wPDp1ix3haj8Pqf26
-	 OmlqgnBB/SScEUiaXauX3LL5M6bTrTEy95cCDubfbnX6xBB34iRgJf3hJJU3knKoWR
-	 SdtTBTsXOHs7PnJu3QL2bwEOkF20AmkCQpA3ZBvaSeF8ZGSOMxClBjtLloB81E0o+T
-	 5nfj2e9N5kAeg==
-Message-ID: <sashiko-outbox-278645@kernel.org>
+	b=e3989DXY6GwYiJrinlBXN6+YxHXPKsf5OrYHt9TgIiwQDezTwKsOZHkbM+rsSB9vB
+	 FUhz6X3dJoU259HHftOIpla+yEWM1d5pxnikUOpSCrbLvHgSdlwl388deVkZOcG27o
+	 MVFoi+ZKbFFKHX6aaxUEzACRcJ5dxPzd5SWkWCWL4C+2djy/ndl9OwuEISk75MpGNu
+	 njPIbFD6FgN+J6xKgp5LNoTKEAgpeneoqb1jWNpAqH+hwEllUQ3CwoFyA9pWPZQpy4
+	 aQbOeSJpuvNG7UJ1Q6NUrzmx9M3B5VaIAyWPJxraGDXOLhYQ3sWhvjVI5R+ocvAFpM
+	 1BDuVkmASh66g==
+Message-ID: <sashiko-outbox-278644@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] PCI: Extend link-up delay for AMD Pensando
- Vulcano upstream port
+Subject: Re: [PATCH v2 2/3] PCI: Allow quirks to extend the link-up wait
+ after reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Brett Creeley" <brett.creeley@amd.com>
 Cc: linux-pci@vger.kernel.org, kvm@vger.kernel.org
-In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-3-4a120cfcc83f@amd.com>
+In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
 References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
- <20261217-b4-pci-link-up-timeout-v2-3-4a120cfcc83f@amd.com>
+ <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,152 +61,173 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:36:33 +0000
+Date: Fri, 18 Dec 2026 20:36:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] PCI/DPC: pci_dpc_recovered() 4 s timeout breaks 20 s
-  link_up_delay recovery
-- [Medium] PCI: bridge->link_up_delay set for Pensando Vulcano never
-  cleared on removal
-- [Medium] PCI: 20s link_up_delay amplified to 40-60s in
-  pcie_failed_link_retrain()
-- [Low] PCI: data race on bridge->link_up_delay during hotplug and
-  concurrent resets
-- [Low] PCI: fixed msleep(1) loop polls pci_lock for 12-20s with
-  Pensando link delay
+- [High] PCI/DPC: hardcoded 4 s timeout in pci_dpc_recovered() breaks
+  link_up_delay
+- [Medium] PCI: pcie_wait_for_link_delay() ignores link_up_delay without
+  DLLLARC
+- [Medium] PCI: zero d3cold_delay bypasses link_up_delay on secondary
+  bus wait
+- [Medium] PCI: pcie_wait_for_link_status() multiplies link_up_delay on
+  retrain
+- [Medium] PCI: Downstream Port link_up_delay persists stale after child
+  removal
 --
 
-commit fadf1315cd0cfb88066b5cb2895970ce14b3be57
+commit 5a5ad7e3798c7a76ce733e990fab9608aefa96cd
 Author: Brett Creeley <brett.creeley@amd.com>
 
-PCI: Extend link-up delay for AMD Pensando Vulcano upstream port
+PCI: Allow quirks to extend the link-up wait after reset
 
-This commit adds a PCI final fixup for the AMD Pensando Vulcano upstream
-port (1dd8:1478) that sets link_up_delay to 20000 ms on its upstream
-Downstream Port so link-up waits cover ~12-second SoC resets.
+This commit adds a link_up_delay field to struct pci_dev so quirks on a
+Downstream Port can override the 1 s PCIE_LINK_RETRAIN_TIMEOUT_MS limit
+when pcie_wait_for_link_status() waits for the link to become active.
 
-> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-> index 2fae23f656914..138211d6c85df 100644
-> --- a/drivers/pci/quirks.c
-> +++ b/drivers/pci/quirks.c
-> @@ -6626,6 +6626,21 @@ static void pci_fixup_d3cold_delay_1sec(struct pci=
-_dev *pdev)
->  }
->  DECLARE_PCI_FIXUP_FINAL(0x5555, 0x0004, pci_fixup_d3cold_delay_1sec);
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index d12a793ea8560..4b6b4955217a2 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -4597,11 +4597,13 @@ static int pci_pm_reset(struct pci_dev *dev, bool=
+ probe)
+>   * @active: Waiting for active or inactive?
+>   *
+>   * Return 0 if successful, or -ETIMEDOUT if status has not changed within
+> - * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
+> + * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds, or @pdev->link_up_delay
+> + * milliseconds if set when waiting for the link to become active.
+>   */
+>  static int pcie_wait_for_link_status(struct pci_dev *pdev,
+>  				     bool use_lt, bool active)
+>  {
+> +	unsigned int timeout_ms =3D PCIE_LINK_RETRAIN_TIMEOUT_MS;
+>  	u16 lnksta_mask, lnksta_match;
+>  	unsigned long end_jiffies;
+>  	u16 lnksta;
+> @@ -4609,7 +4611,11 @@ static int pcie_wait_for_link_status(struct pci_de=
+v *pdev,
+>  	lnksta_mask =3D use_lt ? PCI_EXP_LNKSTA_LT : PCI_EXP_LNKSTA_DLLLA;
+>  	lnksta_match =3D active ? lnksta_mask : 0;
 > =20
-> +/*
-> + * The link to an AMD Pensando Vulcano 800 AI NIC can stay down for up to
-> + * ~12 seconds after the card's SoC is reset.  The wait for it happens o=
-n the
-> + * Downstream Port above the card, so set the delay there.
-> + */
-> +static void pci_fixup_pensando_link_up_delay(struct pci_dev *pdev)
-> +{
-> +	struct pci_dev *bridge =3D pci_upstream_bridge(pdev);
+> -	end_jiffies =3D jiffies + msecs_to_jiffies(PCIE_LINK_RETRAIN_TIMEOUT_MS=
+);
+> +	/* A quirk may allow more time only for the link to come up */
+> +	if (active && !use_lt && pdev->link_up_delay)
+> +		timeout_ms =3D pdev->link_up_delay;
 > +
-> +	if (bridge)
-> +		bridge->link_up_delay =3D 20000;
+> +	end_jiffies =3D jiffies + msecs_to_jiffies(timeout_ms);
+>  	do {
+>  		pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
+>  		if ((lnksta & lnksta_mask) =3D=3D lnksta_match)
 
 [Severity: High]
-Does setting bridge->link_up_delay to 20000 ms break DPC coordination with
-pciehp?
+Does pci_dpc_recovered() still time out after 4000 ms when link_up_delay
+extends DPC recovery past 4 seconds?
 
-dpc_reset_link() holds PCI_DPC_RECOVERING across
-pci_bridge_wait_for_secondary_bus() for up to 20 seconds, but
-pci_dpc_recovered() waits with a hardcoded 4-second timeout:
+On a port with both DPC and native PCIe hotplug, dpc_reset_link() does not
+hold pciehp's ctrl->reset_lock.  pciehp_ist() synchronizes with DPC solely
+through pci_dpc_recovered(), which waits on dpc_completed_waitqueue with a
+hardcoded 4000 ms timeout.
 
-drivers/pci/pcie/dpc.c:pci_dpc_recovered() {
-    ...
-	wait_event_timeout(dpc_completed_waitqueue, dpc_completed(pdev),
-			   msecs_to_jiffies(4000));
+dpc_reset_link()                    pciehp_ist()
+  set PCI_DPC_RECOVERING
+  pci_bridge_wait_for_secondary_bus()
+    pcie_wait_for_link_status()
+      (waits > 4000 ms)             pci_dpc_recovered()
+                                      wait_event_timeout(..., 4000 ms)
+                                      returns false  <-- times out early
+                                    pciehp_handle_presence_or_link_change()
+                                      pciehp_disable_slot()
 
-	return test_and_clear_bit(PCI_DPC_RECOVERED, &pdev->priv_flags);
-}
-
-On a hotplug-capable Downstream Port during a ~12-second Vulcano reset under
-EDR, pciehp_ist() times out in pci_dpc_recovered() after 4 seconds and falls
-through to pciehp_handle_presence_or_link_change(), tearing down the slot
-mid-recovery.
-
-If PRSNT# remains asserted, pciehp also re-enumerates new devices
-concurrently with pcie_do_recovery(), which then calls pci_pm_runtime_put()
-on them and unbalances runtime PM.  When dpc_reset_link() later succeeds,
-PCI_DPC_RECOVERED is left set unconsumed and can cause a subsequent
-link-down or surprise removal to be ignored.
-
-Should pci_dpc_recovered() factor pdev->link_up_delay into its wait timeout?
+Once link training exceeds 4 s, pciehp_ist() tears down and powers off the
+slot while dpc_reset_link() is still waiting.  If dpc_reset_link() then
+succeeds later, PCI_DPC_RECOVERED is left set with no waiter to clear it
+and can suppress a later unrelated link-down event.  Scaling the timeout
+in pci_dpc_recovered() with pdev->link_up_delay would keep the two in sync.
 
 [Severity: Medium]
-Is bridge->link_up_delay ever cleared when the Vulcano card is removed?
+Should link_up_delay apply inside pcie_wait_for_link_status(), where
+pcie_retrain_link(pdev, false) also inherits it?
 
-Unlike d3cold_delay, which lives on the downstream pci_dev and is queried
-via pci_bus_max_d3cold_delay(), link_up_delay is stamped on the persistent
-upstream Downstream Port and pci_destroy_dev() never resets it.
+pcie_retrain_link(pdev, false) passes (false, true) to
+pcie_wait_for_link_status(), breaking its kernel-doc contract of
+PCIE_LINK_RETRAIN_TIMEOUT_MS.  After pcie_wait_for_link_delay() times out
+on a full link_up_delay wait, it calls pcie_failed_link_retrain().
 
-After hot-unplugging the card, any later presence or link event on that port
-makes pciehp_ist() -> pciehp_check_link_status() -> pcie_wait_for_link()
-stall for 20 seconds while holding ctrl->reset_lock, and any replacement
-card inherits the 20-second timeout.
+On a port with LBMS seen, pcie_failed_link_retrain() calls
+pcie_set_target_speed(..., false) -> pcie_retrain_link(..., false) up to
+twice, turning a dead-device recovery stall into 2x to 3x link_up_delay.
+Passing the timeout explicitly to pcie_wait_for_link_status() avoids both.
 
-Storing link_up_delay on the child device and querying the subordinate bus,
-or clearing it on removal, would avoid leaking the delay onto the bridge.
+> @@ -4876,6 +4882,9 @@ int pci_bridge_wait_for_secondary_bus(struct pci_de=
+v *dev, char *reset_type)
+>  				    PCIE_RESET_READY_POLL_MS - PCI_RESET_WAIT);
+>  	}
+> =20
+> +	if (dev->link_up_delay)
+> +		pci_dbg(dev, "allowing up to %u ms for downstream link to come up\n",
+> +			dev->link_up_delay);
+>  	pci_dbg(dev, "waiting %d ms for downstream link, after activation\n",
+>  		delay);
+>  	if (!pcie_wait_for_link_delay(dev, true, delay)) {
 
 [Severity: Medium]
-Can pcie_failed_link_retrain() multiply this 20-second delay into a 41 to 60
-second stall while holding pcie_bwctrl_setspeed_rwsem?
+Does pcie_wait_for_link_delay() ignore link_up_delay when the port does
+not support Data Link Layer Link Active reporting?
 
-pcie_wait_for_link_status() applies link_up_delay whenever active && !use_l=
-t,
-which also covers pcie_retrain_link(port, false).  On a Gen3+ port where
-PCI_LINK_LBMS_SEEN is set, a failed 20-second wait in
-pcie_wait_for_link_delay() immediately calls pcie_failed_link_retrain().
+When !pdev->link_active_reporting, pcie_wait_for_link_delay() sleeps
+PCIE_LINK_RETRAIN_TIMEOUT_MS + delay and returns true without calling
+pcie_wait_for_link_status().  Despite the pci_dbg() above, downstream
+config accesses start after 1000 ms + delay instead of link_up_delay.
 
-That invokes pcie_set_target_speed(..., false) -> pcie_retrain_link(port,
-false), adding one or two more 20-second waits while holding the global
-pcie_bwctrl_setspeed_rwsem for read and blocking pcie_bwnotif_probe() and
-pcie_bwnotif_remove() on all other PCIe ports.
+pciehp_check_link_status() hits the same branch on hotplug ports without
+link_active_reporting and can fail slot bring-up while the link is still
+training.  Sleeping (pdev->link_up_delay ?: PCIE_LINK_RETRAIN_TIMEOUT_MS)
++ delay when active is true would honor the quirk.
 
-[Severity: Low]
-Will extending pcie_wait_for_link_status() to 20 seconds cause excessive
-polling and pci_lock contention?
+[Severity: Medium]
+Can an early return in pci_bridge_wait_for_secondary_bus() bypass
+dev->link_up_delay when downstream d3cold_delay is 0?
 
-pcie_wait_for_link_status() polls PCI_EXP_LNKSTA in a fixed msleep(1) loop
-with no backoff across the 12 to 20 second wait.  On non-x86 hosts without
-CONFIG_PCI_LOCKLESS_CONFIG (such as arm64), each of those thousands of
-config reads takes the global IRQ-disabling raw spinlock pci_lock.
+Earlier in pci_bridge_wait_for_secondary_bus(), if
+pci_bus_max_d3cold_delay(dev->subordinate) returns 0, the function returns
+0 immediately without calling pcie_wait_for_link_delay().
 
-Adding exponential backoff to pcie_wait_for_link_status() (as in
-pci_dev_wait()) would avoid tight polling over multi-second delays.
+On ACPI systems where pci_acpi_optimize_delay() sets d3cold_delay to 0
+(for example when host-bridge _DSM Function 8 sets ignore_reset_delay),
+reset and resume skip the link-up wait and fail downstream accesses.
+Checking if (!delay && !dev->link_up_delay) would avoid skipping the wait.
 
-> +}
-> +DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PENSANDO, 0x1478,
-> +			pci_fixup_pensando_link_up_delay);
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index 84056ae028859..b1aec132e4165 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+> @@ -437,6 +437,7 @@ struct pci_dev {
+>  	unsigned int	no_bw_notif:1;	/* BW notifications may cause issues */
+>  	unsigned int	d3hot_delay;	/* D3hot->D0 transition time in ms */
+>  	unsigned int	d3cold_delay;	/* D3cold->D0 transition time in ms */
+> +	unsigned int	link_up_delay;	/* Max link-up wait in ms, 0 =3D default */
+> =20
+>  	u16		l1ss;		/* L1SS Capability pointer */
+>  #ifdef CONFIG_PCIEASPM
 
-[Severity: Low]
-Is there a data race on bridge->link_up_delay when this runs as a
-DECLARE_PCI_FIXUP_FINAL quirk during hotplug?
+[Severity: Medium]
+Does storing link_up_delay on the Downstream Port leave a stale timeout
+after the quirked child device is removed?
 
-CPU0 (pciehp)                     CPU1 (DPC)
-pciehp_configure_device()
-  pci_device_add()
-  up_read(&ctrl->reset_lock)
-  pci_bus_add_devices()
-    pci_fixup_final
-      bridge->link_up_delay =3D     dpc_reset_link()
-        20000;                      pci_bridge_wait_for_secondary_bus()
-                                      if (dev->link_up_delay) <-- data race
+When a downstream device is hot-unplugged or removed via sysfs, neither
+pci_destroy_dev() nor pciehp's remove_board() clears or recalculates
+link_up_delay on the parent port.  Subsequent empty-slot checks or resets
+for a different replacement card in that slot inherit the old multi-second
+timeout.
 
-pciehp_configure_device() releases ctrl->reset_lock before
-pci_bus_add_devices() invokes pci_fixup_final under only
-pci_rescan_remove_lock, while dpc_reset_link() reads link_up_delay twice
-without READ_ONCE() or pci_rescan_remove_lock.
-
-This can trigger KCSAN warnings and leaves a hotplug window where a
-concurrent DPC reset sees 0 and times out after 1 second.  Using
-DECLARE_PCI_FIXUP_HEADER (before publication) or WRITE_ONCE()/READ_ONCE()
-would avoid the race.
+Since child struct pci_dev entries already persist across DPC, Secondary
+Bus Reset, and D3cold->D0 transitions, storing link_up_delay on the child
+and aggregating it like pci_bus_max_d3cold_delay() (or clearing it on
+removal) would avoid leaking quirk state across devices.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-pci-lin=
-k-up-timeout-v2-0-4a120cfcc83f@amd.com?part=3D3
+k-up-timeout-v2-0-4a120cfcc83f@amd.com?part=3D2
