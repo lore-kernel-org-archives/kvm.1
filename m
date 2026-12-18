@@ -1,49 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614288;
-	b=OTgatojkiLfRYP9rvieCXWOfA/4OsuB1nDtcOYJzuzVPlqj5xfEfzSkUFdYSrDIqhEg7
-	 yUh/NBAPP6KgDH04sFi5XWzLpGrxeyUrkUKo064DOiH4BnndzvoyGGmkg0ZZNLi/DTJET
-	 xPHxZty2T9/x0qkkPQUHG1rgS7o7EefM20w4nW91sgIgAmlN3qHh3fh/o+UXaIh2GFzcP
-	 7dEJyBJmm8q+KPiQuljXuZ5F2Cfv2GYaG25TKZ1DJHDpqUxAFHafi5BkgN32i92oHwAoG
-	 tPxWD2aoP1d/S97rTcBXTyW/spPalgBwHiYvTZVdH+PoVR9vfdl13ikxOVp1QyN+Rrw==
+	t=1797615995;
+	b=K1uinqk+BGZGOXUE84WpR/X7u+6Xb637yBLcJUB/STyL5+CDTKic6xvUcHp1AelKRIpF
+	 QoAFwG6j7BK0oIRxUmQmAQMOSXsR9OqnhjUAURGedoXGPjNpcKAbJdnHsfoxxaq71ymUp
+	 WUErut0iHwIcezvAVB2dF1I8eSI61ypB0qL7u/J8UX9ZIo/hXCekdsW1NXeMyIAROs2zp
+	 FUrKIOgq2SKHJ7gapuCp3q6XtmWhLuW0LUIZKRWz1O1eb7SvUmen7V0+RZmLzn7ZMh/BH
+	 3nbRzk17UzkA0Ynlp3mRXKZtBrwDhodFcRmsZirMEBqPzY4cldvp1qI/w+o/6X7fsIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614288;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gHfFCKxKBqYIY9nLJfGhThiIh+UESHbWr0xsmQ/wfAo=;
-	b=DutwBbNtaStN1Kz/t5RZhWk2sDTgZWyyu8FI8aSOt09FafxMecvmqnHNM9/x2XyIfv7H
-	 mTEKQrZok8VhV1Ie3CEtdkAPtR86Vjp9CNwvoMDh5UgFbfAWtOsZ9cExyb7lVkGa/shbD
-	 n5F/KKsYrCFD0/XFTOBNDB1IPwwwy5KOlbKubA2KDN9JERRCypwwmcgx9gsOtUfNKMi8x
-	 HhKnAdxG97aIpHqwaHvSk+I1KR64vL7JTNgDsWqSho9YY60xSci4PsYVQQhvsXPh/NkqU
-	 lUSybU8GInvvB+dwk6xwxLhChJAonuJDJmF6SZQWBmFZkCPspdaXn/ack/KkvtWOy/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615995;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=eJuNVwxEOLwG9WQ34qU6Upj05uxyc28I7e/9czn1XTI=;
+	b=WJXDp0W8tbhu42laN2QInF0GxRwN0TIgf5e0VxcgsxB7gLnqxPFijzKPPoaOmnsCbTzq
+	 EExemnD9n90eBFzmRTAbOFGWt+n6nxWuEdi8x2lchXDNSTwvF/Wn2Fk6ZiKxwQWuMv5l9
+	 r8gCmV/SnWoV16HfmdHQc+qVqpLw+Wt4g84rJT+T9RW0IZ/0fgPRIuah3j6oPRkKQ+Mqu
+	 R0B/wR3tuy8gbe4wXpxqO1VpXJCCAHSeivNp7tLyincH4mJbeD/e6KNzfO8d14Z3Pd8dh
+	 7RPBw+Yla5c7dA392EgNIk6601brZfPmjbWoBEK7H2nj0DrTNM7Gb+1qFBr4WPmYDIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mULjuNwH;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AD71606A334
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 17:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD71606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mULjuNwH
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E652F16F3;
-	Fri, 18 Dec 2026 09:18:03 -0800 (PST)
-Received: from [10.57.32.195] (unknown [10.57.32.195])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B9F6B3F628;
-	Fri, 18 Dec 2026 09:18:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797614286; bh=uK/bismSt7qGrrIXjMJYh3aJB5jXmRaVk3+kSIQifAA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mULjuNwHqlsb0JO5lyoIIHmWjE4EnXsxVL452PU5KXb1W4RjXM1xef6R3erSySsgi
-	 XCl/PuRQuP8xBVW6PxvZiEIdF37naLff6rqgLGSxv5YO6DzxWVuU805q/FuBijYNyE
-	 ncUJZODzx6IY45YvVNqih2c0v08cnmce4KkaVqG4=
-Message-ID: <565ae7a8-a938-4e3b-902d-b6162ff02a84@arm.com>
-Date: Fri, 18 Dec 2026 17:18:04 +0000
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D411606A32D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 17:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D411606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797615988;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eJuNVwxEOLwG9WQ34qU6Upj05uxyc28I7e/9czn1XTI=;
+	b=FRFX9XcuYzhHezAKE479k5IKfPbwqGrMphiTfSWQSO64+Vw3VruqQ9w7b2kSsRS1tJqyRA
+	xh5tV3G1jyS0rhgC9TFPFypRqeg93xqk5/+1j7nQ9hOMCAAp0k791bRhdHU37NPbyBmCUi
+	wQZPHk3IF/aWYdBpH/tN95l0/Q4dHVc=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-339-6EcdRUs1Mdmv21G_fnzFlQ-1; Fri,
+ 18 Dec 2026 17:46:24 +0000
+X-MC-Unique: 6EcdRUs1Mdmv21G_fnzFlQ-1
+X-Mimecast-MFC-AGG-ID: 6EcdRUs1Mdmv21G_fnzFlQ_1797615983
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A5F4F1800476;
+	Fri, 18 Dec 2026 17:46:23 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0E2AB1800BFE;
+	Fri, 18 Dec 2026 17:46:21 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: Sean Christopherson <seanjc@google.com>
+Cc: sashiko-reviews@lists.linux.dev,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH 5/5] KVM: x86: move asynchronous page fault handling to vcpu_enter_guest()
+Date: Fri, 18 Dec 2026 18:46:20 +0100
+Message-ID: <20261218174620.317341-1-pbonzini@redhat.com>
+In-Reply-To: <avOp-gc3nU35Z7H-@seanjc-mac.roam.internal>
+References: <20261105164531.313849-1-pbonzini@redhat.com> <20261105164531.313849-6-pbonzini@redhat.com> <sashiko-outbox-199646@kernel.org> <avOp-gc3nU35Z7H-@seanjc-mac.roam.internal>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,118 +75,35 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-13-steven.price@arm.com>
- <sashiko-outbox-273530@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-273530@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 16/12/2026 16:48, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] KVM: arm64: realm_map_protected() discards
->    rmi_delegate_range() status
-> - [Low] KVM: arm64: Does realm_s2_fault_map() need sanitise_mte_tags()?
-> --
-> 
-> commit 4ba4f1ea4ebeb8dbe21fc01f32eaf442928d0872
-> Author: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> KVM: arm64: CCA: Add Realm stage-2 MMU operations
-> 
-> This commit defines and registers realm_vm_s2_ops for VM_REALM, wiring up
-> Realm stage-2 teardown, no-op TLB flushes, RMM-backed range unmapping, and
-> realm_mem_abort() as the stage-2 fault handler.
-> 
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 997d4001ca841..35fc3e54f842b 100644
->> --- a/arch/arm64/kvm/mmu.c
->> +++ b/arch/arm64/kvm/mmu.c
-> 
-> [ ... ]
-> 
->> @@ -3363,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
->>   	.vm_mem_abort			= kvm_vm_mem_abort,
->>   };
->>   
->> +static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
->> +	.vm_stage2_destroy		= realm_stage2_destroy,
->> +	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
->> +	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
->> +	.vm_age_gfn			= no_age_gfn,
->> +	.vm_test_age_gfn		= no_age_gfn,
->> +	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
->> +	.vm_mem_abort			= realm_mem_abort,
->> +};
-> 
-> [Severity: Medium]
-> Can registering realm_mem_abort() turn a transient RMI_BLOCKED during
-> granule delegation into a fatal -ENXIO exit from KVM_RUN?
-> 
-> On a private fault, realm_gmem_abort() -> realm_map_ipa() ->
-> realm_map_protected() discards the return value of rmi_delegate_range():
-> 
-> arch/arm64/kvm/rmi.c:realm_map_protected() {
->      ...
-> 	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
-> 		if (delegated_phys == phys) {
-> 			...
-> 			map_size = PAGE_SIZE;
-> 		} else {
-> 			/* Partial delegation - map as much as we can */
-> 			map_size = delegated_phys - phys;
-> 		}
+On Tue, 10 Nov 2026 15:34:18 -0800, Sean Christopherson wrote:
+> On Thu, Nov 05, 2026, sashiko-bot@kernel.org wrote:
+>> Previously, kvm_handle_host_apf_irqoff() checked the boolean return value of
+>> kvm_async_pf_queue_task() directly instead of testing host_apf_node.token != 0.
+>
+> And on a related topic, can't exit_fastpath be set to HANDLED at this point?
+> I.e. why is it not this?  I feel like I'm missing something.
+>
+> 	if (exit_fastpath == EXIT_FASTPATH_APF) {
+> 		kvm_handle_pv_async_pf(&host_apf_node);
+> 		exit_fastpath = EXIT_FASTPATH_EXIT_HANDLED;
 > 	}
->      ...
-> }
-> 
-> If rmi_delegate_range() fails on the first granule with RMI_BLOCKED (after
-> rmi_smccc_invoke() exhausts its retries) or a negative errno,
-> delegated_phys remains equal to phys.  realm_map_protected() then assumes
-> the granule is already delegated and calls rmi_rtt_data_map() with
-> RMI_OP_MEM_DELEGATED on an undelegated granule.
-> 
-> rmi_rtt_data_map() fails with a non-RMI_BLOCKED error, which
-> realm_map_protected() converts to -ENXIO instead of -EAGAIN, aborting
-> KVM_RUN rather than retrying the fault in realm_gmem_abort().  Checking
-> for RMI_BLOCKED (returning -EAGAIN) or a negative errno when
-> delegated_phys == phys would avoid this.
 
-Agreed as per the previous patch.
+That's possible but I had to avoid reflecting the vmexit.  I think
+that can be considered a preexisting latent bug, so I can do
 
-> 
-> [Severity: Low]
-> This question rests on an RMM architectural detail that could not be
-> confirmed from the kernel source: can a Realm guest access MTE allocation
-> tags on unprotected Normal Cacheable (MT_S2_FWB_NORMAL) stage-2 mappings,
-> and is KVM_CAP_ARM_MTE intended to be permitted for VM_REALM?
+-               if (nested_vmx_reflect_vmexit(vcpu))
++               if (exit_fastpath == EXIT_FASTPATH_NONE && nested_vmx_reflect_vmexit(vcpu))
 
-No, MTE is not permitted for Realms
+and
 
-> 
-> If yes, realm_mem_abort() dispatches shared non-guest_memfd faults to
-> user_mem_abort() with realm_s2_fault_map(), which unlike
-> kvm_s2_fault_map() never calls sanitise_mte_tags() before installing
-> Normal Cacheable mappings.  That would expose stale host allocation tags
-> to the Realm.
-> 
-> Conversely, if Realms do not support MTE, kvm_vm_ioctl_enable_cap() in
-> arch/arm64/kvm/arm.c does not currently reject KVM_CAP_ARM_MTE for
-> VM_REALM when no guest_memfd memslot is present.
-> 
-
-This is present in the later part of the CCA patches available on the
-integration branch
-
-
-Suzuki
+-       if (is_guest_mode(vcpu)) {
++       if (is_guest_mode(vcpu) && exit_fastpath == EXIT_FASTPATH_NONE) {
+                int vmexit;
+ 
+                trace_kvm_nested_vmexit(vcpu, KVM_ISA_SVM);
+ 
+Paolo
 
