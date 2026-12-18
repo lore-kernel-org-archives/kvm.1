@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620238;
-	b=g8aQ6YGHjpBMPA0ZRILOJ7JTopAOplOEGsb6PbiXoGs5uIre7l1s1XYm2wzM6+HVTTRm
-	 brASCNCV9fRK7VNM4XREM2Pb+EowXjkntosdyrmHbBs7f9uB8xD2ny02/ZPAFrJ57QBvP
-	 F7H5yxDPym1NU7Hs7uDl2sq69xuI8tkTs+8Lb/Y/4pEcnE+mG5N8Mte1UDnrL0u31GpIo
-	 5Q0NK5+aw1iA1WWW758bvmikrWEVC7jsOBWAPEsa8j9tG6+Yc450+o3N6rZn9JwW1+24M
-	 PuvvRMStu+b7DZnKnEVQ//aLQEVPJOuXN7rIKRrbMJQqJDFiIX295Bgo1vxi9Hakclg==
+	t=1797621227;
+	b=tX/3nhUYn+BQFz7ry0ypU8MqEldzSMtZk+yItB5tV2twJX+ziK+9kErfDr3Fr93hxgTH
+	 HxTDiG/F5HDirWd7o/GVyNz5+FCf+M39CAFB/9y59ZvdGAFx2XyeX/n+cPrrOrq+ola8h
+	 ISBdj6ox5OTAZ/Y9QK/WI6mDsXUFYJ//K+eLVNe6TCXEQ9G29Csl2vs7hFfFwWNLMAn+6
+	 vbnise1REBtVmmZwZU5qifJ3Ium6rkIqH49xgrhAVmtPfD234Dh7/NLf2+UiTqrNeI5AA
+	 XgkNwjET/rp0e0noJDu2e09TUTxrLgBXJEytf0g1zRnxa9LCmLReIeMFb/mVjCQl3+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620238;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oHioseTxGichMvvlnUphDumrJg5pbpT9mYROp39KkH0=;
-	b=nqQh+9Kw8sTQroaHcfF6gXx0+OzDn3wIyTMxZdSnqs0wZ2Dd3wv7OFhA6Q3acLPh5JD9
-	 xxGTLyg4KnexQ/+WedAJVTjZ1Cvf8j8/T+OCfiFcWHXw2mRBoOJ6xL6X9eBJaYCV+T7qr
-	 rgk+n98lJ3akLxnz0TbEkbUoU+y7TO7ikdv+Y8pNUUJ95g35hnGbzx9NzNYY2W+5iSk0g
-	 uXqr/LXSf4acXO4xgBEvO2zqTzkr5Cqq13bPopngG+dDdIRvvN2aHuF9vlQK4hHW8UPb5
-	 aAElyEtQ5m84P1UIXJEk32aNn4M7GMOT8PD40Ep5kwu58n2aWPC/u7Y4O3XYeQk+k+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621227;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=+qbvpmIXQoaekiPRvppyqU/6TYEZ7QepCvZ7nc/gdA8=;
+	b=NXZbxOF4ICd0GZRWhiCJqYqAB5mQaIcWxTEVa7Q5Ab4HH+55KsCIfX80w310laoaMuPF
+	 QYSPOuho8cKbnvdFQ6rnrmPXKM2+unVbM+RDR0ESrxUHR1dZVmRaB7D1/ZS6LDQhp038z
+	 dXUBbJCzKpt+/EsH0xfdsXX+k8Ckhn4Q7RFr3rJ1Prk5l1ceKelU/c3qZ60uHt063hZK9
+	 jdp+XRBC51LvluH0VKaf9eUyijXo5mbix3qb2jqLkNm4yXX42bdXujSZCKb8NYIrVvO5I
+	 T81N1jM8Py4yGkfdUNT9/Ga6NaBxH1I2GTMHxOtpyogKmA09vo3JQwUganzNQLFKVQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ri/pQ2TY";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jNvbgmyb;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BECA606A338;
-	Fri, 18 Dec 2026 18:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA29C606A32D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 19:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA29C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri/pQ2TY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B469D1F000DB;
-	Fri, 18 Dec 2026 18:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620237;
-	bh=oHioseTxGichMvvlnUphDumrJg5pbpT9mYROp39KkH0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ri/pQ2TYGeB9A56bvt1a7Xb8K5tYW4Y3rv1FihakQwmrX6TWJDKyumnczWGUiSqKl
-	 Y7/jHxgg3pjDvNJvhnPOVvNEn84kDNLRMdMOTaRRZtSkxJN3xFq9V1KyscIWvnnC33
-	 8J9/CGqr2/B6SU7UUt6VGpLThMErW5mobfeTkVUpJs7MJG3J0Xq/0r+RX8Nzyd4+P/
-	 0wWJvqh4QhzluGj+a32PMx0YNBFejam6xrT8QuCbwnmKFwL7/9PHx2K1iVM9VI6cci
-	 9bVptYLzH7XLZ5rdjl52PmezTuNZMOmEII/8gxvKZarwMDr1UM33lnkha1haUjWgAe
-	 Lu7ivD0l1tvTg==
-Date: Fri, 18 Dec 2026 10:57:16 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Marc Zyngier <maz@kernel.org>, kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of
- residency
-Message-ID: <ayWCDPihWy2Tme8U@kernel.org>
-References: <20261218145455.3631025-1-maz@kernel.org>
- <20261218145455.3631025-4-maz@kernel.org>
- <sashiko-outbox-277995@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jNvbgmyb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797621225;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+qbvpmIXQoaekiPRvppyqU/6TYEZ7QepCvZ7nc/gdA8=;
+	b=jNvbgmybioc4Kn3JnfQEyQ/m1eyO005Q/rtF1aF5zm/MxvuChSBHa+Py5HNp3dW/cYrPYM
+	Bm6FKMy42DFMFr6IcHacFupWoxv+lLpnlX6IfaCLTN5f3eYkx85DOpWZRDGcVKhJ72yqHm
+	4Oa88i9vfrNtiiQll12clqDDeHv7/3o=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-240-a4jK8zcwOS2mvYXwwjHPxg-1; Fri,
+ 18 Dec 2026 19:13:39 +0000
+X-MC-Unique: a4jK8zcwOS2mvYXwwjHPxg-1
+X-Mimecast-MFC-AGG-ID: a4jK8zcwOS2mvYXwwjHPxg_1797621218
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 735581800361;
+	Fri, 18 Dec 2026 19:13:38 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 97C121800257;
+	Fri, 18 Dec 2026 19:13:36 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: Maxim Levitsky <mlevitsk@redhat.com>
+Cc: kvm@vger.kernel.org,
+	x86@kernel.org,
+	Sean Christopherson <seanjc@google.com>
+Subject: Re: [PATCH v6 0/5] KVM: nVMX: fix nested APICv emulation for windows guests
+Date: Fri, 18 Dec 2026 20:13:34 +0100
+Message-ID: <20261218191334.369055-1-pbonzini@redhat.com>
+In-Reply-To: <20261217024854.400060-1-mlevitsk@redhat.com>
+References: <20261217024854.400060-1-mlevitsk@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,110 +79,37 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-277995@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Fri, Dec 18, 2026 at 03:13:07PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] KVM: arm64: KVM_REQ_RELOAD_GICv4 runs unpaired
->   vgic_v4_put()/load() in L2
-> - [High] KVM: arm64: unpaired vgic_v4_put() on concurrent
->   vgic_init()/vgic_its_create()
-> --
-> 
-> commit a84f331ae510676fd32aec59c9b57aaa626f8950
-> Author: Marc Zyngier <maz@kernel.org>
-> 
-> KVM: arm64: vgic-v4: Drop custom tracking of residency
-> 
-> This commit removes the resident flag from struct its_vpe and drops the
-> residency checks in vgic_v4_put() and vgic_v4_load().
-> 
-> > diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-> > index c978aa614a65f..2ab516a10315d 100644
-> > --- a/arch/arm64/kvm/vgic/vgic-v4.c
-> > +++ b/arch/arm64/kvm/vgic/vgic-v4.c
-> > @@ -359,7 +359,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
-> >  {
-> >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
-> >  
-> > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
-> > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
-> >  		return 0;
-> >  
-> >  	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
-> 
-> [Severity: High]
-> Can removing the !vpe->resident guard cause vgic_v4_put() to deschedule a
-> vPE that was never made resident?
-> 
-> When a VM initializes its vGIC without an ITS, vgic_supports_direct_irqs()
-> is false.  Another thread can then create an ITS device while a vCPU is
-> already loaded, because vgic_its_create() only holds kvm->lock and
-> kvm->arch.config_lock without locking vCPUs:
-> 
-> CPU0                              CPU1
-> KVM_RUN
->   vcpu_load() -> vgic_v4_load()
->     !vgic_supports_direct_irqs()
->     return 0
->                                   KVM_CREATE_DEVICE(VGIC_ITS)
->                                     vgic_its_create()
->                                       vgic_v4_init()
->                                       its_model = KVM_DEV_TYPE_ARM_VGIC_V3
->   kvm_vcpu_wfi()
->     vgic_v4_put()
->       its_make_vpe_non_resident()  <-- unpaired deschedule
+On Wed, 16 Dec 2026 21:48:49 -0500, Maxim Levitsky wrote:
+> V6: plug the corner case regarding the VM exit, right after setting nested state.
 
-Grr...
+The only major issue reported is this:
 
-The right fix here seems to be preventing the creation of an ITS after
-KVM_RUN. We already enforce this on VGIC creation for obvious reasons.
+[Severity: Medium]
+Can returning -EBUSY on KVM_REQ_GET_NESTED_STATE_PAGES livelock vcpu_run()
+for a restored L2 vCPU in Wait-for-SIPI state?
 
-> > @@ -370,7 +370,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
-> >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
-> >  	int err;
-> >  
-> > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
-> > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
-> >  		return 0;
-> >  
-> >  	/*
-> 
-> [Severity: High]
-> Does dropping vpe->resident break nested virtualization when
-> KVM_REQ_RELOAD_GICv4 fires while a vCPU is running L2?
-> 
-> When L1 enters L2 via kvm_emulate_nested_eret(), vgic_v4_put() makes the L1
-> vPE non-resident.  While vgic_state_is_nested(vcpu) is true, vgic_v3_load()
-> and vgic_v3_put() take the nested paths and skip vgic_v4_load()/put().
-> 
-> If another vCPU toggles GICD_CTLR in vgic_mmio_write_v3_misc(), it
-> broadcasts KVM_REQ_RELOAD_GICv4 to all vCPUs.  On the L2 vCPU,
-> check_vcpu_requests() calls vgic_v4_put() and vgic_v4_load() directly
-> without checking vgic_state_is_nested(vcpu).
-> 
-> Without !vpe->resident, vgic_v4_put() now deschedules the already
-> non-resident L1 vPE: on GICv4.1, its_vpe_4_1_deschedule() read-modify-writes
-> the physical CPU's GICR_VPENDBASER against whatever stale VPEID was last
-> resident there and forces vpe->pending_last = true.
-> 
-> vgic_v4_load() then schedules the L1 vPE while still in L2, leaving
-> GICR_VPENDBASER.Valid set past vcpu_put() since vgic_v3_put() skips
-> vgic_v4_put() while nested.  On L2-to-L1 exit via kvm_inject_nested(),
-> vgic_v3_load() calls its_make_vpe_resident() again without a deschedule.
-> 
-> Should check_vcpu_requests() skip the GICv4 reload when
-> vgic_state_is_nested(vcpu) is true?
+> If vmx_set_nested_state() queues KVM_REQ_GET_NESTED_STATE_PAGES while the
+> L2 vCPU has mp_state == KVM_MP_STATE_INIT_RECEIVED and
+> vmcs12->posted_intr_nv is pending in LAPIC IRR, vcpu_run() calls
+> vcpu_block() instead of vcpu_enter_guest().  In vcpu_block(),
+> kvm_arch_vcpu_runnable() sees the pending interrupt (vmx_interrupt_blocked()
+> returns false in guest mode when nested_exit_on_intr() is true), skips
+> blocking, and calls kvm_check_nested_events().
+>
+> Because vmx_check_nested_events() returns -EBUSY without clearing IRR,
+> vcpu_block() ignores -EBUSY, leaves mp_state as KVM_MP_STATE_INIT_RECEIVED,
+> and returns 1.  vcpu_run() then loops back into vcpu_block() indefinitely
+> without ever reaching vcpu_enter_guest(), which is the only place
+> KVM_REQ_GET_NESTED_STATE_PAGES is serviced.
 
-I'm pretty sure this is a pre-existing issue and one worth addressing.
-IOW, the residency tracking does not prevent an L2 vCPU from running
-with the L1 vPE made resident.
+I think this is generally speaking a preexisting issue with Wait-for-SIPI
+in that NMIs, SMIs, etc. are not blocked and cause the vCPU to spin in
+vcpu_block().  That does not even need nesting.
 
-Really we should just refuse to do vgic_v4_load() when the VGIC is in
-nested state.
+I will post a v7 that fixes the small bisection issue (for inclusion in -rc2).
 
-Thanks,
-Oliver
+Paolo
+
