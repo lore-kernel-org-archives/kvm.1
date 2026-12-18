@@ -1,98 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589547;
-	b=0bzPsNkMu9VNz+hQNHV7J0BfvpuKeRN8fC9Nu6cxrO51xoJxbeLfvrhgudNLqmGYntTS
-	 qTZ/wtOHuI4zxIMnuJw3Vmc7Nd4o8NWPkt8Xwf6JV06B1DsdF6+c3p7oLMq9CzqTjO/rJ
-	 BEiEG8ra6dX8PmSeRp1VMe/5xf3aDkCvTRyC9bm91xNXMllpz+vXNJ1BYx1R0ErOn1x96
-	 cjGH40ZWZ66PjbVSj/DGFVEJHdBEg5pF0ve6ltYn4fxfPReM5+p0+jEo0hxzOW0vulyns
-	 DLRp+4N9Vc+1yO+DxG7uqiyXa1uB14aoxxDRAf3K/wCVypNcCYC+YDX9rclKUMc17RA==
+	t=1797592889;
+	b=hlGMxbWw0mRfogsixiHdGEV7uKqCn8MQ7oFArf0mG3UZaBN8rpA/kvepLYHmbJCtttl3
+	 DOeIRdEVyFBVF+hexl6ewtyQVv8s32xCg35i0yGEo9Kr/U88Op6e7iXoXYNcR4Q+kfAwK
+	 6u/i7o3mFxhUyfykKCRxlhZo0DgxfFzZkalHVYNarx1L1+8/tnjHQp6QbEsQSG20xFncY
+	 pkd/ThrgjT5gtuzYuToLOnRx6/o1DSIND5ev2QiRT2YbNLmwT+dzOcE6RMbgD6YiOHIV9
+	 0FsckDWgMzJ8uXYRAID/TlnRE/AVJqXCs/xsmTDIKwDoSlYXMaimwGJkMU2+YGuuxUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589547;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cHDQIO3EwOJu+nfjkcXBeVvPP+Jz61sgelksTC/TJZQ=;
-	b=h3WgXVL199+wvuwK3Mzm3Tq13oCVGWih18bUBsWdxr9ofxZCQu6XAM5SwM0WIA2nYc6B
-	 USUXc1UZSmVrtZzyL6gr619pG9XkPYU0aunpAG6TFDVgkOHIji2Z8z3+CDaU/IntksmU2
-	 crA0k0VKhOiUH23WyRuqgQtWc5I8vFlhqfvgIGqO7v8EBl/SB1qLwmIC7raI4SIkpn9eB
-	 ifmloxbcPW9mRWDHwkyANfL/kM7d2phcueTP/eYfIF43KUYrSXtqmArvXTK9g6ZX+EC0y
-	 MJXLUQzKKP1cexqQvt3rOnoBwzi7CCdg7P3pRlUdojohOiJ/BB6uacSW+97xkSozS7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=12VR1bDQV1hb4rm3GvX3wtqe4vvhiwA901o5RDWi6x8=;
+	b=bTAWA5k4WJ6FW+MWEUYsE/4W/paFKisHrDAIvvYFlahKfB0jRoqb38N3ppzCUqblqTDP
+	 6BjfVUEKa7KqQln4peSsTc+SalkPeJjmJnWgEDHf12sQ6It3zlcMYpY2BtSolphJJDGiO
+	 VRK6dOeVhMhQIinnTAIX2NJ73AXrhrl7v4sAj6r0SPEV2TEWkXGcTi3k3brHGwQtz+91r
+	 UOBt7VARazcov/iOmabEBfEghwm2aBPehL8SMRU7JDGb5MCqtfHbQRVpjGq7+GCmurzY0
+	 98Z4Ze1mTkNKv86EHRlF8ktUUS7w1VfhAg3VSWrfsupRxCz6zNTL6osLo+jVoylV2Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B7WzNUso;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GUwtPm1o;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C6B606A32D;
-	Fri, 18 Dec 2026 10:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C6B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606F0606A32F
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 11:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606F0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B7WzNUso
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GUwtPm1o
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1433594f8f.1
+        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 03:21:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797589546; x=1829125546;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cHDQIO3EwOJu+nfjkcXBeVvPP+Jz61sgelksTC/TJZQ=;
-  b=B7WzNUsoDGNzPmEBB5XlZGhZ+JofUBSj4I7/Vh3HxpiHXBX/dZemd1SN
-   gF++P67KH7E7CW9Gw8BK4DBQeotgn6g+rlN9Dn0619mkXszyAtAM8Gfie
-   UBs9ri+83X+ag6Z8TI9YFX+x9lLOcUJkLRFw042MOEnjpz8SMDUtw7bxB
-   ZV/W87N1ukXep1nJ2fOZu08ljugIOCXInhm92nEBcOqP5P1ikw0tthGSd
-   AnCafMcHhEZLqfARVpTdFPopX1YuJoTwYg0oY0yd2nCn033hqLyBhnBzD
-   SQRN+2gCzeLB3J8Z8cmze5b/JUJnIxUV7l+htSiGJo4DPY6+rPo41h9sT
-   g==;
-X-CSE-ConnectionGUID: 6rju5nlbSlaziIJb25/Jqg==
-X-CSE-MsgGUID: 4+Py1sfsRE2Rv59AEBzDqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6761470"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6761470"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 02:25:46 -0800
-X-CSE-ConnectionGUID: LZyqWD9ZQNeEy9lA8/JM+w==
-X-CSE-MsgGUID: ikYogyoCSU27jdsld4vIkg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17984016"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa004.fm.intel.com with ESMTP; 18 Dec 2026 02:25:22 -0800
-Date: Fri, 18 Dec 2026 18:12:13 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Hansen, Dave" <dave.hansen@intel.com>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
-	"Hunter, Adrian" <adrian.hunter@intel.com>,
-	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
-	"kas@kernel.org" <kas@kernel.org>, "Xu, Yilun" <yilun.xu@intel.com>,
-	"artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
-	"nik.borisov@suse.com" <nik.borisov@suse.com>,
-	"Mehta, Sohil" <sohil.mehta@intel.com>,
-	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	"Fang, Peter" <peter.fang@intel.com>,
-	"Maloor, Kishen" <kishen.maloor@intel.com>
-Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
- when DPAMT is on
-Message-ID: <ayUG/eQMHYZ4i5HQ@yilunxu-OptiPlex-7050>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
- <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
- <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
- <44e37a60-3bee-4411-a097-3baf60e81ed7@intel.com>
- <ayTgn9RSsZr70OHT@yilunxu-OptiPlex-7050>
- <CO1PR11MB4835384A9A76DED2E7C05BB88C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
+        d=pereq.eu; s=google; t=1797592887; x=1798197687; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=12VR1bDQV1hb4rm3GvX3wtqe4vvhiwA901o5RDWi6x8=;
+        b=GUwtPm1oo2wRFXFGg1PuuVPdsz/rvgTHJswxXeUz2xA0XSUG1WQYzxayQpRoWFRa9T
+         pkm2JqVzh+KDkF5TtPIH0NysCsZMk/xgep2W3qDSfKRV9yT2FC6Musj+Bg820o7L+QOY
+         uxHXxu0oOZMV3I3pS1ku7AHex155LJ3oe7hhXBDcjFROJ1hAHuH9OlWRsAAU7J2iSB/Y
+         GA2NWI+4lot0fQQfL3aEhJHxKpG5JQUQg9iLyS2J5BsAf9TjduBPOU6jdyYphGPQMokc
+         ifADNiqjb4NLDSpC+ChpDQbh1B9CS1rbY61+DRk1hP+CaMYDcjwJRq4KwqkPMTjejnRz
+         Lweg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592887; x=1798197687;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=12VR1bDQV1hb4rm3GvX3wtqe4vvhiwA901o5RDWi6x8=;
+        b=EWdmEebruKihvWmUPFcOD8o+Zo5N5tVTpvkVkKKpVgaQXTDLrcF/v8sfqJiFNCsrr5
+         FJR4dBvDv89R/uhqbZTwjl51owygFZngnDuRgEXaJqhyUabK19iP9JO4Z87VrySMBx5j
+         2yKvla74GHBXF42XV4VkQgM+5N2DCcuXokJu3T1kvZK8r9tM2ZkGAc5HzoTHXsr0WiPJ
+         tenFZcYnwBSOkzufq6YS4p31NvPwa1RgNJRdMI0TTdStiWvMWAT7rGMmEaw/hg5eEoRI
+         /6XYvarx23CDD6PaEWLVCwV+wWOPkkXlWE7sUCj1Uuc/H4yFfZa9eR60OCzefF90MpNq
+         iCFw==
+X-Forwarded-Encrypted: i=1; AL+hErGb1o277sd4+8b44zfyMyXuaOeQF3CdjybzIgqbmaJYts+Yk+YZQpnpeivv+A8U27g4gvI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxQgajOrKwftEnHfDYYB6TnUWj7Re8b1Kg4Sb0zIgmIBzY02/L
+	ARCE/E+DbtgqZPS7VqpFkMB+G7illXBZBRBJwrBuxV4Fzb32d3bxYqb+GMBgmL8wLzo=
+X-Gm-Gg: AZFdTZdWbGNDjOmVgJqUmyWufsVP6KBTN/xiZQOjV8Gqj9IAZxWAoeIVYErR5WNTTwL
+	sGLYEtFkeTCIyhDdXkCyKWsfbOWPrbB3C55sLU9w154dDDCP/hWoJsUVXkaQeL7ROk8DN6k/BWd
+	oWUfNTsNxkQm9KirxELTXHdV0q+8yQPsjkVrpByAlEDje4o/8Cebc+Rzpn/01s7iiSoBkHqKhAV
+	/9KSUpsFMNsTYu/Jkqw6l+Qx0+OqKKV6Jhkz38SVbm2P5E/5tP/XyMvJJ8FUsNTxckKOsptSp8v
+	6qZCEvx4BUGCx2JX9MJdZFiq6O0uhbGYJpv56svtKhcfRsUHljPMa+404T/H8MK2peclpbYb0Db
+	8+H/KmQHi5XVvoRKIAOHpPNMxvLINNGRmNM/4TBiMxVkJZEP7x0AJIWUzhg7CFruFr4oK+0uef5
+	bYuZMO/IIsJGzQj0Wr9+5BwzF/0mZ5xVshaM67l6PQ9Wa+BB8dIkL6dTVybFd2Ke1UDppWLZTqO
+	injOs4xcl46zDa/vd0YR+0KpwPUuWeiR5tffgnz9WGnY+iJWU/3X8yqe0fmL4RJ5xJT9txUanKM
+	u+7qYk2Ec3+dyqmchuGn67RqmEhkfbnHuPqdfBU8ZydGisJDUot7/Z4xCLTG1EA=
+X-Received: by 2002:adf:e010:0:20b0:4e3:326d:105f with SMTP id ffacd0b85a97d-4ec1e51c046mr6873254f8f.24.1797592886606;
+        Fri, 18 Dec 2026 03:21:26 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm19054371f8f.32.2026.12.18.03.21.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:21:26 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH 0/5] KVM: arm64: vgic: Fix some minor vgic initialization
+ bugs
+Date: Fri, 18 Dec 2026 14:21:02 +0300
+Message-Id: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -102,40 +92,54 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835384A9A76DED2E7C05BB88C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02MPQrDMAxGrxI0V2AZE0qvUjpYjpqogxusJBRC7
+ l47XTq+7+ftYFJUDG7dDkU2NX3nCnTpIE0xj4I6VAbvfE+erriNmtBkWWcM5KjnwNEFgnqYizz
+ 1c8rujx/byi9JSzO0BUcT5BJzmlr052oNHMcX94TZjZAAAAA=
+X-Change-ID: 20261218-vgic-setup-41016b4ba041
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Eric Auger <eric.auger@redhat.com>, 
+ Andre Przywara <andre.przywara@arm.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+ Sascha Bischoff <Sascha.Bischoff@arm.com>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Dan Carpenter <dan@pereq.eu>
+X-Mailer: b4 0.16.0
 
-On Fri, Dec 18, 2026 at 08:22:12AM +0000, Tian, Kevin wrote:
-> > From: Xu Yilun <yilun.xu@linux.intel.com>
-> > Sent: Friday, December 18, 2026 3:29 PM
-> > 
-> > OK, how about I add an Documentation patch in the end:
-> > 
-> > ----8<----
-> > -Dynamic PAMT is an add-on feature that allows a VMM to dynamically
-> > +Dynamic PAMT is an optional feature that allows a VMM to dynamically
-> >  allocate the part of the PAMT which tracks 4KB pages. This reduces the
-> > -amount of memory that TDX consumes while TDs are not in use.
-> > +amount of memory that TDX consumes while TDs or some add-on features
-> > are
-> > +not in use.
-> 
-> what is the difference between 'optional' and 'add-on'?
+These are minor bugs that affect vgic initialization.  They come
+from our formal analysis at Pereq.  I don't think any of them have any
+effect on real life, but they're hopefully easy to review.
 
-I see. They are still confused with each other.
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+Dan Carpenter (5):
+      KVM: arm64: vgic-its: Reset ->vgic_its_base on error path
+      KVM: arm64: vgic: Don't lower max_vcpus when kvm_vgic_create() fails
+      KVM: arm64: vgic-v3: Reject REDIST_REGION after a legacy REDIST address
+      KVM: arm64: selftests: Update the mixed REDIST_REGION and REDIST test
+      KVM: arm64: vgic-v5: Read the VM id after the init check when saving ISTs
 
-> 
-> Can we say "TDX module extension features" to represent what add-on
-> features imply in this series,
+ arch/arm64/kvm/vgic/vgic-init.c               | 13 ++++++++-----
+ arch/arm64/kvm/vgic/vgic-its.c                |  2 ++
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c            |  2 +-
+ arch/arm64/kvm/vgic/vgic-v5.c                 |  4 +++-
+ tools/testing/selftests/kvm/arm64/vgic_init.c |  6 ++++++
+ 5 files changed, 20 insertions(+), 7 deletions(-)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261218-vgic-setup-41016b4ba041
 
-I haven't used "TDX module extension features" across this series. I
-think add-on is generally understandable? And some features require
-memory but are not backed by the extensions. DPAMT also benifits them.
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
 
-> then "Dynamic PAMT is a feature that allows..."?
-
-This is good. With this change, I assume it is clear to call others
-add-on features, is it?
-> 
-> 
