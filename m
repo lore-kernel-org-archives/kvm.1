@@ -1,82 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797565647;
-	b=EPYSv8bdNgpFS1WbmYJ5ZYGYbyxU8ZyIhVjRennHxYP2KfMu17/ffOTPs3+59KRrQkkE
-	 FOX2xZbukd2F3tIywq7ZXMP28mVl7aplvajjwwyrxkjSH+CQAJVQZFHSI5q8V8tas/fK5
-	 c+1HcIDoTOddrtRM12FqT3cHdkec6rqwbJhZ1PMN83pO5gnP3bMYgycEZxjrBmTlwRehW
-	 9oVHwdFn3bA3Y9QtcsnDW1KCF3iNhn/uyl0DGNU0z0FQT6YjeaLCA6umTrX2Jv0GHTrul
-	 5sR7ibQy2/uS0HRCqrPRZLiRFw7i0FxXXV9Z4tBzKEioQZM6yZnfWyfQxi9ZCjbZM8g==
+	t=1797566180;
+	b=YbovIjfZtBQ9wmu4rFMfOgMT2uwr3/CStYNe6+MdNkdjpidkMU5gwHQlutNTzltwI1o1
+	 5nvWrzMp+6rpJxByRcfneafm0YGzlu4Vkk6L6aEJLEiowpu76J4PuVCIYb1oeh+DjSEgQ
+	 6FrV9k8zYuZOcgaZDQS8RMyXeYsMI4W+jr/VZ3UH41UBMaLG3ZhH1Vmgzf2JLQqiUUPxL
+	 De82ISk0HuBYU63sysbEIsB5ZOerBnzx+99s6Cyd7ceNsValCUl0xCCMO+C7ts9CKLIB3
+	 MAnwTVfVkw49xge4rurgKRfwLPTRwsCLiA24n/EINM4UdfrXvvY2skBVbTRZnGj2NSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797565647;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7dPoToi7wqDqD/cLD6+V9OsYASUpbwH1+CIUPKKfxPM=;
-	b=PhH2y9nPwhVatNdc1Z3GpRVCS2VxnXmqBz3gP5nM8rbJv3Shn9CGEL4TrM/mlgfF0/Bt
-	 B6K1IBbJbQI/d/EdSxz6zURrsrMLdnQN25RA1wywJU9ozBmF6LX3OxKG9zagtapTBd+bX
-	 wvzyzsql6EqyDNVj+DxldOsDWzAjE/w7oVDAl3+Mc1R07/2OdR8iBhZ5vkPHpu1cP2Nhi
-	 KrcNJs+2KNkqBZ0l8h4tgqAgwIRUj+oPbDrckPd+EXlqt9GPdbA0BsjS1w5rFr/65Clwb
-	 BO2ui0zYjqd1vkUZ1hK+TS0KC4gytfVFeCN09GgKdYjv2pudbp1A0+Mh1tL4+4roJDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566180;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:
+	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=qlyVvwqi/gaf0yvrRBqyKlHomeH0oGq7n5z8yz3e1iU=;
+	b=pv2hhBsVOZAInqmb3ANOi8Q5Oa22J7c/b6FUclC8jeUH4wE3Vdm+3FrT7/kWFewQXM65
+	 PCvgqMGsNzUdL6F4OThnuDpzKybOHVhIBHk/4zi1/sIzcQwAkByXRTBNRmENawxnc5nGu
+	 8QAJQS0WOwTMFQIJvE3UdH0hlIuDffXDO2ovZKi/8gjQ4FrRoxkJpfo2MPUkCI3/aOrPG
+	 xhfSkD3IrNilXoeIkOXbY6vDXbrtfO1gtOZiawRP141mjGsmh+7V6pR0Pep1NqqnYD82V
+	 RUQOhLo+1E+iEQOuhZcFC86Nd5QsvjQQnYbZz6E6CJCVzP32K8sOvKWUDxdNEzd+ZOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXClp9QP;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T92Ozq9P;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE00606A31D;
-	Fri, 18 Dec 2026 03:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE00606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02359606A31D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 03:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02359606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXClp9QP
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI0vEt42378589;
-	Fri, 18 Dec 2026 03:47:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=7dPoTo
-	i7wqDqD/cLD6+V9OsYASUpbwH1+CIUPKKfxPM=; b=kXClp9QPE+q9mzWypvRCAS
-	wTeMSiCa47IOBYbM01tqFDlOh0ow3GfgYA/pDkkiAAYom9S5B7d2Vw2nQKkjilPY
-	Hv/1H3hiZvp6yEn5UB34mnjxOk7IIVsEag2FURYZ/z98qwW4ZTddOwN4hzGMjy8X
-	vkHJ048UoJkR5x9qtHhTV77+7Cad7KETgu5RyLUcberq1GSvTEZrXKqEJltf0LAN
-	Sm80BWG1UGtPedDA2PnMngsc+Wv2YFeuShMQPOjlnsqX9DjTD5ZaXc1VvVJ2Mxo8
-	mRXq2yCvsVkgnH/2dgdwMaoRM/OEiCMgdcQWQwiGa5ILRCOplvWKrwn5nWVLqXOg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemx9me-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 03:47:20 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3hAKU1359772;
-	Fri, 18 Dec 2026 03:47:19 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmw5x808s-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 03:47:19 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI3lI9Q63832450
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 03:47:18 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7E74D5805E;
-	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5464B5805A;
-	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
-Received: from [9.61.249.199] (unknown [9.61.249.199])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
-Message-ID: <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
-Date: Thu, 17 Dec 2026 21:47:18 -0600
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T92Ozq9P
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=qlyVvwqi/gaf0yvrRBqyKlHomeH0oGq7n5z8yz3e1iU=;
+	b=T92Ozq9PRAmv+rKHKtjJmFpmD8T93gZ8py+WiOODkdlA0OKkeOJs/+A3qv8klNDwL9Ec/GEF6
+	BOWiCqXysjtorUveXANyPxp0dk1aIhUvdOEi7r6nVdCIBX77O2KhTqzAfi3iNCxMQq44lW4svnn
+	hsJJ49DcSBysO2ol+NGXiLA=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jrDLJ5FjYzpSvh
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 11:54:32 +0800 (CST)
+Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9D65E4057D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 11:56:15 +0800 (CST)
+Received: from [10.67.121.110] (10.67.121.110) by
+ whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 11:56:14 +0800
+Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2 through
+ get_bar_len()
+To: <kvm@vger.kernel.org>
+References: <20261211165300.3649359-1-xinmengs@nvidia.com>
+ <20261211165300.3649359-3-xinmengs@nvidia.com>
+ <20261214112338.7ffdf6e3@shazbot.org>
+From: liulongfang <liulongfang@huawei.com>
+Message-ID: <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
+Date: Fri, 18 Dec 2026 11:56:14 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
+ Thunderbird/60.8.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,81 +71,234 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        davem@davemloft.net, kvm@vger.kernel.org,
-        virtualization@lists.linux.dev, netdev@vger.kernel.org,
-        michael.christie@oracle.com, mjrosato@linux.ibm.com
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Language: en-US
-From: Konstantin Shkolnyy <kshk@linux.ibm.com>
-In-Reply-To: <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX92F4ZUsv/XOV
- FY5+41ZJuVoXx2FiqjDgyQdVqBy4dAOlMhz9jocS/xVpBYLnqUiXjNTKnmgdYIkf+FZWc0ELpgs
- E3DpIKLE9JbyRcdMtvHoZF9hArj3RrE=
-X-Proofpoint-GUID: SD7CqBuSRYvrLRW4eNyxosw-fE7XlOeW
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b24acc9 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=JmNXbkE1y8DAgYOhQWEA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: WPsQ1ATDVdPBd7-XS5P7ukVCno1rkm0w
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfXxb/yNbs5QCHg
- 1k6O+bJwoThagrSAfwkhUpiU8P2+OdGSOiLzBtGiyXaCYTWy1S1w/UTxEPcRQX9fXWccFteCRft
- WbHMC8I2XVBq51T2FoQHDmYonhJofDtlsoYrjy2S+PHlQNfWuhYJWVHAfffWANjiNienDMbQPCE
- UkxSwhj1+In6YBkmQA/Vown1KgH96/R2Z6GVHlqTEbIghkLgdZUviSwU93k+2or32AhOTsotcYC
- 3es+1s0pwOhwuNdQp3BOALxvGuvxBNRZTKCmYVkOYjKXw6gnFwZHWFScjDiJSWOqVBf6GZ9+aAq
- GGn5Z0PmjSGt85FmREy1wP3lrPIEgdqWmjafJfI0sFDuWulmG3H8gJ+/+3RfMkpIrJEzWYQMr+2
- 3qLsEbdBBbR787pKqAi7J1/15dxkZtx0UKKdQOw4JvoWWmeQGTgZZcTOB6kpT8SxitWmCmZQTvE
- 2hKE3YJM5jwOJi6bZcQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180013
+In-Reply-To: <20261214112338.7ffdf6e3@shazbot.org>
+Content-Type: text/plain; charset="gbk"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ whupemk100014.china.huawei.com (7.152.184.20)
 
-On 261217 06:18, Jiaming Fan wrote:
-> I don't understand what this fix does.
+On 2026/12/15 2:23, Alex Williamson wrote:
 > 
-> is it simply fixing a return value that no one is receiving?
+> Hi Longfang,
 > 
-> maybe this cannot be a bugfix and carry `Fixes` ?
+> This series looks good to me and offers a significant cleanup, removing
+> all the custom handling of read/write/mmap, and closing gaps in config
+> space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
+> support for v7.5 and I'll bring this along unless you object or insist
+> on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
 > 
-I agree, this patch is no good. After spending more time with 
-log_write_hva() I have more questions than answers.
+Sorry for the late reply. This approach has a problem. When I fixed that issue earlier,
+I did consider this fallback to the emulated access method.
+However, this emulation method has a limitation: it only supports 8-byte read/write operations.
+For some complex devices (such as our hisilicon device), a direct 16-byte read/write is required,
+and 8-byte read/write causes problems
+¡ª it directly leads to a driver-load crash:
+"synchronous external abort in hisi_qm_wait_mb_ready, ESR = 0x96000010, faulting instruction ldp (0xa9400460)."
 
-The function is passed a HVA range as hva and len and its job is to call 
-log_write() for corresponding GPA ranges.
+Therefore, this solution is incomplete.
 
-The outer loop, at the end of each iteration, increments hva and 
-decrements len by the same amount.
-Then it does the next iteration on the resulting, now smaller, HVA range 
-- a "tail" of the previous range.
-This continues until len drops to 0.
+Thanks.
+Longfang!
 
-Inside each iteration, an inner loop walks a list of HVA ranges 
-umem->list and, for each, intersects it with the above (hva, len) range, 
-then translates the intersection to a GPA range and calls log_write() on 
-it. This part I understand.
-
-But I don't understand the purpose of the outer loop - why do we need to 
-iterate on an ever-shrinking HVA range?
-Wouldn't the very first iteration already call log_write() for every 
-existing intersection and completely finish the work already?
-
-Another question - what, if anything, needs to be done if intersections 
-with umem->list don't completely cover the HVA range passed to the 
-function? Right now it returns -EFAULT only when absolutely no 
-intersections exist, otherwise it just silently processes whatever 
-intersections exist.
-
+> Alex
+> 
+> On Fri, 11 Dec 2026 08:52:58 -0800
+> Simon Song <xinmengs@nvidia.com> wrote:
+> 
+>> In VF-control migration mode the upper half of BAR2 holds the
+>> migration control registers. The driver limits the region info, read,
+>> write and mmap to the lower half itself, but the BAR sizing that VFIO
+>> shows in the configuration space still uses the physical size, and an
+>> ioeventfd is accepted in the hidden half.
+>>
+>> Report the size with get_bar_len(), so that the VFIO PCI core applies
+>> it on these paths too, and remove the driver's own handlers. The
+>> region flags and capabilities of BAR2 then follow the core's normal
+>> BAR handling.
+>>
+>> Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
+>> Suggested-by: Alex Williamson <alex@shazbot.org>
+>> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+>> ---
+>>  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 126 +++---------------
+>>  1 file changed, 20 insertions(+), 106 deletions(-)
+>>
+>> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+>> index c82c59246a3f..dbb500a754c7 100644
+>> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+>> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+>> @@ -1212,7 +1212,7 @@ static int hisi_acc_vf_qm_init(struct hisi_acc_vf_core_device *hisi_acc_vdev)
+>>  		 * But unnecessarily exposing the migration BAR region to the Guest
+>>  		 * has the potential to prevent/corrupt the Guest migration. Hence,
+>>  		 * we restrict access to the migration control space from
+>> -		 * Guest(Please see mmap/ioctl/read/write override functions).
+>> +		 * Guest (please see hisi_acc_get_bar_len()).
+>>  		 *
+>>  		 * Please note that it is OK to expose the entire VF BAR if migration
+>>  		 * is not supported or required as this cannot affect the ACC PF
+>> @@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
+>>  	return !IS_ERR(pf_qm) ? pf_qm : NULL;
+>>  }
+>>  
+>> -static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
+>> -					unsigned int index)
+>> +static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
+>> +					    int bar)
+>>  {
+>>  	struct hisi_acc_vf_core_device *hisi_acc_vdev =
+>> -			hisi_acc_drvdata(vdev->pdev);
+>> +		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
+>> +	resource_size_t len = pci_resource_len(vdev->pdev, bar);
+>>  
+>>  	/*
+>>  	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
+>>  	 * BAR2 region encompasses both functional register space
+>>  	 * and migration control register space.
+>>  	 * only the functional region should be report to Guest.
+>> -	 */
+>> -	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+>> -		return (pci_resource_len(vdev->pdev, index) >> 1);
+>> -	/*
+>> +	 *
+>>  	 * On the new HW device, the migration control register
+>>  	 * has been moved to the PF device BAR2 region.
+>>  	 * The VF device BAR2 is entirely functional register space.
+>>  	 */
+>> -	return pci_resource_len(vdev->pdev, index);
+>> -}
+>> -
+>> -static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
+>> -					size_t count, loff_t *ppos,
+>> -					size_t *new_count)
+>> -{
+>> -	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+>> -	struct vfio_pci_core_device *vdev =
+>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+>> -
+>> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+>> -		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+>> -		resource_size_t end;
+>> -
+>> -		end = hisi_acc_get_resource_len(vdev, index);
+>> -		/* Check if access is for migration control region */
+>> -		if (pos >= end)
+>> -			return -EINVAL;
+>> -
+>> -		*new_count = min(count, (size_t)(end - pos));
+>> -	}
+>> -
+>> -	return 0;
+>> -}
+>> -
+>> -static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
+>> -				  struct vm_area_struct *vma)
+>> -{
+>> -	struct vfio_pci_core_device *vdev =
+>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+>> -	unsigned int index;
+>> -
+>> -	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
+>> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+>> -		u64 req_len, pgoff, req_start;
+>> -		resource_size_t end;
+>> -
+>> -		end = hisi_acc_get_resource_len(vdev, index);
+>> -		req_len = vma->vm_end - vma->vm_start;
+>> -		pgoff = vma->vm_pgoff &
+>> -			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
+>> -		req_start = pgoff << PAGE_SHIFT;
+>> -
+>> -		if (req_start + req_len > end)
+>> -			return -EINVAL;
+>> -	}
+>> -
+>> -	return vfio_pci_core_mmap(core_vdev, vma);
+>> -}
+>> -
+>> -static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
+>> -				       const char __user *buf, size_t count,
+>> -				       loff_t *ppos)
+>> -{
+>> -	size_t new_count = count;
+>> -	int ret;
+>> +	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
+>> +	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+>> +		return len >> 1;
+>>  
+>> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+>> -	if (ret)
+>> -		return ret;
+>> -
+>> -	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
+>> -}
+>> -
+>> -static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
+>> -				      char __user *buf, size_t count,
+>> -				      loff_t *ppos)
+>> -{
+>> -	size_t new_count = count;
+>> -	int ret;
+>> -
+>> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+>> -	if (ret)
+>> -		return ret;
+>> -
+>> -	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
+>> +	return len;
+>>  }
+>>  
+>> -static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
+>> -					  struct vfio_region_info *info,
+>> -					  struct vfio_info_cap *caps)
+>> -{
+>> -	struct vfio_pci_core_device *vdev =
+>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+>> -
+>> -	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
+>> -		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
+>> -
+>> -	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
+>> -
+>> -	info->size = hisi_acc_get_resource_len(vdev, info->index);
+>> -
+>> -	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
+>> -		     VFIO_REGION_INFO_FLAG_MMAP;
+>> -	return 0;
+>> -}
+>> +static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
+>> +	.get_bar_len = hisi_acc_get_bar_len,
+>> +};
+>>  
+>>  static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
+>>  {
+>> @@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
+>>  	.open_device = hisi_acc_vfio_pci_open_device,
+>>  	.close_device = hisi_acc_vfio_pci_close_device,
+>>  	.ioctl = vfio_pci_core_ioctl,
+>> -	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
+>> +	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
+>>  	.device_feature = vfio_pci_core_ioctl_feature,
+>> -	.read = hisi_acc_vfio_pci_read,
+>> -	.write = hisi_acc_vfio_pci_write,
+>> -	.mmap = hisi_acc_vfio_pci_mmap,
+>> +	.read = vfio_pci_core_read,
+>> +	.write = vfio_pci_core_write,
+>> +	.mmap = vfio_pci_core_mmap,
+>>  	.request = vfio_pci_core_request,
+>>  	.match = vfio_pci_core_match,
+>>  	.match_token_uuid = vfio_pci_core_match_token_uuid,
+>> @@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
+>>  		return PTR_ERR(hisi_acc_vdev);
+>>  
+>>  	hisi_acc_vdev->drv_mode = drv_mode;
+>> +	/* Only the migration ops hide the migration control registers */
+>> +	if (ops == &hisi_acc_vfio_pci_migrn_ops)
+>> +		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
+>>  
+>>  	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
+>>  	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
+> 
+> 
+> 
+> .
+> 
