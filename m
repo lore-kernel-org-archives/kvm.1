@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797627607;
-	b=3rq4k7Q4/FqChMrYlaAYPWbvnr7rg7iaVaN4A4F2dm3EDcS0RLrg/Bwqe3XAD0fbwNm8
-	 OgdOZc0zHmPoGs3JeosrUmNsP3SeRxq40FdY4WvKjX0TNFppI1MymW4DrN76tAZAJ8IgG
-	 C2eHkrJpqAIpUxynPQJt01fzEhp9N3YAgrvyUwOD5apz4LnC5zC3WXxVo/dne7WBkmv+e
-	 dU8/ytt6s6IN4hr8vaeRGsvgr02Hr0knvVOqucZ9KkkS5GDqi71U5IPktbTenufh48vS/
-	 juD+sQ6D52mk3sc6LBzk+AR5MzwVip2J5+/rYt2w7CMTVaXPLrJ2+Y328s17+XsEcJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627607;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tf5EW4gLJjFIZwzNrFAe5a/7lPscB7y+BTCMIdfCZ00=;
-	b=kRr5nO2tzFpRzNKLAeJhHjlrYkpe867KQp5vqdLAoAq4U9jc88VjHdtylzIlzkQjYoFc
-	 80nHGXL6viJlGCKiHSYdhmW0SER7Arw4LHfHuSo2UpFrAC74juhW2pzEeQKsgtf2DSEfq
-	 Tu0tIjEgKy1k37HWFBcz3cTPxCg7olgaMTqB07Ul5gWyYXPMRWzTgc+uxq4swSwlQaM7y
-	 ix9QhSdph90boO+zc3r6QLpKuc/bS96HtWTWbDcdVA2gTFSn9QmOg+VHrSVLuewrLY15T
-	 knr9FxvEJfEJcZ1Z++O7ScAQEHcAZfmqcGGIHxPb0C4rqSvwEGxo049OE/jgVTdtIBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AETkpXfW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DBC606A680;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AETkpXfW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797627607;
-	b=art5K7GgCblhQnmCXUMxA+Mc55aNmuC3Qd7djjsVe5Nbtx8D7XYluQ3EYkHqXvjk1Hfu
-	 Wk2Hfe+GBfQU7+jrHkmHjhentZ2oy1Bg+U/lXOSCq5x5kxjhYsCiEymKsRrVHr7kILmu+
-	 OQhssLqmkINt4EDNR3LfelVr6aDD+LVWPtL7DfQPi8tTi4rqScn+41kXjrA/G3PEXhbif
-	 D2+tvEvCRpbky/XdxVWh/URdLO8dxXyAKdXBJkv02BxK0Q7Rbckm7BoXk0BK64RvSC2NM
-	 fA/NprIeOpJCWCtB/KhuRxLEx3BWAR1RpmmaNEZBM/JhOY9gw+RCzDs3XFaS1dG3kGg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797627607;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tf5EW4gLJjFIZwzNrFAe5a/7lPscB7y+BTCMIdfCZ00=;
-	b=wFnRiqkJX5j7Roo37yX9TRIAO5NcHWZH8SFFAt7LAgZkztuQWEtj38Wmu/og4NENgcQ7
-	 eJGL57CoL5RJgoLJGZm6EBoMtDOiobFFi2c/+FLnSL7qQfliX5vG3wSwIOumv4grXCL5I
-	 U57k8YX503N0PnuPdTc/UdqpTFd5zIBSiyGt62oSBre9rihe0C7AmOP0Ge6HhcRj7/40I
-	 Gwg6GMgKm8H82H12aWBp+VPUVl3mFKH9WNh1506ZEhehz2O9KIfOjEVI9xrGbb4H4C5Zy
-	 omUYCZUR+Q90759Qb2tBoZoxX6ObUq9w8HBpu/Sj9lzK5zkClzVGEkfMVtWBxvczuXg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797629533;
+	b=LDzvRLFxofnmqyM1+7NEAJyxWev2/qyxAZqPRm4bNXNWyFMcks5wULw3wZXtpyxp5xkA
+	 xVY9URPbyjnS4a8j9o/hb80EA2FaDm6AWy9Slb3dhnLYgnC39qtTaE0E8QPEdRxSYsQKx
+	 Bb/FJAA8rw8VJGh8y8WJrtTPLhPgJW0BdB/Jr+M9s/w3cvuxuYvrE2S9mHlcn3tqwNApA
+	 STlRFPahJRKQt+LP20J2Fk5SxBGG5byjHpC6lZHta/I/kTJ0xoRRzFB7k324meUneAOCK
+	 EgpBkeNzY8Slhrlibce6MuJKwTRV6pTLXILQAnTpgQ0Tmv4WRg+JOYfq+luva4lsVPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629533;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=oMPZKQr085NZuqmvbr6uf7yz9rfdvKeS8VfaPP+EJnk=;
+	b=mvRJDu6BX1PhMH5ZUm7tnCLAoIbry8YgKK5HyMTqY67X64zwKPS7lJi3op3XLdtzaQtP
+	 C7wbrgL94f9iY5X77N07YAnW7mSBcyfU3CNMcziP6B8w9q5yWKxVgZlxkw0m9QBqS0llp
+	 WZqWYw4YJoXXWpKdCNWEq4O+3k9Qi2X3mIkW5u0NuScRE19IC0ZJTpE7s1H0HHGw53eiY
+	 VluJ/uZ0zomQ5i+TO3gPZVGJyzE6oDi3+XVSzcKT4Jxrb7Gj8gqv5BoYU8YbFNul5xvIm
+	 UuxxIG2lVt/G4XiY2v3DLitCd/zuCbQxYbk9QG9UEd1+0RiG1DtiWh+HT45yJ7HF3pw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D4YnXP4c;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE8441F000D9;
-	Fri, 18 Dec 2026 21:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627607;
-	bh=tf5EW4gLJjFIZwzNrFAe5a/7lPscB7y+BTCMIdfCZ00=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AETkpXfWv8Zunr35alQ6yxGNBUG+OFwhcJBGyHCySb0myXzgJKyHhlSIUBJCtwP1D
-	 QEKgCBygfDGZG+qlc23JGweYflqpoZTjFuJMI54ZiH3OzegoDu+KHbHMePXnx5rP0h
-	 VjQLPQJ3d8pssZDcKaV7Hu6jc0yLSahGCh6xqbfTSbvQqkdXEjjb7BaIjaa8FsWXv4
-	 6j+piu8MB1rXH5z2yQwmjzrPqBoXv998MftHa4OSQ/HddLL2w8+NWXHNwy6LiADbGz
-	 t7tyGqhWtGkL0s206YR6T85XsKe9kFaqZcMEN/Kmg8pnStu1EROnSbM71kiMusAwdh
-	 8ImX8Q6Q/dHrg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 49D8A554E0;
-	Fri, 18 Dec 2026 21:00:06 +0000 (UTC)
-From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Fri, 18 Dec 2026 23:00:05 +0200
-Subject: [PATCH v3 3/3] KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't
- always be filtered
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6272606A32D;
+	Fri, 18 Dec 2026 21:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6272606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D4YnXP4c
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJU8sK2319987;
+	Fri, 18 Dec 2026 21:32:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=oMPZKQr085NZuqmvb
+	r6uf7yz9rfdvKeS8VfaPP+EJnk=; b=D4YnXP4cbgAPFp7qixTi54hpr8C4PVLld
+	X+K7TX7EnNBGK6DI5E5IFPOH82T0rMxBX/VJUnzJb8Eims9SK+OQZnGPtkcu9Gmf
+	sR+KkmWsOVl2iVOXncjwlUFuk8XprBHZTXyfIOFOUbLnLzutruFlsOuNXgrZDxNJ
+	YLyVPMkE889Zt8DylQyZI6QW+W8PN8nbVVcjIxndBt306Wo4KZ3F2Yiq9cPr1i2D
+	G399pH5dXkVA/MMQKqoDO0RFDmWvrD99x6CKOnqym8iAp6N964bzcUGmPPBNr31H
+	UW9t0cm7FWRgzMpmw1x+p+1Cke9FL7yVz0ZcnPhLaljWVEfe+BWHg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6ubesv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 21:32:07 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJYTCY459602;
+	Fri, 18 Dec 2026 21:32:06 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh0797r-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 21:32:06 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BILW6iJ8651718
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 21:32:06 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1338A5805A;
+	Fri, 18 Dec 2026 21:32:06 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D0B0F58051;
+	Fri, 18 Dec 2026 21:32:05 +0000 (GMT)
+Received: from WIN-DU0DFC9G5VV.ibm.com (unknown [9.61.240.249])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 21:32:05 +0000 (GMT)
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+To: bugs@stellman-greene.com
+Cc: eperezma@redhat.com, jasowangio@gmail.com, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, mst@redhat.com, netdev@vger.kernel.org,
+        virtualization@lists.linux.dev,
+        Konstantin Shkolnyy <kshk@linux.ibm.com>
+Subject: Re: [PATCH] vhost: log all IOTLB segments of used-ring writes
+Date: Fri, 18 Dec 2026 15:31:35 -0600
+Message-Id: <20261218213135.67301-1-kshk@linux.ibm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211142519.94248-1-bugs@stellman-greene.com>
+References: <20261211142519.94248-1-bugs@stellman-greene.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -83,67 +94,33 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-kvm-msr-filter-fastpath-v3-3-6ad3cd764325@ahmedabdelfattah.dev>
-References: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
-In-Reply-To: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Cc: Alexander Graf <graf@amazon.com>, kvm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627604; l=1753;
- i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=vrm9XTt1XAfhRbNrdtniHv5uIZQbYMzeD1RcH96CqxM=;
- b=AUnVRI5mUBBUdtSN3AnzJPbrN+SS0+Z7eA4i3sjTKs2Pp/OIoUa0PCm6RB4RoAS+WmPlcwLka
- j4ExX4Hnh27AofQs73JJWyvPQ/2pGTMbLQ35EFr2M5q7atkbNUqKYMx
-X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
- pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
-X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
- auth_id=1438
-X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4NSBTYWx0ZWRfX9O4dzmymgGWH
+ Brd87IvX+DUaEB6IHqRxkivgWrfbsw6btyMcf1d1tjUGFFNRgaO5TiA09hXCfEy5nDDvM9mxRU8
+ YohFPRDoDKtC9VyQPIpLN1BNQS87huqMpdqvKk/yffqREV8baNMoVHq3yPXW67Yu0Sz7E1Mw0fY
+ MsTU/yMTzU8zUrtxQBrvEvBjozuzAeiRFWvJSI0VZEWfGZmjEBKjkS21Nv0VtL63ioeU/HAySwU
+ FGjs4gTWuY55Cz3tdSENxl5cSkMbToxJ7BRAt/JnJrSWCxtk2+eofds+IyYiO8/tqESzNAUAlVM
+ j1Hrq2PVZLC4fPHOQtpDdlU//ib4ESC3uM2ORzj1HDUwYJqX0XBiDXfi8hVZsMo9td63GDmVn48
+ QDICGRegYenGC+dJh6UE9adRx2+QGaRsVZXtiRz+eKQmV7TF4+OpNIoeywPzr83UEDD68nQOOA5
+ IjwL8AnP9ry0w7y3P0g==
+X-Proofpoint-ORIG-GUID: Dyn82s84AWUVobMJihwrzc7vBlB1C0S2
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b25a658 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=_OV2BtxRv48CTC1h8C4A:9
+X-Proofpoint-GUID: JVWuUNxl-28b1igKD-I0M7Fu-6u8HgHi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4NSBTYWx0ZWRfX2JTytWwZe94W
+ AA9QuVvLoweD1NYsxvHWHV7B8BBb1PEXNYSksCaL94gtRb1OMDCcfWtLilQXKZ8dW4gNBJ6UY6C
+ fDHj5V36gJpuwkZ7+NnN8MFamzdTxH8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1011 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180085
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-
-If the local APIC is emulated in-kernel and TSC deadline mode is
-advertised to the guest, KVM handles guest writes to
-MSR_IA32_TSC_DEADLINE in the WRMSR fastpath without consulting the
-userspace MSR filter, so a filter that denies writes to the MSR is
-honored only when the write takes the full WRMSR path, e.g. when it
-comes from L2 or is emulated.
-
-Rather than add a filter lookup to the fastpath, document that filtering
-MSR_IA32_TSC_DEADLINE is unsupported in that configuration, next to the
-existing note for x2APIC MSRs.  The timer is emulated by KVM there, and
-userspace that doesn't want the guest to use it can leave TSC deadline
-mode out of the guest's CPUID.
-
-Suggested-by: Sean Christopherson <seanjc@google.com>
-Link: https://lore.kernel.org/all/ayPosHeWqK0erOzy@seanjc-mac.roam.internal
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
----
- Documentation/virt/kvm/api.rst | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index 03d5e1241196..f454033badda 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -4355,6 +4355,10 @@ an error.
-    x2APIC MSR accesses cannot be filtered (KVM silently ignores filters that
-    cover any x2APIC MSRs).
- 
-+   MSR_IA32_TSC_DEADLINE accesses cannot be filtered if the local APIC is
-+   emulated in-kernel and TSC deadline mode is advertised to the guest (KVM
-+   may or may not honor such filters).
-+
- Note, invoking this ioctl while a vCPU is running is inherently racy.  However,
- KVM does guarantee that vCPUs will see either the previous filter or the new
- filter, e.g. MSRs with identical settings in both the old and new filter will
-
--- 
-2.55.0
-
-
+Reviewed-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
