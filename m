@@ -1,120 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612437;
-	b=0RqFJVT1R5Fo0HnyUEOMjzJqDH3TqX7QVGHPmRq+p/AdxrmCK3ro572Pjga7OO7qX9IR
-	 QQuh0s9KPGtcRYbd/5DINr0VWiXS6ZYNnmdwK0WHgtgKWHZpxnN8cw9Xtd6RQshtKDUq0
-	 nz2bhEDKYrwOqhxXatpedwah720FeNHoVmO9II7/+Cs8g6aj2f9mZ6wLbsA4DUqWxUz6k
-	 lje3vs65h+VzwaeDJ3qv58RYYDavLS/rUAEuzdw6oo8e+Ls8oJitxRroqgz6fYJHObOHH
-	 8sLyqC7ymRJdZWC6puk/97I0mkEIJQGH4ipL6t0Dc0HiQawpEw8LikrlvXx3+xOeOXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612437;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ioc4QuKhLNhDugQUv5k53PFLVW8Nf1WSYKSzZuQJPD8=;
-	b=1ljapH50z34gor029S8Jw1abnsdZyrCRxkqoikIq7Lspsz8qB4hery4ln1RrZ4ksQZFx
-	 nTukt0KbpHNgwJC57ft/C89K8KKUiEnC/DEpoGtPvkNad2fOTe83AD1axLvHLP9ZFQpxH
-	 t5wQ7FrXoNUcZ1AJOxz8Du6TROe2lSAs+cBIb3uVD2KZqcIKr7HbERUEJI/fcEp37M+DB
-	 ZOdqS1vp4lISWBgMWzv7YIHRF2C6xyaE976HbA9zWiSw19fhekLOXHhdma2myhO4SJHYc
-	 8L3hId/92eg5JA9O0XdtufQ71yCF9lK7Njr0arP3MkB/g/2x9MyU0bdaIQbSAM5VMXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gyLA+WKL;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLD5nhxJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C59F606A697
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 16:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C59F606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612482;
+	b=M3lx23eu7stqj5+HEpL7mhhrXnW4aiUDnDPy0p6cNL89T//Ypso6eQJ1qp6RQ4NIVAbG
+	 UyX22aC4Zs12wsz2aa8E5vFvU1VAYC+NfugliOrTMXJCukpQQc8szc5Mchuz8bJdE9q6p
+	 K6TO/P1xa3gYD2X4EZPR1EZCQlAVPPki4Bkx3h0a0FsqkK6nDgph4NNajtBglPKRFo0Z9
+	 mWj92TUVphP+ODmTPzvQ2v7pRO5A1EHkdGpb0but68Hh+SivharuUIR4XAmYbDBvZqFtJ
+	 8GN0jwTf/Ptl6re2/pJnZC6J1pPwR0OfgYa9skJnDUhcV4GcZ4shZ+/MVht/jq//sdw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612482;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3ckJVWcGY+mDVkMsCyiFGPCUANvdSe98BYPWbdAmbas=;
+	b=WOnIQo8doE2yVbZPn1NkkGIqDyDefauy2IAjwlLTiN3Y59hdqXamsYZKY6kFU6Od4M9T
+	 EWHT9+3wW2GzDqY9QfzoIUAL327ebLxB2NbgzaRHXAD77feyei29N+T5zi80qNZHDJ5gB
+	 qQs07BTISU3iQp9/l0aq5huh+gQ5Ry+Nm4yEDRrJ3XunAXKq5NVtN5HdGJUpa/TAWpFOk
+	 RQKW253mAdIiuTv+62TIbBS2/VoEcdjCMAWXWxdR+CC8N254uMQFi0FWKSPpDaBbwLD/m
+	 6GqZFNsPPJ7WVqOKxiBpMN1TwTBxjNXHC6hh/gnN2mPAVpCejWZSUtgUlQs+SHd/NOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uhly3myq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11B3E606A68B
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 16:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B3E606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gyLA+WKL;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dLD5nhxJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797612435;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ioc4QuKhLNhDugQUv5k53PFLVW8Nf1WSYKSzZuQJPD8=;
-	b=gyLA+WKLtjY0m3S4ieaKnbYQwR/REv2v//idOymKh9QMkn2CaiWcbcKxd942vFD69aX9Dx
-	P8VoUw1PxgCeWLw3WfO4p57SC5CCGkKFSCK7sGTf59jyK8c2rgePfq/jrvL5MX3Q1U7hwf
-	amSLvVcK0YzPfuoI4InXWd2lueJFk30=
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com
- [209.85.215.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-342-Lxsi5l9XMPyKlAsO9xY7dg-1; Fri, 18 Dec 2026 16:47:13 +0000
-X-MC-Unique: Lxsi5l9XMPyKlAsO9xY7dg-1
-X-Mimecast-MFC-AGG-ID: Lxsi5l9XMPyKlAsO9xY7dg_1797612432
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so1653514a12.1
-        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 08:47:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612432; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZOinmlMBqZP4Hl6ZkY9T/hCZdurvx3euwK3NkaXMxqE+hzoxNdHKKZ0J6oh2RokhOG
-         4gj4c1o5TVsKMRqmPqQVzbnrdEtdzcsceMyUSqmKp5EO40zYfPCC0fXxuIoiKmVCZt2h
-         Yu+cTl2DkOPIrtaWk45nWc4OD40aHiuJMbHBp0Y+V6+8LnSTY3xKWi08DUiloZClRJU5
-         E3mHWaEv/bksHTarNZ7BHqwFZP9L753mkr99F14frM0AB8YxyHeaKZxIzECbHBG/bXg+
-         F5H9sI8/TBJnEgLA6L225KC5Bgwveg8wwK9G7ey+wEuzxDcnDZ7wy/86RAZ0d08Pz9wG
-         pTew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ioc4QuKhLNhDugQUv5k53PFLVW8Nf1WSYKSzZuQJPD8=;
-        fh=qaYm4b6GKYlZ0T3gtLZ7fjEfCEC8jMv5XzYe6fOhw1Y=;
-        b=cMGealfoYXh7bUno87ykX7Oq1PNu6zzyRIONmP3/q4h+BE3KnkP+Md74y448gibliT
-         BzJ1PmoK9gxveu+QVx1VI+hDyPeGv+WoKsgBPA+S9JwDCX/ShLu/L1HmdP+rD7VI2i7i
-         CXy9HfqvF1iGpi1DeqNQeOxrwmDz/MFihF5ZVL8Hxh5Y7obx4ViolMO7CZJiwwbVe2IQ
-         4YiZnt7nkgY65qxPrCFXFzkpYQ5USZYNoktF9gaMzLLLIkSrvycvHIrxK/A9p9Ya5PED
-         kGzrOw4oXVSIqjHhEkIygl0OzUEBezE/rOwhRl6A/vHvzf76+aec0HN7FRSzUgELiKl2
-         Ec0w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797612432; x=1798217232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ioc4QuKhLNhDugQUv5k53PFLVW8Nf1WSYKSzZuQJPD8=;
-        b=dLD5nhxJB+YFKeefKKnr1OzEfD48ipH847Xloq3jPZEjyB1b8HQ9AE7a2uX5yTPBke
-         0Z9knZ9srA0UJLZlxtC/hSrVIlBL+7SRHoyTpsmchJ+BGGiVddHhAsyGGdrZEB2uJHaz
-         BKZFV/YeBna0Ij6gLqaYNdm8k48daIQtUcYZXQjGJE0Ka9q23GFqcrT78AJV/nSiZNau
-         S9xT2lcSERDV+ADeqT2M5DGzXeShT3Z6VG00r4gYbJgea5EX8mVXa5EREPWdWtbjJDTo
-         Qk5R5jKFSan8FzA18Wmt4+4AStRfzM/sDZINy3jnrtljU9WrGEvbCmyhx7/qFV7HABXk
-         06vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612432; x=1798217232;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ioc4QuKhLNhDugQUv5k53PFLVW8Nf1WSYKSzZuQJPD8=;
-        b=qdsWJ25/atdQczonQaunft1CEpJS0OY02BJNHZMKXjeK0wsgojJoAKfQ38OWWcO6t/
-         R3F79y56ztG2m1D3qMxjNGIa3axQM285h7ROtL8z2HqowIgSvomV3OQPIfBVqsq6iWyJ
-         tQIrPOld4JrJnLr4P46BmIjlMaLoMNwbi1hyDb+qWzNXavT9gm5uqoRqAFTm4XtQ5mt/
-         21g7WgEMB6czXE39/22qhelWpQwVW9GWptOT+Hik8ZIPkixnNqupzXsInSdcGWkWuxZj
-         5thpROag4AMYMsAgJ/3Rnx94TbqWs7qyrMKO3eiZ0SyTge1M0euMA054cTD9zmtlvxx/
-         EE7w==
-X-Gm-Message-State: AB4q+uH73pCLbfSv/Qyj/lKH9/Ri23yjVetcRqyC5gy8Z1DK6146pSbb
-	OOtYxJOz3dcCPK1hkE00LuurReodZI+x2R3WDXObr8lfGgEQI91bD/6aWFnMp8JXioBptUy0vZF
-	PmZ5uRv+D4y/SIxReEJgvUJs9IAfgZe7qwY0/D795Z9BW0AN+7+LFypGL+f+/9/vaapMfsaRa0a
-	nBsyLtF+Cx1j2IukjodOHfrCUIzDyDrSWZYubC
-X-Gm-Gg: AZFdTZfynMusFof2Hoi5L5f6yJ/z52A5jDIO8zNuEFilVuUTxDnocFgdXwf1bQZO0yi
-	UYm5EcsCXOSoJhjmBeTMXxz0UR7TrOdIsXqTx9anfnYD3m+QGIkJqLrF6wPBlYDal1AggSBT34v
-	ovNRbE5fZ4BLWs5muzMddHF4vDXXbr/ghHxbyFvI+YeTFsxnnPky711uTapS2UoXIMpCWx3a1o2
-	uM/4koaDz3LnJssPCAtSOYrRSQxjKKwEEgUwy5EsAC4jX3c9RmS6ZWtLfZCh8z96DCoErF8NOZC
-	AC+k8Cx8IAMbDKOF378qL5Jht1QfvUA=
-X-Received: by 2002:a05:6a20:a103:b0:41e:8b93:7caf with SMTP id adf61e73a8af0-429e89a4c83mr6647389637.51.1797612432052;
-        Fri, 18 Dec 2026 08:47:12 -0800 (PST)
-X-Received: by 2002:a05:6a20:a103:b0:41e:8b93:7caf with SMTP id
- adf61e73a8af0-429e89a4c83mr6647362637.51.1797612431516; Fri, 18 Dec 2026
- 08:47:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uhly3myq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B7BAA1476;
+	Fri, 18 Dec 2026 08:47:56 -0800 (PST)
+Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B0EF63F86F;
+	Fri, 18 Dec 2026 08:47:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797612479; bh=GfnBec1ju9XqZo23q2K4AnvTbxOpEZYos68go4Bdopo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uhly3myqthuFhi+0Qf9LA1KTQm4BfiugNmroIxknD3/iB9+YEnpvWWtxwI7waXwwW
+	 J2oSSVvdD2o4m0M3sJCcMorSmxoIYIUcfsuCUkTR8Yc9H0+7qMzwpHjB5v9XkEpwlH
+	 wvxG+408pMXUSWChURlp40ZiYcQ0/SzHHrA8zS50=
+Message-ID: <a5c09326-d587-4b5a-9be2-bdf03ad3079b@arm.com>
+Date: Fri, 18 Dec 2026 16:47:57 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -124,116 +53,178 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216042525.65520-1-seanjc@google.com> <20261216042525.65520-4-seanjc@google.com>
-In-Reply-To: <20261216042525.65520-4-seanjc@google.com>
-From: Paolo Bonzini <pbonzini@redhat.com>
-Date: Fri, 18 Dec 2026 17:46:59 +0100
-X-Gm-Features: Aa3M54pEdm6usFDkfrYZUrmsl9-c3C8gFslJYjFJeJ2jgZjlVpuM5cdwwDP0_YU
-Message-ID: <CABgObfYiXpx5M=FnN3UNTPyZOuxCWzFuCs6cL8fxgT0mRD0QYg@mail.gmail.com>
-Subject: Re: [GIT PULL] KVM: x86: MMU changes for 7.5
-To: Sean Christopherson <seanjc@google.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
+ <20261218-kvm-vgicv5-fixes-v2-9-99358ca7fa6b@arm.com>
+ <sashiko-outbox-278117@kernel.org>
+Content-Language: en-GB
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+In-Reply-To: <sashiko-outbox-278117@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 5:25=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> Misc bug fixes, including a "fun" one from Yosry where the guest could tr=
-ip the
-> BUG_ON() in shadow_walk_init_using_root(), though thankfully only with TD=
-P=3D0.
->
-> This has a minor conflict with the 'misc' branch due to the "tree"-wide c=
-leanup
-> to use WARN_ON_ONCE() instead of WARN().
->
-> diff --cc arch/x86/kvm/mmu/tdp_mmu.c
-> index 9169d8dbe43c,7ef5191a501e..97c9d3e6a3d0
-> --- arch/x86/kvm/mmu/tdp_mmu.c
-> +++ arch/x86/kvm/mmu/tdp_mmu.c
-> @@@ -43,14 -43,7 +43,7 @@@ void kvm_mmu_uninit_tdp_mmu(struct kvm
->   #ifdef CONFIG_KVM_PROVE_MMU
->         KVM_MMU_WARN_ON(atomic64_read(&kvm->arch.tdp_mmu_pages));
->   #endif
->  -      WARN_ON(!list_empty(&kvm->arch.tdp_mmu_roots));
->  +      WARN_ON_ONCE(!list_empty(&kvm->arch.tdp_mmu_roots));
-> -
-> -       /*
-> -        * Ensure that all the outstanding RCU callbacks to free shadow p=
-ages
-> -        * can run before the VM is torn down.  Putting the last referenc=
-e to
-> -        * zapped roots will create new callbacks.
-> -        */
-> -       rcu_barrier();
->   }
->
->   static void __tdp_mmu_free_sp(struct kvm_mmu_page *sp)
->
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63=
-fb:
->
->   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
->
-> are available in the Git repository at:
->
->   https://github.com/kvm-x86/linux.git tags/kvm-x86-mmu-7.5
->
-> for you to fetch changes up to 8f72243a291dbdb57a6611af8744973b8ecd05fc:
->
->   KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVVPID (2=
-026-12-04 12:48:50 -0800)
+On 18/12/2026 15:57, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
+>    and no-VGIC hosts
+> - [Low] KVM: arm64: missing read ordering in kvm_arch_irqfd_allowed()
+> - [Low] KVM: arm64: data race on no_irqfd_resample in
+>    kvm_vm_ioctl_check_extension()
+> - [Low] KVM: arm64: missing load ordering in kvm_arch_irqfd_allowed()
+> --
+> 
+> commit 4e746b820e056bce49d6fc8f7316c3cecf811725
+> Author: Sascha Bischoff <sascha.bischoff@arm.com>
+> 
+> KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
+> 
+> This commit records no_irqfd_resample on VGICv5 creation, uses it to report
+> KVM_CAP_IRQFD_RESAMPLE per VM, and rejects resampling irqfds in
+> kvm_arch_irqfd_allowed().
+> 
+>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>> index 6db64bf201feb..1c748492a4bbd 100644
+>> --- a/arch/arm64/kvm/arm.c
+>> +++ b/arch/arm64/kvm/arm.c
+>> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>   	case KVM_CAP_IRQCHIP:
+>>   		r = vgic_present;
+>>   		break;
+>> +	case KVM_CAP_IRQFD_RESAMPLE:
+>> +		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
+>> +		break;
+> 
+> [Severity: Medium]
+> Should KVM_CAP_IRQFD_RESAMPLE return 1 on hosts that cannot create a
+> resampling-capable VGIC?
 
-Pulled, thanks.
+This adds in complexity that isn't needed. KVM supports resample on 
+arm64, so until a vgic is created that remains true. After creating a 
+vgic it might be unsupported. Why add this pointless complexity?
 
-Paolo
+> 
+> On a native-only GICv5 host without ARM64_HAS_GICV5_LEGACY, vgic_v5_probe()
+> registers only KVM_DEV_TYPE_ARM_VGIC_V5, and on hosts with !vgic_present no
+> in-kernel VGIC can be created at all.  In both cases, querying
+> KVM_CAP_IRQFD_RESAMPLE on /dev/kvm (where kvm is NULL) or on a VM fd before
+> KVM_CREATE_DEVICE returns 1 even though KVM_IRQFD with
+> KVM_IRQFD_FLAG_RESAMPLE statically fails for every VM.
+> 
+> Gating the capability on host support for a resampling-capable VGIC (such as
+> vgic_present and VGIC_V2 or vgic_host_has_gicv3()) in addition to
+> (!kvm || !kvm->arch.vgic.no_irqfd_resample) would avoid advertising a
+> statically unsupported mode.  Commit "KVM: selftests: Check irqfd resampling
+> capability on VGICv5" also asserts that the /dev/kvm and pre-VGIC VM queries
+> return 1 and would need adjusting for GICv5-only hosts.
+> 
+> [Severity: Low]
+> Can this unlocked read of kvm->arch.vgic.no_irqfd_resample race with
+> kvm_vgic_create()?
+> 
+> kvm_vm_ioctl() handles KVM_CHECK_EXTENSION without holding kvm->lock or
+> kvm->arch.config_lock, while another thread running
+> KVM_CREATE_DEVICE(KVM_DEV_TYPE_ARM_VGIC_V5) writes no_irqfd_resample = true
+> in kvm_vgic_create().  Under CONFIG_KCSAN, these concurrent unmarked accesses
+> trigger a data race report.
+> 
+> Pairing WRITE_ONCE() in kvm_vgic_create() with READ_ONCE() here avoids the
+> data race.
 
-> ----------------------------------------------------------------
-> KVM x86 MMU changes for 7.5
->
->  - Gracefully handle the should-be-impossible (but currently not impossib=
-le)
->    scenario where KVM replaces a shadow-present SPTE with an MMIO SPTE.
->
->  - Synchronize RCU to wait for TDP MMU pages to be fully freed only durin=
-g
->    module unload, so that destroying a VM doesn't need to wait on RCU.
->
->  - Prevent hugepage recovery on non-gmem GFNs (a misbehaving userspace ca=
-n
->    coerce KVM into attempting recovery).
->
->  - Don't try to sync shadow pages from previous roots when when emulating=
- a
->    TLB invalidation of some kind, as KVM assumes that previous roots were
->    created for the current MMU context.
->
-> ----------------------------------------------------------------
-> Ackerley Tng (1):
->       KVM: x86/mmu: Prevent hugepage recovery on non-guest_memfd private =
-GFNs
->
-> Qiliang Yuan (1):
->       KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying c=
-aches
->
-> Sean Christopherson (1):
->       KVM: x86/mmu: WARN and flush TLBs if TDP MMU replaces present SPTE =
-with MMIO SPTE
->
-> Yosry Ahmed (4):
->       KVM: x86/mmu: WARN, don't BUG, when walking a cached root with a PA=
-E MMU
->       KVM: x86/mmu: Drop for_each_shadow_entry_using_root()
->       KVM: x86/mmu: Don't sync cached roots created for a different MMU c=
-ontext
->       KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVVPI=
-D
->
->  arch/x86/kvm/mmu/mmu.c     | 89 ++++++++++++++++++++++++++++++++++------=
-------
->  arch/x86/kvm/mmu/tdp_mmu.c |  8 +----
->  arch/x86/kvm/vmx/nested.c  |  2 --
->  3 files changed, 67 insertions(+), 32 deletions(-)
->
+A previously discussed, this is pointless. If userspace wants to shoot 
+itself in a foot by racing with itself, then so be it.
+
+> 
+> [ ... ]
+> 
+>> @@ -1131,6 +1133,19 @@ bool kvm_arch_intc_initialized(struct kvm *kvm)
+>>   	return vgic_initialized(kvm);
+>>   }
+>>   
+>> +bool kvm_arch_irqfd_allowed(struct kvm *kvm, struct kvm_irqfd *args)
+>> +{
+>> +	/*
+>> +	 * Plain irqfds work with all VGIC models. Resampling needs an
+>> +	 * interrupt deactivation notification, which VGICv5 cannot
+>> +	 * readily provide.
+>> +	 */
+>> +	if (!(args->flags & KVM_IRQFD_FLAG_RESAMPLE))
+>> +		return true;
+>> +
+>> +	return !kvm->arch.vgic.no_irqfd_resample;
+>> +}
+> 
+> [Severity: Low]
+> Does kvm_arch_irqfd_allowed() need read ordering against
+> kvm_arch_intc_initialized()?
+> 
+> kvm_irqfd_assign() calls kvm_arch_intc_initialized() and then
+> kvm_arch_irqfd_allowed() with no locks held and before entering irq_srcu:
+> 
+> CPU0                            CPU1
+> kvm_vgic_create()
+>    no_irqfd_resample = true
+> vgic_init()
+>    dist->initialized = true
+>                                  kvm_irqfd_assign()
+>                                    kvm_arch_intc_initialized()
+>                                      reads initialized == true
+>                                    kvm_arch_irqfd_allowed()
+>                                      reads no_irqfd_resample == false
+>                                      <-- bypasses -EINVAL
+> 
+> On arm64, the conditional branch between reading initialized and reading
+> no_irqfd_resample does not enforce load-load ordering, and LTO can also
+> reorder plain loads.  A racing thread can therefore register a resampling
+> irqfd on a VGICv5 VM whose resamplefd will never be signaled.
+> 
+> Pairing smp_store_release(&dist->initialized, true) in vgic_init() with
+> smp_load_acquire() in vgic_initialized() (along with WRITE_ONCE()/READ_ONCE()
+> on no_irqfd_resample) closes this ordering gap.
+
+As above, this would be the result of userspace racing against things it 
+is doing itself. This would be bad software.
+
+> 
+> [ ... ]
+> 
+>> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+>> index 7050e274b7420..0ae1ed7cd210f 100644
+>> --- a/arch/arm64/kvm/vgic/vgic-init.c
+>> +++ b/arch/arm64/kvm/vgic/vgic-init.c
+>> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+>>   		 * time they will be correct.
+>>   		 */
+>>   		kvm_timer_init_vm(kvm);
+>> +
+>> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
+>> +		kvm->arch.vgic.no_irqfd_resample = true;
+>>   	}
+> 
+> [Severity: Low]
+> Is this plain store to no_irqfd_resample, together with the plain store
+> dist->initialized = true in vgic_init(), properly ordered for lockless
+> KVM_IRQFD callers?
+> 
+> synchronize_srcu_expedited(&kvm->irq_srcu) during VGIC initialization does
+> not order kvm_irqfd_assign() because the irqfd path does not enter irq_srcu
+> until after kvm_arch_intc_initialized() and kvm_arch_irqfd_allowed().  As a
+> result, a concurrent KVM_IRQFD(KVM_IRQFD_FLAG_RESAMPLE) call can observe
+> initialized == true with a stale no_irqfd_resample == false on arm64,
+> allowing a resampling irqfd to attach to a VGICv5 VM, and the unmarked
+> accesses also trigger KCSAN data races.
+> 
+> Publishing dist->initialized with smp_store_release() (similar to
+> dist->ready) paired with smp_load_acquire() on readers, and using
+> WRITE_ONCE()/READ_ONCE() on no_irqfd_resample, would ensure ordering.
+> 
+Again, this isn't really needed IMO.
+
+Thanks,
+Sascha
+
