@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617422;
-	b=AdPz9z11k5jjf+bA/1KXqvDavOxglbnG74iLV7J7wt61QesEUW2zSK+ZATGfw6nDsWb4
-	 M88wb8cHM7k/slhKgZQPW3v5B7WIyRJikCKLP0D0BLAtk02VphkMLzcFJYDjRsmdOP44D
-	 TDiX20qkU0jfEbwzRUiXr571QzdwmdVdRdjrhD8BT9aVJm0SWuVSPrnd1T1qnhNG2dAwR
-	 oDCs6f/yDkGjh00cwwtufeGbPM+cBxV4C+BVcXphf1WCVyY8VXrRd4fSlMW0yvBYSUy3j
-	 wIEFq6EDuqR2xgGkzHu/pChnHZDu8Qc7HZsTMfbm2T1fgt99QmrYico/0zAl0mqHBBQ==
+	t=1797618470;
+	b=TZP2hUhorwzxd7OZQp8WNlCgq0SzLPu8Gg7WdqJaITKz1wTr7gf0/BqSIf9kTr5hfYqP
+	 UfMw5IgunWKk5wzYtbSIBKMRVaUgIUyF2IUqdI4rkQv2n6Jmg4R9bDK16y+8P2Dl1+H2h
+	 pU6KPx2Ar1BAhmLYZLl4ja1tOUkWsBJF6EH7H1z48y7kPdsFOUHjKw877Z3gPqXZbjfES
+	 cO7ZPpasTPpsRMHlIfXp1ag+mvDSIBk0O+vS1eo4/ahEnBqm2qvTdZNU/RigxVxL+EuP+
+	 N/1irQcW9rpnWPvxUPz4s8y5FoAcnosvEH6O7O+kL4i4OsYqgCAgSAFlTtguvQCFaoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
-	b=PVBHtZlW6I6eoJlp0anQNF7MKGt93zShf1UTotzl4XW6umu+OdcAlpzEdx5thWMq8Zs3
-	 dlbBYGBfx49pV+XbKqFDZnfdhCihAePNY41xL3xZpGq5PhhcLLUJt70ZNXoh4F+iawmx9
-	 CjwGla43SBXN0HWaThSRs3QTz/eO9IGENADSb14IhgYV/evfyIvodsYuThrHFpvrWaiLx
-	 eYlNErFA8ZXbktoJ/tHqenpvH1efAuCUW68wJ2wMfIGFwhoJp0SeKZ8S5LxM7PrvN73Zb
-	 a/9CJ6xqJ2LPVrm6NC850e4V1Q4LHeKco+2ZYq7MZrbD/3COpXkugwEd+Iq5nkRcexA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WDdsTxgKJGi23RQf9ZdsKF2ySbCxUufDBkGvEDUd2cE=;
+	b=C5jlbuCIgtYoRRXGrX64yHaTB0aJLeB+1Ri7Ik8sSIYXf4xrykDWGr6ogRqcUXIvXUPi
+	 0C4jntKZsjztn9Zc+ENRw8U4lij+mTZsTuhn48+5BkzQWphQv6YGphfEGAH5XDOXN3+Hj
+	 cw7XFz8LZHJqb35AdIdhi0EJvFYCivOVg1qQ78LcNVWlcJUCd5x0SgPZbMZckn1F2vSTu
+	 4YFoc5Lm4Y8H/1L5TkQQSiR4c0yRlNBqHMLEmV53nqJGOXcyKT3LgGG37sQyj3Qcxrugp
+	 6faYFP6p+gcFwe7EN5IqpOJFZJTM9VosHn1mPykClC+tk0xliZiWWqFTuVLGVFoPjDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="iz/Mkjxm";
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F077606A32D;
-	Fri, 18 Dec 2026 18:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F077606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA67606A331
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 18:27:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA67606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iz/Mkjxm
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso1644703a12.2
+        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 10:27:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797617422; x=1829153422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
-  b=dhSmPpULJcEALRfJ+Iz82vTjwTPr0zrvJIAP253eSTayiTwOrvIhD/sP
-   doIFoNT/b2SrVnp+WIGBwBRRzOwlOcu/wxBesSM70EGeMGoNGLL+7BFe5
-   sb2ml29FfCTh+j6oLe0poQeJiipOw1N91wkuDrZl7VeD6WTGPxMvdAkbo
-   3TOoPijhmUHfos9j/u/MXGXdIZXVNQLx3VSPju/AlIdF6zGcdAZqHDd9E
-   7eI/KnDHvpJ16CquU+JNCHpYcXtAVlT+nJJ6twjbABV718i/ZK5VT8KR3
-   kwAOaalW16IdwmJxvb2J8KuGJkbK7SMZDhbns+U7zrLhrBWwgp5DzVakJ
-   Q==;
-X-CSE-ConnectionGUID: 2RzPaTkSRKK4Q0t5QRXUOg==
-X-CSE-MsgGUID: QZRUxqrQQ32A/QLQiYZ7uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676578"
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="6676578"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:10:21 -0800
-X-CSE-ConnectionGUID: kMxY6hPgQAyrQjietM1kng==
-X-CSE-MsgGUID: 9dVtJhu/TI6A0+NCv9hCCw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="18003176"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 10:10:14 -0800
-Date: Sat, 19 Dec 2026 01:57:02 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"joro@8bytes.org" <joro@8bytes.org>,
-	"will@kernel.org" <will@kernel.org>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-Message-ID: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+        d=google.com; s=20260707; t=1797618469; x=1798223269; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WDdsTxgKJGi23RQf9ZdsKF2ySbCxUufDBkGvEDUd2cE=;
+        b=iz/MkjxmylSfZxDfICFT7166lIUyAuFO4vLf65dGaNZtIx6MPmCPKDO1HtcGUQicaX
+         vhWKHlu6TimpZgfbjuDq4pTMPrYyicsuYh0DetuZ352vhRVM6yL9VRn2CC6esG0eJo1/
+         2ZDm7+lqUme8N6etok/Jem1FgFerQR+TE1Ov2EJCvOVQI++AbJbX/v/aKz3v+gMb2h2k
+         cAxFc/VzXa5AKXpJ6s/6BQWKlRxQHuI96tQ1RSd5QSqOVghxL/NVmNEP74Cy0t4PGIC0
+         r/jOnNmXnLx9xzkEzJtaRdYkqaNQdH71ey//Vz0U+UtKNbfz6huxA4Aawv0wfmSPbxiN
+         et/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618469; x=1798223269;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WDdsTxgKJGi23RQf9ZdsKF2ySbCxUufDBkGvEDUd2cE=;
+        b=G2zkvC5SBeekCBK0StGJqOHCShC/KrMGk8lxtkdBJFNOHvCfTvaMDWO5L2Sgcp7/oL
+         mxx/3btbgI+tVaMRDrcq0aSU9K43sfcV2krf1AzgROmCWnvWRLZECSSWo3tbnKF7V8jz
+         uRID3KaOnodiGta40+FyGhWrWIqCJDdgSZWCvdFsyWkUnNtMLmJa9qFuXk+GUoHfjtGM
+         vKWWFXtCucqmiFABCG1HJ5Bb59HjQ57mOxMJRPlUeD6lX6eoN0wVQE3NhfPBMB1rtt9I
+         g6Hp+SJzxDFI3iImGK7e38U8gydY8V+SFjisVbXLqW19hnIMtYi2A9iGIQ5xI5fHuYM7
+         LrJg==
+X-Forwarded-Encrypted: i=1; AL+hErHE2LM8PcKc51Vu20zuxWh20JzmgaaokAiXYgEsIbcBC0Hd0kDS7ilQ0DXLMX2t1AXby5s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCX8xoDXxtAoqYMqPniTNzOalPqwOoRnfjR5TiHaFE0IsGasWL
+	wRYMmJt2C21CqwIvgAgJFuQ9UUiAZUGKq0PLl9ba5VkZX4lEbAW58U5Lf6dhS15jfSTQ1EtLne4
+	KWz61bPoX5ikRqXcrS6sHp6nHu3rem0+Jrw==
+X-Received: from pgfz19-n2.prod.google.com ([2002:a05:6a02:84d3:20b0:cd8:c321:70])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:8210:b0:3fa:cfec:227d with SMTP id adf61e73a8af0-429e89a81d3mr6197529637.57.1797618469121;
+ Fri, 18 Dec 2026 10:27:49 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:27:48 +0000
+In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,52 +79,47 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+Mime-Version: 1.0
+References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com> <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218182748.2253381-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2 2/3] PCI: Allow quirks to extend the link-up wait after reset
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Brett Creeley <brett.creeley@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Yishai Hadas <yishaih@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, 
+	"Nikhil P. Rao" <nikhil.rao@amd.com>, netdev@vger.kernel.org, kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
-> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
-> > > 
-> > > So struct tdx_iommu_mt_param can be broken up into two registers that point
-> > > at
-> > > different page array lists.
-> > 
-> > Compared to "x pages of 4K", does "x pages of order y" have much use
-> > cases?
-> 
-> It was intended to address this tdx_iommu_mt_param, where the length is encoded
-> the page list elements. Basically it can cover the case of passing larger
-> physically contiguous chunks of variable length.
-> 
-> >  At least the kernel doesn't have helpers of this kind. So I doubt
-> > if we really need to define an ABI like that.
-> > 
-> > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
-> > the starter, can we just use 2 registers, instead of one register pointing
-> > to one container page?  something like:
-> > 
-> > 	rdx:	invalidation queue,		a page of order y
-> > 	r8:	invalidation queue metadata,	a page of order y
-> > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
-> 
-> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
-> might be worth making it flexible. Or at least mark some bits reserved so we
-> could make it flexible in the future.
+Hey Brett,
 
-OK. I think we can extend the HPA_LIST_ENTRY. Define some
-now-reserved0-bits to indicate the page order, so that it is a superset
-of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
+A few things I noticed in patch 2/3:
 
-The IOMMU_MT is already heading this way, but it defines the bits as
-"number pages", not page-order:
+1. Checking `active && !use_lt && pdev->link_up_delay` directly inside
+   pcie_wait_for_link_status() also affects pcie_retrain_link(pdev, false)
+   (for instance via pcie_set_target_speed(..., false) in
+   pcie_failed_link_retrain()), stretching normal retrain timeouts from
+   1s to 20s per call (40-60s across clamp/restore). Keeping this scoped
+   to the post-reset link wait path (pcie_wait_for_link_delay()) avoids
+   that.
 
-	HPA and size of the 1st contiguous buffer page:
-	Bits 0-11: NUM_PAGES
-	Bits 12-N: HPA
+2. In pci_bridge_wait_for_secondary_bus(), the early `if (!delay) return 0;=
+`
+   after pci_bus_max_d3cold_delay() will bypass pcie_wait_for_link_delay()
+   (and link_up_delay) completely if a child device sets d3cold_delay to 0
+   (e.g. via ACPI _DSM). Also, on timeout the pci_info() message still
+   prints `delay` (d3cold_delay) rather than the actual link-up timeout.
 
-Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-could use HPA_LIST_INFO as the argument too.
+3. Since pcie_wait_for_link_status() is already being touched, it doesn't
+   check PCI_POSSIBLE_ERROR(lnksta) =E2=80=94 if the Downstream Port itself
+   reads 0xffff, PCI_EXP_LNKSTA_DLLLA is set and `active && !use_lt`
+   will immediately return 0.
+
+Thanks,
+Priyank
