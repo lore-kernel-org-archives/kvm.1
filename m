@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797605701;
-	b=4dOw0QPThKfyZEzShxNhuCH/atntArK0IUbB1PPtT6Kal4AA8DT4VDctbPT935bLhT9P
-	 NQ2lj6E+NNkG1dpRxwPHxdSARSL2ScQhzR6AQG4BstILw4GQqcHMZZn2jdA+7Z/Gw4ixr
-	 knd2F8krEdBIi9PvPglJj0gvGPMFjuMSsqMbewkFiSVPr6XQjVF5FnoJUwRGiV30LXM+d
-	 FozbNkJ0xJ9fLUZJzOkozxPpnpy9fy4WxhBygK5fwT16XoO18ujX20ZHGaUFeAAqgjfuC
-	 px8V69W/0W9+9rE9k/yjppndz/ofpehVnuUz9dXISi2Nc86Jg2o0HLY6CDVBnYkiUtw==
+	b=zlRueTyAC2u7bkbREG8CNB26gDs9LDYYivDo+AzCt6ES+Ttye3NicJMuGTsy6ZiJt6kJ
+	 aXSkbyKkz9MLXXpAaf8mQkXHtPOTSNuAAgOmOT05jX6fqk9YlvcJcV0Zxg86kEH8FPufz
+	 A+QsRb/PFe9gEJy+SXjxnWVVf6Pq22jBlasgbgBhFszdKmKaqbPF6aGrmbTyZGWgu4ZPS
+	 c6aGSfB67/v8NQEwe7S2HmCImMMaETTbjI+pJOhd1GVRMeQjXsFW5xH0/kAuWDBc4w3+P
+	 MFPUvnFGM4abxmeXky8Tkcb0Npp6Ox6ISj/PV2bgQ/nB0x8IG6CtqL5GncVHQXS/W8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797605701;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
 	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=G0IGDANGwmc2Aito2pTa6vgHPI4JgYYWbWTZR3+zS94=;
-	b=IOcWXbJpA1chGkjRij17xLrFnx2zVojrafF11c5p22V4GNRrl67N3p7wO6m2NTQTSSoI
-	 12tS+9NTRVaIq78pifssbW3fRGOXHY4VExkdZ+A3AyyWQm3sZi1Z03T/n9trBI6HjuvN9
-	 EfEbnei9IdshaNNQ1pcaJr/1MILty3UtFBAKhmWlG4x0a++HEWhrmzCfG32ZJsA2UHKXj
-	 Sy1suym6bt7SawYbrF61A1sYFUodxhqQqwLxRaUQNyaxGRtHgIzU3kVlvnD0qRQW97Teg
-	 8uA6+Twjl1ns+9grBqjVBEmqFYCRU3vjSyDPpITkbP5Fin2qIZA4KonYB9yOnvC/qKQ==
+	bh=e/690bgeIoGdWQRqNX+tRYu4E3wlp/ERRnKW8e7HYLU=;
+	b=auOHzjdoKtAJRjZICRnHaQDD9o6zvtXZuK/MH0fw/EDyticbhF2dlr37jHXUqLMiOPDX
+	 afUE+5IQEUY9vVU5ojIEVUE2vgXwAGH29hKeoNQPeyVyurlH2QF6slS/z7xXwPTWwOo8+
+	 8m/vx2Iv2nTKcsEkaVHWtAaazKnqCnMPB1Xysv5BJ1u6Hrl2d56vFMnhnZ6tiokCYeJHv
+	 UeUgDAv6UPBp5frgdC4dvQ9XvqzdZr6AfijJafMqdkWO2/vZMqOeEsdUvXHvE8oIvHMqy
+	 QQzMAgNbitOb74GGxC4b2tsdVd2eblVkU87MqBlzRYolxoY4rGaNHYRXJr7cm3gL6dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUeYzo9o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFALtgOX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAA8606A338;
-	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F90606A33B;
+	Fri, 18 Dec 2026 14:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUeYzo9o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57C71F000DD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFALtgOX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84691F00AEA;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605700;
-	bh=G0IGDANGwmc2Aito2pTa6vgHPI4JgYYWbWTZR3+zS94=;
+	s=k20260515; t=1797605701;
+	bh=e/690bgeIoGdWQRqNX+tRYu4E3wlp/ERRnKW8e7HYLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HUeYzo9ob+Ghz65Jicae7O6DBeDSTvZnhBlP+LHhKEXpjzy4C4WlkN+fIBEcAKwKo
-	 uVkBUBlNLdRcBnkznt2xK/fMcKtxrpdko5bzNfrI187Ple/6BqtHblEZPdb2J9r+KE
-	 +S8gaW8VcvOO+hAta2+gWJGHJtay0VZ3Vsan6tStJ3w5RPg7er4VUOtIQlPN36L0WJ
-	 HWbhch9CmRMTDEJWo2w6wc+mATpeHSQMw5WbpOu6sPqBEaFasum22L84nn0f32gSqy
-	 VHBKYV2E99Tw0In2Doqmgv2sDOXvo5sfOnjxpeBp0glh4/qJ3OcbXOhWXkm9pshyhI
-	 irYecQZpBj3KA==
+	b=NFALtgOXJikrPBtA3Ukx6syO7IEnz0Dc5uGK5z6/cbZ4WNkJ9KzjhEVJRbLEAJ8F4
+	 lWlmF5SQxstcmVz+vFnzgv2Dbn9judU+79BIpJEDC8DlaxFXBxIx8SwaAkBPpJAunC
+	 or5JJnmxxurPIQaS35iMwdRegm9i0wz/7R+aX9tdhDPyxwyYZSIIzdVHsl0T2qNxMd
+	 h04MzEGwQhzLlXkf/Q9rRFhv18ccN/uFs74RmQ4Tu5r1ecka6TcT0FN6MCglGxBwA9
+	 dR7qm6S/IVcYMJ5hnlIlMAeEFinrlZq9ibi1dK94IU+DSGBa1iujs/n5G6B9Y7zIZm
+	 GVbhlswFIlvwg==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xeZMI-0000000DBAg-39dU;
-	Fri, 18 Dec 2026 14:54:58 +0000
+	id 1xeZMJ-0000000DBAg-0jna;
+	Fri, 18 Dec 2026 14:54:59 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
@@ -59,9 +59,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Sascha Bischoff <sascha.bischoff@arm.com>,
 	Jia He <justin.he@arm.com>
-Subject: [PATCH 4/8] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC request
-Date: Fri, 18 Dec 2026 14:54:50 +0000
-Message-ID: <20261218145455.3631025-5-maz@kernel.org>
+Subject: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
+Date: Fri, 18 Dec 2026 14:54:52 +0000
+Message-ID: <20261218145455.3631025-7-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
@@ -80,106 +80,88 @@ X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-THere is no reason to use two different requests for reloading GICv4
-and GICv5: the two are mutually exclusive on a given system, and it
-makes some sense to have a common infrastructure for simialr needs.
+From: Sascha Bischoff <sascha.bischoff@arm.com>
 
-Kill KVM_REQ_RELOAD_GICv5, rename KVM_REQ_RELOAD_GICv4 to RELOAD_GIC,
-and use that everywhere.
+The common halt loop consumes KVM_REQ_UNBLOCK when a vCPU is blocked.
+The request can also arrive after a vCPU has left the halt loop, or
+while it is running. In those cases arm64 leaves the request pending,
+so each pass through the run loop finds work that it cannot clear.
 
+Consume KVM_REQ_UNBLOCK in the normal arm64 request path as well. The
+halt loop still consumes it when the vCPU is blocked, while a running
+vCPU can now make progress after receiving the request.
+
+This can be further used to guarantee that we wake-up from WFI when
+is it necessary to reload the state after enabling the vgic.
+
+Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/include/asm/kvm_host.h  |  3 +--
- arch/arm64/kvm/arm.c               | 25 +++++++++++++------------
- arch/arm64/kvm/vgic/vgic-irs-v5.c  |  3 +--
- arch/arm64/kvm/vgic/vgic-mmio-v3.c |  2 +-
- 4 files changed, 16 insertions(+), 17 deletions(-)
+ arch/arm64/kvm/arm.c       |  3 +++
+ arch/arm64/kvm/vgic/vgic.c | 23 +++++++++++++++++++++++
+ arch/arm64/kvm/vgic/vgic.h |  1 +
+ 3 files changed, 27 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 9e5a717188679..468cc2427c2f2 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -53,7 +53,7 @@
- #define KVM_REQ_IRQ_PENDING		KVM_ARCH_REQ(1)
- #define KVM_REQ_VCPU_RESET		KVM_ARCH_REQ(2)
- #define KVM_REQ_RECORD_STEAL		KVM_ARCH_REQ(3)
--#define KVM_REQ_RELOAD_GICv4		KVM_ARCH_REQ(4)
-+#define KVM_REQ_RELOAD_GIC		KVM_ARCH_REQ(4)
- #define KVM_REQ_RELOAD_PMU		KVM_ARCH_REQ(5)
- #define KVM_REQ_SUSPEND			KVM_ARCH_REQ(6)
- #define KVM_REQ_RESYNC_PMU_EL0		KVM_ARCH_REQ(7)
-@@ -61,7 +61,6 @@
- #define KVM_REQ_GUEST_HYP_IRQ_PENDING	KVM_ARCH_REQ(9)
- #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
- #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
--#define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
- 
- /* Bit indices for kvm_arch::flags */
- enum {
 diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index b46af9cb35ab4..ad3a22eee2046 100644
+index ad3a22eee2046..b33e9ef0e862a 100644
 --- a/arch/arm64/kvm/arm.c
 +++ b/arch/arm64/kvm/arm.c
-@@ -1283,19 +1283,20 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
- 		if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
- 			kvm_update_stolen_time(vcpu);
+@@ -1264,6 +1264,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 		if (kvm_test_request(KVM_REQ_VM_DEAD, vcpu))
+ 			return -EIO;
  
--		if (kvm_check_request(KVM_REQ_RELOAD_GICv4, vcpu)) {
--			/* The distributor enable bits were changed */
-+		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
-+			/* The distributor/IRS enable bits were changed */
- 			preempt_disable();
--			vgic_v4_put(vcpu);
--			vgic_v4_load(vcpu);
--			preempt_enable();
--		}
--
--		if (kvm_check_request(KVM_REQ_RELOAD_GICv5, vcpu)) {
--			/* The IRS enable bit was changed */
--			preempt_disable();
--			vgic_v5_put(vcpu);
--			vgic_v5_load(vcpu);
-+			switch (vcpu->kvm->arch.vgic.vgic_model) {
-+			case KVM_DEV_TYPE_ARM_VGIC_V3:
-+				vgic_v4_put(vcpu);
-+				vgic_v4_load(vcpu);
-+				break;
-+			case KVM_DEV_TYPE_ARM_VGIC_V5:
-+				vgic_v5_put(vcpu);
-+				vgic_v5_load(vcpu);
-+				break;
-+			default:
-+			}
- 			preempt_enable();
- 		}
++		/* The halt path consumes this when blocked. Clear it otherwise. */
++		kvm_check_request(KVM_REQ_UNBLOCK, vcpu);
++
+ 		if (kvm_check_request(KVM_REQ_SLEEP, vcpu))
+ 			kvm_vcpu_sleep(vcpu);
  
-diff --git a/arch/arm64/kvm/vgic/vgic-irs-v5.c b/arch/arm64/kvm/vgic/vgic-irs-v5.c
-index f73349c02656c..c3ad009db85b2 100644
---- a/arch/arm64/kvm/vgic/vgic-irs-v5.c
-+++ b/arch/arm64/kvm/vgic/vgic-irs-v5.c
-@@ -186,8 +186,7 @@ static void vgic_v5_mmio_write_irs_misc(struct kvm_vcpu *vcpu, gpa_t addr,
+diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+index 39042f0878791..a234bb2fc3f23 100644
+--- a/arch/arm64/kvm/vgic/vgic.c
++++ b/arch/arm64/kvm/vgic/vgic.c
+@@ -1274,6 +1274,29 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
+ 	}
+ }
  
- 			/* Reload other vCPUs on an edge */
- 			if (was_enabled != !!(val & GICV5_IRS_CR0_IRSEN))
--				kvm_make_all_cpus_request(vcpu->kvm,
--							  KVM_REQ_RELOAD_GICv5);
-+				kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_RELOAD_GIC);
- 		}
- 		return;
- 	case GICV5_IRS_CR1:
-diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-index 02292f8e0b431..a3ab7090159fc 100644
---- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-+++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-@@ -154,7 +154,7 @@ static void vgic_mmio_write_v3_misc(struct kvm_vcpu *vcpu,
++void __vgic_reload(struct kvm *kvm)
++{
++	const struct vgic_dist *vgic = &kvm->arch.vgic;
++	unsigned int request = KVM_REQ_RELOAD_GIC;
++
++	/*
++	 * On enable, queue reload without a kick, then broadcast UNBLOCK
++	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
++	 * disable, reload alone is sufficient.
++	 */
++	if (vgic->enabled) {
++		struct kvm_vcpu *vcpu;
++		unsigned long i;
++
++		kvm_for_each_vcpu(i, vcpu, kvm)
++			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
++
++		request = KVM_REQ_UNBLOCK;
++	}
++
++	kvm_make_all_cpus_request(kvm, request);
++}
++
+ int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu)
+ {
+ 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
+diff --git a/arch/arm64/kvm/vgic/vgic.h b/arch/arm64/kvm/vgic/vgic.h
+index 4668c2aaafb63..093a51ea50b25 100644
+--- a/arch/arm64/kvm/vgic/vgic.h
++++ b/arch/arm64/kvm/vgic/vgic.h
+@@ -539,6 +539,7 @@ void vgic_its_debug_destroy(struct kvm_device *dev);
  
- 		if (vgic_supports_direct_sgis(vcpu->kvm) &&
- 		    was_enabled != dist->enabled)
--			kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_RELOAD_GICv4);
-+			kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_RELOAD_GIC);
- 		else if (!was_enabled && dist->enabled)
- 			vgic_kick_vcpus(vcpu->kvm);
+ void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi);
+ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi);
++void __vgic_reload(struct kvm *kvm);
  
+ #define kvm_vgic_load(v)	__vgic_load(v, false);
+ #define kvm_vgic_put(v)		__vgic_put(v, false);
 -- 
 2.47.3
 
