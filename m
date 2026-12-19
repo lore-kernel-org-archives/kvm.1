@@ -1,74 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797681765;
-	b=1MI851CJIk6UbbTZzsLp74ewbpk8MJ5wvwuGo7TrwJ29cxNfgLr6L+dWNxs0Buh39UpM
-	 9ka3JdQ8q0cOJlryusDbuO9ihC/zDbT2XG5qphgRV9w7M+0cnJRNlOv6nevDtpy0cxrVH
-	 KMvL/ioNRR5+GyTESsOvzCUaHZlbybK5XWaPDWE3kToMYuo7aoMIQaw02D8Vwq+qtw6oe
-	 Ixhcd48pofikeO7QR1lp5WhL2BQapeJrrQ7HEjyZLt9jDEKIwtQk/IrkMGL/P6jk7RlXh
-	 o4w7sP6keMocCXtsf1toKnK0g8C10LpESzm7R5bUlws81xsjHZ2K9/fh6bkaDIdVsTg==
+	t=1797683165;
+	b=FFGJt4ArOTzFCFgw97fjpwJ8ydLJaKx8jk5CsNwSb9KLsj47kX5mskeyCRy+WmtsXZRr
+	 gk6xn+bf1l/LPzjbC3RQokKRNgQMZEhZG1EPozlxxoKETU3Q5JJPWIwVCmIof4WT3HQeG
+	 nVlpinon/91g4Ed1ri3waz9kD6iH4LTzLlAoBvY+lEXHmKgHVEP0Q8hjfX/X2+VbJWlZF
+	 KaqtwXj1tKP7VNcUgIQiAN2cEjsToKoelPN36M9bUMRRem5KyrGMw/s+jl/1WdqgGOTqn
+	 sSbhr5oH1rLOXF7Trvtz46+kMB0wTywWc0AEgmg5yTotcThZSyz3WbdRjFtvdzAYg9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797681765;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=kp6WD9CM/mTW8g4XuTE/bJhSP2f00BSgDpLp5nU41oM=;
-	b=IrIm0wA0FT1LL/ZurnxvRyQTI4GUYR91QZzKblQ2aQmWeP6tw6pPdclfeyyZw2QnIgEX
-	 T2fcvBy4OSrkYcg/S8boJ77RXfABekg+RiPjULdYqGBzBseCgaQIA2y77Qm+WhtHf1E9O
-	 0GF1QEImqSnQoCs/MqXmWj1FVCOFM9nGB6kLr9NOdIqAQ2ier/YVN7opx8hZlRgVUafen
-	 UeSUgwbmUe2ElwBl3+JL1+tyGpBteWdnnq3UYd5wto48aEGcWVxpBG8xFL6BH4tXxsUWB
-	 6SiOXqEM00RlsF+irsz4vOpDeidB38r6yqYFyCqjdrMbKaTs3ISiandJnle+vh9BvwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683165;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=HiiCCRMxKMycroU9AIQZOxDCPAHFifwHB5WOF3nffWQ=;
+	b=iOIBfSHWtV6kEyDn9M+Iy4WDCBTzeba+hWoqzFY/A6pFeyaztEbItZ2Wa5eNtEl1dG46
+	 2XXOTINV04hhjqBYlhoPxq0cAbelNKiWIBeJ711mIrRHqNrLnvW5G2OXgCwadiouCmYeV
+	 cyH45KjQWz5vUX6SvAIkemsUEahy1jaW62ZaLMVLpt7yIJrcJW7vu4Q6i43wIkOgImF8w
+	 1VLaC6hMtGv6uamMH3gfD+KN2cLlk3mosBDk0BLAuMonTP6U5y0IwkXk0x+S7UT86O7f4
+	 QOBhjxLthqtY4qiQvsvGdZEnmsmpVCK69+s9RWAmtuyTt1wc1WVVHqCM9j+SIfaKkXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wqn6ld/p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8NmDzct;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F24A606A32F;
-	Sat, 19 Dec 2026 12:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44097606A32F;
+	Sat, 19 Dec 2026 12:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqn6ld/p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68171F000D9;
-	Sat, 19 Dec 2026 12:02:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8NmDzct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3AF31F000D9;
+	Sat, 19 Dec 2026 12:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797681764;
-	bh=kp6WD9CM/mTW8g4XuTE/bJhSP2f00BSgDpLp5nU41oM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wqn6ld/pTh929mnH0MkN3OmnQV1aAZPIGQhCsCNlo9WscBieqpoJGlok+l4Y4jw4m
-	 7Gl8ylmp2IoN1mtaOARXU/lwbhNTAxO00sm925i4H4l1L9d9pCWN8PvgVZdda53vNi
-	 8AVsWa/IZlqPNUEcNe5H+49vRUpgGub4Xgh+kPtbwWuk4iMR14Xh9sYVmp82az/xAK
-	 hq42X4gORTjgPt5cAaEi2yt9+tcaj08mLFUqov2CCzX4V1fVw0A+d2o4uVVFAnHdRL
-	 J2WUUQEp8SQYH1ze6jQzJT1ad9AWw1duWFwxrlWo1d62rgsB38l85gCJL/1E8kh5VJ
-	 ioddFHkwct/BQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xet98-0000000DUts-3F92;
-	Sat, 19 Dec 2026 12:02:42 +0000
-Date: Sat, 19 Dec 2026 12:06:40 +0000
-Message-ID: <87zeu1mq3z.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Oliver Upton <oupton@kernel.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <tabba@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	nd@arm.com
-Subject: Re: [PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)
-In-Reply-To: <20261219040123.4181308-1-justin.he@arm.com>
-References: <20261218145455.3631025-1-maz@kernel.org>
-	<20261219040123.4181308-1-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1797683164;
+	bh=HiiCCRMxKMycroU9AIQZOxDCPAHFifwHB5WOF3nffWQ=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=k8NmDzctbWc9YHNuHBhuyy4SvmuSb5fsnYPGTrEJozOt7lbhYqoVlh5zfAhjmPs4a
+	 EvLhOSt6owKSR+0N+VD7PSS/WLcLR9QXZV4j5ua7/Rh068n3+EpxtdsaIRNu4iEfuC
+	 nW3sIzijsv90Sfs32/IAASuhdp77U2Xz//vmGDAnVJ6OqZokh1fGVho+mHdT/ThM7y
+	 3wCr06u1+Em0R9F2ZLLOv+w/bLrO9vr3Vye5W/RdeUSjSU5/4YQncT2isCCokZF4eX
+	 kRuqg1SN7l3mklUrU/Grb2CnUzYFceULGhTxq6pbXevBj6aT3Ydg9GVW+IFwkPEudB
+	 UetqnJo/+vplQ==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,76 +48,44 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, oupton@kernel.org, sascha.bischoff@arm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, tabba@google.com, seiden@linux.ibm.com, nd@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 13:26:00 +0100
+Message-Id: <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA
+ GPUs
+Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com"
+ <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>,
+ "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "acourbot@nvidia.com"
+ <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>,
+ "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com"
+ <aliceryhl@google.com>, "lyude.paul@maintainer.cc"
+ <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev"
+ <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org"
+ <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org"
+ <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org"
+ <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>
+To: "Arthur Rasmusson" <arthur@vgpu.io>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+In-Reply-To: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
 
-On Sat, 19 Dec 2026 04:01:23 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> Hi Marc,
-> 
-> I gave this series a spin on a GICv4.1 host and the GICv5 FVP with
-> PROVE_LOCKING. The suspend signal issue and the GICv5 WFI hang from the
-> earlier branch are both gone, and the lockdep, timer, and WFI wakeup
-> tests all pass.
-> 
-> Tested-by: Jia He <justin.he@arm.com>
-> 
-> Here is the reworked GICv4.1 WFI selftest.
+On Sat Dec 19, 2026 at 9:27 AM CET, Arthur Rasmusson wrote:
+> I am writing to gather early architectural feedback before preparing a
+> patch series to upstream vgsp, a GPL-2.0 pure-C VFIO mediated device
+> (mdev) host driver (proposed at drivers/vfio/pci/vgsp/) for GSP-capable
+> NVIDIA GPUs (Turing TU10x and newer).
 
-Ah, thanks a lot for that, this looks great. One comment below.
+The Nova driver project provides the designated upstream solution for the
+hardware and features described above.
 
-[...]
-
-> +		/* Enable direct vSGIs with Group 1 disabled */
-> +		ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
-> +		val = (ctlr & ~GICD_CTLR_ENABLE_SS_G1) | GICD_CTLR_nASSGIreq;
-> +		writel(val, GICD_BASE_GVA + GICD_CTLR);
-> +		val = readl(GICD_BASE_GVA + GICD_CTLR);
-> +		GUEST_ASSERT((val & GICD_CTLR_nASSGIreq) &&
-> +			     !(val & GICD_CTLR_ENABLE_SS_G1));
-
-This works today, but will start failing once I fix another collection
-of vgic bugs. The main issue is that the emulated distributor doesn't
-distinguish between the G0 and G1 enable bits at all. Once G1 is
-enabled, G0 is as well, and G0 cannot be enabled on its own. G0 also
-never appears to be enabled (the bit is always 0...).
-
-Since gicv3_dist_init() enables both G0 and G1 (using the G1 and G1A
-bits, which only works by accident), a "fixed" distributor would fail
-to set nASSIreq, as G0 is still enabled (I've seen this test failing
-with my current set of fixes for this issue).
-
-With the following change, this works both in the current and the
-fixed configuration. I'll apply that directly, no need to resend.
+As a general rule, the kernel does not accept duplicate efforts upstream [1=
+].
 
 Thanks,
+Danilo
 
-	M.
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c b/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-index 3b83f75af7abe..c058dab25cd50 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-@@ -56,11 +56,12 @@ static void guest_code(void)
- 
- 		/* Enable direct vSGIs with Group 1 disabled */
- 		ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
--		val = (ctlr & ~GICD_CTLR_ENABLE_SS_G1) | GICD_CTLR_nASSGIreq;
-+		val = ctlr & ~(GICD_CTLR_ENABLE_SS_G1 | GICD_CTLR_ENABLE_SS_G0);
-+		val |= GICD_CTLR_nASSGIreq;
- 		writel(val, GICD_BASE_GVA + GICD_CTLR);
- 		val = readl(GICD_BASE_GVA + GICD_CTLR);
- 		GUEST_ASSERT((val & GICD_CTLR_nASSGIreq) &&
--			     !(val & GICD_CTLR_ENABLE_SS_G1));
-+			     !(val & (GICD_CTLR_ENABLE_SS_G1 | GICD_CTLR_ENABLE_SS_G0)));
- 
- 		WRITE_ONCE(stage, 2);
- 		GUEST_SYNC(SYNC_DIST_DISABLED);
-
--- 
-Jazz isn't dead. It just smells funny.
+[1] https://docs.kernel.org/process/3.Early-stage.html#early-discussion
