@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668218;
-	b=M5GFNDVHl3VOziByMh658HBTSiTuSbVDXllcNQr2/pQx1Ys+THzI+PIpDRluJ8iSurR5
-	 L9119l1bfSBO/Nih/ontdaWDPsGT2Yr/L5kItE6pxv5kl68TLyQFtHCezjKbX2poCREkB
-	 Kr9XptU8I5f/I2kORDbhZ+G81l2ASvIuYRHX1vn4i0TXn5izr/mvy0bzhVEz4271DAETi
-	 NzDAOTYVbUuxc3LNBoVmFpru9/TB6uYM36HTwS4t7MBceKiU8i7DU11j3jjRvcLp10yvL
-	 ABh5J/u95SpZuwdt0+WPdB7dk49FtzCiSvQE+BkU1+4EfSrpzmyY8VK41iYyjYAv37w==
+	t=1797668857;
+	b=elWxkzkD2gCqLN2569HSuWgBjYw4C5mHn/ltz890b6WymNNJId+NvKRxr7AT2fzPCPY6
+	 7qXDzLpsDkhmH3UvkAa/oHR8Zxea1QJYNkSYiYEDA74HDKRq+FHnAs+ONfkWuK6svzxnD
+	 UP/GzvFeU3mWPrSKlf4sgKMU+3taZkLdF0RLrpERMRGIgnwZknnIKaJtrbm3bwpswa2vn
+	 Tikil+ESvwsXjgVInXg5xVuP73lMVbzBY8dkjAFXzoB4erj5rsAr68Epq6LwvyMi8BaxN
+	 60SVfZpbx5fhEQIhJ0kM50PGmbF9bdMyVkCFP1Lj59VILIYXR7jTaXFP/PC2BW2YWyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Osq49hJGD1q9EXwp7auOIkAFtJSkUTQqDhqgTORSg74=;
-	b=M3s3n6pngo9Z0dmJvM8tuX4Z/FYyie3bN4oLucTkmWXyNokEu58qynhphi7Nrsu5pWzh
-	 qL5oKKvDAoUWG8NC5DcJJuNvY98SYyi4ebkeqIUX3XGGNzlin8iX/Kr9vDY6kp04AukZG
-	 UNgglI2nZioSMOzJXuOb2enlM77g0UybxQSGfhRu5P/uW0LsHGE/q6pAhRL28W+lJpRD6
-	 lPNRjJ/NgsKrGnUzG2uknQ0q4zz3jbOSdGFsZikp7+bLTjzJy2rhbhs4O6eZa+xSvFmbI
-	 OFaB30Y3/pmsuH++r5GF75nw1KNsDzl2M42lGtV92OC0NCfDgMBlSDzcnJOYKgmAx0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668857;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
+	b=lBjNQfCL8yDjn8egwW6s4XPN8kOXQemiFI7e9hUYhlpzBWMMqURFYtAF3V6HlW4L0sIa
+	 wferFy5EYoFQgS5Ejl/HLMMJumYq/5d9XVMJkAT9DPsQEAtLoe89Lclp7+ZSVkg+qFh3H
+	 3kMeS3TgApE2ae00KattpJyqzffiknjQgtL44YFlKk7OhwR1NndJZXfEBtr4/bUKQZ38/
+	 PmNuR09mKTWpFC44fQoPzvI1TUzxQbrxK96jlJjn4LtmXaqdbOrr1assgEES8hy/LlbeG
+	 1fcOJ1omtodOwr6oxScIKlfteGghKTkiMOn2Vts5ZQOMe+fxqmwhINhkNaLQ7bw6cOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EI5CcseR;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=vgpu.io;
+	spf=pass smtp.mailfrom=vgpu.io;
+	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFA9606A332
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 08:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FFA9606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2308A606A332
+	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 08:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2308A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EI5CcseR
-Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f0f18feff0so9981415ad.1
-        for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 00:16:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668217; x=1798273017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Osq49hJGD1q9EXwp7auOIkAFtJSkUTQqDhqgTORSg74=;
-        b=EI5CcseRET4AcT02+b+LVjOR79nGsUywr2uZeehrlDquDCJXB56EZTxrOTcVBr5NRt
-         wtMr5I7NkjVdwdR55faBHbfKHRY0crQ0ddnaBMOxucxOWF+jCV6IPsUR4iESEd60SzQh
-         XiGUSErYfimUPrTGrYlbeexB5EIF/OdpEYgwCPmMy2fpt+IOfixhqp1A0tk3bQvstMI1
-         zz5FVJC8gRTngC/leuPWFdZ0KKENTrOJ+zcKJ3saySpn00jgvn1iKziLl2iRZ1nD/DQZ
-         kVMQY6H8O2Yd/YkzIHnGCSwAeUIhdIypsRRsEDqgrXFoUPmYVPsnRwI3j80GrLiigFT1
-         usRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668217; x=1798273017;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Osq49hJGD1q9EXwp7auOIkAFtJSkUTQqDhqgTORSg74=;
-        b=VTMMogfHvUvvc99HcDp1XY7WV9IL39xwwhVzIYmT8lITphvDTa7JPSs0YqSaf9cTux
-         ospi63sygg/0NcLfUmiWWZOwp2uGbKtf1g3/uPveCffDG7QSp46J8QpcXK00z1NTTboz
-         xNQp7FMXcOr3HocUNTBZ3giFV3JbLukaauje9zI/qdiFk6u3J7os3KAar6HvrDgm+oMd
-         YbyExc4gQmAbgZl9VgCRrayJ3CGp/U5JjYaVExRTDoUydP7GRp2XG7oeBy3IFt4HGxND
-         Hsi/v9bi9llZaXpE+q7iywnvpZu8FuFAF+iGCMDR3xL0b9bI96K0gd0mg5ooPXGqlJln
-         v3YQ==
-X-Forwarded-Encrypted: i=1; AL+hErGk0UzFB4wAXotElAsfA1c0Qv6BKmxjRIOihQ/T/YCuEfgOyr2UbhReB7ORNeqV1oEtYEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn+dL0zt+s2FUcj2FWloJf/1wCFyowfcnL4dR0uO7UqC826rB9
-	mFbbgDLz8YwizDaA4QbwHbnuPsMs9JAJWC0Z2WfkHsxcF6JBISpXJfFr
-X-Gm-Gg: AZFdTZf4Bf5KjS6f3v0B6gsmz5gWzZ58xmUEdxJLk4cEreU+87HShI/ltAkIg3IA72T
-	BxY9FjFVnJ4ch92INL0q+89SI+ClhIVvXshS5VjFs7oSCxUSJtaiYBw+BUZS7A1RwlAUvY/sCXe
-	tuyhKa5bBdOWW1rLBhTLQUggBBF9Lvf4iUN69iWY9qCyP2jyIO7YlLoAfDgm3GuGdY2V9vulf25
-	6n0xtvXsNmM15PBxjke3VhPE+urE0ytLN3ligc0YeAzNzFMKX0J5ya078rkYcRpccNCb6v2tLH9
-	y5W531E2mDdsXpFgWZWrIQifCa0AzpFVwEZj2gGeGtgkz2dVyQrxzcl5NKOTavwFH3g0p/hdA98
-	cloZyPnoXUDaX+0nPKOcC4qUl5+S47JokC9gEfzSbReWZI6BZ8sOAt7jbrEwXTWQjT4q5fNOJJx
-	as1YZsGr5+zCNR/mulej7JQVKUOaEdbwPdOjItvSfm1oxEF2jicPvhi0flp4Wb5vXY9xokM8x3N
-	224McRLYHEYmrvnpZQ9DBfQbOcgcRdUERmk8ZGnHlu5ldk5HC3AG1tA0jjLwPq0qchqgavBNE5Y
-	3Zl7l7iA1A34GGvHGILg98PQ5b0YNEWCPlO1gcAyuJwmKaSMPmLXzxoqq4dJydc+lSV0MYIqW5i
-	fJqNp8tjiXuTPnAIrfBhYYtZKPtHeEEtACxLG2YtLIOQ=
-X-Received: by 2002:a17:903:32c2:b0:2f5:335:9ccd with SMTP id d9443c01a7336-2f58cb3bac3mr7980085ad.5.1797668217177;
-        Sat, 19 Dec 2026 00:16:57 -0800 (PST)
-Received: from localhost.localdomain (ec2-18-162-207-142.ap-east-1.compute.amazonaws.com. [18.162.207.142])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52ac57sm6780995ad.71.2026.12.19.00.16.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:16:56 -0800 (PST)
-From: nanx95726@gmail.com
-To: seanjc@google.com,
-	pbonzini@redhat.com
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vkuznets@redhat.com
-Subject: [PATCH v7] KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
-Date: Sat, 19 Dec 2026 16:16:47 +0800
-Message-ID: <20261219081647.35013-1-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-279217@kernel.org>
-References: <sashiko-outbox-279217@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
+	s=protonmail2; t=1797668852; x=1797928052;
+	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Xnj63ucZzQotDp7lYzm0XKIKn8CbIMplHgd/+n7+qG9QR5bMQUX4cOnfCqjJ1jDq7
+	 vqirmaP/rUrYSot6RVo8r6Xr7SjBtsDTch9hlHFe3bRklS2Nr333YpFy4/LJDEG30Z
+	 dWik7C6lwzZHf4Hlwtv0d6x489le6VY8CFllgymlcAsFTkwiGXfcvctwm/F3MweiqR
+	 t56n3Arg6LRu8dWQ++lF3d4CCjpDX896lXWS8Bw7c5sgDktEGpqkXBg9qLQ/BsPOVt
+	 QyG418T9E+QkKeCZoDV0VaKyOodrqpHkZtZwWrf4mxINyiksIptUvmHuJl5j9wlat7
+	 x7mQCIJOPz7Jg==
+Date: Sat, 19 Dec 2026 08:27:29 +0000
+To: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "dakr@kernel.org" <dakr@kernel.org>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>
+From: Arthur Rasmusson <arthur@vgpu.io>
+Cc: "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Message-ID: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+Feedback-ID: 83849675:user:proton
+X-Pm-Message-ID: 479bb146a62227eeb3726bbad76777f45d3ec6a0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,201 +60,204 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b"; charset=utf-8
 
-From: Hang Nan <nanx95726@gmail.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
+Content-Type: multipart/mixed;boundary=---------------------253c876048c89a37bbab3ecd3d36dfcb
 
-Wait for vCPUs in READING_SHADOW_PAGE_TABLES before freeing zapped
-shadow pages when an arch remote TLB flush handles the flush without
-waiting for lockless shadow page table walkers.
+-----------------------253c876048c89a37bbab3ecd3d36dfcb
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
-its page table modifications and wait for all vCPUs that were walking
-shadow page tables locklessly before it frees the zapped shadow pages.
-On x86, kvm_flush_remote_tlbs() skips the KVM_REQ_TLB_FLUSH request and
-its wait whenever kvm_arch_flush_remote_tlbs() returns success, i.e.
-whenever kvm_x86_ops.flush_remote_tlbs() reports that it performed the
-TLB invalidation.
+Hi all,
 
-The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
-L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
-bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
-TLB entries via a hypercall, but it does not synchronize with vCPUs in
-READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
-shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
-sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
-page.  The lockless walker then writes to sp->write_flooding_count in
-the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
-184-byte slab object), i.e. a use-after-free.
+I am writing to gather early architectural feedback before preparing a
+patch series to upstream vgsp, a GPL-2.0 pure-C VFIO mediated device
+(mdev) host driver (proposed at drivers/vfio/pci/vgsp/) for GSP-capable
+NVIDIA GPUs (Turing TU10x and newer).
 
-Add kvm_flush_remote_tlbs_sync() for callers that need the arch remote
-TLB flush path to synchronize with lockless shadow page table walkers.
-When the architecture handles the flush, it waits for vCPUs in
-READING_SHADOW_PAGE_TABLES using the existing per-CPU cpu_kick_mask and
-a single smp_call_function_many() wait; otherwise the existing
-KVM_REQ_TLB_FLUSH wait is used.  Use the new helper only in
-kvm_mmu_commit_zap_page(), so other full flushes and range/per-SPTE
-flushes that do not free shadow pages do not pay this cost; this also
-covers large range flushes that fall back to a full flush, and any
-future arch flush callback.  Do not kick vCPUs in IN_GUEST_MODE: such
-vCPUs can only start a lockless walk after exiting guest mode, and
-smp_store_mb() in walk_shadow_page_lockless_begin() orders the walk
-against page table modifications.
+vgsp allows multiple Linux and Windows KVM guests to share a single
+physical GPU using unmodified stock guest drivers (Linux NVIDIA open/
+proprietary drivers, Windows 10/11 WHQL WDDM drivers, and open-source
+nvdriver) without requiring SR-IOV VFs or proprietary license servers.
 
-Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
----
- arch/x86/kvm/mmu/mmu.c   | 17 ++++------
- include/linux/kvm_host.h |  1 +
- virt/kvm/kvm_main.c      | 72 ++++++++++++++++++++++++++++++++++++++--
- 3 files changed, 77 insertions(+), 13 deletions(-)
+This RFC proposes upstreaming the standalone pure-C driver currently on
+our master branch (v1.0.6), which loads all NVIDIA GSP and Falcon
+firmware through request_firmware() from standard linux-firmware paths.
+Because upstream nova-core is also being developed for GSP-based NVIDIA
+GPUs, we have additionally prototyped a nova-core auxiliary-bus version
+(linked below) and would appreciate maintainer guidance on the preferred
+upstream path before we split the code into a reviewable [PATCH v1]
+series.
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 2571dae..8db2041 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -575,8 +575,8 @@ static void walk_shadow_page_lockless_begin(struct kvm_vcpu *vcpu)
- 		kvm_tdp_mmu_walk_lockless_begin();
- 	} else {
- 		/*
--		 * Prevent page table teardown by making any free-er wait during
--		 * kvm_flush_remote_tlbs() IPI to all active vcpus.
-+		 * Prevent page table teardown by making the free-er wait via
-+		 * kvm_flush_remote_tlbs_sync() for the lockless walk to end.
- 		 */
- 		local_irq_disable();
- 
-@@ -2881,15 +2881,12 @@ static void kvm_mmu_commit_zap_page(struct kvm *kvm,
- 		return;
- 
- 	/*
--	 * We need to make sure everyone sees our modifications to
--	 * the page tables and see changes to vcpu->mode here. The barrier
--	 * in the kvm_flush_remote_tlbs() achieves this. This pairs
--	 * with vcpu_enter_guest and walk_shadow_page_lockless_begin/end.
--	 *
--	 * In addition, kvm_flush_remote_tlbs waits for all vcpus to exit
--	 * guest mode and/or lockless shadow page table walks.
-+	 * Publish page table modifications and wait for vCPUs that were
-+	 * reading shadow page tables locklessly before freeing the pages.
-+	 * kvm_flush_remote_tlbs_sync() waits when it falls back to a request
-+	 * and also waits for lockless walkers after an arch remote TLB flush.
- 	 */
--	kvm_flush_remote_tlbs(kvm);
-+	kvm_flush_remote_tlbs_sync(kvm);
- 
- 	list_for_each_entry_safe(sp, nsp, invalid_list, link) {
- 		WARN_ON_ONCE(!sp->role.invalid || sp->root_count);
-diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-index 0e1cf5c..1168584 100644
---- a/include/linux/kvm_host.h
-+++ b/include/linux/kvm_host.h
-@@ -1621,6 +1621,7 @@ int kvm_vcpu_yield_to(struct kvm_vcpu *target);
- void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool yield_to_kernel_mode);
- 
- void kvm_flush_remote_tlbs(struct kvm *kvm);
-+void kvm_flush_remote_tlbs_sync(struct kvm *kvm);
- void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
- void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
- 				   const struct kvm_memory_slot *memslot);
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 88a131b..4900606 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -317,10 +317,20 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
- 
--void kvm_flush_remote_tlbs(struct kvm *kvm)
-+/* Return %true if the architecture performed the remote TLB flush. */
-+static bool __kvm_flush_remote_tlbs(struct kvm *kvm)
- {
- 	++kvm->stat.generic.remote_tlb_flush_requests;
- 
-+	if (!kvm_arch_flush_remote_tlbs(kvm)) {
-+		++kvm->stat.generic.remote_tlb_flush;
-+		return true;
-+	}
-+	return false;
-+}
-+
-+void kvm_flush_remote_tlbs(struct kvm *kvm)
-+{
- 	/*
- 	 * We want to publish modifications to the page tables before reading
- 	 * mode. Pairs with a memory barrier in arch-specific code.
-@@ -332,12 +342,68 @@ void kvm_flush_remote_tlbs(struct kvm *kvm)
- 	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
- 	 * barrier here.
- 	 */
--	if (!kvm_arch_flush_remote_tlbs(kvm)
--	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-+	if (!__kvm_flush_remote_tlbs(kvm) &&
-+	    kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
- 		++kvm->stat.generic.remote_tlb_flush;
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs);
- 
-+/*
-+ * Wait for vCPUs that are reading shadow page tables locklessly.  A vCPU
-+ * keeps IRQs disabled until the walk ends, so waiting for an IPI on the
-+ * vCPU's current CPU waits for the walk to finish.  vCPUs in IN_GUEST_MODE
-+ * only start a walk after exiting guest mode, and smp_store_mb() in
-+ * walk_shadow_page_lockless_begin() orders the walk against page table
-+ * modifications.
-+ */
-+static void kvm_wait_for_lockless_walkers(struct kvm *kvm)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct cpumask *cpus;
-+	unsigned long i;
-+	bool found = false;
-+	int me;
-+
-+	me = get_cpu();
-+	cpus = this_cpu_cpumask_var_ptr(cpu_kick_mask);
-+
-+	/* Publish page table modifications before reading vcpu->mode. */
-+	smp_mb();
-+
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		int cpu;
-+
-+		if (READ_ONCE(vcpu->mode) != READING_SHADOW_PAGE_TABLES)
-+			continue;
-+
-+		if (!found) {
-+			cpumask_clear(cpus);
-+			found = true;
-+		}
-+
-+		cpu = READ_ONCE(vcpu->cpu);
-+		if (cpu >= 0 && cpu != me && cpu_online(cpu))
-+			__cpumask_set_cpu(cpu, cpus);
-+	}
-+
-+	if (found && !cpumask_empty(cpus))
-+		smp_call_function_many(cpus, ack_kick, NULL, true);
-+
-+	put_cpu();
-+}
-+
-+/*
-+ * Flush remote TLBs and wait for vCPUs that were walking shadow page tables
-+ * locklessly before returning.
-+ */
-+void kvm_flush_remote_tlbs_sync(struct kvm *kvm)
-+{
-+	if (__kvm_flush_remote_tlbs(kvm))
-+		kvm_wait_for_lockless_walkers(kvm);
-+	else if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-+		++kvm->stat.generic.remote_tlb_flush;
-+}
-+
- void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
- {
- 	if (!kvm_arch_flush_remote_tlbs_range(kvm, gfn, nr_pages))
--- 
-2.56.1
+1. Architecture and Isolation Model
+-----------------------------------
+
+Modern NVIDIA GPUs offload Resource Manager (RM) control to an on-die
+RISC-V GPU System Processor (GSP). vgsp separates mediation from
+execution:
+
+=C2=A0 a) Mediated control plane (host):
+=C2=A0 =C2=A0 =C2=A0- Each mdev exposes a virtual PCIe function through VF=
+IO (config
+=C2=A0 =C2=A0 =C2=A0 =C2=A0space, BAR0 shadow, MSI-X via eventfd, demand-p=
+aged BAR1 GMMU,
+=C2=A0 =C2=A0 =C2=A0 =C2=A0and a strict per-mdev VRAM quota).
+=C2=A0 =C2=A0 =C2=A0- Guest GSP boot handshakes and GSP-RM message-queue R=
+PCs are
+=C2=A0 =C2=A0 =C2=A0 =C2=A0terminated on the host. vgsp validates guest-su=
+pplied headers,
+=C2=A0 =C2=A0 =C2=A0 =C2=A0handles, sizes, and page-table apertures before=
+ allocating
+=C2=A0 =C2=A0 =C2=A0 =C2=A0physical GPU resources via its own physical GSP=
+-RM session.
+
+=C2=A0 b) Execution plane (physical silicon):
+=C2=A0 =C2=A0 =C2=A0- Guest channels (GR0, Copy Engine, Compute) and GMMU =
+page tables
+=C2=A0 =C2=A0 =C2=A0 =C2=A0(4-level VER2 on Turing/Ampere; 5-level VER3 wi=
+th 2 MiB huge
+=C2=A0 =C2=A0 =C2=A0 =C2=A0leaves on Blackwell) are mirrored onto disjoint=
+ physical VRAM
+=C2=A0 =C2=A0 =C2=A0 =C2=A0slices and hardware runlist channels.
+=C2=A0 =C2=A0 =C2=A0- Teardown runs a mandatory Copy Engine zero-scrub of =
+released
+=C2=A0 =C2=A0 =C2=A0 =C2=A0VRAM (verified leaked_words=3D0) and GPU fault =
+containment; when
+=C2=A0 =C2=A0 =C2=A0 =C2=A0the last mdev is removed, the physical GPU clea=
+nly rebinds back
+=C2=A0 =C2=A0 =C2=A0 =C2=A0to the host driver without a reboot.
+
+2. Reference Implementations (C Master and Nova-Core Version)
+-------------------------------------------------------------
+
+=C2=A0 - Proposed C driver (master branch, v1.0.6):
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/tree/mast=
+er/kernel
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/blob/mast=
+er/docs/upstream.md
+
+=C2=A0 - Nova-Core 2nd-level auxiliary-bus version (non-fork prototype,
+=C2=A0 =C2=A0 "nova-core.vgsp" over drivers/gpu/nova-core/ + C ABI proposa=
+l):
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/12
+
+=C2=A0 - Stacked optional #![no_std] Rust isolation core prototype
+=C2=A0 =C2=A0 (CONFIG_VFIO_VGSP_RUST for RPC/GMMU/VRAM validation):
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/13
+
+=C2=A0 - Design comparison (standalone C vs. nova-core adoption):
+=C2=A0 =C2=A0 =C2=A0 https://open-iov.org/index.php/Nova-Core_Adoption_Deb=
+ate
+
+3. Current Hardware Testing and Build State (master, v1.0.6)
+------------------------------------------------------------
+
+=C2=A0 - Turing TU104 (x86_64, Linux 6.8):
+=C2=A0 =C2=A0 * 2-VM multi-tenant suite: sysfs VRAM quota enforcement, tea=
+rdown
+=C2=A0 =C2=A0 =C2=A0 GDDR6 zero-scrub (leaked_words=3D0), concurrent compu=
+te fairness,
+=C2=A0 =C2=A0 =C2=A0 noisy-neighbor containment, 0 GPU faults, clean host =
+rebind.
+=C2=A0 =C2=A0 * 3-hour simultaneous 3-OS mixed-API soak (Linux host + Wind=
+ows 10
+=C2=A0 =C2=A0 =C2=A0 WHQL 621.47 running D3D11/D3D12/Vulkan/OpenGL/CUDA + =
+Linux guest
+=C2=A0 =C2=A0 =C2=A0 620.85.02 running CUDA/Vulkan/OpenGL): 2.7M GSP RPCs,=
+ flat VRAM
+=C2=A0 =C2=A0 =C2=A0 and ioremap accounting, 0 GPU faults, 0 unexpected ke=
+rnel warnings.
+=C2=A0 - Blackwell GB10 (2x DGX Spark, aarch64, Linux 7.0, Secure Boot):
+=C2=A0 =C2=A0 * 2-VM multi-tenant isolation (leaked_words=3D0, 0 faults) a=
+nd
+=C2=A0 =C2=A0 =C2=A0 sustained multi-node TP=3D2 inference soaks over RoCE=
+ (0 faults).
+=C2=A0 - Build and firmware hygiene on master:
+=C2=A0 =C2=A0 * All firmware blobs loaded via request_firmware() with
+=C2=A0 =C2=A0 =C2=A0 MODULE_FIRMWARE() declarations (zero embedded firmwar=
+e or registry
+=C2=A0 =C2=A0 =C2=A0 hex arrays).
+=C2=A0 =C2=A0 * W=3D1 clean on x86_64 and aarch64, 0 errors under checkpat=
+ch.pl
+=C2=A0 =C2=A0 =C2=A0 across kernel/, and release builds (CONFIG_VFIO_VGSP_=
+DEBUG=3Dn)
+=C2=A0 =C2=A0 =C2=A0 strip all debugfs and fault-injection hooks.
+
+4. Planned Cleanup Before [PATCH v1]
+------------------------------------
+
+Before posting actual patches against linux-next, we plan to complete
+the remaining readiness items tracked in docs/upstream.md:
+
+=C2=A0 1) Strip all out-of-tree LINUX_VERSION_CODE / mdev_compat shims.
+=C2=A0 2) Run and resolve sparse (C=3D1) endianness and __iomem/__user che=
+cks.
+=C2=A0 3) Decompose the large C compilation units into bisectable patches
+=C2=A0 =C2=A0 =C2=A0(<2,500 lines per patch) for a focused Turing v1 serie=
+s, with
+=C2=A0 =C2=A0 =C2=A0Documentation/driver-api/vfio-vgsp.rst, sysfs ABI docs=
+, and a
+=C2=A0 =C2=A0 =C2=A0MAINTAINERS entry.
+
+5. Questions for Maintainers
+----------------------------
+
+=C2=A0 1) Subsystem placement: Is drivers/vfio/pci/vgsp/ (as a VFIO mdev
+=C2=A0 =C2=A0 =C2=A0parent driver) the right home, or would VFIO/DRM maint=
+ainers
+=C2=A0 =C2=A0 =C2=A0prefer another location?
+
+=C2=A0 2) Standalone C vs. nova-core coordination: We are proposing to
+=C2=A0 =C2=A0 =C2=A0upstream the pure-C driver (master) first so it does n=
+ot block on
+=C2=A0 =C2=A0 =C2=A0upcoming nova-core RM/FIFO/GR/CE APIs and works on non=
+-SR-IOV
+=C2=A0 =C2=A0 =C2=A0consumer GPUs. Would maintainers prefer this standalon=
+e C v1 path,
+=C2=A0 =C2=A0 =C2=A0or would DRM/nova-core maintainers prefer that we targ=
+et the
+=C2=A0 =C2=A0 =C2=A02nd-level nova-core auxiliary-bus model prototyped in =
+PR #12
+=C2=A0 =C2=A0 =C2=A0instead?
+
+=C2=A0 3) Recommended [PATCH v1] scope: Would a Turing-only v1 series
+=C2=A0 =C2=A0 =C2=A0covering core VFIO/mdev lifecycle, GSP-RM mediation, G=
+MMU
+=C2=A0 =C2=A0 =C2=A0mirroring, and execution (leaving Ampere/Blackwell/GB1=
+0, VFIO
+=C2=A0 =C2=A0 =C2=A0migration v2, and host-video acceleration for follow-o=
+n series)
+=C2=A0 =C2=A0 =C2=A0be the right initial review unit?
+
+=C2=A0 4) uAPI / sysfs review: Are there specific VFIO mdev type, VRAM
+=C2=A0 =C2=A0 =C2=A0quota sysfs, or security boundary expectations we shou=
+ld design
+=C2=A0 =C2=A0 =C2=A0into v1 from the start?
+
+Thank you for your time and feedback.
+
+Best regards,
+Arthur Hanson Rasmusson <arthur@vgpu.io>
+-----------------------253c876048c89a37bbab3ecd3d36dfcb--
+
+--------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmsmP+EJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcme81gfpXcLalUSrgcIUUIlq50IVeg7mGsk0+6cn
+Chvk+xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABmSwD/ZLLcgbvjfTrAYvGN
+pscin4mP8E7KegXwTwYp97+ohUEBAIoCz8Aqht19Fs1VePMpTIHVrubweFPZ
+vhX00UZw450C
+=icq9
+-----END PGP SIGNATURE-----
+
+
+--------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b--
 
