@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797722177;
-	b=NFD0Lx5671Gz2ozjBeQvnRzTmiQwkZwZl+OR2MXeoCNVG7zbvyT6BZCfwFXsch4vInls
-	 GntFeBfIiS4CPBfMBaNb6r+MrtKX0CLbl/8dF7nMRey4EbB+BcQf1znX5CpsbkSqQ0Pal
-	 lJzn5yz1TU+rHvOdLznnelrOxmpizs87nI8npZA7GlRiJo9CLawOQEBCAs82NQ4yvit69
-	 lhLwjKCrb7nSauQS3aEEJoCBfZH6qAJ4RRZoUuGMTkxnkd33LXVztu8k+CMeENjjDSVhw
-	 /vaAMYSitQgNGnnAin7eiRaU7O4Te76XbMTrAIr2NlbZPC34G2oKWWBGM2ijDKCkvEQ==
+	b=yFJgxL6lS54sqSmf9gvLC0hQlYA/SJKjzWGeD0QACnOiB8xK1X2T5jwf9d9tNT/3j4DQ
+	 g0w+H8oVp0riXFNPpdXMT1TDtz4eZwCWMa2GuuEeQQHJC9pJpGrShgdWE5YI92wYaRgYQ
+	 qigEvCRpwwYfDCjMDgLElmBqGFxnt/MCHghu/S+tmBe25tp0rb7AKN549oNHcYZcb/LVo
+	 /8PVi3IEwTSGU8OCd4gCcF/SqtfIhyrtIXdNShz8EwiMLwiChv5cxBTjaQNo/q9JPWGVw
+	 gB7YcfO6AVGns0SITkPsowkVS1ZRWPAnSpSFZppmDRquPbYoyWrYZ7Wsrlav3CywUjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797722177;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=lb02+sAz3clrg+tFtxOT4zRjwBioA+7HdS40P4CRDnk=;
-	b=vOAjjRQoMtRmM+mAtbIJPOW0pveXh59ZxgRJnNqDtw43r4otQFqlUynQToKbCfntHwvB
-	 4LNp3g+x6/kkLuM1m0F76E8cXuWdlk/nRriQc6+2GC0Ku1H8bB6yGfPMlVUdHRWSuaI0J
-	 lwT0Iy2gDncK4Bbo3aI2pZ+A2rnCZgisplVA0P+pJXnkBcV2yDZvwx54tqXklBTYDdzhh
-	 Y9orN+tytjoZsOPoxdp991vm9T0JrStqJ1sxYgwQaZBEkoZK3Pq+y5u6TsQOj4Tj5z8FH
-	 7lclhXeGPZ8FFCYXh2WmIOwGwoe43c0wKi+ghoFZfiEO9QOjaXszRy+gGxpPHrBEQvA==
+	bh=9AUf+cR86KufH9sjmoNaxwQw7kN/lKtAHKUd1W1rdgo=;
+	b=FnYHqcSBqB7RciXF0/NCmdXY67UShNkIGImmWnkhpr59c0eyA5Go4Gj46pKV0xqtyjZX
+	 avPTm3JtAC9aUrqR2UVeYyUpyXUBOHBqCEwTRl9prunsJ/5A1VT2DRJrQEsEGGoSi1wOh
+	 pdyTEmvWjBs6ZZ+Ct35c4ukNfAWscnB/HxEv46vmlJdCFVq2JOfp3Vkq7pBtc2e4jCqJ9
+	 5dwPHEhMKu62gHFWkJY/qFpgRTuTG/MlyGhBgim7GhezPkdWStNS9/L26PNvBit6FRjeR
+	 aWkBpuFw9w6ZGNxTgEkpSrS29v6rQehKtoewIV2F3KiKOxFHaF9IskbUUHes/pwusKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cispa.de;
 	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=SAVtDuV6;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=nEQq7rfL;
 	arc=none smtp.remote-ip=134.76.10.21
 Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B258606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A389606A32F;
 	Sat, 19 Dec 2026 23:16:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B258606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A389606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=SAVtDuV6
+	dkim=pass (2048-bit key, unprotected) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=nEQq7rfL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
 	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
 	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=lb02+sAz3clrg+tFtxOT4zRjwBioA+7HdS40P4CRDnk=; b=SAVtDuV6Ys4q/x36HXpK6ao8mE
-	pG3sdxmBI9v3xNpdGI7wGqI4qvsbfkv5MGXl5H8iHXLlAnpgXDF/SpIU2pfg+a9F+GXV8esxeuACL
-	sUZmsfXbNSOconzh5MoAASRT/sfifTMECesF09GVERb5IEg6UaMwjhww3BqkuUVVOFciO9J7olXdP
-	7WAGz8BtYxlJxamb2iY1koN85oUxRomhAiNvLg5G4UiBYosu2G56iHUmcXOEEzoe9a/7EBmBKPUBX
-	IVSUDcK6cBsyvFl9vieLtUEUFvz7x0F4XJQ8xHPyiyIBzT1R1CJGJC1f7mCqG07SWCN2boSECfTKT
-	pfWwkcRw==;
-Received: from mailer.gwdg.de ([134.76.10.26]:33092)
+	bh=9AUf+cR86KufH9sjmoNaxwQw7kN/lKtAHKUd1W1rdgo=; b=nEQq7rfL7oIs+p6YwuM6ziDU+i
+	rWB78OqhvqtAbSfXqmqM/0juYDp2PGx1+sEFW80sc3E4o5coI/PforvuWuplP49xzwdHTZ0MtrQtt
+	VT5w7ngbILKzBE6KuUVt0UMd3sMusgeZNLK6K24L3GRP3rvE9IITje8uaJR/t2tX+WbjEF75gPdY3
+	1IPu2A7j+CBZQ3vm+B505neYlZl/CcAALjnzjyKzxqDMrVq1gZOLEvK5BK74aSEWmegkq/2t3RSs6
+	orfNTijeBKNyHaJ13GBDAauSaUGi6e0pkm/KvEKmPX945xbUbav21/+Ksrt/AetMrQrqGYy5AEwk2
+	y1B0HDAQ==;
+Received: from mailer.gwdg.de ([134.76.10.26]:32879)
 	by mailer.gwdg.de with esmtp (GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xf3eu-007cz5-06;
+	id 1xf3eu-007cz3-00;
 	Sun, 20 Dec 2026 00:16:12 +0100
 Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
 	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
 	(GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xf3et-00000000MB0-490L;
+	id 1xf3et-00000000MB0-42iB;
 	Sun, 20 Dec 2026 00:16:11 +0100
 Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
  (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Sun, 20 Dec
- 2026 00:16:06 +0100
+ 2026 00:16:05 +0100
 From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 To: <seanjc@google.com>, <pbonzini@redhat.com>
 CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
@@ -68,9 +68,9 @@ CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
 	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
 	<linux-kselftest@vger.kernel.org>, <amirmohammad.eftekhar@cispa.de>,
 	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH v2 2/2] KVM: selftests: Test nested VM-Entry checks on the HLT activity state
-Date: Sun, 20 Dec 2026 00:15:54 +0100
-Message-ID: <20261219231554.307810-3-amirmohammad.eftekhar@cispa.de>
+Subject: [PATCH v2 1/2] KVM: nVMX: Check SS.DPL and the injected event on nested VM-Entry into HLT
+Date: Sun, 20 Dec 2026 00:15:53 +0100
+Message-ID: <20261219231554.307810-2-amirmohammad.eftekhar@cispa.de>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261219231554.307810-1-amirmohammad.eftekhar@cispa.de>
 References: <20261219231554.307810-1-amirmohammad.eftekhar@cispa.de>
@@ -90,253 +90,102 @@ X-ClientProxiedBy: MBX19-GWD-04.um.gwdg.de (10.108.142.57) To
 X-Virus-Scanned: (clean) by clamav
 X-Spam-Level: -
 
-Have L1 enter L2 in HLT twice, once with SS.DPL=3 and once with an
-injected #UD.  Both entries must fail with invalid guest state.  As a
-control, entering HLT with an injected NMI must deliver the NMI to L2.
+The SDM's checks on guest non-register state include two for the HLT
+activity state that KVM doesn't do:
 
-Also check that the checks don't break restoring nested state: L1
-injects #UD into an active L2 whose #UD handler executes STI; HLT, and
-the halted vCPU must survive KVM_GET_NESTED_STATE/KVM_SET_NESTED_STATE
-into a new VM.
+  "The activity-state field must not indicate the HLT state if the DPL
+   (bits 6:5) in the access-rights field for SS is not 0."
+
+  With a valid VM-entry interruption-information field, "HLT. The only
+  events allowed are ... external interrupt or non-maskable interrupt
+  (NMI) ... hardware exception and vector 1 (debug exception) or vector
+  18 (machine-check exception) ... other event and vector 0 (pending MTF
+  VM exit)."
+
+KVM accepts both.  With SS.DPL=3, L2 ends up in HLT at CPL3.  With e.g.
+an injected #UD, KVM skips the halt because an event is being injected,
+and delivers the #UD to an active L2.  Hardware fails both entries with
+"VM-entry failure due to invalid guest state".
+
+Do the checks only when a nested run is pending.  When userspace
+restores a vCPU that already went through the VM-Entry, vmcs12 holds the
+activity state the vCPU reached afterwards, while the valid bit of
+vm_entry_intr_info_field is only cleared on VM-Exit.  E.g. if L1 injects
+an exception into an active L2 that then executes HLT, which L1 doesn't
+intercept, KVM_GET_NESTED_STATE reports HLT together with the delivered
+exception, and rejecting that would break migration.  The EFER checks in
+nested_vmx_check_guest_state() are skipped in that case for the same
+reason.
+
+These go along with the checks added by "KVM: nVMX: Reject nested
+VM-entry in a non-active state blocked by STI/MOV-SS" and "KVM: nVMX:
+Reject nested VM-entry in wait-for-SIPI with a pending event injection".
 
 Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../kvm/x86/vmx_nested_hlt_entry_test.c       | 213 ++++++++++++++++++
- 2 files changed, 214 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c
+ arch/x86/kvm/vmx/nested.c | 35 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 68da5c6cdc43..ff91a5c684c9 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -147,6 +147,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_apicv_updates_test
- TEST_GEN_PROGS_x86 += x86/vmx_exception_with_invalid_guest_state
- TEST_GEN_PROGS_x86 += x86/vmx_msrs_test
- TEST_GEN_PROGS_x86 += x86/vmx_invalid_nested_guest_state
-+TEST_GEN_PROGS_x86 += x86/vmx_nested_hlt_entry_test
- TEST_GEN_PROGS_x86 += x86/vmx_nested_la57_state_test
- TEST_GEN_PROGS_x86 += x86/apic_bus_clock_test
- TEST_GEN_PROGS_x86 += x86/apic_id_routing_test
-diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c b/tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c
-new file mode 100644
-index 000000000000..cfc71167a3f9
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c
-@@ -0,0 +1,213 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Nested VM-Entry checks on the HLT activity state (SDM Vol. 3C, "Checks on
-+ * Guest Non-Register State"):
-+ *
-+ *  - "The activity-state field must not indicate the HLT state if the DPL
-+ *    (bits 6:5) in the access-rights field for SS is not 0."
-+ *  - With a valid VM-entry interruption-information field, the only events
-+ *    allowed in HLT are external interrupts, NMIs, #DB, #MC and the pending
-+ *    MTF VM-Exit (other event, vector 0).
-+ *
-+ * The first two cases enter L2 in HLT with one violation each and expect
-+ * "VM-entry failure due to invalid guest state".  The NMI case enters HLT with
-+ * an injected NMI, which must be delivered to L2.  The restore case checks that
-+ * the checks apply only to the VM-Entry itself: L1 injects #UD into an active
-+ * L2 whose #UD handler then executes HLT, which L1 doesn't intercept.  vmcs12
-+ * then holds the HLT activity state next to the already delivered #UD, and
-+ * KVM_SET_NESTED_STATE must still accept what KVM_GET_NESTED_STATE returned.
-+ */
-+#include <signal.h>
-+#include <sys/time.h>
-+
-+#include "test_util.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "vmx.h"
-+
-+#define GUEST_ACTIVITY_HLT		1
-+
-+#define INTR_INFO_VALID_MASK		BIT(31)
-+#define INTR_TYPE_NMI_INTR		(2u << 8)
-+#define INTR_TYPE_HARD_EXCEPTION	(3u << 8)
-+
-+enum test_case { TEST_SS_DPL3, TEST_UD, TEST_NMI, TEST_RESTORE, NR_TESTS };
-+
-+static const char * const test_name[] = {
-+	"HLT with SS.DPL=3", "HLT with an injected #UD", "HLT with an injected NMI",
-+	"restore of a halted L2 after an injected #UD",
-+};
-+
-+static int l2_test;
-+
-+static void l2_guest_code(void)
-+{
-+	GUEST_FAIL("L2 ran its code instead of taking the injected event");
-+}
-+
-+static void l2_nmi_handler(struct ex_regs *regs)
-+{
-+	vmcall();
-+}
-+
-+static void l2_ud_handler(struct ex_regs *regs)
-+{
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index ff677ff64108..2f66dc8484e4 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -3253,7 +3253,8 @@ static int nested_vmx_check_vmcs_link_ptr(struct kvm_vcpu *vcpu,
+ /*
+  * Checks related to Guest Non-register State
+  */
+-static int nested_check_guest_non_reg_state(struct vmcs12 *vmcs12)
++static int nested_check_guest_non_reg_state(struct kvm_vcpu *vcpu,
++					    struct vmcs12 *vmcs12)
+ {
+ 	if (CC(vmcs12->guest_activity_state != GUEST_ACTIVITY_ACTIVE &&
+ 	       vmcs12->guest_activity_state != GUEST_ACTIVITY_HLT &&
+@@ -3269,6 +3270,36 @@ static int nested_check_guest_non_reg_state(struct vmcs12 *vmcs12)
+ 	    CC(vmcs12->vm_entry_intr_info_field & INTR_INFO_VALID_MASK))
+ 		return -EINVAL;
+ 
 +	/*
-+	 * In the restore case, halt in L2 (in the STI shadow); L1 doesn't
-+	 * intercept HLT.
++	 * The HLT checks are on the state loaded by VM-Entry.  Skip them when
++	 * restoring a vCPU that already completed the VM-Entry: vmcs12 then
++	 * holds the activity state the vCPU reached later, e.g. HLT executed by
++	 * L2 and handled by L0, next to the already delivered event, as the
++	 * valid bit in vm_entry_intr_info_field is cleared only on VM-Exit.
 +	 */
-+	if (READ_ONCE(l2_test) == TEST_RESTORE)
-+		asm volatile("sti; hlt");
-+	vmcall();
-+}
++	if (vcpu->arch.nested_run_pending &&
++	    vmcs12->guest_activity_state == GUEST_ACTIVITY_HLT) {
++		u32 intr_info = vmcs12->vm_entry_intr_info_field;
++		u32 type = intr_info & INTR_INFO_INTR_TYPE_MASK;
++		u8 vector = intr_info & INTR_INFO_VECTOR_MASK;
 +
-+static void l1_guest_code(struct vmx_pages *vmx_pages, u64 test)
-+{
-+	prepare_for_vmx_operation(vmx_pages);
-+	load_vmcs(vmx_pages);
-+	prepare_vmcs(vmx_pages, l2_guest_code);
-+	GUEST_ASSERT(!(vmread(CPU_BASED_VM_EXEC_CONTROL) & CPU_BASED_HLT_EXITING));
++		/* HLT requires CPL0, i.e. SS.DPL must be 0. */
++		if (CC(VMX_AR_DPL(vmcs12->guest_ss_ar_bytes)))
++			return -EINVAL;
 +
-+	WRITE_ONCE(l2_test, test);
-+	if (test != TEST_RESTORE)
-+		vmwrite(GUEST_ACTIVITY_STATE, GUEST_ACTIVITY_HLT);
-+
-+	switch (test) {
-+	case TEST_SS_DPL3:
-+		/* A consistent CPL3 L2: CS and SS at DPL/RPL 3. */
-+		vmwrite(GUEST_SS_AR_BYTES, vmread(GUEST_SS_AR_BYTES) | (3 << 5));
-+		vmwrite(GUEST_CS_AR_BYTES, vmread(GUEST_CS_AR_BYTES) | (3 << 5));
-+		vmwrite(GUEST_SS_SELECTOR, vmread(GUEST_SS_SELECTOR) | 3);
-+		vmwrite(GUEST_CS_SELECTOR, vmread(GUEST_CS_SELECTOR) | 3);
-+		break;
-+	case TEST_UD:
-+	case TEST_RESTORE:
-+		vmwrite(VM_ENTRY_INTR_INFO_FIELD,
-+			INTR_INFO_VALID_MASK | INTR_TYPE_HARD_EXCEPTION | UD_VECTOR);
-+		break;
-+	case TEST_NMI:
-+		vmwrite(VM_ENTRY_INTR_INFO_FIELD,
-+			INTR_INFO_VALID_MASK | INTR_TYPE_NMI_INTR | NMI_VECTOR);
-+		break;
++		/*
++		 * The only events that can be injected into HLT are external
++		 * interrupts, NMIs, #DB, #MC and the pending MTF VM-Exit.
++		 */
++		if (CC((intr_info & INTR_INFO_VALID_MASK) &&
++		       type != INTR_TYPE_EXT_INTR &&
++		       type != INTR_TYPE_NMI_INTR &&
++		       !(type == INTR_TYPE_HARD_EXCEPTION &&
++			 (vector == DB_VECTOR || vector == MC_VECTOR)) &&
++		       !(type == INTR_TYPE_OTHER_EVENT && vector == 0)))
++			return -EINVAL;
 +	}
 +
-+	vmlaunch();
-+	GUEST_SYNC(vmread(VM_EXIT_REASON));
-+	GUEST_DONE();
-+}
-+
-+static void sigalrm_handler(int sig)
-+{
-+}
-+
-+/*
-+ * Run the vCPU until it exits to userspace or has been blocked for about two
-+ * seconds, i.e. is halted.  A repeating timer makes KVM_RUN return, so that a
-+ * signal delivered before KVM_RUN is entered can't leave the test hanging.
-+ * Returns true if the vCPU exited to userspace.
-+ */
-+static bool run_until_exit_or_halted(struct kvm_vcpu *vcpu)
-+{
-+	struct itimerval timer = {
-+		.it_interval = { .tv_usec = 100 * 1000 },
-+		.it_value = { .tv_usec = 100 * 1000 },
-+	};
-+	struct sigaction sa = { .sa_handler = sigalrm_handler };
-+	struct kvm_mp_state mp_state;
-+	int i, r;
-+
-+	sigaction(SIGALRM, &sa, NULL);
-+	setitimer(ITIMER_REAL, &timer, NULL);
-+	for (i = 0; i < 20; i++) {
-+		r = __vcpu_run(vcpu);
-+		if (!r || errno != EINTR)
-+			break;
-+	}
-+	setitimer(ITIMER_REAL, &(struct itimerval){}, NULL);
-+	TEST_ASSERT(!r || errno == EINTR, "KVM_RUN failed, errno = %d", errno);
-+	if (!r)
-+		return true;
-+
-+	vcpu_mp_state_get(vcpu, &mp_state);
-+	TEST_ASSERT_EQ(mp_state.mp_state, KVM_MP_STATE_HALTED);
-+	return false;
-+}
-+
-+static u64 get_l1_exit_reason(struct kvm_vcpu *vcpu)
-+{
-+	struct ucall uc;
-+
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_SYNC:
-+		return uc.args[1];
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
-+	}
-+	return 0;
-+}
-+
-+static void test_hlt_entry(enum test_case test)
-+{
-+	struct kvm_x86_state *state;
-+	struct kvm_vcpu *vcpu;
-+	gva_t vmx_pages_gva;
-+	struct kvm_vm *vm;
-+	u64 reason;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, l1_guest_code);
-+	vm_install_exception_handler(vm, NMI_VECTOR, l2_nmi_handler);
-+	vm_install_exception_handler(vm, UD_VECTOR, l2_ud_handler);
-+	vcpu_alloc_vmx(vm, &vmx_pages_gva);
-+	vcpu_args_set(vcpu, 2, vmx_pages_gva, (u64)test);
-+
-+	switch (test) {
-+	case TEST_SS_DPL3:
-+	case TEST_UD:
-+		TEST_ASSERT(run_until_exit_or_halted(vcpu),
-+			    "%s: KVM accepted the entry and halted L2", test_name[test]);
-+		reason = get_l1_exit_reason(vcpu);
-+		TEST_ASSERT(reason == (EXIT_REASON_FAILED_VMENTRY | EXIT_REASON_INVALID_STATE),
-+			    "%s: KVM accepted the entry, exit reason 0x%lx",
-+			    test_name[test], (unsigned long)reason);
-+		break;
-+	case TEST_NMI:
-+		TEST_ASSERT(run_until_exit_or_halted(vcpu),
-+			    "%s: L2 stayed halted, the NMI wasn't delivered", test_name[test]);
-+		TEST_ASSERT_EQ(get_l1_exit_reason(vcpu), EXIT_REASON_VMCALL);
-+		break;
-+	case TEST_RESTORE:
-+		if (run_until_exit_or_halted(vcpu))
-+			TEST_FAIL("%s: L2 didn't halt, exit reason 0x%lx",
-+				  test_name[test], (unsigned long)get_l1_exit_reason(vcpu));
-+		state = vcpu_save_state(vcpu);
-+		TEST_ASSERT(state->nested.flags & KVM_STATE_NESTED_GUEST_MODE, "vCPU not in L2");
-+		kvm_vm_release(vm);
-+		vcpu = vm_recreate_with_one_vcpu(vm);
-+		vcpu_load_state(vcpu, state);
-+		kvm_x86_state_cleanup(state);
-+		break;
-+	default:
-+		TEST_FAIL("Unknown test %d", test);
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	int i;
-+
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_NESTED_STATE));
-+
-+	ksft_print_header();
-+	ksft_set_plan(NR_TESTS);
-+	for (i = 0; i < NR_TESTS; i++) {
-+		test_hlt_entry(i);
-+		ksft_test_result_pass("%s\n", test_name[i]);
-+	}
-+	ksft_finished();
-+}
+ 	return 0;
+ }
+ 
+@@ -3368,7 +3399,7 @@ static int nested_vmx_check_guest_state(struct kvm_vcpu *vcpu,
+ 			return -EINVAL;
+ 	}
+ 
+-	if (nested_check_guest_non_reg_state(vmcs12))
++	if (nested_check_guest_non_reg_state(vcpu, vmcs12))
+ 		return -EINVAL;
+ 
+ 	return 0;
 -- 
 2.34.1
 
