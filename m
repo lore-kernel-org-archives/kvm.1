@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715518;
-	b=cYUZppwHY+rQxI6x0C0mjjE8u56a7tchAbCRFmW2S0JQ7kgqEIT1S8do7ugEt2R0l0+w
-	 s83CWRC//aclgp3upmJiXlsBlCz84pDQYt6sA+Jx1Q8PfnwfgPKGnY5XluNN4953Iv8lg
-	 1sEjgQQKUsKKRpQMhh2ptd+p99PgXtaWrAoi7HJ0wad3HVKxz5/F6WZ+dER7fz2gXvrOX
-	 AvVcvWfKDNLKtnA7lMD34SJU7Nuq1RS2Xel0M/7w9ezRSjx1SxDqAzo5PCtpQGS2iowOm
-	 FRMdM6rkKDqtCB747/hZb4mlVvHEM7jaqjOKCK2VSCp0hBmWBebz7NzFwcvtpb6lQ7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715518;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797717794;
+	b=KH78lMDb33OR3EC8vNFDR17VkJn4v95yWH9b2Pc6DJLZSiT7fBGCFZoNm5NKw6qjUYYu
+	 FSCisOD7eb4rz2wJaqf9q9UcivLX42SS9JvXRze6zUwDKoppWsPrmTUhOhuvsh48LoLXm
+	 Mkq9PTOVdUHgfdvIRj4x8Q2UElksYuoSH2yu7TIy2oBTMSzIJAN7BaoRX73ZPlRaqYXCK
+	 UDRzodETQyBB8dGeydLe7DjBwzXTx7aEaGArk0rXOXXxKz0DXEXrJv2fkPUgdfkEZmNv0
+	 7TgN0/y5DN4fTxKEKj8uQfNJjUM7m36n8q8eVw/INS08DofvM1yU5M4QazhxwRbdkkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797717794;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=1pdrj2d+Vag4aV7KPCn3y79gZ4HCbfNvg2vP9FcnMeI=;
-	b=Ha9NPn3eAi54JuW1t7IddrbpG1nKsyj8G4PWJ1RJK4/Y4FtZWAA8punDfPV/wvqJOAE1
-	 dMfd74fW009tHWvVsOW7/4dgW+Ier6slGFIdYOLTks+afyfT+0c9bAqksLeKrPTV+6cD0
-	 IHi9Ay2rbi8XYs/w7r3pEWR5RU2yGB4GGGzXrC/JAhQiaUazKKn7YStUKtHmmZxB4tFBI
-	 m00m9HXFnNtNGiU3BlTofA4kLxaDURyH+wUDU7KRMV+fBsQ778R3XZeC9/crpJoyZ4Bjz
-	 hvOllHiXE3R9oLs6T9GlNTD9EkUKROgMvQLNPvKjssQJk2z2KnvPK52qVxCm/FCpKvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cuNUS7XD;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=I75yMuTBRqZBHGTHPKNHnMCloDQF6BUceYH+rHb3HHM=;
+	b=BFofCsu19mEaDBLqSeUswrdJlbJZVgs2l86nFB4i+VWIOwIXGlwnfD4uWAFa5F0Dhjky
+	 oz7+GOncaLEZYcqjOchyNHWEHoglI8LxZBV5h/OCFIaqpQt0cWK1QF5VkLd/E1JXNFSsW
+	 rwPBRy/WZhz8aRnzZFkZyleW3y1y07n1UVZVGWVByIR+8R52GFcD74BSWz0bQpq2Of36J
+	 5Jb8UKxce+9Q+YaMU2rtRjQa59JOlb4MG0rmGTn3Jnb7vH2cPD6Ifww5nOp9OyZjgdpMz
+	 Dtq1/qOr7Ny4IegPd5C+8Fx400CVv7HOEfzWUGZN3tVuGzXcw+CtLSY8igcVwTToNnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZwliNlm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0A8606A32F
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 21:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0A8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B23606A336
+	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B23606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cuNUS7XD
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so26697535e9.2
-        for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 13:25:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZwliNlm
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f715e64388so601325ad.0
+        for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 14:03:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797717793; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Lawtrq08fKxSEw2R5mGUZ7S6STXBLrHcFVX1p//1FvDdcDVzuyY3cskOrA2aM8d/5H
+         b7CCYhW6mhTulvzTd080c8TpqNT9uU5yWgY8I55e9Me/8A6PKMPSCuxCgmMzC15d6EA/
+         h/OA7E+fJaav7kz+e7XrxS4reR+OCkL1IVTcKcPGBTDZNhuYASOAt0lgCNccYBfeNVre
+         bleuIL7TyZkkJweUcYHKFKMNOhbndbqvMeE54+fCoxFYmvV92NgIDtdGV38maYYpPaJ/
+         Ha9fHzd1bgenBCcY7CAHzieT1snWh6khIrKZoRRV9ArpjgfP9E1UUPq4ICOcwfWuyCIs
+         Ayow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=I75yMuTBRqZBHGTHPKNHnMCloDQF6BUceYH+rHb3HHM=;
+        fh=7fyuCtI/Yq+YQGc/fJnwA9ByziAqk/4bOv/y9ByWZIE=;
+        b=NFjCUYPCJ239zNPU1WG8uvmTBlcqgBR72KDJIwk4hIdqVcJ/SFg8wbZsvdTVCY7Dlc
+         dlYbN2ovppdbGd29lgVlndH/diGfMaO2WSVLEJNuI4ZNnvOgNECzgfCqseh8+/USMcGu
+         3pM75q8ntHex6XwmdCCEWH9rckkJFeoM2PwiQxC9G/dmEohfnBaO44dTOrtur4ewZRsZ
+         TZ32SNFgAZoWXIpgwnWN51LLh54gGaySakppuygdFAQ+hxa4rxU7GqAbiUbOLU1fCXAx
+         WwINkZy4zvby6ruW5PqkxZ5eRxMHCJSf3VIruk5zdmJ3zHv+ct3Be/HCEgzMGf/zpwt2
+         C0qA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797715516; x=1798320316; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1pdrj2d+Vag4aV7KPCn3y79gZ4HCbfNvg2vP9FcnMeI=;
-        b=cuNUS7XDtFPbT6PpxVkZ6/DFDitGda/cW17OCkZkSlFaOENQOj1tVRVkvTs7BVo6pT
-         ntQlmiO7dWoa3P4AR6LzG7c2GZhkwKbhCuoiYTUD0WZ6YqiGXgrEMtukc/WFwhrScdle
-         Us69C9lPXbDfWfuhrRB1n7sHBRSL/T82v/DpAiVHF7y0zMuBeXNRbbwiyVr1QdKRcgi2
-         oRiUoDCZFaqMQFohDLUOj1fWtZA4HhUnO7buYZm3mUR9W1XbjDyQQ/e7qEWt1cYBYOzo
-         OyUYCY0PMtiLBI8ZTKVlv1g6CcftHQ05kik/lWFr54YctNyxE9kcxc8cOvxql22liE0g
-         43ag==
+        d=gmail.com; s=20260707; t=1797717793; x=1798322593; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I75yMuTBRqZBHGTHPKNHnMCloDQF6BUceYH+rHb3HHM=;
+        b=uZwliNlm81BzNRwCwRDNOqIDJ4bgB8MFe2QuCyv+U7USfgdNBeINeaBElfr7pdYV9P
+         oZC9HADDXtRSQgchmBr2KItabT5Mfu5rH1xDnvIhtD5DkRgrf0Ex6bWT/XFGTK7t+73m
+         7mVjQpDXvtW9Uyh0HrwNAYyCZE87x/oAlgMHGdrRm119MR5tICioJA/CXk8RFrtu8X5Q
+         HnssNdCUhcHViAhpiimMD0ATPfbNG3rXaqGb6JbSJYt0oh1OVN2vkwMOLqzU5jMAJTvA
+         Vdg3iA2BAfX4g4V1RMpLSPSQ/IZw7nF/0Y0ZFieOkysx2FqsyqINZEcT0ITvS6c8GNK5
+         lqgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715516; x=1798320316;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1pdrj2d+Vag4aV7KPCn3y79gZ4HCbfNvg2vP9FcnMeI=;
-        b=eA0/es5PTg+tSjq9w00Q9eRwktB2251ZTQEUHRQa4zgivNFhngIkPGa5nxL7N3oOqB
-         m+AdNMkHiQ8ghoSM05z301IGSOJ+PTroqOpTsQ8/JTZOYiRu8fWbScWSHkCMI1tRDMYI
-         +GepuB37rvHROYreRSAMojJATt0GsvdIgVySXUdZ9lmvM0x+5Ueey77sp4Yh/vBDfM+s
-         mPtm/kt3pvyQkfShgKKx0SY0egEM6rTWi4JJmzd2v4vut/YzKOfh64tPcGBFi6IIe1WH
-         Yc5QP0ZszQWYRjMksHz+oLQXo9IemsVDi2Z1t5ob51eCmzDXvCGmUwwZWJ4G5LInmnYO
-         6+4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHzjMafbA/wrIsxkHtnRXot/pWbUyshUQFGVfSkoDadevnC2Q/QLrOb4r7ekvso/alWcJo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFHqW80hBhhwc73dTpAbJIcSfO3XSnRSp6BlrXgS+wzztsFlVg
-	51d6nzjUq5+4SYulR+P4SsVJ5P2TOilMDv1pZeflJY8YnVCuCofZRgmjqevUuy2+IUU=
-X-Gm-Gg: AZFdTZd6n6gMbHBugfNf6a0pOqJ+ey5lZm8HZTgi4GKsPOEbXsEA3YLoD/1b52zu2cz
-	KiuRnL5OI7U0LbwLZ55pwj288MxarhGWCHkp+v8MqcmxLhRxmZFWgX2lqsCviUic/XvROrghafF
-	skNTso8ioeRH9cLnrKsnkDwQIPhnrV7d4mKcUDmv0rGdn/f6v76grXkDlE2NlZPfcjox42xZhRt
-	1fjuqP+9dbPG+JlO/S2+FnxhhA7OMWOiYZfvjph49D7nJRk1RrFLA9JbJh/yRkb9KQsHzBbpApX
-	tieYk+gzcCpd/QH2DpQ4rKheZKTaJHw9lvm6Vm8/pbOQId1wZq0KRyUZjWSTPqRtZmRKi4HtPRS
-	jVHQw23wgp0QxXDVtfj4Et+BTiLLkdAdkkf7mYTRiP6BWKtvju+mViVc+/Mv6YWcJz0VfNybkVF
-	79kNWcUwBrb31k2dRGNzvB0kgwX+akjeJwhmYKBxZbH29IwhhYBD8pjC5mHmFUAKiNGaAq991ff
-	dkbhu10+jB8XEaHCUOjqbJ8F+6mffB9csgfDQ5f2BGuurE0Aiqf7v++p+uMVqWsMJ9byZiY8MHH
-	x4/ArioD+43/lSbrhRqH617iI39kkdCrIifsoOAvH9oteK5IiJAjAh4=
-X-Received: by 2002:a05:600c:3e0f:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bdb256ee77mr45135735e9.27.1797715516216;
-        Sat, 19 Dec 2026 13:25:16 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedde09e25sm5892317f8f.7.2026.12.19.13.25.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:25:14 -0800 (PST)
-Date: Sat, 19 Dec 2026 22:25:12 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Atish Patra <atish.patra@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>, kvm@vger.kernel.org, 
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
-	linux-next@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>
-Subject: Re: [REGRESSION, next] build failure in commit 664c6a508d93
-Message-ID: <aybyQT_cgnMCVjXZ@monoceros>
-References: <ayaW_d8BYlI9X970@monoceros>
- <cdad483b-fbde-48ea-8550-bae5194543a1@leemhuis.info>
+        d=1e100.net; s=20260707; t=1797717793; x=1798322593;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I75yMuTBRqZBHGTHPKNHnMCloDQF6BUceYH+rHb3HHM=;
+        b=se2tg2XNpPvZyfLN4p7IchU6pCFfm1xm2sZBYaiDqnMRCt05EiIewa83cLnfKZYpVv
+         yHXShX7qiyBPxcCwuLl0+FXgFSQxQRjVhQ7a7qwB501fU3c0dIkkKnCqHjuyT41SiDj7
+         GDJ0NsvrP6pXi7j8Po4bbeqhSaBAcsa02YOEsloD+mCovqyrnfc6WS3mIWeAAfdvhmxU
+         +ZjLS37WzVncm/bMVGOmpxPxrznjl7hE1WMGbFjvMU2d+056u3COtHFF5xRDL63iuyJm
+         mPfDn6lXNBJlCBnvs7TvIVf7IIXqRIYxpz+9KDL09DjSy5Bc/uBmEDghD0PdittPVPnW
+         TU+w==
+X-Gm-Message-State: AB4q+uG9VR5wsBlirA7Mo7Y3EA9Ei3Fm3u7RtYbxZj8B6X6hsyR3VM0W
+	WRddRq1U7aMjlu0c5N7Aojzn71ZA0WjLaWKKF8HvcgQA2IWMZMpNHk0ffu3G31QZ6B8AHt8yCZ3
+	H1n/2UXgIr2lvOdgCYktbXm5YaqLIWWUz3Gya
+X-Gm-Gg: AZFdTZcf9ejD0Pl5cbbsilsCxejxEXmVJ6aF7LQf9ZFYREn49d6+ONgKZDU+2s0DgVj
+	cCkKH7CFcnQ8+tLWeFFY1RS9S7nwQO6EElQ7H7nRkkyhPEzDbta45wskdu+3FUFdMQqebvaMnVk
+	TYlZoOEOqizVGjzJwJGhFuGRy+TU5nOsPyE4U8v2GBSZqtqYZ8OAOda7tlTq2c2hG96QvmkEycz
+	SrKKDv+aeYpHA2b+e8M5kuMy00ndlOonyVEESuWuqwMwKUTlu4IsX7OFn9/u6DddygAPw0AXPzs
+	29K1vbqp/3chT8mfLoiZQB59pfxhGK/CayGklpgX2Ap5zStZQLe+9oyNpsfNIn8TNP7iqFWd+YW
+	O2I/Rq7gMP8u5xONxXp+XZIq1+vglr0tABmJTRDZ3wMY0JmT1l6NDotXe8FU00F9vdpBj7YuRvh
+	n2gq0noijIn6hd+rkGRr5WgecInye8aUpbTZf6vzoISArsYuAUXhQOC0xeUnGGCn+NM9xBZ6DXY
+	pXv3K1m81kAxa2/z05fRQ==
+X-Received: by 2002:a17:902:e5c5:b0:2f1:ac49:7e28 with SMTP id
+ d9443c01a7336-2f590da9fe8mr22126395ad.43.1797717793229; Sat, 19 Dec 2026
+ 14:03:13 -0800 (PST)
+Received: from 472345462502 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 14:03:12 -0800
+From: weibeu <deepakrajko14@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,91 +104,57 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6ymlnkw57dkllogx"
-Content-Disposition: inline
-In-Reply-To: <cdad483b-fbde-48ea-8550-bae5194543a1@leemhuis.info>
+Date: Sat, 19 Dec 2026 14:03:12 -0800
+X-Gm-Features: Aa3M54rKyFD5svgswUweFpOcu4f17zEJ7btMO2RfOUXSU9xXaLzCevUViaCmNvE
+Message-ID: <CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com>
+Subject: [REGRESSION] KVM: VMX: EPT misconfig during vectoring loops
+To: kvm@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Ivan Orlov <iorlov@amazon.com>, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+A guest can make one vCPU's `KVM_RUN` spin without returning to userspace.
 
---6ymlnkw57dkllogx
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [REGRESSION, next] build failure in commit 664c6a508d93
-MIME-Version: 1.0
+At mainline a7074f67f842, `handle_ept_misconfig()` is at
+arch/x86/kvm/vmx/vmx.c:6009-6027; its check is at vmx.c:1784-1805.
 
-Hi Thorsten,
+Map the guest IDT page to a GPA without a KVM memslot. Read it once and
+complete the MMIO exit, so KVM installs an MMIO SPTE. Load IDTR from
+that page and execute UD2. For nested VMX, map the L2 IDT through EPT12
+to an L1 GPA without a memslot and clear the VMCS12 exception bitmap.
 
-On Sat, Dec 19, 2026 at 07:26:20PM +0100, Thorsten Leemhuis wrote:
-> On 19.12.26 15:49, Uwe Kleine-K=C3=B6nig wrote:
-> > starting with commit next-20261218~57^2~1 =3D 664c6a508d93 ("RISC-V: KV=
-M:
-> > Introduce gstage TLB flush and yield callbacks") (which is also in
-> > next-20261217) a build failure is introduced for an ARCH=3Driscv allmod=
-config build:
-> >=20
-> >   CC [M]  arch/riscv/kvm/mmu.o
-> > arch/riscv/kvm/mmu.c: In function =E2=80=98kvm_arch_flush_shadow_memslo=
-t=E2=80=99:
-> > arch/riscv/kvm/mmu.c:210:14: error: unused variable =E2=80=98flush=E2=
-=80=99 [-Werror=3Dunused-variable]
-> >   210 |         bool flush;
-> >       |              ^~~~~
-> >=20
-> > #regzbot introduced: 664c6a508d930cafd9d3c7d7d63d693eed30a180
->=20
-> FWIW, there was an earlier report:
-> https://lore.kernel.org/all/20261217183907.GA599975@ax162/
+On v6.18.54, a signal ended both tests after two seconds. A nested
+trace counted 43,795,744 `handle_ept_misconfig()` calls in 600 seconds
+(about 73,000/s), with no progress or kernel diagnostic.
 
-Ah, Nathan was more successfull in identifying the thread. (But that's a
-bit strange though, the offending commit has "Author: Anup Patel" while
-the patch in that thread is "From: Kyle Zeng" and has a Fixes line and
-more people involved in the S-o-b chain. =F0=9F=A4=B7)
+The IDT gate read leaves valid IDT-vectoring information on the exit.
+`vmx_check_emulate_instruction()` returns `X86EMUL_UNHANDLEABLE_VECTORING`.
+`handle_ept_misconfig()` treats that nonzero result as handled and
+returns 1. KVM re-enters with the event pending and takes the same exit.
+The EPT violation path instead reports `KVM_INTERNAL_ERROR_DELIVERY_EV`
+through `x86_emulate_instruction()` (x86.c:6394-6396).
 
-Thanks for identifying the duplicate.
+Commit 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in
+check_emulate_instruction()"), first released in v6.14, moved the
+vectoring check and exempted EPT misconfig from the dispatcher exit.
 
-It would be great if the commit log referenced the mail thread where it
-originated.
+Reproduced on a7074f67f842e58e67310f62c9c6cf7f575798ec (x86_64
+ defconfig, KVM and kvm-intel built in, in a KVM guest on an Intel Xeon
+ Gold 5222): two selftests, one nested and one not nested, each with the
+ IDT in an MMIO page that was read once, stop on a 2 s watchdog because
+ KVM_RUN does not return; no kernel log line. With
+ `handle_ept_misconfig()` changed to report KVM_INTERNAL_ERROR_DELIVERY_EV
+ when `vmx_check_emulate_instruction()` returns
+ X86EMUL_UNHANDLEABLE_VECTORING, both pass (exit reason, suberror,
+ ndata 5, data[3] equal to the IDT gate GPA). Same result on v6.18.54.
 
-> And Anup Patel afaics provided a rough patch for it here:
-> https://lore.kernel.org/all/20261217183907.GA599975@ax162/
->=20
-> Ciao, Thorsten
->=20
-> #regzbot dup: https://lore.kernel.org/all/20261217183907.GA599975@ax162/
-> #regzbot monitor: https://lore.kernel.org/all/20261217183907.GA599975@ax1=
-62/
->=20
-> > The commit originates from
-> >=20
-> > 	https://github.com/kvm-riscv/linux.git riscv_kvm_next
-> >=20
-> > and as of now is still in that branch.
+`handle_ept_misconfig()` could report `KVM_INTERNAL_ERROR_DELIVERY_EV`
+for the vectoring rejection, as the EPT violation path does. Nested
+and non-nested selftests are available on request.
 
-And additionally that commit is part of
-https://lore.kernel.org/all/CAAhSdy2LKvkjQ1ZjpsYQvNLbFZriboQfG5VwbOLGJZLBQ0=
-eMyQ@mail.gmail.com/,
-i.e. the KVM/riscv pull request by Anup to Paolo.
+Please carry this credit into the fix:
+Reported-by: weibeu <deepakrajko14@gmail.com>
+https://github.com/weibeu
 
-I'm surprised that a patch that makes a riscv allmodconfig build fail
-makes it that far.
-
-Best regards
-Uwe
-
---6ymlnkw57dkllogx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsm9jYACgkQj4D7WH0S
-/k6AzAf9FPxTHiVOwM3ErhEfp0M+G3sjuRkUehn+OgdVLfE+1HCkZwphpENeulq3
-ZZqg5pDpfytI8/6M0kloAxcWEqD5tLTcmJ24gAJoqgnrhjvN7BDofHOW4OuMSifl
-v6MfwswqwUIop8ozsGjZ7bQ1n497nN97BI1dlJ/Bn/dqRrjDgalVN9ojlrO38C1e
-cn18GTY/Gr0tjdbUeKRCkGScVljLqsNTbw6xME8krmF0sY/knQMUbZ5BBQXPdz9u
-5joaapm7DSxDNep7RvQ84/Zn7+7rTE7XAFJ3slkSyQcCL8QrArT4KMX4iCKAdNR1
-FNJ0LKo9zyx5gWaDKPRB6VlyQrs+LQ==
-=17zh
------END PGP SIGNATURE-----
-
---6ymlnkw57dkllogx--
+weibeu
+https://github.com/weibeu
