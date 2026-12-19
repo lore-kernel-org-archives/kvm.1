@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722189;
-	b=kznZ/nhNAV7SRvEgURBf9Ob5uTEiV2bcdSq7MzL8pb2a1NPrxew+b5qJplGC5FWsOA8s
-	 3vsqw9Jv8Z2pX9/X4a9VbaT62fFC8f4vxO+C+XNYF/D81z5NJg+6K6iozwf7LADIw5+RH
-	 l5jnaCdI4awtuTBRU9gho27V3Z0tBQRPTz+wUqZysBwGhIp+B1HDxvfP9WfNwsOLYtzLp
-	 VF3m/NpNSikfdu+MeZ5k0xZxJtx8RkGQfe1ginV3zv+Dgrz3f1QDxR1tYfp1pVLQ9d9fg
-	 RpUjDjfw18CMY/cMgGB6JocoX+kysE7M0n/Gm4LbsaDvO0ph+7pqo/gNCudPGRz52Xw==
+	t=1797722661;
+	b=Hm63qtY4BANoXyr7BHCYDH6uy45NdELZ57SKo6reqls/r/A1mlkpC8aKVJkfi4mTQiKp
+	 McxuvPvrlOlKvVTQtrIigJtXxRZfzs2TS4yMVGIXb93+u4HNo3FDkEHMEgDFJ4KBl/+Wg
+	 VrrqT6rqPsvSVNUmGy6U5me1qUJ8ABuAFQfkQMD7RllzTsIfHmABS4qO1RaXaWFjZsQxI
+	 0IYoFehxeR033FcNpcWtS6PGJ1V8IQ/HuP9qcVUUjtxUgxpd2K0J1TUwhBzp2BTB0g+y1
+	 J25yDJx43Q1NlZoi31w4s4aG4eNsTbChV6mrcXbw8aMI+IyE5x/Fe6wdDJtr5VNPAHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722189;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=gi2T3xx0d9osgrSQ9+ogcT5Hpe7BZUZG5uMD+Eg951Y=;
-	b=0No2IzuoPXYFC6y06/et7wXfX2ubXNONPxUmgz44clOy5k9QanYYlKD4OuISRkLEavm3
-	 tZI78aVf3Pfy98q6U1XHslhPQ9HR0SQHJSF13HA37ggGnwvdp2ucaJVS0J5rwHy8O+94J
-	 kgKTsy7pUobpDn+nRDZHzxI73HuLiBhCnZEt4EoZ+pDcOCOEfw1I4zUPkleORVMYOET2x
-	 tI7rxdArz6pwDnzHvE0l1PRbg2QSreGWiisdBGJRieBiWtXUhmPwUcmShGxJUJkCDYRbu
-	 6DdiNOla31ymFYmb1ZTOTRDqbFekal3H+8tPAFo2TfQbei+JlcGzVpE+T9qo4xoKFpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722661;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QAPcdHq/06uQf5tqQjIk3D8tlbRJb2DWJVJJJ98RJXE=;
+	b=SLb/tqCsznLZ8yKJdGdns/Z4eUjYB7puSjHjvNN6has3hgpcWMq0zAkEov2Lh7c0uYAp
+	 Wt9PD8/SeJ+tRPa7TuRxMnc8nSzwMUagKMJ75zZ+T927lT86VkG3e6Ga31Int9x8qKt5v
+	 zshi0OPGBx9YrF6LU1jobFgLGucW0ZjUf5JdtccetnYQg50EHirYJSgvlSNnoeerH5EDp
+	 3od1fUM/XzZ7DYcgSpqSkIiz4mXQSXKqekDu0CMN6gbsAMuzJyJBKRXhLID5+XhVIVWJH
+	 k7P/1x2ak+nSR1V+0GMhOG+5I/ATuvc+8pr7BLhqT+2/sjtte49vanSufCcA2yn6CdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b="c/8WKyiw";
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhp2AJ4h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC989606A6BB;
-	Sat, 19 Dec 2026 23:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC989606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9CB606A32F
+	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 23:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=c/8WKyiw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=gi2T3xx0d9osgrSQ9+ogcT5Hpe7BZUZG5uMD+Eg951Y=; b=c/8WKyiwaG2wnNo+ZzSHkvR5fT
-	LmzzlV+ki/sLeGK7MOv9H4y4uzTXYaTljeOgmhU0JWbwcdQLFOQt/9EZz/yXKP+n+1xM9C9Ihp+LN
-	hkw+WgSjcYVSkYdsi/3pm6H8iJosEMCsl8agR4UwKUUuBvuZvzWMRgR2O61kd9FAMh6WLHndH972l
-	ewoRS9RVwyJBNZS+Zo+E1NwJ4Tfca20hAZDGJ/GjKSgoj/p80xX+AzWCITP0jFNozjYJqggL6zS54
-	gQ3JhOTFtIWraPUw8Dnq1AncfeYbSjzCFqm4c9ZD9XNqYchgQPwZ20CzL6zD1QqYse35SSxP8FV/a
-	ZmgrO10w==;
-Received: from mailer.gwdg.de ([134.76.10.26]:56092)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xf3f7-007czy-0z;
-	Sun, 20 Dec 2026 00:16:25 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xf3f7-00000000MJU-14pc;
-	Sun, 20 Dec 2026 00:16:25 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Sun, 20 Dec
- 2026 00:16:24 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH v2 1/2] KVM: x86: Accept CS.L=1 outside 64-bit mode in KVM_SET_SREGS
-Date: Sun, 20 Dec 2026 00:16:12 +0100
-Message-ID: <20261219231613.308122-2-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
-References: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhp2AJ4h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08E311F000D9;
+	Sat, 19 Dec 2026 23:24:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797722661;
+	bh=QAPcdHq/06uQf5tqQjIk3D8tlbRJb2DWJVJJJ98RJXE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Lhp2AJ4h+2/MqMPxqpY8pvySaoS0Xmnq8Nlkg8xj6fzWtJ5vV4r7eFHNwrgDzfLfo
+	 BGrgwJBsw4DT9f8sIBdwVa/8nT3iXAzxJILuYgfhQheR9XSEiRGztgld4NZpwwBpfB
+	 p596kK0LYwqZKlMD7LJmyauW3jqyRZ+I/1A1fzGTfpcwOZ4dUFr+F5KukVev0DYlRR
+	 xECBw0G4y8jQCyAK10AS58Pwb+VoAMRQuffdnbJ+la4xBrjzZwG6FMB0Wlb6NzTenV
+	 aNXCDXdYtZAYjlFLD1xaedcirvH6u+StupktXB92H76qc/+NNYzDC1XtSUbawRJ/YA
+	 AKxxaOORROCuw==
+Message-ID: <sashiko-outbox-279933@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] KVM: nVMX: Check SS.DPL and the injected event
+ on nested VM-Entry into HLT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261219231554.307810-2-amirmohammad.eftekhar@cispa.de>
+References: <20261219231554.307810-1-amirmohammad.eftekhar@cispa.de>
+ <20261219231554.307810-2-amirmohammad.eftekhar@cispa.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -83,69 +61,58 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-GWD-04.um.gwdg.de (10.108.142.57) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+Date: Sat, 19 Dec 2026 23:24:20 +0000
 
-kvm_is_valid_sregs() rejects CS.L=1 unless the vCPU is in 64-bit mode,
-but a guest can legitimately be in that state, and KVM_GET_SREGS then
-reports it:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: nVMX: missing Fixes trailer for GUEST_ACTIVITY_HLT
+  consistency checks
+--
 
- - RSM loads CS's attributes from SMRAM without checking them against
-   the restored EFER/CR0, so an SMM handler can return to 32-bit
-   protected mode with CS.L=1.
- - Nested VMRUN on SVM and nested VM-Enter on VMX (like hardware) only
-   reject CS.L together with CS.D in long mode, so L1 can run an L2
-   outside long mode with CS.L=1.
+commit f12b841ffe0ad1284bebe01d371fe863f443d371
+Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-Neither vendor cares about CS.L outside 64-bit mode, and the guest runs
-fine like that.  Userspace can't write back what it read, though:
-KVM_SET_SREGS fails with -EINVAL on the same vCPU and on a fresh one, so
-the VM can't be migrated or restored from a snapshot while it's in that
-state.
+> KVM: nVMX: Check SS.DPL and the injected event on nested VM-Entry into HLT
+>
+> The SDM's checks on guest non-register state include two for the HLT
+> activity state that KVM doesn't do:
+>
+>   "The activity-state field must not indicate the HLT state if the DPL
+>    (bits 6:5) in the access-rights field for SS is not 0."
+>
+>   With a valid VM-entry interruption-information field, "HLT. The only
+>   events allowed are ... external interrupt or non-maskable interrupt
+>   (NMI) ... hardware exception and vector 1 (debug exception) or vector
+>   18 (machine-check exception) ... other event and vector 0 (pending MTF
+>   VM exit)."
+>
+> KVM accepts both.  With SS.DPL=3D3, L2 ends up in HLT at CPL3.  With e.g.
+> an injected #UD, KVM skips the halt because an event is being injected,
+> and delivers the #UD to an active L2.  Hardware fails both entries with
+> "VM-entry failure due to invalid guest state".
+>
+> Do the checks only when a nested run is pending.  When userspace
+> restores a vCPU that already went through the VM-Entry, vmcs12 holds the
+> activity state the vCPU reached afterwards, while the valid bit of
+> vm_entry_intr_info_field is only cleared on VM-Exit.  E.g. if L1 injects
+> an exception into an active L2 that then executes HLT, which L1 doesn't
+> intercept, KVM_GET_NESTED_STATE reports HLT together with the delivered
+> exception, and rejecting that would break migration.  The EFER checks in
+> nested_vmx_check_guest_state() are skipped in that case for the same
+> reason.
+>
+> These go along with the checks added by "KVM: nVMX: Reject nested
+> VM-entry in a non-active state blocked by STI/MOV-SS" and "KVM: nVMX:
+> Reject nested VM-entry in wait-for-SIPI with a pending event injection".
+>
+> Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-The CS.L part of the check came with commit f29810335965 ("KVM/x86:
-Check input paging mode when cs.l is set"), which rejected inconsistent
-paging-mode input after a syzkaller WARN, on the premise that CS.L=1
-means 64-bit paging.  Architecturally it doesn't, and KVM already
-ignored CS.L outside long mode at the time: init_emulate_ctxt() since
-commit 42bf549f3c67 ("KVM: x86: Processor mode may be determined
-incorrectly"), and is_64_bit_mode() since it was added by
-commit 5777392e83c9 ("KVM: x86: check DR6/7 high-bits are clear only on
-long-mode").
+[Severity: Low]
+This fixes missing consistency checks for nested VM-Entry into the HLT
+activity state.  Should this include:
 
-Accept CS.L outside 64-bit mode rather than clearing it, as the bit isn't
-meaningless: activating long mode with CS.L=1 #GPs.
+  Fixes: 6dfacadd5858 ("KVM: nVMX: Add support for activity state HLT")
 
-Fixes: f29810335965 ("KVM/x86: Check input paging mode when cs.l is set")
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
----
- arch/x86/kvm/regs.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-index 417ec366e5b9..e6714c399b49 100644
---- a/arch/x86/kvm/regs.c
-+++ b/arch/x86/kvm/regs.c
-@@ -586,10 +586,12 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
- 			return false;
- 	} else {
- 		/*
--		 * Not in 64-bit mode: EFER.LMA is clear and the code
--		 * segment cannot be 64-bit.
-+		 * Not in 64-bit mode: EFER.LMA is clear.  CS.L is ignored
-+		 * outside 64-bit mode, but the guest can load it (e.g. via
-+		 * RSM or a nested VM-Enter), and KVM_GET_SREGS reports it, so
-+		 * don't reject it.
- 		 */
--		if (sregs->efer & EFER_LMA || sregs->cs.l)
-+		if (sregs->efer & EFER_LMA)
- 			return false;
- 	}
- 
--- 
-2.34.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219231554.3078=
+10-1-amirmohammad.eftekhar@cispa.de?part=3D1
