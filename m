@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669109;
-	b=SiEXeJnvw1atjjQyVbhcMdm99aZLyhgAvDcNwuq1Lvto7qV/WJHxV1ZDCVMYprGQpF4N
-	 AqNktK7Msl4KDyGQqtuL+YF9FSd763uXYTZorZMFBSIq/w3p1j+BcfBNP5KUOZxfNPPR6
-	 K/eH2wcuKb5t1Ylt9KogeukQdJNw2nZeglP3HjA4C2fMVD2HrJ9qutGzOp4JxIRT2bTCo
-	 x89vS2ZFeu/h29rvCtA9WXqmivk3p5PVpck5eB21f3AePUlaLsPtF/ck3WKNhcm+Uf3ZT
-	 JK9TYFKBoc9YHegk5udP3+v3pXKsFsIZxghDStEwkjSOdtsp/1Po3anA9WYMDtJ9miA==
+	t=1797676029;
+	b=AZLwTzHhLUXX0yK6lIK9WSZEF2KhgyIIWsaP32ipJKD0X3fydbTTKvXIqH8dSLjVsi95
+	 r+gx5cchBxfil3Hz4K39GBzI78vrgMMXb6Pqsa82ZKgMtMVgOsM3D9jhjyGmCxivWyg1O
+	 /4d09SuIWJvccmqmE17tzkXiR4VmhLgl/ZRwvMksWYL/kC13FmMgLDXN31dqHyzGHbRso
+	 64L63z01OrHsFi2D89OeRz4u/kI88qieRKPJ1jXQ1SIFBEAger2L3wD5tv1gZeYaJYeCc
+	 WL6XFXN+sBMy4uD7KqZHRo9gKKlegfLN8mcYtwyu79mX071Zn6T1I4yFewWIfogwhqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669109;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DVI1eDVE+aPesKbOAYnH88q3AFwAU03u4Ta0Yp6qiPQ=;
-	b=FC3oSycTlF6bAG5/JHfHgwQ53rjQywA3Qv3IukLvwNN9HG5qfRgelSvYq6BLlL+rvxh7
-	 HNk6nELf+f/6OO0vkFrXQNX/rkbiD6A1ncp4axausedY7XYzGUXIhvVTirwg0GDvrz4y8
-	 662GO6PIqcLBsykC5cMvsHX0kuBbW6CcfFXVuEbp3+5g9POg5fEz9feNxx9lYr4aVQ8tR
-	 sdELvkkplHqmGWnkgmC5cLfIRD2/7awzDFGRitk5ZXFrso4NkmLkZmQRVW1YLZJ912muw
-	 477UuxecJLi4iJ0qFVseV4/iSRRwtRlye4JlVH1pUgavt+2suZAWfgZCn77CGJ7jSYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676029;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=JEayZPW9ya4w61DVOqTgvyNJDU33v0KZzgs57BrBsjk=;
+	b=LMoeNYIZNHQWPqV9B5amFoDMz4/9zl2ADyWZAMYgmHSin1kLItRgIfjlINQBTuSWfUqt
+	 xu0uuZ2M2GxDOUMrxhombJEI2uJYw9Uo/EnCfCa5cvbcyQlKBFwmrt2b5HtXrHcaxTgfP
+	 1nNPlEEVcnt98580KMFpv1cy+nWp/1IJOTvfGYKHruXZHJevVFXVzHUYoa+5xCKpZueg9
+	 9Cdz9/sjgk5MMGqwweetwc36XCts0i/s7hQEfivJMlV0bzwZT/aHCV6cPhUZUY4R/p5JJ
+	 kBzlCn5QJccoMU9i7pGUR4SAZ6sakfB1Nsdr4eTDqtuhsrmTxYH50fuWXvtKPoFFgZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxCE1KOC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhwU2nxp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96854606A32F
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 08:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E3D606A32F;
+	Sat, 19 Dec 2026 10:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxCE1KOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5F41F000D9;
-	Sat, 19 Dec 2026 08:31:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhwU2nxp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E921F000D9;
+	Sat, 19 Dec 2026 10:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797669109;
-	bh=DVI1eDVE+aPesKbOAYnH88q3AFwAU03u4Ta0Yp6qiPQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DxCE1KOCvWhJ8ZzsLQpeIqd1glwlaqXMFUqPrxW/YQpADq554rvTNfKF8lVYqfxFT
-	 z879AanizomMxdjG/cZdWGu0jCCCsDlaa4QxUo28ngRnGjqOkaRrVdTI/cdHqYPGhD
-	 54Ubsvorq5nigJPQV179S8h7BIm7Qv5o3HHnoKiCvQctjqSrtGVgD6nUJIsLyUWUp3
-	 S9RQJoMnxQJLi2Frwqqy/5YKX+wS5nFguFlgNNXDFri/bonBbuWgxzzKiRClhyiz2F
-	 9Pb+x/y2MeQGgDxbo8ziKkURB/efDzvh8w3P6M2voR16yYVXzM5Qdqg5bP1YPnEQdU
-	 ZfFZSHou+6Dvg==
-Message-ID: <sashiko-outbox-279236@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7] KVM: x86/mmu: Wait for lockless SPTE walkers before
- freeing shadow pages
-Reply-To: sashiko-reviews@lists.linux.dev
-To: nanx95726@gmail.com
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261219081647.35013-1-nanx95726@gmail.com>
-References: <sashiko-outbox-279217@kernel.org>
- <20261219081647.35013-1-nanx95726@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797676028;
+	bh=JEayZPW9ya4w61DVOqTgvyNJDU33v0KZzgs57BrBsjk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JhwU2nxpmUU8Xac/rQMnv9IcMv9/pv8bt+1teK3BKh33duHqzfTVaM+/v/QoYUtw9
+	 l8NWkqGxaX6kSq7bIjrh73FRBDmByDOx+s1FfMwpNqbL66JSLADPYIygk+tOJgRIBQ
+	 w8Msxz/AD1kURBBHrdASpkU/IYtntZtD2R0dGLG/IcCtVSPe0yW9KPoehzPhkVxJun
+	 DQjsf4m/7JwFdaBZzV//tibj1ukF0mxCZlBdTZq182IZbc4QLCZec1Vb+x8cVF140I
+	 Maac2qjEzLGJ/zQ1Lo7Xu0AHvUtp5NsNwgcBnOk1fxOiaT9NBYZK4rkt/L8bTXK8H/
+	 ltFYrE9v07w4w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xerec-0000000DTil-2maC;
+	Sat, 19 Dec 2026 10:27:06 +0000
+Date: Sat, 19 Dec 2026 10:31:04 +0000
+Message-ID: <8733rto93r.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency
+In-Reply-To: <ayWCDPihWy2Tme8U@kernel.org>
+References: <20261218145455.3631025-1-maz@kernel.org>
+	<20261218145455.3631025-4-maz@kernel.org>
+	<sashiko-outbox-277995@kernel.org>
+	<ayWCDPihWy2Tme8U@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,72 +71,130 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 08:31:48 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: oupton@kernel.org, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: x86: handle lockless walker sync in
-  __hv_flush_remote_tlbs_range()
---
+On Fri, 18 Dec 2026 18:57:16 +0000,
+Oliver Upton <oupton@kernel.org> wrote:
+> 
+> On Fri, Dec 18, 2026 at 03:13:07PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [High] KVM: arm64: KVM_REQ_RELOAD_GICv4 runs unpaired
+> >   vgic_v4_put()/load() in L2
+> > - [High] KVM: arm64: unpaired vgic_v4_put() on concurrent
+> >   vgic_init()/vgic_its_create()
+> > --
+> > 
+> > commit a84f331ae510676fd32aec59c9b57aaa626f8950
+> > Author: Marc Zyngier <maz@kernel.org>
+> > 
+> > KVM: arm64: vgic-v4: Drop custom tracking of residency
+> > 
+> > This commit removes the resident flag from struct its_vpe and drops the
+> > residency checks in vgic_v4_put() and vgic_v4_load().
+> > 
+> > > diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+> > > index c978aa614a65f..2ab516a10315d 100644
+> > > --- a/arch/arm64/kvm/vgic/vgic-v4.c
+> > > +++ b/arch/arm64/kvm/vgic/vgic-v4.c
+> > > @@ -359,7 +359,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
+> > >  {
+> > >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+> > >  
+> > > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
+> > > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
+> > >  		return 0;
+> > >  
+> > >  	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
+> > 
+> > [Severity: High]
+> > Can removing the !vpe->resident guard cause vgic_v4_put() to deschedule a
+> > vPE that was never made resident?
 
-commit f9552d3550fb11fff13274b971232d0991aeade5
-Author: Hang Nan <nanx95726@gmail.com>
+[...]
 
-KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
+> Grr...
+> 
+> The right fix here seems to be preventing the creation of an ITS after
+> KVM_RUN. We already enforce this on VGIC creation for obvious reasons.
+>
 
-This commit adds kvm_flush_remote_tlbs_sync() to wait for vCPUs in
-READING_SHADOW_PAGE_TABLES after an arch remote TLB flush, and switches
-kvm_mmu_commit_zap_page() to use it.
+Yup, fixed now.
 
-> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> index 5a782849521c9..f7cd0140d8cb5 100644
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@ -306,12 +316,68 @@ void kvm_flush_remote_tlbs(struct kvm *kvm)
->  	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
->  	 * barrier here.
->  	 */
-> -	if (!kvm_arch_flush_remote_tlbs(kvm)
-> -	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-> +	if (!__kvm_flush_remote_tlbs(kvm) &&
-> +	    kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
->  		++kvm->stat.generic.remote_tlb_flush;
->  }
->  EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs);
+> > > @@ -370,7 +370,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
+> > >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+> > >  	int err;
+> > >  
+> > > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
+> > > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
+> > >  		return 0;
+> > >  
+> > >  	/*
+> > 
+> > [Severity: High]
+> > Does dropping vpe->resident break nested virtualization when
+> > KVM_REQ_RELOAD_GICv4 fires while a vCPU is running L2?
 
-[ ... ]
+[...]
 
-> +/*
-> + * Flush remote TLBs and wait for vCPUs that were walking shadow page ta=
-bles
-> + * locklessly before returning.
-> + */
-> +void kvm_flush_remote_tlbs_sync(struct kvm *kvm)
-> +{
-> +	if (__kvm_flush_remote_tlbs(kvm))
-> +		kvm_wait_for_lockless_walkers(kvm);
-> +	else if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-> +		++kvm->stat.generic.remote_tlb_flush;
-> +}
+>
+> I'm pretty sure this is a pre-existing issue and one worth addressing.
+> IOW, the residency tracking does not prevent an L2 vCPU from running
+> with the L1 vPE made resident.
+> 
+> Really we should just refuse to do vgic_v4_load() when the VGIC is in
+> nested state.
 
-[Severity: Low]
-As reported by Sean Christopherson on v1 [1], should lockless walker
-synchronization be handled in __hv_flush_remote_tlbs_range() instead of
-adding a new cross-architecture kvm_flush_remote_tlbs_sync() API for a
-single x86 caller?
+I think the bot's suggestion (skipping the whole put/load sequence) is
+actually OK. The v4 stuff is already gated with vgic_state_is_nested()
+in the v3 helpers, and only this code path is calling the v4 backend
+unguarded. We can skip the reload entirely until L1 regain control, at
+which point normal residency will resume.
 
-READING_SHADOW_PAGE_TABLES is x86-only and Hyper-V provides the only x86
-remote TLB flush callbacks.  Waiting in __hv_flush_remote_tlbs_range()
-when !ret && kvm_memslots_have_rmaps(kvm) (and !range if desired) avoids
-splitting generic TLB flush semantics and skips the scan on TDP MMU VMs.
+But it is also worth realising that if L1 is fiddling with the enable
+bits (disabling the distributor), it is toast, and won't get any
+further interrupt to take it out of the L2. It would need a
+synchronous exception from L2 to L1 to recover.
 
-Splitting the API also leaves the comment in kvm_flush_remote_tlbs()
-claiming to pair with walk_shadow_page_lockless_begin/end even though it
-no longer waits for lockless walkers after an arch remote TLB flush.
+I'll squash the stuff below in.
 
-[1] https://lore.kernel.org/r/ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal
+Thanks,
+	M.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219081647.3501=
-3-1-nanx95726@gmail.com?part=3D1
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index b33e9ef0e862a..b17df3ac0161d 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1286,7 +1286,8 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 		if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
+ 			kvm_update_stolen_time(vcpu);
+ 
+-		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
++		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu) &&
++		    !vgic_state_is_nested(vcpu)) {
+ 			/* The distributor/IRS enable bits were changed */
+ 			preempt_disable();
+ 			switch (vcpu->kvm->arch.vgic.vgic_model) {
+diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
+index fb6be8d74f219..802413284d7a8 100644
+--- a/arch/arm64/kvm/vgic/vgic-its.c
++++ b/arch/arm64/kvm/vgic/vgic-its.c
+@@ -1940,8 +1940,10 @@ static int vgic_its_create(struct kvm_device *dev, u32 type)
+ 	 * Reject creation of a GICv3 ITS if:
+ 	 * - The VM already has a VGIC other than GICv3.
+ 	 * - An existing ITS requires a VGIC model other than GICv3.
++	 * - The VM has already started running
+ 	 */
+ 	if ((irqchip_in_kernel(dev->kvm) && !vgic_is_v3(dev->kvm)) ||
++	    kvm_vm_has_ran_once(vcpu->kvm) ||
+ 	    (dev->kvm->arch.vgic.its_model &&
+ 	     dev->kvm->arch.vgic.its_model != KVM_DEV_TYPE_ARM_VGIC_V3)) {
+ 		mutex_unlock(&dev->kvm->arch.config_lock);
+
+-- 
+Jazz isn't dead. It just smells funny.
