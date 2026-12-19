@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695979;
-	b=Dv75TKNkETAk3KFFoyi5a1YXKEGbEVZmWfG5jGHbfrgNedk4CQQLna2no9f/WQRNp5p9
-	 v8/o/0kQ+CtMXJBhb6D9L5MD2MgzZniQ13Ayovf6SADdmpRRh8yGUqpQNkKiGPY8Nh9Xl
-	 5f6vU6ytxpg6oD55UZev4nYA1s448jTNv7sH3RcgwpUIjjQpLUDJY+phm1mc8s5OSXhu2
-	 /UHSvLFDAi8uPo4fFQoEHkgBBhQ/fp2ry0sKBJtsRyT2tqV6ME9ImnqRu9921BwLqM5co
-	 UPcGknPx2dlkXXQ2kXCKu6HHt/+FgTt1r8QWn4pDKXEbnxr3Gwv60P5iY8RaLXvMH/w==
+	t=1797696523;
+	b=qAutCnM/nYnOZiyJtjYoDdqcen4EgrZFPCrKr2nORO6L4MUIbvrJ7uPCBPsC6CNU2doW
+	 +p0m9argiLAiMapsXCu7+3mhl6Ehwg6oyjsIfMhHUcJPJV6u65RhiLk6YKambToWzqjXj
+	 WjWYCY///d6Ml8IZglzt5fyVfa67C9jGLvCk76iiiCGCT7fJzfe0fHc1VtWyokw47fi0n
+	 DxTwv+DW9n9J9ELkc3GVkcPomH8PdkC9c1EO/MQO/+JmWyJldA+DYkImLx7B9z9gC4DEp
+	 7Eof+qpunthgRRAoClvZcm/AH1s6LHlR2Uv9C5lOa17Eyy/8Xu1OTBUn5EQZJLg1Jag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695979;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R4d8Wp1NElqR9YXUZCPT1zpr3voxVCzh5MlmEh4J1vY=;
-	b=BQiutMUsJF2m9c0Ehg67Z1gsmh0qvRkqbScB51RLSxTP/2YUSDJWM9EZr2CDQxPU2GQw
-	 rmbF9xQIMKbL5/jP09cDe1DZED+jPFuCzGi0xxbAboLTxvG+A5Nm5y9iAv9amkalfDGh5
-	 cWjhqXvSBYgISQNodblUTMrcro4d9imBeRsMcVgk8WO0bWbfVPvP+AUz1RUJwTUXvNtSv
-	 B+hrcA2fWWHFdQuyTgImG9xmpxTIRO2HL7m4Iu1U+XwrPCH6bZfELB35xIHnbcc4m67ID
-	 jH9MWkKQAK4hRrgaGy1M4usZfexPFZ6FqrP5N0IuLI0G5m9d3/Rz6xQctcFXZcMTPVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696523;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=IXb8v3dO37SBdEicIyBANi8UeYquNFzoNNYdm5U9lNk=;
+	b=ZyQOfaBk5hgbdJ6tzyxm4LTDY9Fg1qpqsW6jMbJstUMfG4eFeo7D2a5PlpWFB3mcm4X8
+	 SplzRnXJxFDGLZGZ26OlcAWVFkS1iiH5S3ciWcVmOxPs5MbEl+951vzTkNAd58OC4hrPO
+	 iS25aOEMoa9ghtNF4+GVozYqd5EAMHtDfgKnuBpccg7QZgONVjFUywuFiDDNZTTOYHkgh
+	 BKU9miwTh6pT6aadY+OMlD4f2syK0Rrgpvz+sGrSAJ/G4bVzqoeMZYnIpU7jLn0Aih1D0
+	 ouMYBrqCh5demKZnh8egaAr74WB6OEpLWprrR9CNjdM5CZrCXOKC4VgyVCUimly8tsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzq+nyPn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Ad1IU3Tr;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33397606A33A
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A506606A32F;
+	Sat, 19 Dec 2026 16:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A506606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzq+nyPn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD961F000DB;
-	Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695978;
-	bh=R4d8Wp1NElqR9YXUZCPT1zpr3voxVCzh5MlmEh4J1vY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mzq+nyPnSnOotxVBy5dF1Yp4YMSwSYigYWzzD4tHqPZzpb7FdxTrAt4KomqtEiva1
-	 wiaL1biFrCTbrBGJsFyPNcCLTXE5JpjNWu88UMuz32snDh67j8HZL0BfnOiZDcStCk
-	 3rhnQSnGDfvjGEkZsXVvHsrzrK+Oy5onsYF5w7BdGdDAikPllf+rECC9NgylN8+P+9
-	 AIAZvRWHvV0dZw1C0MgKfcA87eGW0ufuNiUw8TxoGUY6nca8OGmmtaulauIx3LruK8
-	 HllX91Y2kQ16fsnqwMBcqMds4DIB+6/XdadZ4SRnHyeKa7Pm15IK6sV2JmG+wEFjrE
-	 tcTQOVHJWjhyQ==
-Message-ID: <sashiko-outbox-279637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: selftests: Test the sregs round trip with
- CS.L=1 outside long mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261219154535.4082048-3-amirmohammad.eftekhar@cispa.de>
-References: <20261219154535.4082048-1-amirmohammad.eftekhar@cispa.de>
- <20261219154535.4082048-3-amirmohammad.eftekhar@cispa.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Ad1IU3Tr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
+	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=IXb8v3dO37SBdEicIyBANi8UeYquNFzoNNYdm5U9lNk=; b=Ad1IU3TrKbGRzsmlZvFRrJu9eF
+	ZwrnQZqBuKum0FI0F4SmVSFY6LIl1vHw8fi+iuthldElxsAIzUQtdd3A+IBG8D6A7rIO9ysHAheJ0
+	/BZ1NUBzB6jD8AtIIhXchfPulyG/n9sggNBhLj5kDqUzl44iQTylOFTOVmoSbBYKywRvhjIJQFzMw
+	EbtD060NTJbwD7AaeNNTWdsFCII8WYrfjIqaYaDZuBOAgbFBYkLJoWdJI/kxRg8YbJKqb3YUKYFLV
+	xO++OF5LvFAxO+EMXHcs4D0ifPkD+UrGDWZ1ZEROtHxSdPCo2SJIOQGpUIG5ZTmQvMbAGT+N4w9Ua
+	Dv2sJ3HQ==;
+Received: from mailer.gwdg.de ([134.76.10.26]:42047)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xewz8-007ZQz-2u;
+	Sat, 19 Dec 2026 17:08:38 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xewz8-000000007X1-3Wgr;
+	Sat, 19 Dec 2026 17:08:38 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Sat, 19 Dec
+ 2026 17:08:38 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <pawan.kumar.gupta@linux.intel.com>,
+	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
+Subject: [PATCH] KVM: x86/mmu: Track host MMIO mappings VM-wide for shadow MMU roots
+Date: Sat, 19 Dec 2026 17:08:28 +0100
+Message-ID: <20261219160828.4102526-1-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,193 +80,99 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:59:38 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MBX19-SUB-03.um.gwdg.de (10.108.142.68) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] KVM: selftests: one-shot alarm(1) races with __vcpu_run() in
-  TEST_VMX mode
-- [Low] KVM: selftests: adds standalone sregs_roundtrip_test instead of
-  extending set_sregs_test
-- [Low] KVM: selftests: missing kselftest TAP reporting and skip reasons
-  in main()
-- [Low] KVM: selftests: test_sregs_roundtrip() skips CS.L readback after
-  KVM_SET_SREGS
-- [Low] KVM: selftests: run_guest() overwrites save->rflags in
-  l1_svm_code()
-- [Low] KVM: selftests: l1_svm_code() uses raw hex masks instead of
-  SVM_SELECTOR_*_MASK
---
+To decide whether a VM-Enter needs the MMIO Stale Data VERW, KVM looks
+at has_mapped_host_mmio of the current root, which gets set on whatever
+root is active when a host MMIO SPTE is installed.  That's fine for TDP
+MMU roots, which never share page tables.  It isn't for the shadow MMU
+(nested TDP and legacy shadow paging), where shadow pages are found by
+gfn+role and linked into every root that walks to them.  A root that
+links an existing child page that already maps host MMIO can reach that
+MMIO without ever installing an MMIO SPTE itself, and the flag isn't
+propagated when the child is linked.  VM-Enters on that root then skip
+the VERW even though the guest can access host MMIO.
 
-commit 73e74e3b02668895a4c1705abebfa5115e8bae8a
-Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+E.g. with nested EPT, if L1 uses two EPTPs whose PML4s point at the same
+lower-level tables, and L2 touches a passthrough BAR through the first
+one, L2 entries on the second EPTP skip the VERW.  With EPTP switching,
+L2 can even set this up by itself via VMFUNC.  With shadow paging, all
+guest CR3s share the kernel half of the tables.
 
-KVM: selftests: Test the sregs round trip with CS.L=3D1 outside long mode
+Track host MMIO VM-wide for shadow MMU roots, like KVM already does for
+"special" roots.  Shadow MMU roots are uncommon where performance
+matters, and TDP MMU roots keep the per-root tracking.
 
-This commit adds an x86 KVM selftest that enters 32-bit protected mode
-with CS.L=3D1 via RSM, nested SVM, and nested VMX, then checks that
-KVM_SET_SREGS accepts the state returned by KVM_GET_SREGS on both the
-same vCPU and a newly created vCPU.
+Fixes: 83ebe7157483 ("KVM: VMX: Apply MMIO Stale Data mitigation if KVM maps MMIO into the guest")
+Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+---
+This is the second hole in the MMIO Stale Data clear on VM-Enter, next to
+the one in "KVM: VMX: Don't disable FB_CLEAR when doing the MMIO Stale
+Data VERW", which I posted on 2026-11-24.  On hosts where both apply,
+L0->L2 entries don't get an effective fill buffer clear until both are
+fixed.
 
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/sel=
-ftests/kvm/Makefile.kvm
-> index 283c59d7649c6..ad26e55df7072 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -116,6 +116,7 @@ TEST_GEN_PROGS_x86 +=3D x86/private_mem_kvm_exits_test
->  TEST_GEN_PROGS_x86 +=3D x86/save_restore_pf_stress_test
->  TEST_GEN_PROGS_x86 +=3D x86/set_boot_cpu_id
->  TEST_GEN_PROGS_x86 +=3D x86/set_sregs_test
-> +TEST_GEN_PROGS_x86 +=3D x86/sregs_roundtrip_test
->  TEST_GEN_PROGS_x86 +=3D x86/smaller_maxphyaddr_emulation_test
->  TEST_GEN_PROGS_x86 +=3D x86/smm_test
->  TEST_GEN_PROGS_x86 +=3D x86/state_test
+None of my machines are affected by MMIO Stale Data, so I tested this in
+a VM whose L1 sees itself as affected by MMIO Stale Data only.  With
+nested EPT (L1 switching EPTPs via VMRESUME, and L2 via VMFUNC) and with
+ept=0, KVM skipped the VERW for a root that reaches a passthrough BAR
+through shared shadow pages.  With the patch it always does the VERW.  I
+haven't measured an actual leak on affected hardware.  The patch is
+against kvm-x86/next 692aec42b449 and applies to mainline too.
 
-[Severity: Low]
-Should this test case be folded into x86/set_sregs_test.c rather than
-adding a new standalone binary?  set_sregs_test.c already tests
-KVM_SET_SREGS validation in the same directory, and extending an existing
-selftest is generally preferred over a separate file for one narrow
-variant.
+ arch/x86/kvm/mmu/spte.c |    2 +-
+ arch/x86/kvm/mmu/spte.h |   16 +++++++++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-> diff --git a/tools/testing/selftests/kvm/x86/sregs_roundtrip_test.c b/too=
-ls/testing/selftests/kvm/x86/sregs_roundtrip_test.c
-> new file mode 100644
-> index 0000000000000..334f9f6a42e07
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/sregs_roundtrip_test.c
+diff --git a/arch/x86/kvm/mmu/spte.c b/arch/x86/kvm/mmu/spte.c
+index 5fc27e9733b3..a8c4d93c8dad 100644
+--- a/arch/x86/kvm/mmu/spte.c
++++ b/arch/x86/kvm/mmu/spte.c
+@@ -144,7 +144,7 @@ static void kvm_track_host_mmio_mapping(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm_mmu_page *root = root_to_sp(vcpu->arch.mmu->root.hpa);
+ 
+-	if (root)
++	if (kvm_mmu_root_tracks_host_mmio(root))
+ 		WRITE_ONCE(root->has_mapped_host_mmio, true);
+ 	else
+ 		WRITE_ONCE(vcpu->kvm->arch.has_mapped_host_mmio, true);
+diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
+index e730717824b3..d656ff46b13e 100644
+--- a/arch/x86/kvm/mmu/spte.h
++++ b/arch/x86/kvm/mmu/spte.h
+@@ -292,11 +292,25 @@ static inline bool is_mirror_sptep(tdp_ptep_t sptep)
+ 	return is_mirror_sp(sptep_to_sp(rcu_dereference(sptep)));
+ }
+ 
++/*
++ * Host MMIO mappings are tracked per root only for TDP MMU roots, whose page
++ * tables are never shared with other roots.  Shadow MMU page tables (legacy
++ * shadow paging, nested TDP) are looked up by gfn+role and linked into every
++ * root that walks to them, i.e. a root can reach a host MMIO SPTE that was
++ * created while a different root was active, and nothing propagates the
++ * per-root flag when an existing child is linked.  Track host MMIO VM-wide for
++ * shadow MMU roots (and for "special" roots, which have no kvm_mmu_page).
++ */
++static inline bool kvm_mmu_root_tracks_host_mmio(struct kvm_mmu_page *root)
++{
++	return root && root->tdp_mmu_page;
++}
++
+ static inline bool kvm_vcpu_can_access_host_mmio(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm_mmu_page *root = root_to_sp(vcpu->arch.mmu->root.hpa);
+ 
+-	if (root)
++	if (kvm_mmu_root_tracks_host_mmio(root))
+ 		return READ_ONCE(root->has_mapped_host_mmio);
+ 
+ 	return READ_ONCE(vcpu->kvm->arch.has_mapped_host_mmio);
+-- 
+2.34.1
 
-[ ... ]
-
-> +	/* Type=3D0xb, S, P, L, G; D=3D0. */
-> +	save->cs.selector =3D 8;
-> +	save->cs.attrib =3D 0xb | 0x10 | 0x80 | 0x200 | 0x800;
-> +	save->cs.base =3D 0;
-> +	save->cs.limit =3D 0xffffffff;
-> +	/* Type=3D3, S, P, D, G. */
-> +	for (i =3D 0; i < ARRAY_SIZE(data_segs); i++)
-> +		*data_segs[i] =3D (struct vmcb_seg){ 0x10, 0x3 | 0x10 | 0x80 | 0x400 |=
- 0x800,
-> +						   0xffffffff, 0 };
-
-[Severity: Low]
-Could these raw hex attribute masks reuse the SVM_SELECTOR_*_MASK macros
-(SVM_SELECTOR_S_MASK, SVM_SELECTOR_P_MASK, SVM_SELECTOR_L_MASK,
-SVM_SELECTOR_DB_MASK, SVM_SELECTOR_G_MASK) from include/x86/svm.h?
-They are already in scope via svm_util.h and used by generic_svm_setup().
-
-> +	save->rip =3D code_gpa;
-> +	save->rflags =3D 2;
-> +	run_guest(svm->vmcb, svm->vmcb_gpa);
-
-[Severity: Low]
-Is save->rflags =3D 2 dead code here?  run_guest() unconditionally copies
-guest_regs.rflags into vmcb->save.rflags before executing vmrun, and
-guest_regs.rflags is never initialized, so L2 is entered with rflags 0
-in the VMCB.
-
-KVM currently hides this because nested_vmcb02_prepare_save() forces
-X86_EFLAGS_FIXED, so setting guest_regs.rflags =3D X86_EFLAGS_FIXED
-instead would match the intent.
-
-[ ... ]
-
-> +	if (mode =3D=3D TEST_VMX) {
-> +		struct sigaction sa =3D { .sa_handler =3D sigalrm_handler };
-> +		static u8 buf[16384] __aligned(8);
-> +		struct kvm_nested_state *state =3D (void *)buf;
-> +		int r;
-> +
-> +		/* L2 halts in guest mode, i.e. KVM_RUN returns only on a signal. */
-> +		sigaction(SIGALRM, &sa, NULL);
-> +		alarm(1);
-> +		r =3D __vcpu_run(vcpu);
-> +		alarm(0);
-> +		if (!r && get_ucall(vcpu, &uc) =3D=3D UCALL_ABORT)
-> +			REPORT_GUEST_ASSERT(uc);
-> +		TEST_ASSERT(r && errno =3D=3D EINTR, "Expected KVM_RUN to block in L2,=
- r =3D %d", r);
-> +
-> +		state->size =3D sizeof(buf);
-> +		vcpu_nested_state_get(vcpu, state);
-> +		TEST_ASSERT(state->flags & KVM_STATE_NESTED_GUEST_MODE, "vCPU not in L=
-2");
-> +		return;
-> +	}
-
-[Severity: Medium]
-Can this one-shot alarm(1) deadlock or fail spuriously if scheduling
-delays hit TEST_VMX?
-
-Because vm_create_with_one_vcpu() sets up an in-kernel irqchip,
-GUEST_ACTIVITY_HLT transitions the vCPU to KVM_MP_STATE_HALTED inside
-__kvm_emulate_halt() so KVM_RUN blocks until a signal arrives.  If the
-one-shot SIGALRM fires before __vcpu_run() enters the ioctl, the signal
-is consumed in userspace and no timer remains armed:
-
-run_to_cs_l_outside_long_mode()
-  alarm(1)
-  <SIGALRM fires before KVM_RUN>
-    sigalrm_handler()
-  __vcpu_run(vcpu)
-    L1 vmlaunch() -> GUEST_ACTIVITY_HLT  <-- blocks forever
-
-Conversely, if SIGALRM arrives during KVM_RUN before L1 completes
-vmlaunch(), __vcpu_run() returns EINTR while still in L1 and the
-KVM_STATE_NESTED_GUEST_MODE assertion fails.
-
-Using a repeating timer via setitimer() (or blocking SIGALRM outside
-KVM_RUN via KVM_SET_SIGNAL_MASK) and retrying __vcpu_run() until
-KVM_STATE_NESTED_GUEST_MODE is set would avoid both races.
-
-[ ... ]
-
-> +	r =3D _vcpu_sregs_set(vcpu, &sregs);
-> +	TEST_ASSERT(!r, "KVM_SET_SREGS refused the registers KVM_GET_SREGS retu=
-rned, errno =3D %d",
-> +		    errno);
-> +
-> +	new_vm =3D vm_create_with_one_vcpu(&new_vcpu, l1_rsm_code);
-> +	r =3D _vcpu_sregs_set(new_vcpu, &sregs);
-> +	TEST_ASSERT(!r, "KVM_SET_SREGS on a new vCPU refused the registers, err=
-no =3D %d", errno);
-
-[Severity: Low]
-Would it be worth calling vcpu_sregs_get() after _vcpu_sregs_set() on
-both vCPUs to confirm CS.L=3D1 and EFER.LMA=3D0 were preserved?  As written,
-a regression that silently clears CS.L during KVM_SET_SREGS would still
-pass.
-
-[ ... ]
-
-> +int main(void)
-> +{
-> +	bool has_smm =3D kvm_has_cap(KVM_CAP_X86_SMM);
-> +	bool has_svm =3D kvm_cpu_has(X86_FEATURE_SVM);
-> +	bool has_vmx =3D kvm_cpu_has(X86_FEATURE_VMX);
-> +
-> +	TEST_REQUIRE(has_smm || has_svm || has_vmx);
-> +
-> +	if (has_smm)
-> +		test_sregs_roundtrip(TEST_RSM);
-> +	if (has_svm)
-> +		test_sregs_roundtrip(TEST_SVM);
-> +	if (has_vmx)
-> +		test_sregs_roundtrip(TEST_VMX);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Does this test need to report results through the kselftest.h wrappers
-(ksft_print_header(), ksft_set_plan(), ksft_test_result_pass(),
-ksft_test_result_skip(), and ksft_finished()) instead of pr_info() in
-test_sregs_roundtrip() and a bare return 0?
-
-Because SVM and VMX are mutually exclusive on any x86 host, at least one
-sub-test is always silently skipped here without a skip record or reason
-string indicating which capability or feature is missing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219154535.4082=
-048-1-amirmohammad.eftekhar@cispa.de?part=3D2
