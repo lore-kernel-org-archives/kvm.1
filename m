@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695978;
-	b=0O7nGg1WSLrSgSiaNnv+b4A58Ifj1GfjVUxHf7omy1Yzr5b0UXHf05wsoascrAaMvBBA
-	 laeyVe26R7hNbNzcbAg1YxwvnfRRJt9e7YoZ50PuHc4cMhkL6QE+3ddfZ/lP86IjjJVEM
-	 HyjzuQh9m7AHCtf47MG8hXZFOlH73Q9T8BmXnbpVJxNh7t6rPzJKzA+IFAT/7MnT/uHq/
-	 3AVzjSzy7KYvlZzPcysw3Hee8FbdkciAIomvKgvUugXnbSkKYkh0fNCKQJm+e1BCVm2K+
-	 vKuBLix04tkWxnpeDqCvsVyRT/NT8LyGk1MvD5uNMkAtQbKl/s9ils0Jm1YXeL6Xz6g==
+	t=1797695979;
+	b=Dv75TKNkETAk3KFFoyi5a1YXKEGbEVZmWfG5jGHbfrgNedk4CQQLna2no9f/WQRNp5p9
+	 v8/o/0kQ+CtMXJBhb6D9L5MD2MgzZniQ13Ayovf6SADdmpRRh8yGUqpQNkKiGPY8Nh9Xl
+	 5f6vU6ytxpg6oD55UZev4nYA1s448jTNv7sH3RcgwpUIjjQpLUDJY+phm1mc8s5OSXhu2
+	 /UHSvLFDAi8uPo4fFQoEHkgBBhQ/fp2ry0sKBJtsRyT2tqV6ME9ImnqRu9921BwLqM5co
+	 UPcGknPx2dlkXXQ2kXCKu6HHt/+FgTt1r8QWn4pDKXEbnxr3Gwv60P5iY8RaLXvMH/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695979;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=O6oDd4jkYIYMYphUFUHm+KdiGfn71G3eA7WScaUDOWM=;
-	b=0+Dit7uxsZZvdgpO2fMybTesUbTijEtOKXKadUyafsUabngqB9aB+J0mQ492qpHqOOeG
-	 JSbZ+qp67v7gvbXXpUwK8csQeT48Uymx7vTAchOFECbwbiaUZ+6TDY3gwCFPVmuJvpCBW
-	 TgbsluxV7MU3BI2rOuXKkRLyIXMPjI4MxDE4DI36jiu2Aomj/5bxGTJkHrsnlIDbMOe/O
-	 1tM+QDACnoG7od9CHLR/4/KfXCXjGFGH/dfwzQ6QiFbu3wTC4lJC5Bz2Ue4JUUgw9Bmx1
-	 cP0RvlddC0AuyPeZ2ajWyZZb2jypNn2xgfmVI9hWotU6EJgrSo8JFaWTWoNJr9Z5+lA==
+	bh=R4d8Wp1NElqR9YXUZCPT1zpr3voxVCzh5MlmEh4J1vY=;
+	b=BQiutMUsJF2m9c0Ehg67Z1gsmh0qvRkqbScB51RLSxTP/2YUSDJWM9EZr2CDQxPU2GQw
+	 rmbF9xQIMKbL5/jP09cDe1DZED+jPFuCzGi0xxbAboLTxvG+A5Nm5y9iAv9amkalfDGh5
+	 cWjhqXvSBYgISQNodblUTMrcro4d9imBeRsMcVgk8WO0bWbfVPvP+AUz1RUJwTUXvNtSv
+	 B+hrcA2fWWHFdQuyTgImG9xmpxTIRO2HL7m4Iu1U+XwrPCH6bZfELB35xIHnbcc4m67ID
+	 jH9MWkKQAK4hRrgaGy1M4usZfexPFZ6FqrP5N0IuLI0G5m9d3/Rz6xQctcFXZcMTPVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeS0ekfA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzq+nyPn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC45606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33397606A33A
 	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeS0ekfA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22F3C1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzq+nyPn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD961F000DB;
 	Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797695978;
-	bh=O6oDd4jkYIYMYphUFUHm+KdiGfn71G3eA7WScaUDOWM=;
+	bh=R4d8Wp1NElqR9YXUZCPT1zpr3voxVCzh5MlmEh4J1vY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WeS0ekfAU0LDTCFDU7efVx16Rg9ryVwiTqVhqMMqLdoocrVsYvyv4yUkmqQJzwG7Q
-	 HvAPM1ysCeD/RAtf8sMFCsff1YXiVOhxJtHHwlmRVX+bUNj8kPZdOh8H2nzGYaJbkb
-	 AEJcNYavHVKZCa6cVnwFQKVHRP/N5LMCLQxn90yASvaNlGOExla9LiNh9zwKdAEf9j
-	 fD/0cJzawrNFbbXbyuH75rVIAYACKopoeG1bSZ0uEzUfdgKEhS5t/0dEpjFSsQALlt
-	 G+WN+jNBcIwyu0XpTPDQGuyW+E8fZP4AOxh1DMnoQV4zxnPKOfCUtGjVlGtLYnyT14
-	 csjVTIPfNtCSQ==
-Message-ID: <sashiko-outbox-279635@kernel.org>
+	b=mzq+nyPnSnOotxVBy5dF1Yp4YMSwSYigYWzzD4tHqPZzpb7FdxTrAt4KomqtEiva1
+	 wiaL1biFrCTbrBGJsFyPNcCLTXE5JpjNWu88UMuz32snDh67j8HZL0BfnOiZDcStCk
+	 3rhnQSnGDfvjGEkZsXVvHsrzrK+Oy5onsYF5w7BdGdDAikPllf+rECC9NgylN8+P+9
+	 AIAZvRWHvV0dZw1C0MgKfcA87eGW0ufuNiUw8TxoGUY6nca8OGmmtaulauIx3LruK8
+	 HllX91Y2kQ16fsnqwMBcqMds4DIB+6/XdadZ4SRnHyeKa7Pm15IK6sV2JmG+wEFjrE
+	 tcTQOVHJWjhyQ==
+Message-ID: <sashiko-outbox-279637@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] KVM: nVMX: Check SS.DPL and the injected event on
- nested VM-Entry into HLT
+Subject: Re: [PATCH 2/2] KVM: selftests: Test the sregs round trip with
+ CS.L=1 outside long mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261219154622.4082832-2-amirmohammad.eftekhar@cispa.de>
-References: <20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de>
- <20261219154622.4082832-2-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261219154535.4082048-3-amirmohammad.eftekhar@cispa.de>
+References: <20261219154535.4082048-1-amirmohammad.eftekhar@cispa.de>
+ <20261219154535.4082048-3-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,76 +61,193 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:59:37 +0000
+Date: Sat, 19 Dec 2026 15:59:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] kvm: nested_check_guest_non_reg_state() checks stale entry
-  event on restore
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] KVM: selftests: one-shot alarm(1) races with __vcpu_run() in
+  TEST_VMX mode
+- [Low] KVM: selftests: adds standalone sregs_roundtrip_test instead of
+  extending set_sregs_test
+- [Low] KVM: selftests: missing kselftest TAP reporting and skip reasons
+  in main()
+- [Low] KVM: selftests: test_sregs_roundtrip() skips CS.L readback after
+  KVM_SET_SREGS
+- [Low] KVM: selftests: run_guest() overwrites save->rflags in
+  l1_svm_code()
+- [Low] KVM: selftests: l1_svm_code() uses raw hex masks instead of
+  SVM_SELECTOR_*_MASK
 --
 
-commit ef81844cde39b9f1c42cf2dc3955124162582c46
+commit 73e74e3b02668895a4c1705abebfa5115e8bae8a
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-KVM: nVMX: Check SS.DPL and the injected event on nested VM-Entry into HLT
+KVM: selftests: Test the sregs round trip with CS.L=3D1 outside long mode
 
-This commit adds VM-entry consistency checks for GUEST_ACTIVITY_HLT in
-nested_check_guest_non_reg_state(), rejecting non-zero SS.DPL and
-injected events other than external interrupts, NMIs, #DB, #MC, and
-pending MTF VM-exits.
+This commit adds an x86 KVM selftest that enters 32-bit protected mode
+with CS.L=3D1 via RSM, nested SVM, and nested VMX, then checks that
+KVM_SET_SREGS accepts the state returned by KVM_GET_SREGS on both the
+same vCPU and a newly created vCPU.
 
-> diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-> index ff677ff641084..9197d4e596bb3 100644
-> --- a/arch/x86/kvm/vmx/nested.c
-> +++ b/arch/x86/kvm/vmx/nested.c
-> @@ -3269,6 +3269,28 @@ static int nested_check_guest_non_reg_state(struct=
- vmcs12 *vmcs12)
->  	    CC(vmcs12->vm_entry_intr_info_field & INTR_INFO_VALID_MASK))
->  		return -EINVAL;
-> =20
-> +	if (vmcs12->guest_activity_state =3D=3D GUEST_ACTIVITY_HLT) {
-> +		u32 intr_info =3D vmcs12->vm_entry_intr_info_field;
-> +		u32 type =3D intr_info & INTR_INFO_INTR_TYPE_MASK;
-> +		u8 vector =3D intr_info & INTR_INFO_VECTOR_MASK;
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/sel=
+ftests/kvm/Makefile.kvm
+> index 283c59d7649c6..ad26e55df7072 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -116,6 +116,7 @@ TEST_GEN_PROGS_x86 +=3D x86/private_mem_kvm_exits_test
+>  TEST_GEN_PROGS_x86 +=3D x86/save_restore_pf_stress_test
+>  TEST_GEN_PROGS_x86 +=3D x86/set_boot_cpu_id
+>  TEST_GEN_PROGS_x86 +=3D x86/set_sregs_test
+> +TEST_GEN_PROGS_x86 +=3D x86/sregs_roundtrip_test
+>  TEST_GEN_PROGS_x86 +=3D x86/smaller_maxphyaddr_emulation_test
+>  TEST_GEN_PROGS_x86 +=3D x86/smm_test
+>  TEST_GEN_PROGS_x86 +=3D x86/state_test
+
+[Severity: Low]
+Should this test case be folded into x86/set_sregs_test.c rather than
+adding a new standalone binary?  set_sregs_test.c already tests
+KVM_SET_SREGS validation in the same directory, and extending an existing
+selftest is generally preferred over a separate file for one narrow
+variant.
+
+> diff --git a/tools/testing/selftests/kvm/x86/sregs_roundtrip_test.c b/too=
+ls/testing/selftests/kvm/x86/sregs_roundtrip_test.c
+> new file mode 100644
+> index 0000000000000..334f9f6a42e07
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/x86/sregs_roundtrip_test.c
+
+[ ... ]
+
+> +	/* Type=3D0xb, S, P, L, G; D=3D0. */
+> +	save->cs.selector =3D 8;
+> +	save->cs.attrib =3D 0xb | 0x10 | 0x80 | 0x200 | 0x800;
+> +	save->cs.base =3D 0;
+> +	save->cs.limit =3D 0xffffffff;
+> +	/* Type=3D3, S, P, D, G. */
+> +	for (i =3D 0; i < ARRAY_SIZE(data_segs); i++)
+> +		*data_segs[i] =3D (struct vmcb_seg){ 0x10, 0x3 | 0x10 | 0x80 | 0x400 |=
+ 0x800,
+> +						   0xffffffff, 0 };
+
+[Severity: Low]
+Could these raw hex attribute masks reuse the SVM_SELECTOR_*_MASK macros
+(SVM_SELECTOR_S_MASK, SVM_SELECTOR_P_MASK, SVM_SELECTOR_L_MASK,
+SVM_SELECTOR_DB_MASK, SVM_SELECTOR_G_MASK) from include/x86/svm.h?
+They are already in scope via svm_util.h and used by generic_svm_setup().
+
+> +	save->rip =3D code_gpa;
+> +	save->rflags =3D 2;
+> +	run_guest(svm->vmcb, svm->vmcb_gpa);
+
+[Severity: Low]
+Is save->rflags =3D 2 dead code here?  run_guest() unconditionally copies
+guest_regs.rflags into vmcb->save.rflags before executing vmrun, and
+guest_regs.rflags is never initialized, so L2 is entered with rflags 0
+in the VMCB.
+
+KVM currently hides this because nested_vmcb02_prepare_save() forces
+X86_EFLAGS_FIXED, so setting guest_regs.rflags =3D X86_EFLAGS_FIXED
+instead would match the intent.
+
+[ ... ]
+
+> +	if (mode =3D=3D TEST_VMX) {
+> +		struct sigaction sa =3D { .sa_handler =3D sigalrm_handler };
+> +		static u8 buf[16384] __aligned(8);
+> +		struct kvm_nested_state *state =3D (void *)buf;
+> +		int r;
 > +
-> +		/* HLT requires CPL0, i.e. SS.DPL must be 0. */
-> +		if (CC(VMX_AR_DPL(vmcs12->guest_ss_ar_bytes)))
-> +			return -EINVAL;
+> +		/* L2 halts in guest mode, i.e. KVM_RUN returns only on a signal. */
+> +		sigaction(SIGALRM, &sa, NULL);
+> +		alarm(1);
+> +		r =3D __vcpu_run(vcpu);
+> +		alarm(0);
+> +		if (!r && get_ucall(vcpu, &uc) =3D=3D UCALL_ABORT)
+> +			REPORT_GUEST_ASSERT(uc);
+> +		TEST_ASSERT(r && errno =3D=3D EINTR, "Expected KVM_RUN to block in L2,=
+ r =3D %d", r);
 > +
-> +		/*
-> +		 * The only events that can be injected into HLT are external
-> +		 * interrupts, NMIs, #DB, #MC and the pending MTF VM-Exit.
-> +		 */
-> +		if (CC((intr_info & INTR_INFO_VALID_MASK) &&
-> +		       type !=3D INTR_TYPE_EXT_INTR &&
-> +		       type !=3D INTR_TYPE_NMI_INTR &&
-> +		       !(type =3D=3D INTR_TYPE_HARD_EXCEPTION &&
-> +			 (vector =3D=3D DB_VECTOR || vector =3D=3D MC_VECTOR)) &&
-> +		       !(type =3D=3D INTR_TYPE_OTHER_EVENT && vector =3D=3D 0)))
-> +			return -EINVAL;
+> +		state->size =3D sizeof(buf);
+> +		vcpu_nested_state_get(vcpu, state);
+> +		TEST_ASSERT(state->flags & KVM_STATE_NESTED_GUEST_MODE, "vCPU not in L=
+2");
+> +		return;
+> +	}
 
 [Severity: Medium]
-Can this reject a valid vmcs12 during KVM_SET_NESTED_STATE when
-vm_entry_intr_info_field holds a stale, already-delivered event?
+Can this one-shot alarm(1) deadlock or fail spuriously if scheduling
+delays hit TEST_VMX?
 
-If L1 enters an active L2 with CPU_BASED_HLT_EXITING clear and injects
-an event like #PF, vmx_vcpu_run() clears nested_run_pending after
-delivery, while vm_entry_intr_info_field keeps INTR_INFO_VALID_MASK set
-until prepare_vmcs12() runs on an L2-to-L1 exit.
+Because vm_create_with_one_vcpu() sets up an in-kernel irqchip,
+GUEST_ACTIVITY_HLT transitions the vCPU to KVM_MP_STATE_HALTED inside
+__kvm_emulate_halt() so KVM_RUN blocks until a signal arrives.  If the
+one-shot SIGALRM fires before __vcpu_run() enters the ioctl, the signal
+is consumed in userspace and no timer remains armed:
 
-If L2 then executes HLT before exiting to L1, L0 intercepts it and sets
-KVM_MP_STATE_HALTED.  sync_vmcs02_to_vmcs12() exports GUEST_ACTIVITY_HLT
-during KVM_GET_NESTED_STATE without clearing vm_entry_intr_info_field.
+run_to_cs_l_outside_long_mode()
+  alarm(1)
+  <SIGALRM fires before KVM_RUN>
+    sigalrm_handler()
+  __vcpu_run(vcpu)
+    L1 vmlaunch() -> GUEST_ACTIVITY_HLT  <-- blocks forever
 
-On restore, vmx_set_nested_state() clears nested_run_pending before
-nested_vmx_check_restored_vmcs12() calls nested_vmx_check_guest_state().
-Live migration then fails with -EINVAL even though prepare_vmcs02_early()
-ignores vm_entry_intr_info_field when nested_run_pending is 0.
+Conversely, if SIGALRM arrives during KVM_RUN before L1 completes
+vmlaunch(), __vcpu_run() returns EINTR while still in L1 and the
+KVM_STATE_NESTED_GUEST_MODE assertion fails.
 
-Should the vm_entry_intr_info_field check be gated on
-nested_run_pending, like the VM_ENTRY_LOAD_IA32_EFER check in
-nested_vmx_check_guest_state()?
+Using a repeating timer via setitimer() (or blocking SIGALRM outside
+KVM_RUN via KVM_SET_SIGNAL_MASK) and retrying __vcpu_run() until
+KVM_STATE_NESTED_GUEST_MODE is set would avoid both races.
+
+[ ... ]
+
+> +	r =3D _vcpu_sregs_set(vcpu, &sregs);
+> +	TEST_ASSERT(!r, "KVM_SET_SREGS refused the registers KVM_GET_SREGS retu=
+rned, errno =3D %d",
+> +		    errno);
+> +
+> +	new_vm =3D vm_create_with_one_vcpu(&new_vcpu, l1_rsm_code);
+> +	r =3D _vcpu_sregs_set(new_vcpu, &sregs);
+> +	TEST_ASSERT(!r, "KVM_SET_SREGS on a new vCPU refused the registers, err=
+no =3D %d", errno);
+
+[Severity: Low]
+Would it be worth calling vcpu_sregs_get() after _vcpu_sregs_set() on
+both vCPUs to confirm CS.L=3D1 and EFER.LMA=3D0 were preserved?  As written,
+a regression that silently clears CS.L during KVM_SET_SREGS would still
+pass.
+
+[ ... ]
+
+> +int main(void)
+> +{
+> +	bool has_smm =3D kvm_has_cap(KVM_CAP_X86_SMM);
+> +	bool has_svm =3D kvm_cpu_has(X86_FEATURE_SVM);
+> +	bool has_vmx =3D kvm_cpu_has(X86_FEATURE_VMX);
+> +
+> +	TEST_REQUIRE(has_smm || has_svm || has_vmx);
+> +
+> +	if (has_smm)
+> +		test_sregs_roundtrip(TEST_RSM);
+> +	if (has_svm)
+> +		test_sregs_roundtrip(TEST_SVM);
+> +	if (has_vmx)
+> +		test_sregs_roundtrip(TEST_VMX);
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Does this test need to report results through the kselftest.h wrappers
+(ksft_print_header(), ksft_set_plan(), ksft_test_result_pass(),
+ksft_test_result_skip(), and ksft_finished()) instead of pr_info() in
+test_sregs_roundtrip() and a bare return 0?
+
+Because SVM and VMX are mutually exclusive on any x86 host, at least one
+sub-test is always silently skipped here without a skip record or reason
+string indicating which capability or feature is missing.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219154622.4082=
-832-1-amirmohammad.eftekhar@cispa.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219154535.4082=
+048-1-amirmohammad.eftekhar@cispa.de?part=3D2
