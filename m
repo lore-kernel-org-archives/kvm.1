@@ -1,75 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696523;
-	b=qAutCnM/nYnOZiyJtjYoDdqcen4EgrZFPCrKr2nORO6L4MUIbvrJ7uPCBPsC6CNU2doW
-	 +p0m9argiLAiMapsXCu7+3mhl6Ehwg6oyjsIfMhHUcJPJV6u65RhiLk6YKambToWzqjXj
-	 WjWYCY///d6Ml8IZglzt5fyVfa67C9jGLvCk76iiiCGCT7fJzfe0fHc1VtWyokw47fi0n
-	 DxTwv+DW9n9J9ELkc3GVkcPomH8PdkC9c1EO/MQO/+JmWyJldA+DYkImLx7B9z9gC4DEp
-	 7Eof+qpunthgRRAoClvZcm/AH1s6LHlR2Uv9C5lOa17Eyy/8Xu1OTBUn5EQZJLg1Jag==
+	t=1797696692;
+	b=4p0wkSgyMrZxyT/+TjIbdeCz3gLOOxk0YJBcZ2UMkWmAMqwEzbbh7cO+Ao9K8ZdNoOdw
+	 eEM6GmBJOQ++WVnz/1y7Cz6vEe5EtcoLUav8Et3QuO9fR2sGZWHDHiq7qr8VUV+JgsAff
+	 qip+lN0Y93GLXb7Se0qR2Yh23iBAuuriIUyzVsinq329BTcYrNKcfAO/hFj9fvF6Qk3Ap
+	 0/c/poCw27GjEOcH3zYmw5wW9BR2KvsQbqKlJRifwWHi3Zo8VJdVrMm8XZ5syIt915dE+
+	 itYbpC7X0XWDdbyLPeyLGIR2jEOAvAHzZPU1UIAZRZa2W7xarPHSpzY5ksHKECafc3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696692;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=IXb8v3dO37SBdEicIyBANi8UeYquNFzoNNYdm5U9lNk=;
-	b=ZyQOfaBk5hgbdJ6tzyxm4LTDY9Fg1qpqsW6jMbJstUMfG4eFeo7D2a5PlpWFB3mcm4X8
-	 SplzRnXJxFDGLZGZ26OlcAWVFkS1iiH5S3ciWcVmOxPs5MbEl+951vzTkNAd58OC4hrPO
-	 iS25aOEMoa9ghtNF4+GVozYqd5EAMHtDfgKnuBpccg7QZgONVjFUywuFiDDNZTTOYHkgh
-	 BKU9miwTh6pT6aadY+OMlD4f2syK0Rrgpvz+sGrSAJ/G4bVzqoeMZYnIpU7jLn0Aih1D0
-	 ouMYBrqCh5demKZnh8egaAr74WB6OEpLWprrR9CNjdM5CZrCXOKC4VgyVCUimly8tsA==
+	bh=XFZ8thIlsEU6HlBhv9k+51Fd457xgFt346jK6bJogcQ=;
+	b=RiUj6GuvC7EdMenYpl0vdT9dF1XCVIjw7KdbJ/EOoN5L+yeczbwnAGQ0b286jFn035Ox
+	 xms+Zvdrk4UH5jGDuXBqg0GD2bqM42tUVm8bwO58pYelTwvCA8bd3jfVDmSiISYrcCDFk
+	 B51U/DBnroA9qBiVG9fYjIYoclfN35qW/OD8Yx5JZqAOb4yyYpaQ67jI1hfVP5Cw1UKtZ
+	 xdepnaPexM3IKdiOlR5bCd+FOQ/Kr/iitwRdyP/S+Pz0oPMCiDXp2EfqVhSiEgMjIUOEp
+	 pfDNURVYKLDwBtPq1vXy3PppNbYxVy3IW2v4CxjCjCobijJmWzFaBsxqsfJtjadizhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cispa.de;
 	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Ad1IU3Tr;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=HZGzMNAj;
 	arc=none smtp.remote-ip=134.76.10.21
 Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A506606A32F;
-	Sat, 19 Dec 2026 16:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A506606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC99C606A32F;
+	Sat, 19 Dec 2026 16:11:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC99C606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Ad1IU3Tr
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=HZGzMNAj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
 	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
 	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=IXb8v3dO37SBdEicIyBANi8UeYquNFzoNNYdm5U9lNk=; b=Ad1IU3TrKbGRzsmlZvFRrJu9eF
-	ZwrnQZqBuKum0FI0F4SmVSFY6LIl1vHw8fi+iuthldElxsAIzUQtdd3A+IBG8D6A7rIO9ysHAheJ0
-	/BZ1NUBzB6jD8AtIIhXchfPulyG/n9sggNBhLj5kDqUzl44iQTylOFTOVmoSbBYKywRvhjIJQFzMw
-	EbtD060NTJbwD7AaeNNTWdsFCII8WYrfjIqaYaDZuBOAgbFBYkLJoWdJI/kxRg8YbJKqb3YUKYFLV
-	xO++OF5LvFAxO+EMXHcs4D0ifPkD+UrGDWZ1ZEROtHxSdPCo2SJIOQGpUIG5ZTmQvMbAGT+N4w9Ua
-	Dv2sJ3HQ==;
-Received: from mailer.gwdg.de ([134.76.10.26]:42047)
+	bh=XFZ8thIlsEU6HlBhv9k+51Fd457xgFt346jK6bJogcQ=; b=HZGzMNAjrHGuvbXOKu5DsmmpRs
+	/UCPR8H46MF/1VcKPe35UC+HT/M4o1t9ZCOBkQgsA1OAIFCDVhQn+1DXR6zbYaSTdd3UVIhlUEAsJ
+	H9dMyQIElp4xYDi06pLXRLl9e0xiYVDvmyGbHnfmZfnxsvKq4qm4QraxX3qE1IrEJuk9dJAAmjzz7
+	sVv6TkR4XB/Khnf9aaRUImsRO7gBkCP2/3o4VSzHmLbh1AXt3hT6A8+OE+s7n0ng5jCqC3pX1so3c
+	6etjvJtOV1XPZjOj8m6rDQC+H3DL/5teRvxIPtTDL6Ah+Wck67zvowjzZ8iv/usDlsDbTnu9vkh9e
+	c0ZGDvNQ==;
+Received: from mailer.gwdg.de ([134.76.10.26]:54157)
 	by mailer.gwdg.de with esmtp (GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xewz8-007ZQz-2u;
-	Sat, 19 Dec 2026 17:08:38 +0100
+	id 1xex1o-007ZRh-1N;
+	Sat, 19 Dec 2026 17:11:24 +0100
 Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
 	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
 	(GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xewz8-000000007X1-3Wgr;
-	Sat, 19 Dec 2026 17:08:38 +0100
+	id 1xex1o-000000007ye-1WLc;
+	Sat, 19 Dec 2026 17:11:24 +0100
 Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
  (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Sat, 19 Dec
- 2026 17:08:38 +0100
+ 2026 17:11:18 +0100
 From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <pawan.kumar.gupta@linux.intel.com>,
-	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
-Subject: [PATCH] KVM: x86/mmu: Track host MMIO mappings VM-wide for shadow MMU roots
-Date: Sat, 19 Dec 2026 17:08:28 +0100
-Message-ID: <20261219160828.4102526-1-amirmohammad.eftekhar@cispa.de>
+To: <tglx@kernel.org>, <bp@alien8.de>, <peterz@infradead.org>,
+	<jpoimboe@kernel.org>
+CC: <pawan.kumar.gupta@linux.intel.com>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>, <seanjc@google.com>,
+	<pbonzini@redhat.com>, <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <amirmohammad.eftekhar@cispa.de>,
+	<amirmohammadeftekhar@gmail.com>
+Subject: [PATCH] Documentation: l1tf: Describe the actual L2->L1 flush behaviour for nested VMX
+Date: Sat, 19 Dec 2026 17:11:07 +0100
+Message-ID: <20261219161107.4104942-1-amirmohammad.eftekhar@cispa.de>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -87,92 +89,44 @@ X-ClientProxiedBy: MBX19-SUB-03.um.gwdg.de (10.108.142.68) To
 X-Virus-Scanned: (clean) by clamav
 X-Spam-Level: -
 
-To decide whether a VM-Enter needs the MMIO Stale Data VERW, KVM looks
-at has_mapped_host_mmio of the current root, which gets set on whatever
-root is active when a host MMIO SPTE is installed.  That's fine for TDP
-MMU roots, which never share page tables.  It isn't for the shadow MMU
-(nested TDP and legacy shadow paging), where shadow pages are found by
-gfn+role and linked into every root that walks to them.  A root that
-links an existing child page that already maps host MMIO can reach that
-MMIO without ever installing an MMIO SPTE itself, and the flag isn't
-propagated when the child is linked.  VM-Enters on that root then skip
-the VERW even though the guest can access host MMIO.
+Section 3.4 says that KVM flushes L1D "on every switch from the nested
+virtual machine to the nested hypervisor".  KVM has never done that.
+Only the emulated VMLAUNCH/VMRESUME requests a flush.  An emulated nested
+VM-Exit goes through the same "cond" heuristics as any other VM-Exit.
+Describe what the code actually does.
 
-E.g. with nested EPT, if L1 uses two EPTPs whose PML4s point at the same
-lower-level tables, and L2 touches a passthrough BAR through the first
-one, L2 entries on the second EPTP skip the VERW.  With EPTP switching,
-L2 can even set this up by itself via VMFUNC.  With shadow paging, all
-guest CR3s share the kernel half of the tables.
+Whatever the nested VM-Exit pulls into L1D still isn't exposed to the
+nested virtual machine, since every path back into it (nested_vmx_run(),
+RSM via the emulator, KVM_SET_NESTED_STATE + vcpu_load) requests a flush.
 
-Track host MMIO VM-wide for shadow MMU roots, like KVM already does for
-"special" roots.  Shadow MMU roots are uncommon where performance
-matters, and TDP MMU roots keep the per-root tracking.
-
-Fixes: 83ebe7157483 ("KVM: VMX: Apply MMIO Stale Data mitigation if KVM maps MMIO into the guest")
+Fixes: 5b76a3cff011 ("KVM: VMX: Tell the nested hypervisor to skip L1D flush on vmentry")
 Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 ---
-This is the second hole in the MMIO Stale Data clear on VM-Enter, next to
-the one in "KVM: VMX: Don't disable FB_CLEAR when doing the MMIO Stale
-Data VERW", which I posted on 2026-11-24.  On hosts where both apply,
-L0->L2 entries don't get an effective fill buffer clear until both are
-fixed.
+ Documentation/admin-guide/hw-vuln/l1tf.rst |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-None of my machines are affected by MMIO Stale Data, so I tested this in
-a VM whose L1 sees itself as affected by MMIO Stale Data only.  With
-nested EPT (L1 switching EPTPs via VMRESUME, and L2 via VMFUNC) and with
-ept=0, KVM skipped the VERW for a root that reaches a passthrough BAR
-through shared shadow pages.  With the patch it always does the VERW.  I
-haven't measured an actual leak on affected hardware.  The patch is
-against kvm-x86/next 692aec42b449 and applies to mainline too.
-
- arch/x86/kvm/mmu/spte.c |    2 +-
- arch/x86/kvm/mmu/spte.h |   16 +++++++++++++++-
- 2 files changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/kvm/mmu/spte.c b/arch/x86/kvm/mmu/spte.c
-index 5fc27e9733b3..a8c4d93c8dad 100644
---- a/arch/x86/kvm/mmu/spte.c
-+++ b/arch/x86/kvm/mmu/spte.c
-@@ -144,7 +144,7 @@ static void kvm_track_host_mmio_mapping(struct kvm_vcpu *vcpu)
- {
- 	struct kvm_mmu_page *root = root_to_sp(vcpu->arch.mmu->root.hpa);
+diff --git a/Documentation/admin-guide/hw-vuln/l1tf.rst b/Documentation/admin-guide/hw-vuln/l1tf.rst
+--- a/Documentation/admin-guide/hw-vuln/l1tf.rst
++++ b/Documentation/admin-guide/hw-vuln/l1tf.rst
+@@ -563,10 +563,17 @@
+    nested virtual machine, so that the nested hypervisor's secrets are not
+    exposed to the nested virtual machine;
  
--	if (root)
-+	if (kvm_mmu_root_tracks_host_mmio(root))
- 		WRITE_ONCE(root->has_mapped_host_mmio, true);
- 	else
- 		WRITE_ONCE(vcpu->kvm->arch.has_mapped_host_mmio, true);
-diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
-index e730717824b3..d656ff46b13e 100644
---- a/arch/x86/kvm/mmu/spte.h
-+++ b/arch/x86/kvm/mmu/spte.h
-@@ -292,11 +292,25 @@ static inline bool is_mirror_sptep(tdp_ptep_t sptep)
- 	return is_mirror_sp(sptep_to_sp(rcu_dereference(sptep)));
- }
+- - Flush the L1D cache on every switch from the nested virtual machine to
+-   the nested hypervisor; this is a complex operation, and flushing the L1D
+-   cache avoids that the bare metal hypervisor's secrets are exposed to the
+-   nested virtual machine;
++ - Treat a switch from the nested virtual machine to the nested hypervisor
++   like any other VMEXIT handled by the bare metal hypervisor: with the
++   'always' L1D flush mode the L1D cache is flushed before the nested
++   hypervisor runs again; with the default 'cond' mode it is flushed only
++   if the switch went through one of the code paths that always request a
++   flush (e.g. the instruction emulator, an interrupt, or rescheduling of
++   the vCPU), so the bare metal hypervisor's address space layout may be
++   exposed to the nested hypervisor, as described for the 'cond' mode
++   above.  Data that the switch brings into the L1D cache is not exposed to
++   the nested virtual machine, because the next switch back to it flushes
++   the L1D cache;
  
-+/*
-+ * Host MMIO mappings are tracked per root only for TDP MMU roots, whose page
-+ * tables are never shared with other roots.  Shadow MMU page tables (legacy
-+ * shadow paging, nested TDP) are looked up by gfn+role and linked into every
-+ * root that walks to them, i.e. a root can reach a host MMIO SPTE that was
-+ * created while a different root was active, and nothing propagates the
-+ * per-root flag when an existing child is linked.  Track host MMIO VM-wide for
-+ * shadow MMU roots (and for "special" roots, which have no kvm_mmu_page).
-+ */
-+static inline bool kvm_mmu_root_tracks_host_mmio(struct kvm_mmu_page *root)
-+{
-+	return root && root->tdp_mmu_page;
-+}
-+
- static inline bool kvm_vcpu_can_access_host_mmio(struct kvm_vcpu *vcpu)
- {
- 	struct kvm_mmu_page *root = root_to_sp(vcpu->arch.mmu->root.hpa);
- 
--	if (root)
-+	if (kvm_mmu_root_tracks_host_mmio(root))
- 		return READ_ONCE(root->has_mapped_host_mmio);
- 
- 	return READ_ONCE(vcpu->kvm->arch.has_mapped_host_mmio);
--- 
-2.34.1
-
+  - Instruct the nested hypervisor to not perform any L1D cache flush. This
+    is an optimization to avoid double L1D flushing.
