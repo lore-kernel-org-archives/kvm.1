@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668857;
-	b=elWxkzkD2gCqLN2569HSuWgBjYw4C5mHn/ltz890b6WymNNJId+NvKRxr7AT2fzPCPY6
-	 7qXDzLpsDkhmH3UvkAa/oHR8Zxea1QJYNkSYiYEDA74HDKRq+FHnAs+ONfkWuK6svzxnD
-	 UP/GzvFeU3mWPrSKlf4sgKMU+3taZkLdF0RLrpERMRGIgnwZknnIKaJtrbm3bwpswa2vn
-	 Tikil+ESvwsXjgVInXg5xVuP73lMVbzBY8dkjAFXzoB4erj5rsAr68Epq6LwvyMi8BaxN
-	 60SVfZpbx5fhEQIhJ0kM50PGmbF9bdMyVkCFP1Lj59VILIYXR7jTaXFP/PC2BW2YWyg==
+	t=1797669109;
+	b=SiEXeJnvw1atjjQyVbhcMdm99aZLyhgAvDcNwuq1Lvto7qV/WJHxV1ZDCVMYprGQpF4N
+	 AqNktK7Msl4KDyGQqtuL+YF9FSd763uXYTZorZMFBSIq/w3p1j+BcfBNP5KUOZxfNPPR6
+	 K/eH2wcuKb5t1Ylt9KogeukQdJNw2nZeglP3HjA4C2fMVD2HrJ9qutGzOp4JxIRT2bTCo
+	 x89vS2ZFeu/h29rvCtA9WXqmivk3p5PVpck5eB21f3AePUlaLsPtF/ck3WKNhcm+Uf3ZT
+	 JK9TYFKBoc9YHegk5udP3+v3pXKsFsIZxghDStEwkjSOdtsp/1Po3anA9WYMDtJ9miA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668857;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
-	b=lBjNQfCL8yDjn8egwW6s4XPN8kOXQemiFI7e9hUYhlpzBWMMqURFYtAF3V6HlW4L0sIa
-	 wferFy5EYoFQgS5Ejl/HLMMJumYq/5d9XVMJkAT9DPsQEAtLoe89Lclp7+ZSVkg+qFh3H
-	 3kMeS3TgApE2ae00KattpJyqzffiknjQgtL44YFlKk7OhwR1NndJZXfEBtr4/bUKQZ38/
-	 PmNuR09mKTWpFC44fQoPzvI1TUzxQbrxK96jlJjn4LtmXaqdbOrr1assgEES8hy/LlbeG
-	 1fcOJ1omtodOwr6oxScIKlfteGghKTkiMOn2Vts5ZQOMe+fxqmwhINhkNaLQ7bw6cOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669109;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DVI1eDVE+aPesKbOAYnH88q3AFwAU03u4Ta0Yp6qiPQ=;
+	b=FC3oSycTlF6bAG5/JHfHgwQ53rjQywA3Qv3IukLvwNN9HG5qfRgelSvYq6BLlL+rvxh7
+	 HNk6nELf+f/6OO0vkFrXQNX/rkbiD6A1ncp4axausedY7XYzGUXIhvVTirwg0GDvrz4y8
+	 662GO6PIqcLBsykC5cMvsHX0kuBbW6CcfFXVuEbp3+5g9POg5fEz9feNxx9lYr4aVQ8tR
+	 sdELvkkplHqmGWnkgmC5cLfIRD2/7awzDFGRitk5ZXFrso4NkmLkZmQRVW1YLZJ912muw
+	 477UuxecJLi4iJ0qFVseV4/iSRRwtRlye4JlVH1pUgavt+2suZAWfgZCn77CGJ7jSYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vgpu.io;
-	spf=pass smtp.mailfrom=vgpu.io;
-	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxCE1KOC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2308A606A332
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 08:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2308A606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96854606A32F
+	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 08:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1797668852; x=1797928052;
-	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Xnj63ucZzQotDp7lYzm0XKIKn8CbIMplHgd/+n7+qG9QR5bMQUX4cOnfCqjJ1jDq7
-	 vqirmaP/rUrYSot6RVo8r6Xr7SjBtsDTch9hlHFe3bRklS2Nr333YpFy4/LJDEG30Z
-	 dWik7C6lwzZHf4Hlwtv0d6x489le6VY8CFllgymlcAsFTkwiGXfcvctwm/F3MweiqR
-	 t56n3Arg6LRu8dWQ++lF3d4CCjpDX896lXWS8Bw7c5sgDktEGpqkXBg9qLQ/BsPOVt
-	 QyG418T9E+QkKeCZoDV0VaKyOodrqpHkZtZwWrf4mxINyiksIptUvmHuJl5j9wlat7
-	 x7mQCIJOPz7Jg==
-Date: Sat, 19 Dec 2026 08:27:29 +0000
-To: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "dakr@kernel.org" <dakr@kernel.org>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 479bb146a62227eeb3726bbad76777f45d3ec6a0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxCE1KOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5F41F000D9;
+	Sat, 19 Dec 2026 08:31:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797669109;
+	bh=DVI1eDVE+aPesKbOAYnH88q3AFwAU03u4Ta0Yp6qiPQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DxCE1KOCvWhJ8ZzsLQpeIqd1glwlaqXMFUqPrxW/YQpADq554rvTNfKF8lVYqfxFT
+	 z879AanizomMxdjG/cZdWGu0jCCCsDlaa4QxUo28ngRnGjqOkaRrVdTI/cdHqYPGhD
+	 54Ubsvorq5nigJPQV179S8h7BIm7Qv5o3HHnoKiCvQctjqSrtGVgD6nUJIsLyUWUp3
+	 S9RQJoMnxQJLi2Frwqqy/5YKX+wS5nFguFlgNNXDFri/bonBbuWgxzzKiRClhyiz2F
+	 9Pb+x/y2MeQGgDxbo8ziKkURB/efDzvh8w3P6M2voR16yYVXzM5Qdqg5bP1YPnEQdU
+	 ZfFZSHou+6Dvg==
+Message-ID: <sashiko-outbox-279236@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7] KVM: x86/mmu: Wait for lockless SPTE walkers before
+ freeing shadow pages
+Reply-To: sashiko-reviews@lists.linux.dev
+To: nanx95726@gmail.com
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261219081647.35013-1-nanx95726@gmail.com>
+References: <sashiko-outbox-279217@kernel.org>
+ <20261219081647.35013-1-nanx95726@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,204 +61,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b"; charset=utf-8
+Date: Sat, 19 Dec 2026 08:31:48 +0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
-Content-Type: multipart/mixed;boundary=---------------------253c876048c89a37bbab3ecd3d36dfcb
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: x86: handle lockless walker sync in
+  __hv_flush_remote_tlbs_range()
+--
 
------------------------253c876048c89a37bbab3ecd3d36dfcb
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+commit f9552d3550fb11fff13274b971232d0991aeade5
+Author: Hang Nan <nanx95726@gmail.com>
 
-Hi all,
+KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
 
-I am writing to gather early architectural feedback before preparing a
-patch series to upstream vgsp, a GPL-2.0 pure-C VFIO mediated device
-(mdev) host driver (proposed at drivers/vfio/pci/vgsp/) for GSP-capable
-NVIDIA GPUs (Turing TU10x and newer).
+This commit adds kvm_flush_remote_tlbs_sync() to wait for vCPUs in
+READING_SHADOW_PAGE_TABLES after an arch remote TLB flush, and switches
+kvm_mmu_commit_zap_page() to use it.
 
-vgsp allows multiple Linux and Windows KVM guests to share a single
-physical GPU using unmodified stock guest drivers (Linux NVIDIA open/
-proprietary drivers, Windows 10/11 WHQL WDDM drivers, and open-source
-nvdriver) without requiring SR-IOV VFs or proprietary license servers.
+> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+> index 5a782849521c9..f7cd0140d8cb5 100644
+> --- a/virt/kvm/kvm_main.c
+> +++ b/virt/kvm/kvm_main.c
+> @@ -306,12 +316,68 @@ void kvm_flush_remote_tlbs(struct kvm *kvm)
+>  	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
+>  	 * barrier here.
+>  	 */
+> -	if (!kvm_arch_flush_remote_tlbs(kvm)
+> -	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
+> +	if (!__kvm_flush_remote_tlbs(kvm) &&
+> +	    kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
+>  		++kvm->stat.generic.remote_tlb_flush;
+>  }
+>  EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs);
 
-This RFC proposes upstreaming the standalone pure-C driver currently on
-our master branch (v1.0.6), which loads all NVIDIA GSP and Falcon
-firmware through request_firmware() from standard linux-firmware paths.
-Because upstream nova-core is also being developed for GSP-based NVIDIA
-GPUs, we have additionally prototyped a nova-core auxiliary-bus version
-(linked below) and would appreciate maintainer guidance on the preferred
-upstream path before we split the code into a reviewable [PATCH v1]
-series.
+[ ... ]
 
-1. Architecture and Isolation Model
------------------------------------
+> +/*
+> + * Flush remote TLBs and wait for vCPUs that were walking shadow page ta=
+bles
+> + * locklessly before returning.
+> + */
+> +void kvm_flush_remote_tlbs_sync(struct kvm *kvm)
+> +{
+> +	if (__kvm_flush_remote_tlbs(kvm))
+> +		kvm_wait_for_lockless_walkers(kvm);
+> +	else if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
+> +		++kvm->stat.generic.remote_tlb_flush;
+> +}
 
-Modern NVIDIA GPUs offload Resource Manager (RM) control to an on-die
-RISC-V GPU System Processor (GSP). vgsp separates mediation from
-execution:
+[Severity: Low]
+As reported by Sean Christopherson on v1 [1], should lockless walker
+synchronization be handled in __hv_flush_remote_tlbs_range() instead of
+adding a new cross-architecture kvm_flush_remote_tlbs_sync() API for a
+single x86 caller?
 
-=C2=A0 a) Mediated control plane (host):
-=C2=A0 =C2=A0 =C2=A0- Each mdev exposes a virtual PCIe function through VF=
-IO (config
-=C2=A0 =C2=A0 =C2=A0 =C2=A0space, BAR0 shadow, MSI-X via eventfd, demand-p=
-aged BAR1 GMMU,
-=C2=A0 =C2=A0 =C2=A0 =C2=A0and a strict per-mdev VRAM quota).
-=C2=A0 =C2=A0 =C2=A0- Guest GSP boot handshakes and GSP-RM message-queue R=
-PCs are
-=C2=A0 =C2=A0 =C2=A0 =C2=A0terminated on the host. vgsp validates guest-su=
-pplied headers,
-=C2=A0 =C2=A0 =C2=A0 =C2=A0handles, sizes, and page-table apertures before=
- allocating
-=C2=A0 =C2=A0 =C2=A0 =C2=A0physical GPU resources via its own physical GSP=
--RM session.
+READING_SHADOW_PAGE_TABLES is x86-only and Hyper-V provides the only x86
+remote TLB flush callbacks.  Waiting in __hv_flush_remote_tlbs_range()
+when !ret && kvm_memslots_have_rmaps(kvm) (and !range if desired) avoids
+splitting generic TLB flush semantics and skips the scan on TDP MMU VMs.
 
-=C2=A0 b) Execution plane (physical silicon):
-=C2=A0 =C2=A0 =C2=A0- Guest channels (GR0, Copy Engine, Compute) and GMMU =
-page tables
-=C2=A0 =C2=A0 =C2=A0 =C2=A0(4-level VER2 on Turing/Ampere; 5-level VER3 wi=
-th 2 MiB huge
-=C2=A0 =C2=A0 =C2=A0 =C2=A0leaves on Blackwell) are mirrored onto disjoint=
- physical VRAM
-=C2=A0 =C2=A0 =C2=A0 =C2=A0slices and hardware runlist channels.
-=C2=A0 =C2=A0 =C2=A0- Teardown runs a mandatory Copy Engine zero-scrub of =
-released
-=C2=A0 =C2=A0 =C2=A0 =C2=A0VRAM (verified leaked_words=3D0) and GPU fault =
-containment; when
-=C2=A0 =C2=A0 =C2=A0 =C2=A0the last mdev is removed, the physical GPU clea=
-nly rebinds back
-=C2=A0 =C2=A0 =C2=A0 =C2=A0to the host driver without a reboot.
+Splitting the API also leaves the comment in kvm_flush_remote_tlbs()
+claiming to pair with walk_shadow_page_lockless_begin/end even though it
+no longer waits for lockless walkers after an arch remote TLB flush.
 
-2. Reference Implementations (C Master and Nova-Core Version)
--------------------------------------------------------------
+[1] https://lore.kernel.org/r/ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal
 
-=C2=A0 - Proposed C driver (master branch, v1.0.6):
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/tree/mast=
-er/kernel
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/blob/mast=
-er/docs/upstream.md
-
-=C2=A0 - Nova-Core 2nd-level auxiliary-bus version (non-fork prototype,
-=C2=A0 =C2=A0 "nova-core.vgsp" over drivers/gpu/nova-core/ + C ABI proposa=
-l):
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/12
-
-=C2=A0 - Stacked optional #![no_std] Rust isolation core prototype
-=C2=A0 =C2=A0 (CONFIG_VFIO_VGSP_RUST for RPC/GMMU/VRAM validation):
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/13
-
-=C2=A0 - Design comparison (standalone C vs. nova-core adoption):
-=C2=A0 =C2=A0 =C2=A0 https://open-iov.org/index.php/Nova-Core_Adoption_Deb=
-ate
-
-3. Current Hardware Testing and Build State (master, v1.0.6)
-------------------------------------------------------------
-
-=C2=A0 - Turing TU104 (x86_64, Linux 6.8):
-=C2=A0 =C2=A0 * 2-VM multi-tenant suite: sysfs VRAM quota enforcement, tea=
-rdown
-=C2=A0 =C2=A0 =C2=A0 GDDR6 zero-scrub (leaked_words=3D0), concurrent compu=
-te fairness,
-=C2=A0 =C2=A0 =C2=A0 noisy-neighbor containment, 0 GPU faults, clean host =
-rebind.
-=C2=A0 =C2=A0 * 3-hour simultaneous 3-OS mixed-API soak (Linux host + Wind=
-ows 10
-=C2=A0 =C2=A0 =C2=A0 WHQL 621.47 running D3D11/D3D12/Vulkan/OpenGL/CUDA + =
-Linux guest
-=C2=A0 =C2=A0 =C2=A0 620.85.02 running CUDA/Vulkan/OpenGL): 2.7M GSP RPCs,=
- flat VRAM
-=C2=A0 =C2=A0 =C2=A0 and ioremap accounting, 0 GPU faults, 0 unexpected ke=
-rnel warnings.
-=C2=A0 - Blackwell GB10 (2x DGX Spark, aarch64, Linux 7.0, Secure Boot):
-=C2=A0 =C2=A0 * 2-VM multi-tenant isolation (leaked_words=3D0, 0 faults) a=
-nd
-=C2=A0 =C2=A0 =C2=A0 sustained multi-node TP=3D2 inference soaks over RoCE=
- (0 faults).
-=C2=A0 - Build and firmware hygiene on master:
-=C2=A0 =C2=A0 * All firmware blobs loaded via request_firmware() with
-=C2=A0 =C2=A0 =C2=A0 MODULE_FIRMWARE() declarations (zero embedded firmwar=
-e or registry
-=C2=A0 =C2=A0 =C2=A0 hex arrays).
-=C2=A0 =C2=A0 * W=3D1 clean on x86_64 and aarch64, 0 errors under checkpat=
-ch.pl
-=C2=A0 =C2=A0 =C2=A0 across kernel/, and release builds (CONFIG_VFIO_VGSP_=
-DEBUG=3Dn)
-=C2=A0 =C2=A0 =C2=A0 strip all debugfs and fault-injection hooks.
-
-4. Planned Cleanup Before [PATCH v1]
-------------------------------------
-
-Before posting actual patches against linux-next, we plan to complete
-the remaining readiness items tracked in docs/upstream.md:
-
-=C2=A0 1) Strip all out-of-tree LINUX_VERSION_CODE / mdev_compat shims.
-=C2=A0 2) Run and resolve sparse (C=3D1) endianness and __iomem/__user che=
-cks.
-=C2=A0 3) Decompose the large C compilation units into bisectable patches
-=C2=A0 =C2=A0 =C2=A0(<2,500 lines per patch) for a focused Turing v1 serie=
-s, with
-=C2=A0 =C2=A0 =C2=A0Documentation/driver-api/vfio-vgsp.rst, sysfs ABI docs=
-, and a
-=C2=A0 =C2=A0 =C2=A0MAINTAINERS entry.
-
-5. Questions for Maintainers
-----------------------------
-
-=C2=A0 1) Subsystem placement: Is drivers/vfio/pci/vgsp/ (as a VFIO mdev
-=C2=A0 =C2=A0 =C2=A0parent driver) the right home, or would VFIO/DRM maint=
-ainers
-=C2=A0 =C2=A0 =C2=A0prefer another location?
-
-=C2=A0 2) Standalone C vs. nova-core coordination: We are proposing to
-=C2=A0 =C2=A0 =C2=A0upstream the pure-C driver (master) first so it does n=
-ot block on
-=C2=A0 =C2=A0 =C2=A0upcoming nova-core RM/FIFO/GR/CE APIs and works on non=
--SR-IOV
-=C2=A0 =C2=A0 =C2=A0consumer GPUs. Would maintainers prefer this standalon=
-e C v1 path,
-=C2=A0 =C2=A0 =C2=A0or would DRM/nova-core maintainers prefer that we targ=
-et the
-=C2=A0 =C2=A0 =C2=A02nd-level nova-core auxiliary-bus model prototyped in =
-PR #12
-=C2=A0 =C2=A0 =C2=A0instead?
-
-=C2=A0 3) Recommended [PATCH v1] scope: Would a Turing-only v1 series
-=C2=A0 =C2=A0 =C2=A0covering core VFIO/mdev lifecycle, GSP-RM mediation, G=
-MMU
-=C2=A0 =C2=A0 =C2=A0mirroring, and execution (leaving Ampere/Blackwell/GB1=
-0, VFIO
-=C2=A0 =C2=A0 =C2=A0migration v2, and host-video acceleration for follow-o=
-n series)
-=C2=A0 =C2=A0 =C2=A0be the right initial review unit?
-
-=C2=A0 4) uAPI / sysfs review: Are there specific VFIO mdev type, VRAM
-=C2=A0 =C2=A0 =C2=A0quota sysfs, or security boundary expectations we shou=
-ld design
-=C2=A0 =C2=A0 =C2=A0into v1 from the start?
-
-Thank you for your time and feedback.
-
-Best regards,
-Arthur Hanson Rasmusson <arthur@vgpu.io>
------------------------253c876048c89a37bbab3ecd3d36dfcb--
-
---------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsmP+EJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcme81gfpXcLalUSrgcIUUIlq50IVeg7mGsk0+6cn
-Chvk+xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABmSwD/ZLLcgbvjfTrAYvGN
-pscin4mP8E7KegXwTwYp97+ohUEBAIoCz8Aqht19Fs1VePMpTIHVrubweFPZ
-vhX00UZw450C
-=icq9
------END PGP SIGNATURE-----
-
-
---------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b--
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219081647.3501=
+3-1-nanx95726@gmail.com?part=3D1
