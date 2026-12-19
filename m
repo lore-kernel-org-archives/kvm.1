@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695827;
-	b=osDMaAHnHnN9gWHfn/wSwrs3SC4wkvsPvPzGTDaVWaw05/NLNevaaGaH+YJJlnK8NQcl
-	 WdDStKKsY6E1Z2aVd6xZrnR2tWZqidd31WfvOss7KOJnI6UEW/y8FFvlNcZS1X8uzNCeF
-	 LcHEsEZwJE4r4qQqufk+3Peex3KkBWsGgqRj5qXdTwINORylLlNvOEhMK/NPmH6yju7tk
-	 wp57I6twQeiQh5q8H8OIhlh2R2XWqGHC+BSvTeTCxz23nUU9XRkDN03MiGcYyK2kW1J7v
-	 twMuqJRno1SNa6vUalmKLpr8YhtPGMOZ+D7p6YUo5aNt4DrqSKiayJ1Kb9K+uK2vMDA==
+	t=1797695978;
+	b=0O7nGg1WSLrSgSiaNnv+b4A58Ifj1GfjVUxHf7omy1Yzr5b0UXHf05wsoascrAaMvBBA
+	 laeyVe26R7hNbNzcbAg1YxwvnfRRJt9e7YoZ50PuHc4cMhkL6QE+3ddfZ/lP86IjjJVEM
+	 HyjzuQh9m7AHCtf47MG8hXZFOlH73Q9T8BmXnbpVJxNh7t6rPzJKzA+IFAT/7MnT/uHq/
+	 3AVzjSzy7KYvlZzPcysw3Hee8FbdkciAIomvKgvUugXnbSkKYkh0fNCKQJm+e1BCVm2K+
+	 vKuBLix04tkWxnpeDqCvsVyRT/NT8LyGk1MvD5uNMkAtQbKl/s9ils0Jm1YXeL6Xz6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695978;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CSUV+pGpVkJTpUeM8CPWqhbhA2Vpr/5ZBQXywSMvILw=;
-	b=L3AoZzDom+tBp4rn2CbIc0OI3DWrq00HboUOhl1ifDyq7cdrdDx7RgXxWWU2w7h+cW90
-	 sbGw42ZU1fr9jT5Pvd8Jy7xJrxppMB3CNj/+crPe0GQR80UVdhOPVX2xIU6HCpF6AIXHZ
-	 wz28d3o/z+8iZZ6KrqTs2CVGtTiJtMgEB31myLOfVAYgbDqhCLsV5Ltnlfsh0Wa4+xlE3
-	 wzQYTWhfPqejcL7KWooWlvYorFbNpRf6gsZEan+RrrSMrF6pMmEhb0KiAobcOKvQ9DZS1
-	 NbsSyWy+dlUahlZSVfbFFVbXfL6lUk8moTWjAdVXtKR6YVSplUzSNpZ5lIbIQXrDUfg==
+	bh=O6oDd4jkYIYMYphUFUHm+KdiGfn71G3eA7WScaUDOWM=;
+	b=0+Dit7uxsZZvdgpO2fMybTesUbTijEtOKXKadUyafsUabngqB9aB+J0mQ492qpHqOOeG
+	 JSbZ+qp67v7gvbXXpUwK8csQeT48Uymx7vTAchOFECbwbiaUZ+6TDY3gwCFPVmuJvpCBW
+	 TgbsluxV7MU3BI2rOuXKkRLyIXMPjI4MxDE4DI36jiu2Aomj/5bxGTJkHrsnlIDbMOe/O
+	 1tM+QDACnoG7od9CHLR/4/KfXCXjGFGH/dfwzQ6QiFbu3wTC4lJC5Bz2Ue4JUUgw9Bmx1
+	 cP0RvlddC0AuyPeZ2ajWyZZb2jypNn2xgfmVI9hWotU6EJgrSo8JFaWTWoNJr9Z5+lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5+G+PqT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeS0ekfA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F164C606A68F
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 15:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC45606A32F
+	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5+G+PqT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B801B1F00AE8;
-	Sat, 19 Dec 2026 15:57:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeS0ekfA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22F3C1F000D9;
+	Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695826;
-	bh=CSUV+pGpVkJTpUeM8CPWqhbhA2Vpr/5ZBQXywSMvILw=;
+	s=k20260515; t=1797695978;
+	bh=O6oDd4jkYIYMYphUFUHm+KdiGfn71G3eA7WScaUDOWM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a5+G+PqThUirgIquF4cDFsYxH+YzC3rI8slIBssJRo3Qgkwh0Uvzmp3cETEo5BC8g
-	 GpdS/Q0R+6haFQwB4s/2USUizF5JX8Do6FDv9lkUT6IJdJUW2MVdRbVWByrnupLrWL
-	 JYj8nRAxBYmrETxvRCZay3mRbXFquWgbdzZ+lMSfiCVV2lKBHiR5M3C4nNSLoqJEnJ
-	 eDhjWFIcZxSHdNg8YxCkC06aXlEWZokAK5WwDByl87fZbaQh7+rqqNfrfmVYoZJFJl
-	 xI5rFtHdpodXP5xUsslDI7f0sIw/koaEYp48T088k6NrBUdfGTZdbxXfMdBcasyZl5
-	 GgHoeRhO76iJA==
-Message-ID: <sashiko-outbox-279632@kernel.org>
+	b=WeS0ekfAU0LDTCFDU7efVx16Rg9ryVwiTqVhqMMqLdoocrVsYvyv4yUkmqQJzwG7Q
+	 HvAPM1ysCeD/RAtf8sMFCsff1YXiVOhxJtHHwlmRVX+bUNj8kPZdOh8H2nzGYaJbkb
+	 AEJcNYavHVKZCa6cVnwFQKVHRP/N5LMCLQxn90yASvaNlGOExla9LiNh9zwKdAEf9j
+	 fD/0cJzawrNFbbXbyuH75rVIAYACKopoeG1bSZ0uEzUfdgKEhS5t/0dEpjFSsQALlt
+	 G+WN+jNBcIwyu0XpTPDQGuyW+E8fZP4AOxh1DMnoQV4zxnPKOfCUtGjVlGtLYnyT14
+	 csjVTIPfNtCSQ==
+Message-ID: <sashiko-outbox-279635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: selftests: Test nested VM-Entry checks on the
- HLT activity state
+Subject: Re: [PATCH 1/2] KVM: nVMX: Check SS.DPL and the injected event on
+ nested VM-Entry into HLT
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261219154622.4082832-3-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261219154622.4082832-2-amirmohammad.eftekhar@cispa.de>
 References: <20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de>
- <20261219154622.4082832-3-amirmohammad.eftekhar@cispa.de>
+ <20261219154622.4082832-2-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,168 +61,76 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:57:06 +0000
+Date: Sat, 19 Dec 2026 15:59:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] KVM: selftests: main() skips ss-dpl3/nmi by default and
-  ignores bad argv[1]
-- [Medium] KVM: selftests: alarm(3) EINTR timeout falsely passes ARM_NMI
-  in main()
-- [Low] KVM: selftests: main() ignores non-EINTR error returns from
-  __vcpu_run()
-- [Low] KVM: selftests: unsynchronized SIGALRM/EINTR handling around
-  __vcpu_run()
-- [Low] KVM: selftests: UCALL_ABORT in main() drops guest assert
-  diagnostics
-- [Low] KVM: selftests: ARM_NMI cannot distinguish NMI delivery from
-  l2_guest_code()
-- [Low] KVM: selftests: redundant EXIT_REASON_INVALID_STATE and VMX
-  magic constants
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kvm: nested_check_guest_non_reg_state() checks stale entry
+  event on restore
 --
 
-commit 35362843d4d0889200b390a13129796d89b1808d
+commit ef81844cde39b9f1c42cf2dc3955124162582c46
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-KVM: selftests: Test nested VM-Entry checks on the HLT activity state
+KVM: nVMX: Check SS.DPL and the injected event on nested VM-Entry into HLT
 
-This commit adds a new x86 KVM selftest that enters L2 in the HLT
-activity state with SS.DPL=3D3, with an injected #UD, and with an injected
-NMI as a control case.
+This commit adds VM-entry consistency checks for GUEST_ACTIVITY_HLT in
+nested_check_guest_non_reg_state(), rejecting non-zero SS.DPL and
+injected events other than external interrupts, NMIs, #DB, #MC, and
+pending MTF VM-exits.
 
-> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c =
-b/tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c
-> new file mode 100644
-> index 0000000000000..75a3c0a1a517d
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c
-> @@ -0,0 +1,125 @@
-
-[ ... ]
-
-> +#define INTR_NMI		(0x80000000u | (2u << 8) | 2)	/* valid, NMI, vector 2 =
-*/
-> +#define INTR_UD			(0x80000000u | (3u << 8) | 6)	/* valid, hard exception=
-, #UD */
-> +#define EXIT_REASON_INVALID_STATE	33
-
-[Severity: Low]
-Could this drop the local EXIT_REASON_INVALID_STATE definition and reuse
-the existing header constants?
-
-EXIT_REASON_INVALID_STATE is already defined in asm/vmx.h (included via
-vmx.h).  Similarly, vectors 2 and 6 duplicate NMI_VECTOR and UD_VECTOR,
-and 0x80000000u in main() duplicates EXIT_REASON_FAILED_VMENTRY from
-vmx.h.
-
-[ ... ]
-
-> +static void l2_guest_code(void)
-> +{
-> +	vmcall();
-> +}
+> diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+> index ff677ff641084..9197d4e596bb3 100644
+> --- a/arch/x86/kvm/vmx/nested.c
+> +++ b/arch/x86/kvm/vmx/nested.c
+> @@ -3269,6 +3269,28 @@ static int nested_check_guest_non_reg_state(struct=
+ vmcs12 *vmcs12)
+>  	    CC(vmcs12->vm_entry_intr_info_field & INTR_INFO_VALID_MASK))
+>  		return -EINVAL;
+> =20
+> +	if (vmcs12->guest_activity_state =3D=3D GUEST_ACTIVITY_HLT) {
+> +		u32 intr_info =3D vmcs12->vm_entry_intr_info_field;
+> +		u32 type =3D intr_info & INTR_INFO_INTR_TYPE_MASK;
+> +		u8 vector =3D intr_info & INTR_INFO_VECTOR_MASK;
 > +
-> +static void l2_nmi_handler(struct ex_regs *regs)
-> +{
-> +	vmcall();
-> +}
-
-[Severity: Low]
-Is ARM_NMI able to distinguish NMI delivery from KVM dropping the NMI and
-entering L2 directly at l2_guest_code()?
-
-Both l2_guest_code() and l2_nmi_handler() execute only vmcall(), and
-main() only checks EXIT_REASON_VMCALL.  Having l2_guest_code() call
-GUEST_FAIL() (or setting a flag in l2_nmi_handler()) would ensure the
-NMI handler actually ran.
-
-[ ... ]
-
-> +int main(int argc, char *argv[])
-> +{
-> +	const char *name =3D argc > 1 ? argv[1] : "ud";
-> +	enum arm arm =3D !strcmp(name, "ss-dpl3") ? ARM_SS_DPL3 :
-> +		       !strcmp(name, "nmi") ? ARM_NMI : ARM_UD;
+> +		/* HLT requires CPL0, i.e. SS.DPL must be 0. */
+> +		if (CC(VMX_AR_DPL(vmcs12->guest_ss_ar_bytes)))
+> +			return -EINVAL;
+> +
+> +		/*
+> +		 * The only events that can be injected into HLT are external
+> +		 * interrupts, NMIs, #DB, #MC and the pending MTF VM-Exit.
+> +		 */
+> +		if (CC((intr_info & INTR_INFO_VALID_MASK) &&
+> +		       type !=3D INTR_TYPE_EXT_INTR &&
+> +		       type !=3D INTR_TYPE_NMI_INTR &&
+> +		       !(type =3D=3D INTR_TYPE_HARD_EXCEPTION &&
+> +			 (vector =3D=3D DB_VECTOR || vector =3D=3D MC_VECTOR)) &&
+> +		       !(type =3D=3D INTR_TYPE_OTHER_EVENT && vector =3D=3D 0)))
+> +			return -EINVAL;
 
 [Severity: Medium]
-Does defaulting to "ud" when argc =3D=3D 1 cause automated kselftest runs to
-skip the ss-dpl3 and nmi cases?
+Can this reject a valid vmcs12 during KVM_SET_NESTED_STATE when
+vm_entry_intr_info_field holds a stale, already-delivered event?
 
-Makefile.kvm adds this test to TEST_GEN_PROGS_x86, so make run_tests
-invokes it with no arguments and only ARM_UD ever runs, leaving the
-SS.DPL=3D3 check and NMI control untested.  In addition, any unrecognized
-argv[1] silently falls through to ARM_UD while logging the bogus name as
-passing.
+If L1 enters an active L2 with CPU_BASED_HLT_EXITING clear and injects
+an event like #PF, vmx_vcpu_run() clears nested_run_pending after
+delivery, while vm_entry_intr_info_field keeps INTR_INFO_VALID_MASK set
+until prepare_vmcs12() runs on an L2-to-L1 exit.
 
-Running all three arms by default when no argument is given (each in a
-fresh VM) and failing on unknown arguments would cover all cases.
+If L2 then executes HLT before exiting to L1, L0 intercepts it and sets
+KVM_MP_STATE_HALTED.  sync_vmcs02_to_vmcs12() exports GUEST_ACTIVITY_HLT
+during KVM_GET_NESTED_STATE without clearing vm_entry_intr_info_field.
 
-[ ... ]
+On restore, vmx_set_nested_state() clears nested_run_pending before
+nested_vmx_check_restored_vmcs12() calls nested_vmx_check_guest_state().
+Live migration then fails with -EINVAL even though prepare_vmcs02_early()
+ignores vm_entry_intr_info_field when nested_run_pending is 0.
 
-> +	sigaction(SIGALRM, &sa, NULL);
-> +	alarm(3);
-> +	r =3D __vcpu_run(vcpu);
-> +	alarm(0);
-
-[Severity: Low]
-Can the SIGALRM from alarm(3) be lost before __vcpu_run() enters the
-kernel?
-
-main()
-  alarm(3)
-  <SIGALRM>
-    on_alarm()               /* empty; immediate_exit stays 0 */
-  __vcpu_run(vcpu)           <-- blocks forever if L2 halts
-
-Because on_alarm() is empty, it does not set
-vcpu->run->immediate_exit =3D 1 (which kvm_arch_vcpu_ioctl_run() checks on
-entry to return -EINTR).  Also, without a volatile sig_atomic_t flag set
-by on_alarm(), any unrelated signal causing EINTR is misclassified as L2
-halting.
-
-> +	if (r && errno =3D=3D EINTR) {
-> +		/* L2 was entered and halted: the entry was accepted. */
-> +		pr_info("%s: entry ACCEPTED (L2 halted)\n", name);
-> +		TEST_ASSERT(arm =3D=3D ARM_NMI, "%s: KVM accepted an entry the SDM for=
-bids", name);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Should an EINTR timeout while L2 remains halted be treated as a failure
-for ARM_NMI as well?
-
-With INTR_NMI valid in VM_ENTRY_INTR_INFO_FIELD, nested_vmx_run() must
-not halt L2; it should wake L2, deliver the NMI to l2_nmi_handler(), and
-exit to L1 with EXIT_REASON_VMCALL.  Returning 0 here lets a broken
-HLT-entry wakeup path pass after the 3-second timeout.
-
-> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-
-[Severity: Low]
-Does main() mask non-EINTR failures from __vcpu_run()?
-
-Unlike vcpu_run(), __vcpu_run() leaves error checking to the caller.  If
-KVM_RUN fails with another errno, this falls through and reads a zeroed
-or stale vcpu->run->exit_reason instead of asserting !r with the ioctl
-error.
-
-[ ... ]
-
-> +	case UCALL_ABORT:
-> +		/* L2 took the injected event through the shared IDT. */
-> +		TEST_FAIL("%s: KVM accepted the entry and delivered the event to L2", =
-name);
-
-[Severity: Low]
-Should this call REPORT_GUEST_ASSERT(uc) so guest assertion and
-exception details are not discarded?
-
-L1 setup helpers, vmlaunch() VM-Fail checks, and route_exception() all
-report via UCALL_ABORT, so hardcoding this message drops the actual file,
-line, or exception vector and misattributes L1 failures to L2 event
-delivery.
+Should the vm_entry_intr_info_field check be gated on
+nested_run_pending, like the VM_ENTRY_LOAD_IA32_EFER check in
+nested_vmx_check_guest_state()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219154622.4082=
-832-1-amirmohammad.eftekhar@cispa.de?part=3D2
+832-1-amirmohammad.eftekhar@cispa.de?part=3D1
