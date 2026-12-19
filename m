@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662572;
-	b=j5Lk8htn49o8K4iSk+nvA7xgINKzGas3+Q0qsufswCmL/Q/DJ3AKdnDj3oFMyOdpNHfH
-	 10pnGztArPO93vwJl0lXRtZAtrEhHJ/hJGalGcoAFqG/EOPP8rt58dCen6PX44yUxpvkb
-	 oNW+0TlymKG96mykjo+H0rFosIaqsqgoXhCe+zjREHrnLCEAL+GEtM56unv1xqdOW3RNt
-	 r1JF0ZTnrK0Q6CAsynjYEVS6XFAIiQ5W8MhIlF8g3Azzl91iSdcamJhSKxVq9O4xUjoSA
-	 qm+GMV8R8avKwMqyz5LiBliYZdcOkknGDEtC8Ae/d1a2p09ANR2nGJNZJFzKIPAkhgw==
+	t=1797664023;
+	b=Wojmhe08b5Ym8VVh08Yf/idR/nzlAbq1hp6yPf6FQdtS99HKmOuTV7UENEigYlaFXdxH
+	 qUKDUSqu0n+HCX63qztldL0pXIJqw1TCJ+Tj3pdfwrvuzPFNP0Ya8oggnafnj28NKHnM/
+	 67IDIAjAcTl0D5HEPrY17VleI/HPk/74cpAxugmSLOfJyztFyKjr0quBG1sAzUy2CARAf
+	 BBJ0VqeRbcTLneePcfQ8Evgi4HGEJaeDHnvDEPFzloR+pXBquEtDoGx90RZfTmqT5g7ZN
+	 ruV9hux52tWGvSfd5xR9kfg0s0Miul2AIAfbKMWpcZYlKAfXdMRO95Y0g5eUQ0UawDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662572;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bvm82D5Uws4AaKy/d76Wz3X1IRxp0Uwv1lq1hk0zI88=;
-	b=PgBsrYa2IgHYoEE3yEeLGEwYvgbXuZrYtsGfpIApElfPN/pwiBwTWiE8J+o/Y6pNdBr+
-	 aMB0yJTV7d3va667lEfCZyTOe4AsOONH2A3a9XeHTSQIf6KIinV8wYZbw9FlMaPZIEgLq
-	 zJCJ/7sXv1mhA6AmucBkZtPRDWWNRq7Nzl9aghhce+FxLrAfa3ZJsj3aOVQrRuTVtI/IW
-	 4mTJwOhvH3EgkqF4L7yKuuvEcVA70WCvOStfvapDIR25xhyQU3G3NSIPM6Pi+b+4r+H0j
-	 hbg3ie3VLdVWKIXZ8fqBKf9CgKWCD+lBN8ePTvQqICjCgLdjmdIpVuVX6ITToedJiXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664023;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lzKP9+8uhkbcWh7szzvAdL6BuX2f/v/PbeuZuSbluLo=;
+	b=vZgjOa0x7If3memP2U8++Xf07OsPj6kkJ7jQQpHanrOotE/l6zd2JtMvYdrgAvmVtFhs
+	 L2MBlmUHfq211fbkl8U+je5a15vzADTGA9EI6UZv3W7f1NZxZPoIbZPBHuCa07LH3CSpZ
+	 RCJsACbM0FXV0tRQHUApEeH0lV+baclRo4h/kcllwSGXEWj+1CqVEfg9sjIs3N01dbc5z
+	 QKoDjvSai0O2/NPLz6cex7Gxi7HOqJijjQ2fM5ni9/eqyBpff05q2rKWG7EjCKyWNDmC1
+	 7NLYDcMQ3VviqCMzdqB0CAMDA7Uv00UXg42LnFbvJMN2OuSPxFnPL6IYPf1iDQL3oBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4PwIhk5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmOKnvYr;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B511606A32D
-	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 06:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49580606A32F
+	for <kvm@vger.kernel.org>; Sat, 19 Dec 2026 07:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49580606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4PwIhk5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224771F000D9;
-	Sat, 19 Dec 2026 06:42:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662572;
-	bh=bvm82D5Uws4AaKy/d76Wz3X1IRxp0Uwv1lq1hk0zI88=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c4PwIhk5UkDpcUS8jBxw8g46k0OdlXZBXQjmo0p5WnHbvXoGQw4syFl7HZvGIcctm
-	 hmwTxSAkvFBsXBzwPCYaenRCsy7Z1lD6ZcRhSNByGcBBmKvOgKpEeUWIzbPBuiVP40
-	 uHYN6o7O425sm8HGHo2PrHcdzbVabw4gY3A7NBQCgsBRBVhHPn3cAvj9K+STLoom/7
-	 EMt8K3+OqN96d+0ITI9M7vLETH3sY4/XNEelJvJyxnt09VqegNCBm1JTlqikMsBxO8
-	 7hmlKYDwQxcmsDyV68itr9zgJUNE9n65Jwmh8PNzBvTv7dNR863l5OMbT7Mh+Eywdf
-	 1VonhDvrNAA/g==
-Message-ID: <sashiko-outbox-279127@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] KVM: x86/mmu: Wait for lockless SPTE walkers before
- freeing shadow pages
-Reply-To: sashiko-reviews@lists.linux.dev
-To: nanx95726@gmail.com
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261219062610.11094-1-nanx95726@gmail.com>
-References: <sashiko-outbox-279098@kernel.org>
- <20261219062610.11094-1-nanx95726@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmOKnvYr
+Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b997ce4123so753567a91.1
+        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797664022; x=1798268822; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lzKP9+8uhkbcWh7szzvAdL6BuX2f/v/PbeuZuSbluLo=;
+        b=jmOKnvYryQQc8wzpqFpmYsUQF6tdaM3PUBZICQh41E29oCzND7yNSNrXtfX8Lz5fAk
+         zPYHm4LZrAbpuYwNHnA9FUQ1DE4l6BlbpIAFQwybfmVxhaJ1LhzNXfmKFUyutOb+PZKQ
+         py1+jM5r+eXHlLvVf8N/CoxJ1Yrvo61zlUTrTU+7Yb5VlZ5BpEuUFPYUJtFtQuqfEZI4
+         cO8dJEGIsgJJA53ai7nO8NWVK5uIiqiSpyqUsuyzvWDsJSGVcR6wiQb60uwDLRp8Zsmd
+         4aYrN2Z7JJ0rqWmB7fntCPysnqlVOz/NKc8HQqpFfztKYMrtpjMyj3jTqEY82TWyZM10
+         642A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797664022; x=1798268822;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lzKP9+8uhkbcWh7szzvAdL6BuX2f/v/PbeuZuSbluLo=;
+        b=o9uRiuGr8ABHmbeRA7tWlv+usBkpwxEOU8avrgnOUHz/D1qgaWCXt6cGpFxzGHbwyE
+         NDZCE7kRSKgr2ytFiQShUUXzoePJyHdRlUbEP4/XmsJUGysyhbKv11eRHJCmpWyCPmoh
+         HuzXa1BqXLR65KW47RoWjceZHtN6aYhIj1S0J8PSDHvjoLdefa3Abdwr3gJ1JYw7lEha
+         wjYlAB7G+Vh48S08zTHnR8U9MYsXyPrBSsnZmOOxIRA+mL0gbk4PXsNd36L9dxayvg0C
+         b4s9/LB8XdahtO1TUFxqdP2xiP7rhSu3YWZKHYyyWx4ifvZwwLm0JcM7o6GUL3ihhFb6
+         VxjA==
+X-Forwarded-Encrypted: i=1; AL+hErFLRA20R/Gpo8DQf2wRm2f4/d9aS32i2lW+4xD/nYhfFxdUuoq3Zl9RacFwRSRG9QXgh5M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkuaILmGqVElPQVf9tdUIQCTCtGvw4RCdTrEx8MhHA4kzNmJDx
+	QEhgce0WqOC7sR6lb7Sg+tAqtfma/8YJrGkwXh11Y2C6QfaO4w6H+Fp5
+X-Gm-Gg: AZFdTZd3a+tW0zE1m4ynsPUIhTpQ+3VG4bF8jQwxH93Gjc8jPut6O3UUe5xA5Po3Quq
+	fjsvgPbdgMPK+0OfJHUTXFOWK+uOKH2oyhXGdot2iVT2++7mjZjplzLP7/R1bjU+WosyYctCgU1
+	dcH0Cz566dZZH6v0bHnk2SE5JZnWmYjkwvjZxwKi9rCa7qW3OmopcqThLHvoFDzWuAzZUB571+W
+	b1ABisgSqJY+Q33vyfJQQHESJSHr8JyUhLq8VVA3O3MlwZGXW1VnEfDG5gwNtqUPgE9Mevcb1+K
+	DMWBRIaSC5hMALrQVq8EiCFBzEUrijdZETD7DBNcrSo/TB73v/3wk3POTxcjj0qG4VfSFgpHLK9
+	NZJm27/vHok6T6dJzGgOUBYcpWPLpY2fcaDDLYtzaeybqg48D0qk2Jb8fZvU1hlYmHpDg2XfuZO
+	GAJVeLLc+1XdTnrhq6QLgsnW9B4psb5w3+cBvpRtfgv4Hdk4SGpL7XUu+tPYLHKXaSb+e+Bcvs/
+	Ts1U8i4kSUYnhjGk9z5jzF1S9PmiWMb+DaYibPKT519rWBwIl476iw4fYzqPucOcTyo8kuC+Cw5
+	TvvrqLsm9ETidE6CVKCw0EsfdT1L8fzPnaH0swuwmHGvIu2vu0PphFXJZopJX0Wg
+X-Received: by 2002:a17:90b:1c04:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b9b3865d63mr962839a91.3.1797664021561;
+        Fri, 18 Dec 2026 23:07:01 -0800 (PST)
+Received: from localhost.localdomain ([172.197.201.174])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98910b424sm3938375a91.0.2026.12.18.23.06.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:07:00 -0800 (PST)
+From: nanx95726@gmail.com
+To: seanjc@google.com,
+	pbonzini@redhat.com
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	vkuznets@redhat.com
+Subject: [PATCH v4] KVM: x86/mmu: Wait for lockless SPTE walkers after Hyper-V TLB flush
+Date: Sat, 19 Dec 2026 15:06:52 +0800
+Message-ID: <20261219070652.30546-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-279127@kernel.org>
+References: <sashiko-outbox-279127@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,204 +105,143 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 06:42:51 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] KVM: x86/mmu: 512-byte stack bitmap in
-  kvm_mmu_wait_for_lockless_walkers()
-- [Medium] KVM: x86/mmu: Unconditional bitmap scan under mmu_lock on
-  every zap
-- [Low] KVM: x86/mmu: Spurious IN_GUEST_MODE VM-exit IPIs via
-  KVM_REQ_OUTSIDE_GUEST_MODE
-- [Low] KVM: Inverted bool return on kvm_flush_remote_tlbs() and split
-  wait abstraction
-- [Low] KVM: x86: move lockless walker wait to
-  __hv_flush_remote_tlbs_range()
---
+From: Hang Nan <nanx95726@gmail.com>
 
-commit 64b3769cfa506fcaf112c3d7c95fc0731c49e0bd
-Author: Hang Nan <nanx95726@gmail.com>
+Wait for vCPUs in READING_SHADOW_PAGE_TABLES after a successful Hyper-V
+full-range guest-mapping flush when the MMU may have shadow pages.
 
-KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
+kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
+its page table modifications and wait for all vCPUs that were walking
+shadow page tables locklessly in READING_SHADOW_PAGE_TABLES mode before
+it frees the zapped shadow pages.  On x86, kvm_flush_remote_tlbs() skips
+the KVM_REQ_TLB_FLUSH request and its wait whenever
+kvm_arch_flush_remote_tlbs() returns success, i.e. whenever
+kvm_x86_ops.flush_remote_tlbs() reports that it performed the TLB
+invalidation.
 
-This commit changes kvm_flush_remote_tlbs() to return whether the
-architecture handled the remote TLB flush, and adds
-kvm_mmu_wait_for_lockless_walkers() to wait for vCPUs in
-READING_SHADOW_PAGE_TABLES before kvm_mmu_commit_zap_page() frees zapped
-shadow pages.
+The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
+L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
+bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
+TLB entries via a hypercall, but it does not synchronize with vCPUs in
+READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
+shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
+sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
+page.  The lockless walker then writes to sp->write_flooding_count in
+the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
+184-byte slab object), i.e. a use-after-free.
 
-> diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-> index a0d608e3fceb1..eed11cd7fb75f 100644
-> --- a/arch/x86/kvm/mmu/mmu.c
-> +++ b/arch/x86/kvm/mmu/mmu.c
-> @@ -603,6 +603,38 @@ static void walk_shadow_page_lockless_end(struct kvm=
-_vcpu *vcpu)
+Fix this in __hv_flush_remote_tlbs_range() by waiting for vCPUs in
+READING_SHADOW_PAGE_TABLES after a successful full flush when
+kvm_memslots_have_rmaps() is true.  Skip range flushes so per-SPTE
+flushes and hugepage recovery do not pay this cost, and skip failed
+flushes because the generic kvm_flush_remote_tlbs() fallback to
+KVM_REQ_TLB_FLUSH already waits for lockless walkers.
 
-[ ... ]
+Add a dedicated kvm_wait_for_lockless_walkers() helper in common KVM
+that batches the target CPUs in the existing per-CPU cpu_kick_mask and
+waits with one smp_call_function_many().  The helper does not kick vCPUs
+in IN_GUEST_MODE: such vCPUs can only start a lockless walk after
+exiting guest mode, and smp_store_mb() in
+walk_shadow_page_lockless_begin() orders the walk against page table
+modifications.
 
-> +static void kvm_mmu_wait_for_lockless_walkers(struct kvm *kvm)
-> +{
-> +	DECLARE_BITMAP(vcpu_bitmap, KVM_MAX_VCPUS);
+Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hang Nan <nanx95726@gmail.com>
+---
+ arch/x86/kvm/kvm_onhyperv.c |  5 +++++
+ include/linux/kvm_host.h    |  1 +
+ virt/kvm/kvm_main.c         | 40 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 46 insertions(+)
 
-[Severity: Medium]
-Can this stack bitmap push callers over -Wframe-larger-than limits?
+diff --git a/arch/x86/kvm/kvm_onhyperv.c b/arch/x86/kvm/kvm_onhyperv.c
+index ee53e75..f77a3e1 100644
+--- a/arch/x86/kvm/kvm_onhyperv.c
++++ b/arch/x86/kvm/kvm_onhyperv.c
+@@ -9,6 +9,7 @@
+ 
+ #include "hyperv.h"
+ #include "kvm_onhyperv.h"
++#include "mmu.h"
+ 
+ struct kvm_hv_tlb_range {
+ 	u64 start_gfn;
+@@ -89,6 +90,10 @@ static int __hv_flush_remote_tlbs_range(struct kvm *kvm,
+ 	}
+ 
+ 	spin_unlock(&kvm_arch->hv_root_tdp_lock);
++
++	if (!ret && !range && kvm_memslots_have_rmaps(kvm))
++		kvm_wait_for_lockless_walkers(kvm);
++
+ 	return ret;
+ }
+ 
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index 0e1cf5c..1bd38be 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
+@@ -1622,6 +1622,7 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool yield_to_kernel_mode);
+ 
+ void kvm_flush_remote_tlbs(struct kvm *kvm);
+ void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
++void kvm_wait_for_lockless_walkers(struct kvm *kvm);
+ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
+ 				   const struct kvm_memory_slot *memslot);
+ 
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 88a131b..722cc2f 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -317,6 +317,46 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
+ 
++/*
++ * Wait for vCPUs that are reading shadow page tables locklessly.  A vCPU
++ * keeps IRQs disabled until the walk ends, so waiting for an IPI on the
++ * vCPU's current CPU waits for the walk to finish.  vCPUs in IN_GUEST_MODE
++ * only start a walk after exiting guest mode, and smp_store_mb() in
++ * walk_shadow_page_lockless_begin() orders the walk against page table
++ * modifications.
++ */
++void kvm_wait_for_lockless_walkers(struct kvm *kvm)
++{
++	struct kvm_vcpu *vcpu;
++	struct cpumask *cpus;
++	unsigned long i;
++	int me;
++
++	me = get_cpu();
++	cpus = this_cpu_cpumask_var_ptr(cpu_kick_mask);
++	cpumask_clear(cpus);
++
++	/* Publish page table modifications before reading vcpu->mode. */
++	smp_mb();
++
++	kvm_for_each_vcpu(i, vcpu, kvm) {
++		int cpu;
++
++		if (READ_ONCE(vcpu->mode) != READING_SHADOW_PAGE_TABLES)
++			continue;
++
++		cpu = READ_ONCE(vcpu->cpu);
++		if (cpu >= 0 && cpu != me && cpu_online(cpu))
++			__cpumask_set_cpu(cpu, cpus);
++	}
++
++	if (!cpumask_empty(cpus))
++		smp_call_function_many(cpus, ack_kick, NULL, true);
++
++	put_cpu();
++}
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_wait_for_lockless_walkers);
++
+ void kvm_flush_remote_tlbs(struct kvm *kvm)
+ {
+ 	++kvm->stat.generic.remote_tlb_flush_requests;
+-- 
+2.56.1
 
-When CONFIG_KVM_MAX_NR_VCPUS is 4096 (the default under MAXSMP),
-vcpu_bitmap takes 512 bytes on the stack.  Because
-kvm_mmu_wait_for_lockless_walkers() is a static single-caller helper,
-inlining it into kvm_mmu_commit_zap_page() and callers like
-mmu_sync_children() (which already keeps struct mmu_page_path and
-struct kvm_mmu_pages on the stack) compounds the stack frame size.
-Batching target CPUs directly via the per-CPU cpu_kick_mask in
-virt/kvm/kvm_main.c would avoid allocating a vCPU bitmap on the stack.
-
-> +	struct kvm_vcpu *vcpu;
-> +	unsigned long i;
-> +
-> +	bitmap_zero(vcpu_bitmap, KVM_MAX_VCPUS);
-> +
-> +	/* Publish page table modifications before reading vcpu->mode. */
-> +	smp_mb();
-> +
-> +	kvm_for_each_vcpu(i, vcpu, kvm) {
-> +		if (READ_ONCE(vcpu->mode) =3D=3D READING_SHADOW_PAGE_TABLES)
-> +			__set_bit(i, vcpu_bitmap);
-> +	}
-
-[Severity: Medium]
-Does this unconditionally zero and scan the full bitmap under
-write_lock(&kvm->mmu_lock) even when no vCPU is walking shadow page
-tables?
-
-In the common case where zero vCPUs are in READING_SHADOW_PAGE_TABLES,
-this still zeroes KVM_MAX_VCPUS bits and calls
-kvm_make_vcpus_request_mask(), which clears cpu_kick_mask, scans all
-KVM_MAX_VCPUS bits of the empty vcpu_bitmap, and checks cpumask_empty()
-while holding the global mmu_lock on every shadow page zap (for example
-from __link_shadow_page()).  Returning early when no vCPU matches would
-avoid this overhead.
-
-> +
-> +	/*
-> +	 * Batch the IPIs for all target vCPUs into a single SMP function call,
-> +	 * and wait for the walks to finish in parallel.
-> +	 */
-> +	kvm_make_vcpus_request_mask(kvm, KVM_REQ_OUTSIDE_GUEST_MODE,
-> +				    vcpu_bitmap);
-> +}
-
-[Severity: Low]
-Can passing KVM_REQ_OUTSIDE_GUEST_MODE here still force spurious VM-exit
-IPIs on IN_GUEST_MODE vCPUs?
-
-For each bit set in vcpu_bitmap, kvm_make_vcpus_request_mask() does a
-second XArray lookup and calls kvm_vcpu_exiting_guest_mode(), which
-executes cmpxchg(&vcpu->mode, IN_GUEST_MODE, EXITING_GUEST_MODE).  If a
-vCPU finishes its lockless walk and enters guest mode in that window,
-the cmpxchg succeeds and triggers a synchronous IPI under mmu_lock:
-
-CPU0 (zapper)                     CPU1 (vCPU)
-kvm_mmu_wait_for_lockless_walkers()
-  vcpu->mode =3D=3D READING_SHADOW_PAGE_TABLES
-  __set_bit(i, vcpu_bitmap)
-                                  walk_shadow_page_lockless_end()
-                                  vcpu_enter_guest()
-                                    vcpu->mode =3D IN_GUEST_MODE
-  kvm_make_vcpus_request_mask()
-    cmpxchg(&vcpu->mode, ...)     <-- sets EXITING_GUEST_MODE, sends IPI
-
-Even when the vCPU is still walking, the cmpxchg causes cacheline
-contention on vcpu->mode right before walk_shadow_page_lockless_end()
-writes OUTSIDE_GUEST_MODE.
-
-[ ... ]
-
-> @@ -2822,15 +2854,14 @@ static void kvm_mmu_commit_zap_page(struct kvm *k=
-vm,
->  		return;
-> =20
->  	/*
-> -	 * We need to make sure everyone sees our modifications to
-> -	 * the page tables and see changes to vcpu->mode here. The barrier
-> -	 * in the kvm_flush_remote_tlbs() achieves this. This pairs
-> -	 * with vcpu_enter_guest and walk_shadow_page_lockless_begin/end.
-> -	 *
-> -	 * In addition, kvm_flush_remote_tlbs waits for all vcpus to exit
-> -	 * guest mode and/or lockless shadow page table walks.
-> +	 * Publish page table modifications and wait for vCPUs that were
-> +	 * reading shadow page tables locklessly before freeing the pages.
-> +	 * kvm_flush_remote_tlbs() waits when it falls back to a request, but
-> +	 * an arch remote TLB flush only invalidates TLB entries and does not
-> +	 * wait for lockless walkers.
->  	 */
-> -	kvm_flush_remote_tlbs(kvm);
-> +	if (kvm_flush_remote_tlbs(kvm))
-> +		kvm_mmu_wait_for_lockless_walkers(kvm);
-
-[Severity: Low]
-As reported by Sean Christopherson on v1 [1], should the lockless walker
-wait be handled inside __hv_flush_remote_tlbs_range() in
-arch/x86/kvm/kvm_onhyperv.c (gated on !ret &&
-kvm_memslots_have_rmaps(kvm)) rather than here in
-kvm_mmu_commit_zap_page()?
-
-Keeping the synchronization in kvm_onhyperv.c avoids altering the
-cross-architecture kvm_flush_remote_tlbs() API for a Hyper-V callback
-quirk, preserves the documented contract that kvm_flush_remote_tlbs()
-itself pairs with walk_shadow_page_lockless_begin/end, and skips pure
-TDP MMU VMs via kvm_memslots_have_rmaps().
-
-> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> index 5a782849521c9..5dc8012877668 100644
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@ -291,7 +291,11 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsi=
-gned int req)
->  }
->  EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
-> =20
-> -void kvm_flush_remote_tlbs(struct kvm *kvm)
-> +/*
-> + * Return %true if the architecture handled the remote TLB flush, %false=
- if a
-> + * KVM_REQ_TLB_FLUSH request was sent to vCPUs.
-> + */
-> +bool kvm_flush_remote_tlbs(struct kvm *kvm)
->  {
->  	++kvm->stat.generic.remote_tlb_flush_requests;
-> =20
-> @@ -306,9 +310,14 @@ void kvm_flush_remote_tlbs(struct kvm *kvm)
->  	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
->  	 * barrier here.
->  	 */
-> -	if (!kvm_arch_flush_remote_tlbs(kvm)
-> -	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-> +	if (!kvm_arch_flush_remote_tlbs(kvm)) {
->  		++kvm->stat.generic.remote_tlb_flush;
-> +		return true;
-> +	}
-> +
-> +	if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-> +		++kvm->stat.generic.remote_tlb_flush;
-> +	return false;
->  }
-
-[Severity: Low]
-Isn't this boolean return value counter-intuitive compared to
-kvm_make_all_cpus_request() right above it?
-
-Both paths flush remote TLBs, yet true means the arch callback ran (so
-the sole caller checking the return value still has to wait for lockless
-walkers) while false means KVM_REQ_TLB_FLUSH was sent, which is inverted
-from kvm_make_all_cpus_request() returning true when IPIs were sent.
-Providing a dedicated wait helper in virt/kvm/kvm_main.c (or handling
-the wait in kvm_onhyperv.c) would also avoid changing the cross-arch
-kvm_flush_remote_tlbs() signature and give direct access to
-cpu_kick_mask and kvm_kick_many_cpus().
-
-[1] https://lore.kernel.org/r/ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219062610.1109=
-4-1-nanx95726@gmail.com?part=3D1
