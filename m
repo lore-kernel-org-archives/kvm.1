@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778685;
-	b=KNxbchAZB5vFhymvZo7RGE2rmaozG7zsU4tkYYXgluQ3ZbqwF7pOjb8lcEpXuSK3Swgs
-	 XbVPN16DEtai4Aim7Bx2ZWa3TdkBKgPu4l2qy6rv5iJ6QtMbD1j5qPO92Y1dQux+Nog2t
-	 IuCUzojeBQzY2hkvU8IngPqwWr1uVXZwJu75K90a8l4QoCZ46HlasDKxeRvUOLrltsWT5
-	 l6/Auv26mZBH+ehLKBDzBnZ3mN/r/AQr9cFFbkrXzQUjVosJmTPcER7OjeF7KzXCpHv6f
-	 jF5K8eLXSqdXA7wAL6yOSl6Pk7MuXe2m0qUJZlYtyJz8093k0SKtQJxv+FesGdrwmQA==
+	t=1797778740;
+	b=BqJ2KpDNMEkfO+uWCPo7gLK02tbDuKWgY2mlmmDcqwO/XVKaMW1tW+3iK+Mj+nt7BlSR
+	 vu1YhijUNaMKAbTOZfGF1C+7sp4x9tQ/1vLEfOyLHubYHMnXQwrxfqRndksHrbyaNcti1
+	 cDYuTsR/N8+Libgj+vjdE0WU/HOmz5k9ltRdE6sUdqltWcxM8BlVgbllwkERCxnv1KBdR
+	 ZBatycVuUHQtSR1YOCdKg39Y3yTHY/mkDiE361J+eex85O+kdDxyD/uQW91+vid2+vf26
+	 h+qWg1smzVf3T9FVcrxQBbNBeU1Str3tRpw1CMW8E4dK7cNubD9QAiCUfgXz3nKjB8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778685;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778740;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=M6bxs7cZ16IRXuOo7W1avJuGr0PuMpb0CLiucqQGagE=;
-	b=XzKMUAZ2SD3Y9+FnMk9uJxKw10kttR444TMtq/Z+M5s5cshlFhFDvZHDwSjbHMADRWGr
-	 /59JYmLeAC9T++wHDXi1wjIshhUkrhM80Sord12mQYnioT38JQ50Qggskl6UwyL127Pa5
-	 YNaEpvG6oSo7DljR4i6lBbSomlNxxz9Rskwt0cZvwgwd9xZmT3NEj6OJs6CNv1SQ66roy
-	 kGvpounl7rpOAU0MTnC0GVFSz97fPz44sj78dNx38/d6byMqnMeOr8zhpYXni7w3Q04C1
-	 LeR/wtBgYgR5+w2PINlh5CwRlZDCzsXV5fN2vZeYLRhxQuPZpC1tLFPcPuGdMS8gGKQ==
+	bh=mt0IsUgaQAq57nxtCBsZLknVx5X31FkzZba80ZkEPiY=;
+	b=sX0OaIDRVdMrbfqPG4kU7XDT/RVWPtwX8W1yCv30VKbU4bj+neg8iLUaFi8siXZeaYqh
+	 /BrEnDfKIR80tKqxKAf/lbYjW6oxnZ5g5MP/bSGivY5NhY1dbqflAcz88/tcb7ke/rJdx
+	 002UqrvErlr50E8rYO3z1fUEQ3DERvqd2k0va+n7yFbeGdydRpOnrhYeBYlZESfYWgO/U
+	 m/NYLn9xz5o4QcJI/4kUaBtWZMRjwcuQKaihPdOxeS/TLwos0ATSnZYFCBDj1wTw2ETIY
+	 itqqHevlnyr4sJmpQwcEURUSA39IKiTSJVOftfbLc9vgMAOUN7UL7vgv19Mfnld622A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMi+ipUV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK8AR+8A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CA7606A31A
-	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 14:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F845606A31A
+	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 14:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMi+ipUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF3F51F000D9;
-	Sun, 20 Dec 2026 14:58:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK8AR+8A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6697D1F000D9;
+	Sun, 20 Dec 2026 14:59:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778684;
-	bh=M6bxs7cZ16IRXuOo7W1avJuGr0PuMpb0CLiucqQGagE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hMi+ipUVHGP1i+LW5CszTcD9L+ESbdFh7hdmcNeNL3wwTTHky+r0kxIMplf17Ew0K
-	 04eCyuiJ7xLQ+0NFY3WL9watbR/Z1uyWYgaJfoX3BtJVF4ZrruAX5YLZpVmBFbG0q5
-	 7x6ohJtXMargiQN5rR9j4r2DZ3FzUPT+UJnniCYt8dnj5G+YMRa++L7WnhKsDVXmyV
-	 ltTaOvAVqaLAq9B/LB2/L4/QegTnL9xqqkYCc8wOdq1R2S6C6M3miKDLZ1iJpo2fgS
-	 7c+hS02FDNMoaftaZDFGcS7nl1nzxj8yHKDIZ6QjCUjIQA9dzjrruepe14HXGLzP7X
-	 3S66pII+Qxwow==
-Message-ID: <sashiko-outbox-280459@kernel.org>
+	s=k20260515; t=1797778740;
+	bh=mt0IsUgaQAq57nxtCBsZLknVx5X31FkzZba80ZkEPiY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WK8AR+8AYYhi+vxmKAKubg6aMjIXrFMG7NtT1p2xiGakJTJZ8fXhAQ2FMYrFEl74s
+	 cWcp2DifjS6BBC3NqM/FPS0MYWxxNQAcRBXO7KM59wbbPZi9DKlckVcnR+OTYp9RHp
+	 enxS9N38HEGCxtWmMQ7B/Oum3sFThdBH6KbZk2pYdUzVzJML5EgneI5bWrUz/loVvu
+	 SvHVfGg1n/bcuqAroLotg6YPpN+Rneb+4Gx5mc0PWkvKR5mGNyDkn5tU/Gokzner9o
+	 /VrSV0LM2xB7pCqcVzpbCh6rGMnjW5d3BMRqxWTJ15ujcsL/m5CHGBP2KEOjYq8bok
+	 yP+iuZqQ9Mx8Q==
+Message-ID: <sashiko-outbox-280462@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 5/7] RISC-V: KVM: Support migration of raw SBI PMU
- events
+Subject: Re: [PATCH 2/4] KVM: SVM: Report event vectoring error on NPF
 Reply-To: sashiko-reviews@lists.linux.dev
-To: fangyu.yu@linux.alibaba.com
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261220144634.46306-6-fangyu.yu@linux.alibaba.com>
-References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
- <20261220144634.46306-6-fangyu.yu@linux.alibaba.com>
+To: "Nikolai Dokutovich" <ndokutovich@gmail.com>, kvm@vger.kernel.org
+In-Reply-To: <20261220144818.1169-3-ndokutovich@gmail.com>
+References: <20261220144818.1169-1-ndokutovich@gmail.com>
+ <20261220144818.1169-3-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,60 +59,64 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 14:58:04 +0000
+Date: Sun, 20 Dec 2026 14:58:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] kvm: riscv: ctr_cfg_match() accepts raw PMU bindings rejected
-  by migration
+- [Medium] KVM: SVM: premature vectoring exit on stale/zapped SPTE in
+  npf_interception()
 --
 
-commit 0b79e76d311a43cfe064357538740fd34623772e
-Author: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+commit 8d8f62fda4a83bbde3beaa968934083edaac5d92
+Author: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-RISC-V: KVM: Support migration of raw SBI PMU events
+KVM: SVM: Report event vectoring error on NPF
 
-This commit extends RISC-V SBI PMU ONE_REG save and restore to support
-both SBI raw event types, masking exported selectors to the bits passed
-to perf and updating the KVM API documentation.
+This commit updates npf_interception() to prepare a
+KVM_INTERNAL_ERROR_DELIVERY_EV exit and return 0 when
+svm_check_emulate_instruction() returns X86EMUL_UNHANDLEABLE_VECTORING,
+instead of returning 1 and re-entering the guest.
 
-> diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
-> index 7091493f8ba77..f0fe2c7cb85f5 100644
-> --- a/arch/riscv/kvm/vcpu_pmu.c
-> +++ b/arch/riscv/kvm/vcpu_pmu.c
-
-[ ... ]
-
-> @@ -402,6 +414,9 @@ static bool pmu_migratable_event(unsigned int idx, u6=
-4 event)
->  		    kvm_pmu_get_perf_event_config(event, 0) =3D=3D U64_MAX)
->  			return false;
->  		break;
-> +	case SBI_PMU_EVENT_TYPE_RAW:
-> +	case SBI_PMU_EVENT_TYPE_RAW_V2:
-> +		return idx >=3D 3 && !get_event_code(event);
->  	default:
->  		return false;
->  	}
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index 2dd05cd6b7571..80857efecc07a 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
+> @@ -2039,8 +2039,14 @@ static int npf_interception(struct kvm_vcpu *vcpu)
+>  	 */
+>  	if ((error_code & PFERR_RSVD_MASK) && !is_guest_mode(vcpu)) {
+>  		const int emul_type =3D EMULTYPE_PF | EMULTYPE_NO_DECODE;
+> +		int r;
+> =20
+> -		if (svm_check_emulate_instruction(vcpu, emul_type, NULL, 0))
+> +		r =3D svm_check_emulate_instruction(vcpu, emul_type, NULL, 0);
+> +		if (r =3D=3D X86EMUL_UNHANDLEABLE_VECTORING) {
+> +			kvm_prepare_event_vectoring_exit(vcpu, gpa);
+> +			return 0;
+> +		}
+> +		if (r)
+>  			return 1;
 
 [Severity: Medium]
-Can kvm_riscv_vcpu_pmu_ctr_cfg_match() bind a raw event that
-pmu_migratable_event() later rejects?
+Can this spuriously abort a guest with KVM_INTERNAL_ERROR_DELIVERY_EV when
+a PFERR_RSVD_MASK #NPF during event vectoring hits a stale MMIO SPTE rather
+than an active MMIO region?
 
-kvm_pmu_get_perf_event_config() ignores the event code and upper bits of
-eidx for raw event types, and kvm_riscv_vcpu_pmu_ctr_cfg_match() stores
-the unvalidated eidx in pmc->event_idx without checking fixed-counter
-compatibility on SBI_PMU_CFG_FLAG_SKIP_MATCH.
+When userspace adds or moves a RAM memslot, kvm_swap_active_memslots() bumps
+slots->generation without zapping existing MMIO SPTEs.  If the guest then
+accesses that newly backed RAM while vectoring an event, hardware raises a
+PFERR_RSVD_MASK #NPF with exit_int_info set.
 
-If a guest configures a raw event with a nonzero event code,
-KVM_GET_ONE_REG on GLOBAL or COUNTER fails with -EOPNOTSUPP, blocking
-migration and contradicting api.rst, which only mentions firmware bindings
-causing GLOBAL reads to fail.
+Exiting here bypasses kvm_mmu_page_fault() -> handle_mmio_page_fault(), whi=
+ch
+would otherwise see the stale generation, return RET_PF_INVALID, and map the
+RAM SPTE without needing emulation (and similarly returns RET_PF_RETRY for a
+concurrently zapped SPTE).
 
-Should kvm_riscv_vcpu_pmu_ctr_cfg_match() reject non-canonical raw
-bindings at configuration time, or should api.rst document that they also
-fail with EOPNOTSUPP?
+Gating the KVM_FAST_MMIO_BUS shortcut on !svm_check_emulate_instruction()
+and falling through to kvm_mmu_page_fault() would resolve stale or zapped
+SPTEs first, while x86_emulate_instruction() already handles
+X86EMUL_UNHANDLEABLE_VECTORING for active MMIO SPTEs.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220144634.4630=
-6-1-fangyu.yu@linux.alibaba.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220144818.1169=
+-1-ndokutovich@gmail.com?part=3D2
