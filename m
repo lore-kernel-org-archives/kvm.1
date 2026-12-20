@@ -1,89 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808657;
-	b=yDigpRBlMXT1A/2iF57qEBvkITqryTQ/t2lTVU4mcvv6brxrRISXOHNc/g5UfRhU7Hgf
-	 ipQOZ5kj85KDwc6PGhGh6Sc6QoiTk+bHek3teX00TXeYb3BwSL0lJKCAyPzMSPRHkmdMy
-	 3d92n76JJvQaOOhaaMIBnf1WL+hmmonAPFNWmcIIACuiQeMVtRfdNskoQLOjH6YNKms7n
-	 ESE2tCGQnG33v8mo4HwYu8UDCvfwzSSqU+F8MD8iiHyeGIN9V4KSRbF2VgIfRIDzf3D2S
-	 qxi8Whuhw2se5FIdHVoOyjI/bR92F1e2dd9u1MyZcaibY5yFvdp1OChiX0xbXOawcVQ==
+	t=1797809429;
+	b=ys7VuqKcNCLfOwoZv+F901pEWuZlXd9Z4mNTg9IZFqhR0cK6DocWy2OkqW1eH+PhrA4n
+	 ekapQ74GJyqj9XpE1lO6k5wEBPSraP5HoypXehM5xPikkJfOQSd0BM0Gsdt39bf2ZN21D
+	 3+rPDD7DeZahBl4U+6jDNiPksUjZcWklTZuZvPv+0V+dBtXomrxgCLrW6YTaNQOZ+c5Z2
+	 NKzXN+hB/3CdWJFLxGoNygFz8IA4bcJriXWIsjFlTYyQZEBg0bM/UZoKcMiVuUA1/rekn
+	 SNX972UZiJJWUL+JUP6uUVGgmW28iDCr0sH2v5t6F9Pqo7MD5XRhwj2/ryg3oPm7F3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808657;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e72VOjMWxi4dD7GxKVJJdLN4C7sZb7dVcNbb+wCsAkM=;
-	b=i1BHiAEz6wfcIP54Zzt12JxibpK51hkAP3acHWtDQog6EhNd8y8jcgqG/HFzWnSj9XF7
-	 9RfemT6KIAfcskF/EZlv2xI7dNbBiMHC1gO1BGvKYujsgUvqtpNHrrW2Ukop+NbQuBd1k
-	 JQG7pdG8Q2OcfaJAgtLHVGKcjt8pal+8tHwptE7GxFwh7E2Q9xcCnhCJ/HhEq8XYUWQkr
-	 lHtC623ByXvoZl2xX3+SZLpyWQZTsD0/fmtlgCfNuYY7FUWDN7Ft5Kf+w7pCJO/5DNTar
-	 bdvGNyDzMQ9U7r6tkQvn/KHyoKdaRK0iyWRMz5Pj5nUk83hX0lzkRXxsQawQvJtvJiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797809429;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
+	b=R8nmNa6AmxkIOCGrQ6E4p6s2RIcWCb9m1tB9T8yTvYIxIA9wPcNkbBxdd7Vpte2sO4qx
+	 Tew4kyC7OYOvD9rOAmR6wJ15Sfr/f4lp5bvy+RvKcsV4IyIJcnF7zH4Ch4HzqWLXLn3iy
+	 iwNNTK7Hcv6a/oxgOtjBslIj5rmiBn+YB4jzvQmXa5UcHkq3Klaa9URQFhadnflMVkECT
+	 WsJRyvpH0ZVh4WOgFFGWv+EOwpwV6PwXYbaNDgIslygg39gxi+ssyobPW79vW6Q61JLHp
+	 ntJi1ch40t+/zFmGZkAnxrlmqUXOYkUkntGZl/1zkXfvx0m1ikWrgjyZ2kPJn14s3kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="o0oH/Kn+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Okbg6FGt;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iDNZzVhj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D14C606A333;
-	Sun, 20 Dec 2026 23:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83B6606A335
+	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 23:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83B6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0oH/Kn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4051F000D9;
-	Sun, 20 Dec 2026 23:17:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808657;
-	bh=e72VOjMWxi4dD7GxKVJJdLN4C7sZb7dVcNbb+wCsAkM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o0oH/Kn+pVOq59AmyWEx0J1M/6OfHfHjcatgqL8jAoXrbZ2xflFzWWXXWBxLdbF8g
-	 wHTDmEg3K10+aoYiul+IqDqI2vhkZ3fUjMq3qEEE1BPJgO1Gvdi2CHgwNU0rKjdgPS
-	 5IKopPYs5XoYGowE6xgzaMODFL+KTET3AoYOpL1KQVJhEIUyoO0TqPiqDF4/QiaWQ4
-	 N/qWjd3++bZcudtVTQprTRwcgcqlHBNbGCQMU9vGXFKiuomp1++mRsworCsWX+IJai
-	 V8QJpmLbFTVdMEw+J0jOssKLQX0gXOxVYeYBvHwk7qnM14VTxsstXSWhG6EkzatlNE
-	 JtONkTb8T+0Lg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	dakr@kernel.org,
-	johan@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	broonie@kernel.org,
-	geert+renesas@glider.be,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	vishal.l.verma@intel.com,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	iweiny@kernel.org,
-	mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com,
-	jgross@suse.com,
-	sstabellini@kernel.org,
-	oleksandr_tyshchenko@epam.com,
-	baohua@kernel.org,
-	xiaqinxin@huawei.com,
-	m.szyprowski@samsung.com,
-	robin.murphy@arm.com,
-	u.kleine-koenig@baylibre.com
-Cc: driver-core@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	nvdimm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Okbg6FGt;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iDNZzVhj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797809428;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
+	b=Okbg6FGtMm9RR81MjxarWRXdQgl73tBKX3ZuuFsGAOM/tlOjmlyBrKt8AhjTOAzQ6d6Kfq
+	EssQIARnr/uT20z8LPXvo9iy9vaNiXVt1eEj4ZwtvD8Nu1Z7H0XgaJjhj3Lk7ChoFfwiO7
+	3jpC7JZcQTMo32XjMVCbp+puLGDYym0=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-195-PcQU_WNvN0ewlSEskex2YQ-1; Sun, 20 Dec 2026 23:30:26 +0000
+X-MC-Unique: PcQU_WNvN0ewlSEskex2YQ-1
+X-Mimecast-MFC-AGG-ID: PcQU_WNvN0ewlSEskex2YQ_1797809425
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso32276695e9.3
+        for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 15:30:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797809425; x=1798414225; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
+        b=iDNZzVhjOFxQCZzEp5Ai+CtmiLDLXzfdIb+IdyCtgCsJoCQIV/3YM8XXGkN+sEQ8iB
+         T6I8vZ6EI/6enU8m98VqnZ9Zj+j807Oa28Becjl1lHOBjiLuMayvWh4CkMbAoVhwr3vh
+         n0mKrcsjTZvoUW0UuaFQPGnygbCxQLzw1OtqXufG8a8h/e+PBEpm1a42Z80ghA3CzBJw
+         /7v9zE3NFM7yK962KHap7wQ9/IgNyVhQkBt6hFCFY/L/jF1AIk8EUkJIrhxfgIDWmqGj
+         yzvoBjD5X+Yy401oxfFn3BVELYmuaKEQcT2Uyca13ir0czzgDv2CSkfBQIkbdj/zzgfc
+         D7RA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797809425; x=1798414225;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
+        b=vT4OrV8q/qKhzPp5Ad6MWL8ZtZiZRsbdtPUBGFSC580soBOOtkxCGdf5VSwuyKJpf5
+         N6HchIGT5gHjOP2KwblwrBtmosmfAfVBNrOF7AVf32NELcOE4A+FlahZ1AhBq58ckOl+
+         V69R0ebKVUt4uKCS++vHGiPy5/IbXUPCIi+PqHgR2saK1H/WJR6HNxFa/SYUZOei86SE
+         s7f5Gtl6QiU9it8Nj+LNgQmBjcpF7N95L+Mb7eVTNd8BT1GLnJLMBUMtlrL/YkTrOcoF
+         o60mRffzTPV//BwgO/2+uYSzk3fdNZ5IVuLiQMC7/cMOLV3EJSwOC9unP7uF3a9fXIrF
+         zAcw==
+X-Forwarded-Encrypted: i=1; AL+hErEVWqeFdVTWQrMdKplUidJcF3Tnur+tLJxBs+AudvQyJk5gDp5XFPQTolYBK+FGdPrmm1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH75m1kHUKDe2xLRSGViY/m94/ZwCqM77wgb+QykwslxUp5jjRP
+	dKSYWMvH6F3yGhamX2IwgaNQZ6eIKJ3vTmDA9YF0/LCecvArqGakV5RGmpMGazer7PzmJXAf4wJ
+	ZeqMAnJTJYgBoD4Gbk0MDglr848XXDafXj15uVJFfiOKZuflYc/wVdw==
+X-Gm-Gg: AZFdTZcHQVgXX7wfMHG3xpKNZqZN2n2wpAK1tPMEMhSR8u/aE4m2KFblDiUnjDdmG3h
+	Kof3ka0IGu6RKUiYVQZySEg0F6v4r3aWRs2AShAsT0PZhAoAPNsbwSaXwP6cqYv0IXAiKo76fO0
+	iKOloYPjt0TCLrLhXXLBKO3rp1O88gKLwU+hb0XpjvyA1ALwUhhpfW74I9zTm6xh0UsE6WdXSq/
+	sjhj0Qok0LVoYkTZRDukHmr9XcUcQLqPodg4RlnWskIetMLQlJaIxy8/yYCGDzghcPSgvXmkVyE
+	7nDZYDIuqZGRlCEZS1ZPttBFpbYMwjmmmAXnJmfTUN9YU0fYqZzSY1mBtFb2WIGYE4ddmXB6OmV
+	IwxKz7nr7XMqmnxIMxEX/squesOA6V+0/kGq/yrqfGMALv1SBCbXryA==
+X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr23281945e9.10.1797809424821;
+        Sun, 20 Dec 2026 15:30:24 -0800 (PST)
+X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr23281405e9.10.1797809424301;
+        Sun, 20 Dec 2026 15:30:24 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm85777955e9.1.2026.12.20.15.30.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 15:30:23 -0800 (PST)
+Date: Sun, 20 Dec 2026 18:30:17 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
+	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
+	alison.schofield@intel.com, iweiny@kernel.org, jasowangio@gmail.com,
+	eperezma@redhat.com, xuanzhuo@linux.alibaba.com, jgross@suse.com,
+	sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
+	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 10/10] spi: Fix driver matching for devices created via new_device
-Date: Mon, 21 Dec 2026 00:15:54 +0100
-Message-ID: <20261220231616.2142382-11-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
+Subject: Re: [PATCH 06/10] vdpa: Allow untainted use of driver_override
+Message-ID: <20261220182928-mutt-send-email-mst@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-7-dakr@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -93,95 +128,61 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220231616.2142382-7-dakr@kernel.org>
 
-Commit e0db3f62dbe6 ("spi: add new_device/delete_device sysfs interface")
-set both modalias and driver_override to the supplied driver name. This
-lets drivers like spidev bind even though their SPI ID table omits their
-own name.
+On Mon, Dec 21, 2026 at 12:15:50AM +0100, Danilo Krummrich wrote:
+> Commit 539fec78edb4 ("vdpa: add driver_override support") added
+> driver_override so userspace can choose which vDPA driver binds to a
+> device. Without an override, vdpa_dev_match() matches all vDPA drivers
+> and the first one to probe successfully binds.
+> 
+> Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
+> rejects matches via driver_override for both drivers by default.
+> 
+> Set .support_driver_override for both drivers to restore explicit driver
+> selection.
+> 
+> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-Disabling driver overrides by default unintentionally prevented drivers
-that already match the modalias from binding as well. For example,
 
-	echo ad7314 0 1000000 > /sys/class/spi_master/spi0/new_device
+But can actually limit what is the override?
 
-now creates an unbound device even though ad7314 is both the driver name
-and a valid SPI ID.
+Because the reason we have these is just so people
+can bind virtio-vdpa as an option.
 
-Simply dropping driver_override would allow drivers other than the one
-requested by userspace to bind. For example, dac124s085 is both the name
-of an LED driver and a valid SPI ID of the ti-dac082s085 IIO driver.
+It is not an arbitrary driver.
 
-Setting .support_driver_override for all drivers without an SPI ID table
-would let them match arbitrary SPI devices. It would also not fix
-ad7314, which has an ID table.
-
-When the driver name matches the modalias, check the driver's SPI ID
-table if it has one. If the driver matches, use driver_override only to
-exclude other drivers. This also applies to explicit overrides on
-devices instantiated by other means.
-
-Keep requiring drivers to opt in to forced matches by default.
-
-Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
----
- Documentation/spi/instantiating-devices.rst |  5 ++---
- drivers/spi/spi.c                           | 18 ++++++++++++------
- 2 files changed, 14 insertions(+), 9 deletions(-)
-
-diff --git a/Documentation/spi/instantiating-devices.rst b/Documentation/spi/instantiating-devices.rst
-index ec07353b425d..9a67bfc26680 100644
---- a/Documentation/spi/instantiating-devices.rst
-+++ b/Documentation/spi/instantiating-devices.rst
-@@ -40,9 +40,8 @@ device (a string), the chip select number, and optionally
-   <modalias> <chip_select> [<max_speed_hz> [<mode>]]
- 
- The modalias is set both as the device's ``modalias`` field and as its
--``driver_override``. This ensures that the device binds to the named
--driver directly, bypassing the normal bus matching logic (OF, ACPI,
--and ``id_table``). This is necessary because drivers like ``spidev``
-+``driver_override``. This restricts binding to the named driver.
-+Drivers like ``spidev`` also need the override because they
- deliberately exclude generic names from their ``id_table``.
- 
- If ``max_speed_hz`` is omitted or 0, ``spi_setup()`` clamps it to
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 8a06fb4e309a..11fa7c919f6f 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -386,11 +386,8 @@ new_device_store(struct device *dev, struct device_attribute *attr,
- 	strscpy(spi->modalias, modalias, sizeof(spi->modalias));
- 
- 	/*
--	 * Set driver_override so that the device binds to the driver
--	 * named by modalias regardless of whether that driver's
--	 * id_table contains a matching entry.  This is needed because
--	 * some drivers (e.g. spidev) deliberately omit generic names
--	 * from their id_table.
-+	 * Restrict binding to the named driver. Drivers like spidev also
-+	 * need the override because they omit their name from id_table.
- 	 */
- 	status = device_set_driver_override(&spi->dev, modalias);
- 	if (status) {
-@@ -561,7 +558,16 @@ static int spi_match_device(struct device *dev, const struct device_driver *drv)
- 	const struct spi_driver	*sdrv = to_spi_driver(drv);
- 	int ret;
- 
--	/* Check override first, and if set, only use the named driver */
-+	/*
-+	 * new_device sets both the modalias and the override to the driver
-+	 * name. If the driver already matches, the override only restricts
-+	 * driver selection; it does not force an otherwise invalid match.
-+	 */
-+	if (streq(spi->modalias, drv->name) &&
-+	    (!sdrv->id_table || spi_match_id(sdrv->id_table, spi->modalias)))
-+		return !device_driver_override_excludes(dev, drv);
-+
-+	/* Otherwise, check the override before normal bus matching. */
- 	ret = device_match_driver_override(dev, drv);
- 	if (ret >= 0)
- 		return ret;
--- 
-2.56.1
-
+> ---
+>  drivers/vhost/vdpa.c         | 1 +
+>  drivers/virtio/virtio_vdpa.c | 1 +
+>  2 files changed, 2 insertions(+)
+> 
+> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+> index c912ac40ca37..44efe17b297e 100644
+> --- a/drivers/vhost/vdpa.c
+> +++ b/drivers/vhost/vdpa.c
+> @@ -1761,6 +1761,7 @@ static void vhost_vdpa_remove(struct vdpa_device *vdpa)
+>  static struct vdpa_driver vhost_vdpa_driver = {
+>  	.driver = {
+>  		.name	= "vhost_vdpa",
+> +		.support_driver_override = true,
+>  	},
+>  	.probe	= vhost_vdpa_probe,
+>  	.remove	= vhost_vdpa_remove,
+> diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
+> index f9559b6b2e0b..47b745ff2a49 100644
+> --- a/drivers/virtio/virtio_vdpa.c
+> +++ b/drivers/virtio/virtio_vdpa.c
+> @@ -534,6 +534,7 @@ static void virtio_vdpa_remove(struct vdpa_device *vdpa)
+>  static struct vdpa_driver virtio_vdpa_driver = {
+>  	.driver = {
+>  		.name	= "virtio_vdpa",
+> +		.support_driver_override = true,
+>  	},
+>  	.probe	= virtio_vdpa_probe,
+>  	.remove = virtio_vdpa_remove,
+> -- 
+> 2.56.1
