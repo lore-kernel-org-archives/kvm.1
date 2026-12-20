@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797775657;
-	b=5saZAmQYVRQwyB+zDDd8iQShi50qjBYLElgY+lY1jhfTCTwm9HupgT4Mo0PurT+K8sYs
-	 A/ijbBVBh3GqWDQZp9Vq01S7s4j7Bb3dm0CtvN37ZYe/rwmSk6c66eXIuzT/ZRCoh3Ibr
-	 1YMG0hpvhF/xyyTNgJTMH4hP6eq/4uUV7ehmsmRRWCb+a+71dhvz+quCK4z5jaMVSTGCx
-	 VidK5KmOJAla6zkrUdgQ0bJmpfkT+fS+ud8eTXDvfwTxGBHChx4yU/5hgHIoKsR8rdivF
-	 yCrlTLDaarDcaj/ieDeWTaztH8JNiCRngGNLwnIxzglXNMhPAltLiWySj1t/Udy5Z3Q==
+	b=xhjMA3WQjAB+Rg4bcsogbL/8P3QvM04etFdWjxMeSqkioQUpSdFlDJf9oQORXjVkyP5C
+	 Qy6JloDCo8Y6rEv3K7jCC3ccpteGfWuX5uIrSJJl0Z5G6nQ5J+SBs7AhDNkOJzsPWBFlZ
+	 Mzqf5UQSPV6YpC2prKFvmdQ/rzsl25x2jZdUq9A2ww+ige1Se3i7Ibc7aJo057okQc1vw
+	 IaNJ3N5uyjelQd4IWbXMQTzzzQhNquqgbuClo4HnoZV2eb6bvc7RdxHrDxboqsL/H7WiP
+	 OKlgZGLVJsiEp9axOcuc0XNovjncq53Bs9kCvYq18yq5ScQcJL+BaHLRJ8MuH7f71mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797775657;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Zde9gqmmAEXC0z6aMSlmd9Lnl6jYtnJgoMkAEKPDnSQ=;
-	b=jzYp1NUQqE7xwGQK6/TxPm/gVFXVLGqwcg1vwiaztZyDYxVE9AuNH+i36a6kYiz9hEiW
-	 ckAQAkkVcD8MJx7SX9yfuwvB4o6u65WPecmJo5wvlHu/4ZBCSACKPB+25Tv3wHGMWLqYy
-	 tM7DKpvDDLwHsXM0NOtahqufNMC0m2+K0dLpv+yraj32Q8cod/LyjNV1uItEHFq3i3wmC
-	 yT/gft+hvtOskY6FkPMQDAz1NWrD/+Il1Ew+Elih83u/4m7M27p5zOSjxIucbNWBmcwIj
-	 NClFjc1wbEUHvljLPdtlNv49YYf9T/88sshNJJ0OqN+Nd+wFvSJfRxv89GsIEhIbaKQ==
+	bh=+XMClARiXSw25dwz1cS+N3OZ1HHifsmx/nJF56RCwD8=;
+	b=EzTyf2QMaD+kP/nYM5iZLYAiZTDE7QlfMjv18jZehV93Ng9i2gi/7RkQsaTtcZxrt31I
+	 AeROxM30yLz9iLLeESZIPEPmaWUJhuOf77ZQNFsHYAOcnLgVewq2+ZfN8NrF8Yq1P+Kry
+	 +gh9kDfQ58eUK8+TQcTlF1f+50R5zqIK7DfSrw5gyf1gr5BYPODQ9VK5BnfcCMUoqFf30
+	 KjxMq0VK8Q9NheC+973Wn27vexcFxLzpNqy/PCF/6ydJD2g+Cduh/vdbLqWTxOxtc1+FJ
+	 LuIKVt8HwjvGPW3kkPf1G8BMnCM8I7l2TSNFa1GroDgG3qad77HVmHTF+foKYDK2tbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ewx5WSDT;
-	arc=none smtp.remote-ip=95.215.58.211
-Received: from mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PVmiGJTM;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76327606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCB3606A688
 	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 14:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76327606A33B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBCB3606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ewx5WSDT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PVmiGJTM
 X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ot46ZkLrC8L5lWZ2Irscu98geusf2Uc1gXttp5Pb6Tw=;
+DKIM-Signature: a=rsa-sha256; bh=ZmyzGvAJfUw1FyM6/AMk3n76FZ45j/PjDz5B9UphMcA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797775654; v=1; x=1798380454;
- b=ewx5WSDTy1ULyxjOwbiY3fYOgBfjPAOVT+FkUG81KyBuqadsB1KwJZNZUL3I18nuQMWIIVQ1
- 80MsVNx4Bnjqv7uFW/tFrJ/vbrqmer2znfhuMX6QJL9XVyJ5u9+xvOLCs8JtrTtsZTJnL2PDIcj
- rg8UsILHt/TPrSZ+KoNLV2Q0=
+ t=1797775655; v=1; x=1798380455;
+ b=PVmiGJTMyf6TKHKd5zwTcG2wLlxVrH3/pSWAWvB0KVe11hV8rmLKhyeRafVvtRbAk7iJ2LOu
+ 4yWqvtIEUnrS2sP712pmcOkyc/jSnFlhh2TSTdfSjM6vHyYvacJ7cFf5DxpB+HmosRQYgO0n7HP
+ VBFa0SL5vg3LiJ+RxkLhbcWc=
 X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 05c1f79cd193b507;
-	Sun, 20 Dec 2026 14:07:34 +0000
-X-Mizu-Trace-ID: 05c1f79cd193b507
+Received: by smtp.migadu.com with ESMTPS id 744ee17a3459a294;
+	Sun, 20 Dec 2026 14:07:35 +0000
+X-Mizu-Trace-ID: 744ee17a3459a294
 X-Migadu-Flow: FLOW_OUT
 From: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
 To: linux-riscv@lists.infradead.org,
@@ -60,9 +60,9 @@ Cc: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
 	Alexandre Ghiti <alex@ghiti.fr>,
 	Atish Patra <atish.patra@linux.dev>,
 	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: [PATCH 2/7] RISCV: KVM: add global and per-VM init/exit hooks for SBI extensions
-Date: Sun, 20 Dec 2026 15:07:20 +0100
-Message-ID: <20261220140727.1258131-3-clement.leger@linux.dev>
+Subject: [PATCH 3/7] RISCV: KVM: add vcpu_post_init hook for SBI extensions
+Date: Sun, 20 Dec 2026 15:07:21 +0100
+Message-ID: <20261220140727.1258131-4-clement.leger@linux.dev>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261220140727.1258131-1-clement.leger@linux.dev>
 References: <20261220140727.1258131-1-clement.leger@linux.dev>
@@ -78,238 +78,81 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add global_init/global_exit hooks, called once from riscv_kvm_init()
-and kvm_riscv_teardown(), and init_vm/destroy_vm hooks, called from
-kvm_arch_init_vm() and kvm_arch_destroy_vm(). This is needed for SSE
-which initialize multiple structures at different init time.
+The SBI extension framework walks the sbi_ext[] table to call the
+per-vCPU hooks, but it has no hook for the point where the vCPU
+configuration is frozen at the first run.
+
+Add an optional vcpu_post_init hook, called from
+kvm_riscv_vcpu_config_ran_once() after kvm_riscv_vcpu_sbi_validate(),
+when the ISA and the SBI extension state can no longer change.
 
 Signed-off-by: Clément Léger <clement.leger@linux.dev>
 ---
- arch/riscv/include/asm/kvm_vcpu_sbi.h | 22 ++++++++
- arch/riscv/kvm/main.c                 | 23 +++++---
- arch/riscv/kvm/vcpu_sbi.c             | 76 +++++++++++++++++++++++++++
- arch/riscv/kvm/vm.c                   |  8 +++
- 4 files changed, 122 insertions(+), 7 deletions(-)
+ arch/riscv/include/asm/kvm_vcpu_sbi.h |  7 +++++++
+ arch/riscv/kvm/vcpu_config.c          |  1 +
+ arch/riscv/kvm/vcpu_sbi.c             | 12 ++++++++++++
+ 3 files changed, 20 insertions(+)
 
 diff --git a/arch/riscv/include/asm/kvm_vcpu_sbi.h b/arch/riscv/include/asm/kvm_vcpu_sbi.h
-index f01a2860c751..f8ef52589b34 100644
+index f8ef52589b34..74ea4b0d8e92 100644
 --- a/arch/riscv/include/asm/kvm_vcpu_sbi.h
 +++ b/arch/riscv/include/asm/kvm_vcpu_sbi.h
-@@ -9,6 +9,8 @@
- #ifndef __RISCV_KVM_VCPU_SBI_H__
- #define __RISCV_KVM_VCPU_SBI_H__
- 
-+struct kvm;
-+
- #define KVM_SBI_IMPID 3
- 
- #define KVM_SBI_VERSION_MAJOR 3
-@@ -63,6 +65,22 @@ struct kvm_vcpu_sbi_extension {
+@@ -65,6 +65,12 @@ struct kvm_vcpu_sbi_extension {
  	/* Allow the extension to correct its parameters before the first run */
  	void (*validate)(struct kvm_vcpu *vcpu);
  
 +	/*
-+	 * Global init/exit functions called once during KVM init/teardown.
-+	 * These might be used if the SBI extensions need to allocate or
-+	 * register global (not per-vcpu) resources.
++	 * Called once at the first run, when the vcpu configuration (ISA,
++	 * SBI extension state) is frozen and cannot change anymore.
 +	 */
-+	int (*global_init)(void);
-+	void (*global_exit)(void);
++	void (*vcpu_post_init)(struct kvm_vcpu *vcpu);
 +
-+	/*
-+	 * Per-VM init/destroy functions called during VM creation/destruction.
-+	 * These might be used if the SBI extensions need to allocate per-VM
-+	 * (not per-vcpu) resources.
-+	 */
-+	int (*init_vm)(struct kvm *kvm);
-+	void (*destroy_vm)(struct kvm *kvm);
-+
- 	unsigned long state_reg_subtype;
- 	unsigned long (*get_state_reg_count)(struct kvm_vcpu *vcpu);
- 	int (*get_state_reg_id)(struct kvm_vcpu *vcpu, int index, u64 *reg_id);
-@@ -97,6 +115,10 @@ void kvm_riscv_vcpu_sbi_init(struct kvm_vcpu *vcpu);
+ 	/*
+ 	 * Global init/exit functions called once during KVM init/teardown.
+ 	 * These might be used if the SBI extensions need to allocate or
+@@ -115,6 +121,7 @@ void kvm_riscv_vcpu_sbi_init(struct kvm_vcpu *vcpu);
  void kvm_riscv_vcpu_sbi_deinit(struct kvm_vcpu *vcpu);
  void kvm_riscv_vcpu_sbi_reset(struct kvm_vcpu *vcpu);
  void kvm_riscv_vcpu_sbi_validate(struct kvm_vcpu *vcpu);
-+int kvm_riscv_sbi_ext_init(void);
-+void kvm_riscv_sbi_ext_exit(void);
-+int kvm_riscv_sbi_ext_init_vm(struct kvm *kvm);
-+void kvm_riscv_sbi_ext_destroy_vm(struct kvm *kvm);
++void kvm_riscv_vcpu_sbi_post_init(struct kvm_vcpu *vcpu);
+ int kvm_riscv_sbi_ext_init(void);
+ void kvm_riscv_sbi_ext_exit(void);
+ int kvm_riscv_sbi_ext_init_vm(struct kvm *kvm);
+diff --git a/arch/riscv/kvm/vcpu_config.c b/arch/riscv/kvm/vcpu_config.c
+index 9b8e4f1f12f4..1b86a7d9318a 100644
+--- a/arch/riscv/kvm/vcpu_config.c
++++ b/arch/riscv/kvm/vcpu_config.c
+@@ -71,6 +71,7 @@ void kvm_riscv_vcpu_config_ran_once(struct kvm_vcpu *vcpu)
+ 		cfg->hedeleg &= ~BIT(EXC_BREAKPOINT);
  
- #ifdef CONFIG_RISCV_SBI_V01
- extern const struct kvm_vcpu_sbi_extension vcpu_sbi_ext_v01;
-diff --git a/arch/riscv/kvm/main.c b/arch/riscv/kvm/main.c
-index 0725c8e03c6a..8df83ee95f94 100644
---- a/arch/riscv/kvm/main.c
-+++ b/arch/riscv/kvm/main.c
-@@ -141,6 +141,7 @@ static void kvm_riscv_teardown(void)
- 	kvm_riscv_aia_exit();
- 	kvm_riscv_nacl_exit();
- 	kvm_riscv_v_exit();
-+	kvm_riscv_sbi_ext_exit();
- 	kvm_unregister_perf_callbacks();
+ 	kvm_riscv_vcpu_sbi_validate(vcpu);
++	kvm_riscv_vcpu_sbi_post_init(vcpu);
  }
  
-@@ -165,9 +166,13 @@ static int __init riscv_kvm_init(void)
- 		return -ENODEV;
- 	}
- 
-+	rc = kvm_riscv_sbi_ext_init();
-+	if (rc)
-+		return rc;
-+
- 	rc = kvm_riscv_nacl_init();
- 	if (rc && rc != -ENODEV)
--		return rc;
-+		goto err_sbi_ext_exit;
- 
- 	kvm_riscv_gstage_mode_detect();
- 	switch (kvm_riscv_gstage_max_pgd_levels) {
-@@ -184,17 +189,15 @@ static int __init riscv_kvm_init(void)
- 		str = "Sv57x4";
- 		break;
- 	default:
--		kvm_riscv_nacl_exit();
--		return -ENODEV;
-+		rc = -ENODEV;
-+		goto err_nacl_exit;
- 	}
- 
- 	kvm_riscv_gstage_vmid_detect();
- 
- 	rc = kvm_riscv_aia_init();
--	if (rc && rc != -ENODEV) {
--		kvm_riscv_nacl_exit();
--		return rc;
--	}
-+	if (rc && rc != -ENODEV)
-+		goto err_nacl_exit;
- 
- 	kvm_info("hypervisor extension available\n");
- 
-@@ -264,6 +267,12 @@ static int __init riscv_kvm_init(void)
- err_teardown:
- 	kvm_riscv_teardown();
- 	return rc;
-+
-+err_nacl_exit:
-+	kvm_riscv_nacl_exit();
-+err_sbi_ext_exit:
-+	kvm_riscv_sbi_ext_exit();
-+	return rc;
- }
- module_init(riscv_kvm_init);
- 
+ void kvm_riscv_vcpu_config_load(struct kvm_vcpu *vcpu)
 diff --git a/arch/riscv/kvm/vcpu_sbi.c b/arch/riscv/kvm/vcpu_sbi.c
-index 1c4f874368fb..6de246d22398 100644
+index 6de246d22398..5c065fa701e2 100644
 --- a/arch/riscv/kvm/vcpu_sbi.c
 +++ b/arch/riscv/kvm/vcpu_sbi.c
-@@ -753,3 +753,79 @@ void kvm_riscv_vcpu_sbi_validate(struct kvm_vcpu *vcpu)
- 		ext->validate(vcpu);
+@@ -754,6 +754,18 @@ void kvm_riscv_vcpu_sbi_validate(struct kvm_vcpu *vcpu)
  	}
  }
-+
-+int kvm_riscv_sbi_ext_init(void)
+ 
++void kvm_riscv_vcpu_sbi_post_init(struct kvm_vcpu *vcpu)
 +{
-+	int i, ret;
++	int i;
 +
 +	for (i = 0; i < ARRAY_SIZE(sbi_ext); i++) {
 +		const struct kvm_vcpu_sbi_extension *ext = sbi_ext[i].ext_ptr;
 +
-+		if (!ext->global_init)
-+			continue;
-+
-+		ret = ext->global_init();
-+		if (ret) {
-+			for (i--; i >= 0; i--) {
-+				const struct kvm_vcpu_sbi_extension *e =
-+					sbi_ext[i].ext_ptr;
-+
-+				if (e->global_init && e->global_exit)
-+					e->global_exit();
-+			}
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+void kvm_riscv_sbi_ext_exit(void)
-+{
-+	int i;
-+
-+	for (i = ARRAY_SIZE(sbi_ext) - 1; i >= 0; i--) {
-+		const struct kvm_vcpu_sbi_extension *ext = sbi_ext[i].ext_ptr;
-+
-+		if (ext->global_exit)
-+			ext->global_exit();
++		if (ext->vcpu_post_init)
++			ext->vcpu_post_init(vcpu);
 +	}
 +}
 +
-+int kvm_riscv_sbi_ext_init_vm(struct kvm *kvm)
-+{
-+	int i, ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(sbi_ext); i++) {
-+		const struct kvm_vcpu_sbi_extension *ext = sbi_ext[i].ext_ptr;
-+
-+		if (!ext->init_vm)
-+			continue;
-+
-+		ret = ext->init_vm(kvm);
-+		if (ret) {
-+			for (i--; i >= 0; i--) {
-+				const struct kvm_vcpu_sbi_extension *e =
-+					sbi_ext[i].ext_ptr;
-+
-+				if (e->init_vm && e->destroy_vm)
-+					e->destroy_vm(kvm);
-+			}
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+void kvm_riscv_sbi_ext_destroy_vm(struct kvm *kvm)
-+{
-+	int i;
-+
-+	for (i = ARRAY_SIZE(sbi_ext) - 1; i >= 0; i--) {
-+		const struct kvm_vcpu_sbi_extension *ext = sbi_ext[i].ext_ptr;
-+
-+		if (ext->destroy_vm)
-+			ext->destroy_vm(kvm);
-+	}
-+}
-diff --git a/arch/riscv/kvm/vm.c b/arch/riscv/kvm/vm.c
-index cb8f604d3b54..34dda0e22853 100644
---- a/arch/riscv/kvm/vm.c
-+++ b/arch/riscv/kvm/vm.c
-@@ -42,6 +42,12 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
- 		return r;
- 	}
- 
-+	r = kvm_riscv_sbi_ext_init_vm(kvm);
-+	if (r) {
-+		kvm_riscv_mmu_free_pgd(kvm);
-+		return r;
-+	}
-+
- 	kvm_riscv_aia_init_vm(kvm);
- 
- 	kvm_riscv_guest_timer_init(kvm);
-@@ -56,6 +62,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
- 	kvm_riscv_aia_destroy_vm(kvm);
- 
- 	kvm_mmu_free_memory_cache(&kvm->arch.pgd_split_page_cache);
-+
-+	kvm_riscv_sbi_ext_destroy_vm(kvm);
- }
- 
- int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irql,
+ int kvm_riscv_sbi_ext_init(void)
+ {
+ 	int i, ret;
 -- 
 2.55.0
 
