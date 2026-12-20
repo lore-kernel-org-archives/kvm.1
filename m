@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779248;
-	b=qJNn8b1UX7dAVQ18CbLcRtfXxL8MFuL+CJqgPCROAggjtK6fbFOm0szro7+EngRq0LLr
-	 MmR2FYYRYJGTDszxo4T9dNzfiAgAnLtw6aMwJbNRxspTOX89gF5Lf+FUWjSeLdWjUedys
-	 51k0h/4F05dmPStLtNzgWLsDMoM1d3+OmasEHgvwGSQcEXXEswptF7ARKZQJjrDNkSz62
-	 IbDRwgq4vJPLhm3Eg7RDLxECDBmtBjlNx60W4QepCcOiQDWPq8FJhRXmgTJMyITtorP0k
-	 D1gsj80mgV33RCV8gK4l6FwRAQlKCHHPCTR/vovptNo84wXbJrZuep/EVCc3lRb/v8g==
+	t=1797779705;
+	b=wrCtJ93HEYG60g08MuxywPJVnmZf4fcR7Mx8flJJGXGsBseUQwfCVT/ydY+T/BQws7HE
+	 E92N2ajLFr00K61pLEMRV0f4lYSNfVvUhkOFvRcshTUa7fv2wMIt9gqxB6R7i96LvfbaT
+	 Fg9RvERV3ch1zL421zyrJv6IPuoxqnxGlYnKo0v/0Fsqbliek4z7JHWOlmHL4ekmVbJue
+	 aKm8BXl5XnEnxuwwgd5ehF3m8Zt/50RJVwAuvFQH73jVkNKM514ccLU/7CFTaHyzKVMmD
+	 ykc1gyOjhZSGUfP5mBCIorkhz5dkjIEgJMNKX04WL6KAsQqpdMiXBnsRhLp4m9/fDKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779248;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nMiUabC2oT+WA7/n0m6jM7tbdLIrlTF2x8wrmrUs8MA=;
-	b=qxY4DywD7KA4BGgiC6YBgP3ksdQPzKf4X4CUuWTsd45HAt5Uv/DAJNvcVY1fwf+0OyIX
-	 pYCCG2WKUHJkeT92wvm4wq3te0YkWnM+D8mtPJGfJunAkqDQqc0ZsN46PMM6qn4lShwUM
-	 jvrn155YdK2UFscde6VyyuJD5UShPKQBqEJnAQymKhOm8XOakGgAkJfGmjEspQKIzFgyS
-	 bGQLsoch249bh8rqHvXt+pL39OBI/xc2+/ywYXWzTSsD38YS7t03PP6KkWHzJ4R5lUUbZ
-	 TqjH2oaj/p8+WOXnlz8RMdJ4gjngrF3VuqflboXV38cfzalAJwsZcviI5EqiEORhOXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779705;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=mB8mjOeFAF5nvOnakpJC5A0rK7cva2N8Y0i5x+JOUTE=;
+	b=slAUWQKiRN74/Z/YX/ITppJItL5iihYInZ778jea08Gy98zXCI/5UoHM9ZG5k8Aa5x1O
+	 QIZ9IBuA+3LX9OOZ+l7hFlbJmdn/TP/CjkYQSz1fwkpLFdAGkmbSbN/CQtGzmc6tYXcUf
+	 1y7WZcHpfOy5plSaJrT8Ue53RSZU8dyKzpk7viiIUa1Jy3xZaJF8SiTf4BHfopeXlUszJ
+	 KAgcrG9iTQC/1xxqgScz/+AVVv3YTdAMXVhMyIKskfovfnMJ2k18iYob6XICPewhBkVVK
+	 MwcMbFsJ+yZkWZbz+cngp92aEigi74C0klFZ1b+UN2xJR5ozvEjaOZoYLcbKjGGCoKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaAcjZhm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="S/nHg2Uu";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70257606A31A
-	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 15:07:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13540606A325
+	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 15:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13540606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaAcjZhm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027451F000D9;
-	Sun, 20 Dec 2026 15:07:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779248;
-	bh=nMiUabC2oT+WA7/n0m6jM7tbdLIrlTF2x8wrmrUs8MA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iaAcjZhmldVBltvmq5QrfO6Do6tSLNBlS7aeWU6azEP7c64EFg6TaDJCmaio7/j1j
-	 /VTfh4zO58jhmkE9siAXpaLPUlw6ZjOPd2LhRfQ1MEx7XGLQtvRpGWFuYnwd7AMjBI
-	 jPjgS2cIcsDPXO4MzVo1ZuHCTyj3enrAKmO7d7jt4uhaHHrulq+hWs1SFFJEnmdwE8
-	 rpL64EOkj2VZdE951TuyKFFcyExUy8ZiInpe4LNnCp0QBRR4jnydiCXJiLRHFCsRRR
-	 pgEUMhFTjvJgcqHyuL6ITjjH6y7UGilmxtZ2eQDfQ/04y7YdBIkSGL2/fYVrDMwWnv
-	 m8rX6i7h0KxxQ==
-Message-ID: <sashiko-outbox-280478@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 4/7] RISC-V: KVM: Implement ONE_REG for SBI PMU
- hardware state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: fangyu.yu@linux.alibaba.com
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261220144634.46306-5-fangyu.yu@linux.alibaba.com>
-References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
- <20261220144634.46306-5-fangyu.yu@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S/nHg2Uu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797779703;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mB8mjOeFAF5nvOnakpJC5A0rK7cva2N8Y0i5x+JOUTE=;
+	b=S/nHg2Uu1d+t8dwci7OXsigWfWdW94UT6puyjmPzuf8luF2Sb209T3hdjT8LOL9oiEYWH0
+	AqcH6pbcsPKL7QCL7qMWD1CZcuZQTVIke2WkrNCY6BVyBzLtxNlfIpUpwOctahtNPorJHU
+	nXxDLWzmSuJAzxUqtRpDb4spcAwemus=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-284-1kuhP11rPDSJltOryPzXFA-1; Sun,
+ 20 Dec 2026 15:14:59 +0000
+X-MC-Unique: 1kuhP11rPDSJltOryPzXFA-1
+X-Mimecast-MFC-AGG-ID: 1kuhP11rPDSJltOryPzXFA_1797779697
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E3AFB180044D;
+	Sun, 20 Dec 2026 15:14:56 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7CDF41800286;
+	Sun, 20 Dec 2026 15:14:52 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Cc: seanjc@google.com,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	amirmohammadeftekhar@gmail.com
+Subject: Re: [PATCH 0/2] KVM: nVMX: Missing VM-Entry checks for the HLT activity state
+Date: Sun, 20 Dec 2026 16:14:50 +0100
+Message-ID: <20261220151450.601605-1-pbonzini@redhat.com>
+In-Reply-To: <20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de>
+References: <20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,184 +88,144 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:07:27 +0000
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] kvm/riscv: pmu_install_state() enables new pinned events
-  before reset
-- [Medium] kvm/riscv: snapshot_set_shmem() misses 4 KiB check required
-  on restore
-- [Medium] kvm/riscv: pmu_read_snapshot() reads guest RAM during
-  KVM_SET_ONE_REG
-- [Medium] kvm/riscv: unmasked counter value yields zero sample_period
-  on restore
-- [Medium] kvm/riscv: pmu_install_state() binds perf events to ioctl
-  caller task
---
+On Sat, 19 Dec 2026 16:46:20 +0100, Amirmohammad Eftekhar wrote:
+> Hi,
+>
+> The SDM has two checks on guest non-register state for the HLT activity
+> state that nested_check_guest_non_reg_state() doesn't do.  HLT requires
+> SS.DPL=0, and the only events that can be injected into HLT are external
+> interrupts, NMIs, #DB, #MC and the pending MTF VM-Exit.  KVM accepts
+> both entries, while hardware fails them as invalid guest state.  With an
+> injected event, KVM doesn't halt the vCPU at all and delivers the event
+> to an active L2.
 
-commit b102f0c3d892866fd429f948054c1eea7b699c43
-Author: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+Hi,
 
-RISC-V: KVM: Implement ONE_REG for SBI PMU hardware state
+the AI review is correct in noting that you need to check nested_run_pending.
+In fact I have a very similar commit (I hadn't seen your two other pending
+patch), that I hadn't submitted because I first wanted to look for a
+way to avoid that.
 
-This commit adds KVM_GET_ONE_REG and KVM_SET_ONE_REG support for RV64
-SBI PMU hardware counters and global state, staging COUNTER writes until
-GLOBAL is written.
+> This goes on top of my v3 "KVM: nVMX: Add the activity-state
+> cross-checks VM-entry requires", which adds the STI/MOV-SS and
+> wait-for-SIPI checks to the same function.  Patch 1 adds the HLT checks
+> after those.  Patch 2 is a selftest for both cases, plus a control that
+> enters HLT with an injected NMI, which has to keep working.
 
-> diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
-> index 174fd062c06b2..7091493f8ba77 100644
-> --- a/arch/riscv/kvm/vcpu_pmu.c
-> +++ b/arch/riscv/kvm/vcpu_pmu.c
+I think the whole set of checks is small enough that I'd do it in a single
+patch.  Also, the tests are more appropriate for kvm-unit-tests instead
+of selftests, because they apply to any hypervisor and not just KVM.
 
-[ ... ]
+Thanks,
 
-> +static int pmu_get_event(struct kvm_pmu *pmu, unsigned long idx,
-> +			 struct kvm_riscv_pmu_event *event)
-> +{
-> +	struct kvm_pmc *pmc =3D &pmu->pmc[idx];
-> +	u64 enabled, running;
-> +
-> +	*event =3D (struct kvm_riscv_pmu_event) { .value =3D pmc->counter_val };
-> +	if (!test_bit(idx, pmu->pmc_in_use))
-> +		return 0;
-> +	if (!pmc->perf_event || !pmu_migratable_event(idx, pmc->event_idx))
-> +		return -EOPNOTSUPP;
-> +
-> +	event->event_idx =3D pmc->event_idx;
-> +	event->event_data =3D pmc->event_data;
-> +	event->flags =3D pmc->filters;
-> +	event->value +=3D perf_event_read_value(pmc->perf_event, &enabled, &run=
-ning);
-> +	return 0;
-> +}
+Paolo
 
-[Severity: Medium]
-Can an unmasked counter value break overflow interrupts on restore for
-counters narrower than 64 bits?
+------------------ 8< ---------------------
+From: Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH] KVM: nVMX: implement checks on guest non-register state
 
-pmu_get_event() exports event->value without masking it to
-pmc->cinfo.width, and pmu_stage_event() and pmu_install_state() pass it
-unmasked to kvm_pmu_alloc_event() and pmc->counter_val.  On a platform
-with sub-64-bit programmable counters, a wrapped counter can serialize a
-non-zero multiple of 1ULL << (pmc->cinfo.width + 1), which makes
-kvm_pmu_get_sample_period() return zero:
+Guest non-register state covers interrupt shadow, activity state, and
+injected event information.  In particular, for wait-for-SIPI and hlt
+states the vmentry is emulated entirely in software, so hardware never
+gets a chance to flag the invalid guest state.
 
-arch/riscv/kvm/vcpu_pmu.c:kvm_pmu_get_sample_period() {
-	u64 counter_val_mask =3D GENMASK(pmc->cinfo.width, 0);
-	...
-	if (!value)
-		sample_period =3D counter_val_mask;
-	else
-		sample_period =3D (-value) & counter_val_mask;
-}
+Check the interrupt shadow and interruption-information fields against
+the conditions that the manual specifies for each activity state;
+note that KVM does not implement the shutdown state.
 
-A zero sample_period creates a non-sampling perf_event, so
-pmu_sbi_ovf_handler() skips overflow delivery and subsequent
-perf_event_period() calls fail with -EINVAL until the counter is reset.
-Unmasked upper bits in pmc->counter_val also leak into guest CSR reads
-via pmu_ctr_read().  Masking value to counter_val_mask in
-kvm_pmu_get_sample_period() and masking or validating event->value on
-save and restore would prevent this.
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
-[ ... ]
+ arch/x86/kvm/vmx/nested.c | 66 +++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 61 insertions(+), 5 deletions(-)
 
-> +/* Import the existing page without clearing guest RAM as SET_SHMEM does=
-. */
-> +static int pmu_read_snapshot(struct kvm_vcpu *vcpu, gpa_t addr,
-> +			     struct riscv_pmu_snapshot_data *data)
-> +{
-> +	struct kvm_memory_slot *slot;
-> +	gfn_t gfn =3D gpa_to_gfn(addr);
-> +	int ret =3D -EFAULT;
-> +
-> +	kvm_vcpu_srcu_read_lock(vcpu);
-> +	slot =3D kvm_vcpu_gfn_to_memslot(vcpu, gfn);
-> +	if (slot && !kvm_is_error_hva(gfn_to_hva_memslot(slot, gfn)))
-> +		ret =3D kvm_vcpu_read_guest(vcpu, addr, data, sizeof(*data));
-> +	kvm_vcpu_srcu_read_unlock(vcpu);
-> +	return ret;
-> +}
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index e7b75e024af1..9f654acac4fb 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -3248,13 +3248,69 @@ static int nested_vmx_check_vmcs_link_ptr(struct kvm_vcpu *vcpu,
+ /*
+  * Checks related to Guest Non-register State
+  */
+-static int nested_check_guest_non_reg_state(struct vmcs12 *vmcs12)
++static int nested_check_guest_non_reg_state(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12)
+ {
+-	if (CC(vmcs12->guest_activity_state != GUEST_ACTIVITY_ACTIVE &&
+-	       vmcs12->guest_activity_state != GUEST_ACTIVITY_HLT &&
+-	       vmcs12->guest_activity_state != GUEST_ACTIVITY_WAIT_SIPI))
++	u32 interruptibility = vmcs12->guest_interruptibility_info;
++	u32 shadow = interruptibility & (GUEST_INTR_STATE_STI | GUEST_INTR_STATE_MOV_SS);
++	u32 misc = to_vmx(vcpu)->nested.msrs.misc_low;
++	u32 intr_info = vmcs12->vm_entry_intr_info_field;
++
++	if (CC(interruptibility & GENMASK(31, 5)))
+ 		return -EINVAL;
+ 
++	switch (vmcs12->guest_activity_state) {
++	case GUEST_ACTIVITY_ACTIVE:
++		if (CC(shadow == (GUEST_INTR_STATE_STI | GUEST_INTR_STATE_MOV_SS)))
++			return -EINVAL;
++		if (CC((shadow & GUEST_INTR_STATE_STI) && !(vmcs12->guest_rflags & X86_EFLAGS_IF)))
++			return -EINVAL;
++		break;
++	case GUEST_ACTIVITY_HLT:
++		if (CC(shadow) ||
++		    CC(!(misc & VMX_MISC_ACTIVITY_HLT)) ||
++		    CC(VMX_AR_DPL(vmcs12->guest_ss_ar_bytes)))
++			return -EINVAL;
++		break;
++	case GUEST_ACTIVITY_WAIT_SIPI:
++		if (CC(shadow) ||
++		    CC(!(misc & VMX_MISC_ACTIVITY_WAIT_SIPI)))
++			return -EINVAL;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	/*
++	 * Check L1's event against L2's state only if nested VM-Entry is
++	 * pending.  If not the interruptibility info does not matter,
++	 * because KVM has already done the checks and injected the event,
++	 * but it hasn't cleared the valid bit in vmcs12 as that happens
++	 * only on VM-Exit to L1.
++	 */
++	if (!vcpu->arch.nested_run_pending || !(intr_info & INTR_INFO_VALID_MASK))
++		return 0;
++
++	if (CC((interruptibility & GUEST_INTR_STATE_NMI) &&
++	       nested_cpu_has_virtual_nmis(vmcs12) && is_nmi(intr_info)))
++		return -EINVAL;
++
++	switch (vmcs12->guest_activity_state) {
++	case GUEST_ACTIVITY_ACTIVE:
++		if (CC(shadow && (is_external_intr(intr_info) || is_nmi(intr_info))))
++			return -EINVAL;
++		break;
++	case GUEST_ACTIVITY_HLT:
++		if (CC(!is_external_intr(intr_info) && !is_nmi(intr_info) &&
++		       !is_debug(intr_info) && !is_machine_check(intr_info) &&
++		       !is_intr_type_n(intr_info, INTR_TYPE_OTHER_EVENT, 0)))
++			return -EINVAL;
++		break;
++	case GUEST_ACTIVITY_WAIT_SIPI:
++		return -EINVAL;
++	default:
++		break;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -3354,7 +3410,7 @@ static int nested_vmx_check_guest_state(struct kvm_vcpu *vcpu,
+ 			return -EINVAL;
+ 	}
+ 
+-	if (nested_check_guest_non_reg_state(vmcs12))
++	if (nested_check_guest_non_reg_state(vcpu, vmcs12))
+ 		return -EINVAL;
+ 
+ 	return 0;
 
-[Severity: Medium]
-Does reading the guest snapshot page during KVM_SET_ONE_REG break
-postcopy live migration?
-
-During postcopy migration, guest RAM is userfaultfd-backed and absent
-while vCPU registers are loaded, so kvm_vcpu_read_guest() faults or
-deadlocks the migration thread.  Documenting this RAM-before-GLOBAL
-ordering in Documentation/virt/kvm/api.rst also makes it part of the
-permanent UAPI.  Lazily loading pmu->sdata on the first guest snapshot
-operation, as kvm_sbi_ext_sta_set_reg() avoids touching guest RAM on
-restore, would avoid this constraint.
-
-[ ... ]
-
-> +	if (state->snapshot_addr !=3D INVALID_GPA) {
-> +		if (!IS_ALIGNED(state->snapshot_addr, SZ_4K))
-> +			return -EINVAL;
-
-[Severity: Medium]
-Can a guest break live migration by registering a non-4 KiB-aligned
-snapshot address?
-
-kvm_riscv_vcpu_pmu_snapshot_set_shmem() stores kvpmu->snapshot_addr
-without checking IS_ALIGNED(saddr, SZ_4K), and
-kvm_riscv_vcpu_pmu_get_state() exports it verbatim, so restoring that
-state fails here with -EINVAL.  Enforcing 4 KiB alignment in
-kvm_riscv_vcpu_pmu_snapshot_set_shmem() would keep save and restore
-consistent.
-
-[ ... ]
-
-> +		events[n] =3D kvm_pmu_alloc_event(pmc, event->flags, event->event_idx,
-> +						event->event_data, event->value);
-
-[Severity: Medium]
-Does creating perf events here tie their lifetime to the KVM_SET_ONE_REG
-caller instead of the vCPU thread?
-
-kvm_pmu_alloc_event() binds each event to current, and KVM cannot
-enforce that the same thread later runs KVM_RUN.  If a VMM restores
-state from a migration or control thread that then exits,
-perf_event_exit_task() transitions the events to PERF_EVENT_STATE_EXIT,
-turning _perf_event_enable() into a silent no-op so the guest's counters
-remain dead.
-
-Restoring multiple vCPUs from one thread also piles pinned events onto a
-single task context and can fail with -ENOSPC, or count the wrong vCPU
-if that thread runs another vCPU.  Deferring perf_event creation to
-KVM_RUN on the vCPU thread would avoid tying event ownership to the
-ioctl caller.
-
-[ ... ]
-
-> +		if (state->counter_started & BIT_ULL(pmc->idx)) {
-> +			perf_event_enable(events[n - 1]);
-> +			if (READ_ONCE(events[n - 1]->state) =3D=3D PERF_EVENT_STATE_ERROR) {
-> +				ret =3D -ENOSPC;
-> +				goto release_events;
-> +			}
-> +		}
-> +	}
-> +
-> +	/* All checks and fallible operations precede replacement. */
-> +	kvm_riscv_vcpu_pmu_reset(vcpu);
-
-[Severity: Medium]
-Can enabling the new pinned perf events before calling
-kvm_riscv_vcpu_pmu_reset() spuriously fail with -ENOSPC when overwriting
-previously installed state?
-
-kvm_riscv_vcpu_pmu_set_state() allows repeated restores before the first
-KVM_RUN.  Because the previously installed started events remain active
-and pinned in current's context until kvm_riscv_vcpu_pmu_reset()
-releases them, pmu_sbi_ctr_get_idx() still counts their physical
-hardware counters as in use; if old and new counters together exceed the
-available hardware counters or contend for a fixed counter,
-merge_sched_in() sets PERF_EVENT_STATE_ERROR and aborts the restore even
-though the new state fits on its own.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220144634.4630=
-6-1-fangyu.yu@linux.alibaba.com?part=3D4
