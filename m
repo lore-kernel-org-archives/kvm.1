@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778756;
-	b=5YlhGa15tT43tiV5vJegpnt5Ces368TZqBj8cD2KIvAxnn4rU2twYQzz7pJfJgJzw/oX
-	 hGGl6JdU/MbP+VzOog9PbzICD0h1Uzea4x/EQJsgB0rNihtjRxX5mhnUJBK/NN+kxFata
-	 tJg2NBHWi2Ediprz9VEO47oVcftFXI+L6aDyNvEv6j8IUWOk2+BG5YxWb8enQUz2kG5Rl
-	 vU3hrRDrwQ/xb3cCllYtXvUAjtMtWPIlvIf16LcYMMmK+nHkNkkm7+emKEP/5GoYV8k/8
-	 iPdByulAmVqLgShHM6Qn7DR7G3phKgwRu/jmIRGMkGZl/fqCK6USouczMFdYTj2r8Uw==
+	t=1797778772;
+	b=Ir+UHvxdwQg7Q52cM16sRFcS3yIISVn7rGTcReoe77GgwwL6BqVNaAH6LU87JtyS/TB4
+	 GOczHHU1o0vp5uyOgxWh7G0PElMh4YNdQ6l63AUcTkp+/aNEPdmK/7OEcF70spkGGXifI
+	 h74/MFKucrBxkfHo6w55M89kyAQm5fmpbkftCucXm8xfFh1ABwuMQxn/uc/wSCr9a6loV
+	 acc0wiG+yVvZFcT6g4MU/vPVTDlNwJHXwdtUMWP9sJaV2cBRNyDEOm/LViQqFOdgYaR5Z
+	 zLdA8uEAiRUK1aVJXGFKoTmnb5oBWq22fIZgE9YC3aKExDau2u5zra7ESJ/Q6SIteww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778756;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778772;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ESPQGOljskqgTXFGlMIA8aq4p8vFQC92ZZ6hahul3DA=;
-	b=sjqIz8lXvqW22PN689UCrq7vG+5paTT61v9tpYEZQ3GODKwZACH7dsI2vNrN0Q0D/WSv
-	 YNvvDxx3eqqWGOVrVsSYostdUjcpDIXw6GKBMM7+OE0Gx+rpKOcZuzF7Pb2s5QZecWZmu
-	 MAAO4zX6GWAwcujUYFaJV1EFNyXP5y2Hetf1ILCK81Lbddl7sBiUx5WQuILicA5vSLX98
-	 tfMAGzOavH7PYrTmhB2Wrz8A8PfHE5bnkmlw640kEa0S30r2Hhvv8RRXT+3fh5GIkJud6
-	 2ncTxOnF+c1mghMLGRWOQkGRKiIm5rGd2f6Qumc/Etc+X054vPfc4B1w+RIKwUBsk4Q==
+	bh=PIrJMYVBX5zr0i0Ggcdt+wlhCBpqDV6Oz4NkioHYI5g=;
+	b=GUR9iZA1okA5zAFnOvPUsbv2eVcBBTxsqFA0VbP9W7NNoBJR3vWv/w0ImcckxjqyrXa2
+	 14Io+6Zcb+13Q+nhB+DyBHfP3twLcWrvauSrztzRZJrYVQnU00CONkDkoBLfPkE02qyhx
+	 q/av65VxfxTY/RLxVe6yBzzcGnBzzlzgIGEyVEwzwD/bx47Ud3DJEw7S8T/xYkgOgBdlS
+	 eoeFZCdq0nZcQQA86DtZG4kDunJYZ8rzGFPn6l9L/s/bFgZSSQlylyX+OjTaYxRMiU80A
+	 8kb1583rylQHZ5/KC9+NMuggb9x4UR1nMGOiyPyDz72vWkyB9IwkSa6ex4URV/k1zBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fc4iyqPF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LX25Cz4b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8413B606A31A
-	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 14:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290C5606A31A
+	for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 14:59:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fc4iyqPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AC51F000D9;
-	Sun, 20 Dec 2026 14:59:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LX25Cz4b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7671F000D9;
+	Sun, 20 Dec 2026 14:59:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778756;
-	bh=ESPQGOljskqgTXFGlMIA8aq4p8vFQC92ZZ6hahul3DA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Fc4iyqPFW6krmsl2Qr9RPjMzbv7poek6KDrp0o5XJjSn5ND6Cchv5GyigypB9iC40
-	 g5g3/NZFE8ywAolR9Zt+vWQEeminSvpz9FO4VenQv/8sIhOVM3jKAGByGs/EswDFoq
-	 GJG02B7kjrbmtwofxKbH4+lxLo5zDsJoj0+r9hYLDDGR1Qq8+6+W/qe2hulLDITx+R
-	 l/bG3H6zVS0z6zbnsT89VvyKdcT53eW2EuqB1jUcS5Q9FoEV6ZN+LE7GXDLzQu4+v2
-	 3lC3bI/o8r+LivWkWyy2l4g7pcUwxGyUWpWjzF1lT8fJ2hXHVolNNjb9RiYLLs+wwS
-	 Mw7AMKFNpacIw==
-Message-ID: <sashiko-outbox-280463@kernel.org>
+	s=k20260515; t=1797778771;
+	bh=PIrJMYVBX5zr0i0Ggcdt+wlhCBpqDV6Oz4NkioHYI5g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LX25Cz4bXAB1tXuHN2Jr8Zr/JfZZ3OasVhmMZF+niQc5LiElgUoM6Ko/cWflKHoyq
+	 KiC7ymBJgjPiaD7zOkf7C1WKwfeOPb/Lx/1R03JQDEHEqPn0HNsMrGFDfNZTdUabyp
+	 8emgn/d4UqoCjAazobk7E5/XtXBts0GbcafL2fbxo2cDrupd172LVoqFwXP9NGfDUC
+	 dzrneGR4G2N7QMdYze0N0ES0gaOUlwovjJgHcouflhff8iUlBIUAdW77THVrYj7n1C
+	 0Kh7EZTkNmuORUIS/30mCaVE3fZUN+lMl9glAgUxJ8HCOzW4HbhFWxePbSiEoYj03G
+	 WnHEpH4SUpHxw==
+Message-ID: <sashiko-outbox-280464@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] KVM: selftests: Test EPT misconfig/NPF during event
- vectoring
+Subject: Re: [RFC PATCH 2/7] RISC-V: KVM: Separate PMU event allocation from
+ installation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolai Dokutovich" <ndokutovich@gmail.com>, kvm@vger.kernel.org
-In-Reply-To: <20261220144818.1169-5-ndokutovich@gmail.com>
-References: <20261220144818.1169-1-ndokutovich@gmail.com>
- <20261220144818.1169-5-ndokutovich@gmail.com>
+To: fangyu.yu@linux.alibaba.com
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261220144634.46306-3-fangyu.yu@linux.alibaba.com>
+References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+ <20261220144634.46306-3-fangyu.yu@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,147 +61,128 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 14:59:15 +0000
+Date: Sun, 20 Dec 2026 14:59:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] selftests/kvm: hand-rolled reporting and bare returns in main()
-- [Low] KVM: selftests: standalone test duplicates
-  test_mmio_during_vectoring()
-- [Low] KVM: selftests: ept_misconfig_vectoring_test duplicates shared
-  helpers
-- [Low] KVM: selftests: check_delivery_ev() asserts exact non-ABI ndata
-  count
+- [Medium] KVM: riscv: kvm_pmu_alloc_event() binds restored events to
+  current task
+- [Medium] KVM: riscv: kvm_pmu_create_perf_event() truncates 64-bit
+  evtdata on RV32
 --
 
-commit 8c9465b99e5f8215b02e599e674c514a5eed062e
-Author: Nikolai Dokutovich <ndokutovich@gmail.com>
+commit 0312b49d06aca51762b536ec3b2ea3e940e3f3e4
+Author: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-KVM: selftests: Test EPT misconfig/NPF during event vectoring
+RISC-V: KVM: Separate PMU event allocation from installation
 
-This commit adds an x86 KVM selftest that places the guest IDT in an MMIO
-page, primes an MMIO SPTE with a one-byte read, and executes UD2 to verify
-that KVM exits with KVM_INTERNAL_ERROR_DELIVERY_EV rather than looping.
+This commit factors out disabled perf event allocation into
+kvm_pmu_alloc_event(), passes the counter value explicitly to
+kvm_pmu_get_sample_period(), and saves the SBI event data and privilege
+filters in struct kvm_pmc so vCPU restore can allocate replacement
+events before updating bindings.
 
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/sel=
-ftests/kvm/Makefile.kvm
-> index 283c59d7649c6..59f8c571fd22d 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -81,6 +81,7 @@ TEST_GEN_PROGS_x86 +=3D x86/dirty_log_page_splitting_te=
-st
->  TEST_GEN_PROGS_x86 +=3D x86/feature_msrs_test
->  TEST_GEN_PROGS_x86 +=3D x86/evmcs_smm_controls_test
->  TEST_GEN_PROGS_x86 +=3D x86/exit_on_emulation_failure_test
-> +TEST_GEN_PROGS_x86 +=3D x86/ept_misconfig_vectoring_test
->  TEST_GEN_PROGS_x86 +=3D x86/fastops_test
->  TEST_GEN_PROGS_x86 +=3D x86/fix_hypercall_test
->  TEST_GEN_PROGS_x86 +=3D x86/hwcr_msr_test
-
-[Severity: Low]
-Could this be a subcase in test_mmio_during_vectoring() in
-tools/testing/selftests/kvm/set_memory_region_test.c instead of a new
-standalone binary?
-
-test_mmio_during_vectoring() already maps an unbacked MMIO page, points
-IDTR at it, raises a guest exception, and checks for
-KVM_INTERNAL_ERROR_DELIVERY_EV with the IDT gate GPA in internal.data[3].
-Adding a primed-MMIO-SPTE variant there when TDP and mmio_caching are
-enabled would avoid duplicating that setup and another build target.
-
-> diff --git a/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test=
-.c b/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
-> new file mode 100644
-> index 0000000000000..0c7fc3d5b7e1b
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
+> diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
+> index 704a67aa58759..174fd062c06b2 100644
+> --- a/arch/riscv/kvm/vcpu_pmu.c
+> +++ b/arch/riscv/kvm/vcpu_pmu.c
 
 [ ... ]
 
-> +#define UD_VECTOR	6
-> +#define IDT_GATE_SIZE	16
-
-[ ... ]
-
-> +static void guest_code(void)
+> @@ -334,33 +334,48 @@ static void kvm_riscv_pmu_overflow(struct perf_even=
+t *perf_event,
+>  	rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
+>  }
+> =20
+> -static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, struct perf_e=
+vent_attr *attr,
+> -				      unsigned long flags, unsigned long eidx,
+> -				      unsigned long evtdata)
+> +#define PMU_FILTER_FLAGS (SBI_PMU_CFG_FLAG_SET_UINH | SBI_PMU_CFG_FLAG_S=
+ET_SINH)
+> +
+> +static struct perf_event *kvm_pmu_alloc_event(struct kvm_pmc *pmc, unsig=
+ned long flags,
+> +					      unsigned long eidx, u64 evtdata, u64 value)
 > +{
-> +	struct {
-> +		u16 limit;
-> +		u64 base;
-> +	} __attribute__((packed)) idtr;
-> +	u8 dummy;
+> +	struct perf_event_attr attr =3D {
+> +		.type =3D kvm_pmu_get_perf_event_type(eidx),
+> +		.size =3D sizeof(attr),
+> +		.config =3D kvm_pmu_get_perf_event_config(eidx, evtdata),
+> +		.config1 =3D RISCV_PMU_CONFIG1_GUEST_EVENTS,
+> +		.pinned =3D true,
+> +		.disabled =3D true,
+> +		.exclude_host =3D true,
+> +		.exclude_hv =3D true,
+> +		.exclude_user =3D !!(flags & SBI_PMU_CFG_FLAG_SET_UINH),
+> +		.exclude_kernel =3D !!(flags & SBI_PMU_CFG_FLAG_SET_SINH),
+> +		.sample_period =3D kvm_pmu_get_sample_period(pmc, value),
+> +	};
 > +
-> +	/* Trigger one one-byte MMIO exit so KVM installs an MMIO SPTE. */
-> +	asm volatile("movb (%1), %0" : "=3Dq"(dummy) : "r"((u64)MMIO_GVA));
-> +	(void)dummy;
-> +
-> +	idtr.limit =3D IDT_LIMIT;
-> +	idtr.base =3D MMIO_GVA;
-> +	asm volatile("lidt %0" : : "m"(idtr));
-> +	asm volatile("ud2");
+> +	return perf_event_create_kernel_counter(&attr, -1, current,
+> +						kvm_riscv_pmu_overflow, pmc);
 > +}
 
-[Severity: Low]
-Can this reuse the shared KVM selftest definitions and helpers instead of
-redefining them locally?
+[Severity: Medium]
+Can kvm_pmu_alloc_event() bind restored perf events to the wrong task
+when vCPU state is restored from a non-vCPU thread?
 
-UD_VECTOR is already defined in tools/arch/x86/include/uapi/asm/kvm.h
-(included via kvm_util.h), and processor.h provides sizeof(struct
-idt_entry), struct desc_ptr, and set_idt() for loading IDTR.  Similarly,
-check_delivery_ev() open-codes the exit reason check instead of using
-TEST_ASSERT_KVM_EXIT_REASON() from test_util.h, which also prints symbolic
-exit reason names on failure.
+Passing current to perf_event_create_kernel_counter() attaches the
+event to the calling thread's perf context.  If userspace restores PMU
+state from a migration or main thread before running KVM_RUN on a
+separate vCPU thread, RISC-V KVM has no PMU reload or rebind check on
+KVM_RUN, so the restored counters silently fail to count guest
+execution and never deliver overflow interrupts.
 
-[ ... ]
+Deferring perf event creation to a vCPU request processed on KVM_RUN
+(similar to arm64's KVM_REQ_RELOAD_PMU) would avoid attaching events to
+the restore thread.
 
-> +static void check_delivery_ev(struct kvm_run *run, gpa_t expected_gpa)
-> +{
-> +	u32 ndata;
 > +
-> +	TEST_ASSERT(run->exit_reason =3D=3D KVM_EXIT_INTERNAL_ERROR,
-> +		    "unexpected exit reason %u", run->exit_reason);
-> +	ndata =3D run->internal.ndata;
-> +	TEST_ASSERT_EQ(ndata, 5);
+> +static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, unsigned long=
+ flags,
+> +				      unsigned long eidx, unsigned long evtdata)
+>  {
+>  	struct perf_event *event;
+> =20
+>  	kvm_pmu_release_perf_event(pmc);
+>  	pmc->started =3D false;
+> -	attr->config =3D kvm_pmu_get_perf_event_config(eidx, evtdata);
+> -	if (flags & SBI_PMU_CFG_FLAG_CLEAR_VALUE) {
+> -		//TODO: Do we really want to clear the value in hardware counter
+> +	if (flags & SBI_PMU_CFG_FLAG_CLEAR_VALUE)
+>  		pmc->counter_val =3D 0;
+> -	}
+> =20
+> -	/*
+> -	 * Set the default sample_period for now. The guest specified value
+> -	 * will be updated in the start call.
+> -	 */
+> -	attr->sample_period =3D kvm_pmu_get_sample_period(pmc);
+> -
+> -	event =3D perf_event_create_kernel_counter(attr, -1, current, kvm_riscv=
+_pmu_overflow, pmc);
+> +	event =3D kvm_pmu_alloc_event(pmc, flags, eidx, evtdata, pmc->counter_v=
+al);
+>  	if (IS_ERR(event)) {
+>  		pr_debug("kvm pmu event creation failed for eidx %lx: %ld\n", eidx, PT=
+R_ERR(event));
+>  		return PTR_ERR(event);
+>  	}
+> =20
+>  	pmc->perf_event =3D event;
+> +	pmc->event_data =3D evtdata;
 
-[Severity: Low]
-Should this check ndata >=3D 4 instead of requiring an exact count of 5?
+[Severity: Medium]
+Should evtdata in kvm_pmu_create_perf_event() be u64 to avoid
+truncating 64-bit event data on RV32?
 
-kvm_prepare_event_vectoring_exit() puts vcpu->arch.last_vmentry_cpu in
-internal.data[4] as trailing debug data, and include/uapi/linux/kvm.h
-notes that non-emulation KVM_EXIT_INTERNAL_ERROR payloads are not fixed
-ABI.  Since check_delivery_ev() only inspects data[0..3], asserting exact
-equality with 5 will break if KVM adds or removes trailing debug entries.
-
-[ ... ]
-
-> +		if (rc =3D=3D -ETIMEDOUT) {
-> +			printf(TIMEOUT_MSG, phase);
-> +			alarm(0);
-> +			kvm_vm_free(vm);
-> +			return 1;
-> +		}
-
-[ ... ]
-
-> +		TEST_ASSERT_EQ(nr_mmio, 1);
-> +		check_delivery_ev(run, expected_gpa);
-> +		printf("EPT_MISCONFIG_VECTORING_RESULT=3DPASS\n");
-> +		alarm(0);
-> +		kvm_vm_free(vm);
-> +		return 0;
-
-[Severity: Low]
-Should main() report pass/fail results through the kselftest.h wrappers
-(ksft_print_header(), ksft_set_plan(), ksft_test_result_pass(),
-ksft_test_result_fail(), ksft_finished()) instead of hand-rolled printf()
-messages and bare returns?
-
-The prerequisite checks use TEST_REQUIRE(), which exits via
-ksft_exit_skip(), so mixing TAP skip output with custom pass/timeout
-strings produces inconsistent output for kselftest runners.  Also, both
-exit paths call alarm(0) even though vcpu_run_with_timeout() already
-cleared it before returning.
+kvm_riscv_vcpu_pmu_ctr_cfg_match(), kvm_pmu_alloc_event(), and the new
+pmc->event_data field all use u64, while unsigned long is 32 bits on
+CONFIG_32BIT.  As written, bits 63:32 of evtdata are silently dropped
+for 48-bit raw and 56-bit raw v2 events before configuring the perf
+event and saving pmc->event_data.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220144818.1169=
--1-ndokutovich@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220144634.4630=
+6-1-fangyu.yu@linux.alibaba.com?part=3D2
