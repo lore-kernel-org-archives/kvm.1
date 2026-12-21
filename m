@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839830;
-	b=DP5Kv8NHpkN7a9H7M0QrRkEBWkSEJUO5GTpd4apPkwlKjvb9XWIb+9YioCfCKP46fryP
-	 cGNKrgIq3JQqpsc1rSreT+1qgQsxG1W0GUHimmBd+rWAIJcPEed2KVXPX11ppQD/K8IWV
-	 fYGPUH/+UeVgBR1M5eI9l/7mKEZMp0yruSNwf614rLBolzrYpdVd5iB6blzu3d0CnbCdL
-	 aLAoUkBYOQkwhYlW+iK70teBhTvo0hrx9pODTgLCmaLOsLukoYXuPfU4UqJm7ASQ2ZXUH
-	 tjwcbGKLmjetoAHZoBrsiRjtNf+wTol/zT2GkfN+BqiD4gYs1/qrq2tMnfLnnIu1K9Q==
+	t=1797839841;
+	b=K0viAZfvnREjVDQZ0fZjq5rYcDXPwKFUlDqBykXQ/fDYUUyit+fJ6EGsroSAoZt5Ykef
+	 w5H+1sybKjAEDJM9nPiPU05Ryp32b0suG6zRRGI7mijsn32RRM+U7S8XRo4n3O+geDAgu
+	 fpLLLNrBjFpyaQqp93cZampQTuUqZkwqjv7dmcb9lQeiR1prXSXzIMO4lUIJkfChe36hl
+	 3HZWWeVNFlrDVrq2sj30uCtWLWogeyKrS7NRJ7pGru7xgmabqJUVDcOa73zTr7ip6dxVr
+	 F7HqbS95qIgMfqJ/HpZ6fvn4/vxZ7QaGKQH/AJhpG7nypswsawgCg7ZZA/LiHfVmOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839841;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ygge0V5cP/TDh/GemAd3uOnzTyDJHZb6Z3Hgp/KRSUc=;
-	b=2rMoRQO0DO9wx4ThxpTvmRRgalv0yLU4VxA1SfvjbyJKkl9QNh1mN5X1lu1EwYAJRQyT
-	 3UXGnU803xg/YIUqoqcUttUOzE8OU01mV8oKa3yIYtbN65NQIG/ptkXAKoQQ68cWr/Up0
-	 gLCK/fYWMNcOcfc7VzZFg3EqhCLzbdEXriv4rAFqxCz4WkkGMLs+kDz8qgKl5zVtlSUDq
-	 Hat0s1GXsO7x95mxcZD6ZHORG91gv/P570D6IpIqmXqJn84QeyFtJC52PVoYQO12fArQE
-	 JeNOclGAOJg7NuNcFyjM4c8nrunHV/dgJBSLZrxi0/yakG2MGS049kJ7SIfu8ezqjyA==
+	bh=v0nerrcCOW7maRyymKRUXr029yxAD1OFcEBnINvlAk0=;
+	b=klH4dBlNLOsNkJRrpc/6bayYeYw4AMpBo6e/yaieUEcfjQPsrZCjaNNgCZ5HGvjsfSE2
+	 h4MroJjGT7zG7lYlPCz/a3u9brmwN3anudvBgKpUal53o+Ge4J2J3+XJFTK/RxnbTO6MG
+	 7/dIOlAEKP+gRrcdp5QkeToou+huC45SqqcplAmdgy5SecLQXgEWQ3sxzJBtCFIYbHb8W
+	 APwT1pQ2DvSe7PCvUCPkDdJUkMBVhcTyKGf44Sb1MCZSAG9FvJKRf578LHSbL7B5erdAQ
+	 UQnMBJYxfT9mU6Vyig2w4G5WQ/qdGmjPG0a8MxdiNqWIH34TxsrJ3kaY2ObmRaiox1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYGVKxl0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTlN04O9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14767606A335
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74AC606A335
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYGVKxl0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9561F000D9;
-	Mon, 21 Dec 2026 07:57:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTlN04O9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D681F000D9;
+	Mon, 21 Dec 2026 07:57:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839829;
-	bh=Ygge0V5cP/TDh/GemAd3uOnzTyDJHZb6Z3Hgp/KRSUc=;
+	s=k20260515; t=1797839841;
+	bh=v0nerrcCOW7maRyymKRUXr029yxAD1OFcEBnINvlAk0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YYGVKxl0p/f6aDQdYoeZ23749ih0V2GF/QnCra4NaHlz5QGcXRZUYL/b96sRqraYc
-	 BZIdzSS3hdX3eBntBJ6+QUb6BNwgiCee8ANtxgnRhp40Qixr/0JKkXEd8SsAuHVQyZ
-	 o7ogzun4aMr4JbSe8Ey57GP5csXilQr9UOC0INDtoTUSI7m7L6WSS7z563fMDVGG9Y
-	 LEIMjyIbt4+xXJiMdztSofJNel+JnHMeX3HL7gg/gwAG4owuY9MBgpR0mLDnRFPTIK
-	 GpPKAg1XwDK30j9ygGYG4EIpDCy3NVV++fO3MpG3/D91WfG9+zWlutHD5A0WotEuXO
-	 8hztfSojctPdw==
-Message-ID: <sashiko-outbox-281154@kernel.org>
+	b=VTlN04O9dwwpf4/nimiPQwpOfod1aumEFEG9/l5ZhD7gSjK3+kJbsdg9YpWHpAlAE
+	 1sALIHFzbU4StSKJdG4Cgp46Xo6xUn+UTThL4EHUoSuVnDrkEm1XCvT3GFxbPtiSB2
+	 IpH4o6SAp56x//xPxqGSygcR6NGgq71bJdb1BKQ3N9YU4KDxqLi0jBE+axbEUJRMwx
+	 8ltUh7sHNM3iIn1HZc9SeDfcWlkuAhhuwbOI95oNG0xCWmoJfnzKgnOvctOxrJakrR
+	 EULRVrPuq+WTfgEVtjx6sKV/2F+hFKHeopR4bu376/JC256PFfnHZA8zO60WL9Q3AN
+	 RaSjdNbQenCnA==
+Message-ID: <sashiko-outbox-281155@kernel.org>
 From: sashiko-bot@kernel.org
 Subject: Re: [RFC PATCH 01/10] KVM: riscv: Introduce backend operations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ruoqing He" <ruoqing.he@lingcage.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221073645.3768556-2-ruoqing.he@lingcage.com>
-References: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
- <20261221073645.3768556-2-ruoqing.he@lingcage.com>
+In-Reply-To: <20261221073308.3706469-2-ruoqing.he@lingcage.com>
+References: <20261221073308.3706469-1-ruoqing.he@lingcage.com>
+ <20261221073308.3706469-2-ruoqing.he@lingcage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,30 +60,33 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 07:57:09 +0000
+Date: Mon, 21 Dec 2026 07:57:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] KVM: riscv: missing module autoloading for kvm-riscv-h.ko
-- [Medium] KVM: riscv: kvm_riscv_nacl_exit() leaves NaCl feature static
-  keys enabled
-- [Low] KVM: riscv: internal exports use EXPORT_SYMBOL_GPL not
-  KVM_INTERNAL
-- [Low] KVM: riscv: kvm_riscv_ops.h fails standalone compilation
-- [Low] KVM: riscv: kvm.o built without backends violates kvm_types.h
-  export gate
+- [High] KVM: riscv: stats fds fail to pin kvm-riscv-h.ko, causing UAF
+  on unload
+- [Medium] KVM: riscv: missing module autoloading for kvm-riscv-h breaks
+  modprobe kvm
+- [Medium] KVM: riscv: kvm_riscv_nacl_exit() leaves four NACL feature
+  static keys enabled
+- [Low] KVM: riscv: missing forward declarations in asm/kvm_riscv_ops.h
+- [Low] KVM: riscv: asm/kvm_types.h suppresses EXPORT_SYMBOL_FOR_KVM
+  while kvm.ko builds
+- [Low] KVM: riscv: use EXPORT_SYMBOL_FOR_KVM_INTERNAL instead of
+  EXPORT_SYMBOL_GPL
+- [Low] KVM: riscv: duplicate MODULE_LICENSE and MODULE_DESCRIPTION in
+  backend.c
 --
 
-commit 9fe5ac59002c807b76f6e2835594f6861f6fdf57
+commit 7aac5f6b8f06d2fca18f61b5494e05385dc8653e
 Author: Ruoqing He <ruoqing.he@lingcage.com>
 
 KVM: riscv: Introduce backend operations
 
-This commit introduces struct kvm_riscv_ops to dispatch architecture hooks
-from kvm.ko to a registered backend module, and moves the H-extension
-implementation into kvm-riscv-h.ko while keeping shared dispatch, stats, AI=
-A,
-and NaCl code in kvm.ko.
+This commit introduces struct kvm_riscv_ops so kvm.ko dispatches
+architecture hooks to a registered backend module, and moves the
+H-extension implementation into a separate kvm-riscv-h.ko module.
 
 > diff --git a/arch/riscv/include/asm/kvm_riscv_ops.h b/arch/riscv/include/=
 asm/kvm_riscv_ops.h
@@ -92,16 +95,9 @@ asm/kvm_riscv_ops.h
 > --- /dev/null
 > +++ b/arch/riscv/include/asm/kvm_riscv_ops.h
 > @@ -0,0 +1,104 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * RISC-V KVM backend operations.
-> + */
-> +#ifndef __ASM_KVM_RISCV_OPS_H
-> +#define __ASM_KVM_RISCV_OPS_H
-> +
-> +#include <linux/kvm_types.h>
-> +#include <linux/mm_types.h>
-> +
+
+[ ... ]
+
 > +struct kvm;
 > +struct kvm_vcpu;
 > +struct file;
@@ -111,17 +107,6 @@ asm/kvm_riscv_ops.h
 > +struct kvm_enable_cap;
 > +struct kvm_pre_fault_memory;
 > +enum kvm_mr_change;
-
-[ ... ]
-
-> +	void (*commit_memory_region)(struct kvm *kvm,
-> +				struct kvm_memory_slot *old,
-> +				const struct kvm_memory_slot *new,
-> +				enum kvm_mr_change change);
-> +	int (*prepare_memory_region)(struct kvm *kvm,
-> +				const struct kvm_memory_slot *old,
-> +				struct kvm_memory_slot *new,
-> +				enum kvm_mr_change change);
 
 [ ... ]
 
@@ -143,16 +128,13 @@ asm/kvm_riscv_ops.h
 > +					struct kvm_guest_debug *dbg);
 
 [Severity: Low]
-Can this header compile standalone or when included before linux/kvm_host.h?
+Is this header missing forward declarations for struct kvm_sregs,
+struct kvm_fpu, struct kvm_translation, struct kvm_regs,
+struct kvm_mp_state, and struct kvm_guest_debug?
 
-It forward-declares enum kvm_mr_change and then passes it by value in
-commit_memory_region and prepare_memory_region, which fails while the enum
-is incomplete. It also references struct kvm_sregs, kvm_fpu, kvm_translatio=
-n,
-kvm_regs, kvm_mp_state, and kvm_guest_debug without including uapi/linux/kv=
-m.h
-or forward-declaring them, scoping them to the parameter lists and causing
--Wvisibility warnings and incompatible pointer types.
+Including asm/kvm_riscv_ops.h standalone or before linux/kvm_host.h scopes
+those struct tags to the parameter lists and causes incompatible function
+pointer type errors.
 
 > diff --git a/arch/riscv/include/asm/kvm_types.h b/arch/riscv/include/asm/=
 kvm_types.h
@@ -180,18 +162,16 @@ ilt
 > +#endif
 
 [Severity: Low]
-Does suppressing EXPORT_SYMBOL_FOR_KVM() here match how kvm.o is actually
-built?
+Is it safe to suppress EXPORT_SYMBOL_FOR_KVM() here when arch/riscv/kvm/Mak=
+efile
+unconditionally builds kvm.o via obj-$(CONFIG_KVM) +=3D kvm.o?
 
-The #else branch assumes kvm.ko is built only when at least one backend
-module is enabled, matching the precondition in include/linux/kvm_types.h,
-but arch/riscv/kvm/Makefile unconditionally builds obj-$(CONFIG_KVM) +=3D k=
-vm.o.
-Enabling CONFIG_KVM with no backend selected still builds an unusable kvm.ko
-(without /dev/kvm) or dead built-in code. Gating kvm.o behind an intermedia=
-te
-Kconfig symbol (like x86's KVM_X86) would align the build with this export
-gate.
+Unlike x86, where KVM_X86 gates building kvm.o on at least one backend being
+enabled, CONFIG_KVM=3Dm with CONFIG_KVM_RISCV_H=3Dn still builds kvm.ko.  T=
+his
+contradicts the comment and the contract in include/linux/kvm_types.h, and
+will break modular kvm.ko builds as soon as core KVM code calls any
+EXPORT_SYMBOL_FOR_KVM() symbol.
 
 [ ... ]
 
@@ -204,25 +184,28 @@ gate.
 
 [ ... ]
 
-> +	mutex_unlock(&riscv_kvm_backend_lock);
-> +	return rc;
-> +}
 > +EXPORT_SYMBOL_GPL(kvm_riscv_backend_register);
 
 [Severity: Low]
-Should these internal RISC-V KVM exports use EXPORT_SYMBOL_FOR_KVM_INTERNAL=
-()
-instead of EXPORT_SYMBOL_GPL()?
-
-This commit defines KVM_SUB_MODULES and uses EXPORT_SYMBOL_FOR_KVM_INTERNAL=
-()
-for the core exports in virt/kvm/, but all 45 newly exported internal symbo=
-ls
+Should this and the other 44 newly exported KVM-internal RISC-V symbols
 across aia.c, aia_device.c, aia_imsic.c, backend.c, isa.c, and nacl.c use
-EXPORT_SYMBOL_GPL(). That exposes private KVM state (such as internal static
-keys and per-CPU kvm_riscv_nacl) to arbitrary GPL modules and adds unnecess=
-ary
-ksymtab entries when KVM and its backend are built-in.
+EXPORT_SYMBOL_FOR_KVM_INTERNAL() instead of EXPORT_SYMBOL_GPL()?
+
+This patch already sets up KVM_SUB_MODULES and uses
+EXPORT_SYMBOL_FOR_KVM_INTERNAL() for the generic symbols in virt/kvm/.
+Using EXPORT_SYMBOL_GPL() here exposes internal hooks, static keys, and
+per-CPU NaCl state globally and keeps ksymtab entries even when built-in.
+
+[ ... ]
+
+> +MODULE_LICENSE("GPL");
+> +MODULE_DESCRIPTION("RISC-V KVM core and backend dispatcher");
+
+[Severity: Low]
+Are these MODULE_LICENSE and MODULE_DESCRIPTION tags redundant?
+virt/kvm/kvm_main.c is linked into the same kvm.ko module and already emits
+both, resulting in duplicate license and conflicting description modinfo
+entries.
 
 [ ... ]
 
@@ -240,19 +223,52 @@ ksymtab entries when KVM and its backend are built-in.
 > +	kvm_riscv_backend_unregister(&kvm_riscv_h_ops);
 >  }
 >  module_exit(riscv_kvm_exit);
+
+[Severity: High]
+Can kvm-riscv-h.ko be unloaded while a VM is still alive via a stats fd,
+causing a use-after-free?
+
+kvm_init() sets .owner to the backend module on kvm_chardev_ops,
+kvm_vm_fops, kvm_vcpu_fops, and kvm_device_fops, but kvm_vm_stats_fops,
+kvm_vcpu_stats_fops, and stat_fops_per_vm in virt/kvm/kvm_main.c keep
+.owner =3D THIS_MODULE (kvm.ko, or NULL when built-in) even though they hold
+a kvm->users_count reference.  If userspace keeps a KVM_GET_STATS_FD fd open
+and closes /dev/kvm, VM, and vCPU fds, kvm-riscv-h.ko's refcount drops to 0:
+
+CPU0 (rmmod kvm-riscv-h)          CPU1 (stats fd close)
+riscv_kvm_exit()
+  kvm_exit()
+    kmem_cache_destroy(...)
+  kvm_riscv_teardown()            kvm_vm_stats_release()
+                                    kvm_put_kvm()
+                                      kvm_destroy_vm()
+                                        kvm_arch_destroy_vm()
+                                          ops =3D READ_ONCE(riscv_kvm_ops)
+  kvm_riscv_backend_unregister()
+    WRITE_ONCE(riscv_kvm_ops, NULL)
+<unmap kvm-riscv-h.ko>                    ops->destroy_vm(kvm)
+                                            <-- use-after-free
+
+Even without racing, rmmod destroys kvm_vcpu_cache while vCPUs are still
+allocated, frees per-CPU NaCl shared memory and the SGEI IRQ while active,
+and causes a later kvm_arch_destroy_vm() to see NULL and leak VM resources.
+Assigning the backend module to those three stats file_operations structs
+in kvm_init() (and synchronizing readers before unmapping) would keep the
+backend pinned until the VM is destroyed.
+
 > +
 > +MODULE_LICENSE("GPL");
 > +MODULE_DESCRIPTION("RISC-V Hypervisor extension KVM backend");
 
 [Severity: Medium]
-Will modular RISC-V KVM setups lose /dev/kvm autoloading after this split?
+Does splitting kvm-riscv-h.ko without any module autoloading alias break
+existing modular setups (including arch/riscv/configs/defconfig, where
+CONFIG_KVM=3Dm)?
 
-arch/riscv/configs/defconfig sets CONFIG_KVM=3Dm, and existing userspace and
-boot flows expect modprobe kvm or /dev/kvm access to bring up KVM. After
-moving kvm_init() into kvm-riscv-h.ko, modprobe kvm succeeds without exposi=
-ng
-/dev/kvm, and kvm-riscv-h.ko declares no MODULE_DEVICE_TABLE,
-MODULE_ALIAS_MISCDEV(KVM_MINOR), or devname alias to autoload it.
+With riscv_kvm_init() moved here, modprobe kvm now succeeds silently
+without creating /dev/kvm, and unlike other architectures with split KVM
+modules, kvm-riscv-h.ko declares neither MODULE_ALIAS_MISCDEV(KVM_MINOR)
+nor MODULE_ALIAS("devname:kvm") (nor a softdep from kvm.ko).
 
 [ ... ]
 
@@ -272,23 +288,19 @@ MODULE_ALIAS_MISCDEV(KVM_MINOR), or devname alias to autoload it.
 > +EXPORT_SYMBOL_GPL(kvm_riscv_nacl_exit);
 
 [Severity: Medium]
-Does kvm_riscv_nacl_exit() leave the four NaCl feature static keys enabled
-after freeing nacl->shmem?
+Does kvm_riscv_nacl_exit() leave the four NACL sub-feature static keys
+enabled in kvm.ko after freeing and NULLing nacl->shmem?
 
 kvm_riscv_nacl_init() enables kvm_riscv_nacl_sync_csr_available,
 kvm_riscv_nacl_sync_hfence_available, kvm_riscv_nacl_sync_sret_available,
-and kvm_riscv_nacl_autoswap_csr_available before allocating per-CPU shared
-memory, whereas kvm_riscv_nacl_exit() only disables kvm_riscv_nacl_availabl=
-e.
-
-Because nacl.o now stays resident in kvm.ko after kvm-riscv-h.ko unloads (or
-if alloc_pages() fails during init), those four keys remain enabled with
-nacl->shmem set to NULL. Shared helpers in kvm.ko such as ncsr_write() and
-kvm_riscv_vcpu_aia_load() test kvm_riscv_nacl_sync_csr_available() directly
-without checking kvm_riscv_nacl_available(), so any subsequent call would
-hit a NULL pointer dereference. Disabling all four feature static keys in
-kvm_riscv_nacl_exit() would prevent this.
+and kvm_riscv_nacl_autoswap_csr_available, which now persist in kvm.ko
+after kvm-riscv-h.ko unloads or fails initialization.  Helpers such as
+ncsr_write() and kvm_riscv_vcpu_aia_load() test
+kvm_riscv_nacl_sync_csr_available() directly without checking
+kvm_riscv_nacl_available(), so any call after teardown would dereference a
+NULL nacl_shmem() pointer.  Disabling all four sub-feature static keys
+before freeing nacl->shmem avoids leaving stale keys enabled.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221073645.3768=
-556-1-ruoqing.he@lingcage.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221073308.3706=
+469-1-ruoqing.he@lingcage.com?part=3D1
