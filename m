@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797889554;
-	b=NRNAHl9YyhrPVvOUwAP645NEeKAnP9CQLBencBI3i+FQX/zDyb5EcCCvdwmZwautXtAq
-	 8GECuFbhFqL6V+/XTNC7FO0q91uFHaoXnG7sb81mZ2o/iUIGAdEh2Dc21QOb0Fx3IwvFm
-	 R7rvjV2GFmzObpUlt5WKJFelUe1we4p7kVY36aHwplZCB6SZoKn1D3M5cilWJERMyPAAK
-	 6Q9H4ugFJ2me2LL5DKmQj7MrmwIsAVR3Qc9hGWCzHtDjgPTlBdnFDKJFukdAvshSaz51C
-	 wIRLR7x4H0k4zjnXvmrRGQACM05WJRZ0AfkJ8OorZLrzZ8FlcUu0/fKYQUTm0FNTarA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797889554;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yNrn6bwrW3PNt+y4k2xlFPDsEb87ceqBfMDxxQdvWXo=;
-	b=EHvhI2uE4ba8dz40gKIEFzRvJyLtl1LIv9AhRq3pX3gfnB8rrqBb06nLv2kTlja6y+je
-	 AOycBXpuNJaez5CQw5XoEXA3Xh6XmnbfEzk59F08GT9xx/Wybh+xIHMbnLMP6l3jyivlC
-	 qTOvcUQLz9FmUmXhi3w34c9kFL/8r0imN0ARou5yfhY4r65XZhukYpsfFQYf6akpXjxJF
-	 tlrBbwLRj0fxEya1l2Bq+V8Rm2LztvQGl1VlUy/BZGBme5MGfYJ2TIGxodJC1UpC5Uwb1
-	 xK7ymANu5WmacKA3QjZQymyfjXtRON6Uk6aDOlgSiyJ1/FhYXpl6Dii9Wfxdd/HBA1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8B0R0YC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797895074;
+	b=vi0eBlYAGeP/blRICo/Bge43yKTeOA+GAaLRLOUd2VFT7Xl+I5kRKibyM7kLXxvhw/XJ
+	 BAogqCxtRsScEgqNbmH5g2jDSt7D1N/zWvFJd3LaN68IyFE4CK8E5OVP46JHcBIKn1qSt
+	 tR0QG3LTvWei+69/MpZ9GLvgzTDW+aGUYxGXJRcBv5C0RguKCLEv67CQqEsBeG7dfNgkv
+	 27XHP6cmgZiWYKXoSAbvA8iA4/VyqvRLwsUb6IjTyNIknNO/U+B1ZXuNrtjmjOU5VTPre
+	 6iyHZao3J4YBw23LfINxlLWjVzGSGeYIOequmDsNByJ11Ip/1rMhJECOR2sT1f0A64w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895074;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PNZzrGlv7NitGZsCaxdxlK2dnuJvmBSibRYOYIoaS5M=;
+	b=g2+jUx1g2X6pSOWSCwdeaXEaatRX0a/PTWC2WgnN2lkk+mzGVRhIkxEZgIKk/BG2sJ3q
+	 i5apESUQm1NGU6GG8HLtARzvd4xTcv5ELIjbZuWix2p8Gu7ylvH0m/Xsi7NWIL9Ub1L39
+	 DGZVD7Uq1cHB1S0jV4yC5KGVm+MO/hgeZoJYP2a7b+E/QVo9bHLVN0qH0Wv3S/7LdZTU2
+	 DgqvnIZJXaKEAYmgw2OrbGN4T5fRGFO51Wgei0sYUZnAckCNxePsUxZxWgFB5sdpBkEEE
+	 H05m9A8cksLYNdrtnIAUXaw/tfWw4GKts7D4wmG8w97XsSFOvvnfr7l9jQGsaSfOelA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHpW7A3J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFDA606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 21:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFDA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE027606A31A;
+	Mon, 21 Dec 2026 23:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8B0R0YC
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c57aa60091so62280e87.2
-        for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 13:45:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797889552; cv=none;
-        d=google.com; s=arc-20260327;
-        b=L8giyHAgDsjsdAb8ljDVwig9NWOl396LVApssl70IDgoR97tJTN/M/JkQLgo8xnh2s
-         NmsnJE6WwqOBOJSnwiPDixXuu36yeIW0kVRPTq6em44Ywn4gPk/Rk2LJHcE/MoqIOARY
-         CGJA3JIiE07UqEaeeCLx0j+0rJ/q9MHkuHEBT/X/v9KRxdxwz8RfEBLEY8iPuEm73ZKM
-         BnhyCspTkhlzn4iu8D6FjOx8BfvOU30U2T4wDEz37R9N8g5Xef+lje7qu9bDtRlgEKu4
-         NGAfaUKx1eW63WrRIhd/kx+d/JknpcaX+E4RjyG1NY1Zjd+FrQypmbMc5GNeRBLxXUdo
-         7MmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yNrn6bwrW3PNt+y4k2xlFPDsEb87ceqBfMDxxQdvWXo=;
-        fh=R3krWa3nir26ARZbpJoGPzseEcQbUzzbd7obgU38GAY=;
-        b=L+mRJdxHYReD4O2rAZRLkvM5i7XtYoydufw/2aacGxPfKR7JWZARCpWwb9ZD4WD1xm
-         j5dJzmZW+iwqddaMkQXM6Y10//z6Q+WQazN5Hou4Zx1ED1JIDGgF0Uxev72XqRhnU090
-         Mt5nSMqW5VYfFCyle/1OLfbHa94p8YRWGMisSBihE6x9nuXDe7M9HDaqFfPcfGdd7z02
-         Vxms1mEq4X5hXx+6mfd57FT/4AySTMVArsGdN9pVKoxWL2g8w2OCOkjY3g+L2huFC3RW
-         rhgyq1d5YwESg7s8yhiEYl3r9VeOGgqwXkl65KKZSXbiTuL9TkLZqiht1X5BFdf8bNR8
-         PX1A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797889552; x=1798494352; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yNrn6bwrW3PNt+y4k2xlFPDsEb87ceqBfMDxxQdvWXo=;
-        b=A8B0R0YCop3g5XDuJ4oGIbxWr+kRUTiFcpJb8Hr+ZJm8pJ6xSEHW21lcsfMGhhLA6P
-         8yjD6gWCVYE74NhYVqJKQX+2JWCDfoE0n69ddK6Y7x3jILRjs5dy/rpJF9+3QKyzEi2u
-         x+XapNbqRvxW0IcXsQZUzko8gie1X7j/RZNnlBDTRFqv4wsZGmGbYB73Bo51qvnuFABV
-         0yW2kvnKfkhqJeGi38pWCbbsZKAv1yfQfQCutwtNZR3xnaAnzII8ZwWnxOBqfpxpJ+Li
-         NpWiRru7F1ko9xZR7iWyk1dsjtjIw2pqEuJaVGPCX4zunC7MmbC1dWBji/Xw3bkO9jry
-         2Q5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797889552; x=1798494352;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yNrn6bwrW3PNt+y4k2xlFPDsEb87ceqBfMDxxQdvWXo=;
-        b=Az4kovMUQHr5fs9EfT5YfOHkqDUny6ZjwaB2zU6h1max/NEwMGU+aLw1/ERzLHPDaY
-         ghAUIMg+4Zkv0YJgfdBupZ+TGDfYTL0KQo94S1ey3e8dZrJ32+GQderscRyyvtYMw521
-         UHhw3YRV4aNCHgf/jOx+c4MIP+OlZc3GsJ5XZOQ/ARO4mvbh3z+SoA/thgmK2KA+ybxy
-         K82vEWl8tm7ClSeH0Sbrcr/rgdClNe53TMcoWaVc5vDhnPP/HE9DKXCUSRfpmnrcmZu9
-         2zUP2ZoVcezMUVvJAEvdC58KZL3yid2tfIJfZ5Yg6UHM+YtEQE/8u/rhnnT6uFvw3KRi
-         t3Xw==
-X-Forwarded-Encrypted: i=1; AL+hErEhlv5Sd8d9Y6vDjtzf3A4C+LVMdc7AIJ5VlVT/YBQBQj1oXdclyMWDcTAYWVHRfadGFLk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGx6inVMa88iBZyL99wLTFU48E+PBcYbKKdWl98T+wksv0Nbq1k
-	GIRmHGj82p3dASgxHSCVtAqA+D6KbyecQ3A+ad/516Ce066KO+LO1BsiYffyiCWWDVe+dEGS9cl
-	IPaceBEf+JZSXsCxBXVm+RZhkdjorfn8=
-X-Gm-Gg: AZFdTZfIrn92AXoU57bNIKjoJrV6kIVUYwjYXnpP41b1m3Z2GJl0zItQX0HjwVAbtkW
-	UJ19N0OiC2GcrIzajmE3jkOHKFS4fro9fGPiv0MQmyaE7e5ekqUsjt9jeIQB/UlvvzJ7/eHZIY3
-	zg+LTXrDE7HUS6jalX2KOF6xji7x0k9vKWua1zWdOFr6Y92O+c70/f3k0+GhwHs0+twtuCbYYpv
-	vaglCH38VCvzguroctUBo+EenmRg7kl4k9haHdKmcxQFNdws/CzeAuxxViVp/zB6UY4xdLlnks8
-	4w+i8xA40nuySOf7pTQBhvDSSkXlnpB/3LwRJFXrlF42ZYB0tCDMQhde7qEDpAc/hnbQnmRPhZu
-	NTpQ5j/++6lHo4D5cUDctLoyN5NoWvKY7zH5DBWKObKzt8s7Isl/cR0uNHB8gh3Y0Qt9TEX3RYe
-	d8F4F/EVy8NhGaUg20uDxdXJ9i7LPfrGCwnGU=
-X-Received: by 2002:a05:6512:33ca:b0:5c1:5d1b:9142 with SMTP id
- 2adb3069b0e04-5c580a0e824mr2067016e87.13.1797889551865; Mon, 21 Dec 2026
- 13:45:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHpW7A3J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B251F000D9;
+	Mon, 21 Dec 2026 23:17:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797895073;
+	bh=PNZzrGlv7NitGZsCaxdxlK2dnuJvmBSibRYOYIoaS5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FHpW7A3J+ye8EcpiPxLXyMuA5aNZW52yoNhP8h2W+2XSKOZfYNx7dfY94O9zC5f2Y
+	 S4NE9Xstw2R8lUQHKxzKh+laLDTGv8X49osCq2/f6C4tBwRLBxiRxwwlmstf2Qo5MP
+	 xt0tAplhwUdBUJ8eqzNrD6vmpxjcdxok5L3Iy3NNiiM6Zbkug0kWtE5BCb4hTWD2vq
+	 f4fIDAxND1KD27jilatX99TAvKKndzAwPrt+UV6TrnDy8x2qypkm2gqkQGfjoONjkP
+	 6g30NBfzreDUgdWCkYMJ9YcaAwE9YW1JARPCvPdS4TsiiZisKNFsgsBYbR0FaH6H0c
+	 7bADJKveibAkw==
+Message-ID: <sashiko-outbox-283468@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 03/10] nvdimm: ramdax: Allow untainted use of
+ driver_override
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Danilo Krummrich" <dakr@kernel.org>
+Cc: linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261220231616.2142382-4-dakr@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-4-dakr@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,24 +62,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CANY+HFcgEaF6dioxZ+77PkKxysj2sNh2bD8pS+R4_2aPA7HmXA@mail.gmail.com>
- <20261221110418-mutt-send-email-mst@kernel.org>
-In-Reply-To: <20261221110418-mutt-send-email-mst@kernel.org>
-From: James Widner <jameswidner2@gmail.com>
-Date: Mon, 21 Dec 2026 16:45:40 -0500
-X-Gm-Features: Aa3M54pktDbWrFNxy5pF_jbxt_CwG6imtlEPE1loREsbWIe-9TLQej7QcnzHvdg
-Message-ID: <CANY+HFdmfo5to74t3LHSbAaoDJXDp9Jr=WzLJUiiVKVSscajxA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] virtio: validate admin results and clear migration buffers
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Yishai Hadas <yishaih@nvidia.com>, Alex Williamson <alex@shazbot.org>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Shameer Kolothum <skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, 
-	virtualization@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 21 Dec 2026 23:17:52 +0000
 
-Please drop this series. I went back over the test. The data return
-depended on a modified device reporting bytes it had not written and
-on forced page reuse. I have not reproduced it with an unmodified
-device.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nvdimm: ramdax: missing non-OF device validation in
+  ramdax_probe()
+--
+
+commit 74fceae4075b488269ebbe41ab0783866995e4dc
+Author: Danilo Krummrich <dakr@kernel.org>
+
+nvdimm: ramdax: Allow untainted use of driver_override
+
+This commit sets .support_driver_override on ramdax_driver so ramdax can
+bind via driver_override without the allow_driver_override boot parameter.
+
+> diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
+> index e76fca736d767..4965bff9b6b4e 100644
+> --- a/drivers/nvdimm/ramdax.c
+> +++ b/drivers/nvdimm/ramdax.c
+> @@ -272,6 +272,7 @@ static struct platform_driver ramdax_driver =3D {
+>  	.remove =3D ramdax_remove,
+>  	.driver =3D {
+>  		.name =3D "ramdax",
+> +		.support_driver_override =3D true,
+>  	},
+>  };
+
+[Severity: Medium]
+Should ramdax_probe() validate non-OF platform devices before opting into
+untainted driver_override?
+
+When dev_of_node(&pdev->dev) is NULL, ramdax_probe() does not check
+pdev->name (for example against "e820_pmem") before walking global legacy
+PMEM resources:
+
+drivers/nvdimm/ramdax.c:ramdax_probe() {
+	...
+	nvdimm_bus =3D nvdimm_bus_register(dev, &nd_desc);
+	if (!nvdimm_bus)
+		goto err;
+
+	np =3D dev_of_node(&pdev->dev);
+	if (np)
+		rc =3D ramdax_probe_of(pdev, nvdimm_bus, np);
+	else
+		rc =3D walk_iomem_res_desc(IORES_DESC_PERSISTENT_MEMORY_LEGACY,
+					 IORESOURCE_MEM, 0, -1, nvdimm_bus,
+					 ramdax_register_dimm);
+	...
+}
+
+Because walk_iomem_res_desc() walks the global iomem_resource tree
+regardless of pdev and ramdax_register_dimm() calls memremap() without
+reserving the region, binding ramdax to an unrelated non-OF platform device
+succeeds and aliases the same physical memory.
+
+Concurrent ramdax_get_config_data() and ramdax_set_config_data() calls on
+two ramdax buses then race on the aliased 128 KiB label_area under separate
+nvdimm_bus->reconfig_mutex locks, or corrupt live e820_pmem data.
+
+ramdax_probe() also calls nvdimm_bus_register() before checking device
+compatibility on either path, transiently creating and tearing down an
+ndbus whenever an incompatible device is bound.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231616.2142=
+382-1-dakr@kernel.org?part=3D3
