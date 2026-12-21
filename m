@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838661;
-	b=OHR8EIaNCnBVwa2IJmWZv1mlNQT2Euxe/cMvAv7hEwBAZa77ELvPI/dmOD8/GK2te+xq
-	 S9hxkdlWpJsi991ZSI0d4Zy07zl5NlSgUKV6UHU6wxWijznL9IIp/3tMx3o1rmVUuEwah
-	 EU9nVpRJWUci5U3Gd/1hQznJi1aGKxdHkR3ilC9f7nfuF5uEjWopQSm/cX0cjwqBOcQiJ
-	 zShADg7AofAY6UlE0+qtJsAksHNfRJ/4IxL/XnQ65WFWqCHQ28Yyis1qILLlPaR/rR0AM
-	 CBASB8N2aMah7Ez+0CpjlthbPEM8oZYdm/dd6tXhz62qpk8lJSdlgYnN03H5VcWvvUg==
+	t=1797838662;
+	b=uuZa7VG2m/MYeS/IwfbFNo92T/PTPd7oDAu5rysiVgj4FlWlnDZYjKQJeppvuz68n4dU
+	 ZO/CSwjVtuL8CfKM0bs3tCSZwQAtpUyLLJbHlKOlSa1Tm1Kc1I04IB58RLWZcl65Oiefz
+	 +L/e3EeagcdW2I7ugukw6/upPSy6lzepiS2uMdTWDg+bscp4qHUDg6lo34LScZhf0vsi9
+	 nkWl0QUmphtlzhfh1Tmle/1RMSH/l8UqqxmZ+UMjUIQ/JbgmInja+amkKf7xRu6Q8Y7/b
+	 dQ31M9eS1LtGYeWvo+MZabhqSEbqmyfz+xWEa1uY2tlbGeRj1/YxJuVWW+1pko/hcKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838662;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=90Hxj77ZFKJ1gNZVqcNEEUoDhb5VDZ8S1lkMDGXNIxo=;
-	b=2wJ62dWm3u+NfryXLRoet2VO/7g1yabPn9T/Rn2p9mYZo+Gup7lV+SFTBVJt9YaYA1I/
-	 a1uENoX+dx3cu7qFyc3e7yAZkXyRliUagvXWFnZ0wUtWJuZkYEDmn5KHFXBw/PwnO/vku
-	 OPDTMoG/mW5+FZDaLBiE1F2UsicJBvRkA7qtA9ariUrcba9YvJoz7K5kA9DyCp5+y1WX7
-	 Nc+1F0FAXJ92XoXCwZxnSqN//nNC6yrt/OOrCaLIpUHMJ4Yk8XUX17f0zUQjl5B4u58Z/
-	 vtzEBrbn4vDCRaHVIupRmGO6LwYTSeNhenHI68YpxDh/l1XzAMQonXYx92HBUB3rxWw==
+	bh=wxarFlJBvYxs35RM7FpxIxSD2s/vhgImKQlnq27fNQ4=;
+	b=2zYUZEPrWSa/hZdaqFtDrmTGhv6pBgx5g+aYJI6LrGHlVkCtzLCST/ABVQmuTialF55C
+	 cny/jb0bqfpNsTb3jUGOu7TGEevy4G/h/ab5vUJEk2Azb/+8VWwrPOPpq60d+x9YimZ2R
+	 jFLEwEFQ4o16YdViLaBW0yTBpzGw32Z+jjrJrSLHYTK3VqtFyCv1a9QjO4xeczJjNSmVI
+	 ovJ+WzXexFqFyTcz/9/dcDvY7x49lxQtHWbbtdPLL1Zq3N0lEHztt3e0ilE1VnZNC7Rbz
+	 Q6vzgshxtAIAqiRPZQ0oREPugoU6wurV4aWiViZdGXG3kHj1ZkFzkDZuKQZ9gzloaZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=lingcage.com;
 	spf=pass smtp.mailfrom=lingcage.com;
-	arc=none smtp.remote-ip=115.124.28.100
-Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
+	arc=none smtp.remote-ip=115.124.28.173
+Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC40606A6A7
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC40606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC217606A685
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC217606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lingcage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lingcage.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.118098-0.000790446-0.881111;FP=9914156920443782374|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxMw_1797838651;
-Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxMw_1797838651 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00874496-0.00634293-0.984912;FP=9480696757715822334|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxNh_1797838651;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxNh_1797838651 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 15:37:31 +0800
+          Mon, 21 Dec 2026 15:37:32 +0800
 From: Ruoqing He <ruoqing.he@lingcage.com>
 To: kvm-riscv@lists.infradead.org
 Cc: kvm@vger.kernel.org,
@@ -43,9 +43,9 @@ Cc: kvm@vger.kernel.org,
 	palmer@dabbelt.com,
 	andrew.jones@linux.dev,
 	Ruoqing He <ruoqing.he@lingcage.com>
-Subject: [RFC PATCH 04/10] KVM: riscv: Add PVM shadow MMU
-Date: Mon, 21 Dec 2026 07:36:39 +0000
-Message-ID: <20261221073645.3768556-5-ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 05/10] KVM: riscv: Introduce PVM backend
+Date: Mon, 21 Dec 2026 07:36:40 +0000
+Message-ID: <20261221073645.3768556-6-ruoqing.he@lingcage.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
 References: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
@@ -60,2429 +60,3234 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add host_mmu.c as the first unit of kvm-pvm.ko. It maintains two Sv39
-shadow page tables per vCPU for guest supervisor and user modes. Host
-pages are pinned and tracked with reverse mappings for mmu_notifier
-invalidation and dirty-log write protection. Contiguous 2 MiB host
-memory is mapped as 2 MiB shadow leaves. Page reclamation waits for
-remote TLB shootdowns to finish.
+Add kvm-pvm.ko to run guests on RISC-V hosts without the H extension.
+The backend uses the existing RISC-V KVM VM, vCPU, and ONE_REG UAPI.
+Both guest supervisor and user modes run in hardware U-mode.
 
-Also add per-VM PVM state in kvm_arch and two hugepage counters in
-kvm_vm_stat.
+An S-mode switcher handles guest traps, saves and restores host and
+guest FPU state, and emulates S-CSRs, SBI calls, virtual sip/sie
+interrupts, and the timer. Also add glue for the shared in-kernel AIA
+device code.
 
 Signed-off-by: Ruoqing He <ruoqing.he@lingcage.com>
 ---
- arch/riscv/include/asm/kvm_host.h |   30 +
- arch/riscv/kvm/Kconfig            |    2 +
- arch/riscv/kvm/Makefile           |    4 +
- arch/riscv/kvm/backend.c          |    2 +
- arch/riscv/kvm/pvm/Kconfig        |    9 +
- arch/riscv/kvm/pvm/host_mmu.c     | 1994 +++++++++++++++++++++++++++++
- arch/riscv/kvm/pvm/pvm.h          |  286 +++++
- 7 files changed, 2327 insertions(+)
- create mode 100644 arch/riscv/kvm/pvm/Kconfig
- create mode 100644 arch/riscv/kvm/pvm/host_mmu.c
- create mode 100644 arch/riscv/kvm/pvm/pvm.h
+ arch/riscv/kvm/Makefile          |   13 +
+ arch/riscv/kvm/pvm/Kconfig       |    7 +-
+ arch/riscv/kvm/pvm/asm-offsets.c |   27 +
+ arch/riscv/kvm/pvm/host_mmu.c    |   32 +
+ arch/riscv/kvm/pvm/ops.c         |  554 ++++++++
+ arch/riscv/kvm/pvm/pvm.c         | 2140 ++++++++++++++++++++++++++++++
+ arch/riscv/kvm/pvm/pvm.h         |   25 +
+ arch/riscv/kvm/pvm/switcher.S    |  313 +++++
+ 8 files changed, 3108 insertions(+), 3 deletions(-)
+ create mode 100644 arch/riscv/kvm/pvm/asm-offsets.c
+ create mode 100644 arch/riscv/kvm/pvm/ops.c
+ create mode 100644 arch/riscv/kvm/pvm/pvm.c
+ create mode 100644 arch/riscv/kvm/pvm/switcher.S
 
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index bdce08ca4b..b295537381 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -14,6 +14,9 @@
- #include <linux/kvm.h>
- #include <linux/kvm_types.h>
- #include <linux/spinlock.h>
-+#include <linux/hashtable.h>
-+#include <linux/xarray.h>
-+#include <linux/workqueue.h>
- #include <asm/hwcap.h>
- #include <asm/kvm_aia.h>
- #include <asm/ptrace.h>
-@@ -58,6 +61,8 @@
- 
- struct kvm_vm_stat {
- 	struct kvm_vm_stat_generic generic;
-+	u64 pvm_shadow_huge_mapped;
-+	u64 pvm_shadow_huge_split;
- };
- 
- struct kvm_vcpu_stat {
-@@ -81,7 +86,32 @@ struct kvm_vcpu_stat {
- struct kvm_arch_memory_slot {
- };
- 
-+struct pvm_reap_batch;
-+
-+struct kvm_pvm_arch {
-+	raw_spinlock_t wp_lock;
-+	DECLARE_HASHTABLE(pt_wp_hash, 10);
-+	struct xarray pt_wp_2m;
-+	raw_spinlock_t pfn_lock;
-+	struct xarray pfn_refs;
-+	raw_spinlock_t rmap_lock;
-+	DECLARE_HASHTABLE(rmap_hash, 12);
-+	DECLARE_HASHTABLE(huge_hash, 10);
-+	atomic_t rmap_wp_gen;
-+	spinlock_t reap_lock;
-+	struct list_head reap_batches;
-+	struct list_head overflow_rmap;
-+	struct list_head overflow_huge;
-+	struct delayed_work reap_work;
-+	struct pvm_reap_batch *emerg_batch;
-+	bool emerg_in_use;
-+	atomic_t shadow_young;
-+	spinlock_t mmu_lock;
-+	struct list_head shadow_pages;
-+};
-+
- struct kvm_arch {
-+	struct kvm_pvm_arch pvm;
- 	/* G-stage vmid */
- 	struct kvm_vmid vmid;
- 
-diff --git a/arch/riscv/kvm/Kconfig b/arch/riscv/kvm/Kconfig
-index f100d5a764..08ec7468f3 100644
---- a/arch/riscv/kvm/Kconfig
-+++ b/arch/riscv/kvm/Kconfig
-@@ -48,4 +48,6 @@ config KVM_RISCV_H
- 
- 	  If unsure, say Y.
- 
-+source "arch/riscv/kvm/pvm/Kconfig"
-+
- endif # VIRTUALIZATION
 diff --git a/arch/riscv/kvm/Makefile b/arch/riscv/kvm/Makefile
-index 16bad4de5f..091362b64e 100644
+index 091362b64e..5680977a0f 100644
 --- a/arch/riscv/kvm/Makefile
 +++ b/arch/riscv/kvm/Makefile
-@@ -46,3 +46,7 @@ kvm-riscv-h-y += vcpu_timer.o
- kvm-riscv-h-y += vcpu_vector.o
- kvm-riscv-h-y += vm.o
- kvm-riscv-h-y += vmid.o
-+
-+obj-$(CONFIG_KVM_PVM) += kvm-pvm.o
-+
-+kvm-pvm-y += pvm/host_mmu.o
-diff --git a/arch/riscv/kvm/backend.c b/arch/riscv/kvm/backend.c
-index deaf08eff9..e2332cca93 100644
---- a/arch/riscv/kvm/backend.c
-+++ b/arch/riscv/kvm/backend.c
-@@ -78,6 +78,8 @@ const struct kvm_stats_header kvm_vcpu_stats_header = {
+@@ -49,4 +49,17 @@ kvm-riscv-h-y += vmid.o
  
- const struct kvm_stats_desc kvm_vm_stats_desc[] = {
- 	KVM_GENERIC_VM_STATS(),
-+	STATS_DESC_COUNTER(VM, pvm_shadow_huge_mapped),
-+	STATS_DESC_COUNTER(VM, pvm_shadow_huge_split),
- };
- static_assert(ARRAY_SIZE(kvm_vm_stats_desc) ==
- 		sizeof(struct kvm_vm_stat) / sizeof(u64));
-diff --git a/arch/riscv/kvm/pvm/Kconfig b/arch/riscv/kvm/pvm/Kconfig
-new file mode 100644
-index 0000000000..ab08696db2
---- /dev/null
-+++ b/arch/riscv/kvm/pvm/Kconfig
-@@ -0,0 +1,9 @@
-+config KVM_PVM
-+	tristate "Pagetable-based Virtual Machine (PVM) support (EXPERIMENTAL)"
-+	depends on 64BIT && RISCV_SBI && MMU && KVM
-+	help
-+	  Shadow MMU support for hosting paravirtualized PVM guests on RISC-V
-+	  without the hardware Hypervisor (H) extension, using dual Sv39 shadow
-+	  page tables, reverse mappings, and 2 MiB shadow leaves.
+ obj-$(CONFIG_KVM_PVM) += kvm-pvm.o
+ 
++kvm-pvm-y += pvm/ops.o
++kvm-pvm-y += pvm/pvm.o
+ kvm-pvm-y += pvm/host_mmu.o
++kvm-pvm-y += pvm/switcher.o
 +
-+	  If unsure, say N.
-diff --git a/arch/riscv/kvm/pvm/host_mmu.c b/arch/riscv/kvm/pvm/host_mmu.c
++CFLAGS_pvm/asm-offsets.o := -I$(src)/pvm
++AFLAGS_pvm/switcher.o := -I$(obj)/pvm
++
++$(obj)/pvm/switcher.o: $(obj)/pvm/pvm_asm_offsets.h
++
++$(obj)/pvm/pvm_asm_offsets.h: $(obj)/pvm/asm-offsets.s FORCE
++	$(call filechk,offsets,__PVM_ASM_OFFSETS_H__)
++
++targets += pvm/asm-offsets.s pvm/pvm_asm_offsets.h
+diff --git a/arch/riscv/kvm/pvm/Kconfig b/arch/riscv/kvm/pvm/Kconfig
+index ab08696db2..bde662e87f 100644
+--- a/arch/riscv/kvm/pvm/Kconfig
++++ b/arch/riscv/kvm/pvm/Kconfig
+@@ -2,8 +2,9 @@ config KVM_PVM
+ 	tristate "Pagetable-based Virtual Machine (PVM) support (EXPERIMENTAL)"
+ 	depends on 64BIT && RISCV_SBI && MMU && KVM
+ 	help
+-	  Shadow MMU support for hosting paravirtualized PVM guests on RISC-V
+-	  without the hardware Hypervisor (H) extension, using dual Sv39 shadow
+-	  page tables, reverse mappings, and 2 MiB shadow leaves.
++	  Support hosting paravirtualized PVM guests on RISC-V without requiring
++	  the hardware Hypervisor (H) extension. Both PVM supervisor and PVM user
++	  execute in U-mode using dual shadow page tables, virtual S-CSR/SBI mediation,
++	  the shared in-kernel AIA irqchip (APLIC + IMSIC), and per-vCPU INTC/timer virtualization.
+ 
+ 	  If unsure, say N.
+diff --git a/arch/riscv/kvm/pvm/asm-offsets.c b/arch/riscv/kvm/pvm/asm-offsets.c
 new file mode 100644
-index 0000000000..a4429864fb
+index 0000000000..256f5deaca
 --- /dev/null
-+++ b/arch/riscv/kvm/pvm/host_mmu.c
-@@ -0,0 +1,1994 @@
++++ b/arch/riscv/kvm/pvm/asm-offsets.c
+@@ -0,0 +1,27 @@
 +// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * RISC-V PVM Shadow MMU for the kvm-pvm.ko backend.
-+ * Dual Sv39 shadow page tables per vCPU:
-+ *  - Slots 0..255:   Guest user mappings (user_root: PTE_U=1; sup_root: PTE_U=1, X=0)
-+ *  - Slots 256..267: Guest supervisor mappings (sup_root: PTE_U=1; user_root: empty)
-+ *  - Slots 268..274: Reserved gap
-+ *  - Slots 275..511: Host Linux kernel PGD entries copied from active_mm->pgd (PTE_U=0)
-+ * Guest GPAs are translated to host pages via KVM memslots and GUP.
-+ * GPAs not backed by RAM memslots (MMIO) are left unmapped so accesses fault
-+ * and exit to userspace via KVM_EXIT_MMIO.
-+ */
-+#include <linux/kvm_host.h>
-+#include <linux/mm.h>
-+#include <linux/sched/mm.h>
-+#include <linux/highmem.h>
-+#include <asm/pgtable.h>
++#include <linux/kbuild.h>
++#include <linux/sched.h>
 +#include "pvm.h"
 +
-+static void pvm_zap_all_vcpus(struct kvm *kvm);
-+
-+static unsigned long pvm_alloc_table(unsigned long *hva_out)
++int main(void)
 +{
-+	struct page *page = alloc_page(GFP_ATOMIC | __GFP_ZERO);
++	OFFSET(TASK_TI_CPU_NUM, task_struct, thread_info.cpu);
++	DEFINE(PVM_TF_WORDS, sizeof(struct pvm_trap_frame) / sizeof(unsigned long));
++	DEFINE(PVM_TF_TO_HCTX, offsetof(struct vcpu_pvm, hctx) - offsetof(struct vcpu_pvm, tf));
++	OFFSET(PVM_TF_OFF, vcpu_pvm, tf_ptr);
++	OFFSET(PVM_HCTX_OFF, vcpu_pvm, hctx_ptr);
++	OFFSET(PVM_EXIT_FLAG_OFF, vcpu_pvm, exit_to_host);
++	OFFSET(PVM_HCTX_STACK_TOP, pvm_hart_ctx, stack_top);
++	OFFSET(PVM_HCTX_GP, pvm_hart_ctx, host_gp);
++	OFFSET(PVM_HCTX_TP, pvm_hart_ctx, host_tp);
++	OFFSET(PVM_HCTX_STVEC, pvm_hart_ctx, host_stvec);
++	OFFSET(PVM_HCTX_LOADED_SATP, pvm_hart_ctx, loaded_satp);
++	OFFSET(PVM_HCTX_SIE, pvm_hart_ctx, host_sie);
++	OFFSET(PVM_HCTX_SSCRATCH, pvm_hart_ctx, host_sscratch);
++	OFFSET(PVM_HCTX_SSTATUS, pvm_hart_ctx, host_sstatus);
++	OFFSET(PVM_HCTX_SATP, pvm_hart_ctx, host_satp);
++	OFFSET(PVM_HCTX_SP, pvm_hart_ctx, host_sp);
++	OFFSET(PVM_HCTX_RA, pvm_hart_ctx, host_ra);
++	OFFSET(PVM_HCTX_SREGS, pvm_hart_ctx, host_s);
++	return 0;
++}
+diff --git a/arch/riscv/kvm/pvm/host_mmu.c b/arch/riscv/kvm/pvm/host_mmu.c
+index a4429864fb..57ff917a52 100644
+--- a/arch/riscv/kvm/pvm/host_mmu.c
++++ b/arch/riscv/kvm/pvm/host_mmu.c
+@@ -1097,6 +1097,38 @@ unsigned long pvm_active_satp(struct vcpu_pvm *v)
+ 	return SATP_SV39 | (root >> PAGE_SHIFT);
+ }
+ 
++void pvm_shadow_invlpg_root(struct vcpu_pvm *v, unsigned long root_pa, unsigned long va)
++{
++	unsigned long *pt = (unsigned long *)pvm_pa_to_hva(root_pa);
++	int end_slot = (root_pa == v->user_root_pa) ? 256 : PVM_GUEST_SUP_SLOT_END;
++	unsigned long irqflags;
++	int l;
 +
-+	if (!page)
-+		return 0;
-+	*hva_out = (unsigned long)page_address(page);
-+	return page_to_phys(page);
++	/* Never descend into host-aliased PGD slots on a guest TLB flush. */
++	if (((va >> 30) & 0x1ff) >= end_slot)
++		return;
++
++	raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
++	for (l = 2; l > 0; l--) {
++		unsigned int idx = (va >> (12 + 9 * l)) & 0x1ff;
++		unsigned long pte = pt[idx];
++
++		if (!(pte & PVM_PTE_V)) {
++			raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
++			return;
++		}
++		if (pte & PVM_PTE_LEAF) {
++			if (l == 1)
++				pvm_zap_l1_slot(v->vcpu.kvm, pt, idx);
++			raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
++			return;
++		}
++		pt = (unsigned long *)pvm_pa_to_hva((pte >> 10) << 12);
++	}
++	pvm_zap_l0_slot(v->vcpu.kvm, pt, (va >> 12) & 0x1ff);
++	raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
 +}
 +
-+static void pvm_free_table(unsigned long hva)
-+{
-+	free_page(hva);
-+}
-+
-+static inline gfn_t *pvm_l0_gfns(unsigned long *l0_pt)
-+{
-+	return (gfn_t *)((char *)l0_pt + PAGE_SIZE);
-+}
-+
+ /*
+  * Detach each PGD slot under mmu_lock, then free the detached subtree outside
+  * the lock so concurrent WP walks or PTE insertions never touch freed pages.
+diff --git a/arch/riscv/kvm/pvm/ops.c b/arch/riscv/kvm/pvm/ops.c
+new file mode 100644
+index 0000000000..4d731f80f3
+--- /dev/null
++++ b/arch/riscv/kvm/pvm/ops.c
+@@ -0,0 +1,554 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * L1 (PMD) shadow tables use the same order-1 layout: the second 4K records
-+ * the 2M-aligned base GFN for each installed 2 MiB leaf (0xff = none).
++ * RISC-V PVM backend operations registered with the generic KVM core.
 + */
-+static inline gfn_t *pvm_l1_gfns(unsigned long *l1_pt)
++#include <linux/kvm_host.h>
++#include <linux/kvm_types.h>
++#include <linux/mm.h>
++#include <linux/uaccess.h>
++#include <asm/kvm_riscv_ops.h>
++#include "pvm.h"
++
++static int kvm_pvm_vcpu_run(struct kvm_vcpu *vcpu)
 +{
-+	return (gfn_t *)((char *)l1_pt + PAGE_SIZE);
++	return pvm_vcpu_run(vcpu);
++}
++/* ---- vCPU lifecycle ---- */
++static int kvm_pvm_vcpu_precreate(struct kvm *kvm, unsigned int id)
++{
++	/* In-kernel AIA allocates per-vCPU IMSIC state at KVM_CREATE_VCPU time */
++	if (kvm_riscv_aia_initialized(kvm))
++		return -EBUSY;
++	return 0;
 +}
 +
-+static unsigned long pvm_alloc_l1(unsigned long *hva_out)
++static int kvm_pvm_vcpu_create(struct kvm_vcpu *vcpu)
 +{
-+	struct page *page = alloc_pages(GFP_ATOMIC | __GFP_ZERO | __GFP_COMP, 1);
++	return pvm_vcpu_init_pvm(vcpu);
++}
 +
-+	if (!page)
++static void kvm_pvm_vcpu_postcreate(struct kvm_vcpu *vcpu)
++{
++	struct vcpu_pvm *v = to_pvm(vcpu);
++
++	/* vcpu_idx is valid at postcreate: set boot state and hart ID. */
++	v->hart_id = vcpu->vcpu_idx;
++	v->mp_state = (vcpu->vcpu_idx == 0) ? KVM_MP_STATE_RUNNABLE :
++					     KVM_MP_STATE_UNINITIALIZED;
++}
++
++static void kvm_pvm_vcpu_destroy(struct kvm_vcpu *vcpu)
++{
++	pvm_vcpu_uninit_pvm(vcpu);
++}
++
++static int kvm_pvm_vcpu_runnable(struct kvm_vcpu *vcpu)
++{
++	struct vcpu_pvm *v = to_pvm(vcpu);
++
++	/* Wake blocked vCPUs (idle or stopped) to service shootdowns. */
++	if (READ_ONCE(v->tlb_flush_req) || READ_ONCE(v->mmu_sync_req) ||
++	    READ_ONCE(v->fence_i_req))
++		return 1;
++	if (v->mp_state != KVM_MP_STATE_RUNNABLE)
 +		return 0;
-+	*hva_out = (unsigned long)page_address(page);
-+	memset(pvm_l1_gfns((unsigned long *)*hva_out), 0xff, PAGE_SIZE);
-+	return page_to_phys(page);
-+}
-+
-+static unsigned long pvm_alloc_l0(unsigned long *hva_out)
-+{
-+	struct page *page = alloc_pages(GFP_ATOMIC | __GFP_ZERO | __GFP_COMP, 1);
-+
-+	if (!page)
++	if (READ_ONCE(v->guest_idle) && !(READ_ONCE(v->v_sip) & READ_ONCE(v->v_sie)))
 +		return 0;
-+	*hva_out = (unsigned long)page_address(page);
-+	memset(pvm_l0_gfns((unsigned long *)*hva_out), 0xff, PAGE_SIZE);
-+	return page_to_phys(page);
++	return 1;
 +}
 +
-+static inline unsigned long pvm_pa_to_hva(unsigned long pa)
++static bool kvm_pvm_vcpu_in_kernel(struct kvm_vcpu *vcpu)
 +{
-+	return (unsigned long)__va(pa);
++	return to_pvm(vcpu)->mode == PVM_MODE_SUPERVISOR;
 +}
 +
-+/*
-+ * Hold a host page reference for every installed 4K shadow leaf so the host
-+ * cannot swap out, reclaim, KSM-merge, or migrate a page still mapped into a
-+ * running guest U-mode shadow page table.
-+ */
-+static int pvm_pfn_ref_get(struct kvm *kvm, kvm_pfn_t pfn)
++static void kvm_pvm_vcpu_load(struct kvm_vcpu *vcpu, int cpu) {}
++static void kvm_pvm_vcpu_put(struct kvm_vcpu *vcpu) {}
++
++static long kvm_pvm_vcpu_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
++{
++	struct kvm_vcpu *vcpu = filp->private_data;
++	void __user *argp = (void __user *)arg;
++	int r = -ENOIOCTLCMD;
++
++	switch (ioctl) {
++	case KVM_SET_ONE_REG:
++	case KVM_GET_ONE_REG: {
++		struct kvm_one_reg reg;
++
++		if (copy_from_user(&reg, argp, sizeof(reg)))
++			return -EFAULT;
++		if (ioctl == KVM_SET_ONE_REG)
++			return pvm_vcpu_set_reg(vcpu, &reg);
++		return pvm_vcpu_get_reg(vcpu, &reg);
++	}
++	case KVM_GET_REG_LIST: {
++		static const int csr_s[] = {
++			0x100, 0x104, 0x105, 0x140, 0x141, 0x142, 0x143, 0x144, 0x180, 0x106, 0x10a
++		};
++		struct kvm_reg_list __user *user_list = argp;
++		struct kvm_reg_list reg_list;
++		u64 *regs;
++		unsigned int i, n = 0, user_n;
++		int ret = 0;
++
++		if (copy_from_user(&reg_list, user_list, sizeof(reg_list)))
++			return -EFAULT;
++		user_n = reg_list.n;
++		regs = kcalloc(192, sizeof(u64), GFP_KERNEL);
++		if (!regs)
++			return -ENOMEM;
++
++#define ADD_REG(sz, grp, idx) \
++		(regs[n++] = KVM_REG_RISCV | (sz) | (grp) | (idx))
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CONFIG, KVM_REG_RISCV_CONFIG_REG(isa));
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CONFIG,
++			KVM_REG_RISCV_CONFIG_REG(satp_mode));
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CORE, KVM_REG_RISCV_CORE_REG(regs.pc));
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CORE, KVM_REG_RISCV_CORE_REG(mode));
++		for (i = KVM_REG_RISCV_CORE_REG(regs.ra); i <= KVM_REG_RISCV_CORE_REG(regs.t6); i++)
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CORE, i);
++		for (i = 0; i < ARRAY_SIZE(csr_s); i++)
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CSR | KVM_REG_RISCV_CSR_GENERAL,
++				offsetof(struct kvm_riscv_csr, sstatus) /
++				sizeof(unsigned long) + i);
++		if (to_pvm(vcpu)->ssaia) {
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CSR | KVM_REG_RISCV_CSR_AIA,
++				KVM_REG_RISCV_CSR_AIA_REG(siselect));
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CSR | KVM_REG_RISCV_CSR_AIA,
++				KVM_REG_RISCV_CSR_AIA_REG(iprio1));
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_CSR | KVM_REG_RISCV_CSR_AIA,
++				KVM_REG_RISCV_CSR_AIA_REG(iprio2));
++		}
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_TIMER, KVM_REG_RISCV_TIMER_REG(frequency));
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_TIMER, KVM_REG_RISCV_TIMER_REG(time));
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_TIMER, KVM_REG_RISCV_TIMER_REG(compare));
++		ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_TIMER, KVM_REG_RISCV_TIMER_REG(state));
++#ifdef CONFIG_FPU
++		for (i = 0; i < 32; i++) {
++			ADD_REG(KVM_REG_SIZE_U32, KVM_REG_RISCV_FP_F, i);
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_FP_D, i);
++		}
++		ADD_REG(KVM_REG_SIZE_U32, KVM_REG_RISCV_FP_F, 32);
++		ADD_REG(KVM_REG_SIZE_U32, KVM_REG_RISCV_FP_D, 32);
++#endif
++		for (i = 0; i < ARRAY_SIZE(pvm_isa_ext_whitelist); i++)
++			ADD_REG(KVM_REG_SIZE_U64, KVM_REG_RISCV_ISA_EXT | KVM_REG_RISCV_ISA_SINGLE,
++				pvm_isa_ext_whitelist[i]);
++#undef ADD_REG
++
++		reg_list.n = n;
++		if (copy_to_user(user_list, &reg_list, sizeof(reg_list)))
++			ret = -EFAULT;
++		else if (user_n < n)
++			ret = -E2BIG;
++		else if (copy_to_user(user_list->reg, regs, n * sizeof(u64)))
++			ret = -EFAULT;
++		kfree(regs);
++		return ret;
++	}
++	default:
++		break;
++	}
++	return r;
++}
++
++static int kvm_pvm_vcpu_get_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
++{
++	return -EINVAL;
++}
++static int kvm_pvm_vcpu_set_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
++{
++	return -EINVAL;
++}
++static int kvm_pvm_vcpu_get_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
++{
++	return -EINVAL;
++}
++static int kvm_pvm_vcpu_set_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
++{
++	return -EINVAL;
++}
++static int kvm_pvm_vcpu_get_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
++{
++	return -EINVAL;
++}
++static int kvm_pvm_vcpu_set_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
++{
++	return -EINVAL;
++}
++static int kvm_pvm_vcpu_translate(struct kvm_vcpu *vcpu, struct kvm_translation *tr)
++{
++	return -EOPNOTSUPP;
++}
++
++static int kvm_pvm_vcpu_get_mpstate(struct kvm_vcpu *vcpu, struct kvm_mp_state *mp_state)
++{
++	mp_state->mp_state = to_pvm(vcpu)->mp_state;
++	return 0;
++}
++
++static int kvm_pvm_vcpu_set_mpstate(struct kvm_vcpu *vcpu, struct kvm_mp_state *mp_state)
++{
++	struct vcpu_pvm *v = to_pvm(vcpu);
++	unsigned long sl_flags;
++
++	if (mp_state->mp_state != KVM_MP_STATE_RUNNABLE &&
++	    mp_state->mp_state != KVM_MP_STATE_STOPPED &&
++	    mp_state->mp_state != KVM_MP_STATE_UNINITIALIZED)
++		return -EINVAL;
++	raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
++	if (!v->hsm_starting)
++		/* Pair with HSM hart_start acquiring sip_lock before reading mp_state. */
++		smp_store_release(&v->mp_state, mp_state->mp_state);
++	raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
++	if (mp_state->mp_state == KVM_MP_STATE_RUNNABLE)
++		kvm_vcpu_kick(vcpu);
++	return 0;
++}
++
++static int kvm_pvm_vcpu_set_guest_debug(struct kvm_vcpu *vcpu, struct kvm_guest_debug *dbg)
++{
++	return -EOPNOTSUPP;
++}
++
++/* ---- VM lifecycle & ioctls ---- */
++static int kvm_pvm_init_vm(struct kvm *kvm, unsigned long type)
++{
++	struct kvm_pvm_arch *kpvm;
++
++	if (type)
++		return -EINVAL;
++	kpvm = to_kvm_pvm(kvm);
++	kvm->arch.pgd_levels = 3;
++	spin_lock_init(&kpvm->mmu_lock);
++	raw_spin_lock_init(&kpvm->wp_lock);
++	hash_init(kpvm->pt_wp_hash);
++	xa_init(&kpvm->pt_wp_2m);
++	raw_spin_lock_init(&kpvm->pfn_lock);
++	xa_init(&kpvm->pfn_refs);
++	raw_spin_lock_init(&kpvm->rmap_lock);
++	hash_init(kpvm->rmap_hash);
++	hash_init(kpvm->huge_hash);
++	atomic_set(&kpvm->rmap_wp_gen, 0);
++	pvm_reap_init(kvm);
++	atomic_set(&kpvm->shadow_young, 1);
++	INIT_LIST_HEAD(&kpvm->shadow_pages);
++	kvm_riscv_aia_init_vm(kvm);
++	return 0;
++}
++
++static void kvm_pvm_destroy_vm(struct kvm *kvm)
 +{
 +	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	unsigned long irqflags;
-+	void *entry;
-+	int ret = 0;
 +
-+	raw_spin_lock_irqsave(&kpvm->pfn_lock, irqflags);
-+	entry = xa_load(&kpvm->pfn_refs, pfn);
-+	if (entry) {
-+		void *old = xa_store(&kpvm->pfn_refs, pfn,
-+				     xa_mk_value(xa_to_value(entry) + 1), GFP_ATOMIC);
-+		/* xa_store returns the previous entry on success; check xa_is_err */
-+		if (xa_is_err(old))
-+			ret = xa_err(old);
-+	} else {
-+		void *old = xa_store(&kpvm->pfn_refs, pfn, xa_mk_value(1), GFP_ATOMIC);
-+
-+		if (xa_is_err(old))
-+			ret = xa_err(old);
-+		else
-+			get_page(pfn_to_page(pfn));
-+	}
-+	raw_spin_unlock_irqrestore(&kpvm->pfn_lock, irqflags);
-+	return ret;
++	cancel_delayed_work_sync(&kpvm->reap_work);
++	kvm_destroy_vcpus(kvm);
++	pvm_reap_destroy(kvm);
++	pvm_pt_wp_free_all(kvm);
++	kvm_riscv_aia_destroy_vm(kvm);
 +}
 +
-+static void pvm_pfn_ref_put(struct kvm *kvm, kvm_pfn_t pfn)
++static int kvm_pvm_check_extension(struct kvm *kvm, long ext)
 +{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	unsigned long irqflags;
-+	void *entry;
-+	bool last = false;
-+
-+	raw_spin_lock_irqsave(&kpvm->pfn_lock, irqflags);
-+	entry = xa_load(&kpvm->pfn_refs, pfn);
-+	if (entry) {
-+		unsigned long cnt = xa_to_value(entry);
-+
-+		if (cnt <= 1) {
-+			xa_erase(&kpvm->pfn_refs, pfn);
-+			last = true;
-+		} else {
-+			void *old = xa_store(&kpvm->pfn_refs, pfn,
-+					     xa_mk_value(cnt - 1), GFP_ATOMIC);
-+
-+			/*
-+			 * If atomic node allocation failed on decrement, keep the
-+			 * count unchanged and keep the live reference.
-+			 */
-+			if (xa_is_err(old))
-+				last = false;
-+		}
++	switch (ext) {
++	case KVM_CAP_IOEVENTFD_ANY_LENGTH:
++	case KVM_CAP_IOEVENTFD_NO_LENGTH:
++	case KVM_CAP_IRQFD:
++	case KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2:
++	case KVM_CAP_SIGNAL_MSI:
++		return 1;
++	case KVM_CAP_MAX_VCPU_ID:
++		return KVM_MAX_VCPU_IDS;
++	case KVM_CAP_VM_GPA_BITS:
++		return 41;
++	default:
++		return 0;
 +	}
-+	raw_spin_unlock_irqrestore(&kpvm->pfn_lock, irqflags);
-+	if (last)
-+		put_page(pfn_to_page(pfn));
 +}
 +
-+static int pvm_pfn_ref_get_range(struct kvm *kvm, kvm_pfn_t pfn, unsigned int nr)
++static int kvm_pvm_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
 +{
-+	unsigned int i;
-+	int ret;
++	return -ENOIOCTLCMD;
++}
 +
-+	for (i = 0; i < nr; i++) {
-+		ret = pvm_pfn_ref_get(kvm, pfn + i);
-+		if (ret) {
-+			while (i > 0)
-+				pvm_pfn_ref_put(kvm, pfn + --i);
-+			return ret;
-+		}
++static long kvm_pvm_dev_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
++{
++	return -ENOIOCTLCMD;
++}
++
++/* Interrupt pending-bit helpers used by aia_imsic.c in emulated mode */
++static int kvm_pvm_vcpu_set_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
++{
++	if (irq >= IRQ_LOCAL_MAX)
++		return -EINVAL;
++	set_bit(irq, vcpu->arch.irqs_pending);
++	if (irq == IRQ_VS_EXT) {
++		pvm_vcpu_refresh_sip(to_pvm(vcpu));
++		/*
++		 * IMSIC RMW in the S-mode trap handler runs with
++		 * vcpu->mode == IN_GUEST_MODE on the running vCPU itself;
++		 * kicking ourselves would leave mode stuck at EXITING_GUEST_MODE.
++		 */
++		if (kvm_get_running_vcpu() != vcpu)
++			kvm_vcpu_kick(vcpu);
 +	}
 +	return 0;
 +}
 +
-+static void pvm_pfn_ref_put_range(struct kvm *kvm, kvm_pfn_t pfn, unsigned int nr)
++static int kvm_pvm_vcpu_unset_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
 +{
-+	unsigned int i;
-+
-+	for (i = 0; i < nr; i++)
-+		pvm_pfn_ref_put(kvm, pfn + i);
++	if (irq >= IRQ_LOCAL_MAX)
++		return -EINVAL;
++	clear_bit(irq, vcpu->arch.irqs_pending);
++	if (irq == IRQ_VS_EXT) {
++		pvm_vcpu_refresh_sip(to_pvm(vcpu));
++	}
++	return 0;
 +}
 +
-+static void pvm_rmap_remove(struct kvm *kvm, unsigned long *ptep, gfn_t gfn)
++static bool kvm_pvm_vcpu_has_interrupts(struct kvm_vcpu *vcpu, u64 mask)
 +{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_rmap_entry *e;
-+	struct hlist_node *tmp;
++	return !!(READ_ONCE(vcpu->arch.irqs_pending[0]) & mask);
++}
 +
-+	if (gfn == PVM_INVALID_GFN)
++
++
++bool kvm_pvm_aia_initialized(struct kvm *kvm)
++{
++	return kvm_riscv_aia_initialized(kvm);
++}
++
++int kvm_pvm_aia_rmw_imsic(struct kvm_vcpu *vcpu, unsigned long isel,
++			  unsigned long *val, unsigned long new_val,
++			  unsigned long wr_mask)
++{
++	if (!kvm_riscv_aia_initialized(vcpu->kvm) ||
++	    !vcpu->arch.aia_context.imsic_state)
++		return -ENODEV;
++	return kvm_riscv_vcpu_aia_imsic_rmw(vcpu, isel, val, new_val, wr_mask);
++}
++
++void kvm_pvm_aia_vcpu_init(struct kvm_vcpu *vcpu) { kvm_riscv_vcpu_aia_init(vcpu); }
++
++void kvm_pvm_aia_vcpu_deinit(struct kvm_vcpu *vcpu) { kvm_riscv_vcpu_aia_deinit(vcpu); }
++
++int kvm_pvm_aia_get_csr(struct kvm_vcpu *vcpu, unsigned long reg_num, unsigned long *val)
++{
++#ifndef CONFIG_32BIT
++	if (reg_num == KVM_REG_RISCV_CSR_AIA_REG(sieh) ||
++	    reg_num == KVM_REG_RISCV_CSR_AIA_REG(siph) ||
++	    reg_num == KVM_REG_RISCV_CSR_AIA_REG(iprio1h) ||
++	    reg_num == KVM_REG_RISCV_CSR_AIA_REG(iprio2h))
++		return -EINVAL;
++#endif
++	return kvm_riscv_vcpu_aia_get_csr(vcpu, reg_num, val);
++}
++
++int kvm_pvm_aia_set_csr(struct kvm_vcpu *vcpu, unsigned long reg_num, unsigned long val)
++{
++#ifndef CONFIG_32BIT
++	if (reg_num == KVM_REG_RISCV_CSR_AIA_REG(sieh) ||
++	    reg_num == KVM_REG_RISCV_CSR_AIA_REG(siph) ||
++	    reg_num == KVM_REG_RISCV_CSR_AIA_REG(iprio1h) ||
++	    reg_num == KVM_REG_RISCV_CSR_AIA_REG(iprio2h))
++		return -EINVAL;
++#endif
++	return kvm_riscv_vcpu_aia_set_csr(vcpu, reg_num, val);
++}
++
++/* ---- Memory slots & stats ---- */
++static void kvm_pvm_commit_memory_region(struct kvm *kvm,
++				   struct kvm_memory_slot *old,
++				   const struct kvm_memory_slot *new_slot,
++				   enum kvm_mr_change change)
++{
++	if (change != KVM_MR_CREATE)
++		pvm_flush_shadow(kvm);
++}
++
++static int kvm_pvm_prepare_memory_region(struct kvm *kvm, const struct kvm_memory_slot *old,
++				   struct kvm_memory_slot *new, enum kvm_mr_change change)
++{
++	hva_t hva, reg_end, size;
++	bool writable;
++	int ret = 0;
++
++	if (change != KVM_MR_CREATE && change != KVM_MR_MOVE &&
++	    change != KVM_MR_FLAGS_ONLY)
++		return 0;
++	/* PVM Sv39 guest GPA space is 41 bits (2 TiB). */
++	if (new->base_gfn + new->npages > (1ULL << (41 - PAGE_SHIFT)))
++		return -EFAULT;
++
++	hva = new->userspace_addr;
++	size = new->npages << PAGE_SHIFT;
++	reg_end = hva + size;
++	writable = !(new->flags & KVM_MEM_READONLY);
++
++	mmap_read_lock(current->mm);
++	do {
++		struct vm_area_struct *vma = find_vma_intersection(current->mm, hva, reg_end);
++		hva_t vm_end;
++
++		if (!vma)
++			break;
++		if (writable && !(vma->vm_flags & VM_WRITE)) {
++			ret = -EPERM;
++			break;
++		}
++		vm_end = min(reg_end, vma->vm_end);
++		if ((vma->vm_flags & VM_PFNMAP) &&
++		    (new->flags & KVM_MEM_LOG_DIRTY_PAGES)) {
++			ret = -EINVAL;
++			break;
++		}
++		hva = vm_end;
++	} while (hva < reg_end);
++	mmap_read_unlock(current->mm);
++	return ret;
++}
++
++static void kvm_pvm_free_memslot(struct kvm *kvm, struct kvm_memory_slot *slot) {}
++static void kvm_pvm_memslots_updated(struct kvm *kvm, u64 gen) {}
++/*
++ * Publish mmu_sync_req and wait for running vCPUs to reload satp.
++ * Memslot changes additionally rebuild the shadow in commit_memory_region.
++ */
++static void kvm_pvm_flush_shadow_all(struct kvm *kvm)
++{
++	pvm_flush_shadow(kvm);
++}
++static void kvm_pvm_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
++{
++	pvm_flush_shadow(kvm);
++}
++static void kvm_pvm_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot) {}
++static void kvm_pvm_mmu_enable_log_dirty_pt_masked(struct kvm *kvm, struct kvm_memory_slot *slot,
++					     gfn_t gfn_offset, unsigned long mask)
++{
++	pvm_shadow_wp_range(kvm, slot, gfn_offset, mask);
++}
++
++static int kvm_pvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
++{
++	pvm_request_tlb_sync(kvm);
++	return 0;
++}
++
++static bool kvm_pvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
++{
++	return pvm_age_gfn(kvm, range);
++}
++static bool kvm_pvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
++{
++	return atomic_read(&to_kvm_pvm(kvm)->shadow_young) != 0;
++}
++static bool kvm_pvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
++{
++	return pvm_unmap_gfn_range(kvm, range);
++}
++static int kvm_pvm_cpu_has_pending_timer(struct kvm_vcpu *vcpu)
++{
++	struct vcpu_pvm *v = to_pvm(vcpu);
++
++	if (READ_ONCE(v->mp_state) != KVM_MP_STATE_RUNNABLE)
++		return 0;
++	return READ_ONCE(v->timer_pending) != 0;
++}
++static vm_fault_t kvm_pvm_vcpu_fault(struct kvm_vcpu *vcpu, struct vm_fault *vmf)
++{
++	return VM_FAULT_SIGBUS;
++}
++
++int kvm_pvm_io_bus_read(struct kvm_vcpu *vcpu, gpa_t addr, int len, void *val)
++{
++	return kvm_io_bus_read(vcpu, KVM_MMIO_BUS, addr, len, val);
++}
++
++void kvm_pvm_vcpu_block(struct kvm_vcpu *vcpu)
++{
++	WRITE_ONCE(vcpu->cpu, raw_smp_processor_id());
++	/*
++	 * Never block with kvm->srcu held: KVM_IOEVENTFD / memslot updates
++	 * call synchronize_srcu_expedited(&kvm->srcu) from other threads.
++	 */
++	kvm_vcpu_srcu_read_unlock(vcpu);
++	kvm_vcpu_block(vcpu);
++	WRITE_ONCE(vcpu->cpu, -1);
++	kvm_vcpu_srcu_read_lock(vcpu);
++}
++
++int kvm_pvm_io_bus_write(struct kvm_vcpu *vcpu, gpa_t addr, int len, const void *val)
++{
++	return kvm_io_bus_write(vcpu, KVM_MMIO_BUS, addr, len, val);
++}
++
++static long kvm_pvm_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
++{
++	struct kvm_vcpu *vcpu = filp->private_data;
++
++	if (ioctl == KVM_INTERRUPT) {
++		struct kvm_interrupt irq;
++
++		if (copy_from_user(&irq, (void __user *)arg, sizeof(irq)))
++			return -EFAULT;
++		if (irq.irq == KVM_INTERRUPT_SET)
++			return kvm_pvm_vcpu_set_interrupt(vcpu, IRQ_VS_EXT);
++		return kvm_pvm_vcpu_unset_interrupt(vcpu, IRQ_VS_EXT);
++	}
++	return -ENOIOCTLCMD;
++}
++
++static int kvm_pvm_vm_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
++{
++	return -EINVAL;
++}
++
++const struct kvm_riscv_ops kvm_riscv_pvm_ops = {
++	.name = "pvm",
++	.check_extension = kvm_pvm_check_extension,
++	.dev_ioctl = kvm_pvm_dev_ioctl,
++	.vm_ioctl = kvm_pvm_vm_ioctl,
++	.vm_enable_cap = kvm_pvm_vm_enable_cap,
++	.init_vm = kvm_pvm_init_vm,
++	.destroy_vm = kvm_pvm_destroy_vm,
++	.vcpu_precreate = kvm_pvm_vcpu_precreate,
++	.vcpu_create = kvm_pvm_vcpu_create,
++	.vcpu_postcreate = kvm_pvm_vcpu_postcreate,
++	.vcpu_destroy = kvm_pvm_vcpu_destroy,
++	.vcpu_load = kvm_pvm_vcpu_load,
++	.vcpu_put = kvm_pvm_vcpu_put,
++	.vcpu_runnable = kvm_pvm_vcpu_runnable,
++	.vcpu_in_kernel = kvm_pvm_vcpu_in_kernel,
++	.vcpu_run = kvm_pvm_vcpu_run,
++	.vcpu_ioctl = kvm_pvm_vcpu_ioctl,
++	.vcpu_unlocked_ioctl = kvm_pvm_vcpu_unlocked_ioctl,
++	.vcpu_fault = kvm_pvm_vcpu_fault,
++	.vcpu_get_regs = kvm_pvm_vcpu_get_regs,
++	.vcpu_set_regs = kvm_pvm_vcpu_set_regs,
++	.vcpu_get_sregs = kvm_pvm_vcpu_get_sregs,
++	.vcpu_set_sregs = kvm_pvm_vcpu_set_sregs,
++	.vcpu_get_fpu = kvm_pvm_vcpu_get_fpu,
++	.vcpu_set_fpu = kvm_pvm_vcpu_set_fpu,
++	.vcpu_get_mpstate = kvm_pvm_vcpu_get_mpstate,
++	.vcpu_set_mpstate = kvm_pvm_vcpu_set_mpstate,
++	.vcpu_set_guest_debug = kvm_pvm_vcpu_set_guest_debug,
++	.vcpu_translate = kvm_pvm_vcpu_translate,
++	.vcpu_set_interrupt = kvm_pvm_vcpu_set_interrupt,
++	.vcpu_unset_interrupt = kvm_pvm_vcpu_unset_interrupt,
++	.vcpu_has_interrupts = kvm_pvm_vcpu_has_interrupts,
++	.cpu_has_pending_timer = kvm_pvm_cpu_has_pending_timer,
++	.prepare_memory_region = kvm_pvm_prepare_memory_region,
++	.commit_memory_region = kvm_pvm_commit_memory_region,
++	.free_memslot = kvm_pvm_free_memslot,
++	.memslots_updated = kvm_pvm_memslots_updated,
++	.flush_shadow_all = kvm_pvm_flush_shadow_all,
++	.flush_shadow_memslot = kvm_pvm_flush_shadow_memslot,
++	.sync_dirty_log = kvm_pvm_sync_dirty_log,
++	.mmu_enable_log_dirty_pt_masked = kvm_pvm_mmu_enable_log_dirty_pt_masked,
++	.flush_remote_tlbs_range = kvm_pvm_flush_remote_tlbs_range,
++	.unmap_gfn_range = kvm_pvm_unmap_gfn_range,
++	.age_gfn = kvm_pvm_age_gfn,
++	.test_age_gfn = kvm_pvm_test_age_gfn,
++};
+diff --git a/arch/riscv/kvm/pvm/pvm.c b/arch/riscv/kvm/pvm/pvm.c
+new file mode 100644
+index 0000000000..7a174bbbb6
+--- /dev/null
++++ b/arch/riscv/kvm/pvm/pvm.c
+@@ -0,0 +1,2140 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KVM: RISC-V/PVM: vCPU execution engine (no H-extension).
++ */
++#include <linux/module.h>
++#include <linux/kvm_host.h>
++#include <asm/delay.h>
++#include <asm/kvm_aia.h>
++#include <linux/sched/signal.h>
++#include <linux/hrtimer.h>
++#include <linux/timekeeping.h>
++#include <linux/uaccess.h>
++#include <linux/percpu.h>
++#include <asm/sbi.h>
++#include <asm/kvm_vcpu_timer.h>
++#include <asm/kvm_riscv_ops.h>
++#include "pvm.h"
++
++DEFINE_PER_CPU(struct vcpu_pvm *, pvm_active_vcpu);
++
++static bool pvm_isa_ext_capable(unsigned long idx);
++static int pvm_set_isa_ext_single(struct vcpu_pvm *v, unsigned long idx, unsigned long val);
++
++/* Caller must hold v->sip_lock */
++static void __pvm_vcpu_refresh_sip(struct vcpu_pvm *v)
++{
++	unsigned long sip = v->sw_ssip;
++
++	if (v->timer_pending)
++		sip |= (1UL << 5);
++	if (test_bit(IRQ_VS_EXT, v->vcpu.arch.irqs_pending))
++		sip |= (1UL << 9);
++	v->v_sip = sip;
++}
++
++void pvm_vcpu_refresh_sip(struct vcpu_pvm *v)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&v->sip_lock, flags);
++	__pvm_vcpu_refresh_sip(v);
++	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
++}
++
++static void pvm_vcpu_set_timer_pending(struct vcpu_pvm *v, bool pending)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&v->sip_lock, flags);
++	v->timer_pending = pending;
++	__pvm_vcpu_refresh_sip(v);
++	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
++}
++
++static void pvm_vcpu_set_sw_ssip(struct vcpu_pvm *v, unsigned long val)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&v->sip_lock, flags);
++	v->sw_ssip = val & 0x2UL;
++	__pvm_vcpu_refresh_sip(v);
++	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
++}
++
++static inline unsigned long tf_get(struct pvm_trap_frame *tf, int idx)
++{
++	if (idx == 0)
++		return 0;
++	if (idx == 2)
++		return tf->sp;
++	return ((unsigned long *)tf)[idx == 1 ? 0 : idx - 2];
++}
++
++static inline void tf_set(struct pvm_trap_frame *tf, int idx, unsigned long val)
++{
++	if (idx == 0)
 +		return;
-+	raw_spin_lock(&kpvm->rmap_lock);
-+	hash_for_each_possible_safe(kpvm->rmap_hash, e, tmp, node, gfn) {
-+		if (e->ptep == ptep && e->gfn == gfn) {
-+			hash_del(&e->node);
-+			kfree(e);
++	if (idx == 2) {
++		tf->sp = val;
++		return;
++	}
++	((unsigned long *)tf)[idx == 1 ? 0 : idx - 2] = val;
++}
++
++void pvm_tf_to_regs(struct vcpu_pvm *v)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	struct user_regs_struct *r = &v->regs;
++
++	r->pc = tf->sepc;
++	r->ra = tf->ra; r->sp = tf->sp; r->gp = tf->gp; r->tp = tf->tp;
++	r->t0 = tf->t0; r->t1 = tf->t1; r->t2 = tf->t2;
++	r->s0 = tf->s0; r->s1 = tf->s1;
++	r->a0 = tf->a0; r->a1 = tf->a1; r->a2 = tf->a2; r->a3 = tf->a3;
++	r->a4 = tf->a4; r->a5 = tf->a5; r->a6 = tf->a6; r->a7 = tf->a7;
++	r->s2 = tf->s2; r->s3 = tf->s3; r->s4 = tf->s4; r->s5 = tf->s5;
++	r->s6 = tf->s6; r->s7 = tf->s7; r->s8 = tf->s8; r->s9 = tf->s9;
++	r->s10 = tf->s10; r->s11 = tf->s11;
++	r->t3 = tf->t3; r->t4 = tf->t4; r->t5 = tf->t5; r->t6 = tf->t6;
++}
++
++static void pvm_regs_to_tf(struct vcpu_pvm *v)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	struct user_regs_struct *r = &v->regs;
++
++	tf->sepc = r->pc;
++	tf->ra = r->ra; tf->sp = r->sp; tf->gp = r->gp; tf->tp = r->tp;
++	tf->t0 = r->t0; tf->t1 = r->t1; tf->t2 = r->t2;
++	tf->s0 = r->s0; tf->s1 = r->s1;
++	tf->a0 = r->a0; tf->a1 = r->a1; tf->a2 = r->a2; tf->a3 = r->a3;
++	tf->a4 = r->a4; tf->a5 = r->a5; tf->a6 = r->a6; tf->a7 = r->a7;
++	tf->s2 = r->s2; tf->s3 = r->s3; tf->s4 = r->s4; tf->s5 = r->s5;
++	tf->s6 = r->s6; tf->s7 = r->s7; tf->s8 = r->s8; tf->s9 = r->s9;
++	tf->s10 = r->s10; tf->s11 = r->s11;
++	tf->t3 = r->t3; tf->t4 = r->t4; tf->t5 = r->t5; tf->t6 = r->t6;
++	/* Enter U-mode (SPP=0); SPIE=1 so sret enables physical IRQs in U-mode */
++	tf->sstatus = (tf->sstatus & ~(SR_SPP | SR_SIE | SR_FS)) |
++		      SR_SPIE | (v->v_sstatus & SR_FS);
++}
++
++static inline void pvm_sync_host_sie(struct vcpu_pvm *v)
++{
++	/*
++	 * Always keep host timer (STIE) and external (SEIE) interrupts enabled in
++	 * U-mode so the host scheduler and PVM hrtimer can preempt the vCPU.
++	 * Guest interrupt masking is enforced in software by pvm_maybe_inject_irq().
++	 */
++	csr_write(CSR_IE, v->hctx.host_sie | (1UL << 5) | (1UL << 9));
++}
++
++/* ---------------- Virtual timer via host hrtimer ---------------- */
++static enum hrtimer_restart pvm_timer_fn(struct hrtimer *t)
++{
++	struct vcpu_pvm *v = container_of(t, struct vcpu_pvm, timer);
++
++	v->timer_armed = false;
++	pvm_vcpu_set_timer_pending(v, true);
++	kvm_vcpu_kick(&v->vcpu);
++	return HRTIMER_NORESTART;
++}
++
++static void pvm_program_timer(struct vcpu_pvm *v, u64 stime)
++{
++	u64 now, delta_ticks, freq = v->timer_freq ? v->timer_freq : riscv_timebase;
++	u64 ns;
++
++	if (freq < 1000)
++		freq = riscv_timebase ? riscv_timebase : 10000000ULL;
++	hrtimer_cancel(&v->timer);
++	v->v_stimecmp = stime;
++	v->timer_armed = false;
++	/* stimecmp == -1ULL (or wrapped far-future value) disables the timer. */
++	if (stime == -1ULL) {
++		pvm_vcpu_set_timer_pending(v, false);
++		return;
++	}
++	__asm__ volatile("rdtime %0" : "=r"(now));
++	if (stime <= now) {
++		pvm_vcpu_set_timer_pending(v, true);
++		return;
++	}
++	pvm_vcpu_set_timer_pending(v, false);
++	delta_ticks = stime - now;
++	ns = mul_u64_u64_div_u64(delta_ticks, NSEC_PER_SEC, freq);
++	if (!ns)
++		ns = 1;
++	if (ns > KTIME_MAX)
++		ns = KTIME_MAX;
++	v->timer_armed = true;
++	hrtimer_start(&v->timer, ns_to_ktime(ns), HRTIMER_MODE_REL);
++}
++
++/* ---------------- Virtual trap & IRQ injection ---------------- */
++static void pvm_deliver_trap(struct vcpu_pvm *v, unsigned long cause, unsigned long tval)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	unsigned long spp = (v->mode == PVM_MODE_SUPERVISOR) ? SR_SPP : 0;
++	unsigned long sie = v->v_sstatus & SR_SIE;
++	unsigned long fs = v->v_sstatus & SR_FS;
++
++	v->v_sepc = tf->sepc;
++	v->v_scause = cause;
++	v->v_stval = tval;
++	v->v_sstatus = (v->v_sstatus & ~(SR_SPP | SR_SIE | SR_SPIE | SR_FS)) |
++		       spp | (sie ? SR_SPIE : 0) | fs;
++
++	if (v->mode == PVM_MODE_USER) {
++		v->mode = PVM_MODE_SUPERVISOR;
++		if (v->kernel_dirty || v->sup_synced_satp != v->v_satp)
++			v->kernel_dirty = true;
++	}
++	tf->sepc = ((v->v_stvec & 3UL) == 1 && (cause & (1UL << 63))) ?
++		   ((v->v_stvec & ~3UL) + 4 * (cause & 0xff)) : (v->v_stvec & ~3UL);
++	tf->sstatus = (tf->sstatus & ~(SR_SPP | SR_SIE)) | SR_SPIE;
++}
++
++static int pvm_maybe_inject_irq(struct vcpu_pvm *v)
++{
++	unsigned long pending = v->v_sip & v->v_sie;
++	int bit = -1;
++
++	if (!pending)
++		return 0;
++	if (v->mode == PVM_MODE_SUPERVISOR && !(v->v_sstatus & SR_SIE))
++		return 0;
++
++	if (pending & (1UL << 9))
++		bit = 9;
++	else if (pending & (1UL << 1))
++		bit = 1;
++	else if (pending & (1UL << 5))
++		bit = 5;
++	if (bit < 0)
++		return 0;
++
++	pvm_vcpu_refresh_sip(v);
++	pvm_deliver_trap(v, (1UL << 63) | (unsigned long)bit, 0);
++	return 1;
++}
++
++/* ---------------- Virtual CSRs & privileged instructions ---------------- */
++static unsigned long pvm_vcsr_read(struct vcpu_pvm *v, int csr, int *ok)
++{
++	unsigned long val = 0;
++
++	*ok = 1;
++	switch (csr) {
++	case 0x100:
++		val = (v->v_sstatus & ~SR_SD) |
++		      (((v->v_sstatus & SR_FS) == SR_FS) ? SR_SD : 0);
++		break;
++	case 0x104:
++		val = v->v_sie;
++		break;
++	case 0x105:
++		val = v->v_stvec;
++		break;
++	case 0x106:
++		val = v->v_scounteren;
++		break;
++	case 0x10a:
++		val = v->v_senvcfg;
++		break;
++	case 0x140:
++		val = v->v_sscratch;
++		break;
++	case 0x141:
++		val = v->v_sepc;
++		break;
++	case 0x142:
++		val = v->v_scause;
++		break;
++	case 0x143:
++		val = v->v_stval;
++		break;
++	case 0x144:
++		pvm_vcpu_refresh_sip(v);
++		val = v->v_sip;
++		break;
++	case 0x14d:
++		if (!test_bit(KVM_RISCV_ISA_EXT_SSTC, v->isa_ext))
++			*ok = 0;
++		else
++			val = v->v_stimecmp;
++		break;
++	case 0x180:
++		val = v->v_satp;
++		break;
++	case 0xc00:
++		if (!test_bit(KVM_RISCV_ISA_EXT_ZICNTR, v->isa_ext))
++			*ok = 0;
++		else
++			__asm__ volatile("rdcycle %0" : "=r"(val));
++		break;
++	case 0xc01:
++		if (!test_bit(KVM_RISCV_ISA_EXT_ZICNTR, v->isa_ext))
++			*ok = 0;
++		else
++			__asm__ volatile("rdtime %0" : "=r"(val));
++		break;
++	case 0xc02:
++		if (!test_bit(KVM_RISCV_ISA_EXT_ZICNTR, v->isa_ext))
++			*ok = 0;
++		else
++			__asm__ volatile("rdinstret %0" : "=r"(val));
++		break;
++	case 0xf11:
++	case 0xf12:
++	case 0xf13:
++	case 0xf14:
++		val = 0;
++		break;
++	default:
++		*ok = 0;
++		break;
++	}
++	return val;
++}
++
++static void pvm_vcsr_write(struct vcpu_pvm *v, int csr, unsigned long val, int *ok)
++{
++	*ok = 1;
++	switch (csr) {
++	case 0x100:
++		val &= SR_SIE | SR_SPIE | SR_SPP | SR_FS | SR_XS | SR_SUM | (1UL << 19);
++		if ((v->v_sstatus & SR_SUM) && !(val & SR_SUM) && v->sup_root_pa) {
++			/* SMAP: drop user-half mappings from the supervisor shadow root. */
++			pvm_shadow_clear_guest_range(v, v->sup_root_pa, 256);
++			v->hctx.loaded_satp = 0;
++		}
++		v->v_sstatus = (v->v_sstatus & SR_UXL) | val;
++		break;
++	case 0x104:
++		v->v_sie = val & 0x222;
++		break;
++	case 0x105:
++		v->v_stvec = val & ~2UL;
++		break;
++	case 0x106:
++		v->v_scounteren = val;
++		break;
++	case 0x10a:
++		v->v_senvcfg = val;
++		break;
++	case 0x140:
++		v->v_sscratch = val;
++		break;
++	case 0x141:
++		v->v_sepc = val & ~1UL;
++		break;
++	case 0x142:
++		v->v_scause = val & ((1UL << 63) | 0xffUL);
++		break;
++	case 0x143:
++		v->v_stval = val;
++		break;
++	case 0x144:
++		pvm_vcpu_set_sw_ssip(v, val);
++		break;
++	case 0x14d:
++		if (!test_bit(KVM_RISCV_ISA_EXT_SSTC, v->isa_ext))
++			*ok = 0;
++		else
++			pvm_program_timer(v, val);
++		break;
++	case 0x180: {
++		unsigned long mode = val >> 60;
++
++		if (mode != 0 && mode != 8) {
++			/* Unsupported satp mode is WARL: keep the current value */
++			break;
++		}
++		val &= SATP_SV39 | (0xffffUL << 44) | ((1UL << 44) - 1);
++		if ((v->v_satp ^ val) & (SATP_SV39 | ((1UL << 44) - 1))) {
++			v->kernel_dirty = true;
++			v->user_dirty = true;
++		}
++		v->v_satp = val;
++		break;
++	}
++	default:
++		*ok = 0;
++		break;
++	}
++}
++
++static bool pvm_emulate_priv_insn(struct vcpu_pvm *v, u32 insn)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	u32 funct3;
++	int rd, rs1;
++
++	if ((insn & 0x7f) != 0x73)
++		return false;
++	funct3 = (insn >> 12) & 7;
++	if (funct3 == 4)
++		return false;
++	if (v->mode == PVM_MODE_USER) {
++		u32 csr = (insn >> 20) & 0xfff;
++		u32 priv = (csr >> 8) & 0x3;
++
++		if (funct3 == 0) {
++			/*
++			 * Only plain U-mode ecall (0x00000073) is allowed from PVM user mode;
++			 * sret / wfi / sfence.vma are virtual illegal instructions here.
++			 */
++			if (insn != 0x00000073)
++				return false;
++		} else if (priv != 0) {
++			/* S-mode or higher CSR access from guest user mode -> virtual #ILL */
++			return false;
++		} else if (csr >= 0xc00 && csr <= 0xc02) {
++			u32 bit = 1U << (csr - 0xc00);
++
++			if (!test_bit(KVM_RISCV_ISA_EXT_ZICNTR, v->isa_ext) ||
++			    !(v->v_scounteren & bit))
++				return false;
++		}
++	}
++	rd = (insn >> 7) & 0x1f;
++	rs1 = (insn >> 15) & 0x1f;
++
++	if (funct3 == 0) {
++		if (insn == 0x10200073) { /* sret */
++			unsigned long old = v->v_sstatus;
++			bool to_user = !(old & SR_SPP);
++			unsigned long new_sie = (old & SR_SPIE) ? SR_SIE : 0;
++
++			v->v_sstatus = (old & ~(SR_SPP | SR_SIE | SR_SPIE)) | SR_SPIE | new_sie;
++			tf->sepc = v->v_sepc;
++			if (to_user) {
++				v->mode = PVM_MODE_USER;
++				if (v->user_dirty) {
++					v->exit_to_host = true;
++					v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++				}
++			}
++			tf->sstatus = (tf->sstatus & ~(SR_SPP | SR_SIE)) | SR_SPIE | new_sie;
++			tf->sstatus &= ~SR_SIE;
++			return true;
++		}
++		if (insn == 0x10500073) { /* wfi */
++			tf->sepc += 4;
++			if (!(v->v_sip & v->v_sie)) {
++				pvm_tf_to_regs(v);
++				v->guest_idle = true;
++				v->exit_to_host = true;
++				v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++			}
++			return true;
++		}
++		if ((insn >> 25) == 0x09) { /* sfence.vma */
++			tf->sepc += 4;
++			v->user_dirty = true;
++			v->kernel_dirty = true;
++			v->exit_to_host = true;
++			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++			return true;
++		}
++		return false;
++	}
++
++	{
++		int csr = (insn >> 20) & 0xfff, ok = 0;
++		unsigned long old, src, new_val;
++		bool write = true;
++
++		src = (funct3 & 4) ? (unsigned long)rs1 : tf_get(tf, rs1);
++		old = pvm_vcsr_read(v, csr, &ok);
++		if (!ok)
++			return false;
++		switch (funct3 & 3) {
++		case 1:
++			new_val = src;
++			break;
++		case 2:
++			new_val = old | src;
++			if (rs1 == 0)
++				write = false;
++			break;
++		default:
++			new_val = old & ~src;
++			if (rs1 == 0)
++				write = false;
++			break;
++		}
++		if (write) {
++			pvm_vcsr_write(v, csr, new_val, &ok);
++			if (!ok)
++				return false;
++			if (csr == 0x180) {
++				v->user_dirty = true;
++				v->kernel_dirty = true;
++				v->exit_to_host = true;
++				v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++			}
++		}
++		tf_set(tf, rd, old);
++		tf->sepc += 4;
++		return true;
++	}
++}
++
++/* ---------------- Guest SBI virtualization ---------------- */
++static void pvm_handle_sbi(struct vcpu_pvm *v)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	unsigned long eid = tf->a7, fid = tf->a6;
++	long err = 0, val = 0;
++
++	tf->sepc += 4;
++	switch (eid) {
++	case 0x00:
++		pvm_program_timer(v, tf->a0);
++		break;
++	case 0x54494D45: /* TIME */
++		if (fid != 0) {
++			err = -2;
++			break;
++		}
++		pvm_program_timer(v, tf->a0);
++		break;
++	case 0x03: /* legacy clear_ipi */
++		pvm_vcpu_set_sw_ssip(v, 0);
++		break;
++	/* Legacy console_putchar: forward to VMM debug exit, never raw UART. */
++	case 0x01:
++	case 0x02: /* legacy console_getchar: never steal host M-mode UART RX */
++		err = -2;
++		break;
++	case 0x04:
++		/* Legacy v0.1 send_ipi takes a guest pointer; only v0.2+ sPI is supported. */
++		err = -2;
++		break;
++	case 0x735049: { /* SBI sPI: set virtual SSIP on all harts in mask */
++		unsigned long mask = tf->a0, base = tf->a1;
++		struct kvm_vcpu *tvcpu;
++		unsigned long idx;
++
++		if (fid != 0) {
++			err = -2;
++			break;
++		}
++		if (base != -1UL && base > -BITS_PER_LONG) {
++			err = -3; /* SBI_ERR_INVALID_PARAM */
++			break;
++		}
++		kvm_for_each_vcpu(idx, tvcpu, v->vcpu.kvm) {
++			struct vcpu_pvm *tv = to_pvm(tvcpu);
++			unsigned long hid = tv->hart_id;
++
++			if (base != -1UL &&
++			    (hid < base || hid >= base + BITS_PER_LONG || !(mask & BIT(hid - base))))
++				continue;
++			pvm_vcpu_set_sw_ssip(tv, 0x2UL);
++			if (tv != v)
++				kvm_vcpu_kick(tvcpu);
++		}
++		break;
++	}
++	/* SBI RFENCE: local + synchronous remote shootdown */
++	case 0x05:
++	case 0x06:
++	case 0x52464E43: {
++		unsigned long mask = tf->a0, base = (eid == 0x52464E43) ? tf->a1 : 0;
++		unsigned long fid = (eid == 0x52464E43) ? tf->a6 : (eid == 0x05 ? 0 : 2);
++		bool need_fenci = (fid == 0);
++		struct kvm_vcpu *tvcpu;
++		unsigned long idx;
++
++		if (eid == 0x52464E43 && fid > 6) {
++			tf->a0 = -2;
++			tf->a1 = 0;
++			return;
++		}
++		v->user_dirty = true;
++		v->kernel_dirty = true;
++		bitmap_zero(v->rfence_wait_map, KVM_MAX_VCPUS);
++		kvm_for_each_vcpu(idx, tvcpu, v->vcpu.kvm) {
++			struct vcpu_pvm *tv = to_pvm(tvcpu);
++			unsigned long hid = tv->hart_id;
++			int seq;
++
++			if (tv == v)
++				continue;
++			if (base != -1UL &&
++			    (hid < base || hid >= base + BITS_PER_LONG ||
++			     !(mask & BIT(hid - base))))
++				continue;
++			if (!READ_ONCE(tvcpu->arch.ran_atleast_once)) {
++				/* Never ran: no live U-mode TLB entries or shadow mappings. */
++				tv->kernel_dirty = true;
++				tv->user_dirty = true;
++				continue;
++			}
++			if (need_fenci)
++				WRITE_ONCE(tv->fence_i_req, true);
++			WRITE_ONCE(tv->tlb_flush_req, true);
++			smp_wmb(); /* Pair with smp_rmb() in pvm_service_tlb_flush(). */
++			seq = atomic_inc_return(&tv->tlb_flush_seq);
++			smp_mb(); /* Order request publication before observing state. */
++			/*
++			 * Targets outside KVM_RUN flush their TLB on exit and
++			 * service tlb_flush_req before their next U-mode entry.
++			 */
++			if (!READ_ONCE(tvcpu->wants_to_run))
++				continue;
++			v->rfence_wait_seq[idx] = seq;
++			__set_bit(idx, v->rfence_wait_map);
++			kvm_vcpu_kick(tvcpu);
++		}
++		tf->a0 = 0;
++		tf->a1 = 0;
++		/*
++		 * Wait for acknowledgments in process context (IRQs enabled).
++		 * rfence_wait_map is preserved across -EINTR so the shootdown
++		 * always completes before the guest resumes.
++		 */
++		v->rfence_pending = !bitmap_empty(v->rfence_wait_map, KVM_MAX_VCPUS);
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++		return;
++	}
++	case 0x48534D: { /* SBI HSM: hart_start / hart_stop / hart_get_status */
++		struct kvm_vcpu *tvcpu, *target = NULL;
++		unsigned long idx, hid = tf->a0;
++
++		kvm_for_each_vcpu(idx, tvcpu, v->vcpu.kvm) {
++			if (to_pvm(tvcpu)->hart_id == hid) {
++				target = tvcpu;
++				break;
++			}
++		}
++		if (fid == 0) { /* hart_start */
++			struct vcpu_pvm *tv;
++			unsigned long saddr = tf->a1, priv = tf->a2;
++
++			if (!target || target == &v->vcpu) {
++				err = -3; /* SBI_ERR_INVALID_PARAM */
++				break;
++			}
++			tv = to_pvm(target);
++			{
++				unsigned long sl_flags;
++
++				raw_spin_lock_irqsave(&tv->sip_lock, sl_flags);
++				if (tv->mp_state == KVM_MP_STATE_RUNNABLE || tv->hsm_starting) {
++					raw_spin_unlock_irqrestore(&tv->sip_lock, sl_flags);
++					err = -6; /* SBI_ERR_ALREADY_AVAILABLE */
++					break;
++				}
++				tv->hsm_starting = true;
++				raw_spin_unlock_irqrestore(&tv->sip_lock, sl_flags);
++			}
++			if (kvm_is_error_hva(gfn_to_hva(v->vcpu.kvm, saddr >> PAGE_SHIFT))) {
++				unsigned long sl_flags;
++
++				raw_spin_lock_irqsave(&tv->sip_lock, sl_flags);
++				tv->hsm_starting = false;
++				raw_spin_unlock_irqrestore(&tv->sip_lock, sl_flags);
++				err = -4; /* SBI_ERR_INVALID_ADDRESS */
++				break;
++			}
++			/*
++			 * Target is stopped (not in trap context), so cancelling its
++			 * hrtimer cannot deadlock with sip_lock in trap handlers.
++			 */
++			hrtimer_cancel(&tv->timer);
++			{
++				unsigned long sl_flags;
++
++				raw_spin_lock_irqsave(&tv->sip_lock, sl_flags);
++				tv->guest_idle = false;
++				tv->mmio_pending = false;
++				tv->need_gup = false;
++				tv->rfence_pending = false;
++				memset(&tv->regs, 0, sizeof(tv->regs));
++				memset(&tv->fpu, 0, sizeof(tv->fpu));
++				kvm_riscv_vcpu_aia_reset(target);
++				tv->regs.pc = saddr;
++				tv->regs.a0 = hid;
++				tv->regs.a1 = priv;
++				tv->v_satp = 0;
++				tv->v_sie = 0;
++				tv->v_sstatus = SR_SPP;
++				tv->sw_ssip = 0;
++				tv->timer_pending = false;
++				tv->timer_armed = false;
++				tv->mode = PVM_MODE_SUPERVISOR;
++				tv->bare_dropped = false;
++				tv->kernel_dirty = true;
++				tv->user_dirty = true;
++				__pvm_vcpu_refresh_sip(tv); /* sip_lock already held */
++				smp_store_release(&tv->mp_state, KVM_MP_STATE_RUNNABLE);
++				tv->hsm_starting = false;
++				raw_spin_unlock_irqrestore(&tv->sip_lock, sl_flags);
++			}
++			kvm_vcpu_kick(target);
++		} else if (fid == 1) { /* hart_stop */
++			/*
++			 * Publish UNINITIALIZED only after pvm_vcpu_run has saved all
++			 * registers to v->regs, so a concurrent hart_start cannot have
++			 * its new PC/args overwritten by the trap-frame writeback.
++			 */
++			tf->a0 = 0;
++			tf->a1 = 0;
++			v->hsm_stop_req = true;
++			v->exit_to_host = true;
++			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++			return;
++		} else if (fid == 2) { /* hart_get_status */
++			if (!target)
++				err = -3;
++			else
++				val = (READ_ONCE(to_pvm(target)->mp_state) ==
++				       KVM_MP_STATE_RUNNABLE) ? 0 : 1;
++		} else {
++			err = -2;
++		}
++		break;
++	}
++	case 0x08: /* legacy shutdown */
++		pvm_tf_to_regs(v);
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_SYSTEM_EVENT;
++		v->vcpu.run->system_event.type = KVM_SYSTEM_EVENT_SHUTDOWN;
++		v->vcpu.run->system_event.ndata = 0;
++		memset(v->vcpu.run->system_event.data, 0,
++		       sizeof(v->vcpu.run->system_event.data));
++		return;
++	case 0x53525354: /* SRST */
++		if (fid != 0) {
++			err = -2;
++			break;
++		}
++		pvm_tf_to_regs(v);
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_SYSTEM_EVENT;
++		v->vcpu.run->system_event.type = (tf->a0 == 0) ?
++			KVM_SYSTEM_EVENT_SHUTDOWN : KVM_SYSTEM_EVENT_RESET;
++		v->vcpu.run->system_event.ndata = 0;
++		memset(v->vcpu.run->system_event.data, 0,
++		       sizeof(v->vcpu.run->system_event.data));
++		return;
++	case 0x10: /* BASE */
++		if (fid == 0)
++			val = 2; /* SBI spec version 0.2: (0 << 24) | 2 */
++		else if (fid == 1)
++			val = 1;
++		else if (fid == 2)
++			val = 1;
++		else if (fid == 3)
++			val = (tf->a0 == 0x10 || tf->a0 == 0x54494D45 ||
++			       tf->a0 == 0x735049 || tf->a0 == 0x52464E43 ||
++			       tf->a0 == 0x53525354 || tf->a0 == 0x48534D);
++		break;
++	default:
++		err = -2;
++		break;
++	}
++	tf->a0 = (unsigned long)err;
++	tf->a1 = (unsigned long)val;
++}
++
++/* ---------------- MMIO decode & KVM_EXIT_MMIO ---------------- */
++static int pvm_exit_mmio(struct vcpu_pvm *v, unsigned long gpa, bool is_write)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	unsigned long insn_pa, insn_hva;
++	u32 insn = 0;
++	u16 h0;
++	int len = 0, reg = -1, insn_len = 4;
++	bool sign_ext = false;
++	u64 data = 0;
++
++	insn_pa = pvm_guest_walk(v, tf->sepc, NULL, NULL);
++	if (insn_pa == PVM_INVALID_GPA)
++		return -EFAULT;
++	if (pvm_gpa_to_hva(v, insn_pa, &insn_hva, false))
++		return -EFAULT;
++
++	h0 = *(u16 *)insn_hva;
++	if ((h0 & 3) != 3) {
++		insn = h0;
++		insn_len = 2;
++		/* Compressed loads/stores (register set x8..x15) */
++		switch (h0 & 0xe003) {
++		case 0x4000:
++			len = 4;
++			reg = 8 + ((h0 >> 2) & 7);
++			sign_ext = true;
++			break;
++			/* c.lw rd'[4:2] */
++		case 0x6000:
++			len = 8;
++			reg = 8 + ((h0 >> 2) & 7);
++			break;
++			/* c.ld rd'[4:2] */
++		case 0xc000:
++			len = 4;
++			reg = 8 + ((h0 >> 2) & 7);
++			is_write = true;
++			break;
++			/* c.sw rs2'[4:2] */
++		case 0xe000:
++			len = 8;
++			reg = 8 + ((h0 >> 2) & 7);
++			is_write = true;
++			break;
++			/* c.sd rs2'[4:2] */
++		case 0x4002:
++			len = 4;
++			reg = (h0 >> 7) & 0x1f;
++			if (!reg)
++				return -EOPNOTSUPP;
++			sign_ext = true;
++			break;
++			/* c.lwsp */
++		case 0x6002:
++			len = 8;
++			reg = (h0 >> 7) & 0x1f;
++			if (!reg)
++				return -EOPNOTSUPP;
++			break;
++			/* c.ldsp */
++		case 0xc002:
++			len = 4;
++			reg = (h0 >> 2) & 0x1f;
++			is_write = true;
++			break;
++			/* c.swsp */
++		case 0xe002:
++			len = 8;
++			reg = (h0 >> 2) & 0x1f;
++			is_write = true;
++			break;
++			/* c.sdsp */
++		default:
++			return -EOPNOTSUPP;
++		}
++	} else {
++		unsigned long hva_hi;
++		u16 h1;
++
++		if (pvm_gpa_to_hva(v, insn_pa + 2, &hva_hi, false))
++			return -EFAULT;
++		h1 = *(u16 *)hva_hi;
++		insn = (u32)h0 | ((u32)h1 << 16);
++		if ((insn & 0x7f) == 0x03) { /* LOAD */
++			reg = (insn >> 7) & 0x1f;
++			switch ((insn >> 12) & 7) {
++			case 0:
++				len = 1;
++				sign_ext = true;
++				break;
++			case 1:
++				len = 2;
++				sign_ext = true;
++				break;
++			case 2:
++				len = 4;
++				sign_ext = true;
++				break;
++			case 3:
++				len = 8;
++				break;
++			case 4:
++				len = 1;
++				break;
++			case 5:
++				len = 2;
++				break;
++			case 6:
++				len = 4;
++				break;
++			default:
++				return -EOPNOTSUPP;
++			}
++		} else if ((insn & 0x7f) == 0x23) { /* STORE */
++			is_write = true;
++			reg = (insn >> 20) & 0x1f;
++			switch ((insn >> 12) & 7) {
++			case 0:
++				len = 1;
++				break;
++			case 1:
++				len = 2;
++				break;
++			case 2:
++				len = 4;
++				break;
++			case 3:
++				len = 8;
++				break;
++			default:
++				return -EOPNOTSUPP;
++			}
++		} else {
++			return -EOPNOTSUPP;
++		}
++	}
++
++	if (is_write) {
++		u64 wdata = tf_get(tf, reg);
++
++		if (kvm_pvm_io_bus_write(&v->vcpu, gpa, len, &wdata) == 0) {
++			tf->sepc += insn_len;
++			return 0;
++		}
++	} else {
++		u64 rdata = 0;
++
++		if (kvm_pvm_io_bus_read(&v->vcpu, gpa, len, &rdata) == 0) {
++			if (sign_ext) {
++				if (len == 1)
++					rdata = (s64)(s8)rdata;
++				else if (len == 2)
++					rdata = (s64)(s16)rdata;
++				else if (len == 4)
++					rdata = (s64)(s32)rdata;
++			}
++			tf_set(tf, reg, rdata);
++			tf->sepc += insn_len;
++			return 0;
++		}
++	}
++
++	pvm_tf_to_regs(v);
++	v->vcpu.run->exit_reason = KVM_EXIT_MMIO;
++	v->vcpu.run->mmio.phys_addr = gpa;
++	v->vcpu.run->mmio.len = len;
++	v->vcpu.run->mmio.is_write = is_write ? 1 : 0;
++
++	if (is_write) {
++		data = tf_get(tf, reg);
++		memcpy(v->vcpu.run->mmio.data, &data, len);
++		v->mmio_pending = false;
++		tf->sepc += insn_len;
++		pvm_tf_to_regs(v);
++	} else {
++		v->mmio_pending = true;
++		v->mmio_rd = reg;
++		v->mmio_len = len;
++		v->mmio_sign_ext = sign_ext;
++		v->mmio_pc_next = tf->sepc + insn_len;
++	}
++	v->exit_to_host = true;
++	return 0;
++}
++
++struct pvm_fault_map_req {
++	unsigned long va, gpa, hpa, pte, mmu_seq, scause;
++	bool is_user_page;
++	int level;
++};
++
++static int pvm_install_fault_mapping(struct vcpu_pvm *v, const struct pvm_fault_map_req *r);
++
++/* ---------------- Shadow fault resolution ---------------- */
++static int pvm_resolve_fault(struct vcpu_pvm *v)
++{
++	struct pvm_trap_frame *tf = &v->tf;
++	unsigned long va = tf->stval, pte = 0, gpa, page_gpa, hpa = 0;
++	int level = 0;
++	bool is_user_page;
++
++	kvm_pfn_t pfn;
++
++	v->fault_write = (tf->scause == 15);
++	gpa = pvm_guest_walk(v, va, &pte, &level);
++	if (gpa == PVM_INVALID_GPA) {
++		/* Guest page-table page itself may need process-context fault-in */
++		if (v->need_gup) {
++			v->fault_pte = 0;
++			return 1;
++		}
++		return 0; /* genuine guest fault */
++	}
++	if (tf->scause == 15 && !(pte & PVM_PTE_W))
++		return 0;
++	if (tf->scause == 13 && !(pte & PVM_PTE_R) &&
++	    !((pte & PVM_PTE_X) && (v->v_sstatus & (1UL << 19))))
++		return 0;
++	if (tf->scause == 12 && !(pte & PVM_PTE_X))
++		return 0;
++	/*
++	 * Read and instruction-fetch faults pin the host page without
++	 * FOLL_WRITE. Install the shadow PTE read-only so the first guest
++	 * store faults back here and pins with FOLL_WRITE, resolving host
++	 * COW or KSM sharing before the guest can write to the page.
++	 */
++	if (tf->scause != 15)
++		pte &= ~PVM_PTE_W;
++
++	is_user_page = !!(pte & PVM_PTE_U);
++	/* Guest U-mode cannot access supervisor (PTE_U=0) pages. */
++	if (v->mode == PVM_MODE_USER && !is_user_page)
++		return 0;
++	/*
++	 * SMEP: guest supervisor must never execute a PTE_U page. Data loads
++	 * and stores to PTE_U pages from S-mode require sstatus.SUM because
++	 * sup_root maps both halves with physical PTE_U=1.
++	 */
++	if (v->mode == PVM_MODE_SUPERVISOR && is_user_page) {
++		if (tf->scause == 12)
++			return 0;
++		if ((tf->scause == 13 || tf->scause == 15) && !(v->v_sstatus & SR_SUM))
++			return 0;
++	}
++	if (!pvm_guest_va_ok(va, is_user_page))
++		return 0;
++
++	page_gpa = gpa & ~(PAGE_SIZE - 1);
++	if (tf->scause == 15 && (pte & PVM_PTE_W)) {
++		gfn_t gfn = page_gpa >> PAGE_SHIFT;
++
++		/*
++		 * Guest is modifying a write-protected guest page-table page:
++		 * temporarily unprotect it; the subsequent sfence.vma
++		 * (INVLPG/TLB_FLUSH) invalidates any stale shadow entries.
++		 */
++		if (pvm_pt_wp_check(v->vcpu.kvm, gfn))
++			pvm_pt_wp_unmark(v->vcpu.kvm, gfn);
++		if (pvm_gfn_needs_dirty_wp(v, gfn))
++			mark_page_dirty(v->vcpu.kvm, gfn);
++	}
++	if (pvm_pt_wp_check(v->vcpu.kvm, page_gpa >> PAGE_SHIFT) ||
++	    pvm_gfn_needs_dirty_wp(v, page_gpa >> PAGE_SHIFT))
++		pte &= ~PVM_PTE_W;
++	if (pvm_gfn_is_readonly(v, page_gpa >> PAGE_SHIFT)) {
++		pte &= ~PVM_PTE_W;
++		/* Guest store to a read-only memslot: emulate as MMIO write */
++		if (tf->scause == 15) {
++			if (pvm_exit_mmio(v, gpa, true) == 0)
++				return 1;
++			return v->exit_to_host ? 1 : 0;
++		}
++	}
++	{
++		unsigned long mmu_seq = READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
++		int r = pvm_gfn_to_pfn_atomic(v, page_gpa >> PAGE_SHIFT, tf->scause == 15, &pfn);
++
++		if (r == -EAGAIN)
++			return 1; /* will fault in process context and retry */
++		if (r) {
++			/* MMIO GPA: exit to userspace VMM */
++			if (pvm_exit_mmio(v, gpa, tf->scause == 15) == 0)
++				return 1;
++			return v->exit_to_host ? 1 : 0;
++		}
++		hpa = pfn << PAGE_SHIFT;
++		v->fault_mmu_seq = mmu_seq;
++	}
++
++	{
++		struct pvm_fault_map_req r = {
++			.va = va, .gpa = gpa, .hpa = hpa, .pte = pte,
++			.mmu_seq = v->fault_mmu_seq, .scause = tf->scause,
++			.is_user_page = is_user_page, .level = level,
++		};
++
++		if (pvm_install_fault_mapping(v, &r) != -EBUSY)
++			return 1;
++	}
++	/*
++	 * kvm->mmu_lock is contended by an mmu_notifier / dirty-log caller that
++	 * may be waiting for this CPU's IPI acknowledgement: defer to process
++	 * context so IRQs are re-enabled before blocking on kvm->mmu_lock.
++	 */
++	v->pending_map = true;
++	v->pm_is_user_page = is_user_page;
++	v->pm_scause = tf->scause;
++	v->pm_va = va;
++	v->pm_gpa = gpa;
++	v->pm_hpa = hpa;
++	v->pm_pte = pte;
++	v->pm_mmu_seq = v->fault_mmu_seq;
++	v->pm_level = level;
++	pvm_tf_to_regs(v);
++	v->exit_to_host = true;
++	v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++	return 1;
++}
++
++/*
++ * Install shadow PTE(s) for a resolved guest fault. Acquires kvm->mmu_lock
++ * via spin_trylock when called from IRQ-off trap context (returning
++ * -EBUSY on contention so the caller defers to process context).
++ */
++static int pvm_install_fault_mapping(struct vcpu_pvm *v, const struct pvm_fault_map_req *r)
++{
++	unsigned long va = r->va, gpa = r->gpa, hpa = r->hpa, pte = r->pte;
++	unsigned long page_gpa = gpa & ~(PAGE_SIZE - 1);
++	unsigned long tf_scause = r->scause;
++	bool is_user_page = r->is_user_page;
++	int level = r->level;
++	int rc1 = 0, rc2 = 0;
++
++	v->fault_mmu_seq = r->mmu_seq;
++	/*
++	 * Never install a read-only 2M leaf for a store fault if other pages in
++	 * the 2M block still require WP (guest PT pages or clean dirty-log
++	 * pages); the same store would fault again right away.
++	 */
++	if (level >= 1 &&
++	    !(tf_scause == 15 && (pvm_gfn_is_readonly(v, page_gpa >> PAGE_SHIFT) ||
++				  pvm_huge_range_needs_wp(v, gpa >> PAGE_SHIFT)))) {
++		int hrc = pvm_try_map_huge_roots(v, va, gpa, pte, is_user_page, r->mmu_seq);
++
++		if (hrc == -EBUSY)
++			return -EBUSY;
++		if (hrc == 0 || hrc == 1) {
++			v->hctx.loaded_satp = 0;
++			if (hrc == 0)
++				return 0;
++		}
++	}
++
++	if (v->mode == PVM_MODE_USER) {
++		if (!is_user_page)
++			return 0;
++		rc1 = pvm_map_leaf_seq(v, v->user_root_pa, va, hpa, pte & 0x3ff, 0,
++				       r->mmu_seq, page_gpa >> PAGE_SHIFT);
++		if (rc1 != -EBUSY)
++			rc2 = pvm_map_leaf_seq(v, v->sup_root_pa, va, hpa,
++					       ((pte & 0x3ff) & ~PVM_PTE_X) | PVM_PTE_U, 0,
++					       r->mmu_seq, page_gpa >> PAGE_SHIFT);
++	} else if (!is_user_page) {
++		rc1 = pvm_map_leaf_seq(v, v->sup_root_pa, va, hpa, (pte & 0x3ff) | PVM_PTE_U, 0,
++				       r->mmu_seq, page_gpa >> PAGE_SHIFT);
++	} else if (is_user_page && va < (1UL << 38)) {
++		/* Only cache user mappings in sup_root while SUM=1; SUM=0 clears them. */
++		if (v->v_sstatus & SR_SUM)
++			rc1 = pvm_map_leaf_seq(v, v->sup_root_pa, va, hpa,
++					       ((pte & 0x3ff) & ~PVM_PTE_X) | PVM_PTE_U, 0,
++					       r->mmu_seq, page_gpa >> PAGE_SHIFT);
++	} else {
++		return 0;
++	}
++	v->hctx.loaded_satp = 0;
++	if (rc1 == -EBUSY || rc2 == -EBUSY)
++		return -EBUSY;
++	if (rc1 == -EAGAIN || rc2 == -EAGAIN)
++		return 0; /* split / concurrent mmu_notifier: retry fault in U-mode */
++	if (rc1 || rc2) {
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_INTERNAL_ERROR;
++	}
++	return 0;
++}
++
++static int pvm_finish_fault_map(struct vcpu_pvm *v)
++{
++	struct pvm_fault_map_req r = {
++		.va = v->pm_va,
++		.gpa = v->pm_gpa,
++		.hpa = v->pm_hpa,
++		.pte = v->pm_pte,
++		.mmu_seq = v->pm_mmu_seq,
++		.scause = v->pm_scause,
++		.is_user_page = v->pm_is_user_page,
++		.level = v->pm_level,
++	};
++
++	if (READ_ONCE(v->tlb_flush_req) || READ_ONCE(v->mmu_sync_req))
++		return 1;
++	pvm_install_fault_mapping(v, &r);
++	if (v->exit_to_host && v->vcpu.run->exit_reason != KVM_EXIT_INTR)
++		return 0;
++	return 1;
++}
++
++/* Called from switcher.S on every guest trap (preemption disabled, host IRQs disabled) */
++unsigned long pvm_vcpu_trap_handler(struct vcpu_pvm *v, struct pvm_trap_frame *tf)
++{
++	unsigned long cause = tf->scause;
++	int srcu_idx = srcu_read_lock(&v->vcpu.kvm->srcu);
++	unsigned long ret_satp;
++
++	/* Capture lazy FPU state transitions made while running in U-mode. */
++	v->v_sstatus = (v->v_sstatus & ~SR_FS) | (tf->sstatus & SR_FS);
++	v->traps++;
++	/*
++	 * Bound IRQ-off time in the trap loop: periodically return to
++	 * pvm_vcpu_run so host IRQs, RCU, and remote shootdowns make progress.
++	 */
++	if (++v->trap_budget >= 256 || READ_ONCE(v->tlb_flush_req)) {
++		pvm_tf_to_regs(v);
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++		srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++		return 0;
++	}
++		if (cause & (1UL << 63)) {
++		/*
++		 * Return to pvm_vcpu_run on the real host task stack so host Linux
++		 * services its timer/IPI/IRQ and hrtimer callbacks normally.
++		 */
++		pvm_tf_to_regs(v);
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++		srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++		return 0;
++	}
++
++	if (cause == 8) {
++		if (v->mode == PVM_MODE_SUPERVISOR) {
++			pvm_handle_sbi(v);
++		} else {
++			pvm_deliver_trap(v, 8, 0);
++			goto resume_guest;
++		}
++	} else if (cause == 2) {
++		u32 insn = (u32)tf->stval;
++
++		if (insn == 0 || insn == 1) {
++			unsigned long pa = pvm_guest_walk(v, tf->sepc, NULL, NULL);
++			unsigned long hva;
++
++			if (pa != PVM_INVALID_GPA && !pvm_gpa_to_hva(v, pa, &hva, false) &&
++			    !((tf->sepc & (PAGE_SIZE - 1)) == PAGE_SIZE - 2))
++				insn = *(u32 *)hva;
++		}
++		if (!pvm_emulate_priv_insn(v, insn)) {
++			pvm_deliver_trap(v, 2, insn);
++			goto resume_guest;
++		}
++	} else if (cause == 12 || cause == 13 || cause == 15) {
++		if (!pvm_resolve_fault(v)) {
++			pvm_deliver_trap(v, cause, tf->stval);
++			goto resume_guest;
++		}
++	} else {
++		pvm_deliver_trap(v, cause, tf->stval);
++		goto resume_guest;
++	}
++
++	if (v->exit_to_host) {
++		local_irq_disable();
++		srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++		return 0;
++	}
++
++resume_guest:
++	/*
++	 * Reflect emulated sstatus writes (FS, SUM, MXR) on U-mode re-entry.
++	 * Hardware SIE must stay 0 in the switcher and SPIE=1 on sret; guest
++	 * interrupt masking is virtualized in v_sstatus.SR_SIE / PVCS IF.
++	 */
++	tf->sstatus = (tf->sstatus & ~(SR_SPP | SR_SIE | SR_FS | SR_SUM | (1UL << 19))) |
++		      SR_SPIE | (v->v_sstatus & (SR_FS | SR_SUM | (1UL << 19)));
++
++	if ((v->mode == PVM_MODE_SUPERVISOR &&
++	     (v->kernel_dirty || v->sup_synced_satp != v->v_satp)) &&
++	    v->exit_to_host == false) {
++		v->exit_to_host = true;
++		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++	}
++	if (v->exit_to_host || READ_ONCE(v->tlb_flush_req)) {
++		if (!v->exit_to_host) {
++			pvm_tf_to_regs(v);
++			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++		}
++		v->exit_to_host = true;
++		local_irq_disable();
++		srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++		return 0;
++	}
++
++	if (v->mode == PVM_MODE_USER) {
++		if (v->user_dirty) {
++			pvm_tf_to_regs(v);
++			v->exit_to_host = true;
++			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++			local_irq_disable();
++			srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++			return 0;
++		}
++		if (pvm_maybe_inject_irq(v) == -EAGAIN) {
++			pvm_tf_to_regs(v);
++			v->exit_to_host = true;
++			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
++			local_irq_disable();
++			srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++			return 0;
++		}
++	} else if ((v->v_sstatus & SR_SIE) && (v->v_sip & v->v_sie) &&
++		   tf->sepc != (v->v_stvec & ~3UL)) {
++		pvm_maybe_inject_irq(v);
++	}
++	pvm_sync_host_sie(v);
++	local_irq_disable();
++	ret_satp = pvm_active_satp(v);
++	srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
++	return ret_satp;
++}
++
++#ifdef CONFIG_FPU
++void pvm_fpu_save(struct __riscv_d_ext_state *s)
++{
++	unsigned long sstatus;
++
++	if (!riscv_has_extension_likely(RISCV_ISA_EXT_D))
++		return;
++	sstatus = csr_read(CSR_STATUS);
++	csr_set(CSR_STATUS, SR_FS);
++	__asm__ volatile(
++		".option arch, +d\n\t"
++		"fsd f0, 0(%0)\n\tfsd f1, 8(%0)\n\tfsd f2, 16(%0)\n\tfsd f3, 24(%0)\n\t"
++		"fsd f4, 32(%0)\n\tfsd f5, 40(%0)\n\tfsd f6, 48(%0)\n\tfsd f7, 56(%0)\n\t"
++		"fsd f8, 64(%0)\n\tfsd f9, 72(%0)\n\tfsd f10, 80(%0)\n\tfsd f11, 88(%0)\n\t"
++		"fsd f12, 96(%0)\n\tfsd f13, 104(%0)\n\tfsd f14, 112(%0)\n\tfsd f15, 120(%0)\n\t"
++		"fsd f16, 128(%0)\n\tfsd f17, 136(%0)\n\tfsd f18, 144(%0)\n\tfsd f19, 152(%0)\n\t"
++		"fsd f20, 160(%0)\n\tfsd f21, 168(%0)\n\tfsd f22, 176(%0)\n\tfsd f23, 184(%0)\n\t"
++		"fsd f24, 192(%0)\n\tfsd f25, 200(%0)\n\tfsd f26, 208(%0)\n\tfsd f27, 216(%0)\n\t"
++		"fsd f28, 224(%0)\n\tfsd f29, 232(%0)\n\tfsd f30, 240(%0)\n\tfsd f31, 248(%0)\n\t"
++		"frcsr t0\n\tsw t0, 256(%0)\n\t"
++		: : "r"(s) : "t0", "memory");
++	csr_write(CSR_STATUS, sstatus);
++}
++
++void pvm_fpu_restore(struct __riscv_d_ext_state *s)
++{
++	unsigned long sstatus;
++
++	if (!riscv_has_extension_likely(RISCV_ISA_EXT_D))
++		return;
++	sstatus = csr_read(CSR_STATUS);
++	csr_set(CSR_STATUS, SR_FS);
++	__asm__ volatile(
++		".option arch, +d\n\t"
++		"fld f0, 0(%0)\n\tfld f1, 8(%0)\n\tfld f2, 16(%0)\n\tfld f3, 24(%0)\n\t"
++		"fld f4, 32(%0)\n\tfld f5, 40(%0)\n\tfld f6, 48(%0)\n\tfld f7, 56(%0)\n\t"
++		"fld f8, 64(%0)\n\tfld f9, 72(%0)\n\tfld f10, 80(%0)\n\tfld f11, 88(%0)\n\t"
++		"fld f12, 96(%0)\n\tfld f13, 104(%0)\n\tfld f14, 112(%0)\n\tfld f15, 120(%0)\n\t"
++		"fld f16, 128(%0)\n\tfld f17, 136(%0)\n\tfld f18, 144(%0)\n\tfld f19, 152(%0)\n\t"
++		"fld f20, 160(%0)\n\tfld f21, 168(%0)\n\tfld f22, 176(%0)\n\tfld f23, 184(%0)\n\t"
++		"fld f24, 192(%0)\n\tfld f25, 200(%0)\n\tfld f26, 208(%0)\n\tfld f27, 216(%0)\n\t"
++		"fld f28, 224(%0)\n\tfld f29, 232(%0)\n\tfld f30, 240(%0)\n\tfld f31, 248(%0)\n\t"
++		"lw t0, 256(%0)\n\tfscsr t0\n\t"
++		: : "r"(s) : "t0", "memory");
++	/* Mark host FS clean so the next host switch_to does not redundantly save it. */
++	csr_write(CSR_STATUS, (sstatus & ~SR_FS) | SR_FS_CLEAN);
++}
++#endif
++
++
++/* ---------------- KVM_RUN loop ---------------- */
++int pvm_vcpu_run(struct kvm_vcpu *vcpu)
++{
++	struct vcpu_pvm *v = to_pvm(vcpu);
++	int ret = 0;
++
++	vcpu->run->exit_reason = KVM_EXIT_UNKNOWN;
++
++	if (!vcpu->wants_to_run)
++		return -EINTR;
++
++	kvm_vcpu_srcu_read_lock(vcpu);
++	vcpu_load(vcpu);
++	kvm_sigset_activate(vcpu);
++
++	for (;;) {
++		if (!vcpu->wants_to_run) {
++			ret = -EINTR;
++			break;
++		}
++		pvm_service_tlb_flush(v);
++		if (READ_ONCE(v->mp_state) != KVM_MP_STATE_RUNNABLE) {
++			kvm_pvm_vcpu_block(vcpu);
++			if (need_resched())
++				cond_resched();
++			if (signal_pending(current)) {
++				ret = -EINTR;
++				vcpu->run->exit_reason = KVM_EXIT_INTR;
++				break;
++			}
++			continue;
++		}
++		if (v->rfence_pending) {
++			unsigned long idx;
++
++			for_each_set_bit(idx, v->rfence_wait_map, KVM_MAX_VCPUS) {
++				struct kvm_vcpu *tvcpu = kvm_get_vcpu(vcpu->kvm, idx);
++				struct vcpu_pvm *tv;
++				int seq;
++
++				if (!tvcpu) {
++					__clear_bit(idx, v->rfence_wait_map);
++					continue;
++				}
++				tv = to_pvm(tvcpu);
++				seq = v->rfence_wait_seq[idx];
++				/*
++				 * Wrap-safe monotonic comparison: coalesced flushes
++				 * advancing ack past seq also cover this request.
++				 */
++				while ((int)(atomic_read(&tv->tlb_flush_ack) - seq) < 0) {
++					/*
++					 * If the target left KVM_RUN (e.g. SRST/MMIO exit to
++					 * VMM), it is OUTSIDE_GUEST_MODE and will rebuild its
++					 * shadow on next entry (kernel_dirty/user_dirty set).
++					 */
++					if (!READ_ONCE(tvcpu->wants_to_run))
++						break;
++					/*
++					 * Service local pending shootdowns while waiting for
++					 * remote acks so concurrent all-CPU SBI RFENCE callers
++					 * cannot deadlock waiting on each other.
++					 */
++					pvm_service_tlb_flush(v);
++					if (signal_pending(current))
++						goto out_signal;
++					if (need_resched())
++						cond_resched();
++					else
++						cpu_relax();
++				}
++				__clear_bit(idx, v->rfence_wait_map);
++			}
++			v->rfence_pending = false;
++		}
++out_signal:;
++		if (signal_pending(current)) {
++			ret = -EINTR;
++			vcpu->run->exit_reason = KVM_EXIT_INTR;
++			break;
++		}
++		if (need_resched())
++			cond_resched();
++		if (v->need_gup) {
++			/*
++			 * Batch fault-in up to 256 contiguous GFNs (1 MiB) in process context
++			 * to amortize nested page-fault + GUP overhead. In bare mode also
++			 * populate the supervisor shadow directly.
++			 */
++			gfn_t start = v->fault_gfn & ~255UL;
++			gfn_t end = start + 256;
++			struct kvm_memory_slot *slot = gfn_to_memslot(vcpu->kvm, v->fault_gfn);
++			bool bare = ((v->v_satp >> 60) == 0) && !v->bare_dropped;
++			gfn_t gfn;
++
++			if (!slot) {
++				v->need_gup = false;
++				v->exit_to_host = true;
++				vcpu->run->exit_reason = KVM_EXIT_INTERNAL_ERROR;
++				break;
++			}
++			if (start < slot->base_gfn)
++				start = slot->base_gfn;
++			if (end > slot->base_gfn + slot->npages)
++				end = slot->base_gfn + slot->npages;
++			for (gfn = start; gfn < end; gfn++) {
++				unsigned long hva = gfn_to_hva(vcpu->kvm, gfn);
++				struct page *page = NULL;
++
++				kvm_pfn_t pfn;
++				bool writable = false;
++
++				unsigned long mmu_seq = READ_ONCE(vcpu->kvm->mmu_invalidate_seq);
++
++				if (kvm_is_error_hva(hva)) {
++					if (gfn == v->fault_gfn) {
++						v->need_gup = false;
++						v->exit_to_host = true;
++						vcpu->run->exit_reason = KVM_EXIT_INTERNAL_ERROR;
++					}
++					continue;
++				}
++				/*
++				 * Resolve COW with FOLL_WRITE before installing
++				 * writable shadow PTEs. Mark only the faulting
++				 * GFN dirty when it was written.
++				 */
++				unsigned int gup_flags =
++					(v->fault_write && !pvm_gfn_is_readonly(v, gfn)) ? FOLL_WRITE : 0;
++
++				if (get_user_pages_unlocked(hva, 1, &page, gup_flags) == 1) {
++					pfn = page_to_pfn(page);
++					writable = (gup_flags & FOLL_WRITE) != 0;
++					if (writable && gfn == v->fault_gfn && v->fault_write) {
++						set_page_dirty(page);
++						mark_page_dirty(vcpu->kvm, gfn);
++					}
++				} else {
++					if (gfn == v->fault_gfn) {
++						v->need_gup = false;
++						v->exit_to_host = true;
++						vcpu->run->exit_reason = KVM_EXIT_INTERNAL_ERROR;
++					}
++					continue;
++				}
++				if (bare && v->mode == PVM_MODE_SUPERVISOR) {
++					unsigned long fl = PVM_PTE_R | PVM_PTE_X | PVM_PTE_U;
++
++					if (writable && !pvm_gfn_is_readonly(v, gfn) &&
++					    !pvm_pt_wp_check(vcpu->kvm, gfn) &&
++					    !pvm_gfn_needs_dirty_wp(v, gfn))
++						fl |= PVM_PTE_W;
++					pvm_map_leaf_seq(v, v->sup_root_pa, gfn << PAGE_SHIFT,
++							 pfn << PAGE_SHIFT, fl, 0, mmu_seq, gfn);
++				}
++				if (page)
++					put_page(page);
++			}
++			v->need_gup = false;
++			v->hctx.loaded_satp = 0;
++		}
++
++		/* Complete pending MMIO read from userspace VMM */
++		if (v->mmio_pending) {
++			u64 val = 0;
++
++			memcpy(&val, vcpu->run->mmio.data, v->mmio_len);
++			if (v->mmio_sign_ext) {
++				if (v->mmio_len == 1)
++					val = (s64)(s8)val;
++				else if (v->mmio_len == 2)
++					val = (s64)(s16)val;
++				else if (v->mmio_len == 4)
++					val = (s64)(s32)val;
++			}
++			pvm_regs_to_tf(v);
++			tf_set(&v->tf, v->mmio_rd, val);
++			v->tf.sepc = v->mmio_pc_next;
++			pvm_tf_to_regs(v);
++			v->mmio_pending = false;
++		} else {
++			pvm_regs_to_tf(v);
++		}
++
++		if (v->kernel_dirty || v->sup_synced_satp != v->v_satp)
++			pvm_sync_kernel_shadow(v);
++		if (v->mode == PVM_MODE_USER && v->user_dirty)
++			pvm_sync_user_shadow(v);
++		pvm_sync_host_slots(v);
++		v->hctx.loaded_satp = 0;
++		v->trap_budget = 0;
++
++		/*
++		 * Keep kvm->srcu read lock held across U-mode execution and trap
++		 * handling: trap handlers access memslots and dirty_bitmap.
++		 */
++		preempt_disable();
++		local_irq_disable();
++		/*
++		 * Re-check invalidation/dirty requests after disabling IRQs so a
++		 * concurrent dirty-log clear or RFENCE cannot slip in right before
++		 * entering U-mode with stale writable shadow PTEs.
++		 */
++		if (READ_ONCE(v->tlb_flush_req) || READ_ONCE(v->mmu_sync_req) ||
++		    READ_ONCE(v->fence_i_req) ||
++		    v->kernel_dirty ||
++		    (v->mode == PVM_MODE_USER && v->user_dirty)) {
++			local_irq_enable();
++			preempt_enable();
++			continue;
++		}
++		pvm_vcpu_refresh_sip(v);
++		if (pvm_maybe_inject_irq(v) == -EAGAIN) {
++			local_irq_enable();
++			preempt_enable();
++			continue;
++		}
++		vcpu->arch.ran_atleast_once = true;
++		atomic_set(&to_kvm_pvm(vcpu->kvm)->shadow_young, 1);
++		v->exit_to_host = false;
++		/*
++		 * Publish IN_GUEST_MODE and vcpu->cpu so generic kvm_vcpu_kick()
++		 * from RFENCE / SBI IPI / timer / AIA sends smp_send_reschedule().
++		 */
++		WRITE_ONCE(vcpu->cpu, raw_smp_processor_id());
++		/* Pair with kvm_vcpu_kick() reading mode/cpu after requesting kicks. */
++		smp_store_mb(vcpu->mode, IN_GUEST_MODE);
++		/*
++		 * Pair with remote shooters reading vcpu->mode/cpu in
++		 * kvm_vcpu_kick() after publishing flush requests: either
++		 * this check observes the request, or the shooter observes
++		 * IN_GUEST_MODE and sends a reschedule IPI.
++		 */
++		smp_mb(); /* Order request publication before observing state. */
++		if (READ_ONCE(v->tlb_flush_req) || READ_ONCE(v->mmu_sync_req) ||
++		    READ_ONCE(v->fence_i_req) ||
++		    v->kernel_dirty ||
++		    (v->mode == PVM_MODE_USER && v->user_dirty)) {
++			/* Mark exit before clearing cpu for remote kickers. */
++			smp_store_mb(vcpu->mode, EXITING_GUEST_MODE);
++			WRITE_ONCE(vcpu->cpu, -1);
++			/* Publish that this vCPU left U-mode to pending reapers. */
++			smp_store_release(&vcpu->mode, OUTSIDE_GUEST_MODE);
++			local_irq_enable();
++			preempt_enable();
++			continue;
++		}
++#ifdef CONFIG_FPU
++		pvm_fpu_save(&v->host_fpu);
++		pvm_fpu_restore(&v->fpu);
++#endif
++		kvm_vcpu_srcu_read_unlock(vcpu);
++		smp_mb__after_srcu_read_unlock();
++		pvm_switcher_enter(v, pvm_active_satp(v));
++		kvm_vcpu_srcu_read_lock(vcpu);
++		/* Returns here via longjmp when v->exit_to_host is set */
++		smp_store_mb(vcpu->mode, EXITING_GUEST_MODE);
++		WRITE_ONCE(vcpu->cpu, -1);
++		smp_store_release(&vcpu->mode, OUTSIDE_GUEST_MODE);
++#ifdef CONFIG_FPU
++		pvm_fpu_save(&v->fpu);
++		pvm_fpu_restore(&v->host_fpu);
++#endif
++		local_irq_enable();
++		preempt_enable();
++
++		pvm_tf_to_regs(v);
++		if (v->pending_map) {
++			v->pending_map = false;
++			if (pvm_finish_fault_map(v))
++				continue;
++		}
++		if (v->hsm_stop_req) {
++			unsigned long sl_flags;
++
++			raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
++			v->hsm_stop_req = false;
++			if (!v->hsm_starting)
++				/* Publish stop after saving registers for a later restart. */
++				smp_store_release(&v->mp_state, KVM_MP_STATE_UNINITIALIZED);
++			raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
++			/* Do not touch v->regs again once UNINITIALIZED is visible. */
++			continue;
++		}
++		if (v->need_gup)
++			continue;
++		if (vcpu->run->exit_reason == KVM_EXIT_INTR) {
++			/*
++			 * Host IRQs are enabled here on the host task stack; hrtimer/IRQ
++			 * callbacks have run. Inject any pending guest virtual IRQ before
++			 * re-entering the guest.
++			 */
++			pvm_vcpu_refresh_sip(v);
++			if ((v->v_sip & v->v_sie) &&
++			    (v->mode == PVM_MODE_USER || (v->v_sstatus & SR_SIE))) {
++				v->guest_idle = false;
++				pvm_regs_to_tf(v);
++				if (pvm_maybe_inject_irq(v) == -EAGAIN)
++					continue;
++				pvm_tf_to_regs(v);
++			} else if (v->guest_idle) {
++				/*
++				 * Guest executed wfi with no virtual IRQ pending:
++				 * sleep until timer or IRQ.
++				 * Keep guest_idle set so kvm_arch_vcpu_runnable() reports false.
++				 */
++				pvm_vcpu_refresh_sip(v);
++				if (!(v->v_sip & v->v_sie))
++					kvm_pvm_vcpu_block(vcpu);
++				v->guest_idle = false;
++			}
++			if (signal_pending(current)) {
++				ret = -EINTR;
++				break;
++			}
++			continue;
++		}
++		if (vcpu->run->exit_reason == KVM_EXIT_MMIO ||
++		    vcpu->run->exit_reason == KVM_EXIT_SYSTEM_EVENT ||
++		    vcpu->run->exit_reason == KVM_EXIT_INTERNAL_ERROR) {
++			ret = 0;
++			break;
++		}
++		if (signal_pending(current)) {
++			ret = -EINTR;
++			vcpu->run->exit_reason = KVM_EXIT_INTR;
 +			break;
 +		}
 +	}
-+	raw_spin_unlock(&kpvm->rmap_lock);
++
++	kvm_sigset_deactivate(vcpu);
++	vcpu_put(vcpu);
++	kvm_vcpu_srcu_read_unlock(vcpu);
++	return ret;
 +}
 +
-+/*
-+ * Zap one L0 slot: unlink from rmap, clear PTE, and drop the host page pin.
-+ * Every pinned L0 slot has a valid gfns[idx], used to pair pin/unpin exactly.
-+ */
-+static void pvm_zap_l0_slot(struct kvm *kvm, unsigned long *pt, int idx)
++/* ---------------- KVM ONE_REG interface ---------------- */
++int pvm_vcpu_set_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
 +{
-+	gfn_t *gfns = pvm_l0_gfns(pt);
-+	unsigned long old = pt[idx];
-+	gfn_t gfn = gfns[idx];
++	struct vcpu_pvm *v = to_pvm(vcpu);
++	unsigned long __user *uaddr = (unsigned long __user *)(unsigned long)reg->addr;
++	unsigned long reg_num = reg->id & ~(KVM_REG_ARCH_MASK | KVM_REG_SIZE_MASK);
++	unsigned long val, type = reg->id & KVM_REG_RISCV_TYPE_MASK;
 +
-+	pt[idx] = 0;
-+	if (gfn != PVM_INVALID_GFN) {
-+		gfns[idx] = PVM_INVALID_GFN;
-+		pvm_rmap_remove(kvm, &pt[idx], gfn);
++#ifdef CONFIG_FPU
++	if (KVM_REG_SIZE(reg->id) == 4 &&
++	    (type == KVM_REG_RISCV_FP_F || type == KVM_REG_RISCV_FP_D)) {
++		u32 idx = reg_num & ~(type | KVM_REG_RISCV_SUBTYPE_MASK);
++		u32 lo;
++
++		if (idx > 32)
++			return -ENOENT;
++		if (copy_from_user(&lo, uaddr, 4))
++			return -EFAULT;
++		if (idx == 32)
++			v->fpu.fcsr = lo;
++		else
++			v->fpu.f[idx] = 0xffffffff00000000ULL | lo;
++		return 0;
 +	}
-+	if ((old & PVM_PTE_V) && (old & PVM_PTE_LEAF))
-+		pvm_pfn_ref_put(kvm, old >> 10);
-+}
-+
-+/*
-+ * Zap one L1 (PMD) slot: if it holds a 2 MiB shadow leaf, unlink its huge
-+ * rmap entry and drop all 512 host page pins. Caller holds v->mmu_lock.
-+ */
-+static void pvm_zap_l1_slot(struct kvm *kvm, unsigned long *pt, int idx)
-+{
-+	gfn_t *gfns = pvm_l1_gfns(pt);
-+	unsigned long old = pt[idx];
-+	gfn_t base_gfn = gfns[idx];
-+
-+	pt[idx] = 0;
-+	if ((old & PVM_PTE_V) && (old & PVM_PTE_LEAF)) {
-+		if (base_gfn != PVM_INVALID_GFN) {
-+			struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+			struct pvm_huge_entry *e;
-+			struct hlist_node *tmp;
-+
-+			gfns[idx] = PVM_INVALID_GFN;
-+			raw_spin_lock(&kpvm->rmap_lock);
-+			hash_for_each_possible_safe(kpvm->huge_hash, e, tmp, node, base_gfn) {
-+				if (e->l1_ptep == &pt[idx] && e->base_gfn == base_gfn) {
-+					hash_del(&e->node);
-+					kfree(e);
-+					break;
-+				}
-+			}
-+			raw_spin_unlock(&kpvm->rmap_lock);
-+		}
-+		pvm_pfn_ref_put_range(kvm, old >> 10, 512);
-+		kvm->stat.pvm_shadow_huge_split++;
-+	}
-+}
-+
-+static void pvm_free_subtree(struct vcpu_pvm *v, unsigned long table_hva, int level)
-+{
-+	unsigned long *pt = (unsigned long *)table_hva;
-+	/* Root PGD slots >= PVM_HOST_SLOT_START alias host kernel page tables */
-+	int limit = (level == 2) ? PVM_HOST_SLOT_START : 512;
-+	int i;
-+
-+	if (level == 2) {
-+		for (i = 0; i < limit; i++) {
-+			unsigned long pte = pt[i];
-+
-+			if ((pte & PVM_PTE_V) && !(pte & PVM_PTE_LEAF))
-+				pvm_free_subtree(v, pvm_pa_to_hva((pte >> 10) << 12), 1);
-+		}
-+		pvm_free_table(table_hva);
-+	} else if (level == 1) {
-+		for (i = 0; i < 512; i++) {
-+			unsigned long pte = pt[i];
-+
-+			if ((pte & PVM_PTE_V) && !(pte & PVM_PTE_LEAF)) {
-+				pvm_free_subtree(v, pvm_pa_to_hva((pte >> 10) << 12), 0);
-+			} else if (pte & PVM_PTE_V) {
-+				unsigned long fl;
-+
-+				raw_spin_lock_irqsave(&v->mmu_lock, fl);
-+				pvm_zap_l1_slot(v->vcpu.kvm, pt, i);
-+				raw_spin_unlock_irqrestore(&v->mmu_lock, fl);
-+			}
-+		}
-+		free_pages(table_hva, 1);
-+	} else {
-+		unsigned long fl;
-+
-+		raw_spin_lock_irqsave(&v->mmu_lock, fl);
-+		for (i = 0; i < 512; i++)
-+			pvm_zap_l0_slot(v->vcpu.kvm, pt, i);
-+		raw_spin_unlock_irqrestore(&v->mmu_lock, fl);
-+		free_pages(table_hva, 1);
-+	}
-+}
-+
-+bool pvm_gfn_is_readonly(struct vcpu_pvm *v, gfn_t gfn)
-+{
-+	struct kvm_memory_slot *slot = gfn_to_memslot(v->vcpu.kvm, gfn);
-+
-+	return slot && (slot->flags & KVM_MEM_READONLY);
-+}
-+
-+/*
-+ * Pin a host page for shadow prefill without setting need_gup on failure.
-+ * Returns 0 on success, -EAGAIN if the host PTE lacks the requested access
-+ * (e.g. read-only COW/KSM page when write=true), or -ENOENT for MMIO.
-+ */
-+static int pvm_gfn_to_pfn_quiet(struct kvm *kvm, gfn_t gfn, bool write, kvm_pfn_t *pfn_out)
-+{
-+	unsigned long hva = gfn_to_hva(kvm, gfn);
-+	struct page *page;
-+
-+	if (kvm_is_error_hva(hva))
-+		return -ENOENT;
-+	if (get_user_pages_fast_only(hva, 1, write ? FOLL_WRITE : 0, &page) != 1)
-+		return -EAGAIN;
-+	*pfn_out = page_to_pfn(page);
-+	put_page(page);
-+	return 0;
-+}
-+
-+int pvm_gfn_to_pfn_atomic(struct vcpu_pvm *v, gfn_t gfn, bool write, kvm_pfn_t *pfn_out)
-+{
-+	unsigned long hva = gfn_to_hva(v->vcpu.kvm, gfn);
-+	struct page *page;
-+	int np;
-+
-+	if (write && pvm_gfn_is_readonly(v, gfn))
++#endif
++	if (KVM_REG_SIZE(reg->id) != sizeof(unsigned long))
++		return -EINVAL;
++	if (copy_from_user(&val, uaddr, sizeof(val)))
 +		return -EFAULT;
 +
-+	if (kvm_is_error_hva(hva))
-+		return -ENOENT; /* MMIO */
-+	np = get_user_pages_fast_only(hva, 1, write ? FOLL_WRITE : 0, &page);
-+	if (np != 1) {
-+		v->fault_gfn = gfn;
-+		v->fault_write = write && !pvm_gfn_is_readonly(v, gfn);
-+		v->need_gup = true;
-+		v->exit_to_host = true;
-+		return -EAGAIN;
-+	}
-+	if (write) {
-+		set_page_dirty(page);
-+		mark_page_dirty(v->vcpu.kvm, gfn);
-+	}
-+	*pfn_out = page_to_pfn(page);
-+	put_page(page);
-+	/*
-+	 * Never map the host's shared zero page writable into a guest shadow:
-+	 * guest writes would corrupt the shared zero page without host COW.
-+	 * Route to process-context batch FOLL_WRITE GUP to allocate real pages.
-+	 */
-+	if (is_zero_pfn(*pfn_out)) {
-+		v->fault_gfn = gfn;
-+		v->fault_write = write && !pvm_gfn_is_readonly(v, gfn);
-+		v->need_gup = true;
-+		v->exit_to_host = true;
-+		return -EAGAIN;
-+	}
-+	return 0;
-+}
++	switch (type) {
++	case KVM_REG_RISCV_CONFIG:
++		reg_num &= ~KVM_REG_RISCV_CONFIG;
++		if (vcpu->arch.ran_atleast_once)
++			return -EBUSY;
++		if (reg_num == KVM_REG_RISCV_CONFIG_REG(isa)) {
++			v->isa = val & 0x14112dUL; /* imafdc + s + u */
++			return 0;
++		}
++		if (reg_num == KVM_REG_RISCV_CONFIG_REG(satp_mode))
++			return (val == (SATP_SV39 >> SATP_MODE_SHIFT)) ? 0 : -EINVAL;
++		if (reg_num == KVM_REG_RISCV_CONFIG_REG(mvendorid) ||
++		    reg_num == KVM_REG_RISCV_CONFIG_REG(marchid) ||
++		    reg_num == KVM_REG_RISCV_CONFIG_REG(mimpid))
++			return 0;
++		return -ENOENT;
++	case KVM_REG_RISCV_CORE:
++		reg_num &= ~KVM_REG_RISCV_CORE;
++		if (reg_num < sizeof(struct user_regs_struct) / sizeof(unsigned long)) {
++			((unsigned long *)&v->regs)[reg_num] = val;
++			return 0;
++		}
++		if (reg_num == KVM_REG_RISCV_CORE_REG(mode)) {
++			if (val != KVM_RISCV_MODE_U && val != KVM_RISCV_MODE_S)
++				return -EINVAL;
++			v->mode = (val == KVM_RISCV_MODE_U) ? PVM_MODE_USER : PVM_MODE_SUPERVISOR;
++			if (v->mode == PVM_MODE_SUPERVISOR)
++				v->v_sstatus |= SR_SPP;
++			else
++				v->v_sstatus &= ~SR_SPP;
++			return 0;
++		}
++		break;
++	case KVM_REG_RISCV_CSR: {
++		static const int csr_map[] = {
++			0x100, 0x104, 0x105, 0x140, 0x141, 0x142, 0x143, 0x144, 0x180, 0x106, 0x10a
++		};
++		unsigned long subtype = reg_num & KVM_REG_RISCV_SUBTYPE_MASK;
++		int ok;
 +
-+int pvm_gpa_to_hva(struct vcpu_pvm *v, unsigned long gpa, unsigned long *hva, bool write)
-+{
-+	kvm_pfn_t pfn;
-+	int r = pvm_gfn_to_pfn_atomic(v, gpa >> PAGE_SHIFT, write, &pfn);
++		reg_num &= ~(KVM_REG_RISCV_CSR | KVM_REG_RISCV_SUBTYPE_MASK);
++		if (subtype == KVM_REG_RISCV_CSR_GENERAL && reg_num < ARRAY_SIZE(csr_map)) {
++			pvm_vcsr_write(v, csr_map[reg_num], val, &ok);
++			return ok ? 0 : -EINVAL;
++		}
++		if (subtype == KVM_REG_RISCV_CSR_AIA)
++			return kvm_pvm_aia_set_csr(vcpu, reg_num, val);
++		break;
++	}
++	case KVM_REG_RISCV_TIMER:
++		reg_num &= ~KVM_REG_RISCV_TIMER;
++		if (reg_num == KVM_REG_RISCV_TIMER_REG(frequency)) {
++			if (val && val < 1000)
++				return -EINVAL;
++			v->timer_freq = val ? val : (riscv_timebase ? riscv_timebase : 10000000ULL);
++			return 0;
++		}
++		if (reg_num == KVM_REG_RISCV_TIMER_REG(compare)) {
++			pvm_program_timer(v, val);
++			return 0;
++		}
++		if (reg_num == KVM_REG_RISCV_TIMER_REG(state)) {
++			if (val & ~1UL)
++				return -EINVAL;
++			pvm_vcpu_set_timer_pending(v, val & 1);
++			return 0;
++		}
++		break;
++#ifdef CONFIG_FPU
++	case KVM_REG_RISCV_FP_F:
++	case KVM_REG_RISCV_FP_D: {
++		u32 reg_size = KVM_REG_SIZE(reg->id);
++		u32 idx;
 +
-+	if (r)
-+		return r;
-+	*hva = (unsigned long)page_address(pfn_to_page(pfn)) + (gpa & (PAGE_SIZE - 1));
-+	return 0;
-+}
++		if (reg_size != 4 && reg_size != 8)
++			return -EINVAL;
++		idx = reg_num & ~(type | KVM_REG_RISCV_SUBTYPE_MASK);
++		if (idx >= 32) {
++			if (idx == 32 && reg_size == 4) {
++				u32 fcsr;
 +
-+/*
-+ * Acquire kvm->mmu_lock without ever spinning with IRQs disabled:
-+ * generic KVM calls kvm_flush_remote_tlbs() (smp_call_function_many with
-+ * KVM_REQUEST_WAIT) while holding kvm->mmu_lock, so spinning on it in IRQ-off
-+ * trap context would prevent this CPU from acknowledging the kick IPI.
-+ * In IRQ-off context use spin_trylock and return -EBUSY on contention
-+ * so the caller defers installation to process context (IRQs enabled).
-+ */
-+#ifdef KVM_HAVE_MMU_RWLOCK
-+#define pvm_mmu_write_lock(kvm)		write_lock(&(kvm)->mmu_lock)
-+#define pvm_mmu_write_unlock(kvm)	write_unlock(&(kvm)->mmu_lock)
-+#define pvm_mmu_write_trylock(kvm)	write_trylock(&(kvm)->mmu_lock)
-+#else
-+#define pvm_mmu_write_lock(kvm)		spin_lock(&(kvm)->mmu_lock)
-+#define pvm_mmu_write_unlock(kvm)	spin_unlock(&(kvm)->mmu_lock)
-+#define pvm_mmu_write_trylock(kvm)	spin_trylock(&(kvm)->mmu_lock)
++				if (copy_from_user(&fcsr, uaddr, 4))
++					return -EFAULT;
++				v->fpu.fcsr = fcsr;
++				return 0;
++			}
++			return -ENOENT;
++		}
++		if (reg_size == 8) {
++			if (copy_from_user(&v->fpu.f[idx], uaddr, 8))
++				return -EFAULT;
++		} else {
++			u32 lo;
++
++			if (copy_from_user(&lo, uaddr, 4))
++				return -EFAULT;
++			v->fpu.f[idx] = 0xffffffff00000000ULL | lo;
++		}
++		return 0;
++	}
 +#endif
++	case KVM_REG_RISCV_ISA_EXT: {
++		unsigned long subtype = reg_num & KVM_REG_RISCV_SUBTYPE_MASK;
++		unsigned long idx = reg_num & ~KVM_REG_RISCV_SUBTYPE_MASK & ~KVM_REG_RISCV_ISA_EXT;
++		unsigned long i, ext_id;
 +
-+static int pvm_kvm_mmu_lock_acquire(struct kvm *kvm)
++		if (vcpu->arch.ran_atleast_once)
++			return -EBUSY;
++		switch (subtype) {
++		case KVM_REG_RISCV_ISA_SINGLE:
++			return pvm_set_isa_ext_single(v, idx, val);
++		case KVM_REG_RISCV_ISA_MULTI_EN:
++		case KVM_REG_RISCV_ISA_MULTI_DIS:
++			if (idx > KVM_REG_RISCV_ISA_MULTI_REG_LAST)
++				return -ENOENT;
++			for_each_set_bit(i, &val, BITS_PER_LONG) {
++				int rc;
++
++				ext_id = i + idx * BITS_PER_LONG;
++				if (ext_id >= KVM_RISCV_ISA_EXT_MAX)
++					break;
++				rc = pvm_set_isa_ext_single(v, ext_id,
++					subtype == KVM_REG_RISCV_ISA_MULTI_EN);
++				if (rc)
++					return rc;
++			}
++			return 0;
++		default:
++			return -ENOENT;
++		}
++	}
++	default:
++		break;
++	}
++	return -ENOENT;
++}
++
++int pvm_vcpu_get_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
 +{
-+	if (irqs_disabled())
-+		return pvm_mmu_write_trylock(kvm) ? 0 : -EBUSY;
-+	pvm_mmu_write_lock(kvm);
++	struct vcpu_pvm *v = to_pvm(vcpu);
++
++#ifdef CONFIG_FPU
++	if (KVM_REG_SIZE(reg->id) == 4 &&
++	    ((reg->id & KVM_REG_RISCV_TYPE_MASK) == KVM_REG_RISCV_FP_F ||
++	     (reg->id & KVM_REG_RISCV_TYPE_MASK) == KVM_REG_RISCV_FP_D)) {
++		unsigned long __user *uaddr = (unsigned long __user *)(unsigned long)reg->addr;
++		unsigned long reg_num = reg->id & ~(KVM_REG_ARCH_MASK | KVM_REG_SIZE_MASK);
++		u32 idx = reg_num & ~(reg->id & KVM_REG_RISCV_TYPE_MASK) &
++			  ~KVM_REG_RISCV_SUBTYPE_MASK;
++		u32 lo;
++
++		if (idx > 32)
++			return -ENOENT;
++		lo = (idx == 32) ? v->fpu.fcsr : (u32)v->fpu.f[idx];
++		return copy_to_user(uaddr, &lo, 4) ? -EFAULT : 0;
++	}
++#endif
++	unsigned long __user *uaddr = (unsigned long __user *)(unsigned long)reg->addr;
++	unsigned long reg_num = reg->id & ~(KVM_REG_ARCH_MASK | KVM_REG_SIZE_MASK);
++	unsigned long val = 0, type = reg->id & KVM_REG_RISCV_TYPE_MASK;
++	int ok = 1;
++
++	if (KVM_REG_SIZE(reg->id) != sizeof(unsigned long))
++		return -EINVAL;
++
++	switch (type) {
++	case KVM_REG_RISCV_CONFIG:
++		reg_num &= ~KVM_REG_RISCV_CONFIG;
++		if (reg_num == KVM_REG_RISCV_CONFIG_REG(isa))
++			val = v->isa;
++		else if (reg_num == KVM_REG_RISCV_CONFIG_REG(satp_mode))
++			val = SATP_SV39 >> SATP_MODE_SHIFT;
++		else if (reg_num == KVM_REG_RISCV_CONFIG_REG(mvendorid))
++			val = sbi_get_mvendorid();
++		else if (reg_num == KVM_REG_RISCV_CONFIG_REG(marchid))
++			val = sbi_get_marchid();
++		else if (reg_num == KVM_REG_RISCV_CONFIG_REG(mimpid))
++			val = sbi_get_mimpid();
++		else
++			return -ENOENT;
++		break;
++	case KVM_REG_RISCV_CORE:
++		reg_num &= ~KVM_REG_RISCV_CORE;
++		if (reg_num < sizeof(struct user_regs_struct) / sizeof(unsigned long))
++			val = ((unsigned long *)&v->regs)[reg_num];
++		else if (reg_num == KVM_REG_RISCV_CORE_REG(mode))
++			val = (v->mode == PVM_MODE_USER) ? KVM_RISCV_MODE_U : KVM_RISCV_MODE_S;
++		else
++			return -ENOENT;
++		break;
++	case KVM_REG_RISCV_CSR: {
++		static const int csr_map[] = {
++			0x100, 0x104, 0x105, 0x140, 0x141, 0x142, 0x143, 0x144, 0x180, 0x106, 0x10a
++		};
++		unsigned long subtype = reg_num & KVM_REG_RISCV_SUBTYPE_MASK;
++
++		reg_num &= ~(KVM_REG_RISCV_CSR | KVM_REG_RISCV_SUBTYPE_MASK);
++		if (subtype == KVM_REG_RISCV_CSR_GENERAL && reg_num < ARRAY_SIZE(csr_map))
++			val = pvm_vcsr_read(v, csr_map[reg_num], &ok);
++		else if (subtype == KVM_REG_RISCV_CSR_AIA) {
++			int rc = kvm_pvm_aia_get_csr(vcpu, reg_num, &val);
++
++			if (rc)
++				return rc;
++		} else {
++			return -ENOENT;
++		}
++		break;
++	}
++#ifdef CONFIG_FPU
++	case KVM_REG_RISCV_FP_F:
++	case KVM_REG_RISCV_FP_D: {
++		u32 reg_size = KVM_REG_SIZE(reg->id);
++		u32 idx = reg_num & ~(type | KVM_REG_RISCV_SUBTYPE_MASK);
++
++		if (idx == 32 && reg_size == 4) {
++			u32 fcsr = v->fpu.fcsr;
++
++			return copy_to_user(uaddr, &fcsr, 4) ? -EFAULT : 0;
++		}
++		if (idx >= 32)
++			return -ENOENT;
++		if (reg_size == 8)
++			return copy_to_user(uaddr, &v->fpu.f[idx], 8) ? -EFAULT : 0;
++		if (reg_size == 4) {
++			u32 lo = (u32)v->fpu.f[idx];
++
++			return copy_to_user(uaddr, &lo, 4) ? -EFAULT : 0;
++		}
++		return -EINVAL;
++	}
++#endif
++	case KVM_REG_RISCV_TIMER:
++		reg_num &= ~KVM_REG_RISCV_TIMER;
++		if (reg_num == KVM_REG_RISCV_TIMER_REG(frequency))
++			val = v->timer_freq;
++		else if (reg_num == KVM_REG_RISCV_TIMER_REG(compare))
++			val = v->v_stimecmp;
++		else if (reg_num == KVM_REG_RISCV_TIMER_REG(time))
++			__asm__ volatile("rdtime %0" : "=r"(val));
++		else if (reg_num == KVM_REG_RISCV_TIMER_REG(state))
++			val = v->timer_pending ? 1 : 0;
++		else
++			return -ENOENT;
++		break;
++	case KVM_REG_RISCV_ISA_EXT: {
++		unsigned long subtype = reg_num & KVM_REG_RISCV_SUBTYPE_MASK;
++		unsigned long idx = reg_num & ~KVM_REG_RISCV_SUBTYPE_MASK & ~KVM_REG_RISCV_ISA_EXT;
++		unsigned long i, ext_id;
++
++		switch (subtype) {
++		case KVM_REG_RISCV_ISA_SINGLE:
++			if (idx >= KVM_RISCV_ISA_EXT_MAX)
++				return -ENOENT;
++			if (!pvm_isa_ext_capable(idx))
++				return -ENOENT;
++			val = test_bit(idx, v->isa_ext) ? 1 : 0;
++			break;
++		case KVM_REG_RISCV_ISA_MULTI_EN:
++		case KVM_REG_RISCV_ISA_MULTI_DIS:
++			if (idx > KVM_REG_RISCV_ISA_MULTI_REG_LAST)
++				return -ENOENT;
++			for (i = 0; i < BITS_PER_LONG; i++) {
++				ext_id = i + idx * BITS_PER_LONG;
++				if (ext_id >= KVM_RISCV_ISA_EXT_MAX)
++					break;
++				if (pvm_isa_ext_capable(ext_id) && test_bit(ext_id, v->isa_ext))
++					val |= KVM_REG_RISCV_ISA_MULTI_MASK(ext_id);
++			}
++			if (subtype == KVM_REG_RISCV_ISA_MULTI_DIS)
++				val = ~val;
++			break;
++		default:
++			return -ENOENT;
++		}
++		break;
++	}
++	default:
++		return -ENOENT;
++	}
++	if (copy_to_user(uaddr, &val, sizeof(val)))
++		return -EFAULT;
 +	return 0;
 +}
 +
-+/*
-+ * Map a 4K leaf into an Sv39 shadow root (HPA root_pa), serialized by v->mmu_lock.
-+ * If gfn != PVM_INVALID_GFN, verify against KVM's mmu_invalidate_seq inside the lock
-+ * so a concurrent mmu_notifier invalidation can never race with PTE installation.
-+ */
-+static int pvm_map_leaf_seq_locked(struct vcpu_pvm *v, unsigned long root_pa,
-+				   unsigned long va, unsigned long hpa,
-+				   unsigned long flags, int level,
-+				   unsigned long mmu_seq, gfn_t gfn)
++static bool pvm_isa_ext_capable(unsigned long idx)
 +{
-+	unsigned long *pt = (unsigned long *)pvm_pa_to_hva(root_pa);
-+	unsigned long irqflags;
-+	int l, ret = 0;
-+
-+	raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
-+	if (gfn != PVM_INVALID_GFN) {
-+		if (mmu_invalidate_retry_gfn_unsafe(v->vcpu.kvm, mmu_seq, gfn)) {
-+			ret = -EAGAIN;
-+			goto out;
-+		}
-+		/*
-+		 * Serialize against KVM_GET/CLEAR_DIRTY_LOG clearing dirty_bitmap
-+		 * and calling pvm_shadow_wp_range() under mmu_lock.
-+		 */
-+		if (pvm_gfn_needs_dirty_wp(v, gfn))
-+			flags &= ~PVM_PTE_W;
-+	}
-+	for (l = 2; l > 0; l--) {
-+		unsigned long idx = (va >> (12 + 9 * l)) & 0x1ff;
-+
-+		if (!(pt[idx] & PVM_PTE_V)) {
-+			unsigned long hva;
-+			unsigned long pa = (l == 1) ? pvm_alloc_l0(&hva) : pvm_alloc_l1(&hva);
-+
-+			if (!pa) {
-+				ret = -ENOMEM;
-+				goto out;
-+			}
-+			pt[idx] = ((pa >> 12) << 10) | PVM_PTE_V;
-+		} else if (pt[idx] & PVM_PTE_LEAF) {
-+			if (l == 2) {
-+				pt[idx] = 0;
-+				ret = -EAGAIN;
-+				goto out;
-+			}
-+			/*
-+			 * If an existing RO 2M leaf already covers a non-write 4K
-+			 * request for the same host frame, nothing to do; otherwise
-+			 * split (zap) the 2M leaf and let the caller retry as 4K.
-+			 */
-+			if (!(flags & PVM_PTE_W) && gfn != PVM_INVALID_GFN &&
-+			    (pt[idx] >> 10) == ((hpa >> PAGE_SHIFT) & ~511UL) &&
-+			    (pt[idx] & flags & (PVM_PTE_R | PVM_PTE_X)) ==
-+			    (flags & (PVM_PTE_R | PVM_PTE_X))) {
-+				ret = 0;
-+				goto out;
-+			}
-+			pvm_zap_l1_slot(v->vcpu.kvm, pt, idx);
-+			ret = -EAGAIN;
-+			goto out;
-+		}
-+		pt = (unsigned long *)pvm_pa_to_hva((pt[idx] >> 10) << 12);
-+	}
-+	{
-+		unsigned long idx = (va >> 12) & 0x1ff;
-+
-+		kvm_pfn_t new_pfn = hpa >> PAGE_SHIFT;
-+		gfn_t *gfns = pvm_l0_gfns(pt);
-+		struct pvm_rmap_entry *e = NULL;
-+
-+		if (gfn != PVM_INVALID_GFN) {
-+			e = kmalloc(sizeof(*e), GFP_ATOMIC);
-+			if (!e) {
-+				ret = -ENOMEM;
-+				goto out;
-+			}
-+			e->gfn = gfn;
-+			e->pfn = new_pfn;
-+			e->ptep = &pt[idx];
-+			e->l0_page = virt_to_page(pt);
-+			e->vcpu = v;
-+			e->wp_gen = 0;
-+		}
-+		ret = pvm_pfn_ref_get(v->vcpu.kvm, new_pfn);
-+		if (ret) {
-+			kfree(e);
-+			goto out;
-+		}
-+		/* Drop any previous mapping/pin/rmap entry in this slot */
-+		pvm_zap_l0_slot(v->vcpu.kvm, pt, idx);
-+		if (e) {
-+			struct kvm_pvm_arch *kpvm = to_kvm_pvm(v->vcpu.kvm);
-+
-+			raw_spin_lock(&kpvm->rmap_lock);
-+			hash_add(kpvm->rmap_hash, &e->node, gfn);
-+			raw_spin_unlock(&kpvm->rmap_lock);
-+			gfns[idx] = gfn;
-+		}
-+		pt[idx] = (new_pfn << 10) | (flags & ~PVM_PTE_G) |
-+			  PVM_PTE_V | PVM_PTE_A | PVM_PTE_D;
-+	}
-+out:
-+	raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
-+	return ret;
-+}
-+
-+int pvm_map_leaf_seq(struct vcpu_pvm *v, unsigned long root_pa, unsigned long va,
-+		     unsigned long hpa, unsigned long flags, int level,
-+		     unsigned long mmu_seq, gfn_t gfn)
-+{
-+	int ret;
-+
-+	if (WARN_ON_ONCE(level != 0))
-+		return -EOPNOTSUPP;
-+
-+	/*
-+	 * Lock order: kvm->mmu_lock -> v->mmu_lock -> rmap_lock / pfn_lock.
-+	 * Holding kvm->mmu_lock across mmu_invalidate_seq + dirty_bitmap checks
-+	 * and rmap insertion closes the TOCTOU against concurrent mmu_notifier
-+	 * invalidations and KVM_GET/CLEAR_DIRTY_LOG write-protection.
-+	 */
-+	if (gfn != PVM_INVALID_GFN) {
-+		ret = pvm_kvm_mmu_lock_acquire(v->vcpu.kvm);
-+		if (ret)
-+			return ret;
-+	}
-+	ret = pvm_map_leaf_seq_locked(v, root_pa, va, hpa, flags, level, mmu_seq, gfn);
-+	if (gfn != PVM_INVALID_GFN)
-+		pvm_mmu_write_unlock(v->vcpu.kvm);
-+	return ret;
-+}
-+
-+void pvm_sync_host_slots(struct vcpu_pvm *v)
-+{
-+	struct mm_struct *mm = current->active_mm;
-+	unsigned long *host_pgd;
-+	unsigned long *sup = (unsigned long *)pvm_pa_to_hva(v->sup_root_pa);
-+	unsigned long *usr = (unsigned long *)pvm_pa_to_hva(v->user_root_pa);
 +	int i;
 +
-+	if (!mm || !mm->pgd)
-+		return;
-+	host_pgd = (unsigned long *)mm->pgd;
-+
-+	for (i = PVM_GUEST_SUP_SLOT_END; i < PVM_HOST_SLOT_START; i++) {
-+		sup[i] = 0;
-+		usr[i] = 0;
-+	}
-+	for (i = PVM_HOST_SLOT_START; i < PVM_HOST_SLOT_END; i++) {
-+		sup[i] = host_pgd[i];
-+		usr[i] = host_pgd[i];
-+	}
-+}
-+
-+int pvm_mmu_init_vcpu(struct vcpu_pvm *v)
-+{
-+	unsigned long sup_hva, usr_hva;
-+
-+	v->sup_root_pa = pvm_alloc_table(&sup_hva);
-+	v->user_root_pa = pvm_alloc_table(&usr_hva);
-+	if (!v->sup_root_pa || !v->user_root_pa) {
-+		if (v->sup_root_pa)
-+			pvm_free_table(sup_hva);
-+		if (v->user_root_pa)
-+			pvm_free_table(usr_hva);
-+		v->sup_root_pa = v->user_root_pa = 0;
-+		return -ENOMEM;
-+	}
-+	v->kernel_dirty = true;
-+	v->user_dirty = true;
-+	return 0;
-+}
-+
-+void pvm_mmu_destroy_vcpu(struct vcpu_pvm *v)
-+{
-+	if (v->sup_root_pa) {
-+		unsigned long hva = pvm_pa_to_hva(v->sup_root_pa);
-+
-+		pvm_shadow_clear_guest_range(v, v->sup_root_pa, PVM_HOST_SLOT_START);
-+		pvm_free_table(hva);
-+		v->sup_root_pa = 0;
-+	}
-+	if (v->user_root_pa) {
-+		unsigned long hva = pvm_pa_to_hva(v->user_root_pa);
-+
-+		pvm_shadow_clear_guest_range(v, v->user_root_pa, PVM_HOST_SLOT_START);
-+		pvm_free_table(hva);
-+		v->user_root_pa = 0;
-+	}
-+}
-+
-+void pvm_flush_shadow(struct kvm *kvm)
-+{
-+	/*
-+	 * Defined below: detaches subtrees under each v->mmu_lock and defers
-+	 * freeing pages / dropping pins until all vCPUs ack the shootdown.
-+	 */
-+	pvm_zap_all_vcpus(kvm);
-+}
-+
-+bool pvm_guest_va_ok(unsigned long va, bool is_user)
-+{
-+	unsigned long slot = (va >> 30) & 0x1ff;
-+
-+	if (is_user || va < (1UL << 38))
-+		return va < (1UL << 38);
-+	if ((va >> 39) != 0x1ffffffUL)
++	if (idx == KVM_RISCV_ISA_EXT_SSAIA && !kvm_riscv_aia_available())
 +		return false;
-+	return slot >= PVM_GUEST_SUP_SLOT_START && slot < PVM_GUEST_SUP_SLOT_END;
-+}
 +
-+/* Returns translated GPA, or PVM_INVALID_GPA on failure (GPA 0 is valid). */
-+unsigned long pvm_guest_walk(struct vcpu_pvm *v, unsigned long va,
-+			     unsigned long *out_pte, int *out_level)
-+{
-+	unsigned long groot_pa, pa = 0;
-+	struct page *pg = NULL;
-+	int l;
-+
-+	if ((v->v_satp >> 60) == 0) {
-+		/* Bare mode is guest supervisor bootstrap: identity map as supervisor */
-+		if (out_pte)
-+			*out_pte = PVM_PTE_V | PVM_PTE_R | PVM_PTE_W | PVM_PTE_X;
-+		if (out_level)
-+			*out_level = 0;
-+		return va & ((1UL << 39) - 1);
-+	}
-+	if ((v->v_satp >> 60) != 8)
-+		return PVM_INVALID_GPA;
-+	groot_pa = (v->v_satp & ((1UL << 44) - 1)) << 12;
-+	pa = groot_pa;
-+
-+	for (l = 2; l >= 0; l--) {
-+		unsigned int idx = (va >> (12 + 9 * l)) & 0x1ff;
-+		unsigned long hva = gfn_to_hva(v->vcpu.kvm, pa >> PAGE_SHIFT);
-+		unsigned long pte;
-+
-+		if (pg)
-+			put_page(pg);
-+		pg = NULL;
-+		if (kvm_is_error_hva(hva) ||
-+		    get_user_pages_fast_only(hva, 1, 0, &pg) != 1) {
-+			v->fault_gfn = pa >> PAGE_SHIFT;
-+			v->fault_write = false;
-+			v->need_gup = true;
-+			v->exit_to_host = true;
-+			return PVM_INVALID_GPA;
-+		}
-+		pte = READ_ONCE(((unsigned long *)page_address(pg))[idx]);
-+		if (!(pte & PVM_PTE_V) ||
-+		    (pte & (PVM_PTE_R | PVM_PTE_W)) == PVM_PTE_W) {
-+			put_page(pg);
-+			return PVM_INVALID_GPA;
-+		}
-+		if (pte & PVM_PTE_LEAF) {
-+			unsigned long mask = (1UL << (12 + 9 * l)) - 1;
-+			unsigned long pa_leaf = (pte >> 10) << 12;
-+
-+			put_page(pg);
-+			if (pa_leaf & mask)
-+				return PVM_INVALID_GPA;
-+			/* Hardware A/D update (ADUE=0 in senvcfg): set A, and D for stores. */
-+			if (!(v->v_senvcfg & (1UL << 63))) {
-+				unsigned long ad = PVM_PTE_A |
-+					((v->fault_write && (pte & PVM_PTE_W)) ? PVM_PTE_D : 0);
-+				unsigned long *ptep = (unsigned long *)page_address(pg) + idx;
-+
-+				if ((*ptep & ad) != ad) {
-+					*ptep |= ad;
-+					set_page_dirty(pg);
-+					mark_page_dirty(v->vcpu.kvm, pa >> PAGE_SHIFT);
-+				}
-+			}
-+			if (out_pte)
-+				*out_pte = pte;
-+			if (out_level)
-+				*out_level = l;
-+			return (pa_leaf & ~mask) | (va & mask);
-+		}
-+		pa = (pte >> 10) << 12;
-+		pvm_pt_wp_mark(v->vcpu.kvm, pa >> PAGE_SHIFT);
-+	}
-+	if (pg)
-+		put_page(pg);
-+	return PVM_INVALID_GPA;
-+}
-+
-+bool pvm_huge_range_needs_wp(struct vcpu_pvm *v, gfn_t gfn0)
-+{
-+	struct kvm *kvm = v->vcpu.kvm;
-+	struct kvm_memory_slot *slot = gfn_to_memslot(kvm, gfn0);
-+
-+	if (!slot || gfn0 < slot->base_gfn ||
-+	    gfn0 + 512 > slot->base_gfn + slot->npages)
-+		return true;
-+	if (slot->flags & KVM_MEM_READONLY)
-+		return true;
-+	if ((slot->flags & KVM_MEM_LOG_DIRTY_PAGES) && slot->dirty_bitmap) {
-+		unsigned long start = gfn0 - slot->base_gfn;
-+
-+		if (find_next_zero_bit(slot->dirty_bitmap, start + 512, start) < start + 512)
++	for (i = 0; i < ARRAY_SIZE(pvm_isa_ext_whitelist); i++) {
++		if (pvm_isa_ext_whitelist[i] == idx)
 +			return true;
 +	}
-+	/* O(1) check whether any guest page-table page resides in this 2M block */
-+	rcu_read_lock();
-+	if (xa_load(&to_kvm_pvm(kvm)->pt_wp_2m, gfn0 >> 9)) {
-+		rcu_read_unlock();
-+		return true;
-+	}
-+	rcu_read_unlock();
 +	return false;
 +}
 +
-+/*
-+ * Try to install a 2 MiB shadow PMD leaf for 2M-aligned (va, gpa).
-+ * Returns 0 if mapped (or already present), 1 if an L0 table already exists
-+ * at this slot (caller should map 4K), < 0 if host pages are not 2M-contiguous
-+ * or on allocation failure (caller falls back to 4K).
-+ */
-+static int pvm_try_map_huge_seq(struct vcpu_pvm *v, unsigned long root_pa,
-+				unsigned long va, unsigned long gpa,
-+				unsigned long flags, bool is_user_page,
-+				unsigned long mmu_seq)
++static int pvm_set_isa_ext_single(struct vcpu_pvm *v, unsigned long idx, unsigned long val)
 +{
-+	struct kvm *kvm = v->vcpu.kvm;
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_huge_entry *he = NULL;
-+	unsigned long *pt, *l1_pt = NULL, irqflags;
-+	gfn_t gfn0 = gpa >> PAGE_SHIFT;
-+
-+	kvm_pfn_t pfn0;
-+	struct page **pages = v->huge_gup_pages;
-+	unsigned long hva0, l1_hva = 0, l1_pa = 0;
-+	bool writable = !!(flags & PVM_PTE_W);
-+	unsigned int idx2, idx1, i;
-+	int ret = -EINVAL, pinned = 0;
-+
-+	if (((va | gpa) & (PMD_SIZE - 1)) || !pvm_guest_va_ok(va, is_user_page))
-+		return -EINVAL;
-+	if (!(flags & (PVM_PTE_R | PVM_PTE_W | PVM_PTE_X)) ||
-+	    (flags & (PVM_PTE_R | PVM_PTE_W)) == PVM_PTE_W)
-+		return -EINVAL;
-+	{
-+		struct kvm_memory_slot *slot = gfn_to_memslot(kvm, gfn0);
-+
-+		if (!slot || gfn0 < slot->base_gfn ||
-+		    gfn0 + 512 > slot->base_gfn + slot->npages)
-+			return -EINVAL;
-+		if ((slot->flags & KVM_MEM_READONLY) && writable)
-+			return -EAGAIN;
-+	}
-+
-+	if (writable && pvm_huge_range_needs_wp(v, gfn0))
-+		flags &= ~PVM_PTE_W;
-+	if (!(flags & (PVM_PTE_R | PVM_PTE_X)))
-+		return -EAGAIN;
-+
-+	/*
-+	 * Pin all 512 host pages and verify that each HVA in the 2M window
-+	 * maps pfn0 + i, including after a PMD split of the backing folio.
-+	 * Hold the GUP pins until pfn_refs takes its own references under
-+	 * kvm->mmu_lock after checking mmu_invalidate_seq.
-+	 */
-+	/* 512-page GUP may fall back to the slow path: process context only. */
-+	if (!pages || irqs_disabled() || in_atomic())
-+		return -EAGAIN;
-+	hva0 = gfn_to_hva(kvm, gfn0);
-+	if (kvm_is_error_hva(hva0))
++	if (idx >= KVM_RISCV_ISA_EXT_MAX || !pvm_isa_ext_capable(idx))
 +		return -ENOENT;
-+	pinned = get_user_pages_fast(hva0, 512, (flags & PVM_PTE_W) ? FOLL_WRITE : 0, pages);
-+	if (pinned != 512) {
-+		for (i = 0; i < pinned; i++)
-+			put_page(pages[i]);
-+		return -EAGAIN;
-+	}
-+	pfn0 = page_to_pfn(pages[0]);
-+	if (is_zero_pfn(pfn0) || (pfn0 & 511)) {
-+		ret = -EAGAIN;
-+		goto out_release_gup;
-+	}
-+	for (i = 1; i < 512; i++) {
-+		if (page_to_pfn(pages[i]) != pfn0 + i) {
-+			ret = -EAGAIN;
-+			goto out_release_gup;
-+		}
-+	}
-+
-+	he = kmalloc(sizeof(*he), GFP_ATOMIC);
-+	if (!he) {
-+		ret = -ENOMEM;
-+		goto out_release_gup;
-+	}
-+	ret = pvm_kvm_mmu_lock_acquire(kvm);
-+	if (ret) {
-+		kfree(he);
-+		goto out_release_gup;
-+	}
-+	raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
-+	if (mmu_invalidate_retry_gfn(kvm, mmu_seq, gfn0) ||
-+	    (READ_ONCE(kvm->mmu_invalidate_in_progress) &&
-+	     gfn0 < READ_ONCE(kvm->mmu_invalidate_range_end) &&
-+	     gfn0 + 512 > READ_ONCE(kvm->mmu_invalidate_range_start))) {
-+		ret = -EAGAIN;
-+		goto out_put_gup;
-+	}
-+	/* Take pfn_refs references before dropping the GUP pins. */
-+	if (pvm_pfn_ref_get_range(kvm, pfn0, 512)) {
-+		ret = -ENOMEM;
-+		goto out_put_gup;
-+	}
-+	if ((flags & PVM_PTE_W) && pvm_huge_range_needs_wp(v, gfn0)) {
-+		flags &= ~PVM_PTE_W;
-+		if (!(flags & (PVM_PTE_R | PVM_PTE_X))) {
-+			ret = -EAGAIN;
-+			goto out_unpin;
-+		}
-+	}
-+
-+	pt = (unsigned long *)pvm_pa_to_hva(root_pa);
-+	idx2 = (va >> 30) & 0x1ff;
-+	idx1 = (va >> 21) & 0x1ff;
-+
-+	if (!(pt[idx2] & PVM_PTE_V)) {
-+		l1_pa = pvm_alloc_l1(&l1_hva);
-+		if (!l1_pa) {
-+			ret = -ENOMEM;
-+			goto out_unpin;
-+		}
-+		l1_pt = (unsigned long *)l1_hva;
-+	} else if (pt[idx2] & PVM_PTE_LEAF) {
-+		ret = -EAGAIN;
-+		goto out_unpin;
++	if (!!val == !!test_bit(idx, v->isa_ext))
++		return 0;
++	if (val) {
++		set_bit(idx, v->isa_ext);
 +	} else {
-+		l1_pt = (unsigned long *)pvm_pa_to_hva((pt[idx2] >> 10) << 12);
-+	}
-+
-+	if (l1_pt[idx1] & PVM_PTE_V) {
-+		if (!(l1_pt[idx1] & PVM_PTE_LEAF)) {
-+			/* Already split into an L0 table: leave it for the 4K path */
-+			if (l1_pa)
-+				free_pages(l1_hva, 1);
-+			ret = 1;
-+			goto out_unpin;
-+		}
-+		if ((l1_pt[idx1] >> 10) == pfn0 &&
-+		    (l1_pt[idx1] & flags & (PVM_PTE_R | PVM_PTE_W | PVM_PTE_X)) ==
-+		    (flags & (PVM_PTE_R | PVM_PTE_W | PVM_PTE_X))) {
-+			if (l1_pa)
-+				free_pages(l1_hva, 1);
-+			ret = 0;
-+			goto out_unpin;
-+		}
-+		pvm_zap_l1_slot(kvm, l1_pt, idx1);
-+	}
-+
-+	he->base_gfn = gfn0;
-+	he->base_pfn = pfn0;
-+	he->l1_ptep = &l1_pt[idx1];
-+	he->l1_page = virt_to_page(l1_pt);
-+	he->vcpu = v;
-+	he->wp_gen = 0;
-+
-+	if (l1_pa)
-+		pt[idx2] = ((l1_pa >> 12) << 10) | PVM_PTE_V;
-+	raw_spin_lock(&kpvm->rmap_lock);
-+	hash_add(kpvm->huge_hash, &he->node, gfn0);
-+	raw_spin_unlock(&kpvm->rmap_lock);
-+	pvm_l1_gfns(l1_pt)[idx1] = gfn0;
-+	l1_pt[idx1] = (pfn0 << 10) | (flags & ~PVM_PTE_G) |
-+		      PVM_PTE_V | PVM_PTE_A | PVM_PTE_D;
-+	kvm->stat.pvm_shadow_huge_mapped++;
-+	if (flags & PVM_PTE_W) {
-+		set_page_dirty(pages[0]);
-+		mark_page_dirty(kvm, gfn0);
-+	}
-+	for (i = 0; i < 512; i++)
-+		put_page(pages[i]);
-+	raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
-+	pvm_mmu_write_unlock(kvm);
-+	return 0;
-+
-+out_unpin:
-+	pvm_pfn_ref_put_range(kvm, pfn0, 512);
-+out_put_gup:
-+	raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
-+	pvm_mmu_write_unlock(kvm);
-+	kfree(he);
-+out_release_gup:
-+	for (i = 0; i < 512; i++)
-+		put_page(pages[i]);
-+	return ret;
-+}
-+
-+int pvm_try_map_huge_roots(struct vcpu_pvm *v, unsigned long va, unsigned long gpa,
-+			   unsigned long pte_flags, bool is_user_page,
-+			   unsigned long mmu_seq)
-+{
-+	unsigned long va2m = va & ~(PMD_SIZE - 1);
-+	unsigned long gpa2m = gpa & ~(PMD_SIZE - 1);
-+	unsigned long fl = pte_flags & (PVM_PTE_R | PVM_PTE_W | PVM_PTE_X | PVM_PTE_U);
-+	int rc1 = -EINVAL, rc2 = 0;
-+	unsigned long mmu_s = READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
-+
-+	(void)mmu_seq;
-+	if (v->mode == PVM_MODE_USER) {
-+		if (!is_user_page)
++		/* Base single-letter ISA extensions cannot be disabled */
++		switch (idx) {
++		case KVM_RISCV_ISA_EXT_A:
++		case KVM_RISCV_ISA_EXT_C:
++		case KVM_RISCV_ISA_EXT_D:
++		case KVM_RISCV_ISA_EXT_F:
++		case KVM_RISCV_ISA_EXT_I:
++		case KVM_RISCV_ISA_EXT_M:
 +			return -EINVAL;
-+		rc1 = pvm_try_map_huge_seq(v, v->user_root_pa, va2m, gpa2m, fl, true, mmu_s);
-+		if (rc1 == -EBUSY)
-+			return -EBUSY;
-+		rc2 = pvm_try_map_huge_seq(v, v->sup_root_pa, va2m, gpa2m,
-+					   (fl & ~PVM_PTE_X) | PVM_PTE_U, true, mmu_s);
-+		if (rc2 == -EBUSY)
-+			return -EBUSY;
-+	} else if (!is_user_page) {
-+		rc1 = pvm_try_map_huge_seq(v, v->sup_root_pa, va2m, gpa2m,
-+					   fl | PVM_PTE_U, false, mmu_s);
-+	} else if (va < (1UL << 38)) {
-+		rc1 = pvm_try_map_huge_seq(v, v->sup_root_pa, va2m, gpa2m,
-+					   (fl & ~PVM_PTE_X) | PVM_PTE_U, true, mmu_s);
-+	}
-+	/* rc == 1 means that root already has an L0 table; let the 4K path fill it. */
-+	if ((rc1 == 0 || rc1 == 1) && (rc2 == 0 || rc2 == 1))
-+		return (rc1 == 1 || rc2 == 1) ? 1 : 0;
-+	return -EAGAIN;
-+}
-+
-+static void pvm_mirror_range(struct vcpu_pvm *v, unsigned long dst_root,
-+			     bool only_user, bool strip_x, bool lower_half)
-+{
-+	unsigned long groot_pa, gpgd_hva;
-+	int i, j, k, start, end;
-+
-+	if ((v->v_satp >> 60) != 8)
-+		return;
-+	groot_pa = (v->v_satp & ((1UL << 44) - 1)) << 12;
-+	pvm_pt_wp_mark(v->vcpu.kvm, groot_pa >> PAGE_SHIFT);
-+	if (pvm_gpa_to_hva(v, groot_pa, &gpgd_hva, false))
-+		return;
-+
-+	start = lower_half ? 0 : PVM_GUEST_SUP_SLOT_START;
-+	end = lower_half ? 256 : PVM_GUEST_SUP_SLOT_END;
-+
-+	for (i = start; i < end; i++) {
-+		unsigned long p2 = READ_ONCE(((unsigned long *)gpgd_hva)[i]);
-+		unsigned long va2, l1_hva;
-+
-+		if (!(p2 & PVM_PTE_V))
-+			continue;
-+		va2 = ((unsigned long)i << 30) | (lower_half ? 0 : 0xffffff8000000000UL);
-+		if (p2 & PVM_PTE_LEAF)
-+			continue; /* demand-filled as 4K shadow pages on fault */
-+		pvm_pt_wp_mark(v->vcpu.kvm, (p2 >> 10));
-+		if (pvm_gpa_to_hva(v, (p2 >> 10) << 12, &l1_hva, false))
-+			continue;
-+		if (!in_atomic())
-+			cond_resched();
-+
-+		for (j = 0; j < 512; j++) {
-+			unsigned long p1 = READ_ONCE(((unsigned long *)l1_hva)[j]);
-+
-+			if (!in_atomic() && (j & 63) == 0)
-+				cond_resched();
-+			unsigned long va1 = va2 | ((unsigned long)j << 21), l0_hva;
-+
-+			if (!(p1 & PVM_PTE_V))
-+				continue;
-+			if (p1 & PVM_PTE_LEAF)
-+				continue; /* demand-mapped (2M if host-backed, else 4K) on fault */
-+			pvm_pt_wp_mark(v->vcpu.kvm, (p1 >> 10));
-+			if (pvm_gpa_to_hva(v, (p1 >> 10) << 12, &l0_hva, false))
-+				continue;
-+
-+			for (k = 0; k < 512; k++) {
-+				if ((k & 63) == 0)
-+					pvm_mmu_write_lock(v->vcpu.kvm);
-+				unsigned long p0 = ((unsigned long *)l0_hva)[k];
-+				bool u;
-+				unsigned long va0, gpa, fl;
-+
-+				kvm_pfn_t pfn;
-+
-+				if (!(p0 & PVM_PTE_V) || !(p0 & PVM_PTE_LEAF) ||
-+				    (p0 & (PVM_PTE_R | PVM_PTE_W)) == PVM_PTE_W)
-+					goto next_k;
-+				u = !!(p0 & PVM_PTE_U);
-+				if (only_user && !u)
-+					goto next_k;
-+				va0 = va1 | ((unsigned long)k << 12);
-+				if (!pvm_guest_va_ok(va0, u))
-+					goto next_k;
-+				gpa = (p0 >> 10) << 12;
-+
-+				unsigned long mmu_seq = READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
-+
-+				fl = (p0 & 0x3ff) | PVM_PTE_U;
-+				if (pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT) ||
-+				    pvm_pt_wp_check(v->vcpu.kvm, gpa >> PAGE_SHIFT) ||
-+				    pvm_gfn_needs_dirty_wp(v, gpa >> PAGE_SHIFT))
-+					fl &= ~PVM_PTE_W;
-+				if (strip_x && u)
-+					fl &= ~PVM_PTE_X;
-+				/*
-+				 * Only map writable if FOLL_WRITE succeeds so host
-+				 * COW/KSM pages are never written through the shadow
-+				 * without breaking sharing first.
-+				 */
-+				if ((fl & PVM_PTE_W) &&
-+				    !pvm_gfn_to_pfn_quiet(v->vcpu.kvm, gpa >> PAGE_SHIFT, true, &pfn)) {
-+					set_page_dirty(pfn_to_page(pfn));
-+					mark_page_dirty(v->vcpu.kvm, gpa >> PAGE_SHIFT);
-+				} else {
-+					if ((fl & PVM_PTE_W) && !pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT) &&
-+					    !pvm_gfn_needs_dirty_wp(v, gpa >> PAGE_SHIFT))
-+						mark_page_dirty(v->vcpu.kvm, gpa >> PAGE_SHIFT);
-+					fl &= ~PVM_PTE_W;
-+					if (pvm_gfn_to_pfn_quiet(v->vcpu.kvm, gpa >> PAGE_SHIFT, false, &pfn))
-+						goto next_k; /* MMIO or fault-in: leave unmapped */
-+				}
-+				pvm_map_leaf_seq_locked(v, dst_root, va0, pfn << PAGE_SHIFT,
-+						fl, 0, mmu_seq, gpa >> PAGE_SHIFT);
-+next_k:
-+				if ((k & 63) == 63 || k == 511)
-+					pvm_mmu_write_unlock(v->vcpu.kvm);
-+			}
-+		}
-+	}
-+}
-+
-+void pvm_sync_kernel_shadow(struct vcpu_pvm *v)
-+{
-+	int flush_seq = atomic_read(&v->tlb_flush_seq);
-+
-+	if ((v->v_satp >> 60) == 0) {
-+		unsigned long gpa;
-+
-+		if (!v->bare_dropped) {
-+			unsigned long *sup = (unsigned long *)pvm_pa_to_hva(v->sup_root_pa);
-+
-+			for (gpa = 0x80000000UL; gpa < 0x84000000UL; gpa += PMD_SIZE) {
-+				unsigned long mmu_seq = READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
-+				unsigned long fl = PVM_PTE_R | PVM_PTE_W | PVM_PTE_X | PVM_PTE_U;
-+
-+				pvm_try_map_huge_seq(v, v->sup_root_pa, gpa, gpa, fl, false, mmu_seq);
-+			}
-+			for (gpa = 0x80000000UL; gpa < 0x84000000UL; gpa += PAGE_SIZE) {
-+				kvm_pfn_t pfn;
-+				unsigned long mmu_seq = READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
-+				unsigned long pte2 = sup[(gpa >> 30) & 0x1ff];
-+				unsigned long *l1p;
-+
-+				if ((pte2 & PVM_PTE_V) && (pte2 & PVM_PTE_LEAF))
-+					break;
-+				if (pte2 & PVM_PTE_V) {
-+					l1p = (unsigned long *)pvm_pa_to_hva((pte2 >> 10) << 12);
-+					if (l1p[(gpa >> 21) & 0x1ff] & PVM_PTE_V)
-+						continue;
-+				}
-+				{
-+					unsigned long fl = PVM_PTE_R | PVM_PTE_W |
-+						   PVM_PTE_X | PVM_PTE_U;
-+
-+					if (pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT) ||
-+					    pvm_pt_wp_check(v->vcpu.kvm, gpa >> PAGE_SHIFT) ||
-+					    pvm_gfn_needs_dirty_wp(v, gpa >> PAGE_SHIFT))
-+						fl &= ~PVM_PTE_W;
-+					if ((fl & PVM_PTE_W) &&
-+					    pvm_gfn_to_pfn_quiet(v->vcpu.kvm, gpa >> PAGE_SHIFT, true, &pfn))
-+						fl &= ~PVM_PTE_W;
-+					if (!pvm_gfn_to_pfn_quiet(v->vcpu.kvm, gpa >> PAGE_SHIFT,
-+								  fl & PVM_PTE_W, &pfn))
-+						pvm_map_leaf_seq(v, v->sup_root_pa, gpa,
-+								 pfn << PAGE_SHIFT, fl, 0,
-+								 mmu_seq, gpa >> PAGE_SHIFT);
-+				}
-+			}
-+		}
-+	} else {
-+		/*
-+		 * Tear down all guest shadow subtrees (slots 0..267) so stale 4K
-+		 * mappings from split hugepages, text_poke, or previous mm cannot
-+		 * survive a TLB flush or page-table switch. Host slots >= 275
-+		 * are never touched.
-+		 */
-+		pvm_shadow_clear_guest_range(v, v->sup_root_pa, PVM_GUEST_SUP_SLOT_END);
-+		v->bare_dropped = true;
-+		if (v->v_sstatus & SR_SUM)
-+			if (v->v_sstatus & SR_SUM)
-+			pvm_mirror_range(v, v->sup_root_pa, false, true, true);
-+		pvm_mirror_range(v, v->sup_root_pa, false, true, false);
-+	}
-+	v->sup_synced_satp = v->v_satp;
-+	/*
-+	 * Only mark clean if no concurrent dirty-log/mmu_notifier/memslot zap
-+	 * happened during the rebuild; otherwise pvm_vcpu_run will retry.
-+	 */
-+	if (atomic_read(&v->tlb_flush_seq) == flush_seq && !READ_ONCE(v->tlb_flush_req))
-+		v->kernel_dirty = false;
-+	v->hctx.loaded_satp = 0;
-+}
-+
-+void pvm_sync_user_shadow(struct vcpu_pvm *v)
-+{
-+	int flush_seq = atomic_read(&v->tlb_flush_seq);
-+
-+	pvm_shadow_clear_guest_range(v, v->user_root_pa, 256);
-+	pvm_mirror_range(v, v->user_root_pa, true, false, true);
-+	if (atomic_read(&v->tlb_flush_seq) == flush_seq && !READ_ONCE(v->tlb_flush_req))
-+		v->user_dirty = false;
-+	v->hctx.loaded_satp = 0;
-+}
-+
-+unsigned long pvm_active_satp(struct vcpu_pvm *v)
-+{
-+	unsigned long root = (v->mode == PVM_MODE_USER) ? v->user_root_pa : v->sup_root_pa;
-+
-+	return SATP_SV39 | (root >> PAGE_SHIFT);
-+}
-+
-+/*
-+ * Detach each PGD slot under mmu_lock, then free the detached subtree outside
-+ * the lock so concurrent WP walks or PTE insertions never touch freed pages.
-+ */
-+void pvm_shadow_clear_guest_range(struct vcpu_pvm *v, unsigned long root_pa, int end_slot)
-+{
-+	unsigned long *pt = (unsigned long *)pvm_pa_to_hva(root_pa);
-+	unsigned long irqflags;
-+	int i;
-+
-+	for (i = 0; i < end_slot; i++) {
-+		unsigned long pte;
-+
-+		raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
-+		pte = pt[i];
-+		pt[i] = 0;
-+		raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
-+
-+		if ((pte & PVM_PTE_V) && !(pte & PVM_PTE_LEAF))
-+			pvm_free_subtree(v, pvm_pa_to_hva((pte >> 10) << 12), 1);
-+	}
-+}
-+
-+bool pvm_gfn_needs_dirty_wp(struct vcpu_pvm *v, gfn_t gfn)
-+{
-+	struct kvm_memory_slot *slot = gfn_to_memslot(v->vcpu.kvm, gfn);
-+
-+	if (!slot || !(slot->flags & KVM_MEM_LOG_DIRTY_PAGES) || !slot->dirty_bitmap)
-+		return false;
-+	return !test_bit(gfn - slot->base_gfn, slot->dirty_bitmap);
-+}
-+
-+void pvm_pt_wp_mark(struct kvm *kvm, gfn_t gfn)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_pt_wp_entry *e;
-+	unsigned long flags;
-+
-+	if (pvm_pt_wp_check(kvm, gfn))
-+		return;
-+	e = kmalloc(sizeof(*e), GFP_ATOMIC);
-+	if (!e)
-+		return;
-+	e->gfn = gfn;
-+	raw_spin_lock_irqsave(&kpvm->wp_lock, flags);
-+	if (pvm_pt_wp_check(kvm, gfn)) {
-+		raw_spin_unlock_irqrestore(&kpvm->wp_lock, flags);
-+		kfree(e);
-+		return;
-+	}
-+	hash_add_rcu(kpvm->pt_wp_hash, &e->node, gfn);
-+	{
-+		unsigned long blk = gfn >> 9;
-+		void *old = xa_load(&kpvm->pt_wp_2m, blk);
-+		unsigned long cnt = old ? xa_to_value(old) : 0;
-+
-+		xa_store(&kpvm->pt_wp_2m, blk, xa_mk_value(cnt + 1), GFP_ATOMIC);
-+	}
-+	raw_spin_unlock_irqrestore(&kpvm->wp_lock, flags);
-+}
-+
-+bool pvm_pt_wp_check(struct kvm *kvm, gfn_t gfn)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_pt_wp_entry *e;
-+	bool found = false;
-+
-+	rcu_read_lock();
-+	hash_for_each_possible_rcu(kpvm->pt_wp_hash, e, node, gfn) {
-+		if (READ_ONCE(e->gfn) == gfn) {
-+			found = true;
++		default:
++			clear_bit(idx, v->isa_ext);
 +			break;
 +		}
 +	}
-+	rcu_read_unlock();
-+	return found;
++	if (idx == KVM_RISCV_ISA_EXT_SSAIA) {
++		v->ssaia = !!val;
++		if (v->ssaia)
++			__set_bit(RISCV_ISA_EXT_SSAIA, v->vcpu.arch.isa);
++		else
++			__clear_bit(RISCV_ISA_EXT_SSAIA, v->vcpu.arch.isa);
++	}
++	return 0;
 +}
 +
-+void pvm_pt_wp_unmark(struct kvm *kvm, gfn_t gfn)
++/* ---------------- Module init/exit ---------------- */
++int pvm_vcpu_init_pvm(struct kvm_vcpu *vcpu)
 +{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_pt_wp_entry *e;
-+	struct hlist_node *tmp;
-+	unsigned long flags;
++	struct vcpu_pvm *v = to_pvm(vcpu);
 +
-+	raw_spin_lock_irqsave(&kpvm->wp_lock, flags);
-+	hash_for_each_possible_safe(kpvm->pt_wp_hash, e, tmp, node, gfn) {
-+		if (e->gfn == gfn) {
-+			unsigned long blk = gfn >> 9;
-+			void *old;
-+
-+			hash_del_rcu(&e->node);
-+			kfree_rcu(e, rcu);
-+			old = xa_load(&kpvm->pt_wp_2m, blk);
-+			if (old && xa_to_value(old) > 1)
-+				xa_store(&kpvm->pt_wp_2m, blk,
-+					 xa_mk_value(xa_to_value(old) - 1), GFP_ATOMIC);
-+			else
-+				xa_erase(&kpvm->pt_wp_2m, blk);
-+			break;
-+		}
-+	}
-+	raw_spin_unlock_irqrestore(&kpvm->wp_lock, flags);
-+}
-+
-+void pvm_pt_wp_free_all(struct kvm *kvm)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_pt_wp_entry *e;
-+	struct hlist_node *tmp;
-+	int bkt;
-+
-+	hash_for_each_safe(kpvm->pt_wp_hash, bkt, tmp, e, node) {
-+		hash_del(&e->node);
-+		kfree_rcu(e, rcu);
-+	}
++	v->switcher_stack = (void *)__get_free_pages(GFP_KERNEL, 3);
++	if (!v->switcher_stack)
++		return -ENOMEM;
++	v->tf_ptr = &v->tf;
++	v->hctx_ptr = &v->hctx;
 +	/*
-+	 * Drain any residual pin counts (e.g. if an atomic xa_store decrement
-+	 * failed under memory pressure) before destroying the xarray.
++	 * Reserve top 16 bytes of the per-vCPU switcher stack: [top+8] holds v
++	 * so U-mode trap entry can locate this vCPU without any global state.
 +	 */
++	v->hctx.stack_top = (unsigned long)v->switcher_stack + (8 * PAGE_SIZE) - 16;
++	*(struct vcpu_pvm **)((unsigned long)v->switcher_stack + (8 * PAGE_SIZE) - 8) = v;
++	v->mode = PVM_MODE_SUPERVISOR;
++	v->hart_id = vcpu->vcpu_idx;
++	v->mp_state = (vcpu->vcpu_idx == 0) ? KVM_MP_STATE_RUNNABLE : KVM_MP_STATE_UNINITIALIZED;
++	raw_spin_lock_init(&v->sip_lock);
++	raw_spin_lock_init(&v->mmu_lock);
++	atomic_set(&v->tlb_flush_seq, 0);
++	atomic_set(&v->tlb_flush_ack, 0);
++	/* Base ISA bitmap: a(0), c(2), i(8), m(12), s(18), u(20), plus f/d if host has D */
++	v->isa = (1UL << 0) | (1UL << 2) | (1UL << 8) | (1UL << 12) |
++		 (1UL << 18) | (1UL << 20);
++	if (riscv_has_extension_likely(RISCV_ISA_EXT_D))
++		v->isa |= (1UL << 3) | (1UL << 5);
++	v->ssaia = kvm_riscv_aia_available();
++	if (v->ssaia)
++		__set_bit(RISCV_ISA_EXT_SSAIA, vcpu->arch.isa);
 +	{
-+		unsigned long index;
-+		void *entry;
-+
-+		xa_for_each(&kpvm->pfn_refs, index, entry)
-+			put_page(pfn_to_page(index));
-+	}
-+	xa_destroy(&kpvm->pt_wp_2m);
-+	xa_destroy(&kpvm->pfn_refs);
-+	WARN_ON_ONCE(!hash_empty(kpvm->rmap_hash));
-+	WARN_ON_ONCE(!hash_empty(kpvm->huge_hash));
-+	synchronize_rcu();
-+}
-+
-+/* ---------------- Deferred shadow / host-pin reaper ---------------- */
-+static struct pvm_reap_batch *pvm_reap_alloc_struct(gfp_t gfp)
-+{
-+	struct pvm_reap_batch *b;
-+	int i;
-+
-+	b = kzalloc(sizeof(*b) + KVM_MAX_VCPUS * sizeof(int), gfp);
-+	if (!b)
-+		return NULL;
-+	INIT_LIST_HEAD(&b->list);
-+	INIT_LIST_HEAD(&b->dead_rmap);
-+	INIT_LIST_HEAD(&b->dead_huge);
-+	INIT_LIST_HEAD(&b->dead_pts);
-+	for (i = 0; i < KVM_MAX_VCPUS; i++)
-+		b->seqs[i] = -1;
-+	return b;
-+}
-+
-+static struct pvm_reap_batch *pvm_reap_batch_get(struct kvm *kvm)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_reap_batch *b = pvm_reap_alloc_struct(GFP_ATOMIC);
-+	unsigned long flags;
-+
-+	if (b)
-+		return b;
-+	/* Pre-allocated emergency batch: waits for global quiescence. */
-+	spin_lock_irqsave(&kpvm->reap_lock, flags);
-+	b = kpvm->emerg_batch;
-+	if (b && !kpvm->emerg_in_use) {
 +		int i;
 +
-+		kpvm->emerg_in_use = true;
-+		INIT_LIST_HEAD(&b->list);
-+		b->global = true;
-+		for (i = 0; i < KVM_MAX_VCPUS; i++)
-+			b->seqs[i] = -1;
-+	} else {
-+		b = NULL;
++		for (i = 0; i < ARRAY_SIZE(pvm_isa_ext_whitelist); i++)
++			set_bit(pvm_isa_ext_whitelist[i], v->isa_ext);
 +	}
-+	spin_unlock_irqrestore(&kpvm->reap_lock, flags);
-+	return b;
++	v->timer_freq = riscv_timebase ? riscv_timebase : 10000000ULL;
++	hrtimer_setup(&v->timer, pvm_timer_fn, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++	kvm_pvm_aia_vcpu_init(vcpu);
++	if (pvm_mmu_init_vcpu(v)) {
++		kvm_pvm_aia_vcpu_deinit(vcpu);
++		free_pages((unsigned long)v->switcher_stack, 3);
++		v->switcher_stack = NULL;
++		return -ENOMEM;
++	}
++	v->huge_gup_pages = kcalloc(512, sizeof(struct page *), GFP_KERNEL);
++	if (!v->huge_gup_pages) {
++		pvm_mmu_destroy_vcpu(v);
++		kvm_pvm_aia_vcpu_deinit(vcpu);
++		free_pages((unsigned long)v->switcher_stack, 3);
++		v->switcher_stack = NULL;
++		return -ENOMEM;
++	}
++	return 0;
 +}
 +
-+/*
-+ * Request remote TLB invalidation on all vCPUs and snapshot their seqs.
-+ * full=true marks shadows dirty (full rebuild); full=false only requires an
-+ * sfence.vma on next entry because individual PTEs were already zapped/WP'd.
-+ */
-+static void pvm_reap_request_flush(struct kvm *kvm, struct pvm_reap_batch *b, bool full)
++void pvm_vcpu_uninit_pvm(struct kvm_vcpu *vcpu)
 +{
-+	struct kvm_vcpu *vcpu;
-+	unsigned long i;
++	struct vcpu_pvm *v = to_pvm(vcpu);
 +
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		struct vcpu_pvm *v = to_pvm(vcpu);
-+		int seq;
++	kfree(v->huge_gup_pages);
++	v->huge_gup_pages = NULL;
 +
-+		if (full) {
-+			v->kernel_dirty = true;
-+			v->user_dirty = true;
-+			WRITE_ONCE(v->tlb_flush_req, true);
-+		} else {
-+			WRITE_ONCE(v->mmu_sync_req, true);
-+		}
-+		smp_wmb(); /* Publish request before seq so ack implies service. */
-+		seq = atomic_inc_return(&v->tlb_flush_seq);
-+		if (b && !b->global && i < KVM_MAX_VCPUS)
-+			b->seqs[i] = READ_ONCE(vcpu->arch.ran_atleast_once) ? seq : -1;
-+		if (READ_ONCE(vcpu->arch.ran_atleast_once))
-+			kvm_vcpu_kick(vcpu);
-+	}
-+	smp_mb(); /* Order request publication before observing state. */
-+}
-+
-+static bool pvm_reap_batch_ready(struct kvm *kvm, struct pvm_reap_batch *b)
-+{
-+	struct kvm_vcpu *vcpu;
-+	unsigned long i;
-+
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		struct vcpu_pvm *v = to_pvm(vcpu);
-+
-+		if (!b->global && (i >= KVM_MAX_VCPUS || b->seqs[i] < 0))
-+			continue;
-+		/*
-+		 * A vCPU outside KVM_RUN has already executed sfence.vma on exit
-+		 * to the host satp and must service mmu_sync_req/tlb_flush_req
-+		 * before entering U-mode again.
-+		 */
-+		if (!READ_ONCE(vcpu->arch.ran_atleast_once) ||
-+		    !READ_ONCE(vcpu->wants_to_run))
-+			continue;
-+		if (!b->global &&
-+		    (int)(atomic_read(&v->tlb_flush_ack) - b->seqs[i]) >= 0)
-+			continue;
-+		if (b->global &&
-+		    atomic_read(&v->tlb_flush_ack) == atomic_read(&v->tlb_flush_seq))
-+			continue;
-+		return false;
-+	}
-+	return true;
-+}
-+
-+static void pvm_reap_free_batch(struct kvm *kvm, struct pvm_reap_batch *b)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_rmap_entry *e, *et;
-+	struct pvm_huge_entry *he, *het;
-+	struct page *pg, *pt;
-+
-+	list_for_each_entry_safe(e, et, &b->dead_rmap, dead_node) {
-+		list_del(&e->dead_node);
-+		pvm_pfn_ref_put(kvm, e->pfn);
-+		kfree(e);
-+	}
-+	list_for_each_entry_safe(he, het, &b->dead_huge, dead_node) {
-+		list_del(&he->dead_node);
-+		pvm_pfn_ref_put_range(kvm, he->base_pfn, 512);
-+		kfree(he);
-+	}
-+	list_for_each_entry_safe(pg, pt, &b->dead_pts, lru) {
-+		unsigned int order = pg->private;
-+
-+		pg->private = 0;
-+		list_del(&pg->lru);
-+		free_pages((unsigned long)page_address(pg), order);
-+	}
-+	if (b == kpvm->emerg_batch) {
-+		unsigned long flags;
-+
-+		/* Drain overflow entries after global quiescence. */
-+		raw_spin_lock_irqsave(&kpvm->rmap_lock, flags);
-+		list_for_each_entry_safe(e, et, &kpvm->overflow_rmap, dead_node) {
-+			list_del(&e->dead_node);
-+			pvm_pfn_ref_put(kvm, e->pfn);
-+			kfree(e);
-+		}
-+		list_for_each_entry_safe(he, het, &kpvm->overflow_huge, dead_node) {
-+			list_del(&he->dead_node);
-+			pvm_pfn_ref_put_range(kvm, he->base_pfn, 512);
-+			kfree(he);
-+		}
-+		raw_spin_unlock_irqrestore(&kpvm->rmap_lock, flags);
-+		spin_lock_irqsave(&kpvm->reap_lock, flags);
-+		INIT_LIST_HEAD(&b->list);
-+		b->global = false;
-+		kpvm->emerg_in_use = false;
-+		spin_unlock_irqrestore(&kpvm->reap_lock, flags);
-+	} else {
-+		kfree(b);
-+	}
-+}
-+
-+static void pvm_reap_queue(struct kvm *kvm, struct pvm_reap_batch *b)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	unsigned long flags;
-+
-+	if (!b) {
-+		schedule_delayed_work(&kpvm->reap_work, msecs_to_jiffies(5));
-+		return;
-+	}
-+	raw_spin_lock_irq(&kpvm->rmap_lock);
-+	list_splice_tail_init(&kpvm->overflow_rmap, &b->dead_rmap);
-+	list_splice_tail_init(&kpvm->overflow_huge, &b->dead_huge);
-+	raw_spin_unlock_irq(&kpvm->rmap_lock);
-+	if (list_empty(&b->dead_rmap) && list_empty(&b->dead_huge) &&
-+	    list_empty(&b->dead_pts)) {
-+		if (b == kpvm->emerg_batch) {
-+			spin_lock_irqsave(&kpvm->reap_lock, flags);
-+			b->global = false;
-+			kpvm->emerg_in_use = false;
-+			spin_unlock_irqrestore(&kpvm->reap_lock, flags);
-+		} else {
-+			kfree(b);
-+		}
-+		return;
-+	}
-+	spin_lock_irqsave(&kpvm->reap_lock, flags);
-+	list_add_tail(&b->list, &kpvm->reap_batches);
-+	spin_unlock_irqrestore(&kpvm->reap_lock, flags);
-+	schedule_delayed_work(&kpvm->reap_work, msecs_to_jiffies(5));
-+}
-+
-+void pvm_reap_try(struct kvm *kvm)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_reap_batch *b, *tmp;
-+
-+	LIST_HEAD(ready);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&kpvm->reap_lock, flags);
-+	list_for_each_entry_safe(b, tmp, &kpvm->reap_batches, list) {
-+		if (pvm_reap_batch_ready(kvm, b))
-+			list_move_tail(&b->list, &ready);
-+	}
-+	spin_unlock_irqrestore(&kpvm->reap_lock, flags);
-+
-+	list_for_each_entry_safe(b, tmp, &ready, list) {
-+		list_del(&b->list);
-+		pvm_reap_free_batch(kvm, b);
-+	}
-+}
-+
-+static void pvm_reap_work_fn(struct work_struct *work)
-+{
-+	struct kvm_pvm_arch *kpvm = container_of(to_delayed_work(work),
-+						 struct kvm_pvm_arch, reap_work);
-+	struct kvm *kvm = container_of(kpvm, struct kvm, arch.pvm);
-+	unsigned long flags;
-+	bool pending;
-+
-+	pvm_reap_try(kvm);
-+	spin_lock_irqsave(&kpvm->reap_lock, flags);
-+	pending = !list_empty(&kpvm->reap_batches);
-+	spin_unlock_irqrestore(&kpvm->reap_lock, flags);
-+	if (pending)
-+		schedule_delayed_work(&kpvm->reap_work, msecs_to_jiffies(5));
-+}
-+
-+void pvm_reap_init(struct kvm *kvm)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+
-+	spin_lock_init(&kpvm->reap_lock);
-+	INIT_LIST_HEAD(&kpvm->reap_batches);
-+	INIT_LIST_HEAD(&kpvm->overflow_rmap);
-+	INIT_LIST_HEAD(&kpvm->overflow_huge);
-+	INIT_DELAYED_WORK(&kpvm->reap_work, pvm_reap_work_fn);
-+	kpvm->emerg_batch = pvm_reap_alloc_struct(GFP_KERNEL);
-+}
-+
-+void pvm_reap_destroy(struct kvm *kvm)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct pvm_reap_batch *b, *tmp;
-+
-+	/* All vCPUs have already been destroyed: no U-mode TLB entries remain. */
-+	list_for_each_entry_safe(b, tmp, &kpvm->reap_batches, list) {
-+		list_del(&b->list);
-+		pvm_reap_free_batch(kvm, b);
-+	}
-+	/* Drain any residual overflow entries (all vCPUs are already gone). */
++	hrtimer_cancel(&v->timer);
 +	{
-+		struct pvm_rmap_entry *e, *et;
-+		struct pvm_huge_entry *he, *het;
++		unsigned long sl_flags;
 +
-+		list_for_each_entry_safe(e, et, &kpvm->overflow_rmap, dead_node) {
-+			list_del(&e->dead_node);
-+			pvm_pfn_ref_put(kvm, e->pfn);
-+			kfree(e);
-+		}
-+		list_for_each_entry_safe(he, het, &kpvm->overflow_huge, dead_node) {
-+			list_del(&he->dead_node);
-+			pvm_pfn_ref_put_range(kvm, he->base_pfn, 512);
-+			kfree(he);
-+		}
++		raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
++		raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
 +	}
-+	kfree(kpvm->emerg_batch);
-+	kpvm->emerg_batch = NULL;
++	kvm_pvm_aia_vcpu_deinit(vcpu);
++	pvm_mmu_destroy_vcpu(v);
++	if (v->switcher_stack) {
++		free_pages((unsigned long)v->switcher_stack, 3);
++		v->switcher_stack = NULL;
++	}
 +}
 +
-+/*
-+ * Walk a detached shadow subtree WITHOUT freeing pages or dropping host pins:
-+ * move rmap/huge entries and table pages onto batch for post-shootdown reap.
-+ */
-+/* Caller holds v->mmu_lock. */
-+static void pvm_detach_subtree(struct kvm *kvm, struct pvm_reap_batch *b,
-+			       unsigned long table_hva, int level)
++static int __init pvm_init(void)
 +{
-+	unsigned long *pt = (unsigned long *)table_hva;
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	struct page *pg = virt_to_page(pt);
-+	int i;
++	int r;
 +
-+	if (level == 1) {
-+		gfn_t *gfns = pvm_l1_gfns(pt);
-+
-+		for (i = 0; i < 512; i++) {
-+			unsigned long pte = pt[i];
-+
-+			if (!(pte & PVM_PTE_V))
-+				continue;
-+			if (!(pte & PVM_PTE_LEAF)) {
-+				pt[i] = 0;
-+				pvm_detach_subtree(kvm, b, pvm_pa_to_hva((pte >> 10) << 12), 0);
-+			} else {
-+				gfn_t base_gfn = gfns[i];
-+				bool moved = false;
-+
-+				pt[i] = 0;
-+				if (base_gfn != PVM_INVALID_GFN) {
-+					struct pvm_huge_entry *e;
-+					struct hlist_node *tmp;
-+
-+					gfns[i] = PVM_INVALID_GFN;
-+					raw_spin_lock(&kpvm->rmap_lock);
-+					hash_for_each_possible_safe(kpvm->huge_hash, e, tmp,
-+								    node, base_gfn) {
-+						if (e->l1_ptep == &pt[i] &&
-+						    e->base_gfn == base_gfn) {
-+							hash_del(&e->node);
-+							list_add_tail(&e->dead_node, &b->dead_huge);
-+							moved = true;
-+							break;
-+						}
-+					}
-+					raw_spin_unlock(&kpvm->rmap_lock);
-+				}
-+				if (!moved)
-+					pvm_pfn_ref_put_range(kvm, pte >> 10, 512);
-+			}
-+		}
-+	} else {
-+		gfn_t *gfns = pvm_l0_gfns(pt);
-+
-+		raw_spin_lock(&kpvm->rmap_lock);
-+		for (i = 0; i < 512; i++) {
-+			unsigned long pte = pt[i];
-+			gfn_t gfn = gfns[i];
-+			bool moved = false;
-+
-+			pt[i] = 0;
-+			if (gfn != PVM_INVALID_GFN) {
-+				struct pvm_rmap_entry *e;
-+				struct hlist_node *tmp;
-+
-+				gfns[i] = PVM_INVALID_GFN;
-+				hash_for_each_possible_safe(kpvm->rmap_hash, e, tmp, node, gfn) {
-+					if (e->ptep == &pt[i] && e->gfn == gfn) {
-+						hash_del(&e->node);
-+						if ((pte & PVM_PTE_V) && (pte & PVM_PTE_LEAF)) {
-+							e->pfn = pte >> 10;
-+							list_add_tail(&e->dead_node, &b->dead_rmap);
-+						} else {
-+							kfree(e);
-+						}
-+						moved = true;
-+						break;
-+					}
-+				}
-+			}
-+			if (!moved && (pte & PVM_PTE_V) && (pte & PVM_PTE_LEAF))
-+				pvm_pfn_ref_put(kvm, pte >> 10);
-+		}
-+		raw_spin_unlock(&kpvm->rmap_lock);
++	if (IS_ENABLED(CONFIG_PVM_GUEST))
++		return -ENODEV;
++	if ((csr_read(CSR_SATP) >> 60) != 8) {
++		pr_err("kvm-pvm: host kernel must run with Sv39 paging\n");
++		return -ENODEV;
 +	}
-+	/*
-+	 * Store allocation order in page->private (without setting PG_private)
-+	 * so the reaper can free order-0 L2 or order-1 L1/L0 tables correctly.
-+	 */
-+	pg->private = 1;
-+	list_add_tail(&pg->lru, &b->dead_pts);
-+}
 +
-+static void pvm_detach_guest_range(struct vcpu_pvm *v, struct pvm_reap_batch *b,
-+				   unsigned long root_pa, int end_slot)
++	/* Claim backend exclusivity BEFORE mutating any shared AIA state. */
++	r = kvm_riscv_backend_register(&kvm_riscv_pvm_ops);
++	if (r)
++		return r;
++	r = kvm_init(sizeof(struct vcpu_pvm), __alignof__(struct vcpu_pvm), THIS_MODULE);
++	if (r)
++		goto err_unregister;
++	pr_info("kvm-pvm: RISC-V PVM backend registered\n");
++	return 0;
++err_unregister:
++	kvm_riscv_backend_unregister(&kvm_riscv_pvm_ops);
++	return r;
++}
++module_init(pvm_init);
++
++static void __exit pvm_exit(void)
 +{
-+	unsigned long *pt = (unsigned long *)pvm_pa_to_hva(root_pa);
-+	unsigned long irqflags;
-+	int i;
-+
-+	/* Hold v->mmu_lock across the subtree walk to serialize with rmap walkers. */
-+	raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
-+	for (i = 0; i < end_slot; i++) {
-+		unsigned long pte = pt[i];
-+
-+		pt[i] = 0;
-+		if ((pte & PVM_PTE_V) && !(pte & PVM_PTE_LEAF))
-+			pvm_detach_subtree(v->vcpu.kvm, b, pvm_pa_to_hva((pte >> 10) << 12), 1);
-+	}
-+	raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
++	kvm_exit();
++	kvm_riscv_backend_unregister(&kvm_riscv_pvm_ops);
 +}
-+
-+static void pvm_zap_all_vcpus(struct kvm *kvm)
-+{
-+	struct pvm_reap_batch *b = pvm_reap_batch_get(kvm);
-+	struct kvm_vcpu *vcpu;
-+	unsigned long idx;
-+
-+	kvm_for_each_vcpu(idx, vcpu, kvm) {
-+		struct vcpu_pvm *v = to_pvm(vcpu);
-+
-+		if (b) {
-+			if (v->sup_root_pa)
-+				pvm_detach_guest_range(v, b, v->sup_root_pa,
-+						       PVM_GUEST_SUP_SLOT_END);
-+			if (v->user_root_pa)
-+				pvm_detach_guest_range(v, b, v->user_root_pa, 256);
-+		}
-+		v->hctx.loaded_satp = 0;
-+	}
-+	pvm_reap_request_flush(kvm, b, true);
-+	pvm_reap_queue(kvm, b);
-+}
-+
-+/*
-+ * Unlink one 4K rmap entry at ptep and defer its host-pin drop to batch.
-+ * Caller holds v->mmu_lock.
-+ */
-+static void pvm_rmap_defer_zap(struct kvm *kvm, struct pvm_reap_batch *b,
-+			       unsigned long *pt, int idx)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	gfn_t *gfns = pvm_l0_gfns(pt);
-+	unsigned long old = pt[idx];
-+	gfn_t gfn = gfns[idx];
-+	bool moved = false;
-+
-+	pt[idx] = 0;
-+	if (gfn != PVM_INVALID_GFN) {
-+		struct pvm_rmap_entry *e;
-+		struct hlist_node *tmp;
-+
-+		gfns[idx] = PVM_INVALID_GFN;
-+		raw_spin_lock(&kpvm->rmap_lock);
-+		hash_for_each_possible_safe(kpvm->rmap_hash, e, tmp, node, gfn) {
-+			if (e->ptep == &pt[idx] && e->gfn == gfn) {
-+				hash_del(&e->node);
-+				if (old & PVM_PTE_V) {
-+					e->pfn = old >> 10;
-+					if (b)
-+						list_add_tail(&e->dead_node, &b->dead_rmap);
-+					else
-+						list_add_tail(&e->dead_node, &kpvm->overflow_rmap);
-+				} else {
-+					kfree(e);
-+				}
-+				moved = true;
-+				break;
-+			}
-+		}
-+		raw_spin_unlock(&kpvm->rmap_lock);
-+	}
-+	if (!moved && (old & PVM_PTE_V) && (old & PVM_PTE_LEAF))
-+		pvm_pfn_ref_put(kvm, old >> 10);
-+}
-+
-+static void pvm_huge_defer_zap(struct kvm *kvm, struct pvm_reap_batch *b,
-+			       unsigned long *pt, int idx)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	gfn_t *gfns = pvm_l1_gfns(pt);
-+	unsigned long old = pt[idx];
-+	gfn_t base_gfn = gfns[idx];
-+
-+	pt[idx] = 0;
-+	if ((old & PVM_PTE_V) && (old & PVM_PTE_LEAF)) {
-+		if (base_gfn != PVM_INVALID_GFN) {
-+			struct pvm_huge_entry *e;
-+			struct hlist_node *tmp;
-+			bool moved = false;
-+
-+			gfns[idx] = PVM_INVALID_GFN;
-+			raw_spin_lock(&kpvm->rmap_lock);
-+			hash_for_each_possible_safe(kpvm->huge_hash, e, tmp, node, base_gfn) {
-+				if (e->l1_ptep == &pt[idx] && e->base_gfn == base_gfn) {
-+					hash_del(&e->node);
-+					if (b)
-+						list_add_tail(&e->dead_node, &b->dead_huge);
-+					else
-+						list_add_tail(&e->dead_node, &kpvm->overflow_huge);
-+					moved = true;
-+					break;
-+				}
-+			}
-+			raw_spin_unlock(&kpvm->rmap_lock);
-+			if (!moved)
-+				pvm_pfn_ref_put_range(kvm, old >> 10, 512);
-+		} else {
-+			pvm_pfn_ref_put_range(kvm, old >> 10, 512);
-+		}
-+		kvm->stat.pvm_shadow_huge_split++;
-+	}
-+}
-+
-+/*
-+ * Selectively zap (unmap=true, deferring host page unpin until shootdown) or
-+ * write-protect (unmap=false, for dirty-log re-protection) shadow PTEs of @gfn.
-+ * Lock order: kvm->mmu_lock (held by caller) -> v->mmu_lock -> rmap_lock.
-+ * For unmap=false, a per-call generation cursor (wp_gen) skips entries
-+ * already processed so buckets with >64 aliases never loop forever.
-+ */
-+static void pvm_rmap_walk_gfn(struct kvm *kvm, struct pvm_reap_batch *b,
-+			      gfn_t gfn, bool unmap)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	u32 gen = 0;
-+
-+	if (!unmap) {
-+		gen = (u32)atomic_inc_return(&kpvm->rmap_wp_gen);
-+		if (!gen)
-+			gen = (u32)atomic_inc_return(&kpvm->rmap_wp_gen);
-+	}
-+
-+	for (;;) {
-+		struct {
-+			struct vcpu_pvm *v;
-+			unsigned long *ptep;
-+			struct page *l0_page;
-+			gfn_t gfn;
-+		} batch[32];
-+		struct pvm_rmap_entry *e;
-+		unsigned long flags;
-+		int n = 0, i;
-+		bool more = false;
-+
-+		raw_spin_lock_irqsave(&kpvm->rmap_lock, flags);
-+		hash_for_each_possible(kpvm->rmap_hash, e, node, gfn) {
-+			if (e->gfn != gfn || (!unmap && e->wp_gen == gen))
-+				continue;
-+			if (n == ARRAY_SIZE(batch)) {
-+				more = true;
-+				break;
-+			}
-+			if (!unmap)
-+				e->wp_gen = gen;
-+			get_page(e->l0_page);
-+			batch[n].v = e->vcpu;
-+			batch[n].ptep = e->ptep;
-+			batch[n].l0_page = e->l0_page;
-+			batch[n].gfn = gfn;
-+			n++;
-+		}
-+		raw_spin_unlock_irqrestore(&kpvm->rmap_lock, flags);
-+
-+		if (!n)
-+			break;
-+		for (i = 0; i < n; i++) {
-+			struct vcpu_pvm *v = batch[i].v;
-+			unsigned long *pt = (unsigned long *)page_address(batch[i].l0_page);
-+			unsigned long *ptep = batch[i].ptep;
-+			int idx = ptep - pt;
-+
-+			raw_spin_lock_irqsave(&v->mmu_lock, flags);
-+			if (unmap) {
-+				if (pvm_l0_gfns(pt)[idx] == batch[i].gfn) {
-+					pvm_rmap_defer_zap(kvm, b, pt, idx);
-+					v->hctx.loaded_satp = 0;
-+					WRITE_ONCE(v->mmu_sync_req, true);
-+				}
-+			} else {
-+				unsigned long pte = *ptep;
-+
-+				if (pvm_l0_gfns(pt)[idx] == batch[i].gfn &&
-+				    (pte & (PVM_PTE_V | PVM_PTE_W)) == (PVM_PTE_V | PVM_PTE_W)) {
-+					*ptep = pte & ~PVM_PTE_W;
-+					v->hctx.loaded_satp = 0;
-+					WRITE_ONCE(v->mmu_sync_req, true);
-+				}
-+			}
-+			raw_spin_unlock_irqrestore(&v->mmu_lock, flags);
-+			put_page(batch[i].l0_page);
-+		}
-+		if (!more)
-+			break;
-+	}
-+
-+	/* Check 2 MiB shadow leaves covering this GFN */
-+	{
-+		gfn_t base_gfn = gfn & ~511UL;
-+
-+		for (;;) {
-+			struct {
-+				struct vcpu_pvm *v;
-+				unsigned long *ptep;
-+				struct page *l1_page;
-+
-+				kvm_pfn_t base_pfn;
-+			} hbatch[8];
-+			struct pvm_huge_entry *he;
-+			unsigned long flags;
-+			int n = 0, i;
-+			bool more = false;
-+
-+			raw_spin_lock_irqsave(&kpvm->rmap_lock, flags);
-+			hash_for_each_possible(kpvm->huge_hash, he, node, base_gfn) {
-+				if (he->base_gfn != base_gfn || (!unmap && he->wp_gen == gen))
-+					continue;
-+				if (n == ARRAY_SIZE(hbatch)) {
-+					more = true;
-+					break;
-+				}
-+				if (!unmap)
-+					he->wp_gen = gen;
-+				get_page(he->l1_page);
-+				hbatch[n].v = he->vcpu;
-+				hbatch[n].ptep = he->l1_ptep;
-+				hbatch[n].l1_page = he->l1_page;
-+				hbatch[n].base_pfn = he->base_pfn;
-+				n++;
-+			}
-+			raw_spin_unlock_irqrestore(&kpvm->rmap_lock, flags);
-+
-+			if (!n)
-+				break;
-+			for (i = 0; i < n; i++) {
-+				struct vcpu_pvm *v = hbatch[i].v;
-+				unsigned long *pt =
-+					(unsigned long *)page_address(hbatch[i].l1_page);
-+				unsigned long *ptep = hbatch[i].ptep;
-+				int idx = ptep - pt;
-+
-+				raw_spin_lock_irqsave(&v->mmu_lock, flags);
-+				if ((*ptep & (PVM_PTE_V | PVM_PTE_LEAF)) ==
-+				    (PVM_PTE_V | PVM_PTE_LEAF) &&
-+				    (*ptep >> 10) == hbatch[i].base_pfn) {
-+					if (unmap)
-+						pvm_huge_defer_zap(kvm, b, pt, idx);
-+					else
-+						*ptep &= ~PVM_PTE_W;
-+					v->hctx.loaded_satp = 0;
-+					WRITE_ONCE(v->mmu_sync_req, true);
-+				}
-+				raw_spin_unlock_irqrestore(&v->mmu_lock, flags);
-+				put_page(hbatch[i].l1_page);
-+			}
-+			if (!more)
-+				break;
-+		}
-+	}
-+}
-+
-+/*
-+ * Called under kvm->mmu_lock (atomic context) after KVM_GET/CLEAR_DIRTY_LOG
-+ * cleared bitmap bits: write-protect only the shadow PTEs of those GFNs.
-+ */
-+void pvm_shadow_wp_range(struct kvm *kvm, struct kvm_memory_slot *slot,
-+			 unsigned long gfn_offset, unsigned long mask)
-+{
-+	gfn_t base = slot->base_gfn + gfn_offset;
-+	unsigned long bit;
-+
-+	if (!mask)
-+		return;
-+	for_each_set_bit(bit, &mask, BITS_PER_LONG)
-+		pvm_rmap_walk_gfn(kvm, NULL, base + bit, false);
-+	pvm_request_tlb_sync(kvm);
-+}
-+
-+/*
-+ * Called from generic KVM mmu_notifier (invalidate_range_start / clear_flush_young)
-+ * under kvm->mmu_lock (atomic context). Shadow PTEs are cleared immediately,
-+ * while host-page pins and shadow table pages are released only after all
-+ * running vCPUs have acked the TLB shootdown (or left KVM_RUN).
-+ */
-+bool pvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
-+{
-+	struct pvm_reap_batch *b;
-+	gfn_t gfn;
-+
-+	if (range->end - range->start > 4096) {
-+		pvm_zap_all_vcpus(kvm);
-+		return true;
-+	}
-+	b = pvm_reap_batch_get(kvm);
-+	for (gfn = range->start; gfn < range->end; gfn++)
-+		pvm_rmap_walk_gfn(kvm, b, gfn, true);
-+	pvm_request_tlb_sync(kvm);
-+	pvm_reap_queue(kvm, b);
-+	return true;
-+}
-+
-+bool pvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
-+{
-+	struct kvm_pvm_arch *kpvm = to_kvm_pvm(kvm);
-+	bool was_young = atomic_xchg(&kpvm->shadow_young, 0) != 0;
-+
-+	if (was_young)
-+		pvm_unmap_gfn_range(kvm, range);
-+	return was_young;
-+}
-+
-+void pvm_service_tlb_flush(struct vcpu_pvm *v)
-+{
-+	int seq = atomic_read(&v->tlb_flush_seq);
-+	bool full, sync, fenci;
-+
-+	smp_rmb(); /* Pair with request-then-seq publication. */
-+	full = READ_ONCE(v->tlb_flush_req);
-+	sync = READ_ONCE(v->mmu_sync_req);
-+	fenci = READ_ONCE(v->fence_i_req);
-+	if (!full && !sync && !fenci &&
-+	    (int)(seq - atomic_read(&v->tlb_flush_ack)) <= 0)
-+		return;
-+
-+	for (;;) {
-+		/* Atomically consume the exact flags serviced in this pass. */
-+		full = xchg(&v->tlb_flush_req, false);
-+		sync = xchg(&v->mmu_sync_req, false);
-+		fenci = xchg(&v->fence_i_req, false);
-+		if (fenci)
-+			__asm__ __volatile__("fence.i" : : : "memory");
-+		/*
-+		 * Do not take kvm->mmu_lock here; callers may hold it while
-+		 * waiting for this ack. pvm_vcpu_run() rebuilds dirty roots
-+		 * before re-entering U-mode, and loaded_satp = 0 forces a
-+		 * satp reload and sfence.vma.
-+		 */
-+		if (full) {
-+			v->kernel_dirty = true;
-+			v->user_dirty = true;
-+		}
-+		if (full || sync || fenci)
-+			v->hctx.loaded_satp = 0;
-+		smp_mb(); /* Order zap/TLB flush completion before acknowledging seq. */
-+		atomic_set(&v->tlb_flush_ack, seq);
-+		smp_mb();
-+		seq = atomic_read(&v->tlb_flush_seq);
-+		smp_rmb();
-+		full = READ_ONCE(v->tlb_flush_req);
-+		sync = READ_ONCE(v->mmu_sync_req);
-+		fenci = READ_ONCE(v->fence_i_req);
-+		if (!full && !sync && !fenci) {
-+			atomic_set(&v->tlb_flush_ack, seq);
-+			break;
-+		}
-+	}
-+	pvm_reap_try(v->vcpu.kvm);
-+}
-+
-+void pvm_request_tlb_sync(struct kvm *kvm)
-+{
-+	struct kvm_vcpu *vcpu;
-+	unsigned long i;
-+
-+	pvm_reap_request_flush(kvm, NULL, false);
-+	/*
-+	 * Wait for vCPUs with live guest TLB entries to acknowledge the
-+	 * shootdown. Targets service mmu_sync_req without taking
-+	 * kvm->mmu_lock.
-+	 */
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		struct vcpu_pvm *tv = to_pvm(vcpu);
-+		int seq = atomic_read(&tv->tlb_flush_seq);
-+
-+		/* Service the current vCPU's pending requests directly. */
-+		if (vcpu == kvm_get_running_vcpu()) {
-+			pvm_service_tlb_flush(tv);
-+			continue;
-+		}
-+		if (irqs_disabled())
-+			continue;
-+		while ((int)(atomic_read(&tv->tlb_flush_ack) - seq) < 0) {
-+			/*
-+			 * Only OUTSIDE_GUEST_MODE guarantees the vCPU has left
-+			 * U-mode and will check mmu_sync_req before re-entry.
-+			 * EXITING_GUEST_MODE is set by kvm_vcpu_kick() before
-+			 * the target has serviced the request.
-+			 */
-+			if (smp_load_acquire(&vcpu->mode) == OUTSIDE_GUEST_MODE ||
-+			    !READ_ONCE(vcpu->wants_to_run))
-+				break;
-+			cpu_relax();
-+		}
-+	}
-+}
++module_exit(pvm_exit);
 +
 +MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("RISC-V Pagetable-based Virtual Machine (PVM) KVM backend");
 diff --git a/arch/riscv/kvm/pvm/pvm.h b/arch/riscv/kvm/pvm/pvm.h
-new file mode 100644
-index 0000000000..6356ea1d89
---- /dev/null
+index 6356ea1d89..a9c8d0194f 100644
+--- a/arch/riscv/kvm/pvm/pvm.h
 +++ b/arch/riscv/kvm/pvm/pvm.h
-@@ -0,0 +1,286 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __KVM_RISCV_PVM_BACKEND_H
-+#define __KVM_RISCV_PVM_BACKEND_H
-+
-+#include <linux/kvm_host.h>
-+#include <linux/hashtable.h>
-+#include <kvm/iodev.h>
-+#include <linux/kvm_types.h>
-+#include <linux/mm.h>
-+#include <linux/spinlock.h>
-+#include <linux/list.h>
-+#include <linux/hrtimer.h>
-+#include <linux/kvm_irqfd.h>
-+#include <asm/kvm_vcpu_fp.h>
-+#include <asm/csr.h>
-+#include <asm/ptrace.h>
-+
-+#define PVM_MODE_SUPERVISOR	0
-+#define PVM_MODE_USER		1
-+
-+/* Guest VA windows (Sv39 PGD slots): user 0..255, guest kernel 256..267, host 275..511 */
-+#define PVM_GUEST_SUP_SLOT_START	256
-+#define PVM_GUEST_SUP_SLOT_END		268
-+#define PVM_HOST_SLOT_START		275
-+#define PVM_HOST_SLOT_END		512
-+
-+#define SATP_SV39	(8UL << 60)
-+#define PVM_PTE_V	(1UL << 0)
-+#define PVM_PTE_R	(1UL << 1)
-+#define PVM_PTE_W	(1UL << 2)
-+#define PVM_PTE_X	(1UL << 3)
-+#define PVM_PTE_U	(1UL << 4)
-+#define PVM_PTE_G	(1UL << 5)
-+#define PVM_PTE_A	(1UL << 6)
-+#define PVM_PTE_D	(1UL << 7)
-+#define PVM_PTE_LEAF	(PVM_PTE_R | PVM_PTE_W | PVM_PTE_X)
-+
-+/* Trap frame layout matching switcher.S (288 bytes) */
-+struct pvm_trap_frame {
-+	unsigned long ra, gp, tp, t0, t1, t2, s0, s1;
-+	unsigned long a0, a1, a2, a3, a4, a5, a6, a7;
-+	unsigned long s2, s3, s4, s5, s6, s7, s8, s9, s10, s11;
-+	unsigned long t3, t4, t5, t6;
-+	unsigned long sp, sepc, sstatus, scause, stval;
-+};
-+
-+/* Host S-mode context saved while guest runs in U-mode */
-+struct pvm_hart_ctx {
-+	unsigned long stack_top;
-+	unsigned long host_gp;
-+	unsigned long host_tp;
-+	unsigned long host_stvec;
-+	unsigned long loaded_satp;
-+	unsigned long host_sie;
-+	unsigned long host_sscratch;
-+	unsigned long host_sstatus;
-+	unsigned long host_satp;
-+	/* Saved host C return context (setjmp-style) */
-+	unsigned long host_sp;
-+	unsigned long host_ra;
-+	unsigned long host_s[12];
-+};
-+
-+
-+#define PVM_PT_WP_BITS	10
-+/* Reverse map (rmap): GFN -> installed shadow L0 PTE slot(s).
-+ * Each shadow L0 page is an order-1 allocation: the first 4K holds the 512
-+ * hardware PTEs, and the second 4K holds the 512 corresponding GFNs.
-+ */
-+struct pvm_rmap_entry {
-+	gfn_t gfn;
-+	kvm_pfn_t pfn;
-+	unsigned long *ptep;
-+	struct page *l0_page;
-+	struct vcpu_pvm *vcpu;
-+	u32 wp_gen;
-+	struct hlist_node node;
-+	struct list_head dead_node;
-+};
-+
-+/* Reverse map for an installed 2 MiB shadow PMD (L1) leaf */
-+struct pvm_huge_entry {
-+	gfn_t base_gfn;
-+	kvm_pfn_t base_pfn;
-+	unsigned long *l1_ptep;
-+	struct page *l1_page;
-+	struct vcpu_pvm *vcpu;
-+	u32 wp_gen;
-+	struct hlist_node node;
-+	struct list_head dead_node;
-+};
-+
-+/* Deferred reclamation batch: shadow pages and host-page pins are only
-+ * released after every running vCPU has acked the shootdown (sfence.vma)
-+ * or left KVM_RUN, since switcher.S flushes U-mode TLB entries on exit.
-+ */
-+struct pvm_reap_batch {
-+	struct list_head list;
-+	struct list_head dead_rmap;
-+	struct list_head dead_huge;
-+	struct list_head dead_pts;
-+	bool global;
-+	int seqs[];
-+};
-+#define PVM_INVALID_GPA	(~0UL)
-+#define PVM_INVALID_GFN	((gfn_t)-1)
-+struct pvm_pt_wp_entry {
-+	gfn_t gfn;
-+	struct hlist_node node;
-+	struct rcu_head rcu;
-+};
-+
-+struct vcpu_pvm {
-+	struct kvm_vcpu vcpu;
-+
-+	int mode;
-+	int mp_state;
-+	bool hsm_starting;
-+
-+	/* Virtual S-CSRs */
-+	unsigned long v_sstatus, v_sie, v_sip, v_stvec, v_sscratch;
-+	unsigned long v_sepc, v_scause, v_stval, v_satp, v_scounteren, v_senvcfg;
-+	unsigned long v_stimecmp;
-+	u64 isa;
-+	u64 timebase_freq;
-+
-+	/* Saved guest GPRs (pt_regs order: pc, ra, sp, gp, tp, t0..t6) */
-+	struct user_regs_struct regs;
+@@ -216,6 +216,9 @@ static inline struct vcpu_pvm *to_pvm(struct kvm_vcpu *vcpu)
+ }
+ 
+ /* host_mmu.c */
++DECLARE_PER_CPU(struct vcpu_pvm *, pvm_active_vcpu);
++int pvm_vcpu_init_pvm(struct kvm_vcpu *vcpu);
++void pvm_vcpu_uninit_pvm(struct kvm_vcpu *vcpu);
+ int pvm_mmu_init_vcpu(struct vcpu_pvm *v);
+ int pvm_map_leaf_seq(struct vcpu_pvm *v, unsigned long root_pa, unsigned long va,
+ 		     unsigned long hpa, unsigned long flags, int level,
+@@ -246,9 +249,15 @@ unsigned long pvm_active_satp(struct vcpu_pvm *v);
+ 
+ /* switcher.S */
+ void pvm_switcher_enter(struct vcpu_pvm *v, unsigned long satp);
++unsigned long pvm_vcpu_trap_handler(struct vcpu_pvm *v, struct pvm_trap_frame *tf);
+ 
++/* pvm.c */
++int pvm_vcpu_run(struct kvm_vcpu *vcpu);
++int pvm_vcpu_get_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg);
++int pvm_vcpu_set_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg);
+ 
+ /* Virtual interrupt, timer, and AIA state */
++void pvm_vcpu_refresh_sip(struct vcpu_pvm *v);
+ 
+ /* Whitelist of ISA extensions actually virtualized by PVM */
+ static const unsigned short pvm_isa_ext_whitelist[] = {
+@@ -269,9 +278,24 @@ static const unsigned short pvm_isa_ext_whitelist[] = {
+ };
+ 
+ bool kvm_pvm_aia_initialized(struct kvm *kvm);
++int kvm_pvm_aia_rmw_imsic(struct kvm_vcpu *vcpu, unsigned long isel,
++			  unsigned long *val, unsigned long new_val,
++			  unsigned long wr_mask);
++void kvm_pvm_aia_vcpu_init(struct kvm_vcpu *vcpu);
++void kvm_pvm_aia_vcpu_deinit(struct kvm_vcpu *vcpu);
++int kvm_pvm_aia_get_csr(struct kvm_vcpu *vcpu, unsigned long reg_num, unsigned long *val);
++int kvm_pvm_aia_set_csr(struct kvm_vcpu *vcpu, unsigned long reg_num, unsigned long val);
 +#ifdef CONFIG_FPU
-+	struct __riscv_d_ext_state fpu;
-+	struct __riscv_d_ext_state host_fpu;
++void pvm_fpu_save(struct __riscv_d_ext_state *s);
++void pvm_fpu_restore(struct __riscv_d_ext_state *s);
 +#endif
+ 
++extern const struct kvm_riscv_ops kvm_riscv_pvm_ops;
+ 
++void kvm_pvm_vcpu_block(struct kvm_vcpu *vcpu);
++int kvm_pvm_io_bus_read(struct kvm_vcpu *vcpu, gpa_t addr, int len, void *val);
+ void pvm_tf_to_regs(struct vcpu_pvm *v);
++int kvm_pvm_io_bus_write(struct kvm_vcpu *vcpu, gpa_t addr, int len, const void *val);
+ 
+ int pvm_try_map_huge_roots(struct vcpu_pvm *v, unsigned long va, unsigned long gpa,
+ 			   unsigned long pte_flags, bool is_user_page,
+@@ -281,6 +305,7 @@ void pvm_reap_init(struct kvm *kvm);
+ void pvm_reap_destroy(struct kvm *kvm);
+ void pvm_reap_try(struct kvm *kvm);
+ 
++void pvm_shadow_invlpg_root(struct vcpu_pvm *v, unsigned long root_pa, unsigned long va);
+ void pvm_shadow_clear_guest_range(struct vcpu_pvm *v, unsigned long root_pa, int end_slot);
+ 
+ #endif /* __KVM_RISCV_PVM_BACKEND_H */
+diff --git a/arch/riscv/kvm/pvm/switcher.S b/arch/riscv/kvm/pvm/switcher.S
+new file mode 100644
+index 0000000000..b953fbf7ad
+--- /dev/null
++++ b/arch/riscv/kvm/pvm/switcher.S
+@@ -0,0 +1,313 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * KVM RISC-V PVM Switcher.
++ *
++ * Enter:  pvm_switcher_enter(v, satp) saves host C context (setjmp-style),
++ *         installs PVM stvec/sscratch, loads shadow satp, and srets to U-mode.
++ * Resume: Guest traps -> pvm_switcher_trap_entry saves guest GPRs to v->tf,
++ *         restores host gp/tp, calls pvm_vcpu_trap_handler(v, tf).
++ *         - If v->exit_to_host == 0: reload shadow satp (if changed) and sret
++ *           back to guest U-mode.
++ *         - If v->exit_to_host == 1: restore full host context and return to
++ *           the caller of pvm_switcher_enter() (longjmp-style).
++ */
++#include <linux/linkage.h>
++#include <asm/asm.h>
++#include <asm/csr.h>
++#include "pvm_asm_offsets.h"
 +
-+	/* Per-vCPU local INTC sources (level-sensitive for STIP/SEIP, RW for SSIP) */
-+	raw_spinlock_t sip_lock;
-+	unsigned long sw_ssip;
-+	bool timer_pending;
-+	bool ssaia;
-+	unsigned long hart_id;
-+	bool tlb_flush_req;
-+	bool mmu_sync_req;
-+	bool fence_i_req;
-+	/* Deferred shadow PTE installation: kvm->mmu_lock must never be
-+	 * acquired with IRQs disabled (trap context), because generic KVM
-+	 * calls kvm_flush_remote_tlbs() (smp_call_function_many(wait=true))
-+	 * while holding kvm->mmu_lock.
++	.macro LDPTR rd, base, off
++	li \rd, \off
++	add \rd, \base, \rd
++	ld \rd, 0(\rd)
++	.endm
++	.section .text
++	.align 2
++SYM_FUNC_START(pvm_switcher_trap_entry)
++	csrrw sp, sscratch, sp
++	bnez sp, .Lpvm_from_guest
++
++	/*
++	 * Trap originated in host S-mode (sscratch == 0): restore host stvec and
++	 * re-enable SIE so host Linux handle_exception services the IRQ/fault.
 +	 */
-+	bool pending_map;
-+	bool pm_is_user_page;
-+	unsigned long pm_scause;
-+	unsigned long pm_va;
-+	unsigned long pm_gpa;
-+	unsigned long pm_hpa;
-+	unsigned long pm_pte;
-+	unsigned long pm_mmu_seq;
-+	int pm_level;
-+	DECLARE_BITMAP(isa_ext, KVM_RISCV_ISA_EXT_MAX);
++	csrrw sp, sscratch, sp		/* restore interrupted host sp; sscratch = 0 */
++	addi sp, sp, -16
++	sd t0, 0(sp)
++	sd t1, 8(sp)
++	asm_per_cpu t0, pvm_active_vcpu, t1
++	ld t0, 0(t0)
++	LDPTR t1, t0, PVM_HCTX_OFF
++	ld t0, PVM_HCTX_STVEC(t1)
++	csrw stvec, t0
++	ld t0, PVM_HCTX_SSCRATCH(t1)
++	csrw sscratch, t0
++	li t0, SR_SPIE
++	csrs sstatus, t0
++	ld t0, 0(sp)
++	ld t1, 8(sp)
++	addi sp, sp, 16
++	sret
 +
-+	unsigned long fault_va;
-+	unsigned long fault_pte;
-+	unsigned long *fault_pte_hva;
-+	bool need_sfence;
-+	unsigned long need_sfence_addr;
++.Lpvm_from_guest:
++	/* sp = hctx.stack_top, sscratch = guest sp */
++	addi sp, sp, -288
++	sd ra, 0(sp)
++	sd gp, 8(sp)
++	sd tp, 16(sp)
++	sd t0, 24(sp)
++	sd t1, 32(sp)
++	sd t2, 40(sp)
++	sd s0, 48(sp)
++	sd s1, 56(sp)
++	sd a0, 64(sp)
++	sd a1, 72(sp)
++	sd a2, 80(sp)
++	sd a3, 88(sp)
++	sd a4, 96(sp)
++	sd a5, 104(sp)
++	sd a6, 112(sp)
++	sd a7, 120(sp)
++	sd s2, 128(sp)
++	sd s3, 136(sp)
++	sd s4, 144(sp)
++	sd s5, 152(sp)
++	sd s6, 160(sp)
++	sd s7, 168(sp)
++	sd s8, 176(sp)
++	sd s9, 184(sp)
++	sd s10, 192(sp)
++	sd s11, 200(sp)
++	sd t3, 208(sp)
++	sd t4, 216(sp)
++	sd t5, 224(sp)
++	sd t6, 232(sp)
++	csrr t0, sscratch
++	sd t0, 240(sp)			/* tf->sp = guest sp */
++	csrw sscratch, zero
++	csrr t0, sepc
++	sd t0, 248(sp)
++	csrr t0, sstatus
++	sd t0, 256(sp)
++	csrr t0, scause
++	sd t0, 264(sp)
++	csrr t0, stval
++	sd t0, 272(sp)
 +
-+	/* Shadow MMU state (PAs of root pages) */
-+	raw_spinlock_t mmu_lock;
-+	atomic_t tlb_flush_seq;
-+	atomic_t tlb_flush_ack;
-+	bool rfence_pending;
-+	bool hsm_stop_req;
-+	DECLARE_BITMAP(rfence_wait_map, KVM_MAX_VCPUS);
-+	int rfence_wait_seq[KVM_MAX_VCPUS];
-+	struct page **huge_gup_pages;
-+	unsigned int trap_budget;
-+	unsigned long sup_root_pa;
-+	unsigned long user_root_pa;
-+	unsigned long sup_synced_satp;
-+	bool user_dirty;
-+	bool kernel_dirty;
-+	bool bare_dropped;
-+	bool exit_to_host;
-+	bool need_gup;
-+	bool guest_idle;
-+	gfn_t fault_gfn;
-+	bool fault_write;
-+	unsigned long fault_mmu_seq;
++	/* Restore host gp/tp so C code can use current/preempt_count/percpu.
++	 * v is stored at (stack_top + 8) = sp + 296 (sp was decremented by 288). */
++	ld t0, 296(sp)
++	mv s2, t0			/* keep v in host s2 during C call */
++	LDPTR t1, t0, PVM_HCTX_OFF
++	ld gp, PVM_HCTX_GP(t1)
++	ld tp, PVM_HCTX_TP(t1)
++	ld t2, PVM_HCTX_STVEC(t1)
++	csrw stvec, t2
++	ld t2, PVM_HCTX_SIE(t1)
++	csrw sie, t2
 +
-+	/* Switcher */
-+	struct pvm_trap_frame tf;
-+	struct pvm_hart_ctx hctx;
-+	struct pvm_trap_frame *tf_ptr;
-+	struct pvm_hart_ctx *hctx_ptr;
-+	void *switcher_stack;
++	/* Copy 288-byte trap frame to v->tf */
++	LDPTR t2, t0, PVM_TF_OFF
++	mv t3, sp
++	li t4, PVM_TF_WORDS
++.Lcopy_tf:
++	ld t5, 0(t3)
++	sd t5, 0(t2)
++	addi t3, t3, 8
++	addi t2, t2, 8
++	addi t4, t4, -1
++	bnez t4, .Lcopy_tf
 +
-+	/* MMIO read completion state */
-+	bool mmio_pending;
-+	int mmio_rd;
-+	int mmio_len;
-+	bool mmio_sign_ext;
-+	unsigned long mmio_pc_next;
++	mv a0, s2
++	LDPTR a1, s2, PVM_TF_OFF
++	call pvm_vcpu_trap_handler
++	mv s1, a0			/* target shadow satp */
 +
-+	unsigned long traps;
-+	struct hrtimer timer;
-+	u64 timer_freq;
-+	bool timer_armed;
-+};
++	asm_per_cpu t0, pvm_active_vcpu, t1
++	ld t0, 0(t0)
++	li t1, PVM_EXIT_FLAG_OFF
++	add t1, t0, t1
++	lb t1, 0(t1)
++	bnez t1, .Lreturn_to_host
 +
-+static inline struct kvm_pvm_arch *to_kvm_pvm(struct kvm *kvm)
-+{
-+	return &kvm->arch.pvm;
-+}
++	/* Switch back from host satp to guest shadow satp before sret to U-mode */
++	csrw satp, s1
++	sfence.vma
++.Lskip_satp:
++	la t2, pvm_switcher_trap_entry
++	csrw stvec, t2
++	asm_per_cpu t0, pvm_active_vcpu, t1
++	ld t0, 0(t0)
++	LDPTR t3, t0, PVM_TF_OFF
++	ld t0, 248(t3)
++	csrw sepc, t0
++	ld t0, 256(t3)
++	csrw sstatus, t0
 +
-+static inline struct vcpu_pvm *to_pvm(struct kvm_vcpu *vcpu)
-+{
-+	return container_of(vcpu, struct vcpu_pvm, vcpu);
-+}
++	ld ra, 0(t3)
++	ld gp, 8(t3)
++	ld tp, 16(t3)
++	ld t1, 32(t3)
++	ld t2, 40(t3)
++	ld s0, 48(t3)
++	ld s1, 56(t3)
++	ld a0, 64(t3)
++	ld a1, 72(t3)
++	ld a2, 80(t3)
++	ld a3, 88(t3)
++	ld a4, 96(t3)
++	ld a5, 104(t3)
++	ld a6, 112(t3)
++	ld a7, 120(t3)
++	ld s2, 128(t3)
++	ld s3, 136(t3)
++	ld s4, 144(t3)
++	ld s5, 152(t3)
++	ld s6, 160(t3)
++	ld s7, 168(t3)
++	ld s8, 176(t3)
++	ld s9, 184(t3)
++	ld s10, 192(t3)
++	ld s11, 200(t3)
++	ld t4, 216(t3)
++	ld t5, 224(t3)
++	ld t6, 232(t3)
 +
-+/* host_mmu.c */
-+int pvm_mmu_init_vcpu(struct vcpu_pvm *v);
-+int pvm_map_leaf_seq(struct vcpu_pvm *v, unsigned long root_pa, unsigned long va,
-+		     unsigned long hpa, unsigned long flags, int level,
-+		     unsigned long mmu_seq, gfn_t gfn);
-+bool pvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range);
-+bool pvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range);
-+bool pvm_guest_va_ok(unsigned long va, bool is_user);
-+void pvm_mmu_destroy_vcpu(struct vcpu_pvm *v);
-+void pvm_flush_shadow(struct kvm *kvm);
-+void pvm_request_tlb_sync(struct kvm *kvm);
-+void pvm_service_tlb_flush(struct vcpu_pvm *v);
-+void pvm_sync_host_slots(struct vcpu_pvm *v);
-+void pvm_sync_kernel_shadow(struct vcpu_pvm *v);
-+void pvm_sync_user_shadow(struct vcpu_pvm *v);
-+unsigned long pvm_guest_walk(struct vcpu_pvm *v, unsigned long va,
-+			     unsigned long *out_pte, int *out_level);
-+int pvm_gpa_to_hva(struct vcpu_pvm *v, unsigned long gpa, unsigned long *hva, bool write);
-+int pvm_gfn_to_pfn_atomic(struct vcpu_pvm *v, gfn_t gfn, bool write, kvm_pfn_t *pfn_out);
-+bool pvm_gfn_is_readonly(struct vcpu_pvm *v, gfn_t gfn);
-+bool pvm_gfn_needs_dirty_wp(struct vcpu_pvm *v, gfn_t gfn);
-+void pvm_pt_wp_mark(struct kvm *kvm, gfn_t gfn);
-+bool pvm_pt_wp_check(struct kvm *kvm, gfn_t gfn);
-+void pvm_pt_wp_unmark(struct kvm *kvm, gfn_t gfn);
-+void pvm_pt_wp_free_all(struct kvm *kvm);
-+void pvm_shadow_wp_range(struct kvm *kvm, struct kvm_memory_slot *slot,
-+			 unsigned long gfn_offset, unsigned long mask);
-+unsigned long pvm_active_satp(struct vcpu_pvm *v);
++	addi t1, t3, PVM_TF_TO_HCTX
++	ld t0, 240(t3)
++	csrw sscratch, t0		/* sscratch = guest sp */
++	ld sp, PVM_HCTX_STACK_TOP(t1)	/* sp = hctx.stack_top */
++	ld t1, 32(t3)
++	ld t0, 24(t3)
++	ld t3, 208(t3)
++	csrrw sp, sscratch, sp		/* sp = guest sp, sscratch = hctx.stack_top */
++	sret
 +
-+/* switcher.S */
-+void pvm_switcher_enter(struct vcpu_pvm *v, unsigned long satp);
++.Lreturn_to_host:
++	/* Longjmp back to pvm_switcher_enter's caller with host context restored */
++	asm_per_cpu t0, pvm_active_vcpu, t1
++	ld t0, 0(t0)
++	LDPTR t1, t0, PVM_HCTX_OFF
++	ld t2, PVM_HCTX_SATP(t1)
++	csrw satp, t2
++	sfence.vma
++	ld t2, PVM_HCTX_STVEC(t1)
++	csrw stvec, t2
++	ld t2, PVM_HCTX_SIE(t1)
++	csrw sie, t2
++	ld t2, PVM_HCTX_SSCRATCH(t1)
++	csrw sscratch, t2
++	ld t2, PVM_HCTX_SSTATUS(t1)
++	csrw sstatus, t2
 +
++	ld gp, PVM_HCTX_GP(t1)
++	ld tp, PVM_HCTX_TP(t1)
++	ld ra, PVM_HCTX_RA(t1)
++	ld s0, (PVM_HCTX_SREGS + 0)(t1)
++	ld s1, (PVM_HCTX_SREGS + 8)(t1)
++	ld s2, (PVM_HCTX_SREGS + 16)(t1)
++	ld s3, (PVM_HCTX_SREGS + 24)(t1)
++	ld s4, (PVM_HCTX_SREGS + 32)(t1)
++	ld s5, (PVM_HCTX_SREGS + 40)(t1)
++	ld s6, (PVM_HCTX_SREGS + 48)(t1)
++	ld s7, (PVM_HCTX_SREGS + 56)(t1)
++	ld s8, (PVM_HCTX_SREGS + 64)(t1)
++	ld s9, (PVM_HCTX_SREGS + 72)(t1)
++	ld s10, (PVM_HCTX_SREGS + 80)(t1)
++	ld s11, (PVM_HCTX_SREGS + 88)(t1)
++	ld sp, PVM_HCTX_SP(t1)
++	asm_per_cpu t0, pvm_active_vcpu, t1
++	sd zero, 0(t0)
++	ret
++SYM_FUNC_END(pvm_switcher_trap_entry)
 +
-+/* Virtual interrupt, timer, and AIA state */
++/* void pvm_switcher_enter(struct vcpu_pvm *v, unsigned long satp) */
++SYM_FUNC_START(pvm_switcher_enter)
++	asm_per_cpu t0, pvm_active_vcpu, t1
++	sd a0, 0(t0)
 +
-+/* Whitelist of ISA extensions actually virtualized by PVM */
-+static const unsigned short pvm_isa_ext_whitelist[] = {
-+	KVM_RISCV_ISA_EXT_A,
-+	KVM_RISCV_ISA_EXT_C,
-+	KVM_RISCV_ISA_EXT_D,
-+	KVM_RISCV_ISA_EXT_F,
-+	KVM_RISCV_ISA_EXT_I,
-+	KVM_RISCV_ISA_EXT_M,
-+	KVM_RISCV_ISA_EXT_SSTC,
-+	KVM_RISCV_ISA_EXT_SSAIA,
-+	KVM_RISCV_ISA_EXT_ZIHINTPAUSE,
-+	KVM_RISCV_ISA_EXT_ZICNTR,
-+	KVM_RISCV_ISA_EXT_ZICSR,
-+	KVM_RISCV_ISA_EXT_ZIFENCEI,
-+	KVM_RISCV_ISA_EXT_ZCA,
-+	KVM_RISCV_ISA_EXT_ZCD,
-+};
++	LDPTR t1, a0, PVM_HCTX_OFF
++	sd gp, PVM_HCTX_GP(t1)
++	sd tp, PVM_HCTX_TP(t1)
++	csrr t2, stvec
++	sd t2, PVM_HCTX_STVEC(t1)
++	csrr t2, sie
++	sd t2, PVM_HCTX_SIE(t1)
++	csrr t2, sscratch
++	sd t2, PVM_HCTX_SSCRATCH(t1)
++	csrr t2, sstatus
++	sd t2, PVM_HCTX_SSTATUS(t1)
++	csrr t2, satp
++	sd t2, PVM_HCTX_SATP(t1)
 +
-+bool kvm_pvm_aia_initialized(struct kvm *kvm);
++	sd sp, PVM_HCTX_SP(t1)
++	sd ra, PVM_HCTX_RA(t1)
++	sd s0, (PVM_HCTX_SREGS + 0)(t1)
++	sd s1, (PVM_HCTX_SREGS + 8)(t1)
++	sd s2, (PVM_HCTX_SREGS + 16)(t1)
++	sd s3, (PVM_HCTX_SREGS + 24)(t1)
++	sd s4, (PVM_HCTX_SREGS + 32)(t1)
++	sd s5, (PVM_HCTX_SREGS + 40)(t1)
++	sd s6, (PVM_HCTX_SREGS + 48)(t1)
++	sd s7, (PVM_HCTX_SREGS + 56)(t1)
++	sd s8, (PVM_HCTX_SREGS + 64)(t1)
++	sd s9, (PVM_HCTX_SREGS + 72)(t1)
++	sd s10, (PVM_HCTX_SREGS + 80)(t1)
++	sd s11, (PVM_HCTX_SREGS + 88)(t1)
 +
++	la t2, pvm_switcher_trap_entry
++	csrw stvec, t2
++	csrw sscratch, zero
 +
-+void pvm_tf_to_regs(struct vcpu_pvm *v);
++	sd a1, PVM_HCTX_LOADED_SATP(t1)
++	csrw satp, a1
++	sfence.vma
 +
-+int pvm_try_map_huge_roots(struct vcpu_pvm *v, unsigned long va, unsigned long gpa,
-+			   unsigned long pte_flags, bool is_user_page,
-+			   unsigned long mmu_seq);
-+bool pvm_huge_range_needs_wp(struct vcpu_pvm *v, gfn_t gfn0);
-+void pvm_reap_init(struct kvm *kvm);
-+void pvm_reap_destroy(struct kvm *kvm);
-+void pvm_reap_try(struct kvm *kvm);
++	/* Restore guest GPRs from v->tf and enter U-mode */
++	LDPTR t3, a0, PVM_TF_OFF
++	ld t0, 248(t3)
++	csrw sepc, t0
++	ld t0, 256(t3)
++	csrw sstatus, t0
 +
-+void pvm_shadow_clear_guest_range(struct vcpu_pvm *v, unsigned long root_pa, int end_slot);
++	ld ra, 0(t3)
++	ld gp, 8(t3)
++	ld tp, 16(t3)
++	ld t1, 32(t3)
++	ld t2, 40(t3)
++	ld s0, 48(t3)
++	ld s1, 56(t3)
++	ld a0, 64(t3)
++	ld a1, 72(t3)
++	ld a2, 80(t3)
++	ld a3, 88(t3)
++	ld a4, 96(t3)
++	ld a5, 104(t3)
++	ld a6, 112(t3)
++	ld a7, 120(t3)
++	ld s2, 128(t3)
++	ld s3, 136(t3)
++	ld s4, 144(t3)
++	ld s5, 152(t3)
++	ld s6, 160(t3)
++	ld s7, 168(t3)
++	ld s8, 176(t3)
++	ld s9, 184(t3)
++	ld s10, 192(t3)
++	ld s11, 200(t3)
++	ld t4, 216(t3)
++	ld t5, 224(t3)
++	ld t6, 232(t3)
 +
-+#endif /* __KVM_RISCV_PVM_BACKEND_H */
++	addi t1, t3, PVM_TF_TO_HCTX
++	ld t0, 240(t3)
++	csrw sscratch, t0
++	ld sp, PVM_HCTX_STACK_TOP(t1)
++	ld t1, 32(t3)
++	ld t2, 40(t3)
++	ld a0, 64(t3)
++	ld t0, 24(t3)
++	ld t3, 208(t3)
++	csrrw sp, sscratch, sp
++	sret
++SYM_FUNC_END(pvm_switcher_enter)
 -- 
 2.43.0
 
