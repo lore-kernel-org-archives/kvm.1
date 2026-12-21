@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864179;
-	b=pf9GXGBM3a+nco0TW5JFIE4l2VBoV7WVORc7PEdHwTHMV3u6ELDrnaFZgRBcYH9b8S+v
-	 p7q5uHkKbcIAOd8bgcbROqmKkRUJo8KulBfd9wjTmRIBB/e5Qwe8fLLZ83TG0E0pWYgSg
-	 aA1vLICyfpwt5nnlBWEgz3VL9PYXesPE6cPiLcS9JdrR+VMjqLGiEmInkUXIhbfvwvUJs
-	 LB5EdKvJ0imsWaeW1L+pr2L7XJvMwgsF2+MC/AWmq+LkLrptlO5U1BA72QjhcuhTymq/B
-	 ukdOMyxXRbXL3OdwHPQIr1s3zNcZlS2KpwiH5mFQHvNdoJ86Oq46jYmQNtS+Dj8ZGhQ==
+	t=1797864253;
+	b=S7oGt/IxqSH06U7QrAjY4VZFVRbuFczbkwt7WWPa9bvxxqaSjLGpKedKckEq0mbAtCVg
+	 yY6b5bqJ82ei1cpZhHI3ZWG7KQY6HZH/mzgtTWbUExfcPUwUrk1EdHvPbrE+wc8g7GxHS
+	 C+BMUSMjBzU8KqhR4eYBpVm7UVLmFisE6J1lTymenB07mSwkKMPJQfoKCzY73Ka+fQNQg
+	 z/dsVo1YNMmWgyS/89MaGpaUHHcB1Xup3Zq01bjPmD+gTJ/Ey6cKcQapEdOCgHI17c1sS
+	 qCvR1/xjKOYrrcD4wiQvCeOuhiueCjkUNUvccHr+lpWLXN5DCXElQwt7hw4oq30Ko4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864253;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OyEw+LN52pQk2SxgH7nJgi1Ek0licPiyLZt4IN3wjgE=;
-	b=djqHqKUiBkdWK3y9fNWjJFN5lheZ1iaIwOVS9W2/avNdZswTef9Qugq1EcZ57NmGV2o5
-	 jg8suTKSBlO8XQVxr5JNaY0ZwN2QXz+Q31utbbZc2E8Pv+xmZOlJZTBBhKy8QhBpTx81A
-	 BmmrNUrhayNCOB6j6xeiU6I5bvmVaIcW06bas84GqJzqIn9sDTyf8qgRnvjBhnVOilXne
-	 OlPoxcV8W5uHonagvb1ulHElfA5oxBl1ElViZ2K46kXqm0huyhI4tdcdXFyX6oEpGn37F
-	 FIlGMUvaC1JyUypu9aWJoNJUW08P2qKqaFGrKJEd23ChTLerls336DYmHszEjWQSnAg==
+	bh=dXZhgKO/GKu7sFFjJoCmTphSPzwT56ScSWg8qMrUnDw=;
+	b=ztHkEl8SIHN/nrX9hOY+sI1sif1U2+dDTVrM5uf7jlm0A9nLPufk9KC02sm2S84rHxUY
+	 Q8Q9C1l7BHMuU9BpSvrS7gT/5Rovi/kOG/brzs+6H8QzUln0v6+l2BWWBYPgsaVAOk4LJ
+	 +y1/4Iq8UwPMuUClU7kLBmDLw20GxrX19dfQRqvS+zN/wLCGb9ZtlB9Lc+R1PPVmgHcl9
+	 j0rzuc0zOM/76V4IV20q+WUsa92sFE+BTf1w8oaBMacvXN2L3JqneM4nODDAsMcTZirfD
+	 GejIGO2bXBvOOpt/GxntzTZgXZvPnC2TuxOZkvqahr3MXXvJe90ENK6H24SBgMgvLYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gk0RxMvZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2cbArWP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08535606A68A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D586606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gk0RxMvZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AD11F008B5;
-	Mon, 21 Dec 2026 14:42:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2cbArWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6BDC1F000D9;
+	Mon, 21 Dec 2026 14:44:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864178;
-	bh=OyEw+LN52pQk2SxgH7nJgi1Ek0licPiyLZt4IN3wjgE=;
+	s=k20260515; t=1797864253;
+	bh=dXZhgKO/GKu7sFFjJoCmTphSPzwT56ScSWg8qMrUnDw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gk0RxMvZ/ITSRhdrfbrLfI2spVVj2C47WgqldG2Y2cQgJ/UTZ32ie7SFg3sj1aaMW
-	 75OufQGI4NmQQLKPJNnSw2Rr29JDb4yQVMFX0MUcb62xkek/XgBiahLfGxeJuT4AvK
-	 D10fXOZ0O93GKnM/dzLEvpDGD8gHa50m485iYI1h4b4NfYZopzF9dxkE4KBTf8uevI
-	 zbpQTeoWBK8+4F4AHHJFSTCe2Zhc3frTqpBUaUoxzJadMTok3BsHXoh/hFRmOQoJWz
-	 bNZoh82RfB5u46kuWoXY8qA68cHGG8PL3foVEYsud8jbKsIcCVF5g3UnJd+KZHFcLj
-	 RKGwWbQAvIiTw==
-Message-ID: <sashiko-outbox-281820@kernel.org>
+	b=h2cbArWPi0l3ThDhmHYkLBzVHkcH0EgcIkKwAjHnbpaJophPfvzWhNlcQViyEolTv
+	 NyhttFLS1sFOrxj+uFIY67y67/4AEWmRVR4/PjyN0lXUn4mGyN7KMi2Tf7xe/X9SFJ
+	 9383+ITDHupHJEK3FLyhZJvNLLpC0QiMvlAQ+LrWNkWSKAy0j2OTv+xcUzv3m8rvP4
+	 B4qp+kYK9crOyXDvCcpYTLs7eM1vD5qcwTHcGMT2rASEib312wOZ8G5p24WR8zFUOq
+	 VKu68VNoeYy+lnBuEgojAkD89hhZV1/iIC100fbBTNp+vmAs2pc0AT1b9xURL0AMba
+	 8VZOxtX8lzuRA==
+Message-ID: <sashiko-outbox-281822@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/15] vfio: selftests: Add sPAPR TCE v2 IOMMU support
+Subject: Re: [PATCH 04/15] vfio: selftests: Skip unsupported IOMMU
+ configurations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221143109.90438-6-nnmlinux@linux.ibm.com>
+In-Reply-To: <20261221143109.90438-5-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
- <20261221143109.90438-6-nnmlinux@linux.ibm.com>
+ <20261221143109.90438-5-nnmlinux@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,70 +61,128 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:42:58 +0000
+Date: Mon, 21 Dec 2026 14:44:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vfio: selftests: iommu_spapr_init() unlocks mutex before
-  exit(KSFT_SKIP)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] vfio: selftests: vfio_pci_sriov_uapi_test bypasses EOPNOTSUPP
+  skip check
+- [Low] vfio: selftests: VFIO_IOMMU_GET_INFO contention in
+  vfio_container_set_iommu()
 --
 
-commit b094ce383ae7026a83cab5e0c835a0438ce84c68
+commit d2e25414b81fc2502a4d8068b547810b7f88cefc
 Author: Narayana Murty N <nnmlinux@linux.ibm.com>
 
-vfio: selftests: Add sPAPR TCE v2 IOMMU support
+vfio: selftests: Skip unsupported IOMMU configurations
 
-This commit adds the sPAPR TCE v2 IOMMU mode for legacy VFIO containers,
-querying the default DMA window and dynamic DMA window capabilities in
-iommu_spapr.c with inline stubs for non-powerpc64 architectures.
+This commit skips VFIO selftest fixture variants when the requested IOMMU
+mode is unavailable or incompatible with the test device, and validates
+VFIO_SET_IOMMU errors instead of ignoring them.
 
-> diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testi=
-ng/selftests/vfio/lib/iommu_spapr.c
-> new file mode 100644
-> index 0000000000000..67b5d1f58f439
-> --- /dev/null
-> +++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
+> diff --git a/tools/testing/selftests/vfio/lib/vfio_pci_device.c b/tools/t=
+esting/selftests/vfio/lib/vfio_pci_device.c
+> index 4063a0e2b3df3..ec5db91ae35b8 100644
+> --- a/tools/testing/selftests/vfio/lib/vfio_pci_device.c
+> +++ b/tools/testing/selftests/vfio/lib/vfio_pci_device.c
+> @@ -324,24 +324,92 @@ static void vfio_pci_group_get_device_fd(struct vfi=
+o_pci_device *device,
+>  					 const char *bdf, const char *vf_token)
+>  {
+>  	__vfio_pci_group_get_device_fd(device, bdf, vf_token);
+> +
+> +	/*
+> +	 * With the iommufd compat container the device is attached to an iommu=
+fd
+> +	 * domain here. IOMMUs without iommufd support (e.g. the sPAPR TCE IOMM=
+U)
+> +	 * refuse that with EOPNOTSUPP, which just means the mode is unusable.
+> +	 */
+> +	if (device->fd < 0 && errno =3D=3D EOPNOTSUPP &&
+> +	    device->iommu->mode->container_path &&
+> +	    !strcmp(device->iommu->mode->container_path, "/dev/iommu")) {
+> +		fprintf(stderr, "VFIO_GROUP_GET_DEVICE_FD(%s) failed with %s: %s, skip=
+ping test.\n",
+> +			bdf, device->iommu->mode->name, strerror(errno));
+> +		exit(KSFT_SKIP);
+> +	}
+> +
+>  	VFIO_ASSERT_GE(device->fd, 0);
+>  }
 
-[ ... ]
+[Severity: Medium]
+Should this EOPNOTSUPP skip check live in __vfio_pci_group_get_device_fd()
+instead of the static wrapper?
 
-> +void iommu_spapr_init(struct iommu *iommu)
+vfio_pci_sriov_uapi_test.c:container_setup() calls
+__vfio_pci_group_get_device_fd() directly and returns (device->fd < 0),
+so when /dev/iommu rejects attachment with EOPNOTSUPP (e.g. sPAPR TCE),
+FIXTURE_SETUP() fails all iommufd_compat_* variants instead of skipping.
+
+Moving the check into __vfio_pci_group_get_device_fd() avoids breaking the
+VF token mismatch cases, as vfio_pci_core_match_token_uuid() returns
+-EACCES or -EINVAL rather than -EOPNOTSUPP.
+
+> =20
+> +/*
+> + * Return true if the container has an IOMMU driver. The container passes
+> + * VFIO_IOMMU_GET_INFO, which has the ioctl number of
+> + * VFIO_IOMMU_SPAPR_TCE_GET_INFO too, on to its driver, and fails it with
+> + * EINVAL if there is none. Both structures start with argsz.
+> + */
+> +static bool vfio_container_has_iommu(struct iommu *iommu)
 > +{
-> +	static pthread_mutex_t lock =3D PTHREAD_MUTEX_INITIALIZER;
-> +	struct iommu_spapr *spapr =3D &iommu->spapr;
-> +	int ret;
+> +	union {
+> +		struct vfio_iommu_type1_info type1;
+> +		struct vfio_iommu_spapr_tce_info spapr;
+> +		u8 buf[1024];
+> +	} info =3D {};
 > +
-> +	if (!iommu_is_spapr(iommu))
-> +		return;
+> +	info.type1.argsz =3D sizeof(info);
 > +
-> +	/* Several threads may set up devices that share one IOMMU. */
-> +	pthread_mutex_lock(&lock);
+> +	return !ioctl(iommu->container_fd, VFIO_IOMMU_GET_INFO, &info);
+> +}
 > +
-> +	if (!spapr->initialized) {
-> +		ret =3D vfio_iommu_spapr_tce_get_default(iommu, &spapr->default_window=
-);
-> +		VFIO_ASSERT_EQ(ret, 0, "VFIO_IOMMU_SPAPR_TCE_GET_INFO failed\n");
-> +		if (!spapr->default_window.valid) {
-> +			fprintf(stderr,
-> +				"Platform reports an empty default DMA window, skipping test.\n");
-> +			pthread_mutex_unlock(&lock);
-> +			exit(KSFT_SKIP);
-> +		}
+>  void vfio_container_set_iommu(struct vfio_pci_device *device)
+>  {
+>  	struct iommu *iommu =3D device->iommu;
+>  	unsigned long iommu_type =3D iommu->mode->iommu_type;
+> -	int ret;
+> +	int ret, err;
+> =20
+>  	ret =3D ioctl(iommu->container_fd, VFIO_CHECK_EXTENSION, iommu_type);
+>  	VFIO_ASSERT_GT(ret, 0, "VFIO IOMMU type %lu not supported\n", iommu_typ=
+e);
+> =20
+>  	/*
+>  	 * Allow multiple threads to race to set the IOMMU type on the
+> -	 * container. The first will succeed and the rest should fail
+> -	 * because the IOMMU type is already set.
+> +	 * container. The first will succeed and the rest fail with EINVAL
+> +	 * because the IOMMU type is already set (vfio_ioctl_set_iommu()).
+> +	 * An IOMMU driver returns EINVAL for a group that it cannot attach
+> +	 * as well, so accept EINVAL only if the container has an IOMMU driver
+> +	 * by now.
+>  	 */
+> -	(void)ioctl(iommu->container_fd, VFIO_SET_IOMMU, (void *)iommu_type);
+> +	ret =3D ioctl(iommu->container_fd, VFIO_SET_IOMMU, (void *)iommu_type);
+> +	err =3D ret ? errno : 0;
+> +	if (ret && !(err =3D=3D EINVAL && vfio_container_has_iommu(iommu))) {
 
 [Severity: Low]
-Can unlocking lock before exit(KSFT_SKIP) allow concurrent exit() calls?
+Will calling vfio_container_has_iommu() on every EINVAL add mutex
+contention to vfio_pci_device_init_perf_test?
 
-When multiple threads share one struct iommu (as in
-vfio_pci_device_init_perf_test), unlocking lock while spapr->initialized
-is still false wakes waiting threads into the same branch.
+In vfio_pci_device_init_perf_test.c:thread_main(), N threads race to
+initialize devices on a shared container inside the timed window.  Every
+losing thread gets EINVAL and now issues VFIO_IOMMU_GET_INFO, which takes
+iommu->lock in vfio_iommu_type1_get_info() to build capability lists.
 
-A waiting thread then repeats vfio_iommu_spapr_tce_get_default(), logs a
-duplicate skip message, and calls exit(KSFT_SKIP) concurrently during
-process teardown, which is undefined behavior and can crash or fail a
-clean skip.
-
-Keeping lock held across exit(KSFT_SKIP), as VFIO_ASSERT_EQ() already
-does above, keeps sibling threads blocked until process termination.
+That contends with concurrent vfio_iommu_type1_attach_group() calls on
+iommu->lock and distorts parallel initialization timings.  Caching the
+initialized state on struct iommu once VFIO_SET_IOMMU or
+vfio_container_has_iommu() succeeds would avoid repeating the ioctl.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143109.9043=
-8-1-nnmlinux@linux.ibm.com?part=3D5
+8-1-nnmlinux@linux.ibm.com?part=3D4
