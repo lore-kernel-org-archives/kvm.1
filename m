@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864260;
-	b=MnDfe8SlQiC9gf3VUdy6JrbwfuY3Rt3LkKoVbbuRMB7FeRy2lB8/VDf65EIn2EZ4ri14
-	 EHs4o7yvWltAkmLz9oLlStDtiilWS03/ufkNzONEJoZtQ2nGeiJoBKS2k72J/Ak6oh3oK
-	 gVyB10m98CK7Th4mQVwSaVc1llLi5zNc7la2nLMTSopxr8RI3hUbBr8zhJ7xjthahozUE
-	 tfGtMMDFWD0Gg8vQWa1dXNDEz8YXR7toB9PsYzZJynVJuT/crFcjXFkQy+fYaI0VsZQr4
-	 pB6lPAtaIEKfni1SojiwUr8/fb6Y16tJl2P3DKjSNQXfBo1XwaiyndluKlyyOahLX5A==
+	t=1797864285;
+	b=sWpj3NjlvhSbjf3O4nGDkiYDcd+/pKKupAw4SB8q4pcExDJGrU8tZzLxqLYb7wOZ8tTY
+	 ix8RdM3nTCHS1IXtEW9Ehh1qHCjS1wWW4z9OtvAEMok0Lf6LbFMOQu/NEONr6BXYCLpN6
+	 yi1P54T+FuI5rdnCEHJwrFV3TYldA7D6scqCD74+l5dLeXXe2EjCdsicU3RR9tTKCZbPD
+	 qjd+Af/JAMAbMUW2UBOi2XZo0/RYdAfqi52GfQTZurUE1ljso1xusib8FyaXQP71M6DWJ
+	 4HzasD3wgEj8aqInCHfUnt5SaV/uCUiy0wssFxuZgZqp72sAbEy+BpnIK0dtkf1KtcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864285;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IZuHzhneAXEdRTzTIFyzsAOj9+9GiBxBheBLsaWEDOA=;
-	b=HVc8mkM9+QLE94WcSiT/y2lFkOud1eZIY2d7PWNHo6xYENi8QTqiwZA25qu8KrX00xND
-	 K6GYTk9l24didNt5fs6Ing9pVNz4o8g+Xo/e7nLBGFo41I/Vworzeu4/Kqg7iHBtj2vUA
-	 iUHcwNmy5CFXJ2r4IMjTFqWKl+uFUbk7u8jzNzkt54Vdo30x6hjzsRpYKMrAhK+KMko7v
-	 TdLG/G5B/1WfSvhQfiEpQbTfoHtCiUXjIK21THbuDkTZZJogGZtdtVm1ed0j5GPPlcZ6l
-	 BzkDhn7dCq2XASqQd1wV/0ZzglxngyorQufpGAiS/ZMw655h2gPiWK/jsmzff1Svbow==
+	bh=dXQYBDXm115/J7OPlda/Pjy+0yFFmCCMzTDUWakqHzI=;
+	b=xf40wKayKzjFUghqc+xFlKjzrubdOWyZr41P/C189AKDo58bS5/jknsZLqAkx7hACdO4
+	 TC1gCmXejvGWzpLdqK3OODcbG4X8RNOzwbp8bMogLjaxQMOfcjOjoYBgnFU+PhD8gFaxS
+	 t/1MApYnWlymPQDf7YX3o1QsPX5A2s5+DFPEnXkRMeUt9dB8WPQNUfhj7UgM+zz22weAN
+	 kdUsGPECvLLlFe4Cv244+GLhjE7pThXiB+on6dSBOJ45PRh6fYcfroMYQE747N8FEjhzL
+	 eApD63kPhx9qTcHkG6669Wn0JO1rsu7rV+q0Ocv/TzsWHIjouKH7jDTC3iWMWakr1cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DHwFLOs/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRiNG6K7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FE4606A33D
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D28606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHwFLOs/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E18721F000DA;
-	Mon, 21 Dec 2026 14:44:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRiNG6K7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816941F000D9;
+	Mon, 21 Dec 2026 14:44:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864260;
-	bh=IZuHzhneAXEdRTzTIFyzsAOj9+9GiBxBheBLsaWEDOA=;
+	s=k20260515; t=1797864285;
+	bh=dXQYBDXm115/J7OPlda/Pjy+0yFFmCCMzTDUWakqHzI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DHwFLOs/HFkhSKgDqumv8qu8SaA5mrJaUYu7pvLFZIs9hvkjpCzCL8BGsbK1ArHxs
-	 2FerHm0jwS2d1kd6lFTeUrGqZWByxXlnxKD3+TM6wQG5uOdXdo6J0uLOw710BOaOB3
-	 yMCs38J/LnOkFJZq3g5rVGUbadwUFQ5z6XSVZiO3lBNmjQDjR5onOvD1BmycMkIfxw
-	 lCWMj88iOFEerNPeaqh4p7/OHwhfo0m6MWK973udf7gwnUW9Gde93DFyvVWF7r5x23
-	 But7ZrWLw28asGVQGoV6Y/yIU0YQTMNNrF0wDTks14jlNybWlNGK2uk2IHxTOlq5vm
-	 m4uYkUxTcq19Q==
-Message-ID: <sashiko-outbox-281823@kernel.org>
+	b=HRiNG6K71BBAEacthezIpmWkYr6OIYlnVRW8IH9NagJSQPnBsom4MkYOt2l8ytxVU
+	 AE+yNFU7qK85vhst1lKk4kmk5+EbYolL+8EcGqQp5uLgFetA4SP3kk/yCcDhwArtNf
+	 oWBd0/OTxIVRjSJQNGliMzYQb2wEf291g+aKt7CASZEQZp100LR9PFJPegrbagmJ8s
+	 C3f8xAuzpnEFfGlUQnJSa0HBdBsz7NTBk1fHbPCZNXJ0ENRpUWMdfNQo+zVr1s/rTR
+	 8S2BtWa+TEALApQsBHiQTBx7N4FpkIfuKtPRqgivBtVJPrk3rhHnCyRr1BwxAz8hjw
+	 P8wxnNWunPCog==
+Message-ID: <sashiko-outbox-281824@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/15] vfio: selftests: Test sPAPR DMA window lifecycle
+Subject: Re: [PATCH 03/15] vfio: selftests: Select IOMMU backends at runtime
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221143109.90438-9-nnmlinux@linux.ibm.com>
+In-Reply-To: <20261221143109.90438-4-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
- <20261221143109.90438-9-nnmlinux@linux.ibm.com>
+ <20261221143109.90438-4-nnmlinux@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,108 +60,134 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:44:19 +0000
+Date: Mon, 21 Dec 2026 14:44:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] vfio: selftests: spapr->levels fails DDW creation with
-  -EINVAL on PowerNV
-- [Low] vfio: selftests: duplicate libvfio BDF parsing and lookup in
-  vfio_spapr_ddw_test
+- [Medium] vfio: selftests: iommu_container_supported() ignores missing
+  VFIO_GROUP
+- [Low] vfio/selftests: iommu_default_mode() exit(KSFT_SKIP) breaks
+  harness SKIP()
+- [Low] vfio/selftests: device_has_selftests_driver() skips
+  multi-variant test
 --
 
-commit 07e3f80cd4b18ceb2dea37c3580a04f8d2ec485e
+commit 58ebf29a3526f4250cbb2d567d400ae61025960b
 Author: Narayana Murty N <nnmlinux@linux.ibm.com>
 
-vfio: selftests: Test sPAPR DMA window lifecycle
+vfio: selftests: Select IOMMU backends at runtime
 
-This patch adds kselftest cases exercising sPAPR TCE v2 default DMA window
-discovery, dynamic DMA window creation and removal, invalid parameter
-handling, and repeated create/remove cycles.
+This commit adds runtime probing of supported IOMMU backends and replaces
+the hardcoded default_iommu_mode with iommu_default_mode(), which honors
+VFIO_SELFTESTS_IOMMU_MODE or picks the first supported mode.
 
-> diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/t=
-esting/selftests/vfio/vfio_spapr_ddw_test.c
-> index f114922420ec5..ac0a3927be223 100644
-> --- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-> +++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
+> diff --git a/tools/testing/selftests/vfio/lib/iommu.c b/tools/testing/sel=
+ftests/vfio/lib/iommu.c
+> index b6f3c5c84e01a..a13e84e4bcbc9 100644
+> --- a/tools/testing/selftests/vfio/lib/iommu.c
+> +++ b/tools/testing/selftests/vfio/lib/iommu.c
 
 [ ... ]
 
-> +TEST_F(vfio_spapr_ddw_test, create_window)
+> +static bool iommu_container_supported(const struct iommu_mode *mode)
 > +{
-> +	struct iommu_spapr *spapr =3D self->spapr;
-> +	struct iommu_iova_range *ranges;
-> +	u32 page_shift, nranges;
-> +	u64 size;
+> +	int fd, version, ret =3D 0;
 > +
-> +	SKIP_IF_NO_DDW(self);
+> +	fd =3D iommu_probe_open(mode->container_path);
+> +	if (fd < 0)
+> +		return false;
 > +
-> +	page_shift =3D ddw_page_shift(spapr);
-> +	size =3D ddw_size(page_shift);
+> +	version =3D ioctl(fd, VFIO_GET_API_VERSION);
+> +	if (version =3D=3D VFIO_API_VERSION)
+> +		ret =3D ioctl(fd, VFIO_CHECK_EXTENSION, mode->iommu_type);
 > +
-> +	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
-> +					    spapr->levels ?: 1));
+> +	close(fd);
+> +	return ret > 0;
+> +}
 
 [Severity: Medium]
-Will passing spapr->levels to iommu_spapr_ddw_create() fail with -EINVAL
-on PowerNV?
+Can iommu_container_supported() return true for iommufd_compat_type1 and
+iommufd_compat_type1v2 on a kernel built with CONFIG_IOMMUFD=3Dy and
+CONFIG_VFIO_GROUP=3Dn?
 
-VFIO_IOMMU_SPAPR_TCE_GET_INFO populates spapr->levels from
-table_group->max_levels, which pnv_pci_ioda2_setup_dma_pe() sets to
-POWERNV_IOMMU_MAX_LEVELS (5) on PowerNV.  During window creation,
-pnv_pci_ioda2_table_alloc_pages() checks:
+Both modes use /dev/iommu, and iommufd_vfio_check_extension() returns 1
+for VFIO_TYPE1_IOMMU and VFIO_TYPE1v2_IOMMU regardless of
+CONFIG_VFIO_GROUP.  When vfio_pci_group_setup() then opens
+/dev/vfio/<group>, it fails with ENOENT and aborts instead of skipping.
 
-arch/powerpc/platforms/powernv/pci-ioda-tce.c:pnv_pci_ioda2_table_alloc_pag=
-es() {
-    ...
-	level_shift =3D max_t(unsigned int, level_shift, PAGE_SHIFT);
-
-	if ((level_shift - 3) * levels + page_shift >=3D 55)
-		return -EINVAL;
-    ...
-}
-
-With levels =3D=3D 5, PAGE_SHIFT >=3D 12, and page_shift >=3D 12, that expr=
-ession
-is at least 57 (or 77 with 64 KiB pages), so all five DDW creation tests
-(create_window, remove_window, invalid_page_size, invalid_window_size, and
-repeated_create_remove) fail unconditionally on PowerNV.
-
-Passing 1 level, or choosing a level count that fits the requested window
-and host PAGE_SHIFT, would work on both pseries and PowerNV.
+Checking for VFIO group support (such as the vfio character device in
+/proc/devices) in iommu_container_supported() would avoid this.
 
 [ ... ]
 
-> +static bool is_bdf_str(const char *str)
+> +const char *iommu_default_mode(void)
 > +{
-> +	unsigned int s, b, d, f;
-> +	int length, count;
+> +	const char *env =3D getenv("VFIO_SELFTESTS_IOMMU_MODE");
+> +	int i;
 > +
-> +	count =3D sscanf(str, "%4x:%2x:%2x.%2x%n", &s, &b, &d, &f, &length);
-> +	return count =3D=3D 4 && length =3D=3D (int)strlen(str);
-> +}
+> +	if (env) {
+> +		if (iommu_mode_supported(env))
+> +			return env;
 > +
-> +int main(int argc, char *argv[])
-> +{
-> +	if (getenv("VFIO_SELFTESTS_BDF") || (argc > 1 && is_bdf_str(argv[argc -=
- 1])))
-> +		device_bdf =3D vfio_selftests_get_bdf(&argc, argv);
+> +		fprintf(stderr, "IOMMU mode '%s' is not supported by this host, skippi=
+ng test.\n",
+> +			env);
+> +		exit(KSFT_SKIP);
+> +	}
 > +
-> +	return test_harness_run(argc, argv);
+> +	for (i =3D 0; i < ARRAY_SIZE(default_iommu_modes); i++) {
+> +		if (iommu_mode_supported(default_iommu_modes[i]))
+> +			return default_iommu_modes[i];
+> +	}
+> +
+> +	fprintf(stderr, "No supported IOMMU mode found, skipping test.\n");
+> +	exit(KSFT_SKIP);
 > +}
 
 [Severity: Low]
-Could libvfio expose an optional BDF lookup helper instead of duplicating
-is_bdf() and its environment/argv probing here?
+Does calling exit(KSFT_SKIP) directly in iommu_default_mode() break
+kselftest_harness skip reporting when called from FIXTURE_SETUP?
 
-is_bdf_str() copies is_bdf() from tools/testing/selftests/vfio/lib/libvfio.=
-c,
-and main() repeats its VFIO_SELFTESTS_BDF and trailing-argv checks to avoid
-vfio_selftests_get_bdf() exiting with KSFT_SKIP when no device is passed.
+vfio_pci_device_test.c calls iommu_default_mode() inside FIXTURE_SETUP,
+which runs in a forked child process under kselftest_harness.h.  Because
+SKIP() is bypassed, t->results->reason stays empty and __run_test() emits
+"# SKIP unknown" in the TAP output instead of the skip reason.
 
-A helper in libvfio that returns NULL when no BDF is provided would keep
-the parsing and lookup conventions in one place.
+Calling exit() rather than _exit() in a forked harness child also runs
+parent-registered atexit() handlers and flushes stdio buffers twice.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/vfio/vfio_pci_driver_test.c b/tools/=
+testing/selftests/vfio/vfio_pci_driver_test.c
+> index 9538a3a436a6f..0202c1212b050 100644
+> --- a/tools/testing/selftests/vfio/vfio_pci_driver_test.c
+> +++ b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
+> @@ -255,7 +255,7 @@ static bool device_has_selftests_driver(const char *b=
+df)
+>  	struct iommu *iommu;
+>  	bool has_driver;
+> =20
+> -	iommu =3D iommu_init(default_iommu_mode);
+> +	iommu =3D iommu_init(iommu_default_mode());
+>  	device =3D vfio_pci_device_init(device_bdf, iommu);
+> =20
+>  	has_driver =3D !!device->driver.ops;
+
+[Severity: Low]
+Will calling iommu_default_mode() here skip all variants of
+vfio_pci_driver_test when VFIO_SELFTESTS_IOMMU_MODE is set to an
+unsupported mode?
+
+vfio_pci_driver_test is a multi-variant test using
+FIXTURE_VARIANT_ADD_ALL_IOMMU_MODES(), whereas VFIO_SELFTESTS_IOMMU_MODE
+is meant for single-mode tests.
+
+Because device_has_selftests_driver() runs in main() before
+test_harness_run(), an unsupported VFIO_SELFTESTS_IOMMU_MODE makes
+iommu_default_mode() call exit(KSFT_SKIP) before any supported variants
+can run, without producing TAP output.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143109.9043=
-8-1-nnmlinux@linux.ibm.com?part=3D8
+8-1-nnmlinux@linux.ibm.com?part=3D3
