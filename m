@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872454;
-	b=ssQUvpvVioqP9yuMzCNRp0IZdUNvBdK22/5dsrO9z8cqagEXS1wM+ebKkB3jajVtWG7O
-	 aF267VNcsv+XNLlY/wGqH7XPIJdEG0a9zY1rm1qd0bSPmb2GSqSr6k06W9QSkYa3Plr1Q
-	 RBjAjxaUwvQN+mNhk/HsMtbU4KFEVvXzZlbh6zab1LV6QUXN3fSCjFFYmoV091ia5+/TL
-	 nWm7VVLpIoD9xXwUzN7n8Imphagq+Lz5yByjd0eoAim9y1Gjfq/oF/S/thSfVThT8MreI
-	 ao36I0sA+CUbMtv1oy/dff/HfyoW31E0lW412l7sCKInfcmRDOJzSeOUF/r0YbHG/1A==
+	t=1797872483;
+	b=0yTHgb6tnOK0XiNhI7aQSoNzuKdlhhw0YhVxazR/DAhQwzW8G/725rh7oK8eMHrsKNoN
+	 pc5z3XUFQkVmBHmA57+hVjlE7kVlKmwubOQdqQfbbY2HLOlIBrsbs55XgS1skmH9eKOAe
+	 TuI4cNG8mbK2iMvnI9YdpfR5gwoOwVD6P53H8lKHYmC1nuuhMCOYl7XF+nkevHKt1CokA
+	 lzPiurcJoLVDUcUbLnRURmwPAQv/x7KpHZe2PNAYgyoxVcoXc1phlgPZyey8U630i+ENr
+	 cs2FMLchZ6DE13vu9MY6J4twtIh6MgcIs2QIFySa6LLz1iylykIIDdBnTw00CsaRyNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872454;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mdJm2kNQF8a5DkwxC0IFabxz8zabU6wtAXxQ/Kwjtis=;
-	b=ow30ZJ+4oX+OfjAKNifCayfUatmeR1xZKPnVxK1i+LW67qszQSnZp5HiwXUYbZsFFQ8z
-	 NFx4miA77TVoM9CHTagPaxDJyj86zsmhymQUA73I5zCRKBQuAqsP+ncOMuzKGMFvoFgLM
-	 HHKTTlTg0ICoi/S3t6w3u7j1+zQ0Leb1tjrrbyXRKAHpFWrSE0WSTEub75V8H2kdg9CMB
-	 ptGCI1V4Z5ZOk00GOXz2V+ZuAPRBWJDIxnvDzX5vmWK4qo9iq9KNRZKHaQyA4Bo4jDFG8
-	 iLF0V7V2wZUsm9cRELYM3E2DhHzji/s/5FDjJ0DJLBfcU3rYykYF5GwtuwOYPKXf0ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872483;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
+	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=Zb4j4wbgGq9vicdFqALl+4hiwODmrQQjDpPsSnT2Zgk=;
+	b=sygWgP6UQ5HBtiMRn0iok6NgSHudKSAZudGvencWlDJOQGMn2n6Z2RTBwPeHmdp+KWlT
+	 W8Mq45zfzY8BI1UnqCOktTj1EMwjT8/gAWl49zH41xssdMXTs70r6Dfw5xX1xrY6MVhma
+	 GPOq9LAlQ1KpI38Qy5kiPqUupUiUVLHpacrI4aQ4JsKWcQHcOu9UOk0SCLjmKHLgEVruF
+	 JtlmR54gJn1SvqgWKgJYProO1tR8FfnJ+PvIVGoX+WaHan9VeGOL0YUhD8rxb/3DEp7G3
+	 IW9PHPdMpgJb52wd7e58m+jtTOth+C7w+pSndGPnPFbOx9aElLlnNPYv0GhxJas5LFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/3Tqo2J";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b5acgl1R;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8289606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 17:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326A5606A336
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 17:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326A5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/3Tqo2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BE711F000D9;
-	Mon, 21 Dec 2026 17:00:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872453;
-	bh=mdJm2kNQF8a5DkwxC0IFabxz8zabU6wtAXxQ/Kwjtis=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H/3Tqo2J7aEv7XPExt/Pc5xoMofgtG7FNG8xMU1bvyDX3tl6W77x1TkDaDOPeIaKk
-	 PlI81g6uLgvi//sKtd0rFBG/Fmxe/oufTGqisz97QijwJHJaBM4S08nA1FHs5eeitE
-	 d0PDAov4KehNU/LN4Xe7R+4QCbU7yrtXkh8VXH6OqACC5Lwg6PnY16BkJF1uwNwfZr
-	 RmbCbKqxZm1fu+hT3TBj6pbeWUUan7O+FfZfDwge9ko5tpll+vGT/XqHLT4codjHPe
-	 +PV4TLJxgs8sAv4xclodW+fJQB8+6+jaET7f2Vhmk3ckyCZSt+7A/kbpl4OINBbv+t
-	 4p0QOFJU1V8Ug==
-Message-ID: <sashiko-outbox-281988@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/7] x86/virt/tdx: Add extra memory to TDX module for
- the extensions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xu Yilun" <yilun.xu@linux.intel.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261222-tdx-module-ext-v7-3-712075981c3c@linux.intel.com>
-References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
- <20261222-tdx-module-ext-v7-3-712075981c3c@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b5acgl1R
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id D4E471A1B86;
+	Mon, 21 Dec 2026 17:01:21 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A944F60360;
+	Mon, 21 Dec 2026 17:01:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E3648103C1963;
+	Mon, 21 Dec 2026 18:01:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797872481; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Zb4j4wbgGq9vicdFqALl+4hiwODmrQQjDpPsSnT2Zgk=;
+	b=b5acgl1RohnJoen4cC6OokXH0jPuOy5o3FukF5GNpDsvXSuBHnNKI35ykXWIHsdAJpnaJW
+	ThjA/ifRg21a2kxsepX2oYd51x5p4Thj8NEeja98I/E3n3BZWD6tPnIJaFHF+XU7yrIVmv
+	ItZYFjXhASeVrzCvmjhT8inRrO4uAxoAFQKj7hZLiHIoCQl9VNERZKdtxl1q7zHzcqH+cj
+	lBYPW+YMW1IJ67i4Pg7a9VnaPOh7I7ih2Ja/IBSV3lbas5a0br1wk31KBKAXCR16cVZcn9
+	1zmfTruNwjIz2hXqc5bzI71BXmK7ckBxNKjirZrPL0aHyN7RrIWBpDVjoZlT4Q==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,59 +58,62 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:00:52 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 18:01:19 +0100
+Message-Id: <DNQKLQYH68WT.2Z926ABSFXQ9A@bootlin.com>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH 06/21] MIPS: BCM63XX: make the interrupt controller
+ locks raw spinlocks
+Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+To: <sashiko-reviews@lists.linux.dev>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-6-860f28dc63e9@bootlin.com>
+ <sashiko-outbox-281661@kernel.org>
+In-Reply-To: <sashiko-outbox-281661@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] x86/virt/tdx: tdh_sys_mem_add() logs stale TDH.EXT.MEM.ADD leaf
-  name
+Hello sashiko-bot,
+
+On Mon Dec 21, 2026 at 2:10 PM CET,  wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] MIPS: BCM63XX: missing Fixes trailer for raw spinlock conversion
+> --
+>
+> commit 1cc7cd24662eefda6091dcac9ffb5342912d1f6a
+> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+>
+>> MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+>>
+>> ipic_lock and epic_lock protect the internal and external interrupt
+>> controller registers, shared between the low-level interrupt dispatch
+>> code, in hard interrupt context, and the irq_chip callbacks, called
+>> with irqs off.
+>>
+>> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
+>> switch to using raw spinlocks. Critical sections are tiny: they access
+>> a few registers.
+>>
+>> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+>
+> [Severity: Low]
+> This fixes a wait-context locking bug where ipic_lock and epic_lock were
+> defined as sleeping spinlocks despite being taken in hardirq dispatch and
+> irq_chip callbacks.  Should this include:
+>
+>   Fixes: 74b8ca3f3160 ("MIPS: BCM63xx: Protect irq register accesses")
+
+NAK. This is a bug fix only on PREEMPT_RT=3Dy kernels. But MIPS doesn't
+support it, so we are not fixing anything here.
+
+Thanks,
+
 --
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-commit 07bf3300e582d0957ced9873dd2b6467c425414f
-Author: Xu Yilun <yilun.xu@linux.intel.com>
-
-x86/virt/tdx: Add extra memory to TDX module for the extensions
-
-This commit queries the TDX module for the memory required by module
-extensions, allocates a contiguous block of pages, and passes them to
-the module via the TDH_SYS_MEM_ADD SEAMCALL during initialization.
-
-> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index d65ca5af554da..4b02b215a4eb3 100644
-> --- a/arch/x86/virt/vmx/tdx/tdx.c
-> +++ b/arch/x86/virt/vmx/tdx/tdx.c
-> @@ -1210,6 +1210,140 @@ static __init int init_tdmrs(struct tdmr_info_lis=
-t *tdmr_list)
-
-[ ... ]
-
-> +static __init int tdh_sys_mem_add(struct tdx_hpa_list *hpa_list,
-> +				  unsigned int nr_pages)
-> +{
-> +	struct tdx_module_args args =3D {
-> +		.rcx =3D to_hpa_list_info(hpa_list, nr_pages),
-> +	};
-> +	u64 ret;
-> +
-> +	do {
-> +		/*
-> +		 * The TDX module overwrites RCX to track progress when this
-> +		 * SEAMCALL leaf is interrupted. Use seamcall_ret() to save and
-> +		 * pass the updated value back on retry.
-> +		 */
-> +		ret =3D seamcall_ret(TDH_SYS_MEM_ADD, &args);
-> +	} while (ret =3D=3D TDX_INTERRUPTED_RESUMABLE);
-> +
-> +	if (ret !=3D TDX_SUCCESS) {
-> +		pr_err("TDH.EXT.MEM.ADD failed: 0x%016llx\n", ret);
-> +		return -EIO;
-> +	}
-
-[Severity: Low]
-Should this pr_err() message say "TDH.SYS.MEM.ADD" instead of
-"TDH.EXT.MEM.ADD" to match the TDH_SYS_MEM_ADD leaf invoked above?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-tdx-module=
--ext-v7-0-712075981c3c@linux.intel.com?part=3D3
