@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818699;
-	b=l6BePzYv8KmV4gnH30/Kj3tzdZciLk0mKVvh0t6UH4Osny8ZGUTTQr+V940tSsbUHXWz
-	 qM61RSl6wDlLKEi+5DuogZoA8nT8pouMpDNKEUxpJ+1ccdbcKB2WihoKYVV+23wz40h3O
-	 LL1b63PV/1cvt6jMLBOPOuCjcngtxieoh68pcrf1eQsL/PRqXESMiYH1XlmVXCbDy5GBU
-	 EmU8ZQP3rl9qJXLgyEVkHYzYb094JBjRXfHX6WoLA6l7L50YyBDHqgBRfhLfxHwsBKf3f
-	 1IYUZUZbFera7PDKaxjvTI+p5UQsAzwH4tVI/xR5kIL3ab+xRS2SDe4Q1vYp9wXL0jA==
+	t=1797819537;
+	b=UanBGURlgaFiktpBd7flO50mwqAA0K72OsxpSFL9brnIhCJOd149rE4PMf2Zn6rlxJg3
+	 aXcP0vvZH3JoH/1Ou+6SLhR332RJ8QuFsr4fBPiay+SC440Qd+Txr9O7Q2ES4zrLaL5TE
+	 vRzM/POkAbXJCGex1+0qe+YZFWNFXR12dKFMGuvcbfjXBkyHLiqTX7liVKOovZmpSrB3A
+	 AIniKcBRh/rwMJf+TkIWI5w8V+fcpfJJTeHxb4Yz2ahGbyJW1AKd6G/viyMBghN7BT4Si
+	 B8pkal/ihZCmkoBLQDmPy2pgHnLQvq8ovbbxUsnVUWdptEgbUQI8QEJMltGOmfDuCZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818699;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=10WuyE+SH3WnDPs+N/KKVHmt/ZAwiDQmSXisyXCAzBE=;
-	b=cZ7e8r+jfCdyAo/W3Rq4IXg+UY7EHA3cKQCdm2eJoSxlXchOjPrc9IOcQJXclv5xjj50
-	 RM82/c22WmoElWhwr7jW1fw/RC0vD2GopyCCk8Sbn3/NQWlfi+2h0o3SCk7voeRpYRUAr
-	 3yf6tcD7wwACTFdiaLEMvawHvcYxJEHfs7EU6eeY0Br6oYRqcbpU2/NhA+HKsO4d6bK/7
-	 R3XCIqSseRYI+CyhRM9sTqJ+ty+NX3s1gCFj3yUB5wulDA9ivkkUnzRvFwX3xO+2yaTQf
-	 srqoz2N2//VT/ONFxLcJHyVrxaB/WeYrOfbFd9dmOnB+ecWmmVUebxuafJTQPj6jsFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819537;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
+	b=1BuQXs3KZdGGVeNZyXFBj+aT3IHCqHhqarcUWTJyPtt6mMkec0MKNy4k+KveI3EIhyIQ
+	 Z8v6nmhWhL0qpTV683Eti4bAM3w+lJyITk4yt2XDy/A9naG1ggqEMRXXa0ShaHWbYj4lT
+	 FGt8fFOYqlS+eivFYO9z9T7dAA9N4dgzfi+PHWKukFJjVyIJ8TW6vZhZQ2ffVcqa2M+iL
+	 e740sjCvGOxcCt3zk/fCQbF7qWB1j8HF3bpy9ROQQeZqpGaXzIq/SFmtRwz+c8TqIq1Be
+	 ZclyFfFiwz6lobO6CVAlq5/y0eXe+YfGBTumjVGfPTAEMF0/wdc3fMJc9rhh//6sgrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U8uw9epZ;
-	arc=none smtp.remote-ip=91.218.175.154
-Received: from mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R1nLt5cW;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42EA606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 02:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42EA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D372606A31A;
+	Mon, 21 Dec 2026 02:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D372606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U8uw9epZ
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AafE2tF/g9DU+M/z204Gz2DOkM2XlUCbwnG608L9b0M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797818695; v=1; x=1798423495;
- b=U8uw9epZrHSw50R069aJXxpMWnz+PbA4Y1WQYH13fwisnPCfn2mOP/pyXDJP3kxZ9sWYfCPa
- 4epq2kzQnTG4g7w1eu88V5bArUzJ9gdThhW6u8+SeMpkOMtJwnIqRtg7mqnzgiziO3HNP0bsetJ
- frJm/thw3Z5uXtTEUziqwoHw=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4d804b864e0c033b;
-	Mon, 21 Dec 2026 02:04:55 +0000
-X-Mizu-Trace-ID: 4d804b864e0c033b
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 20 Dec 2026 21:04:49 -0500
-Subject: [PATCH] vhost/net: drop the second grace period from
- vhost_net_release()
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R1nLt5cW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797819536; x=1829355536;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
+  b=R1nLt5cWLdpA53GmhrPfzOze3vLZ0RWCeu5w1ccVWI5ulG2xkBsVeLa+
+   6TY99pfYAvMSWpGdVL0NXtwGml5OujiX2Jwvb+U2HzqjvjsnxQVKiokxc
+   tgTTFB5L5c92nT1Uo/M1H5SZ4BTgOtE+rLb2GyNITRa+ahiIOHxid7CVg
+   zPno7ZnwodJrYUX9UDRlimvyffW6hgcy6z7VkcN15/ocdAfJIRD8wX/z8
+   9RE8v9L2u2EVuhu2k5zI6UKkwqfCblKFVby2VZ+gkK7ydeoQrwLirwqlr
+   P0AmlLvKfXz7rF9xPrBGzKHWnWPNBLyb999nEe8aZKjsQ9PYT1HQc0WBI
+   g==;
+X-CSE-ConnectionGUID: r4kR03OdSO+CNg73c8De6Q==
+X-CSE-MsgGUID: gQxAc84tQimoZWSLelztIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6859799"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6859799"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:18:56 -0800
+X-CSE-ConnectionGUID: 4M9m3OIUSBKwSBTKb8ub7A==
+X-CSE-MsgGUID: UEIAPZ+4RNGMO9vIXguREQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18649221"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 20 Dec 2026 18:18:53 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfSzD-000000000IR-0BbL;
+	Mon, 21 Dec 2026 02:18:51 +0000
+Date: Mon, 21 Dec 2026 03:18:10 +0100
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
+	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Atish Patra <atish.patra@linux.dev>,
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
+Message-ID: <20261221030859.YsiqIVo5-lkp@intel.com>
+References: <20261220140727.1258131-8-clement.leger@linux.dev>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,84 +89,92 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-feat-vhost-net-release-gp-v1-1-a9609d0983d8@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAECJKGsC/x3MQQqDMBBG4avIrDvgpLYUryJdpPpHB0qUTAiCe
- HeDy2/x3kGGpDDqm4MSipqusUIeDY2LjzNYp2pyrXuLcy0H+MxlWS1zROaEP7yB543lJZ8gvyf
- C2FHtt4Sg+/0evud5AXFFrcVrAAAA
-To: "Michael S. Tsirkin" <mst@redhat.com>, 
- Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Yaohan Li <shunsheng1218@gmail.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, 
- netdev@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
 
-vhost_net_release() waits for an RCU grace period after putting the
-sockets, so that vhost_zerocopy_complete() is done touching the
-virtqueue before it is freed. Since vhost_dev_cleanup() is called
-with sync set, it waits for a grace period of its own before freeing
-the workers, and that one already comes after vhost_net_flush() saw
-every zerocopy callback drop its ubufs reference.
+Hi Clément,
 
-Closing a vhost-net fd thus waits for two grace periods back to back.
-An off-CPU profile of VM lifecycle syscalls on a 32-vCPU guest showed
-close() of /dev/vhost-net sleeping about 5 ms in vhost_dev_cleanup()
-and another 8 ms in vhost_net_release(). A VMM closes one such fd per
-queue pair, so tearing down a multiqueue NIC pays this per queue.
+kernel test robot noticed the following build errors:
 
-Drop the synchronize_rcu() in vhost_net_release(). A callback that
-can still be inside its RCU read-side section has already dropped
-its ubufs reference, so it started before the grace period in
-vhost_dev_cleanup() and has left the section when that returns. No
-new callback can start, as the backends are already detached.
+[auto build test ERROR on kvm/next]
+[also build test ERROR on linus/master v7.4 next-20261218]
+[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kvm/linux-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Closing owned vhost-net fds, with or without a tap backend, takes
-(median of three rounds of twenty runs each, range of the round
-medians in parentheses):
+url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
+base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
+patch link:    https://lore.kernel.org/r/20261220140727.1258131-8-clement.leger%40linux.dev
+patch subject: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
+config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261221/20261221030859.YsiqIVo5-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221030859.YsiqIVo5-lkp@intel.com/reproduce)
 
-  fds  backend  before (ms)            after (ms)           change
-    1  none      11.82 (11.75-11.83)     7.81 (7.78-7.83)    -33.9%
-    1  tap       11.63 (11.63-11.69)     7.70 (7.68-8.60)    -33.8%
-    8  tap      100.73 (99.75-100.79)   56.65 (56.51-57.91)  -43.8%
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221030859.YsiqIVo5-lkp@intel.com/
 
-Fixes: 803b45f83129 ("vhost: synchronize worker freeing on vhost-net teardown")
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- drivers/vhost/net.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+All errors (new ones prefixed by >>):
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 4b325e771645e..d14b944905186 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -1452,14 +1452,17 @@ static int vhost_net_release(struct inode *inode, struct file *f)
- 	vhost_net_stop(n, &tx_sock, &rx_sock);
- 	vhost_net_flush(n);
- 	vhost_dev_stop(&n->dev);
-+	/*
-+	 * Rely on the grace period in here to also cover the zerocopy
-+	 * callbacks that dropped the last ubufs references in
-+	 * vhost_net_flush().
-+	 */
- 	vhost_dev_cleanup(&n->dev, true);
- 	vhost_net_vq_reset(n);
- 	if (tx_sock)
- 		sockfd_put(tx_sock);
- 	if (rx_sock)
- 		sockfd_put(rx_sock);
--	/* Make sure no callbacks are outstanding */
--	synchronize_rcu();
- 	/* We do an extra flush before freeing memory,
- 	 * since jobs can re-queue themselves. */
- 	vhost_net_flush(n);
+>> arch/riscv/kvm/vcpu_pmu.c:333:46: error: use of undeclared identifier 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
+     333 |         if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
+         |                                                     ^
+   arch/riscv/kvm/vcpu_pmu.c:954:31: error: use of undeclared identifier 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
+     954 |         return kvm_sbi_sse_add_event(SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW,
+         |                                      ^
+   2 errors generated.
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261220-feat-vhost-net-release-gp-1518f1b3efc4
 
-Best regards,
+vim +/SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW +333 arch/riscv/kvm/vcpu_pmu.c
+
+   296	
+   297	static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
+   298					   struct perf_sample_data *data,
+   299					   struct pt_regs *regs)
+   300	{
+   301		struct kvm_pmc *pmc = perf_event->overflow_handler_context;
+   302		struct kvm_vcpu *vcpu = pmc->vcpu;
+   303		struct kvm_pmu *kvpmu = vcpu_to_pmu(vcpu);
+   304		struct riscv_pmu *rpmu = to_riscv_pmu(perf_event->pmu);
+   305		u64 period;
+   306	
+   307		/*
+   308		 * Stop the event counting by directly accessing the perf_event.
+   309		 * Otherwise, this needs to deferred via a workqueue.
+   310		 * That will introduce skew in the counter value because the actual
+   311		 * physical counter would start after returning from this function.
+   312		 * It will be stopped again once the workqueue is scheduled
+   313		 */
+   314		rpmu->pmu.stop(perf_event, PERF_EF_UPDATE);
+   315	
+   316		/*
+   317		 * The hw counter would start automatically when this function returns.
+   318		 * Thus, the host may continue to interrupt and inject it to the guest
+   319		 * even without the guest configuring the next event. Depending on the hardware
+   320		 * the host may have some sluggishness only if privilege mode filtering is not
+   321		 * available. In an ideal world, where qemu is not the only capable hardware,
+   322		 * this can be removed.
+   323		 * FYI: ARM64 does this way while x86 doesn't do anything as such.
+   324		 * TODO: Should we keep it for RISC-V ?
+   325		 */
+   326		period = -(local64_read(&perf_event->count));
+   327	
+   328		local64_set(&perf_event->hw.period_left, 0);
+   329		perf_event->attr.sample_period = period;
+   330		perf_event->hw.sample_period = period;
+   331	
+   332		set_bit(pmc->idx, kvpmu->pmc_overflown);
+ > 333		if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
+   334			kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
+   335	
+   336		rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
+   337	}
+   338	
+
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
