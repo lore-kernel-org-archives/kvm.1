@@ -1,89 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797895771;
-	b=Kk62JBQ4b/gwtBH7hphvUOAABslTTnhTQibInXQBoS6jL9K+DjXBw13Vm1pSraR+Te9F
-	 czONQw+XO9IpgUlVZbJZ63Xutbl857KvThc1g4frYO2UVUIw9DAUgiH5XSoPnC9M2pBkD
-	 F2N0dRxOoCbCdQB0h+wMoflN20CJPgkwwMaJ/22DpLvzZtps2iQNT63e9kvr1qEwtrWb2
-	 awWn4rdxS4hZnc3rFTcKwqtM0rJYHiu0292QoIsi2zV0fm0uPp6sEeP3ZmDxWBryWlAfz
-	 4wDfWgOz31bTTeuQu2HP9OIojccrzJagIPV2xFsKEzV7L4pXuSFJSAIdL1kEaRRq4sA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895771;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Content-Type:Content-Disposition:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OVzSV95NY6zfM3KfK62d2xla1uZl4q8wpjO3zHfVzds=;
-	b=2Kb4Jh3Yz0Y1GRDFQejuzSiY7P5qUeGiKvc0HTlH0ZnOJelXwNpIODgSgS+uaHziZQY2
-	 32SMTmJIHiJiBiUYOshFdcDvspJks3oyk8pUbb5teNvdsQYu/+zgzolam3lHeCPVvjRZ5
-	 XMjt6DE3rq5b7KHPbDEA24krXjxQsEIPAND/P4hDAAj0f6votNDpuuXM6w1/JBGOGLVQp
-	 OGzSWze8vo+CDuWlW0dfKNIsP6p+kkODGqWO0cMOpYc43nbWot/+/ITjOfTYMekGUA3VM
-	 daVogu8GPV6gaTewO+FJY1AyblIRHbIM0Pdpk1j64iDgOjfyP2d7jb3/9GkY94i8Cwg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=O7m8M1o5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.7
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013007.outbound.protection.outlook.com [40.93.201.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797895884;
+	b=o1xchfWDqcbGM1HIdt8oEfmSS1c9ZZMAki+aL1Svi9katRB5kbjGX+ddVnySaUrtwGE2
+	 dhBgCkHIL+lr/cINgHCwidr7/0/e/DRLgd/qN6HvF4JGCEstbgEeEkiBhdb31TsYXMx82
+	 PqSdVoc70f0sPL+d+oXnhKm1FEdgHOaaltBtYyf/Uu4roVj7LicIXkR+70LE87JPkijX8
+	 KOmME2PjEZXw6syKyc+wxMKbWD1HbIJ0DmwApPnIl1Vnb30dNKdLh0rXfeF+qnampbxnh
+	 3WL4glW6/OqYOw06EnrKRNQrkNFwzLKOo1S7GYpfgMX8jHvuqyQ5/40rLFxRrHuON+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895884;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YFQ7BNbK7LwUNNfHi7JcTwavXwwhlr6FZIEhPr9HvWY=;
+	b=pnnM48XDVQzy/C5+2vWUTD1flVuCKFzDGTu8JbsDu9vAuCZdNEA2eo/gx+9L+Lr5hDDA
+	 8yzDIxHrWHB77LZdohBv+D2OIA+QEYCI2yw5E9kWzPuqaVBHe1Mnufp4l31AXTn5RHkR1
+	 xYJ3CDI9+MQKvx6wXa21+4v0/ZgwGTzHnG7ol8tGKl4WqOnnb3HKri18WYs8knr9s6vIo
+	 7lroXWtpm/A1SxVCE6FroKXLM9FdBeXvcPOzftVc+OVSFywn89pLSPoYlRh1wI/bxnhcX
+	 vrL9fQwHoRGuKIAtJ05ss0mY/tDqdO9IBrG5GTlmiJtBl2yQ5nr0w5x3QDzwBft89Hg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH7deerB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494DF606A31A;
-	Mon, 21 Dec 2026 23:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494DF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F169606A682;
+	Mon, 21 Dec 2026 23:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=O7m8M1o5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KKM+9P7nrWkYbLWXeEYBuLadVP0ygcPCPweIzfMKkf536eYj7LDgkVzTlO4zfiEta9qTWlolQO2dkD5wjCsPeYQCiq7MJXgA4k2n3Qlqd9dDBxtajenyqrBqb+oO1ui4Dinbp/ffGSlWcraYLNuzCSjYDcO554eByTdH0XrWALoViI7Pb2PpOXvA/NKJzV2Ika2hmVKCtgWqSC0yRpnqnHTiWmPVmH9k9RYkqJhiWYafbfoOaxm4EFP8I59k5XhtA92oGhBTSwjo+UjO4pXOabej1sYUJJxsw5EnHhELBQUL6oZXDfOnw0oaI55hygmESVAaW/e6ZdqavTarGwP25w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OVzSV95NY6zfM3KfK62d2xla1uZl4q8wpjO3zHfVzds=;
- b=g8Dq15dcpdV4eiWcpMUNx9e+jvb3ecqnyqRoCehtNLYwEyFJT6VI6rBBFslwv/9JVP+5RQfNbGR/sLbveaOjGxBm4xJjKtewfHK1DRQPm9S/15AhXx36jSLpM55sHNYYa05NNULf/ujXa95u/gpb0I5APAdV0RftTrFS3F+1dRSJ8myg3WW1WLsj1bss2Nmi4KiU6A0uEO1vfX55Z9Bp+vhgH11CAmQ2KZFj49udufK3dq3V0WKWY6dKwvHkEo8DmKFtHkvcjcyQP07M/8n1WxaH2e4nVe9xpXd8a4oUAzLfLCBQ6ZUg+gjDOU88iUlFfYJzTNkm0FHGkOuuotRqhA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OVzSV95NY6zfM3KfK62d2xla1uZl4q8wpjO3zHfVzds=;
- b=O7m8M1o5zJq5CxD7qOhzbKoGOpudddkKYcw0mGT9WtCdu571flsGz9FDki25x5jIjyweuJ3Gz0eyNGMbtZLSUHK0w+Y4ndehS/FX/BHoOYSsAC7suje8/8T3eV2Y6c9zgO3n/Hg9fYpOiFPX01ZD8KwKXht1fy8tblO25HyynIVQL06T4J8SMQx3UUTAdVh8hknpp3QGEK1Od6Xf33KE1VS19bmNB3gTHFCc/26DN50eEzy7/ZQ999lLyoXlioveGcqWmAWscJagRGLsakC/FupZUKq3C5OvUCSNcXjc1m2Q7dWWR5PxpPom6kOfysj5h6VhYJBiO0jY7H0gmmHA3Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MN0PR12MB6029.namprd12.prod.outlook.com
- (2603:10b6:208:3cf::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 23:29:27 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 23:29:26 +0000
-Date: Mon, 21 Dec 2026 19:29:25 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: iommu@lists.linux.dev, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Kevin Tian <kevin.tian@intel.com>
-Subject: [GIT PULL] Please pull IOMMUFD subsystem changes
-Message-ID: <20261221232925.GA401290@nvidia.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wglVKoCw3o7XRVSK"
-Content-Disposition: inline
-X-ClientProxiedBy: YT1PR01CA0115.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2c::24) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH7deerB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1DC1F008B3;
+	Mon, 21 Dec 2026 23:31:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797895884;
+	bh=YFQ7BNbK7LwUNNfHi7JcTwavXwwhlr6FZIEhPr9HvWY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=AH7deerBzxwlVhiiDaFgZmWmbLTCKdNJQwDZ/sXSddVVlkyrE9GvMVJcM+aq7Ckit
+	 0qRmgrsyKmJ5/IVZ5M/05STVXhMkjo9cDGprHvMtUNITuEog9ErwrL4O2DqpQ4adx+
+	 4SNWYMzoM3ySl1Bzosy2Talhqq5kkx5EXdw1ZLMBzjFIMtEpIZHlAL5tx/hLwV/lCe
+	 DGYVFP8VmNxHYikbhc/SNBRDHScIkLd5RK59l4xBWBwl70NEwCNhT+w45077W0yex1
+	 je+XzsI7Zoiuah5qsLexQMXzZ7zjaQ/j3Vx4OZ9dWQYidKLfHvl8WxB4VqGfgGtLEl
+	 52AX+uSsYmF1w==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -93,205 +49,190 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MN0PR12MB6029:EE_
-X-MS-Office365-Filtering-Correlation-Id: c579249b-0e6f-4518-e570-08df5fba40b3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|10067099003|261009223027099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261102123227099003|261028144727099003|6133799003|11063799006|5023799004|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	WJ6OVFS50aGInULXWZFS1POOC/UyVebrdclDAte1Q4cEt7q1040r77peafQfVuIEAO0B2BXn4JLUjFxXHxvS8r6YMbxgZdTTKNt5AgMdPr9+sTujdYmMdKwm6ofYN1Pf/Ipg7AWEehqpQXAwwdezWgkOTW6nb95BQYvvTXovRco41t2Wf1KdDCDgYJUt2s9NVpX8wUivxxtfg0MyK4MMnxhEewJJxQMnomSpw083DIz76KDPJRbmcId+66cE2K3zBXPhzFnJxe2EQKCD3Rf8XiP/CmIBnNTVK3Ei9BMLhTnCp4uh9j+rOvrFde9ftXCgy3BiTYqzoMxBHMoEZ9K2IroBUJ6g60UiSWswgc7lhBvJPXYsA+uv8qsDeGRZvVpYmcoWylbfn1Ev6Ghfin1N6MyOgQeIHQTbkpCt9GnvMiHbiujds8+wsfQUzpKh+cikK+F50S7f8O9vkTPc1jrdnHMYkePKrxYTHEyETrtAF3A/kcmLuT1rEsCsStGJgC5M7TYew6S9ptx/2ODtXy3OMLv3yc+RJCmD0P7tjhBHybVPw/X7Wds9rmNGRvuR99Gzb1jeKe8JZWeasAGChfNEmctwsXJG+GJVM5Bmi8NqFHvNJECV1U/0vikSysuIQpBgwyrf6oQgNJbAkzeqPrzwdc9iCpYTivP5k8crptIuyrE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(261009223027099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261102123227099003)(261028144727099003)(6133799003)(11063799006)(5023799004)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?BfdwuKlXE1RDNwLhU7gU4skkGN4T4KfDaHlCj/BDr6HRjYf83dR+8jgJXA6H?=
- =?us-ascii?Q?ILd5UMvcHAUq3Qcfr2uMW0Edl5SqyJWt4YOtGjh0lS/fXuunzVKuJDEWjloZ?=
- =?us-ascii?Q?Wq6sP+mEQUmJejTotwVxiT/8rj3WeYyMYFzhiWaf5DwLqbyirtJ3nO2dA2XX?=
- =?us-ascii?Q?2eqosI/Crnzz31G1uMYwUtW06p6cHud322ISUo3U74f2UAjO4oL34Qud89dk?=
- =?us-ascii?Q?Yw47Dw3S5KV7SFl/cMCpiGq4GhzYc29EAngZiSynvAVkYWiyZ4QqinRRmGFT?=
- =?us-ascii?Q?KJ0EueYL+3zon/jiVSTzVaKj1NEblAkwzS48kKnZVTzRe6vEud1sYtkvy7EB?=
- =?us-ascii?Q?mjb/+uYHyVZfyCyu7Dj8O+7zjRauvbsZnIGQMYzp4Xh3EH0UwpKqzFYRtd/O?=
- =?us-ascii?Q?kzGwtzIf6vDG+Uu3rYKFFqEswwsA6yVckniks+I/wKIzlglfD7JMFZI+u1Zs?=
- =?us-ascii?Q?7W0JHEmM28pOTLr/bg4RQn4SMqkGaEu+CdRecrHsDbbvUqskU7nrfq1javiE?=
- =?us-ascii?Q?z2aVrPq2xqy1jWK/9Ik9/qJYYETzOmsRq+K1L8S41k5vzjJEaBHCQZ6W+C8R?=
- =?us-ascii?Q?WT5zGrYrNZU++Hz3qbtda1NE5r7BfTKJ0hIAGdCkoYUsBnAs/HuTHVXqvyhq?=
- =?us-ascii?Q?EI/ABPcWJ+DLtq4FHiGcO5BAfyq773bhFzMzXsEonGx9aOhPLJaRXGy1JazA?=
- =?us-ascii?Q?Q47JoXdVH5Nuvyi4iIaFVQ7z+XAq9RXqiJm4FKwlR/kdXjhEv+AizLs+Fw6a?=
- =?us-ascii?Q?RX5TTnio1imftnv0DeIvBKbIRHRX1r9xy+cTBHUAzRfBLOFJ42gAlwU9XZEi?=
- =?us-ascii?Q?IFWtBTOefgRpz0kG53/oVMXTSZ1oUrDCVmFZ9ha3eLm2IKfTKqbV18+41NSP?=
- =?us-ascii?Q?U9+xyxL/Lct1R1KCEuH8asnnf4tSMiO5PUhBnrO1EqafeTgFrcLMBOyVJu22?=
- =?us-ascii?Q?AhV4JIF4nejLt1Z61qJOU6dV+rh2tSdW8p96858Djc6FHZadoeSp8PX/4Pev?=
- =?us-ascii?Q?7OI6F5khYahtt715Oy8wdca+kfUhENKaJxx7WmjTO1ZJij/rS+KtMwFtk7ST?=
- =?us-ascii?Q?GuxjD4FftXbPU5iUJU43x/l5689uBBVey2Gy3aLkEnzb9ZrM/pkeNo2kgfI2?=
- =?us-ascii?Q?PNUK7cnAViI9DrZAoKIXbXQTkzqf6E29HWc2veS/X4R3j/HYn7M32LhhL9cI?=
- =?us-ascii?Q?XoGoeC/2HKw7NEA+3PdgR+Illcv2vW3m7ZJvz9247e7Oq3UYVFIZimC/gc+y?=
- =?us-ascii?Q?NIpe9bcb01nzYj59RQnUPc3JgMo//zzVpuqhHlagKiOYgrlqQESLaYbrLKRm?=
- =?us-ascii?Q?gcK8ZZaINbLaQpdqGCLVgWqS2EzZ3NwEZsG2AEc7hwuPAyenMECYyYzfQXET?=
- =?us-ascii?Q?9aYZgdvAixYWd3ZbRAr3hwoPSjH3KrqqexspKfRtVOc6curkgWbVX96LACZQ?=
- =?us-ascii?Q?JLO6KI+CevobICu6WyiSskL9mgJfY02cd+DsEHkvuf9+SYGUkseqcgM5icqC?=
- =?us-ascii?Q?8iKL1RJNmO/j0wID9Ql5+keaAW9NTtovnnMh72BUDMbPp1dI+7TpkfoqBPgu?=
- =?us-ascii?Q?KiDKPOCLgN3vNrvn+2mHGKvP31G5eSnp/8QMPpEIfbm7v2p6ncFdrMPyPb8d?=
- =?us-ascii?Q?prvcnAMfVGDtoDNJJoW5kif6nKadNpdcpyoVgy+BaHWc7+qffazLTmBTAqBY?=
- =?us-ascii?Q?2n7m1vIY2EspQP7cwznlP8mNa69fZgs8JlRNZrlYGDjenw0S?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c579249b-0e6f-4518-e570-08df5fba40b3
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:29:26.4739
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vQcQxfObjNd8xoiF00putEd1rNrA2m0OcOv0bPBKGfk/Lcsj47TGqExrzXzw4VF/
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6029
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v9 03/18] iommu/pages: Add APIs to
+ preserve/unpreserve/restore iommu pages
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Samiullah Khawaja <skhawaja@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ David Woodhouse <dwmw2@infradead.org>, 
+ Pranjal Shrivastava <praan@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+ Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ David Matlack <dmatlack@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Vipin Sharma <vipinsh@google.com>, Nicolin Chen <nicolinc@nvidia.com>, 
+ John Starks <dev@jstarks.net>, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261214011648.1324877-4-skhawaja@google.com>
+References: <20261214011648.1324877-1-skhawaja@google.com>
+ <20261214011648.1324877-4-skhawaja@google.com>
+Date: Mon, 21 Dec 2026 18:31:14 -0500
+Message-Id: <179789587493.2593083.18078842129485239649.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4785; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=/wpaWZNc5o1++jHj1hborkVgyW48IMy4ZFBw8jUPXxk=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKbbGtxVTTPGkNC1X+YRYHYbzWgfbZUuOZIift
+ mDxSxXJ7gmJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaym2xgAKCRC7dyhM23N6
+ 3o1tEACM23vKAUzX4ZnodfeaP2PLyb/Ek2oRrCqcHCSu4L9IPdFrfBVEBceLDMEs23TAFzkjKRe
+ gWJI4vCvboWt5r8N1gYL80VxphHyu6tOKwsaljA0KKQin63YXzW9AVeXY40Z+WQc0YPaw1/z8o1
+ rHw0H3amAX+8m7unuhs7NlIaFmlkTsK0BKjCXLD/Ce6G8J+gXffw9TREpP/eGZgoN7buph/MEf0
+ NH/lk1DpWLtG3QwWrQlbq2jZDgzYbTxCEPQd5FpClkXhjMAqx6Nh2mqQpvd/7acm+KvDLynMyr2
+ hTt+9ozbxLLm9KeGkv17Jjod1llLHbNKSuPY3H9gL2J5M7fuGyWkYQ4Xud42dvmUuNgoB3Uw1wM
+ 8QwCRxFI2SFaClkAn7SV0JIYfd63bYpdyF/a6MVoLZsTFvgVb8ALV9m/c5qif6X3XWAsTn/Ol9Q
+ CvbN8T2gXj3hnis/j1xUIZ+8yY7QSNee3MYNL21gd/RvhtYj4xEopzp4si8vzJWWTeSQgiknqEb
+ T/dLuMYkz1JlRagcA4ZpcjRo9jzASRDfErpwSWaHxMGIgj0UbTJ4QdnIdcMZgLAaU4CChYttOQ2
+ zJme0GtIYNS2Y+1mDtB9QRx3JGeV97vsuB642ql3GWcTzvmOW/KLofJP8HPfz5D5tPJytpFKw1c
+ AsmPADzKrgYHyVQ==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
---wglVKoCw3o7XRVSK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> IOMMU pages are allocated/freed using APIs using struct ioptdesc. For
+> the proper preservation and restoration of ioptdesc add helper
+> functions.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Reviewed-by: Pranjal Shrivastava <praan@google.com>
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+> Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
+> ---
+>  drivers/iommu/iommu-pages.c | 109 ++++++++++++++++++++++++++++++++++--
+>  drivers/iommu/iommu-pages.h |  30 ++++++++++
+>  2 files changed, 135 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/iommu/iommu-pages.c b/drivers/iommu/iommu-pages.c
+> index 3bab175d8557..0aa18c771baa 100644
+> --- a/drivers/iommu/iommu-pages.c
+> +++ b/drivers/iommu/iommu-pages.c
+> @@ -6,6 +6,7 @@
+>  #include "iommu-pages.h"
+>  #include <linux/dma-mapping.h>
+>  #include <linux/gfp.h>
+> +#include <linux/kexec_handover.h>
+>  #include <linux/mm.h>
+>  
+>  #define IOPTDESC_MATCH(pg_elm, elm)                    \
+> @@ -28,6 +29,13 @@ static inline size_t ioptdesc_mem_size(struct ioptdesc *desc)
+>  	return 1UL << (folio_order(ioptdesc_folio(desc)) + PAGE_SHIFT);
+>  }
+>  
+> +static inline void iommu_folio_update_stats(struct folio *folio,
+> +					    unsigned long nr_pages)
 
-Hi Linus,
+Use long nr_pages, as that is what mod_node_page_state() takes./
 
-One small feature and a bunch of tool found buglets and selftest fixes
-for corner cases. There are still more tool found patches I didn't get
-to and will have to conclude in January.
+> +{
+> +	mod_node_page_state(folio_pgdat(folio), NR_IOMMU_PAGES, nr_pages);
+> +	lruvec_stat_mod_folio(folio, NR_SECONDARY_PAGETABLE, nr_pages);
+> +}
+> +
+>  /**
+>   * iommu_alloc_pages_node_sz - Allocate a zeroed page of a given size from
+>   *                             specific NUMA node
+> @@ -80,8 +88,7 @@ void *iommu_alloc_pages_node_sz(int nid, gfp_t gfp, size_t size)
+>  	 * rather large, i.e. multiple gigabytes in size.
+>  	 */
+>  	pgcnt = 1UL << order;
+> -	mod_node_page_state(folio_pgdat(folio), NR_IOMMU_PAGES, pgcnt);
+> -	lruvec_stat_mod_folio(folio, NR_SECONDARY_PAGETABLE, pgcnt);
+> +	iommu_folio_update_stats(folio, pgcnt);
+>  
+>  	return folio_address(folio);
+>  }
+> @@ -95,8 +102,7 @@ static void __iommu_free_desc(struct ioptdesc *iopt)
+>  	if (IOMMU_PAGES_USE_DMA_API)
+>  		WARN_ON_ONCE(iopt->incoherent);
+>  
+> -	mod_node_page_state(folio_pgdat(folio), NR_IOMMU_PAGES, -pgcnt);
+> -	lruvec_stat_mod_folio(folio, NR_SECONDARY_PAGETABLE, -pgcnt);
+> +	iommu_folio_update_stats(folio, -pgcnt);
+>  	folio_put(folio);
+>  }
+>  
+> @@ -131,6 +137,101 @@ void iommu_put_pages_list(struct iommu_pages_list *list)
+>  }
+>  EXPORT_SYMBOL_GPL(iommu_put_pages_list);
+>  
+> +#if IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE)
 
-Thanks,
-Jason
+Nit: #ifdef CONFIG_IOMMU_LIVEUPDATE ?
 
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+> +/**
+> + * iommu_unpreserve_pages - Unpreserve pages that were preserved in KHO
+> + * @virt: Virtual address of page to be unpreserved
+> + */
+> +void iommu_unpreserve_pages(void *virt)
+> +{
+> +	kho_unpreserve_folio(ioptdesc_folio(virt_to_ioptdesc(virt)));
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_unpreserve_pages);
+> +
+> +/**
+> + * iommu_preserve_pages - Preserve pages using KHO
+> + * @virt: Virtual address of page to preserve
+> + *
+> + * Returns 0 on success, negative error on failure
+> + */
 
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+For kernel-doc  please use: 'Return: '
 
-are available in the Git repository at:
+> +int iommu_preserve_pages(void *virt)
+> +{
+> +	return kho_preserve_folio(ioptdesc_folio(virt_to_ioptdesc(virt)));
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_preserve_pages);
+> +
+> +/**
+> + * iommu_unpreserve_pages_list - Unpreserve a list of KHO preserved pages
+> + * @list: List of pages to unpreserve
+> + */
+> +void iommu_unpreserve_pages_list(struct iommu_pages_list *list)
+> +{
+> +	struct ioptdesc *iopt;
+> +
+> +	list_for_each_entry(iopt, &list->pages, iopt_freelist_elm)
+> +		kho_unpreserve_folio(ioptdesc_folio(iopt));
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_unpreserve_pages_list);
+> +
+> +/**
+> + * iommu_restore_pages - Restore pages that were preserved in KHO
+> + * @phys: Physical address of page to restore
+> + */
+> +void iommu_restore_pages(u64 phys)
+> +{
+> +	struct ioptdesc *iopt;
+> +	struct folio *folio;
+> +	unsigned long pgcnt;
+> +	unsigned int order;
+> +
+> +	folio = kho_restore_folio(phys);
+> +	if (!folio)
+> +		panic("Failed to restore preserved IOMMU page %llx\n", phys);
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git tags/for-li=
-nus-iommufd
+Take phys_addr_t phys (matching kho_restore_folio()) and print %pa (or %#llx).
 
-for you to fetch changes up to d12d3eb3f966ae074e5bf9acc104650920ba6811:
+> +
+> +	iopt = folio_ioptdesc(folio);
+> +
+> +	/*
+> +	 * For the restored pages incoherent is set to false as these are not
+> +	 * mapped using the DMA_API. The remapping of these pages using DMA_API
+> +	 * is not needed as these are not going to be written to by the new
+> +	 * kernel.
+> +	 */
+> +	iopt->incoherent = false;
+> +
+> +	order = folio_order(folio);
+> +	pgcnt = 1UL << order;
+> +	iommu_folio_update_stats(folio, pgcnt);
 
-  iommufd: Validate hw_queue dependency against concurrent destroy (2026-12=
--09 12:04:11 -0400)
+iommu_folio_update_stats(folio, folio_nr_pages(folio));
 
-----------------------------------------------------------------
-iommufd v7.5 merge window pull request
+-- 
+Pasha
 
-One small feature this cycle, plus another round of bug fixes, probably
-mostly found by AI review and some syzkaller:
-
-- Two new ioctls that let a VMM avoid IOVAs that a PCIe switch could
-  misroute as peer-to-peer traffic instead of sending them to the IOMMU.
-  IOMMU_GET_RECOMMENDED_RESERVATIONS reports the host bridge MMIO windows
-  for a device, and IOMMU_IOAS_RESERVE_IOVAS lets userspace feed the
-  ranges it chooses to honor back into an IOAS. Both are opt-in and
-  advisory, so nothing changes for existing userspace. This adds a small
-  iommu_for_each_pci_mmio_window() iterator in the IOMMU core, which is
-  also now used by the DMA API path.
-
-- Fix several user triggerable use after free problems: the group's attach
-  handle kept a dangling pointer to an unbound device, mmap() could pin an
-  object that was not finished being created, and a hw_queue dependency
-  could be taken on an object that was being concurrently destroyed.
-
-- Fix a reference cycle leak when IOMMU_IOAS_MAP_FILE is given the
-  iommufd file itself. Only files that memfd_pin_folios() can actually
-  pin are accepted now, using a new mm/gup helper.
-
-- Fix pinned_vm accounting in IOMMU_IOAS_CHANGE_PROCESS for processes
-  with CAP_IPC_LOCK, which could leave the old mm charged forever and
-  underflow the new one.
-
-- Fix error unwind in the page batch code, correct the copy to and from
-  folios in batch_rw(), avoid an unsigned wrap at the top of the address
-  space, account the hw_queue page array to memcg, and fix the order of
-  allocation in iommu_fwspec_init().
-
-- Several fixes for the selftests: a UAF in the PASID check, leaked
-  PASIDs on teardown, clearing the wrong slot on HW queue destroy, and
-  32-bit build and format problems.
-
-----------------------------------------------------------------
-Guanghui Feng (3):
-      iommu: Add iommu_for_each_pci_mmio_window() iterator
-      iommufd: Add IOMMU_GET_RECOMMENDED_RESERVATIONS ioctl
-      iommufd: Add IOMMU_IOAS_RESERVE_IOVAS ioctl
-
-James Widner (1):
-      iommufd: Avoid unsigned wrap at the top of the address space
-
-Jiahao Xu (2):
-      mm/gup: add file_is_memfd_compatible() helper
-      iommufd: only hold references to files memfd_pin_folios() can pin
-
-Peiyang He (3):
-      iommufd/selftest: Fix leaked PASIDs on device teardown
-      iommufd/selftest: Fix wrong slot cleared on mock HW queue destroy
-      iommufd/selftest: Fix UAF in iommufd_test_pasid_check_hwpt
-
-Peng Hao (2):
-      iommufd: Move pinned_vm with the pages in IOMMU_IOAS_CHANGE_PROCESS
-      iommufd/selftest: Select IOMMU_IOPF
-
-Qihang (3):
-      iommufd: Unmap the failing batch before releasing its pins
-      iommufd: Keep group state in the attach handle
-      iommufd: Validate hw_queue dependency against concurrent destroy
-
-Sasha Levin (2):
-      iommufd/selftest: print size_t with %zu
-      iommufd/selftest: fix the unmap-all length on 32-bit architectures
-
-Tal Zussman (2):
-      iommu: allocate the fwspec before dev->iommu in iommu_fwspec_init()
-      iommufd: copy to and from folios in batch_rw()
-
-Tao Cui (1):
-      iommufd: Account the hw_queue page array to memcg
-
-YanXin Li (1):
-      iommufd: reject mmap() of not-yet-finalized objects with iommufd_try_=
-inc_users()
-
- drivers/iommu/dma-iommu.c                     | 22 +++++---
- drivers/iommu/iommu-priv.h                    | 17 +++++++
- drivers/iommu/iommu.c                         | 45 +++++++++++++++--
- drivers/iommu/iommufd/Kconfig                 |  1 +
- drivers/iommu/iommufd/device.c                | 71 +++++++++++++++++++++++=
-++-
- drivers/iommu/iommufd/driver.c                | 30 ++++++++---
- drivers/iommu/iommufd/eventq.c                | 14 +++--
- drivers/iommu/iommufd/io_pagetable.c          | 19 ++++++-
- drivers/iommu/iommufd/ioas.c                  | 72 +++++++++++++++++++++--=
----
- drivers/iommu/iommufd/iommufd_private.h       | 11 +++-
- drivers/iommu/iommufd/main.c                  |  9 +++-
- drivers/iommu/iommufd/pages.c                 | 68 ++++++++++++++++-------=
---
- drivers/iommu/iommufd/selftest.c              | 45 +++++++++++++----
- drivers/iommu/iommufd/viommu.c                |  3 +-
- include/linux/iommufd.h                       | 12 +++--
- include/linux/mm.h                            |  1 +
- include/uapi/linux/iommufd.h                  | 73 +++++++++++++++++++++++=
-++++
- mm/gup.c                                      | 23 ++++++++-
- tools/testing/selftests/iommu/iommufd.c       |  4 +-
- tools/testing/selftests/iommu/iommufd_utils.h | 12 ++---
- 20 files changed, 457 insertions(+), 95 deletions(-)
-
---=20
-Jason
-
---wglVKoCw3o7XRVSK
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRRRCHOFoQz/8F5bUaFwuHvBreFYQUCaym2VAAKCRCFwuHvBreF
-YT9sAP0YApSFtJW0Ql8+MwVOx8J/h1jGsl4TNHlGq9wZGiVHJgD/Q0U+EYyQr3O3
-cjTogd+ycj0dEUbScDE+5qo42K1o/wk=
-=G14a
------END PGP SIGNATURE-----
-
---wglVKoCw3o7XRVSK--
