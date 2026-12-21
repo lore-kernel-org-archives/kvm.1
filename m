@@ -1,118 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869183;
-	b=Yl3RbRBTYyf99VLZ18TqgA/ram7nhg+DSKmorXPm2fJJlcpzbwmnO5i2O7SV285n5IVO
-	 iK/cDpW9X30phGHxK5R7D+nYJcc2NSAv7jFnlXlUCYKO+DjEMoEclTRNAgm+r7yz2bDmK
-	 FSOMI3n/YiLjD1lnvSM07tvLR+gl8hO6Sg7fw12KeTrCLlDbGvUQz8IrJc+bJbAEfgWMe
-	 xFQuKywliEENX5YZMwjpHvcxHr0KwcGbJKyYDq7hfXvMJdkBFi4uctN5nySzM3t5Jh0An
-	 CUYm5RjQVQSSuUG754pj/F9q8yBFSYqokhZF5OlWqx9a7AKj5qpC9BZMwccCqDdVUkg==
+	t=1797870292;
+	b=lsZGbVdC9vGBuBe0pktmt5AADbKmHIFmk4yQbrzx/6v0tqhPbGmHq7ryCxOX2648TVvY
+	 t/QJEYlTZibrtFoxxomyFatpPZO8Uqxs53Srfaen4xGS35kSsCnyx3X2qlvtQHF7TmlsE
+	 qN6CPaZ/wQ4asgn+0FWlDASXdC+iudSvGc9EOuIlA9kctmi1jbXVkNzTAOk/IW17eBj4X
+	 EaTT6l3S+r4GLYNGc19IvHP7wqLVcd2Q/0iOAAR7NHrYmMWn6AsKojfw+rScnqrPtOJzx
+	 VS7RvfBo5XALFDsU6kGUQCDbZARKViZA6808y/LqHDjukXbNeWglVeyaJUyX+tgNqhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869183;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-	b=c5eGAYDxWmsgwWTvOzL1RM7gf/y5peVtYl/aH+0FQwBYIcnP9UtjHvqqihoF9EBR+phA
-	 Ik99570rdMDLKdGtOrtTkhA90YezWn497CNFrj8DH8vfjeuLKmXoeQjyvzkhcwt4shoGl
-	 cfV70tY41ZvtL3E8FhjuNSufcXyhI5jZNPjIMZXkOBlXY6WdEhwaWcr/cc+jkx4aD5Mgq
-	 3N2hArpELG5XpB1TzH6EH2eg8fV/UgYapW3E+lA4A6y6vQZdXy0FbQOHJIuW/HMCKcH5J
-	 EUqXJrSfso4wbSsqnIGfOmeaU9cR6qJm+z7FzqXVgzzOA0rGxsokBo6oLr+g61HpewA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870292;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
+	b=jjSyKAJC9AGd8/5OoVm012A3htc1NY528avdSH4EI3n+u/O9LphQSq0vFuLMJaCHh/Z2
+	 z/gTEi6yNE6Spc3ucrtAYN/XBxplYfSsUw2aHcsBasuELIQW5IGYpt0aM3b3jaMK6arX2
+	 ZoRAJNESAzJ+KJv2zgyYaGbep6hqLSzTxVsHEqaKMDVXdJPzNLKzY7TSFva2OtcED7TRY
+	 P9yERvkUnivTQn0BoTUyVbIyyWS63xyVEZv66omnulMyiNJDwi6wcMB2TF5+SPEycFs6A
+	 /ufrr/5qSc+HbAjmuVIarFEQrx8mHwAI9KTjwXIO83o9BT2z/frjMAvDB49kKKm6mOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KdSNw6vx;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LbhLjyXM;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=udiuAgst;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1aGq7vjg;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B328F606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 16:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B328F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDA9606A333;
+	Mon, 21 Dec 2026 16:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDA9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KdSNw6vx;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LbhLjyXM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797869181;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=udiuAgst;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1aGq7vjg
+Date: Mon, 21 Dec 2026 17:24:46 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797870289;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-	b=KdSNw6vx3j9MOmPrSwoK3JZ81TBnCgEs1P4DDb3CzM8f+2joa8GaiZk7qbw7OKzhRDkjJM
-	8sKVZFMeJn/FALMudgJ6bPlH9tM9i3+RCLF1FuvOfUzMHZgEuvs0Bf84Gq7aydyde5YObi
-	4oDBz14SoCVtpD4tpGLdACEy6uNPOT0=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-582-2WFeVNlONBuvR2PWr_nWvg-1; Mon, 21 Dec 2026 16:06:19 +0000
-X-MC-Unique: 2WFeVNlONBuvR2PWr_nWvg-1
-X-Mimecast-MFC-AGG-ID: 2WFeVNlONBuvR2PWr_nWvg_1797869178
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so34638795e9.1
-        for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 08:06:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797869177; x=1798473977; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-        b=LbhLjyXM3faHkRkT8+nLhcG6gjS3b7WMYKBrtr7v7Ov8hXVDZgH1jpjs3tQrRiOS/n
-         zvGZM1FMSK3fwAQyGsL2uaB36p54TXGhdq1QwkVoI8g8lFms3IKhr0ql2Y/9fJM2seb3
-         chq5WSVsWCSJwhIU9n5fxJoiOsmT0zqQOPZnvoevaozW9wKZzMCYfxKGhwmKxY6hT32N
-         4WUenKTK2alEaKRp72DIQC2RDxg0q+lvpS4qLOtZgEB9gc24LXBpOKpfHAXAaVVLz6V+
-         7QZyI7xaFCJ7Y3IcocJ6sz/QHnNd3Uq479O2Z6N/lu6br76AoKu6/yCqQzKxVUX2FtWZ
-         oQwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869177; x=1798473977;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rZM9qC2qIUTAQXFE1IttiS4MLB8J+b7YyUyTKez+leI=;
-        b=xkEKEwfsePRJxt8xq4trT6VWZ165k9/5hSzLdl6dInw6oc8n9TdqKu7NDGTWie4gn6
-         xTK3G4XG+ip/mCxi9d2pWdGN1fbvi/YWBfljYlUnNXw+2bMiISANSCCHKauA+rX+44Lu
-         CV1aUQ4up7YAkM8bddG8uQGqYUNUd7B72xnlm0MHQzwT+IZ4sH7Y6NXYUT7Yrf53gqCB
-         1EEXiEKJxbh9EUu5coA4Hth0BWFIY/IVJ62mXa4PYXLFsDscFhTRKk/EAuWGRIAciWX1
-         7dd/yNYPWKu0IndyHNdbBDZ6HY5y+Ajg13hNxH5hj8B1Y6k6UbFpAk1qXc3AP4H5+UAc
-         cdsg==
-X-Forwarded-Encrypted: i=1; AL+hErHykj8ovP5C5Y1D8yswMl7Cp1QEirXGrr/8u4Gh+q/RsIymS0mrwH7B0hCkOfEUWGg/zjc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGrLbnUYcuxb+H9enxelx4THPSs4xXFXMN9V9oJHW4++GR/Cg1
-	2mujr2is2XTbgcQuZLAqOMm8PY3/d/CxufnqVFUjENAlVl7cuzbJfctuIzG70I6LU/h6a0JvvKN
-	XsV5d7cHkrn1K2XCoahL2Tia9V1X7J4uQ6xdicVtNHbKJveaWNtPudg==
-X-Gm-Gg: AZFdTZcB/tnKeI7HEaVr18nXOCo9/y3PDoDoOIAQguQ7x8Usly6SCeGnlVV1SU+6SFX
-	gpBQTyHbSTj+V4d80ihpqfYgXQZ97dG0r0+3YS6nMY4W4KCPfCARdoszKI4/n2dcMl1XnqGDgJ+
-	jAU0eRbHjmMv185gd6JqvitApe2Ycmps5blvCOlf/MIk32dMt0JOwFy1YjBp8bQkRt/Nu0kPgDV
-	AHzB9Dh55eYc0sWkc9Y9odC3rxGI1X656+NCEDidsozo5fzwQR7tCrMOJXFc0A8C13RKZei+i5R
-	ro6g1l7tjJQvaquD6eiNgDKZmaq5N5gZS4a2TJvcbxB48ONPidBlPv9RIJ/YmU8KsYlBKMi3Gbp
-	WpEfKl+FOvcwkQSVSmrPsOHhcVEwBoR+bjgbnpOSNpmT8RWb4IHwhlw==
-X-Received: by 2002:a05:600c:1989:b0:4bd:cbbf:ef26 with SMTP id 5b1f17b1804b1-4bdcbbff219mr26465525e9.25.1797869177436;
-        Mon, 21 Dec 2026 08:06:17 -0800 (PST)
-X-Received: by 2002:a05:600c:1989:b0:4bd:cbbf:ef26 with SMTP id 5b1f17b1804b1-4bdcbbff219mr26464785e9.25.1797869176924;
-        Mon, 21 Dec 2026 08:06:16 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm191445125e9.4.2026.12.21.08.06.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:06:16 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:06:13 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: James Widner <jameswidner2@gmail.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>, virtualization@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] virtio: validate admin results and clear
- migration buffers
-Message-ID: <20261221110418-mutt-send-email-mst@kernel.org>
-References: <CANY+HFcgEaF6dioxZ+77PkKxysj2sNh2bD8pS+R4_2aPA7HmXA@mail.gmail.com>
+	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
+	b=udiuAgstvB1Sq68vn0tq4zaacUeAXSeKqEcpKIIAm43BWgWH8skuEKCB/eNRTXeEGHu1Oe
+	jWEtd72EFNUK+J129KsTFreqopxtTVlNIflSjQOdCTAFP49inA8MyKZ6a8AEc8BYWiyjRr
+	lHgUH4XWuT8lFEUnLSSGYFRho6+zDDDdZ9+h5UiauBPEqv8TZokEE+lagkLejxKukWkaVd
+	drTRUDUvgzc4TuWWTEl+gifMhDjJHP20hVSsNPnOFhUry9wpyv7gGWHKG9DwsrZNlUNa1Y
+	bRSP1SpRDfRJMi7vQxc0d4qDorRBQK5vXBXvXX8b6+RMcbOpjGQJC3bnLrW2kA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797870289;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
+	b=1aGq7vjgBrz+u4iZSU375R4DeVbu5Qvmfmshm+x/GJevXWmjV334/CIxvf0M4pFIRi+wU8
+	7dHp9irAKmjzwKBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
+ SIGBUS on bus error
+Message-ID: <20261221162446.wvtS_gMZ@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+ <20261221143248.qYFbdX5B@linutronix.de>
+ <DNQJC5565364.301J7IBQB0O4I@bootlin.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -122,46 +114,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CANY+HFcgEaF6dioxZ+77PkKxysj2sNh2bD8pS+R4_2aPA7HmXA@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <DNQJC5565364.301J7IBQB0O4I@bootlin.com>
 
-On Mon, Dec 21, 2026 at 10:52:39AM -0500, James Widner wrote:
-> Patch 1 checks the length of an admin result. It returns an error if
-> the device reports more bytes than the driver submitted. Patch 2
-> clears new and reused VFIO migration buffers. This prevents old data
-> from appearing in bytes that the device did not write.
-> 
-> In v2, patch 2 also syncs the zeros for DMA and yields between pages.
-> It accepts a result that fits the submitted buffers if device state
-> grows after the metadata query. The code in patch 1 is unchanged.
-> 
-> I built an x86_64 kernel and tested the VFIO save path in a QEMU/KVM
-> guest. Five cases passed. The test checked an honest result, an
-> oversized result, a new buffer, and a reused PRE_COPY buffer. It also
-> checked that 5984 unwritten bytes were zero after the device reported
-> a 6000-byte result. I did not test physical virtio hardware or a
-> noncoherent system.
+On 2026-12-21 17:01:45 [+0100], Th=C3=A9o Lebrun wrote:
+> Hello Sebastian,
+Hi Th=C3=A9o,
 
+> Reading the code for breakpoints (do_bp), trap (do_tr) and
+> watch (do_watch), they all look safe.
+>  - do_bp/do_tr come from user mode so they have irqs on.
+>  - do_watch does an explicit local_irq_enable().
 
-This is not how a cover letter should look like.
+So no exception opcode which sends a signal. Good.
 
-What is being achieved here? Why? What was the situation before,
-what is it after?
+> Also tested on EyeQ5 HW.
+>=20
+> ---
+>=20
+> However, found one more instance of a signal sent with irqs-off: ptrace
+> to edit FCSR (FPU control and status register). See __sanitize_fcr31()
+> which emits the signal. I reproduced it easily on hardware.
 
+in switch_to(). nice.
 
-And I have an allergy to the word "honest" at this point.
+> ---
+>=20
+> The ip22_be_interrupt() report by Sashiko [0] looks valid as well: the
+> kernel sends a signal from a hardirq.
+>=20
+> I don't want to discriminate by age usually, but here IP22/IP28 are from
+> before the year 2000. I would take a patch in this series if someone
+> wants them supported, but if I get zero comment I'll instead do:
+>=20
+> config MIPS
+>     select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP=
+22 && !SGI_IP28
 
+Sure. At least one spot where to look at if someone gets a IP22 to boot
+:)
+Another thing is that on PREEMPT_RT the kernel will behave like a SMP
+system even if the system has just a single CPU. Therefore the older UP
+systems may run into locking issues in their special drivers (which get
+to exposure otherwise) if they never tested with any lock debugging at
+the time.
 
-
-> James Widner (2):
->   virtio-pci: Reject admin results longer than the submitted buffers
->   vfio/virtio: Clear device state buffers before DMA
-> 
->  drivers/vfio/pci/virtio/migrate.c  | 57 +++++++++++++++++++++++++++---
->  drivers/virtio/virtio_pci_modern.c | 22 ++++++++++--
->  include/linux/virtio.h             |  1 +
->  3 files changed, 74 insertions(+), 6 deletions(-)
-> 
-> --
-> 2.43.0
+Sebastian
