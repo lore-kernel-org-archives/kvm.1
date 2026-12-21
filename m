@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863584;
-	b=WmcaGkh0GSOybfu4M/qcLAWSxsbUP3/zWEHEi/Dvhgj5lib4pP6t2yecVaIuRcvpL2G1
-	 auVN76WXlyEDtFFSlJB5MDNla8eN/nLES7fDTkaCbZ2Ljke+6AXOYQZXLxFsr27NmAnas
-	 OifKMO7uO2KOvDP5MD2L+xAU9lkqdtz29KsiBP2U8Pf0sKUjwxUE/DSRXwHf1vSA+Jtl0
-	 KbUPjax+Hq8ZUIGpRAfRr2qLwdYwN3EYBvDq3+TO85kgPZJbY12vbkhNLIFgO6w66Howe
-	 MHeq/M9NJkGXyNNfVEmoVKS57i83yB/lqWusOLR8tv2xH/hiyg8ytIR4khoK0sz9SFw==
+	t=1797863600;
+	b=AMyEWF5rmeiG6LUPRw2FjYzWNQ1XPBPW90BneF19WAWykWEFEuwrGIDkJ1ogwv4nskcI
+	 Ws2znqaX9yc3n+V8tYg6xWP5Y+wpMVXJL/LFSr/DQQDw4O2MTgeHx+iaDcKf1rxlzAJIe
+	 9QSceNt9TaLrrO1CXyt5AEstGFmP5WZ9x/V3Ywf7aOvYoWOLIuM9wt6sm6ikb+jDb0lGN
+	 sP55DCDgQzWIQ74nMrbQR4ZV1CsMChnxuIMLb8OxCm81I96QAPKK7g5F11itBvhmalRbZ
+	 OvDRDL0z7D/oh+iFIqCXobjuco6A7IOOfNtuhxMRrstJ8jlzRHJlMM04zbkuktNp9CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863600;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
@@ -15,64 +15,64 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=lDp+IjtpTJaOVMqYkEiPDTSkXq5c4ANuZRIpAIStQMM=;
-	b=LJBJ0AQyZKYo50pQW7+6/pj6pRp3sU7SBDxcK3OB5Re3UaZZADg24N3yamH7sTO2NYdp
-	 9CQEymS7Vd4kZxhGWZIps+G9Sk5PC+L69k7NOJif1l2HKX8ioMuByycTX2NmZMwlSEQlA
-	 qAxAjJpNeg8LDTNr2jFSqi/TK5GPxUNOC56CngnC97d+SwaQkdPuqeOAfn5N5jjckIY8v
-	 xzvkCR9B5tl3wupknXVZqUsBS77O2+/atuzeJAC0fy9MGubxdkLhRTnM8h/hzihDrSIw3
-	 2Mp6p+Jx+kNaYzTdqRIAjTRGQu0h1p7u3zigrCQerqL8oq7JAzfRRynZMHQnhsao4Uw==
+	bh=DRyoq3VX5ZNO5KdsneGiMZTaVeDK4SsmUPsd0v4trU4=;
+	b=w/usS1WbyWEQgPEJjfX0yieT8o5GmI0CERfiBM2dqz0hbVNvywZec2ctIC0Kxlf4bHVb
+	 ml+gyuESYJGHGbcwdhZOQJ+lgtMY8p+jdbneo4Xn20MdW3ihIv9joI5fj4e5QmnZz6J0g
+	 DlraVDG2bMvFYrgpwRCYxiYLuLX1fH1hq8L5pf7ICa0b2fuj9l5RR8SMZSWKp1Ms834E+
+	 7dJCFLgdFMo/u+mKEfEtAHtyHk/S70UvWcS3iPCtlysMJXLBJuKL1qe3RS/taAUK28kX4
+	 JwuCjbhOr+xT9lvPnp16TzrNg/LS3R3sVFBNkjH3rBnDqTuf6t6HzJkENYtwoXR+6pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qykSpyUa;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D+hNbGwr;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86747606A31A;
-	Mon, 21 Dec 2026 14:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86747606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB82606A68C;
+	Mon, 21 Dec 2026 14:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB82606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qykSpyUa
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D+hNbGwr
 Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUKf6174234;
-	Mon, 21 Dec 2026 14:32:45 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUKdW174235;
+	Mon, 21 Dec 2026 14:33:03 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=lDp+IjtpTJaOVMqYk
-	EiPDTSkXq5c4ANuZRIpAIStQMM=; b=qykSpyUaIEL7OigmRLG3Mcfkl6T5SfUfK
-	g0QpaZPZglZaJIf/ISPvPWjsjcvD2jM+KamQLjAyVLTvzC4ok68Q+Mza7lRuenLO
-	cqVd8Y+ZgZdRf3V9cbvDhCh7W1HCQ7a1ux+N4mafh6ddSXwaoNIk0JRVwY5xyIq6
-	pY4rQdaM7yWxsyj+V5f/yZKQy355Ukpcy7wZCkj4rxPFIC72rYQRRETwI+THX9K5
-	BtOuHIu1XaN3EfdcIH+PU1vpySDTwO+QMaA6s+JSVeDG+MFQC7wRw36vMN8B38+S
-	Kx8UwRDcmc96UE02oypszmMH32Hqf3JVf5cizI2h9cbYwmL3jNh9Q==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpahe-1
+	:mime-version:references:subject:to; s=pp1; bh=DRyoq3VX5ZNO5Kdsn
+	eGiMZTaVeDK4SsmUPsd0v4trU4=; b=D+hNbGwrYUhdgzXtD686p5UTLaE+uWySE
+	rSSuLzNWPaaOz9eRha+OAy/I5wjVjxH9U+MMNZ6lLvyakehl7BEcGXFs5ybixI5n
+	bAQnomUY/gHkLPh8ctxP2+r7xHamdl0sS0RaWj7NlD1uZdUyWhduoWMQmIwFyoKd
+	Yd5kISqDkqC4Cg04fNyQE5vh03/Mec74gcd8UpL/xo/Jss4xduxKQpc8A46yMVTi
+	2JmGckKMrs0SFaa5btCxM+cZ8I8XZ1ZTTxCYHvr1MlTVh1KGxPy1kgBM5VYiHJBS
+	QTaM4A6c1LuuJIjU4PLrw4ZZcIyKvgdY91uHEye9uUycREhI1XogA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpak3-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:32:44 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYKuQ2224412;
-	Mon, 21 Dec 2026 14:32:43 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffvywt-1
+	Mon, 21 Dec 2026 14:33:02 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYGSj639046;
+	Mon, 21 Dec 2026 14:33:02 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jw69u-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:32:43 +0000 (GMT)
+	Mon, 21 Dec 2026 14:33:02 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEWg2p21234386
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEX1nw17367768
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:32:42 GMT
+	Mon, 21 Dec 2026 14:33:01 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 86DC05805E;
-	Mon, 21 Dec 2026 14:32:42 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id DF3BD58052;
+	Mon, 21 Dec 2026 14:33:00 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0159458066;
-	Mon, 21 Dec 2026 14:32:34 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 5BF005805A;
+	Mon, 21 Dec 2026 14:32:52 +0000 (GMT)
 Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:32:33 +0000 (GMT)
+	Mon, 21 Dec 2026 14:32:52 +0000 (GMT)
 From: Narayana Murty N <nnmlinux@linux.ibm.com>
 To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
 Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
@@ -91,9 +91,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
         linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 06/15] vfio: selftests: Add sPAPR DMA window helpers
-Date: Mon, 21 Dec 2026 20:01:00 +0530
-Message-ID: <20261221143109.90438-7-nnmlinux@linux.ibm.com>
+Subject: [PATCH 08/15] vfio: selftests: Test sPAPR DMA window lifecycle
+Date: Mon, 21 Dec 2026 20:01:02 +0530
+Message-ID: <20261221143109.90438-9-nnmlinux@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
@@ -109,23 +109,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: wpl9toTEAc8DIC5sVZ45YvulFIU0aZzN
-X-Proofpoint-GUID: 5CQSN-NyThdXNe8nzBhsOQ0U4aC1g9qD
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b29388c cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-ORIG-GUID: _Ir6ydic7QQOQIMIisQoP7h2Psuv6eR6
+X-Proofpoint-GUID: _Qj2DgtWQKkmnKg5eqVP-8kilgAjSauH
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b29389f cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=MYe-h8hYD2FMed7q9wkA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/8TjOUEzZwVF
- Py1qLnvw5t8BGzsLi7mSRlFV39KTKx1gVt9pYqkOiIDTqcwxPts6/HrPIGZKvJ/oI10FvEdLGX5
- oo9QivkiazPRWLbfo2mYoj909NBiCJQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX19IfhDtOZBNe
- PDjetwgOqoBRvVNlk90Sob8fLV7zgw8tbLFXPEcu61F/YOs6kyjl2RypdEG7PiJDyHG0LreY24r
- n7lOGeO8DX8UaOf1NoXR1k8DgUBw54/kw7jkyA3CJWSMx5weAhKW/ohf7d+ulX44Qdyu+msqbPb
- 23j0IZMjh862BXLXXFFtEceybGyMRELHa2EcoNGUMY5W88K0OZA6h42qUJfyj7HAHu+kvV+3GGl
- jPhCOD0Euc89E7kUEHCCdrv6dNSwEdcIU68Fwoznyoh6/JUT6VomR5F0hVkG9bC+lDVT/T6uluz
- WRLbnI43Q/2hoFJudNBI3NDkiWOLv11XJ4vv+/4stQrDIP4ajmnV2H84inoQXlS2AmTtfi5/Z8x
- kTRmk0jcGj4JHZVxSXzvicgB4hbq+7x4PcXH+3Z3hsYmuOdYJjG4/nYN5nbXUKQzvWsyZaiId+r
- XfNadrdW6hqSGOLbwfA==
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=iTZwAUFbxoGC0InmproA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1LNZJnOkphw/
+ MvNi7mbw+6ocWWMDlUPx3AgBVWc8Du09ynBpXaA4nr/pw0NJ8gIQrQQPOoPT4fEqfzliPcejJlo
+ EA3RQYoywnDpBgmpqs4bzc2w5QWrodI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1mBLc0lidNFf
+ K7+LDIwA2Ekq1UNpIOz8CNlk2rCB9CK7IPUBHi8suhGSSQ1eBfHoXtNF5uszAN1BrcCEkQbE+C9
+ fGm+LSjeiRl2TINxh4w5G42bZ5881hqIlh1DgGyttT9kwIAihEnaPG4Clnf2lm5uPrZBzwZQjWw
+ S4dMDlzstoCjbCXWZuRbOp4Wa6I0+o4z0BzTTCIRea2HbfshtnXi/0WbYQz1CJJBUram5vCEjKY
+ EASAcLuk97tl/jctuCDRAkg+GCUT9ieVUf4LGLf3dd3rAdyGSQ2sKESSK286CVAsCVe/JSaheHx
+ 7O5KfWHxdhGbGbQ+LcewiAgWb/26BEXnSrUY2QyoFSooAZKTDBCIh2QKmWtuVXpQxgXU3hfl/aK
+ WvLsg2FxtgkQowy8Y1nuTJqDsU2guw1dI5qT2BTbC2K742K17GHn3Y7AAbblC74fUy8sL2j9V2X
+ kh98MQ6DmTQqIVUmJLw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
@@ -136,340 +136,388 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612210035
 
-Add wrappers for VFIO_IOMMU_SPAPR_TCE_CREATE/REMOVE and for
-registering memory, and helpers to create and remove a dynamic window
-that make it the active one.
+Exercise default window discovery, dynamic window creation and
+removal, invalid parameters and repeated window operations.
 
-The selftest only owns, and can only remove, the window it created. A
-failed create or remove leaves the active window unchanged, and the
-platform default window is never removed. Report that DDW is
-unavailable if the platform has no window left besides the default.
+Verify window ownership and active-window state while preserving the
+platform default window. Skip when DDW, or a second window, is not
+available.
+
+  default_window         discovery and protection of the default
+  create_window          window properties and IOVA ranges
+  remove_window          removal and bookkeeping
+  invalid_page_size, invalid_window_size
+                         unsupported page and window sizes
+  repeated_create_remove
 
 Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
 ---
- .../vfio/lib/include/libvfio/iommu_spapr.h    | 103 +++++++++++
- .../testing/selftests/vfio/lib/iommu_spapr.c  | 160 ++++++++++++++++++
- 2 files changed, 263 insertions(+)
+ .../selftests/vfio/vfio_spapr_ddw_test.c      | 344 +++++++++++++++++-
+ 1 file changed, 341 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
-index 24c269bcb3fd..ab704d44f779 100644
---- a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
-+++ b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
-@@ -60,6 +60,25 @@ iommu_spapr_window_last(const struct iommu_spapr_window *window, u64 *last)
- 	return !check_add_overflow(window->start, window->size - 1, last);
- }
- 
-+/*
-+ * Return true if [@iova, @iova + @size) is a non-empty range that lies fully
-+ * inside @window. Safe against arithmetic overflow.
-+ */
-+static inline bool
-+iommu_spapr_iova_inside_window(const struct iommu_spapr_window *window,
-+			       u64 iova, u64 size)
-+{
-+	u64 window_end, last;
-+
-+	if (!size || !iommu_spapr_window_last(window, &window_end))
-+		return false;
-+
-+	if (check_add_overflow(iova, size - 1, &last))
-+		return false;
-+
-+	return iova >= window->start && last <= window_end;
-+}
-+
- #ifdef __powerpc64__
- 
+diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
+index f114922420ec..ac0a3927be22 100644
+--- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
++++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
+@@ -1,12 +1,311 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  /*
-@@ -69,12 +88,60 @@ iommu_spapr_window_last(const struct iommu_spapr_window *window, u64 *last)
- int vfio_iommu_spapr_tce_get_default(struct iommu *iommu,
- 				     struct iommu_spapr_window *window);
- 
-+/*
-+ * Create a window of @size bytes with 1 << @page_shift sized pages and @levels
-+ * TCE table levels with VFIO_IOMMU_SPAPR_TCE_CREATE. On success the window is
-+ * returned in @window. On failure nothing is stored in @window. Returns 0 or
-+ * -errno.
-+ */
-+int vfio_iommu_spapr_tce_create_window(struct iommu *iommu, u32 page_shift,
-+				       u64 size, u32 levels,
-+				       struct iommu_spapr_window *window);
-+
-+/*
-+ * Remove the window starting at @start_addr with VFIO_IOMMU_SPAPR_TCE_REMOVE.
-+ * Returns 0 or -errno.
-+ */
-+int vfio_iommu_spapr_tce_remove_window(struct iommu *iommu, u64 start_addr);
-+
-+/*
-+ * Register/unregister the memory range [vaddr, vaddr + size) with
-+ * VFIO_IOMMU_SPAPR_REGISTER_MEMORY/UNREGISTER_MEMORY. Memory must be registered
-+ * before it can be mapped. Returns 0 or -errno.
-+ */
-+int vfio_iommu_spapr_register_memory(struct iommu *iommu, void *vaddr,
-+				     u64 size);
-+int vfio_iommu_spapr_unregister_memory(struct iommu *iommu, void *vaddr,
-+				       u64 size);
-+
- /*
-  * Initialize the sPAPR state of @iommu once the IOMMU type has been set on the
-  * container. Does nothing for other IOMMU modes. Never creates a window.
+- * Tests for the sPAPR TCE v2 IOMMU. The iova_bounds test needs neither a
+- * device nor PowerPC.
++ * Tests for the dynamic DMA window (DDW) interface of the sPAPR TCE v2 IOMMU:
++ * window discovery, creation and removal. The tests do not depend on each
++ * other: every test that needs a dynamic window creates one and removes it
++ * again before returning. The platform's default window is never removed.
++ *
++ * The tests need a PCI device in an IOMMU group of a PowerPC host that
++ * provides the sPAPR TCE v2 IOMMU. They are skipped everywhere else, and the
++ * tests that need DDW are skipped if the platform does not support it. The
++ * iova_bounds test needs neither a device nor PowerPC.
   */
- void iommu_spapr_init(struct iommu *iommu);
++#include <errno.h>
++#include <string.h>
++
+ #include <libvfio.h>
  
+ #include "../kselftest_harness.h"
+ 
++static const char *device_bdf;
++
++FIXTURE(vfio_spapr_ddw_test) {
++	struct iommu *iommu;
++	struct vfio_pci_device *device;
++	struct iommu_spapr *spapr;
++};
++
++FIXTURE_VARIANT(vfio_spapr_ddw_test) {
++	const char *iommu_mode;
++};
++
++FIXTURE_VARIANT_ADD(vfio_spapr_ddw_test, vfio_spapr_tce_v2_iommu) {
++	.iommu_mode = MODE_VFIO_SPAPR_TCE_V2_IOMMU,
++};
++
++FIXTURE_SETUP(vfio_spapr_ddw_test)
++{
++	if (!device_bdf)
++		SKIP(return, "No BDF provided\n");
++
++	self->iommu = iommu_init(variant->iommu_mode);
++	self->device = vfio_pci_device_init(device_bdf, self->iommu);
++	self->spapr = &self->iommu->spapr;
++}
++
++FIXTURE_TEARDOWN(vfio_spapr_ddw_test)
++{
++	/*
++	 * Tests remove their windows themselves. Remove one that a failed test
++	 * left behind so that it does not outlive the test, then check that the
++	 * library state went back to the default window.
++	 */
++	if (self->spapr && self->spapr->ddw.valid)
++		EXPECT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++
++	if (self->spapr) {
++		EXPECT_FALSE(self->spapr->ddw.valid);
++		EXPECT_EQ(self->spapr->active, &self->spapr->default_window);
++	}
++
++	vfio_pci_device_cleanup(self->device);
++	iommu_cleanup(self->iommu);
++}
++
 +/*
-+ * Create a dynamic window and make it the active window. The selftest owns the
-+ * new window. Only one selftest-owned window may exist at a time. On failure
-+ * the active window is unchanged. Returns 0 or -errno.
++ * Skip the calling test if the platform does not support dynamic windows, or
++ * has no window left besides the default one, which is never removed to make
++ * room for another one.
 + */
-+int iommu_spapr_ddw_create(struct iommu *iommu, u32 page_shift, u64 size,
-+			   u32 levels);
-+
-+/*
-+ * Remove the window created by iommu_spapr_ddw_create() and make the default
-+ * window active again. If the kernel fails to remove the window, the window
-+ * stays owned and active so that removal can be retried. Never removes the
-+ * default window. Returns 0 or -errno.
-+ */
-+int iommu_spapr_ddw_remove(struct iommu *iommu);
-+
-+/*
-+ * Return the largest page shift supported by the platform for dynamic windows,
-+ * or 0 if none is supported.
-+ */
-+u32 iommu_spapr_ddw_max_page_shift(const struct iommu *iommu);
-+
- /* Return IOVA ranges of the active window. Free with free(). */
- struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
- 						 u32 *nranges);
-@@ -88,6 +155,26 @@ vfio_iommu_spapr_tce_get_default(struct iommu *iommu,
- 	return -EOPNOTSUPP;
- }
- 
-+static inline int
-+vfio_iommu_spapr_tce_create_window(struct iommu *iommu, u32 page_shift,
-+				   u64 size, u32 levels,
-+				   struct iommu_spapr_window *window)
++static const char *ddw_unavailable(const struct iommu_spapr *spapr)
 +{
-+	return -EOPNOTSUPP;
++	if (!spapr->ddw_supported)
++		return "Dynamic DMA windows not supported";
++
++	if (spapr->max_windows <= 1)
++		return "No additional dynamic DMA window available";
++
++	return NULL;
 +}
 +
-+static inline int vfio_iommu_spapr_tce_remove_window(struct iommu *iommu,
-+						     u64 start_addr)
++#define SKIP_IF_NO_DDW(_self)						\
++	do {								\
++		const char *_why = ddw_unavailable((_self)->spapr);	\
++									\
++		if (_why)						\
++			SKIP(return, "%s\n", _why);			\
++	} while (0)
++
++/* Pick a page shift for a new window, preferring the smallest supported. */
++static u32 ddw_page_shift(const struct iommu_spapr *spapr)
 +{
-+	return -EOPNOTSUPP;
++	if (!spapr->pgsizes)
++		return SPAPR_DEFAULT_WINDOW_PAGE_SHIFT;
++
++	return __builtin_ctzll(spapr->pgsizes);
 +}
 +
-+static inline int vfio_iommu_spapr_register_memory(struct iommu *iommu,
-+						   void *vaddr, u64 size)
++/* Start with a small window: platforms may limit the amount of TCE memory. */
++static u64 ddw_size(u32 page_shift)
 +{
-+	return -EOPNOTSUPP;
-+}
-+
- static inline int vfio_iommu_spapr_unregister_memory(struct iommu *iommu,
- 						     void *vaddr, u64 size)
- {
-@@ -98,6 +185,22 @@ static inline void iommu_spapr_init(struct iommu *iommu)
- {
- }
- 
-+static inline int iommu_spapr_ddw_create(struct iommu *iommu, u32 page_shift,
-+					 u64 size, u32 levels)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int iommu_spapr_ddw_remove(struct iommu *iommu)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline u32 iommu_spapr_ddw_max_page_shift(const struct iommu *iommu)
-+{
-+	return 0;
-+}
-+
- static inline struct iommu_iova_range *
- iommu_spapr_iova_ranges(struct iommu *iommu, u32 *nranges)
- {
-diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testing/selftests/vfio/lib/iommu_spapr.c
-index 67b5d1f58f43..63a105b6c614 100644
---- a/tools/testing/selftests/vfio/lib/iommu_spapr.c
-+++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
-@@ -60,6 +60,75 @@ int vfio_iommu_spapr_tce_get_default(struct iommu *iommu,
- 	return 0;
- }
- 
-+int vfio_iommu_spapr_tce_create_window(struct iommu *iommu, u32 page_shift,
-+				       u64 size, u32 levels,
-+				       struct iommu_spapr_window *window)
-+{
-+	struct vfio_iommu_spapr_tce_create args = {
-+		.argsz = sizeof(args),
-+		.page_shift = page_shift,
-+		.window_size = size,
-+		.levels = levels,
-+	};
-+
-+	if (ioctl(iommu->container_fd, VFIO_IOMMU_SPAPR_TCE_CREATE, &args))
-+		return -errno;
-+
-+	*window = (struct iommu_spapr_window){
-+		.start = args.start_addr,
-+		.size = size,
-+		.page_shift = page_shift,
-+		.valid = true,
-+		.owned = true,
-+	};
-+
-+	return 0;
-+}
-+
-+int vfio_iommu_spapr_tce_remove_window(struct iommu *iommu, u64 start_addr)
-+{
-+	struct vfio_iommu_spapr_tce_remove args = {
-+		.argsz = sizeof(args),
-+		.start_addr = start_addr,
-+	};
-+
-+	if (ioctl(iommu->container_fd, VFIO_IOMMU_SPAPR_TCE_REMOVE, &args))
-+		return -errno;
-+
-+	return 0;
-+}
-+
-+static int __vfio_iommu_spapr_register(struct iommu *iommu, unsigned long cmd,
-+				       void *vaddr, u64 size)
-+{
-+	struct vfio_iommu_spapr_register_memory args = {
-+		.argsz = sizeof(args),
-+		.vaddr = (u64)vaddr,
-+		.size = size,
-+	};
-+
-+	if (ioctl(iommu->container_fd, cmd, &args))
-+		return -errno;
-+
-+	return 0;
-+}
-+
-+int vfio_iommu_spapr_register_memory(struct iommu *iommu, void *vaddr,
-+				     u64 size)
-+{
-+	return __vfio_iommu_spapr_register(iommu,
-+					   VFIO_IOMMU_SPAPR_REGISTER_MEMORY,
-+					   vaddr, size);
-+}
-+
-+int vfio_iommu_spapr_unregister_memory(struct iommu *iommu, void *vaddr,
-+				       u64 size)
-+{
-+	return __vfio_iommu_spapr_register(iommu,
-+					   VFIO_IOMMU_SPAPR_UNREGISTER_MEMORY,
-+					   vaddr, size);
-+}
-+
- void iommu_spapr_init(struct iommu *iommu)
- {
- 	static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
-@@ -89,6 +158,97 @@ void iommu_spapr_init(struct iommu *iommu)
- 	pthread_mutex_unlock(&lock);
- }
- 
-+u32 iommu_spapr_ddw_max_page_shift(const struct iommu *iommu)
-+{
-+	const struct iommu_spapr *spapr = &iommu->spapr;
-+
-+	if (!spapr->ddw_supported || !spapr->pgsizes)
++	if (page_shift >= 64)
 +		return 0;
 +
-+	return 63 - __builtin_clzll(spapr->pgsizes);
++	return 1ULL << min_t(u32, max_t(u32, page_shift + 8, 28), 62);
 +}
 +
-+int iommu_spapr_ddw_create(struct iommu *iommu, u32 page_shift, u64 size,
-+			   u32 levels)
++TEST_F(vfio_spapr_ddw_test, default_window)
 +{
-+	struct iommu_spapr *spapr = &iommu->spapr;
 +	struct iommu_spapr_window window;
-+	u64 default_last, last;
-+	int ret;
++	struct iommu_iova_range *ranges;
++	u32 nranges;
 +
-+	VFIO_ASSERT_TRUE(spapr->initialized, "sPAPR IOMMU is not initialized\n");
++	/* The default window is discovered during setup. */
++	ASSERT_TRUE(self->spapr->initialized);
++	ASSERT_TRUE(self->spapr->default_window.valid);
++	ASSERT_FALSE(self->spapr->default_window.owned);
++	ASSERT_GT(self->spapr->default_window.size, 0);
++	ASSERT_EQ(self->spapr->active, &self->spapr->default_window);
 +
-+	if (!spapr->ddw_supported)
-+		return -EOPNOTSUPP;
++	/* Querying it again reports the same window. */
++	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &window));
++	ASSERT_EQ(window.start, self->spapr->default_window.start);
++	ASSERT_EQ(window.size, self->spapr->default_window.size);
 +
-+	/*
-+	 * If the platform only supports 1 window in total, the default window
-+	 * already occupies it, leaving no additional dynamic window available.
-+	 * The default window is never removed to make room.
-+	 */
-+	if (spapr->max_windows <= 1)
-+		return -ENOSPC;
++	if (self->spapr->ddw_supported) {
++		ASSERT_NE(0, self->spapr->pgsizes);
++		ASSERT_GE((s32)self->spapr->max_windows, 1);
++	}
 +
-+	/* Only one selftest-owned window at a time. */
-+	if (spapr->ddw.valid)
-+		return -EEXIST;
++	/* The default window is the only source of IOVAs. */
++	ranges = iommu_iova_ranges(self->iommu, &nranges);
++	ASSERT_NE(NULL, ranges);
++	ASSERT_EQ(1, nranges);
++	ASSERT_EQ(ranges[0].start, window.start);
++	ASSERT_EQ(ranges[0].last, window.start + window.size - 1);
++	free(ranges);
 +
-+	if (page_shift >= 64 || !(spapr->pgsizes & (1ULL << page_shift)))
-+		return -EINVAL;
-+
-+	if (!size || size < (1ULL << page_shift))
-+		return -EINVAL;
-+
-+	ret = vfio_iommu_spapr_tce_create_window(iommu, page_shift, size, levels,
-+						 &window);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The kernel now owns a window on our behalf. Record it right away so
-+	 * that it can be removed, whatever the checks below conclude.
-+	 */
-+	spapr->ddw = window;
-+
-+	if (!iommu_spapr_window_last(&window, &last) ||
-+	    !iommu_spapr_window_last(&spapr->default_window, &default_last))
-+		goto bad_window;
-+
-+	/* The new window must not overlap the platform's default window. */
-+	if (window.start <= default_last && spapr->default_window.start <= last)
-+		goto bad_window;
-+
-+	spapr->active = &spapr->ddw;
-+	return 0;
-+
-+bad_window:
-+	/* Hand the unusable window back; it is never made active. */
-+	ret = vfio_iommu_spapr_tce_remove_window(iommu, window.start);
-+	if (!ret)
-+		spapr->ddw = (struct iommu_spapr_window){};
-+
-+	return ret ?: -EOVERFLOW;
++	/* Selftest cleanup never owns, so never removes, the default window. */
++	ASSERT_EQ(-ENOENT, iommu_spapr_ddw_remove(self->iommu));
++	ASSERT_TRUE(self->spapr->default_window.valid);
++	ASSERT_EQ(self->spapr->active, &self->spapr->default_window);
 +}
 +
-+int iommu_spapr_ddw_remove(struct iommu *iommu)
++TEST_F(vfio_spapr_ddw_test, create_window)
 +{
-+	struct iommu_spapr *spapr = &iommu->spapr;
-+	int ret;
++	struct iommu_spapr *spapr = self->spapr;
++	struct iommu_iova_range *ranges;
++	u32 page_shift, nranges;
++	u64 size;
 +
-+	/* Only windows created by the selftest may be removed. */
-+	if (!spapr->ddw.valid || !spapr->ddw.owned)
-+		return -ENOENT;
++	SKIP_IF_NO_DDW(self);
 +
-+	ret = vfio_iommu_spapr_tce_remove_window(iommu, spapr->ddw.start);
-+	if (ret)
-+		return ret;
++	page_shift = ddw_page_shift(spapr);
++	size = ddw_size(page_shift);
 +
-+	spapr->ddw = (struct iommu_spapr_window){};
-+	spapr->active = &spapr->default_window;
++	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
++					    spapr->levels ?: 1));
 +
-+	return 0;
++	ASSERT_TRUE(spapr->ddw.valid);
++	ASSERT_TRUE(spapr->ddw.owned);
++	ASSERT_EQ(spapr->ddw.size, size);
++	ASSERT_EQ(spapr->ddw.page_shift, page_shift);
++	ASSERT_EQ(spapr->active, &spapr->ddw);
++	ASSERT_EQ(0, spapr->ddw.start & ((1ULL << page_shift) - 1));
++
++	/* The default window is untouched and does not overlap. */
++	ASSERT_TRUE(spapr->default_window.valid);
++	ASSERT_FALSE(spapr->default_window.owned);
++	ASSERT_FALSE(iommu_spapr_iova_inside_window(&spapr->default_window,
++						    spapr->ddw.start, 1));
++
++	/* IOVA allocation now comes from the new window. */
++	ranges = iommu_iova_ranges(self->iommu, &nranges);
++	ASSERT_NE(NULL, ranges);
++	ASSERT_EQ(1, nranges);
++	ASSERT_EQ(ranges[0].start, spapr->ddw.start);
++	ASSERT_EQ(ranges[0].last, spapr->ddw.start + size - 1);
++	free(ranges);
++
++	/* Only one selftest-owned window at a time; nothing changes on failure. */
++	ASSERT_EQ(-EEXIST, iommu_spapr_ddw_create(self->iommu, page_shift, size,
++						  spapr->levels ?: 1));
++	ASSERT_EQ(spapr->active, &spapr->ddw);
++
++	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
 +}
 +
- struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
- 						 u32 *nranges)
++TEST_F(vfio_spapr_ddw_test, remove_window)
++{
++	struct iommu_spapr *spapr = self->spapr;
++	u64 start;
++	u32 page_shift;
++
++	SKIP_IF_NO_DDW(self);
++
++	page_shift = ddw_page_shift(spapr);
++
++	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
++					    ddw_size(page_shift),
++					    spapr->levels ?: 1));
++	start = spapr->ddw.start;
++
++	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++
++	/* All bookkeeping is gone and the default window is active again. */
++	ASSERT_FALSE(spapr->ddw.valid);
++	ASSERT_FALSE(spapr->ddw.owned);
++	ASSERT_EQ(0, spapr->ddw.size);
++	ASSERT_EQ(spapr->active, &spapr->default_window);
++
++	/* The kernel agrees: the window is gone, a second removal fails. */
++	ASSERT_EQ(-EINVAL, vfio_iommu_spapr_tce_remove_window(self->iommu, start));
++
++	/* And so does the library, which has nothing left to remove. */
++	ASSERT_EQ(-ENOENT, iommu_spapr_ddw_remove(self->iommu));
++}
++
++TEST_F(vfio_spapr_ddw_test, invalid_page_size)
++{
++	struct iommu_spapr *spapr = self->spapr;
++	struct iommu_spapr_window window = {};
++	u32 page_shift;
++	u32 bad;
++
++	SKIP_IF_NO_DDW(self);
++
++	page_shift = ddw_page_shift(spapr);
++
++	/* Find a power-of-two page size that the platform does not support. */
++	for (bad = 12; bad < 40; bad++) {
++		if (!(spapr->pgsizes & (1ULL << bad)))
++			break;
++	}
++	ASSERT_LT(bad, 40);
++
++	/* The library rejects it without involving the kernel. */
++	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, bad,
++						  ddw_size(bad),
++						  spapr->levels ?: 1));
++	ASSERT_FALSE(spapr->ddw.valid);
++	ASSERT_EQ(spapr->active, &spapr->default_window);
++
++	/* The kernel rejects it as well and creates nothing. */
++	ASSERT_EQ(-EINVAL, vfio_iommu_spapr_tce_create_window(self->iommu, bad,
++							      ddw_size(page_shift),
++							      spapr->levels ?: 1,
++							      &window));
++	ASSERT_FALSE(window.valid);
++
++	/* A page size that is not a valid shift at all. */
++	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, 64,
++						  ddw_size(page_shift),
++						  spapr->levels ?: 1));
++	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, 0,
++						  ddw_size(page_shift),
++						  spapr->levels ?: 1));
++
++	/* No window was installed and a valid request still works. */
++	ASSERT_FALSE(spapr->ddw.valid);
++	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
++					    ddw_size(page_shift),
++					    spapr->levels ?: 1));
++	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++}
++
++TEST_F(vfio_spapr_ddw_test, invalid_window_size)
++{
++	struct iommu_spapr *spapr = self->spapr;
++	struct iommu_spapr_window window = {};
++	u32 page_shift;
++	u64 size;
++
++	SKIP_IF_NO_DDW(self);
++
++	page_shift = ddw_page_shift(spapr);
++	size = ddw_size(page_shift);
++
++	/* Empty, smaller than a page and not a power of two. */
++	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, page_shift, 0,
++						  spapr->levels ?: 1));
++	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, page_shift,
++						  1ULL << (page_shift - 1),
++						  spapr->levels ?: 1));
++	ASSERT_FALSE(spapr->ddw.valid);
++	ASSERT_EQ(spapr->active, &spapr->default_window);
++
++	/* Both supported platforms require a power-of-two window size. */
++	ASSERT_EQ(-EINVAL, vfio_iommu_spapr_tce_create_window(self->iommu, page_shift,
++							      size + (1ULL << page_shift),
++							      spapr->levels ?: 1,
++							      &window));
++	ASSERT_FALSE(window.valid);
++
++	/*
++	 * An unsupported number of TCE table levels. Depending on the platform
++	 * the kernel may account the table size before rejecting it, so only
++	 * require that the request fails.
++	 */
++	ASSERT_NE(0, vfio_iommu_spapr_tce_create_window(self->iommu, page_shift,
++							size, 1000, &window));
++	ASSERT_FALSE(window.valid);
++
++	/* Everything failed cleanly, so a valid request works. */
++	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
++					    spapr->levels ?: 1));
++	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++}
++
+ TEST(iova_bounds)
  {
+ 	struct iommu_spapr_window window = {
+@@ -78,4 +377,43 @@ TEST(iova_bounds)
+ 	ASSERT_FALSE(iommu_spapr_iova_inside_window(&window, 0x110000, 0x10000));
+ }
+ 
+-TEST_HARNESS_MAIN
++TEST_F(vfio_spapr_ddw_test, repeated_create_remove)
++{
++	struct iommu_spapr *spapr = self->spapr;
++	u32 page_shift;
++	u64 size;
++	int i;
++
++	SKIP_IF_NO_DDW(self);
++
++	page_shift = ddw_page_shift(spapr);
++	size = ddw_size(page_shift);
++
++	for (i = 0; i < 16; i++) {
++		ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
++						    size, spapr->levels ?: 1));
++		ASSERT_TRUE(spapr->ddw.owned);
++		ASSERT_EQ(spapr->active, &spapr->ddw);
++
++		ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
++		ASSERT_FALSE(spapr->ddw.valid);
++		ASSERT_EQ(spapr->active, &spapr->default_window);
++	}
++}
++
++static bool is_bdf_str(const char *str)
++{
++	unsigned int s, b, d, f;
++	int length, count;
++
++	count = sscanf(str, "%4x:%2x:%2x.%2x%n", &s, &b, &d, &f, &length);
++	return count == 4 && length == (int)strlen(str);
++}
++
++int main(int argc, char *argv[])
++{
++	if (getenv("VFIO_SELFTESTS_BDF") || (argc > 1 && is_bdf_str(argv[argc - 1])))
++		device_bdf = vfio_selftests_get_bdf(&argc, argv);
++
++	return test_harness_run(argc, argv);
++}
 -- 
 2.54.0
 
