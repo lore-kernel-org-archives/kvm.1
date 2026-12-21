@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864571;
-	b=AtCbraEVbmh05kqGBFXQ3RkDfH8uwbMWc1YEs8U40kW+4OZgwS7iNjHSi7RMKJHpURVI
-	 y131ofylr6AYjCUeo1ozoRzEY/4QCIkfSFFySCIRBfxuZ0pkovyVpqZnqPOpTVm+pKpCb
-	 bkMDVhmVi8ShojXECbM4Fg683Y+RQ7BZgL/Feiv/WZkvnI0rcav0N4Lf/v+7bYdrGFMkz
-	 M8Q2fDKTDg9WVEHp5Yt6T0W5HmzCLShSiyPRXtw6qUwnM4Eqpk5zbRI5XMtttPbxm1l67
-	 EaufzNIk46EdefJy97LhjcXWko9Z6UJECGkXkSz7tOr/m7bh3RnUro7A6Y4SpRfd77g==
+	t=1797864634;
+	b=nYv4z7J9Bl7NZIiuXwnEKOq0/BlDGLwUuxIZWKjRvoW8gFwQKnniqziARAbWzfonpQyj
+	 QLvLLiES3UFFHrN3mmRClv5RuTChAOKjGAg6njnyzib+oy0HWyZ6BItUUppzVoxjpS3U1
+	 A/48f9AfsGIUazhg2q7qC7XV8YSb+vk+juV7SjNGfHTR6hUntxnqLIX+wfe71CdefV7Zh
+	 /nNrbtTQFY/1T+9NDI4QfiGiZD3tP+j7FbGAH8Exm0+uNx9Qr2cqZgCBaJX8WybguTZlO
+	 bkzyo3v0UuBg74pKuF07I3GtExtVUqzkqzxUUfdIu6fygZDvFmk3NBnic1CMRubQbxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864571;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nQQQGLb32ehfH9/zhfLPEuWzV2Y78ZLJI2mCM1KkVC4=;
-	b=Wmh6tq050shF27/RZS8rOPeOg3zLfP+eFOSNeQW8w8lJkH79cMuDONXTdfRdkdS58ipV
-	 MIclrorHXQHv4pYEciBQepOzvMAuHNYYanSyWxiR22Web36nab079E6RdoAMdy8oPOcvO
-	 8qVF4knEcx83FU6Ee/elsQBf9h4LATRGQ3UgYskhTEkR4mTxA8I7drFp+PVFtAm0mMdQX
-	 iygMXMVfUazYqgNygTdxJ3s6ZbK5C2imoUNArJ+2bJtRZRIuTD+LQOrWPbBk1iMq48n7E
-	 eITRJVCIEeydRsF59fd4JPxhCW5g9ruUBzmEojAAKcDYB0sgWoxM5NpsORpC3q2OZPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864634;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=Cj7EjbpRTmzxyS0vzXNrw6bvZwTQSxrEYmP+odJlCl4=;
+	b=jOLVn/KNN7V5o3QjkobCjBR9v+MODH+cKkJxUwLZX8xvFv7YAscjr0rvRJ6J/dm6YIn5
+	 ICPU/hYryF0DbfRfr+yJq3ko5bHwjtuyPzTSkvYFBu7K1+1b87d0WcI7OVysm52IAZM3f
+	 DbiAA2xzzeeyOGr1h/+W5PPOQC5XkYe0fY0aiKPbaIbRSblQrPH1XBQKEU0XPTGh6hUJ1
+	 1XfcQpptEj7B+UlDc3o0TWAGViiuVFbee0qCW1dSaOBzZSRAqyamF2T/KDxGtPZBAZfhu
+	 +tovOknwKHpnp3YjG5xyX5G3hMNFRu0WhiHsgyPkKAJ7H4zPH5kdlHFdiSROLyVE41A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvAJ1S9d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jxtclxMO;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D29606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0CFC606A334
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0CFC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvAJ1S9d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062471F000D9;
-	Mon, 21 Dec 2026 14:49:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864571;
-	bh=nQQQGLb32ehfH9/zhfLPEuWzV2Y78ZLJI2mCM1KkVC4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FvAJ1S9dq9d7w77NdE6ktu7ybJrUOJvDAm8HgzTqVIxpuF3yHIoYkYm2q8zmqq04D
-	 Q292IleXo8TnhLKl5A3zAbPM2fdlkfOKBOmiNXHtUObhph87ExgzTZWkciHbyxa1XG
-	 jG5nGi9m0kvt+UF49wppy3uMsMQpXLJJnx6SfUThhssQ6ltwDFCrORQ1NQkfyRymmz
-	 b3UPNmqlxHhfc9TdhBZ+yec52sFbEB7j6BYbYVsJ6w7VoMVR8bUCaVuLPznbubWHPh
-	 vqb+oDsvqkgSQuA9P+rpUI+PTCL3kAbsOgmKH/YFfSjKbH6OZrAjD8/lz0xmanPEV1
-	 qpx0/MA6jvYDw==
-Message-ID: <sashiko-outbox-281833@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/15] vfio: selftests: Fix 64-bit assertion format
- specifiers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221143109.90438-2-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
- <20261221143109.90438-2-nnmlinux@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jxtclxMO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id CF86DC10B72;
+	Mon, 21 Dec 2026 14:50:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 75B6C60360;
+	Mon, 21 Dec 2026 14:50:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C6BC0103C10F8;
+	Mon, 21 Dec 2026 15:50:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797864628; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Cj7EjbpRTmzxyS0vzXNrw6bvZwTQSxrEYmP+odJlCl4=;
+	b=jxtclxMOnSf1gDvO6ivTxboQKGedL6wVKEuiZZGe49y3V8DZGp5jCTuiNj/1RFav1SIGpa
+	OzmJZ2oq5O+cAuvtZrXKW6BjR+TZ8jnpGU72AScCvv6YEtLDYTDwwxP6kvwCMQQOaOOZDg
+	OGkiH0OMqTgQ/Q6OiCLdTvbwMzQDtSYyp8owSTjChVI4zVnGu7qHwuPMAxg11VdwxHy8yS
+	xn1FNz+MvPQlgFntiXt0tmzPEDFc5HuuGNSfGOyUgL4WwXJgZeXQ0Diwpjl5haN9INQCAL
+	niBi/GmDHEv4BooDCFXg2zXOsTXtOMB1/GlocOASI4W3N0KaPIFT8pChV6jyHA==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,36 +58,93 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:49:29 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 15:50:09 +0100
+Message-Id: <DNQHTBI2CM4Q.TG96OG05NV6Z@bootlin.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+Cc: "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-rt-devel@lists.linux.dev>,
+ <linux-perf-users@vger.kernel.org>, <kvm@vger.kernel.org>, "Vladimir
+ Kondratiev" <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ <stable+noautosel@kernel.org>
+To: "Jiaxun Yang" <jiaxun.yang@flygoat.com>, "Thomas Bogendoerfer"
+ <tsbogend@alpha.franken.de>, "Sebastian Andrzej Siewior"
+ <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "paulburton@kernel.org"
+ <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
+ <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
+ Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
+ <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
+ "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
+ <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
+ "Broadcom internal kernel review list"
+ <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
+ <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
+ Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Wu
+ Zhangjin" <wuzhangjin@gmail.com>, "David Daney"
+ <ddaney@caviumnetworks.com>, "Atsushi Nemoto" <anemo@mba.ocn.ne.jp>,
+ "Huacai Chen" <chenhuacai@kernel.org>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin Brodsky"
+ <kevin.brodsky@arm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Qi Zheng"
+ <qi.zheng@linux.dev>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
+In-Reply-To: <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vfio: selftests: missing Fixes trailer for VFIO_ASSERT_OP format
-  fix
+Hello Jiaxun,
+
+On Mon Dec 21, 2026 at 3:00 PM CET, Jiaxun Yang wrote:
+> On Fri, 18 Dec 2026, at 8:42 PM, Th=C3=A9o Lebrun wrote:
+>> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+>> They have clocked a few hours~days each, running part time with runtime
+>> checks (to detect bugs) and part time without (to measure latency).
+>>
+>> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+>> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workloa=
+d
+>> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>>
+>>    # cyclictest -m -S -p90 -i200 -h400 -q -D600
+>>
+>> Please note that a good chunk of this series is not strictly required
+>> for *my usecase*. The goal was to make a read-through arch/mips/ and
+>> fix glaring issues. Hopefully others can test and report back; I can
+>> give pointers to anyone unfamiliar if needed.
+>>
+>> Below is a list of patches. A star means it is code I can run on my
+>> targets. The rest is all theoretical (because platform-specific code).
+>
+> For the whole series:
+>
+> Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+
+Thanks for the review!
+
+> I took a close look on generic part and KVM, as well as Loongson/Octeon,
+> while loosely looked at other targets.
+>
+> Will test on Loongson64/2EF, Octeon. I assume you tested on I-6500? I'll
+> also try boston if I got a chance.
+
+Indeed, I tested only on I6500-F cores, which are used by both EyeQ5
+and 6H. That isn't a great amount of variety.
+
+Thanks,
+
 --
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-commit 5a0da110681e1b7252e20eb99a224f3d02166dd1
-Author: Narayana Murty N <nnmlinux@linux.ibm.com>
-
-> vfio: selftests: Fix 64-bit assertion format specifiers
->
-> The VFIO_ASSERT_*() macros print their operands with %#lx after casting
-> them to u64. u64 is unsigned long long on some architectures, which
-> makes the compiler warn about the mismatch.
->
-> Cast the operands to unsigned long long and print them with %#llx.
->
-> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
-
-[Severity: Low]
-This fixes a -Wformat build failure (since the vfio selftests build with
--Wall -Werror) in VFIO_ASSERT_OP(), which was originally introduced before
-the header was split.  Should this include:
-
-  Fixes: 19faf6fd969c ("vfio: selftests: Add a helper library for VFIO self=
-tests")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143109.9043=
-8-1-nnmlinux@linux.ibm.com?part=3D1
