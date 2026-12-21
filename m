@@ -1,109 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865345;
-	b=sNC+yAJnyQS5l+sDoWV73bxBcZxO1/jPoMW6fbPKDQc1Ah6SA8ZaQfkSqi+sy7lkTEH0
-	 VLLzkxNHp+WUirU+nmxHdWaJM6fT5c9CCfo8/oUb9awEF3eyWatJENLzdLNQZJExM4xSw
-	 JfT1M16KF32fV6blUD4FXvpjK1mOIRqmzzQG5q9afyXMi6YFCWSCdv+MwHUy2Km8ZpM5h
-	 jSGKfJiLvpgWQxh2Mx/h8f6gvQJ6ML6cXhh8QQMH26giVYKWkJRDFQi84lmbuQMwQJLCY
-	 zsVdfo2r8zmf4I3PauDyw19yosqwJDDol9+TuRQ3YyRxoJJExWy8iQhQsWRfdfPsXkA==
+	t=1797865604;
+	b=4I+DlOGoJMXGLI+guuE0/P2jLskswO1mrGpCKghag7Ag43xo3cL6+TGdvkUxLsrd4DXo
+	 QBHD6lSU24z7Sg7UwbxEGLsLA6n5sbVL3N8/uCA/uMrKqiHNQbyP5nTCtV3jJyNz5vttv
+	 yq5Oxqgj2HJXrAV2KrhaW8c6UmelpLo7XtOo3gEdwvGaa+jXZ9a0QDcV28b4bCcXYo2hT
+	 3TXw5cLngb3qYf7Vv2Aywm7mDn3H2aEEtOAVvyXfPma01Ai+m1fTEm3RHnyeerDQCZE8V
+	 sN2UnDVehcTY+LBOOnO//g16czBnuZ2hkeI9Kz4ioAX1Wa7dyUUfZ8nrLUQah88Hdzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865345;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
-	b=bDyZhC6EpwIvIK3vLwlEWkXQ2WNRUsE5Icd6517lQ8Gbtd+Dt5gCm2vw8ACeat6u89mz
-	 bDaY+abl4v+nI1z0qBRZBG4KsVHRj/M1TGLX0ctxVZrbPNHTj42utJ/bvARnA5j14e37G
-	 z7BlblV6sKJsYKMNwT3TTckwKcToklKvfWJJvFH8SOjyk327rzSnneNCdEjbLOQmmU9f2
-	 7vCxCZzl4Q/Shae2vTHYd4YXjkh/VS3TnyGeuLXcwJoG1AyEjtabUwl8Wx+nFMcolj7gl
-	 YnskXMP3d0DfMxyTwN8LESngWZB07LTJHf3z+jjHzzhHi7HC11aSAtMal6z0p5bLFfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865604;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=;
+	b=rXRaBKg0l9HAxKevFiwnksrz0lCpyNbTB2uZF9YxV9EUonXJk/yETDZ9ny3VvTHX1beF
+	 Ch9SwxlcBvsalCcjt9xlBaq3sri5S9SfXIyf1s9+7MhcruQO6sSbTtrLZQgePaeiIDSC7
+	 KWCcnhBDoVkvFYZ8JIO9jtl70I8jOt0+RPailrjmjH26FPckMBIkck+QvJnPlxo8r4Mts
+	 8+yv8068BW9LXpu/FyDOikk11alUwV2B3GxFASLygo4g1zR3mb6ETg58lxcbI45tSQ4uz
+	 qmrBd2tJ+ORerqVw5sIHxucYXSKKeDvFgjA5gO8wPD7D4hMO6lhSnrGOIrUuwMctrZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4E9606A685;
-	Mon, 21 Dec 2026 15:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4E9606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650C6606A333
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 15:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650C6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW
-Date: Mon, 21 Dec 2026 16:02:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797865342;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
-	b=tppOUnBTHZDKvee+U8C4mHqUyDuCrEfhagOtYTDJjaZEPawC3a0LecsS6G/SALM2wen9wB
-	DH4E9O5hTIxRlO8tj7mm2eXhh+neicj0SdioM4K4/GMvxTkT5enZ2NBxn6oteOZ2vCB1R1
-	u/weIJUkM9Hl6TR+9g/CSdsVAZ4ymP9HoXITbQdaenWijHH0tH/9oaUCDJswnWTkyT/KSQ
-	HP+ridKGC8b/fOym9KnUNXwW4bJkP+7Rkp0e5rYfO/fwlVTKC4UUP4e3WP/B6/+Td9dgNU
-	uHArNUztlrQNpFZQ4qJTAW5MAKnvSUDgnvT+LAJ24Bh6gHy0Xwe9GGDoCOqsyQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797865342;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
-	b=7bO1AZeWqyJCRGEvl0I3MajyUnc/SbOXrkQW1jzBwksbQe7YxJjQWocL148vxXJsQIL+FN
-	DAJ3i4yhiBLhxZDg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	stable+noautosel@kernel.org
-Subject: Re: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing
- interrupts IRQF_NO_THREAD
-Message-ID: <20261221150220.TautEY8o@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A43B77A013A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 10:06:42 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 10:06:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797865599;
+	 x=1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=
+	ZcAKupAGSWa3hy8R4kwAPnsO82FwQyfZuOWfKnjZN9g8OE6Mv2rGaMOLPyUOUCWY
+	2qzQ04WWIg4hDEaJ7TKCQCwziy+MhJXvqcBlU4ZlkyVoVr6yPxo/BUZv83x9/N+Z
+	gxJ22YKqK4z84SrO2/ftyh0Gu49vGLGDvleZ8i196vyys9K8EjPjAvsBGu4CPPMY
+	pzpJiBUgpG8Br/oEHyj9SM4qfHQA+/IZVFvt1yeQmD629v4r7B+pC14XybmxfBLl
+	1Gd1vly1p0I8dJO7EM1u5/wk16Zda8Abzn26q86Q8igaEjsqEUUkKce2/TNSw+zO
+	6NVu4QWok4UwUIjmVLKQ+A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797865599; x=
+	1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=k
+	v2mcnJ466MRA9ag/+wRTDfENfpFrz2Ci7WSkWfVF/uGazf7TeSw0A80Ia7syyTMD
+	hsRu1QdvTFtZvqH54Ih7zSe/HAfRvEo0JijNebCHZk9oyNtbDf3VFM8P/yadVhUh
+	TPEfmTipb97AR8vlpjzOtvXTCemr40kWFZJ/YoEj43ektlMvKVMPKE8EgtO44MLP
+	G8ZPVmC7DR5ueFPiOznXQUT1IcJX1gXhi99WQET4CFtNSNxY3GP9bE50J0Ux7B7w
+	J8jOObza4I0W6xSj5FMFrPSvxL0xOe3sih/VUXlgt999WQbKPBBijq0saSXgXfuM
+	hI64u1ch7SPFBgzhrextg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797865599; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:MBNOGnbia84x3te6twB6EaCGyg7MILZLKeE/A4WgRhokjt+
+	8WXic48LbBhpJoehfCEhtV0tpy7bKzDgf7/lePSXggKtML/3bd1hzUYoPHz0QSFA
+	+pLVkpnWK9MllYEDllOO8e7ETIPeWF4/OZ5H2fTQBZtA/3jZMSUKP/ez+Id9Kprt
+	FMz2QiiNLSsX7fptv7bpoCoSlPAIsyB8E8g+004OoQbP91c+5A9Vw6KgVBAF2V/q
+	VBcD3lDM+DBDLCBciKBbGPhlY36DzB6vRZzdDyPUwlc2ua+YAgu8p2VxUaVOsm5P
+	3CaXHs9XtEuWO8sEgHV/ILg8xJaIt/dfCA8GYQA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:eQ7/GGKHgkQq91TDqsIHCP7OHEbtnD1v2x2Pl3FHWtA=:hMYIWMJ8my2/zxP+Ii4XbQ/kMWWkZr4aq4Ds6ni9uBg=;
+X-ME-Sender: <xms:f0ApayNhK-9R8p8DlMYvta6TtIMMZf53Ab98cSW7WHOsWQauUoyCAg>
+    <xme:f0Apa-YT3Ad_rzWd5-7l8dixlKG0JduiuK8W4OHj4cF5lIDWDinL42e8TgGI1F6a3
+    9jMKEYMld0G0WiAGxjr8ljKZECvI0-AycH17Q2pyTpnqQvqf3K4YGY>
+X-ME-Received: <xmr:f0Apa5PY7fwHZq_yxFmu0b7M7aITxT2AvDLmOryH9aTVUMh3OACNldpRwVfEaQ>
+X-ME-Proxy-Cause: dmFkZTEqobTcF90xhcuEE6INedGZHXl8aeyYTVOtVY4HWExLUdRvuk6K8M2rfLcJzEicdn
+    q0wjjTIjUr7WvUpbvGFt1ORdgvRTYgDz7Ae9McUKxAlCpkopoQ6nTIFo0i50HvCtXwc3Qr
+    6XibA47XzBhesI3tAlyKMQ4/J30dQrwsxvtQxutoIgvEUEmCxk+YXnPJbnFrZm926n31we
+    twxZIRNWfBkG4VkKmzt6StsUdYHsVGO6KquJb88X2KYNjRhEfPUN8HSohLzBgWmvbxyn3z
+    Sdp+powZ+/qFdYDPyM6Fr5jYvKg8vfYVJF6JF6tvUghYdIcxu77sVbvg9riApJWGl/aUK0
+    FxV9lBCKarDkPvjsQW5apPTPuVd8KPbavHjRviestQt5VIwbo3KrqLeaC8cqDRn9aDxUPL
+    bdsKHn1oypdXE1HbTX0aFe93S20bKi+PGRZfkrFDxV04LafDkSPPQkSnV6G+vq/NJ9ZS39
+    EQ7oOQgj9JX0HDQvPKnHlfVSF3dsTJGENisWr3aM6D1quxyVa77NkIpmc9V8y6nEV9KVy2
+    uO+dQJTfVMreR4YVyiHe8nFxRsNN+HCQ2eInEcIoVZDY7vPvJ8Lk9c8QsPyX7iTC4735kb
+    4x3qkdK5R8KP/1cgc1TqzSX0sSZm040/CcobE9akHGDbR+3UEpmvW/yICPtg
+X-ME-Proxy: <xmx:f0Apa0Xhoe3uiHt7S2sNZfILgrlgbUZqYL6JDfbWfJkBXb-2cwmykQ>
+    <xmx:f0Apa6dAsUrOPDW68ZWL1UV5y18qjI3BWv-rrjinulUetYOR_z2log>
+    <xmx:f0Apa9jC4GoJOOb0DzsZHhtluunNHMgM6u143qiaRgQPCbcHnGf7IQ>
+    <xmx:f0ApazhvsqmXWm80GMnSgu15UyXq2Ym18mLVv0ogDe1K8q0xRm_yeg>
+    <xmx:f0Apa1XTLsG3gquz6ujzsxwdvrkbO7JwbaqpDmMxmxAQraEvrEqqujTa>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 10:06:37 -0500 (EST)
+Date: Mon, 21 Dec 2026 08:06:35 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>
+Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick
+ Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>,
+ Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad
+ G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org
+Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE
+ v2 IOMMU support
+Message-ID: <20261221080635.07eba344@shazbot.org>
+In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,28 +135,32 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-21 14:03:38 [+0100], Th=C3=A9o Lebrun wrote:
-> octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
-> interrupts: they read the pending MSIs, acknowledge the highest one and
-> call do_IRQ() on it. That type of irq demultiplexing was designed to be
-> done in hard irq context, which needs to be explicitly requested using
-> IRQF_NO_THREAD for PREEMPT_RT systems.
->=20
-> While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
+On Mon, 21 Dec 2026 20:00:54 +0530
+Narayana Murty N <nnmlinux@linux.ibm.com> wrote:
 
-If it works. irqdomain and such might be the proper way to go. If you
-don't see any issues with threaded-interrupts.
-I would assume that __octeon_msi_do_interrupt() could report multiple
-interrupts in a while loop. This looks that if two are active it will
-return and fire again.
+> The VFIO selftests currently build only for arm64 and x86, and use
+> iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
+> IOMMU require the legacy VFIO group interface and memory registration
+> before DMA mapping, and the VFIO device cdev interface is not available
+> with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
+> plus optional dynamic DMA windows (DDW) that userspace creates and
+> removes.
+> 
+> This series makes the selftests build and run on 64-bit PowerPC, adds
+> the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
+> tests its window and mapping handling. The existing Type1 and iommufd
+> modes remain supported, and variants that a host cannot use are skipped.
 
-> Fixes: e8635b484f64 ("MIPS: Add Cavium OCTEON PCI support.")
-> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+TBH, I don't see why we should bother with this.  SPAPR needs to move to
+IOMMUFD, legacy support will eventually be phased out, we can't even
+get SPAPR support for patches proposed on list[1][2].  I can't see any
+reason to add 2500 more lines of code for something we're already
+failing to maintain or advance.  Thanks,
 
-Sebastian
+Alex
+
+[1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
+[2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
