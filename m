@@ -1,54 +1,202 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847359;
-	b=rcAzhtxczmJ+HrVcGFrVuxxfNmUez2yd6jBopyy6md+u5XXpvBXD3G3n0kPF9+qmAIau
-	 PXcJRzu8L1WjIXw/ToNhp1P9ufs81tf874k6F5eji016So3v7Q7iA04ijASOf461PdOe1
-	 +y01sFPDcPqd5ueNikvvlAA+0CNtrSeN5bQr46AABxdE6IUM/QrQrJprcjGrXhuVw36D2
-	 8lnvC/qKb4i+gs0qAiRn7CAHlDq2Wh24zJkDWEYs4Sc3tgz4AScrWbso1KAPzK00dUVJW
-	 bw/MYfRkkjZjDWdkXTVinEnqf3BKWHulXrezCSmt8aG35XMeV809UsE8pd6Amoe4OQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847359;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=yNDOHE4KWUR+1UD8PpL+WFYmNoUeZIuZITFq+r4kKI4=;
-	b=jZ0oyRCFJQDkrZt857XydeKnAv7lbNr+vZD0ed0ECfEqx5aEiRvE37/DntLxEX6oMAmR
-	 89Ps4GbhFZ1JlqGMdlFk4nZE+1FEHxjHC7hSaLaXMqsUF5v9mMwaXMqSbhkAyY4oEhRgu
-	 kOryvlAXcvSGhCyHS9zZXxr9t+nnv9sw3gazQQ5KpjC3mfr44T+Oj2FPDtcOLZGoV1+ZE
-	 dy89hMjLRLurVbXbF72efSbNShgBcse+VLtQ6CpO5bbqtA9U8IJ9eFjmEqbvjHMalN7yZ
-	 quoBC4BcKeHMtnn0hyFjsGQi4gqo/YGEUwC+0XzB/1ufKu0HLyqfA55NfNf/r99e+jg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFFCE606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 10:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFCE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8DxztA7+ShrpswqAA--.10740S3;
-	Mon, 21 Dec 2026 18:02:35 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxPs86+Shr0uQ_AA--.59611S2;
-	Mon, 21 Dec 2026 18:02:34 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Don't write emulation results to $r0
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: Haichen Wu <970308389@qq.com>, Tianrui Zhao <zhaotianrui@loongson.cn>,
- WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
- loongarch@lists.linux.dev
-References: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
- <b4a86616-7778-dc79-06fe-a1acdc15f832@loongson.cn>
- <CAAhV-H6Cw=JqRp6mnW5D3MX55MhV0LPB5dCx-GcRk0dxsxhdxQ@mail.gmail.com>
- <d27c3f77-f81e-28f7-7075-e7f7a029626b@loongson.cn>
- <CAAhV-H58eBH1xra_84RBfNdNxHdexve0T6KeKVQzKqpnF69bLw@mail.gmail.com>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <256c67b1-5b21-a8da-32fb-6abf96a14e67@loongson.cn>
-Date: Mon, 21 Dec 2026 18:03:44 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.155.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797849252;
+	b=W6Q8REFc1c1x3JArgZ+WXstb2IC33seOozTBv07pPEBtvHKzOm9jBrRPHLe34v3C90iD
+	 ATeF5vMRC2yZOHNfHB4s+NlKPOuKI6M9MULMM5DAFTo4Fre7lIwxEdSzS4GpyzV5tcfar
+	 bZDVFtRtMla06oBhlojGzSd/kLb75fxxGYET7VNnv4TFSxobZ9M+c4NzEJ8pBqPy2VVRp
+	 ZXUypVesIGwnh0ZuJBpRYBnka9QQ7FPe0GejFG9OmrYoOqZPWSh+NdBFPAx6y/ToM/lRF
+	 1SQiESFhfgUSQ3Y7rDrS4iNGmCUiCB0R3UcAe7CDo96y23a7wllwW8BU6tpbqigtV+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849252;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-proofpoint-crosstenant:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Reason;
+	bh=Xe0hciEnGANFPiIJZraQze+//UhwGCHzUpyCmVEFdUI=;
+	b=qKBA4w/K5w1Lyu2GWA1NGTsth+0nv4i2e5QocRX/8ua7vzOUBHydNluJk8YpUHkKH+yN
+	 SvxLCdtU6vdaBhzlTntqACF3qD0e/mVyLKqN4BvEpVkXjJm8zN26Wi5Hnu8mkY+aPVb7g
+	 yf2DH4+1UV2rWf6cykUSzgCMyJ1xZTMk3KM536w0Qf0UwbVqAru+jzjpQRRaSRIM6ODqA
+	 +WNvb3aejYw4yuoQNmLTeZuuaxZgQFS+gMVKG+B2IrSmGaUzE5Dh1kZEr0I2DgxNzWTHb
+	 9rffZVZibZPvfTKoMN8kh9tVf0/L1XBGr/yNyeWf34A7825ALdPZoIa4adpzbf8R7kQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nutanix.com;
+	spf=pass smtp.mailfrom=nutanix.com;
+	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=jpi7Dobj;
+	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=Wn+pCexF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.155.12
+Received: from mx0b-002c1b01.pphosted.com (mx0b-002c1b01.pphosted.com [148.163.155.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C8606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 10:34:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 297C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nutanix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nutanix.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=jpi7Dobj;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=Wn+pCexF
+Received: from pps.filterd (m0127844.ppops.net [127.0.0.1])
+	by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7p8Zd2104654;
+	Mon, 21 Dec 2026 02:33:51 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
+	cc:content-id:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	proofpoint20171006; bh=Xe0hciEnGANFPiIJZraQze+//UhwGCHzUpyCmVEFd
+	UI=; b=jpi7DobjuZk0oirfQaKjZbLEkzZSJ2FvbCBGqHKjrGl15z4EIuCdejkzi
+	GBcQOSmwx0xMGkcMhXwLlTz1m1awsi4M2inUiercbct4jiZMzxaG4flMlaBm+j+j
+	sN9HRkndSNmef9dKoz+EJYwJZpg1ekf5j5K+v38irH7NBMAndtbkU71YytcNHnPg
+	Rx01dreNMOdqZY5nvQjGDG234hK6tPy5oCbyXt9i0HTI8Wf4cjh156/AjqsZJKmJ
+	u/4YNTzFJX3RCvyO4KxR8yzhXDukCWRITm306ZRTLEHIRboZ78v1Jm/Ke4IUspHR
+	8sM7TTjY01Qmw2Yymkq1vKd9WV52g==
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11023137.outbound.protection.outlook.com [40.93.201.137])
+	by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jntb3as31-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 02:33:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gDbztJ91OZdzOCR3qutrNo7f/42KPwHReZ6pUlDQG0Io1FGx1MY3CoSj3XMzp+/mNFcOCaia9Yi0sDq5OcfgJVALF2IrKLtDf8dMeN9/6Ugrxb5C0aiX0PosZNoRRFmhBbj9ZOdwHh0ViZX6fW4j9MZJgaPNgzowKGZMU1jtQbhQZuqgxq767tKMH/hLqpJ47PTZZxg9hQReiPB8v5C/9VLl8qiaL9l9uY2457H3gbeWrcBpciFvZP5+Wvkhv1F9U3jJoWrYxJyixEFbAO95PYoQMfcrbb1iCT4xQSuvr8Rvhhti/0PgjLHH4Vi/vTd45FTlT6rKylwBTKTMTMoKGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xe0hciEnGANFPiIJZraQze+//UhwGCHzUpyCmVEFdUI=;
+ b=d2gqKlLI3GHjxlkiIbghT9urs0robMQt7gjntSxRW39YEo5T+UD8GRqmVXPMw+AoKJ983cSwa0Ca2/lS5gVr7vNXEOIA+hIRi2TDTASxtA9sJySBXHfiVThzwO1CaeLBM5iRVGouGOEzzv3en8QHl2vFWFuxc1Ix/c1k5hVm+Z31QfK6cX2/OiJ3qYKDrvzwN00DFwGEr+/WYP3dsbj2G10CkC9y8UdddYSIFrS02giU2ocuFHrfWj52bj2fMNlyvIoOfm5nWK48txgR524cdbiV9eL1cLCh3HI/Mj/TPWzSjeZWkoI4z7Yy0VG/ZbZawv8krv7TbHkK0M0cYglHcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
+ dkim=pass header.d=nutanix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xe0hciEnGANFPiIJZraQze+//UhwGCHzUpyCmVEFdUI=;
+ b=Wn+pCexFrxKACkh/PS/gA0bYwjnic6RlpVDp+U4cq2WPoWIlJmzwBSvUdkPnEPNcxQov0o0m4it2RQhfZ6qiLgyLjHd3NW3p7H65K6Ew2EruDGd8zkvOjldE/s+0zmq+DIAUSlO39Ahyl7ZrW7AEbVED8qK25zBhQABHVFSt48LOM6/1GNPOkGUaQzem0mzolr8NnYvX0I6tmGHCPh2agvb09jYVp0tgzAOa3AevLur+bvSZxD4e3OIISxmQzetDF6iuu/pxzKzsFFrEOHMcX9NtHZvKHmzOuyACQs9j6xWBJesjikhgs1XooIeZyeZAcGl+r94j1fyS5E4LJN/K9Q==
+Received: from SA2PR02MB7564.namprd02.prod.outlook.com (2603:10b6:806:146::23)
+ by PH0PR02MB7637.namprd02.prod.outlook.com (2603:10b6:510:55::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 10:33:48 +0000
+Received: from SA2PR02MB7564.namprd02.prod.outlook.com
+ ([fe80::1ea5:acb6:ebe1:e1c4]) by SA2PR02MB7564.namprd02.prod.outlook.com
+ ([fe80::1ea5:acb6:ebe1:e1c4%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 10:33:48 +0000
+From: Khushit Shah <khushit.shah@nutanix.com>
+To: Eric Auger <eauger@redhat.com>
+CC: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
+        "qemu-arm@nongnu.org"
+	<qemu-arm@nongnu.org>,
+        "peter.maydell@linaro.org" <peter.maydell@linaro.org>,
+        "eric.auger@redhat.com" <eric.auger@redhat.com>,
+        "eric.auger.pro@gmail.com"
+	<eric.auger.pro@gmail.com>,
+        "richard.henderson@linaro.org"
+	<richard.henderson@linaro.org>,
+        "pbonzini@redhat.com" <pbonzini@redhat.com>,
+        "philmd@oss.qualcomm.com" <philmd@oss.qualcomm.com>,
+        "armbru@redhat.com"
+	<armbru@redhat.com>,
+        "eblake@redhat.com" <eblake@redhat.com>,
+        "zhao1.liu@intel.com" <zhao1.liu@intel.com>,
+        "cohuck@redhat.com"
+	<cohuck@redhat.com>,
+        "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
+        "mbawa@redhat.com" <mbawa@redhat.com>,
+        Shaju Abraham
+	<shaju.abraham@nutanix.com>,
+        "jsnow@redhat.com" <jsnow@redhat.com>,
+        "crosa@redhat.com" <crosa@redhat.com>,
+        "kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>
+Subject: Re: [RFC PATCH v5 04/21] target/arm: expose all ID register fields as
+ properties
+Thread-Topic: [RFC PATCH v5 04/21] target/arm: expose all ID register fields
+ as properties
+Thread-Index: AQHdhypf/VDeFHqhbU2sGEOQwIL6Srdf5y+AgAd39gA=
+Date: Mon, 21 Dec 2026 10:33:48 +0000
+Message-ID: <BC3097F8-43D6-4CB3-B84D-C90622B60D71@nutanix.com>
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-5-khushit.shah@nutanix.com>
+ <90f76815-2a63-471e-9844-9e26d797b065@redhat.com>
+In-Reply-To: <90f76815-2a63-471e-9844-9e26d797b065@redhat.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nutanix.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA2PR02MB7564:EE_|PH0PR02MB7637:EE_
+x-ms-office365-filtering-correlation-id: fc99564a-ec88-43af-2859-08df5f4de606
+x-proofpoint-crosstenant: true
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|38070700021|6133799003|22082099003|18002099003|10067099003|3023799007|261009223027099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261022075727099003|261102123227099003|261026121527099003|5023799004|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ /8TYFCFCj75ioXmKzGrelhEDv/7QukO1gw/+d3csEUK9BBc0aWlqqA1Lz8QZDpRFU7Z9UJd9Dr1w+YyqHuzg+lVW9gZuvLcIbsdfKLDYDHUGTywe0yHBZl/qYqxL5Q7SdgeihgymCHNR9I9UHgdAvdvNDlRkVbwc1EnkXx0DL2l4KOxG8EhkZjVf6ye13Q8eiYx5AHJvistPmzf6SbY/d5TKBdBEnAtXaptRARuIshxS8t1IkxFvo6lXvyK3ZU5xLeIZsyhxxmXYoin/8/V8WPrWN15s1H1bCmIn88Y7lHKHoYiJ02rtqPBMwDuMGf2AO6HljFvFmtK953jR0yrTzAlwMvnA76MVzxSh2lfJUzYflc5Ju397uhzn+LkOjsUi06j62Nqj4HkjeDtaO9HCme/Dm3mu6ntJBLDkweweWg2F2xcf9Q5d4rTca3n/O0nPLZmy2UvGij3TpgIPBGwFgdfE2ALhR5FK+r6TmWccPVyrkOepXcm3XlqVWLlwqHtP0O9+BXh5oMORLOxXMVr22sjADewCQ355N5ZWkqZ/TmtErfGq4OypH5XjumeOJu7ZNcdX/Fg0mpWH4tmnxukiLapgeUocXYRfgZPOthELXaXbmQofVoeOMSzXB2jzUy0v/KePHYQ6xb2FO0hw3qpgte+M0Q3n+yNdUmUNj5d8+C2iOmc1/zHJ6pdk3YqvoAI5GoThV1McWsIYjNbpoPiTBj/SDmXgjzSfJAcsW3q+KnM=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR02MB7564.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(38070700021)(6133799003)(22082099003)(18002099003)(10067099003)(3023799007)(261009223027099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261022075727099003)(261102123227099003)(261026121527099003)(5023799004)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?ZWx0aVNTTVgrT3dsUjdsOWdEam1qaERna1gwNHVrbWI5VFpFdGw4WVhzY3NZ?=
+ =?utf-8?B?UUVsOElJM0t4bEVlVWVOVnViaFBWVTZaaUw1MmNmSlpRRlpVM2JBaUZITXl3?=
+ =?utf-8?B?ZFlHb1N6NWZNRnE2Z2xJaXFmUllIUjBXQ3BmVk5SUDdXNURDTUg5YkNIcXJ4?=
+ =?utf-8?B?cXBqT0VaR3c1bDRkNkpYQiswTWtScEVnN1owOTFMR3JiUktPN0F2a1pYeEtw?=
+ =?utf-8?B?N0sxT080SkpYQWNNMzhCaXJTb09ObVBpaE14T2c4R0p6UDB5aTdtNFZFMWlo?=
+ =?utf-8?B?Nk5KSnQ3N2JkMEJsSDhtSmg0QUFtUkpDT3QwWUFpVHlWUWdQUVNTcWtKUXIz?=
+ =?utf-8?B?MUpicVpDN0ltb0ZzYWIvNkFWQThCU0pBWXZ4Qkd4eS9GUGxhNnNKVkRRZ3N0?=
+ =?utf-8?B?ZlhnRE5TWVpqSHZ6NWdyWjZEZThmdGJVQldsQ042WTBBbXJYNTN0c3pRaE1U?=
+ =?utf-8?B?bTZBK0dJYTc0Z3lNUk1WcHl3WEdRT0V3a3dQaFlYZU13QmhNWFQ3NUNMNGVM?=
+ =?utf-8?B?dkxJblpGeE96N3pTbElpOTJSS2FoMm1XZmwyaHQyOTJWejJuQ0pvcHR5a0R2?=
+ =?utf-8?B?cWdsNlUrblVXeVJNSGpaUzN3VUNpU21XQ2g1eFpPNThOUGVSNS9mdnpwYzNQ?=
+ =?utf-8?B?U2VqVGUwTEZwSGc0THIyeGZzazJLSzJsZEJVaHczVlYrV2dWY04xZXR5aWtG?=
+ =?utf-8?B?dHd5NXdLMk01NHZnWkZLdC9hZlIwVWx5SVBMaE1ZZTNveU1IZXBlKy9lRU15?=
+ =?utf-8?B?UjdKOGtBMU1XRWk4azRyUVgrcXpWY2JnZnZETWNmYW1JejlNREYwc3VOOTlF?=
+ =?utf-8?B?NTV3Z2FuOVJtTDlaQ3pPdkZlTHFPUVpic2YxbmZ1MzN0K0VJcGQxNzU1Vjlm?=
+ =?utf-8?B?Z0FlSElvWmVrRE94ajRDYUpxRVU2ejdQclRheDNXNWtHNEt0a0tDSGhTTDRS?=
+ =?utf-8?B?eXdMVERNUTErTWhuMm41M2tKVzR0T1JuOWJKZExDNXBtZVZoQ1NYK1FGcHJ4?=
+ =?utf-8?B?bDdMNnFCV0RQbTNSTHJZZ3RuakVMa1ZNSDdOYUpiZDJFem93Tk5yb1ZES215?=
+ =?utf-8?B?SFB5T281cGovZS9kd1BWYnplbkw1dE9vSHVZMHJXNWFpRXdOMFd0cUdGYzA5?=
+ =?utf-8?B?eC9zUk9ZN0g5bnBaTUJMZjhVLzFLZE5HUklDaWxzZU9GZXF0QzB0cENPV0Jp?=
+ =?utf-8?B?Q1FTWkx4dEdRVTNrZlBkMUYwRFhmRjJ6T05wbE5mbFdORnFzLzZEU0d4Vlpl?=
+ =?utf-8?B?ZXhrMzFWc0QwSzV3TkxKeFpnaDltUUQrY1E0YzJObkVVQlZlazlkMkxPekk2?=
+ =?utf-8?B?MGV6eGdqaXdEQWgzdVdjMUV3Mno2UkxxUnNhMXZocVh4OENPU0VvUUxTYU1i?=
+ =?utf-8?B?WTI1QWhHWXp6STZZVDFNSmZ3L1d3ZGhpeXhNclVYNnRUb0EwY2Fuc29ZOGJx?=
+ =?utf-8?B?QlRwdkxtZWZWVGxoalprMnRod2RQTTdoK0o0SUc2RDJmZG5uRFZVaVI3OVpv?=
+ =?utf-8?B?a2xUN2cwUkNva1N0ditPTXhJWDl6WXRhdHZsZVJkTjE4YmQ0SmgxaWZpQ3N0?=
+ =?utf-8?B?eVdlekhvWEljZFlJc3gxUHlBVDZZMmI2SXovVW5VM0w5UkxGeUhWTURYanRo?=
+ =?utf-8?B?Ymcra1ZUVjR6L0FhS1dFNERlSlF3Mll3OXN1SmpBWFRPNW8vNlJvSGJZcSto?=
+ =?utf-8?B?b29ITW9EbkNyaFZhcTFpRTI5bFcyRlNKV254Wmp3VFNOaTIzNDd0c0ZPV24v?=
+ =?utf-8?B?dFBaYkU2SkhzZWVyeTNOc0Z5OEptTkJ3SUdtY0dsTk96cTQzU3BlTVRKd3Zn?=
+ =?utf-8?B?MGJVeTBSOWxqTnRrOUdNdklEQlZBVVl4QmNNVGZHM0ZJYTU0UFVRMTJiZ096?=
+ =?utf-8?B?VkpXVUtYbm5RRk9iWm41VHZ4VjlIMWFVT3FVNDE1eHJIcFFKVEM5VGZGUjFJ?=
+ =?utf-8?B?YzNZSG5md3JpT2NjSUFrSEwrOTNrVytZZUdXK2N2TEdFd0szOW5LalJiTWNV?=
+ =?utf-8?B?VmlDREFUcjExRnVOWjlKVVlBZld0Mks4aDBjTFZ1UzZaMXFGR3MwVXZuOFBD?=
+ =?utf-8?B?enVkYTk0U1NOOE41RVlTMjFNSXVZQUpPeFgrUjVIMlBISENMbDFVVnUwRG81?=
+ =?utf-8?B?bU42YkpXR0UyNEpLOEdYRnpyNmtteU9JZlRxVFR5UmY4TGpadHBEWmxleHAy?=
+ =?utf-8?B?ajZTVVpNU3Z3ZDJjVVNpL1VaaEpmWjQ3Mno5K1dTWThVSjlrZC9NcVB1Z1dq?=
+ =?utf-8?B?czlUVGNKK2JsZVpTS3RLRGFacDVTcFJVbGFIN285Q1FveFNHUE5EYitqMmhR?=
+ =?utf-8?B?MEJxNkxlME9TRUJrVUVZVDhZTDh3VmVPd2FDQUR5MEkrV1A2dk5maXh5VjZx?=
+ =?utf-8?Q?FrMSWE7hDhfCpmxw=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <691B9120EB669448AF07CEA62946DF13@namprd02.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,301 +206,107 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAAhV-H58eBH1xra_84RBfNdNxHdexve0T6KeKVQzKqpnF69bLw@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxPs86+Shr0uQ_AA--.59611S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW3ur4fGw17XrWkGw18Gw4ftFc_yoWDuFWxpr
-	W7C3WkuFW8try7twnFqw4YqrnFgw4DGrn7Zry7ta43Wr1q9Fn8JF40yrWDuF4UuryrAF4I
-	qFy8tr17uF15AacCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUvIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
-	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
-	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
-	4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jY
-	SoJUUUUU=
+X-Exchange-RoutingPolicyChecked:
+	SO1iKb2wUM4Z6AZHOwjnCxa9tS9BDDDJWeNUXpvJ8c/MrQryVd3HnUigTd5wLOPVzwR8bEObzbrHheV9W+M5y5ETUP7kgLxcu9Q/yqNUqWX3gyPuWpNM/DkPM+cLuJ43V6OVcy3fSv5Tt6DjKn8BMOHFBMunJ27et/VBxzHQrAmq1tRw3Mukxd88YvlyrAc4OmXPeKnY8f7AwXrhXByCL8SuIBpeQ1dA+ihUMF3OU/vcmABVm+K2HgWA6pps7IuSNprAhqy7VxPhBpEA3jyCj0wZ0u+H3Eu6epiumwbRZFRmidzfDN1E+9qCWyOPEoHWfTb/9lSGrq1dsnODHL4tfg==
+X-OriginatorOrg: nutanix.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA2PR02MB7564.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc99564a-ec88-43af-2859-08df5f4de606
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 10:33:48.5592
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bb047546-786f-4de1-bd75-24e5b6f79043
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: RkaYeAyg7dk1OkEU/0c+IcmHLbyhuMH8rmKv+2hrw0Th1AQncfP8iPy/DBV/tDwrGHoT/cYBJIF4BNG6PpidCkjaJp43XxZnrolC0y03JrE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR02MB7637
+X-Authority-Analysis: v=2.4 cv=KcZHIgYD c=1 sm=1 tr=0 ts=6b29008e cx=c_pps
+ a=lhMG70nIYFfcSaqvxYvWRA==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=VofLwUrZ8Iiv6rRUPXIb:22 a=0LlEyIVc8U2lsR7dKhuH:22 a=20KFwNOVAAAA:8
+ a=64Cc0HZtAAAA:8 a=WqSwATXsFL3VgZeUTIQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: nVfLBfWM4FYhMHyeC2V5UTyXSiamhVe0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfX+1+S4r36mxR1
+ 0YllW3TDPqUHrd86AfI2ZHv0dwVaARkTss2LxFVkYHmtOAWAnAr6fOa5HL3kDkkgE13K3A221K2
+ PDEJI6rG2J2i7ZXkop3QnJHvxD8ZenBdoE4cEOJH7Tss4hztFOTGOIDZ/FjjDU6cZpabTRQLNJN
+ 5GYysIkghFVBFC0zHbKjGLpYrV6H2XUMZ8u0Amqo9UTM+m1fEpGQDaW5sAUdngCE8nLgabGoLos
+ oSFE49XeNCtqsMOdMDWXkBhugWirn42fhtrx5I7T06yypwRU3h0qWD9ySmL2PCrCLcMr+Zj+ABa
+ VJMWeY54rtPbO7tQS2rR+8+EhSDPLAXZETWvltm40uRUY9Zp2Pd5TPlJtrMml5xcyEaIDLWXXhU
+ JD8N080A9QjRMktk3UZYVf3ZqLUFTnFkehXgsHp/dFQEuPccTKAVULj8UeXAvjbjpgknhBPHDfJ
+ 388OqX/GL5g1ns5L/SA==
+X-Proofpoint-GUID: nVfLBfWM4FYhMHyeC2V5UTyXSiamhVe0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfX1eIeFA1J4xiq
+ ug248rEnEm5Xq4jNYDICAp5DQLlqNyRdWAeYHt+Z5vSmANR+C6V24F10YFAuPTmjFXBUsk517zl
+ O5fxPB4g6remFUzhEvwZOmG9F/Vgayw=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Reason: safe
 
-
-
-On 2026/12/21 下午4:59, Huacai Chen wrote:
-> On Mon, Dec 21, 2026 at 4:09 PM Bibo Mao <maobibo@loongson.cn> wrote:
->>
->>
->>
->> On 2026/12/21 下午3:44, Huacai Chen wrote:
->>> On Mon, Dec 21, 2026 at 2:56 PM Bibo Mao <maobibo@loongson.cn> wrote:
->>>>
->>>>
->>>>
->>>> On 2026/12/18 下午8:16, Haichen Wu wrote:
->>>>> The LoongArch register $r0 always reads as zero and writes to it are
->>>>> discarded. KVM does not follow this when it emulates an instruction: the
->>>>> results of CPUCFG, CSR, IOCSR and MMIO read emulation are stored in
->>>>> vcpu->arch.gprs[rd] even if rd is 0.
->>>>>
->>>>> The guest entry code does not load $r0 from gprs[0], so the guest still
->>>>> reads zero from the real register. But gprs[0] keeps the stale value,
->>>>> because nothing clears it except KVM_SET_REGS, and KVM uses it as the
->>>>> operand of the instructions it emulates later. For example, after
->>>>> "ld.w $zero" from an emulated device, "st.w $zero" to a device writes
->>>>> the old load result instead of 0.
->>>>>
->>>>> This was seen with a clang-built Android guest kernel on QEMU. Tracing on
->>>>> the host showed the virtio-pci driver executing "st.w $zero" to select
->>>>> feature word 0, while KVM passed non-zero values such as 0x21 to QEMU.
->>>>> The driver then read the wrong feature bits, and virtio-gpu came up
->>>>> without 3D support. A load into $zero is what a compiler may generate
->>>>> for a readl() whose result is not used.
->>>>>
->>>>> Discard writes to $r0 in kvm_write_reg(), and use it for all registers
->>>>> written by instruction emulation.
->>>>>
->>>>> RISC-V had the same problem with MMIO loads, see commit d8538f942fd1
->>>>> ("RISC-V: KVM: Don't write MMIO load result to x0").
->>>>>
->>>>> Tested on a Loongson-3A6000 host running mainline after v7.4-rc7, with a
->>>>> small test that uses the KVM API directly: all four paths fail without
->>>>> this patch and pass with it. An Android guest still boots and works.
->>>>>
->>>>> The problem was analysed, and this patch and the test were written, with
->>>>> the help of an AI assistant (Claude Opus 5.5).
->>>>>
->>>>> Fixes: da50f5a693ff ("LoongArch: KVM: Implement handle csr exception")
->>>>> Fixes: 81efe043a351 ("LoongArch: KVM: Implement handle iocsr exception")
->>>>> Fixes: 13c82f5e6e50 ("LoongArch: KVM: Implement handle gspr exception")
->>>>> Fixes: d5b65882d57c ("LoongArch: KVM: Implement handle mmio exception")
->>>> Hi Haichen,
->>>>
->>>> That is actually a problem, I do not know serious about this issue.
->>>> In theory it is easy to reproduce with such code, however there is no
->>>> such bug report, maybe sw emulated CSR is seldomly used.
->>>>          csrwr $zero, sw_csr       // clear CSR sw emulated
->>>>          st.w  $zero, mmio_addr    // clear MMIO register
->>>>
->>>> I have a similar patch, however both modification are OK for me.
->>>>
->>>> @Huacai what is your point?
->>> I like simple solutions, but I don't know why kvm_save_guest_gprs
->>> should be changed.
->>
->> For example with "csrwr $zero, sw_csr", the CSR register will be set
->> with zero, old value is written to vcpu->arch.gprs[0]; with next
->> instruction "st.w $zero, mmio_addr", it will trap to host and write
->> vcpu->arch.gprs[0] to mmio_addr
->>
->> With kvm_save_guest_gprs modified, in every trap to host,
->> vcpu->arch.gprs[0] will be overwritten with $zero.
-> Then I think Haichen's patch is better because it is easy to understand. :)
-yes, that is direct and correct, only that not easy to back port to 
-stable version since API kvm_write_reg() is introduced in late version. 
-However I am OK with both.
-> 
-> But should we do it like this to enforce gprs[0] is 0 always?
-> 
->   static inline void kvm_write_reg(struct kvm_vcpu *vcpu, int num,
-> unsigned long val)
->   {
->    if (num == 0)
->          vcpu->arch.gprs[num] = 0;
-No, I do not think so. Here vcpu->arch.gprs[0] is 0 already, it is not 
-necessary.
-
-Regards
-Bibo Mao
->    else
->          vcpu->arch.gprs[num] = val;
->   }
-> 
-> Huacai
-> 
->>
->> Regards
->> Bibo Mao
->>>
->>> Huacai
->>>
->>>>
->>>> --- a/arch/loongarch/kvm/switch.S
->>>> +++ b/arch/loongarch/kvm/switch.S
->>>> @@ -32,7 +32,7 @@
->>>>      * and default value of base register is a2.
->>>>      */
->>>>     .macro kvm_save_guest_gprs base
->>>> -       .irp
->>>> n,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
->>>> +       .irp
->>>> n,0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
->>>>            st.d    $r\n, \base, GGPR_OFFSET(\n)
->>>>            .endr
->>>>     .endm
->>>> diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
->>>> index 76afd386abd2..ae899430500a 100644
->>>> --- a/arch/loongarch/kvm/vcpu.c
->>>> +++ b/arch/loongarch/kvm/vcpu.c
->>>> @@ -1008,9 +1008,10 @@ int kvm_arch_vcpu_ioctl_get_regs(struct kvm_vcpu
->>>> *vcpu, struct kvm_regs *regs)
->>>>     {
->>>>            int i;
->>>>
->>>> -       for (i = 0; i < ARRAY_SIZE(vcpu->arch.gprs); i++)
->>>> +       for (i = 1; i < ARRAY_SIZE(vcpu->arch.gprs); i++)
->>>>                    regs->gpr[i] = vcpu->arch.gprs[i];
->>>>
->>>> +       regs->gpr[0] = 0;
->>>>            regs->pc = vcpu->arch.pc;
->>>>
->>>> Regards
->>>> Bibo Mao
->>>>> Cc: stable@vger.kernel.org
->>>>> Signed-off-by: Haichen Wu <970308389@qq.com>
->>>>> ---
->>>>>     arch/loongarch/include/asm/kvm_vcpu.h |  4 ++-
->>>>>     arch/loongarch/kvm/exit.c             | 40 +++++++++++++--------------
->>>>>     2 files changed, 23 insertions(+), 21 deletions(-)
->>>>>
->>>>> diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/include/asm/kvm_vcpu.h
->>>>> index a70a32103..b69d48471 100644
->>>>> --- a/arch/loongarch/include/asm/kvm_vcpu.h
->>>>> +++ b/arch/loongarch/include/asm/kvm_vcpu.h
->>>>> @@ -139,7 +139,9 @@ static inline unsigned long kvm_read_reg(struct kvm_vcpu *vcpu, int num)
->>>>>
->>>>>     static inline void kvm_write_reg(struct kvm_vcpu *vcpu, int num, unsigned long val)
->>>>>     {
->>>>> -     vcpu->arch.gprs[num] = val;
->>>>> +     /* $r0 always reads as zero, writes to it are discarded */
->>>>> +     if (num)
->>>>> +             vcpu->arch.gprs[num] = val;
->>>>>     }
->>>>>
->>>>>     static inline bool kvm_pvtime_supported(void)
->>>>> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
->>>>> index 3b6daa946..e8f6849d6 100644
->>>>> --- a/arch/loongarch/kvm/exit.c
->>>>> +++ b/arch/loongarch/kvm/exit.c
->>>>> @@ -43,18 +43,18 @@ static int kvm_emu_cpucfg(struct kvm_vcpu *vcpu, larch_inst inst)
->>>>>         preempt_disable();
->>>>>         switch (index) {
->>>>>         case 0 ... (KVM_MAX_CPUCFG_REGS - 1):
->>>>> -             vcpu->arch.gprs[rd] = vcpu->arch.cpucfg[index];
->>>>> +             kvm_write_reg(vcpu, rd, vcpu->arch.cpucfg[index]);
->>>>>                 break;
->>>>>         case CPUCFG_KVM_SIG:
->>>>>                 /* CPUCFG emulation between 0x40000000 -- 0x400000ff */
->>>>> -             vcpu->arch.gprs[rd] = *(unsigned int *)KVM_SIGNATURE;
->>>>> +             kvm_write_reg(vcpu, rd, *(unsigned int *)KVM_SIGNATURE);
->>>>>                 break;
->>>>>         case CPUCFG_KVM_FEATURE:
->>>>>                 ret = vcpu->kvm->arch.pv_features & LOONGARCH_PV_FEAT_MASK;
->>>>> -             vcpu->arch.gprs[rd] = ret;
->>>>> +             kvm_write_reg(vcpu, rd, ret);
->>>>>                 break;
->>>>>         default:
->>>>> -             vcpu->arch.gprs[rd] = 0;
->>>>> +             kvm_write_reg(vcpu, rd, 0);
->>>>>                 break;
->>>>>         }
->>>>>         preempt_enable();
->>>>> @@ -136,18 +136,18 @@ static int kvm_handle_csr(struct kvm_vcpu *vcpu, larch_inst inst)
->>>>>         switch (rj) {
->>>>>         case 0: /* process csrrd */
->>>>>                 val = kvm_emu_read_csr(vcpu, csrid);
->>>>> -             vcpu->arch.gprs[rd] = val;
->>>>> +             kvm_write_reg(vcpu, rd, val);
->>>>>                 break;
->>>>>         case 1: /* process csrwr */
->>>>>                 val = vcpu->arch.gprs[rd];
->>>>>                 val = kvm_emu_write_csr(vcpu, csrid, val);
->>>>> -             vcpu->arch.gprs[rd] = val;
->>>>> +             kvm_write_reg(vcpu, rd, val);
->>>>>                 break;
->>>>>         default: /* process csrxchg */
->>>>>                 val = vcpu->arch.gprs[rd];
->>>>>                 csr_mask = vcpu->arch.gprs[rj];
->>>>>                 val = kvm_emu_xchg_csr(vcpu, csrid, csr_mask, val);
->>>>> -             vcpu->arch.gprs[rd] = val;
->>>>> +             kvm_write_reg(vcpu, rd, val);
->>>>>         }
->>>>>
->>>>>         return EMULATE_DONE;
->>>>> @@ -236,20 +236,20 @@ int kvm_emu_iocsr(larch_inst inst, struct kvm_run *run, struct kvm_vcpu *vcpu)
->>>>>     int kvm_complete_iocsr_read(struct kvm_vcpu *vcpu, struct kvm_run *run)
->>>>>     {
->>>>>         enum emulation_result er = EMULATE_DONE;
->>>>> -     unsigned long *gpr = &vcpu->arch.gprs[vcpu->arch.io_gpr];
->>>>> +     unsigned int rd = vcpu->arch.io_gpr;
->>>>>
->>>>>         switch (run->iocsr_io.len) {
->>>>>         case 1:
->>>>> -             *gpr = *(s8 *)run->iocsr_io.data;
->>>>> +             kvm_write_reg(vcpu, rd, *(s8 *)run->iocsr_io.data);
->>>>>                 break;
->>>>>         case 2:
->>>>> -             *gpr = *(s16 *)run->iocsr_io.data;
->>>>> +             kvm_write_reg(vcpu, rd, *(s16 *)run->iocsr_io.data);
->>>>>                 break;
->>>>>         case 4:
->>>>> -             *gpr = *(s32 *)run->iocsr_io.data;
->>>>> +             kvm_write_reg(vcpu, rd, *(s32 *)run->iocsr_io.data);
->>>>>                 break;
->>>>>         case 8:
->>>>> -             *gpr = *(s64 *)run->iocsr_io.data;
->>>>> +             kvm_write_reg(vcpu, rd, *(s64 *)run->iocsr_io.data);
->>>>>                 break;
->>>>>         default:
->>>>>                 kvm_pr_unimpl("Bad IOCSR length: %d, addr is 0x%lx\n",
->>>>> @@ -501,31 +501,31 @@ int kvm_emu_mmio_read(struct kvm_vcpu *vcpu, larch_inst inst)
->>>>>     int kvm_complete_mmio_read(struct kvm_vcpu *vcpu, struct kvm_run *run)
->>>>>     {
->>>>>         enum emulation_result er = EMULATE_DONE;
->>>>> -     unsigned long *gpr = &vcpu->arch.gprs[vcpu->arch.io_gpr];
->>>>> +     unsigned int rd = vcpu->arch.io_gpr;
->>>>>
->>>>>         /* Update with new PC */
->>>>>         update_pc(&vcpu->arch);
->>>>>         switch (run->mmio.len) {
->>>>>         case 1:
->>>>>                 if (vcpu->mmio_needed == 2)
->>>>> -                     *gpr = *(s8 *)run->mmio.data;
->>>>> +                     kvm_write_reg(vcpu, rd, *(s8 *)run->mmio.data);
->>>>>                 else
->>>>> -                     *gpr = *(u8 *)run->mmio.data;
->>>>> +                     kvm_write_reg(vcpu, rd, *(u8 *)run->mmio.data);
->>>>>                 break;
->>>>>         case 2:
->>>>>                 if (vcpu->mmio_needed == 2)
->>>>> -                     *gpr = *(s16 *)run->mmio.data;
->>>>> +                     kvm_write_reg(vcpu, rd, *(s16 *)run->mmio.data);
->>>>>                 else
->>>>> -                     *gpr = *(u16 *)run->mmio.data;
->>>>> +                     kvm_write_reg(vcpu, rd, *(u16 *)run->mmio.data);
->>>>>                 break;
->>>>>         case 4:
->>>>>                 if (vcpu->mmio_needed == 2)
->>>>> -                     *gpr = *(s32 *)run->mmio.data;
->>>>> +                     kvm_write_reg(vcpu, rd, *(s32 *)run->mmio.data);
->>>>>                 else
->>>>> -                     *gpr = *(u32 *)run->mmio.data;
->>>>> +                     kvm_write_reg(vcpu, rd, *(u32 *)run->mmio.data);
->>>>>                 break;
->>>>>         case 8:
->>>>> -             *gpr = *(s64 *)run->mmio.data;
->>>>> +             kvm_write_reg(vcpu, rd, *(s64 *)run->mmio.data);
->>>>>                 break;
->>>>>         default:
->>>>>                 kvm_pr_unimpl("Bad MMIO length: %d, addr is 0x%lx\n",
->>>>>
->>>>> base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
->>>>>
->>>>
->>
-
+DQoNCj4gT24gMTYgRGVjIDIwMjYsIGF0IDEwOjAw4oCvUE0sIEVyaWMgQXVnZXIgPGVhdWdlckBy
+ZWRoYXQuY29tPiB3cm90ZToNCj4gDQo+ICEtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tfA0KPiAgQ0FVVElPTjogRXh0ZXJu
+YWwgRW1haWwNCj4gDQo+IHwtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIQ0KPiANCj4gSGkgS2h1c2hpdCwNCj4gT24gMTIv
+OC8yNiA0OjM5IFBNLCBLaHVzaGl0IFNoYWggd3JvdGU6DQo+PiBVcGNvbWluZyBuYW1lZCBDUFUg
+bW9kZWwgaW5mcmEgd2lsbCByZXF1aXJlIGV4cG9zaW5nIGFsbCB0aGUgZmllbGQNCj4+IHByb3Bl
+cnRpZXMuDQo+PiANCj4+IEZ1cnRoZXJtb3JlLCB0aGlzIGV4cG9zZXMgdGhlIGhvc3QgdmFsdWVz
+IG9mIGFsbCB0aGUgSUQgcmVnaXN0ZXIgZmllbGRzDQo+PiB0byB0aGUgbWFuYWdlbWVudCBzdGFj
+aywgd2hpY2ggY2FuIHVzZSB0aGVtIHRvIGluZmVyIG1pZ3JhdGlvbg0KPj4gY29tcGF0aWJpbGl0
+eSBjb25zdHJhaW50cyBiZXR3ZWVuIGRpZmZlcmVudCBob3N0cy4NCj4+IA0KPj4gQWxsIG5vbi13
+cml0YWJsZSBmaWVsZHMgcHJvcGVydGllcyB2YWx1ZXMgY2Fubm90IGN1cnJlbnRseSBjaGFuZ2Ug
+ZnJvbQ0KPj4gdGhlIGhvc3QgdmFsdWVzIGFzIG90aGVyd2lzZSB0aGUgS1ZNIHdyaXRlYmFjayB3
+aWxsIGZhaWwuDQo+PiANCj4+IEhhbmRsaW5nIG9mIGZpZWxkcyB3aGljaCBoZWxwIGluIGNvbnN0
+cnVjdGluZyB2Q1BVIGluaXQgZmxhZ3MgZm9sbG93cw0KPj4gdGhpcyBjb21taXQuDQo+PiANCj4+
+IFNpZ25lZC1vZmYtYnk6IEtodXNoaXQgU2hhaCA8a2h1c2hpdC5zaGFoQG51dGFuaXguY29tPg0K
+Pj4gLS0tDQo+PiB0YXJnZXQvYXJtL2NwdTY0LmMgfCAyNSArKy0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tDQo+PiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyMyBkZWxldGlvbnMoLSkN
+Cj4+IA0KPj4gZGlmZiAtLWdpdCBhL3RhcmdldC9hcm0vY3B1NjQuYyBiL3RhcmdldC9hcm0vY3B1
+NjQuYw0KPj4gaW5kZXggYmE2MTZmZTY1NC4uMjQ1YTMxM2UxOCAxMDA2NDQNCj4+IC0tLSBhL3Rh
+cmdldC9hcm0vY3B1NjQuYw0KPj4gKysrIGIvdGFyZ2V0L2FybS9jcHU2NC5jDQo+PiBAQCAtMTA1
+MiwxMCArMTA1Miw2IEBAIHN0YXRpYyB2b2lkIGdldF9zeXNyZWdfcHJvcChPYmplY3QgKm9iaiwg
+VmlzaXRvciAqdiwNCj4+ICAqDQo+PiAgKiBAb2JqOiBDUFUgb2JqZWN0DQo+PiAgKiBAcmVnOiBE
+ZXNjcmlwdGlvbiBvZiB0aGUgc3lzcmVnDQo+PiAtICoNCj4+IC0gKiBBbHdheXMgY2hlY2sgdGhl
+IGNvbnNpc3RlbmN5IGJldHdlZW4gd3JpdGFibGVfbWFzayBhbmQgcmVnaXN0ZXINCj4+IC0gKiBm
+aWVsZHMgZGVzY3JpcHRpb246IGlmIGEgZmllbGQgaXMgd3JpdGFibGUgbWFrZSBzdXJlIGFsbCBp
+dHMgYml0cw0KPj4gLSAqIGFyZSB3cml0YWJsZS4gQWxzbyBtYWtlIHN1cmUgb25seSBuYW1lZCBm
+aWVsZHMgYXJlIHdyaXRhYmxlLg0KPj4gICovDQo+PiBzdGF0aWMgaW50DQo+PiBhYXJjaDY0X2Fk
+ZF9vbmVfaWRyZWdfcHJvcGVydGllcyhPYmplY3QgKm9iaiwgQVJNNjRTeXNSZWcgKnJlZykNCj4+
+IEBAIC0xMDgwLDE4ICsxMDc2LDYgQEAgYWFyY2g2NF9hZGRfb25lX2lkcmVnX3Byb3BlcnRpZXMo
+T2JqZWN0ICpvYmosIEFSTTY0U3lzUmVnICpyZWcpDQo+PiAgICAgICAgICAgICBjb250aW51ZTsN
+Cj4+ICAgICAgICAgfQ0KPj4gDQo+PiAtICAgICAgICBpZiAoZmllbGRfd3JpdGFibGVfbWFzayAm
+Jg0KPj4gLSAgICAgICAgICAgIGZpZWxkX3dyaXRhYmxlX21hc2sgIT0gTUFLRV82NEJJVF9NQVNL
+KDAsIGxlbmd0aCkpIHsNCj4+IC0gICAgICAgICAgICAvKiBvbmx5IGEgcGFydCBvZiB0aGUgZmll
+bGQgaXMgd3JpdGFibGUsIHRoaXMgc2hvdWxkIG5ldmVyIGhhcHBlbiAqLw0KPj4gLSAgICAgICAg
+ICAgIGVycm9yX3JlcG9ydCgiZmllbGQgJXMgaXMgbm90IGZ1bGx5IHdyaXRhYmxlISAoMHglIlBS
+SXg2NCIpIiwNCj4+IC0gICAgICAgICAgICAgICAgICAgICAgICAgZmllbGQtPm5hbWUsIGZpZWxk
+X3dyaXRhYmxlX21hc2spOw0KPj4gLSAgICAgICAgfQ0KPj4gLSAgICAgICAgbWFwID0gbWFwICYg
+fmZpZWxkX21hc2s7DQo+PiAtDQo+PiAtICAgICAgICBpZiAoIWZpZWxkX3dyaXRhYmxlX21hc2sp
+IHsNCj4+IC0gICAgICAgICAgICBjb250aW51ZTsNCj4+IC0gICAgICAgIH0NCj4+IC0NCj4+ICAg
+ICAgICAgaWYgKGZpZWxkLT5pbmRleCA9PSBSRVZJRFJfRUwxX0lEWCB8fCBmaWVsZC0+aW5kZXgg
+PT0gQUlEUl9FTDFfSURYKSB7DQo+PiAgICAgICAgICAgICBnX2Fzc2VydChmaWVsZC0+bGVuZ3Ro
+ID09IDY0KTsNCj4+ICAgICAgICAgICAgIHByb3BfbmFtZSA9IGdfc3RyZHVwX3ByaW50ZigiU1lT
+UkVHXyVzIiwgcmVnLT5uYW1lKTsNCj4+IEBAIC0xMTA1LDEwICsxMDg5LDcgQEAgYWFyY2g2NF9h
+ZGRfb25lX2lkcmVnX3Byb3BlcnRpZXMoT2JqZWN0ICpvYmosIEFSTTY0U3lzUmVnICpyZWcpDQo+
+PiAgICAgICAgIGdfZnJlZShwcm9wX25hbWUpOw0KPj4gICAgICAgICBuYl9zeXNyZWdfcHJvcHMr
+KzsNCj4+ICAgICB9DQo+PiAtICAgIGlmIChtYXApIHsNCj4+IC0gICAgICAgIGVycm9yX3JlcG9y
+dCgiJXMgaGFzIHdyaXRhYmxlIGJpdHMgd2hpY2ggZG8gbm90IG1hdGNoICINCj4+IC0gICAgICAg
+ICAgICAgICAgICAgICAiYW55IG5hbWVkIGZpZWxkISAoMHglIiBQUkl4NjQiKSIsIHJlZy0+bmFt
+ZSwgbWFwKTsNCj4+IC0gICAgfQ0KPj4gKw0KPj4gICAgIHRyYWNlX25iX3N5c3JlZ19wcm9wcyhy
+ZWctPm5hbWUsIG5iX3N5c3JlZ19wcm9wcyk7DQo+PiAgICAgcmV0dXJuIDA7DQo+PiB9DQo+PiBA
+QCAtMTEyNiw5ICsxMTA3LDcgQEAgc3RhdGljIHZvaWQgYWFyY2g2NF9hZGRfaWRyZWdfcHJvcGVy
+dGllcyhPYmplY3QgKm9iaikNCj4+ICAgICBmb3IgKGludCBpID0gMDsgaSA8IE5VTV9JRF9JRFg7
+IGkrKykgew0KPj4gICAgICAgICBBUk02NFN5c1JlZyAqc3lzcmVnZGVzYyA9ICZhcm02NF9pZF9y
+ZWdzW2ldOw0KPj4gDQo+PiAtICAgICAgICBpZiAoc3lzcmVnZGVzYy0+d3JpdGFibGVfbWFzaykg
+ew0KPj4gLSAgICAgICAgICAgIGFhcmNoNjRfYWRkX29uZV9pZHJlZ19wcm9wZXJ0aWVzKG9iaiwg
+c3lzcmVnZGVzYyk7DQo+PiAtICAgICAgICB9DQo+PiArICAgICAgICBhYXJjaDY0X2FkZF9vbmVf
+aWRyZWdfcHJvcGVydGllcyhvYmosIHN5c3JlZ2Rlc2MpOw0KPiBJIGFscmVhZHkgY29tbWVudGVk
+IG9uIHRoYXQuICBOb3RoaW5nIHByZXZlbnRzIHlvdSBmcm9tIGhhdmluZyBuYW1lZCB2Y3B1IG1v
+ZGVscyBleHBvc2luZyBhbGwgaWQgcmVnIGZpZWxkcyB3aGlsZSBob3N0IG1vZGVsIG9ubHkgZXhw
+b3NlcyB3cml0YWJsZSBvbmVzIChhZHZlcnRpc2VkIGJ5IHRoZSB3cml0YWJsZSBiaXRtYXNsKS4g
+SWYgbXkgdW5kZXJzdGFuZGluZyBpcyBjb3JyZWN0IGhlcmUgeW91IGFsc28gbW9kaWZ5IHRoZSBi
+ZWhhdmlvciBvZiBob3N0IG1vZGVsIHdoaWNoIGlzIHVuZXhwZWN0ZWQgaW4gdGhpcyBzZXJpZXMu
+IFBsZWFzZSBjb21tZW50IG9uIHRoZSBwcmVyZXEgc2VyaWVzIHRvIHJhaXNlIHRoZSBkaXNjdXNz
+aW9uIHRoZXJlLiBJdCBkb2VzIG5vdCBiZWxvbmcgdG8gdGhpcyBzZXJpZXMuDQo+IA0KSGksDQoN
+Ckkgd2lsbCBjb21tZW50IG9uIHlvdXIgc2VyaWVzLg0KDQpUaGFua3MsDQpLaHVzaGl0DQo+IFRo
+YW5rcw0KPiANCj4gRXJpYz4gICAgICB9DQo+PiB9DQo+PiAjZW5kaWYNCj4gDQo+IA0KDQo=
