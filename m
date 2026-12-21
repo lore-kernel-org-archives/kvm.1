@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838449;
-	b=TzN2C6e3P14HZU3OHAFFuFtRtBRhbuxAAWKmvKaurodvdjoul3rfcWNleOakO/Becmzt
-	 g/T+VcUtmBVeevzl3jvqOt/wwb50vy4pRmeo7tqCR50WTXOprjfJXKoYQlORdyUyv6Eiy
-	 Y/aqxHRvruowrinDABphuAnXJXT3XUU1amh1XwGSoWDziUFoS7m/uIkaRmHktRlt0CJC7
-	 8nEnYXzCGSRFwOuSDphO7CaJAV2QETRbdIOt4QYsoCsGpz6oZrn3lvrYK3D3ijI0ogcl3
-	 B1S/lYjSacfufXLK8c+PemJ8ibrFMVD0KBTkpdCFetVLuN26TFMCZ3V8Veyb+5uvQHg==
+	t=1797838444;
+	b=qImWY0TjcGmKPG/tx0u20YDCtbUc0Q83zK0lzJEucWzKSI1Vj5yCH1MIlFscfwPnhG4S
+	 geolOkUGyRPrMgZZkzjAbJfRiC+mJ7ROIHGiDRw2TKRZtyzPKbU1G/DkYpfqQduGKBqSB
+	 zQezKoT8/VfAG+lC8QPxomsYzF9VDmc6clSAthCRmeIU6/jf7ErGlMuNyGyhTis4qI+Gd
+	 Ag8qUHiEnSgXS46ow1Gn3xX8eaRenfld+K6a6pPNJQzBI3QnqVCRd/6/oCipH/nHi/nwm
+	 qd6dePOe6xI80yYkOB5UwuQ83DaHi92HH46xtJQVMQsB226/hAoqGyT358e9t4ZcTuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838444;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FySOcZw6BGLS3KMDmXiHchECDolBOBTZZJ2WEpBx/os=;
-	b=3F4uD9NAuKlqWlNL7H8pArYFRkJ+JjnclXGJm3mL/GC1CGc6XrNA6qresTrAemerCrM9
-	 eF0xtuh+mJ9L6CSHJ1vS36ReQ6oUqu1FR+OrOUT24tihJ0XUJkPzcsmJ2Wh+eTDymyEKZ
-	 2ekcBf/XDa/M510ZMND1vU/g29Hr4dIUXzVexBzb28Jw3nROGwyVWY2zuSwapUoW4KZUf
-	 TyZJzMpzov4K+s1FPIE7JUS+trws4yGlah51XiZNviqsqibwO+WUcUPyTGVTSizU6s2sG
-	 cuoQ+wEFNdQ0SuPWa2rnyPIwdAbAmV4vAMEXStrtsM3B+yarpF2ie28LjHykiFSrkNg==
+	bh=CEgC4NPnGIfep5xvZ3a9YbhISFecwsb5voBamJ8X98w=;
+	b=35JDV1CkT398CUIE1RWQDMat7rXT9GKKmcRLJOzkGup1DuEyYO2qi/dK9mWh++GstlCN
+	 0+RYqDNr058GpGTEZyTmRvSQWUCCfdZZJevGzaaLGclXvvjGkk5x6iWCfzZI6FOwZzlNJ
+	 t1eK8+AUK13MnUahadp7pcGhweKKj7xNqkeas+4QNLGPcZazGwDhcfcG7M7Fy85Eo/sPf
+	 5giLYOJoeiEU3gIdQblLcO/H6xOzWJEBMBWLQ6ZvDsIKb3reu/+emHedG2x2GdyKkKQ0s
+	 qA2wvBO1gYMi6/ZtHdb598Iv2nKk4tTOezCTFKQ5Nwfp4p9tMf3wuz7/YcfVhbKiFbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=lingcage.com;
 	spf=pass smtp.mailfrom=lingcage.com;
-	arc=none smtp.remote-ip=115.124.28.75
-Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+	arc=none smtp.remote-ip=115.124.28.5
+Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D27606A689
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D27606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0374606A334
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0374606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lingcage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lingcage.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.322342-0.019851-0.657807;FP=11373581307385414910|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSdsxsN_1797838438;
-Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSdsxsN_1797838438 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.018525-0.00539335-0.976082;FP=1347481399032628662|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSdsxmv_1797838433;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSdsxmv_1797838433 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 15:33:58 +0800
+          Mon, 21 Dec 2026 15:33:53 +0800
 From: Ruoqing He <ruoqing.he@lingcage.com>
 To: kvm-riscv@lists.linux.dev
 Cc: kvm@vger.kernel.org,
@@ -43,9 +43,9 @@ Cc: kvm@vger.kernel.org,
 	palmer@dabbelt.com,
 	andrew.jones@linux.dev,
 	Ruoqing He <ruoqing.he@lingcage.com>
-Subject: [RFC PATCH 07/10] KVM: riscv: Add PVCS fast path to PVM backend
-Date: Mon, 21 Dec 2026 07:33:05 +0000
-Message-ID: <20261221073308.3706469-8-ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 01/10] KVM: riscv: Introduce backend operations
+Date: Mon, 21 Dec 2026 07:32:59 +0000
+Message-ID: <20261221073308.3706469-2-ruoqing.he@lingcage.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221073308.3706469-1-ruoqing.he@lingcage.com>
 References: <20261221073308.3706469-1-ruoqing.he@lingcage.com>
@@ -60,909 +60,2684 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Handle PVCS hypercalls and deliver guest events from the S-mode switcher
-directly to the guest's user or supervisor PVCS event entry, without
-returning to host process context. Guest supervisor reads and writes
-PVCS IF/IP interrupt flags in shared memory without hypercalls. Full TLB
-flushes and satp switches rebuild shadow tables in host process context
-inside KVM_RUN.
+Add kvm_riscv_ops and let kvm.ko dispatch architecture hooks to the
+registered backend. Move the H-extension implementation into
+kvm-riscv-h.ko and keep common dispatch, stats descriptors, AIA, and
+NaCl code in kvm.ko. Move KVM_GENERIC_HARDWARE_ENABLING selection to
+KVM_RISCV_H.
+
+Each backend checks hardware support, registers its operations, and
+calls kvm_init() last. Loading kvm.ko alone no longer creates /dev/kvm;
+load a backend module such as kvm-riscv-h.ko to get /dev/kvm.
 
 Signed-off-by: Ruoqing He <ruoqing.he@lingcage.com>
 ---
- arch/riscv/kvm/Makefile   |   1 +
- arch/riscv/kvm/pvm/pvcs.c | 603 ++++++++++++++++++++++++++++++++++++++
- arch/riscv/kvm/pvm/pvm.c  |  82 ++++++
- arch/riscv/kvm/pvm/pvm.h  |  16 +
- 4 files changed, 702 insertions(+)
- create mode 100644 arch/riscv/kvm/pvm/pvcs.c
+ arch/riscv/include/asm/kvm_riscv_ops.h | 104 ++++
+ arch/riscv/include/asm/kvm_types.h     |  15 +
+ arch/riscv/kvm/Kconfig                 |  14 +-
+ arch/riscv/kvm/Makefile                |  58 +--
+ arch/riscv/kvm/aia.c                   |  21 +
+ arch/riscv/kvm/aia_device.c            |   8 +
+ arch/riscv/kvm/aia_imsic.c             |   2 +
+ arch/riscv/kvm/backend.c               | 628 +++++++++++++++++++++++++
+ arch/riscv/kvm/gstage.c                |   2 +
+ arch/riscv/kvm/h_ops.c                 |  81 ++++
+ arch/riscv/kvm/h_ops.h                 |  84 ++++
+ arch/riscv/kvm/isa.c                   |   4 +
+ arch/riscv/kvm/main.c                  |  32 +-
+ arch/riscv/kvm/mmu.c                   |  34 +-
+ arch/riscv/kvm/nacl.c                  |  12 +
+ arch/riscv/kvm/tlb.c                   |   4 +-
+ arch/riscv/kvm/vcpu.c                  |  95 ++--
+ arch/riscv/kvm/vcpu_config.c           |   2 +
+ arch/riscv/kvm/vcpu_exit.c             |   2 +
+ arch/riscv/kvm/vcpu_fp.c               |   2 +
+ arch/riscv/kvm/vcpu_insn.c             |   4 +-
+ arch/riscv/kvm/vcpu_onereg.c           |   2 +
+ arch/riscv/kvm/vcpu_pmu.c              |   4 +-
+ arch/riscv/kvm/vcpu_sbi.c              |   2 +
+ arch/riscv/kvm/vcpu_sbi_base.c         |   2 +
+ arch/riscv/kvm/vcpu_sbi_forward.c      |   2 +
+ arch/riscv/kvm/vcpu_sbi_fwft.c         |   2 +
+ arch/riscv/kvm/vcpu_sbi_hsm.c          |   2 +
+ arch/riscv/kvm/vcpu_sbi_pmu.c          |   2 +
+ arch/riscv/kvm/vcpu_sbi_replace.c      |   4 +-
+ arch/riscv/kvm/vcpu_sbi_sta.c          |   2 +
+ arch/riscv/kvm/vcpu_sbi_system.c       |   2 +
+ arch/riscv/kvm/vcpu_sbi_v01.c          |   8 +-
+ arch/riscv/kvm/vcpu_timer.c            |   6 +-
+ arch/riscv/kvm/vcpu_vector.c           |   2 +
+ arch/riscv/kvm/vm.c                    | 182 +------
+ arch/riscv/kvm/vmid.c                  |   2 +
+ virt/kvm/dirty_ring.c                  |   1 +
+ virt/kvm/kvm_main.c                    |  19 +-
+ 39 files changed, 1152 insertions(+), 302 deletions(-)
+ create mode 100644 arch/riscv/include/asm/kvm_riscv_ops.h
+ create mode 100644 arch/riscv/kvm/backend.c
+ create mode 100644 arch/riscv/kvm/h_ops.c
+ create mode 100644 arch/riscv/kvm/h_ops.h
 
+diff --git a/arch/riscv/include/asm/kvm_riscv_ops.h b/arch/riscv/include/asm/kvm_riscv_ops.h
+new file mode 100644
+index 0000000000..9fd7229d49
+--- /dev/null
++++ b/arch/riscv/include/asm/kvm_riscv_ops.h
+@@ -0,0 +1,104 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * RISC-V KVM backend operations.
++ */
++#ifndef __ASM_KVM_RISCV_OPS_H
++#define __ASM_KVM_RISCV_OPS_H
++
++#include <linux/kvm_types.h>
++#include <linux/mm_types.h>
++
++struct kvm;
++struct kvm_vcpu;
++struct file;
++struct vm_fault;
++struct kvm_memory_slot;
++struct kvm_gfn_range;
++struct kvm_enable_cap;
++struct kvm_pre_fault_memory;
++enum kvm_mr_change;
++
++struct kvm_riscv_ops {
++	const char *name;
++	int (*check_extension)(struct kvm *kvm, long ext);
++	long (*dev_ioctl)(struct file *filp,
++			unsigned int ioctl, unsigned long arg);
++	int (*enable_virtualization_cpu)(void);
++	void (*disable_virtualization_cpu)(void);
++	int (*init_vm)(struct kvm *kvm, unsigned long type);
++	void (*destroy_vm)(struct kvm *kvm);
++	int (*vm_enable_cap)(struct kvm *kvm, struct kvm_enable_cap *cap);
++	int (*vm_ioctl)(struct file *filp, unsigned int ioctl, unsigned long arg);
++	void (*mmu_enable_log_dirty_pt_masked)(struct kvm *kvm,
++					     struct kvm_memory_slot *slot,
++					     gfn_t gfn_offset,
++					     unsigned long mask);
++	void (*sync_dirty_log)(struct kvm *kvm, struct kvm_memory_slot *memslot);
++	void (*free_memslot)(struct kvm *kvm, struct kvm_memory_slot *free);
++	void (*memslots_updated)(struct kvm *kvm, u64 gen);
++	void (*flush_shadow_all)(struct kvm *kvm);
++	void (*flush_shadow_memslot)(struct kvm *kvm,
++				   struct kvm_memory_slot *slot);
++	void (*commit_memory_region)(struct kvm *kvm,
++				struct kvm_memory_slot *old,
++				const struct kvm_memory_slot *new,
++				enum kvm_mr_change change);
++	int (*prepare_memory_region)(struct kvm *kvm,
++				const struct kvm_memory_slot *old,
++				struct kvm_memory_slot *new,
++				enum kvm_mr_change change);
++	int (*pre_fault_allowed)(struct kvm_vcpu *vcpu);
++	long (*vcpu_pre_fault_memory)(struct kvm_vcpu *vcpu,
++				    struct kvm_pre_fault_memory *range);
++	int (*mmu_ioremap)(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
++			  unsigned long size, bool writable, bool in_atomic);
++	void (*mmu_iounmap)(struct kvm *kvm, gpa_t gpa, unsigned long size);
++	bool (*unmap_gfn_range)(struct kvm *kvm, struct kvm_gfn_range *range);
++	bool (*age_gfn)(struct kvm *kvm, struct kvm_gfn_range *range);
++	bool (*test_age_gfn)(struct kvm *kvm, struct kvm_gfn_range *range);
++	int (*flush_remote_tlbs_range)(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
++	int (*vcpu_precreate)(struct kvm *kvm, unsigned int id);
++	int (*vcpu_create)(struct kvm_vcpu *vcpu);
++	void (*vcpu_postcreate)(struct kvm_vcpu *vcpu);
++	void (*vcpu_destroy)(struct kvm_vcpu *vcpu);
++	int (*vcpu_runnable)(struct kvm_vcpu *vcpu);
++	bool (*vcpu_in_kernel)(struct kvm_vcpu *vcpu);
++#ifdef CONFIG_GUEST_PERF_EVENTS
++	unsigned long (*vcpu_get_ip)(struct kvm_vcpu *vcpu);
++#endif
++	vm_fault_t (*vcpu_fault)(struct kvm_vcpu *vcpu, struct vm_fault *vmf);
++	long (*vcpu_unlocked_ioctl)(struct file *filp, unsigned int ioctl,
++				  unsigned long arg);
++	long (*vcpu_ioctl)(struct file *filp,
++			 unsigned int ioctl, unsigned long arg);
++	int (*vcpu_get_sregs)(struct kvm_vcpu *vcpu,
++				  struct kvm_sregs *sregs);
++	int (*vcpu_set_sregs)(struct kvm_vcpu *vcpu,
++				  struct kvm_sregs *sregs);
++	int (*vcpu_get_fpu)(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu);
++	int (*vcpu_set_fpu)(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu);
++	int (*vcpu_translate)(struct kvm_vcpu *vcpu,
++				  struct kvm_translation *tr);
++	int (*vcpu_get_regs)(struct kvm_vcpu *vcpu, struct kvm_regs *regs);
++	int (*vcpu_set_regs)(struct kvm_vcpu *vcpu, struct kvm_regs *regs);
++	int (*vcpu_get_mpstate)(struct kvm_vcpu *vcpu,
++				    struct kvm_mp_state *mp_state);
++	int (*vcpu_set_mpstate)(struct kvm_vcpu *vcpu,
++				    struct kvm_mp_state *mp_state);
++	int (*vcpu_set_guest_debug)(struct kvm_vcpu *vcpu,
++					struct kvm_guest_debug *dbg);
++	void (*vcpu_load)(struct kvm_vcpu *vcpu, int cpu);
++	void (*vcpu_put)(struct kvm_vcpu *vcpu);
++	int (*vcpu_run)(struct kvm_vcpu *vcpu);
++	int (*vcpu_set_interrupt)(struct kvm_vcpu *vcpu, unsigned int irq);
++	int (*vcpu_unset_interrupt)(struct kvm_vcpu *vcpu, unsigned int irq);
++	bool (*vcpu_has_interrupts)(struct kvm_vcpu *vcpu, u64 mask);
++	int (*cpu_has_pending_timer)(struct kvm_vcpu *vcpu);
++};
++
++int kvm_arch_enable_virtualization_cpu(void);
++void kvm_arch_disable_virtualization_cpu(void);
++int kvm_riscv_backend_register(const struct kvm_riscv_ops *ops);
++void kvm_riscv_backend_unregister(const struct kvm_riscv_ops *ops);
++
++#endif /* __ASM_KVM_RISCV_OPS_H */
+diff --git a/arch/riscv/include/asm/kvm_types.h b/arch/riscv/include/asm/kvm_types.h
+index e15765f98d..bb4591be26 100644
+--- a/arch/riscv/include/asm/kvm_types.h
++++ b/arch/riscv/include/asm/kvm_types.h
+@@ -2,6 +2,21 @@
+ #ifndef _ASM_RISCV_KVM_TYPES_H
+ #define _ASM_RISCV_KVM_TYPES_H
+ 
++#if IS_MODULE(CONFIG_KVM_RISCV_H) && IS_MODULE(CONFIG_KVM_PVM)
++#define KVM_SUB_MODULES kvm-riscv-h,kvm-pvm
++#elif IS_MODULE(CONFIG_KVM_RISCV_H)
++#define KVM_SUB_MODULES kvm-riscv-h
++#elif IS_MODULE(CONFIG_KVM_PVM)
++#define KVM_SUB_MODULES kvm-pvm
++#else
++#undef KVM_SUB_MODULES
++/*
++ * Don't export symbols for KVM without backend modules, as kvm.ko is built
++ * only if at least one backend module is enabled.
++ */
++#define EXPORT_SYMBOL_FOR_KVM(symbol)
++#endif
++
+ #define KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE 32
+ 
+ #endif /* _ASM_RISCV_KVM_TYPES_H */
+diff --git a/arch/riscv/kvm/Kconfig b/arch/riscv/kvm/Kconfig
+index b6b2671d5d..f100d5a764 100644
+--- a/arch/riscv/kvm/Kconfig
++++ b/arch/riscv/kvm/Kconfig
+@@ -25,7 +25,6 @@ config KVM
+ 	select HAVE_KVM_DIRTY_RING_ACQ_REL
+ 	select KVM_COMMON
+ 	select KVM_GENERIC_DIRTYLOG_READ_PROTECT
+-	select KVM_GENERIC_HARDWARE_ENABLING
+ 	select KVM_GENERIC_PRE_FAULT_MEMORY
+ 	select KVM_MMU_LOCKLESS_AGING
+ 	select VIRT_XFER_TO_GUEST_WORK
+@@ -36,4 +35,17 @@ config KVM
+ 
+ 	  If unsure, say N.
+ 
++config KVM_RISCV_H
++	tristate "RISC-V Hypervisor extension KVM backend"
++	depends on KVM
++	default KVM
++	select KVM_GENERIC_HARDWARE_ENABLING
++	help
++	  Hardware virtualization backend for RISC-V processors implementing
++	  the Hypervisor (H) extension. This backend uses G-stage page tables,
++	  virtual interrupts, and hardware guest context switching to execute
++	  guest supervisor mode in HS-mode.
++
++	  If unsure, say Y.
++
+ endif # VIRTUALIZATION
 diff --git a/arch/riscv/kvm/Makefile b/arch/riscv/kvm/Makefile
-index 28d87da85b..2920994634 100644
+index 296c2ba050..16bad4de5f 100644
 --- a/arch/riscv/kvm/Makefile
 +++ b/arch/riscv/kvm/Makefile
-@@ -52,6 +52,7 @@ obj-$(CONFIG_KVM_PVM) += kvm-pvm.o
- kvm-pvm-y += pvm/ops.o
- kvm-pvm-y += pvm/pvm.o
- kvm-pvm-y += pvm/aia_pvm.o
-+kvm-pvm-y += pvm/pvcs.o
- kvm-pvm-y += pvm/host_mmu.o
- kvm-pvm-y += pvm/switcher.o
+@@ -9,36 +9,40 @@ include $(srctree)/virt/kvm/Makefile.kvm
  
-diff --git a/arch/riscv/kvm/pvm/pvcs.c b/arch/riscv/kvm/pvm/pvcs.c
+ obj-$(CONFIG_KVM) += kvm.o
+ 
+-# Ordered alphabetically
+ kvm-y += aia.o
+ kvm-y += aia_aplic.o
+ kvm-y += aia_device.o
+ kvm-y += aia_imsic.o
+-kvm-y += gstage.o
++kvm-y += backend.o
+ kvm-y += isa.o
+-kvm-y += main.o
+-kvm-y += mmu.o
+ kvm-y += nacl.o
+-kvm-y += tlb.o
+-kvm-y += vcpu.o
+-kvm-y += vcpu_config.o
+-kvm-y += vcpu_exit.o
+-kvm-y += vcpu_fp.o
+-kvm-y += vcpu_insn.o
+-kvm-y += vcpu_onereg.o
+-kvm-$(CONFIG_RISCV_PMU_SBI) += vcpu_pmu.o
+-kvm-y += vcpu_sbi.o
+-kvm-y += vcpu_sbi_base.o
+-kvm-y += vcpu_sbi_forward.o
+-kvm-y += vcpu_sbi_fwft.o
+-kvm-y += vcpu_sbi_hsm.o
+-kvm-$(CONFIG_RISCV_PMU_SBI) += vcpu_sbi_pmu.o
+-kvm-y += vcpu_sbi_replace.o
+-kvm-y += vcpu_sbi_sta.o
+-kvm-y += vcpu_sbi_system.o
+-kvm-$(CONFIG_RISCV_SBI_V01) += vcpu_sbi_v01.o
+-kvm-y += vcpu_switch.o
+-kvm-y += vcpu_timer.o
+-kvm-y += vcpu_vector.o
+-kvm-y += vm.o
+-kvm-y += vmid.o
++
++obj-$(CONFIG_KVM_RISCV_H) += kvm-riscv-h.o
++
++kvm-riscv-h-y += gstage.o
++kvm-riscv-h-y += h_ops.o
++kvm-riscv-h-y += main.o
++kvm-riscv-h-y += mmu.o
++kvm-riscv-h-y += tlb.o
++kvm-riscv-h-y += vcpu.o
++kvm-riscv-h-y += vcpu_config.o
++kvm-riscv-h-y += vcpu_exit.o
++kvm-riscv-h-y += vcpu_fp.o
++kvm-riscv-h-y += vcpu_insn.o
++kvm-riscv-h-y += vcpu_onereg.o
++kvm-riscv-h-$(CONFIG_RISCV_PMU_SBI) += vcpu_pmu.o
++kvm-riscv-h-y += vcpu_sbi.o
++kvm-riscv-h-y += vcpu_sbi_base.o
++kvm-riscv-h-y += vcpu_sbi_forward.o
++kvm-riscv-h-y += vcpu_sbi_fwft.o
++kvm-riscv-h-y += vcpu_sbi_hsm.o
++kvm-riscv-h-$(CONFIG_RISCV_PMU_SBI) += vcpu_sbi_pmu.o
++kvm-riscv-h-y += vcpu_sbi_replace.o
++kvm-riscv-h-y += vcpu_sbi_sta.o
++kvm-riscv-h-y += vcpu_sbi_system.o
++kvm-riscv-h-$(CONFIG_RISCV_SBI_V01) += vcpu_sbi_v01.o
++kvm-riscv-h-y += vcpu_switch.o
++kvm-riscv-h-y += vcpu_timer.o
++kvm-riscv-h-y += vcpu_vector.o
++kvm-riscv-h-y += vm.o
++kvm-riscv-h-y += vmid.o
+diff --git a/arch/riscv/kvm/aia.c b/arch/riscv/kvm/aia.c
+index b3b466e4db..82d4c66635 100644
+--- a/arch/riscv/kvm/aia.c
++++ b/arch/riscv/kvm/aia.c
+@@ -31,8 +31,10 @@ static DEFINE_PER_CPU(struct aia_hgei_control, aia_hgei);
+ static int hgei_parent_irq;
+ 
+ atomic_t kvm_riscv_aia_nr_hgei;
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_nr_hgei);
+ unsigned int kvm_riscv_aia_max_ids;
+ DEFINE_STATIC_KEY_FALSE(kvm_riscv_aia_available);
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_available);
+ 
+ static inline unsigned long aia_hvictl_value(bool ext_irq_pending)
+ {
+@@ -78,6 +80,8 @@ void kvm_riscv_vcpu_aia_sync_interrupts(struct kvm_vcpu *vcpu)
+ 	if (kvm_riscv_aia_available())
+ 		csr->vsieh = ncsr_read(CSR_VSIEH);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_flush_interrupts);
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_sync_interrupts);
+ #endif
+ 
+ bool kvm_riscv_vcpu_aia_has_interrupts(struct kvm_vcpu *vcpu, u64 mask)
+@@ -111,6 +115,7 @@ bool kvm_riscv_vcpu_aia_has_interrupts(struct kvm_vcpu *vcpu, u64 mask)
+ 
+ 	return kvm_riscv_vcpu_aia_imsic_has_interrupt(vcpu);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_has_interrupts);
+ 
+ void kvm_riscv_vcpu_aia_update_hvip(struct kvm_vcpu *vcpu)
+ {
+@@ -124,6 +129,7 @@ void kvm_riscv_vcpu_aia_update_hvip(struct kvm_vcpu *vcpu)
+ #endif
+ 	ncsr_write(CSR_HVICTL, aia_hvictl_value(!!(csr->hvip & BIT(IRQ_VS_EXT))));
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_update_hvip);
+ 
+ void kvm_riscv_vcpu_aia_load(struct kvm_vcpu *vcpu, int cpu)
+ {
+@@ -159,6 +165,7 @@ void kvm_riscv_vcpu_aia_load(struct kvm_vcpu *vcpu, int cpu)
+ 	if (kvm_riscv_aia_initialized(vcpu->kvm))
+ 		kvm_riscv_vcpu_aia_imsic_load(vcpu, cpu);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_load);
+ 
+ void kvm_riscv_vcpu_aia_put(struct kvm_vcpu *vcpu)
+ {
+@@ -194,6 +201,7 @@ void kvm_riscv_vcpu_aia_put(struct kvm_vcpu *vcpu)
+ #endif
+ 	}
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_put);
+ 
+ int kvm_riscv_vcpu_aia_get_csr(struct kvm_vcpu *vcpu,
+ 			       unsigned long reg_num,
+@@ -215,6 +223,7 @@ int kvm_riscv_vcpu_aia_get_csr(struct kvm_vcpu *vcpu,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_get_csr);
+ 
+ int kvm_riscv_vcpu_aia_set_csr(struct kvm_vcpu *vcpu,
+ 			       unsigned long reg_num,
+@@ -248,6 +257,7 @@ int kvm_riscv_vcpu_aia_set_csr(struct kvm_vcpu *vcpu,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_set_csr);
+ 
+ int kvm_riscv_vcpu_aia_rmw_topei(struct kvm_vcpu *vcpu,
+ 				 unsigned int csr_num,
+@@ -266,6 +276,7 @@ int kvm_riscv_vcpu_aia_rmw_topei(struct kvm_vcpu *vcpu,
+ 	return kvm_riscv_vcpu_aia_imsic_rmw(vcpu, KVM_RISCV_AIA_IMSIC_TOPEI,
+ 					    val, new_val, wr_mask);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_rmw_topei);
+ 
+ /*
+  * External IRQ priority always read-only zero. This means default
+@@ -431,6 +442,7 @@ int kvm_riscv_vcpu_aia_rmw_ireg(struct kvm_vcpu *vcpu, unsigned int csr_num,
+ 	/* We can't handle it here so redirect to user space */
+ 	return KVM_INSN_EXIT_TO_USER_SPACE;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_rmw_ireg);
+ 
+ int kvm_riscv_aia_alloc_hgei(int cpu, struct kvm_vcpu *owner,
+ 			     void __iomem **hgei_va, phys_addr_t *hgei_pa)
+@@ -578,6 +590,7 @@ void kvm_riscv_aia_pm_exit(void)
+ 	if (__riscv_isa_extension_available(NULL, RISCV_ISA_EXT_SSCOFPMF))
+ 		csr_set(CSR_HVIEN, BIT(IRQ_PMU_OVF));
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_pm_exit);
+ 
+ void kvm_riscv_aia_pm_enter(void)
+ {
+@@ -594,6 +607,7 @@ void kvm_riscv_aia_pm_enter(void)
+ 	hgctrl = this_cpu_ptr(&aia_hgei);
+ 	hgctrl->saved_hgeie = csr_read(CSR_HGEIE);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_pm_enter);
+ 
+ void kvm_riscv_aia_enable(void)
+ {
+@@ -658,6 +672,7 @@ void kvm_riscv_aia_enable(void)
+ 	if (__riscv_isa_extension_available(NULL, RISCV_ISA_EXT_SSCOFPMF))
+ 		csr_set(CSR_HVIEN, BIT(IRQ_PMU_OVF));
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_enable);
+ 
+ void kvm_riscv_aia_disable(void)
+ {
+@@ -710,6 +725,7 @@ void kvm_riscv_aia_disable(void)
+ 
+ 	put_cpu_ptr(&aia_hgei);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_disable);
+ 
+ int kvm_riscv_aia_init(void)
+ {
+@@ -749,6 +765,7 @@ int kvm_riscv_aia_init(void)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_init);
+ 
+ void kvm_riscv_aia_exit(void)
+ {
+@@ -760,4 +777,8 @@ void kvm_riscv_aia_exit(void)
+ 
+ 	/* Cleanup the HGEI state */
+ 	aia_hgei_exit();
++	static_branch_disable(&kvm_riscv_aia_available);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_exit);
++
++
+diff --git a/arch/riscv/kvm/aia_device.c b/arch/riscv/kvm/aia_device.c
+index 2eaf3db3ee..5e88fb9ae5 100644
+--- a/arch/riscv/kvm/aia_device.c
++++ b/arch/riscv/kvm/aia_device.c
+@@ -559,6 +559,7 @@ int kvm_riscv_vcpu_aia_update(struct kvm_vcpu *vcpu)
+ 	/* Update the IMSIC HW state before entering guest mode */
+ 	return kvm_riscv_vcpu_aia_imsic_update(vcpu);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_update);
+ 
+ void kvm_riscv_vcpu_aia_reset(struct kvm_vcpu *vcpu)
+ {
+@@ -575,6 +576,7 @@ void kvm_riscv_vcpu_aia_reset(struct kvm_vcpu *vcpu)
+ 	/* Reset the IMSIC context */
+ 	kvm_riscv_vcpu_aia_imsic_reset(vcpu);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_reset);
+ 
+ void kvm_riscv_vcpu_aia_init(struct kvm_vcpu *vcpu)
+ {
+@@ -594,6 +596,7 @@ void kvm_riscv_vcpu_aia_init(struct kvm_vcpu *vcpu)
+ 	vaia->imsic_addr = KVM_RISCV_AIA_UNDEF_ADDR;
+ 	vaia->hart_index = vcpu->vcpu_idx;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_init);
+ 
+ void kvm_riscv_vcpu_aia_deinit(struct kvm_vcpu *vcpu)
+ {
+@@ -604,6 +607,7 @@ void kvm_riscv_vcpu_aia_deinit(struct kvm_vcpu *vcpu)
+ 	/* Cleanup IMSIC context */
+ 	kvm_riscv_vcpu_aia_imsic_cleanup(vcpu);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_deinit);
+ 
+ int kvm_riscv_aia_inject_msi_by_id(struct kvm *kvm, u32 hart_index,
+ 				   u32 guest_index, u32 iid)
+@@ -654,6 +658,7 @@ int kvm_riscv_aia_inject_msi(struct kvm *kvm, struct kvm_msi *msi)
+ 	toff = target & (IMSIC_MMIO_PAGE_SZ - 1);
+ 	return kvm_riscv_vcpu_aia_imsic_inject(vcpu, g, toff, iid);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_inject_msi);
+ 
+ int kvm_riscv_aia_inject_irq(struct kvm *kvm, unsigned int irq, bool level)
+ {
+@@ -664,6 +669,7 @@ int kvm_riscv_aia_inject_irq(struct kvm *kvm, unsigned int irq, bool level)
+ 	/* Inject interrupt level change in APLIC */
+ 	return kvm_riscv_aia_aplic_inject(kvm, irq, level);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_inject_irq);
+ 
+ void kvm_riscv_aia_init_vm(struct kvm *kvm)
+ {
+@@ -690,6 +696,7 @@ void kvm_riscv_aia_init_vm(struct kvm *kvm)
+ 	aia->nr_guest_bits = 0;
+ 	aia->aplic_addr = KVM_RISCV_AIA_UNDEF_ADDR;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_init_vm);
+ 
+ void kvm_riscv_aia_destroy_vm(struct kvm *kvm)
+ {
+@@ -705,3 +712,4 @@ void kvm_riscv_aia_destroy_vm(struct kvm *kvm)
+ 	/* Cleanup APLIC context */
+ 	kvm_riscv_aia_aplic_cleanup(kvm);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_aia_destroy_vm);
+diff --git a/arch/riscv/kvm/aia_imsic.c b/arch/riscv/kvm/aia_imsic.c
+index c5966019cd..bfb264a43b 100644
+--- a/arch/riscv/kvm/aia_imsic.c
++++ b/arch/riscv/kvm/aia_imsic.c
+@@ -860,6 +860,7 @@ int kvm_riscv_vcpu_aia_imsic_rmw(struct kvm_vcpu *vcpu, unsigned long isel,
+ 
+ 	return rc;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_imsic_rmw);
+ 
+ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, unsigned long type,
+ 				bool write, unsigned long *val)
+@@ -993,6 +994,7 @@ int kvm_riscv_vcpu_aia_imsic_inject(struct kvm_vcpu *vcpu,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_vcpu_aia_imsic_inject);
+ 
+ static int imsic_mmio_read(struct kvm_vcpu *vcpu, struct kvm_io_device *dev,
+ 			   gpa_t addr, int len, void *val)
+diff --git a/arch/riscv/kvm/backend.c b/arch/riscv/kvm/backend.c
 new file mode 100644
-index 0000000000..a1edfc7b22
+index 0000000000..deaf08eff9
 --- /dev/null
-+++ b/arch/riscv/kvm/pvm/pvcs.c
-@@ -0,0 +1,603 @@
++++ b/arch/riscv/kvm/backend.c
+@@ -0,0 +1,628 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * KVM: RISC-V/PVM: PVCS (PVM VCPU Struct) fast event path & hypercalls.
-+ *  - Guest supervisor manipulates PVCS.event_flags IF/IP directly (zero traps).
-+ *  - User-origin events save user return state in PVCS, push a standard Linux
-+ *    pt_regs frame onto the guest kernel stack (pvcs->kernel_sp), and vector
-+ *    to event_entry (or syscall_entry for ecall).
-+ *  - Supervisor-origin events push pt_regs onto the interrupted supervisor
-+ *    stack and vector to event_entry + 512, leaving PVCS user-return state
-+ *    untouched (nestable, IF restored from pt_regs->status.SPIE on SRET).
-+ *  - satp / sfence.vma / IRQ window / eretu / sret use PVM_HC_*.
++ * Generic RISC-V KVM architecture entry points.
++ * Dispatches hardware-dependent operations to the active virtualization
++ * backend (kvm-riscv-h.ko). Backend-independent facilities
++ * (stats, IRQ routing into the shared in-kernel AIA, common capabilities)
++ * live here once for all backends.
 + */
 +#include <linux/kvm_host.h>
-+#include <asm/ptrace.h>
-+#include <asm/pvm_para.h>
++#include <linux/kvm_types.h>
++#include <linux/mm.h>
++#include <linux/mutex.h>
++#include <linux/module.h>
++#include <asm/kvm_mmu.h>
++#include <asm/kvm_riscv_ops.h>
 +
-+#define PVM_PT_FRAME_SIZE ALIGN(sizeof(struct pt_regs), 16)
-+#include "pvm.h"
++void kvm_arch_disable_virtualization_cpu(void);
 +
++static const struct kvm_riscv_ops *riscv_kvm_ops;
++static DEFINE_MUTEX(riscv_kvm_backend_lock);
 +
-+
-+static bool pvm_pvcs_kernel_va_ok(unsigned long va)
++int kvm_riscv_backend_register(const struct kvm_riscv_ops *ops)
 +{
-+	unsigned long slot = (va >> 30) & 0x1ff;
++	int rc = 0;
 +
-+	if ((va >> 39) != 0x1ffffffUL)
-+		return false;
-+	return slot >= PVM_GUEST_SUP_SLOT_START && slot < PVM_GUEST_SUP_SLOT_END;
++	mutex_lock(&riscv_kvm_backend_lock);
++	if (riscv_kvm_ops) {
++		pr_err("kvm: RISC-V backend '%s' already registered\n",
++		       riscv_kvm_ops->name);
++		rc = -EBUSY;
++	} else {
++		/* Publish before kvm_init() exposes /dev/kvm to userspace. */
++		WRITE_ONCE(riscv_kvm_ops, ops);
++	}
++	mutex_unlock(&riscv_kvm_backend_lock);
++	return rc;
++}
++EXPORT_SYMBOL_GPL(kvm_riscv_backend_register);
++
++void kvm_riscv_backend_unregister(const struct kvm_riscv_ops *ops)
++{
++	mutex_lock(&riscv_kvm_backend_lock);
++	if (riscv_kvm_ops == ops)
++		WRITE_ONCE(riscv_kvm_ops, NULL);
++	mutex_unlock(&riscv_kvm_backend_lock);
++}
++EXPORT_SYMBOL_GPL(kvm_riscv_backend_unregister);
++
++#define KVM_RISCV_OPS() (READ_ONCE(riscv_kvm_ops))
++
++/* ---- Stats (shared layout in struct kvm_vcpu_arch / kvm_arch) ---- */
++const struct kvm_stats_desc kvm_vcpu_stats_desc[] = {
++	KVM_GENERIC_VCPU_STATS(),
++	STATS_DESC_COUNTER(VCPU, ecall_exit_stat),
++	STATS_DESC_COUNTER(VCPU, wfi_exit_stat),
++	STATS_DESC_COUNTER(VCPU, wrs_exit_stat),
++	STATS_DESC_COUNTER(VCPU, mmio_exit_user),
++	STATS_DESC_COUNTER(VCPU, mmio_exit_kernel),
++	STATS_DESC_COUNTER(VCPU, csr_exit_user),
++	STATS_DESC_COUNTER(VCPU, csr_exit_kernel),
++	STATS_DESC_COUNTER(VCPU, signal_exits),
++	STATS_DESC_COUNTER(VCPU, exits),
++	STATS_DESC_COUNTER(VCPU, instr_illegal_exits),
++	STATS_DESC_COUNTER(VCPU, load_misaligned_exits),
++	STATS_DESC_COUNTER(VCPU, store_misaligned_exits),
++	STATS_DESC_COUNTER(VCPU, load_access_exits),
++	STATS_DESC_COUNTER(VCPU, store_access_exits),
++};
++
++const struct kvm_stats_header kvm_vcpu_stats_header = {
++	.name_size = KVM_STATS_NAME_SIZE,
++	.num_desc = ARRAY_SIZE(kvm_vcpu_stats_desc),
++	.id_offset = sizeof(struct kvm_stats_header),
++	.desc_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE,
++	.data_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE +
++		       sizeof(kvm_vcpu_stats_desc),
++};
++
++const struct kvm_stats_desc kvm_vm_stats_desc[] = {
++	KVM_GENERIC_VM_STATS(),
++};
++static_assert(ARRAY_SIZE(kvm_vm_stats_desc) ==
++		sizeof(struct kvm_vm_stat) / sizeof(u64));
++
++const struct kvm_stats_header kvm_vm_stats_header = {
++	.name_size = KVM_STATS_NAME_SIZE,
++	.num_desc = ARRAY_SIZE(kvm_vm_stats_desc),
++	.id_offset =  sizeof(struct kvm_stats_header),
++	.desc_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE,
++	.data_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE +
++		       sizeof(kvm_vm_stats_desc),
++};
++
++/* ---- Capabilities & VM/device ioctls ---- */
++int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	switch (ext) {
++	case KVM_CAP_IRQCHIP:
++		return kvm_riscv_aia_available() ? 1 : 0;
++	case KVM_CAP_IOEVENTFD:
++	case KVM_CAP_USER_MEMORY:
++	case KVM_CAP_DESTROY_MEMORY_REGION_WORKS:
++	case KVM_CAP_ONE_REG:
++	case KVM_CAP_READONLY_MEM:
++	case KVM_CAP_MP_STATE:
++	case KVM_CAP_IMMEDIATE_EXIT:
++		return 1;
++	case KVM_CAP_NR_VCPUS:
++		return min_t(unsigned int, num_online_cpus(), KVM_MAX_VCPUS);
++	case KVM_CAP_MAX_VCPUS:
++		return KVM_MAX_VCPUS;
++	case KVM_CAP_NR_MEMSLOTS:
++		return KVM_USER_MEM_SLOTS;
++	default:
++		return (ops && ops->check_extension) ?
++			ops->check_extension(kvm, ext) : 0;
++	}
 +}
 +
-+/* PVCS backing page is pinned at PVM_HC_SET_PVCS until vCPU teardown */
-+static struct pvm_riscv_vcpu_struct *pvm_pvcs_ptr(struct vcpu_pvm *v)
++long kvm_arch_dev_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
 +{
-+	struct page *pg = READ_ONCE(v->pvcs_page);
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
 +
-+	if (!pg)
-+		return NULL;
-+	return (struct pvm_riscv_vcpu_struct *)page_address(pg);
++	return (ops && ops->dev_ioctl) ? ops->dev_ioctl(filp, ioctl, arg) : -EINVAL;
 +}
 +
-+void pvm_pvcs_sync_if(struct vcpu_pvm *v)
++int kvm_arch_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
 +{
-+	struct pvm_riscv_vcpu_struct *p = pvm_pvcs_ptr(v);
-+	unsigned long flags;
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
 +
-+	if (!p)
-+		return;
-+	flags = READ_ONCE(p->event_flags);
-+	if (flags & PVM_EVENT_FLAGS_IF)
-+		v->v_sstatus |= SR_SIE;
-+	else
-+		v->v_sstatus &= ~SR_SIE;
++	return (ops && ops->vm_ioctl) ? ops->vm_ioctl(filp, ioctl, arg) : -EINVAL;
 +}
 +
-+void pvm_pvcs_update_ip(struct vcpu_pvm *v, bool pending_enabled)
++int kvm_arch_enable_virtualization_cpu(void)
 +{
-+	struct pvm_riscv_vcpu_struct *p;
-+	unsigned long sl_flags;
-+	bool was_pending;
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
 +
-+	/* Never called with sip_lock held (pvcs_page is swapped under sip_lock). */
-+	raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
-+	p = pvm_pvcs_ptr(v);
-+	if (!p) {
-+		raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-+		return;
-+	}
-+	was_pending = !!(READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IP);
-+	if (pending_enabled)
-+		set_bit(PVM_EVENT_FLAGS_IP_BIT, (unsigned long *)&p->event_flags);
-+	else
-+		clear_bit(PVM_EVENT_FLAGS_IP_BIT, (unsigned long *)&p->event_flags);
-+	raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-+	if (was_pending != pending_enabled)
-+		pvm_pvcs_mark_dirty(v);
++	return (ops && ops->enable_virtualization_cpu) ?
++		ops->enable_virtualization_cpu() : 0;
 +}
 +
-+/* Validate and pin all pages spanned by a pt_regs frame BEFORE copying any bytes */
-+static int pvm_pvcs_copy_frame(struct vcpu_pvm *v, unsigned long va, void *buf,
-+			       size_t len, bool to_guest)
++void kvm_arch_disable_virtualization_cpu(void)
 +{
-+	struct page *pages[2] = { NULL, NULL };
-+	unsigned long hva[2], pte_arr[2], mmu_seq_arr[2];
-+	gfn_t gfn_arr[2];
-+	size_t chunk[2], off = 0;
-+	int np = 0, i, rc = 0;
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
 +
-+	while (off < len && np < 2) {
-+		unsigned long cur = va + off, pte = 0, gpa, uhva;
-+		int level = 0;
++	if (ops && ops->disable_virtualization_cpu)
++		ops->disable_virtualization_cpu();
++}
 +
-+		if (!pvm_pvcs_kernel_va_ok(cur)) {
-+			rc = -EFAULT;
-+			goto out;
-+		}
-+		gpa = pvm_guest_walk(v, cur, &pte, &level);
-+		if (gpa == PVM_INVALID_GPA) {
-+			if (v->need_gup) {
-+				rc = -EAGAIN;
-+				goto out;
-+			}
-+			rc = -EFAULT;
-+			goto out;
-+		}
-+		if (to_guest ? !(pte & PVM_PTE_W) : !(pte & PVM_PTE_R)) {
-+			rc = -EFAULT;
-+			goto out;
-+		}
-+		uhva = gfn_to_hva(v->vcpu.kvm, gpa >> PAGE_SHIFT);
-+		if (kvm_is_error_hva(uhva) ||
-+		    (to_guest && pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT))) {
-+			rc = -EFAULT;
-+			goto out;
-+		}
-+		mmu_seq_arr[np] = READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
-+		if (get_user_pages_fast_only(uhva, 1, to_guest ? FOLL_WRITE : 0, &pages[np]) != 1) {
-+			v->fault_gfn = gpa >> PAGE_SHIFT;
-+			v->need_gup = true;
-+			rc = -EAGAIN;
-+			goto out;
-+		}
-+		hva[np] = (unsigned long)page_address(pages[np]) + (gpa & (PAGE_SIZE - 1));
-+		pte_arr[np] = pte;
-+		gfn_arr[np] = gpa >> PAGE_SHIFT;
-+		chunk[np] = min_t(size_t, len - off, PAGE_SIZE - (cur & (PAGE_SIZE - 1)));
-+		off += chunk[np];
-+		np++;
-+	}
-+	if (off < len) {
-+		rc = -EFAULT;
-+		goto out;
-+	}
++int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
 +
-+	/* Ensure supervisor stack pages are mapped in sup_root before copying. */
-+	if (to_guest) {
-+		off = 0;
-+		for (i = 0; i < np; i++) {
-+			if (!(pte_arr[i] & PVM_PTE_U)) {
-+				unsigned long fl = (pte_arr[i] & 0x3ff) | PVM_PTE_U;
++	return (ops && ops->init_vm) ? ops->init_vm(kvm, type) : -ENODEV;
++}
 +
-+				if (pvm_pt_wp_check(v->vcpu.kvm, gfn_arr[i]) ||
-+				    pvm_gfn_needs_dirty_wp(v, gfn_arr[i]))
-+					fl &= ~PVM_PTE_W;
-+				rc = pvm_map_leaf_seq(v, v->sup_root_pa, va + off,
-+						      page_to_phys(pages[i]), fl, 0,
-+						      mmu_seq_arr[i], gfn_arr[i]);
-+				if (rc) {
-+					rc = -EAGAIN;
-+					goto out;
-+				}
-+			}
-+			off += chunk[i];
-+		}
++void kvm_arch_destroy_vm(struct kvm *kvm)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->destroy_vm)
++		ops->destroy_vm(kvm);
++}
++
++/* ---- vCPU lifecycle & scheduling ---- */
++int kvm_arch_vcpu_precreate(struct kvm *kvm, unsigned int id)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_precreate) ? ops->vcpu_precreate(kvm, id) : -ENODEV;
++}
++
++int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_create) ? ops->vcpu_create(vcpu) : -ENODEV;
++}
++
++void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->vcpu_postcreate)
++		ops->vcpu_postcreate(vcpu);
++}
++
++void kvm_arch_vcpu_destroy(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->vcpu_destroy)
++		ops->vcpu_destroy(vcpu);
++}
++
++void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->vcpu_load)
++		ops->vcpu_load(vcpu, cpu);
++}
++
++void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->vcpu_put)
++		ops->vcpu_put(vcpu);
++}
++
++int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_runnable) ? ops->vcpu_runnable(vcpu) : 0;
++}
++
++bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_in_kernel) ? ops->vcpu_in_kernel(vcpu) : false;
++}
++
++int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_run) ? ops->vcpu_run(vcpu) : -ENODEV;
++}
++
++long kvm_arch_vcpu_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_ioctl) ?
++		ops->vcpu_ioctl(filp, ioctl, arg) : -ENOIOCTLCMD;
++}
++
++vm_fault_t kvm_arch_vcpu_fault(struct kvm_vcpu *vcpu, struct vm_fault *vmf)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_fault) ? ops->vcpu_fault(vcpu, vmf) : VM_FAULT_SIGBUS;
++}
++
++int kvm_arch_vcpu_ioctl_get_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_get_regs) ? ops->vcpu_get_regs(vcpu, regs) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_set_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_set_regs) ? ops->vcpu_set_regs(vcpu, regs) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_get_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_get_sregs) ? ops->vcpu_get_sregs(vcpu, sregs) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_set_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_set_sregs) ? ops->vcpu_set_sregs(vcpu, sregs) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_get_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_get_fpu) ? ops->vcpu_get_fpu(vcpu, fpu) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_set_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_set_fpu) ? ops->vcpu_set_fpu(vcpu, fpu) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_get_mpstate(struct kvm_vcpu *vcpu, struct kvm_mp_state *mp_state)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_get_mpstate) ?
++		ops->vcpu_get_mpstate(vcpu, mp_state) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu, struct kvm_mp_state *mp_state)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_set_mpstate) ?
++		ops->vcpu_set_mpstate(vcpu, mp_state) : -EINVAL;
++}
++
++int kvm_arch_vcpu_ioctl_set_guest_debug(struct kvm_vcpu *vcpu, struct kvm_guest_debug *dbg)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_set_guest_debug) ?
++		ops->vcpu_set_guest_debug(vcpu, dbg) : -EOPNOTSUPP;
++}
++
++int kvm_arch_vcpu_ioctl_translate(struct kvm_vcpu *vcpu, struct kvm_translation *tr)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_translate) ? ops->vcpu_translate(vcpu, tr) : -EOPNOTSUPP;
++}
++
++/* ---- Interrupt pending helpers (used by in-kernel AIA / irqfd) ---- */
++int kvm_riscv_vcpu_set_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_set_interrupt) ?
++		ops->vcpu_set_interrupt(vcpu, irq) : -ENODEV;
++}
++
++int kvm_riscv_vcpu_unset_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_unset_interrupt) ?
++		ops->vcpu_unset_interrupt(vcpu, irq) : -ENODEV;
++}
++
++bool kvm_riscv_vcpu_has_interrupts(struct kvm_vcpu *vcpu, u64 mask)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_has_interrupts) ?
++		ops->vcpu_has_interrupts(vcpu, mask) : false;
++}
++
++int kvm_cpu_has_pending_timer(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->cpu_has_pending_timer) ?
++		ops->cpu_has_pending_timer(vcpu) : 0;
++}
++
++/* ---- Memory slots & MMU notifier hooks ---- */
++int kvm_arch_prepare_memory_region(struct kvm *kvm, const struct kvm_memory_slot *old,
++				   struct kvm_memory_slot *new, enum kvm_mr_change change)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->prepare_memory_region) ?
++		ops->prepare_memory_region(kvm, old, new, change) : 0;
++}
++
++void kvm_arch_commit_memory_region(struct kvm *kvm, struct kvm_memory_slot *old,
++				   const struct kvm_memory_slot *new_slot,
++				   enum kvm_mr_change change)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->commit_memory_region)
++		ops->commit_memory_region(kvm, old, new_slot, change);
++}
++
++void kvm_arch_free_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->free_memslot)
++		ops->free_memslot(kvm, slot);
++}
++
++void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->memslots_updated)
++		ops->memslots_updated(kvm, gen);
++}
++
++void kvm_arch_flush_shadow_all(struct kvm *kvm)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->flush_shadow_all)
++		ops->flush_shadow_all(kvm);
++}
++
++void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->flush_shadow_memslot)
++		ops->flush_shadow_memslot(kvm, slot);
++}
++
++void kvm_arch_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->sync_dirty_log)
++		ops->sync_dirty_log(kvm, memslot);
++}
++
++void kvm_arch_mmu_enable_log_dirty_pt_masked(struct kvm *kvm, struct kvm_memory_slot *slot,
++					     gfn_t gfn_offset, unsigned long mask)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->mmu_enable_log_dirty_pt_masked)
++		ops->mmu_enable_log_dirty_pt_masked(kvm, slot, gfn_offset, mask);
++}
++
++bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->unmap_gfn_range) ? ops->unmap_gfn_range(kvm, range) : false;
++}
++
++bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->age_gfn) ? ops->age_gfn(kvm, range) : false;
++}
++
++bool kvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->test_age_gfn) ? ops->test_age_gfn(kvm, range) : false;
++}
++
++int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vm_enable_cap) ? ops->vm_enable_cap(kvm, cap) : -EINVAL;
++}
++
++#ifdef CONFIG_GUEST_PERF_EVENTS
++unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_get_ip) ? ops->vcpu_get_ip(vcpu) : 0;
++}
++#endif
++
++long kvm_arch_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_unlocked_ioctl) ?
++		ops->vcpu_unlocked_ioctl(filp, ioctl, arg) : -ENOIOCTLCMD;
++}
++
++int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->pre_fault_allowed) ? ops->pre_fault_allowed(vcpu) : 0;
++}
++
++long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
++				    struct kvm_pre_fault_memory *range)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->vcpu_pre_fault_memory) ?
++		ops->vcpu_pre_fault_memory(vcpu, range) : -EOPNOTSUPP;
++}
++
++int kvm_arch_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->flush_remote_tlbs_range) ?
++		ops->flush_remote_tlbs_range(kvm, gfn, nr_pages) : -EOPNOTSUPP;
++}
++
++int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
++			  unsigned long size, bool writable, bool in_atomic)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	return (ops && ops->mmu_ioremap) ?
++		ops->mmu_ioremap(kvm, gpa, hpa, size, writable, in_atomic) : -EOPNOTSUPP;
++}
++
++void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
++{
++	const struct kvm_riscv_ops *ops = KVM_RISCV_OPS();
++
++	if (ops && ops->mmu_iounmap)
++		ops->mmu_iounmap(kvm, gpa, size);
++}
++
++/* ---- Shared in-kernel irqchip (AIA) routing ---- */
++int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irql,
++			  bool line_status)
++{
++	if (!irqchip_in_kernel(kvm))
++		return -ENXIO;
++
++	return kvm_riscv_aia_inject_irq(kvm, irql->irq, irql->level);
++}
++
++int kvm_set_msi(struct kvm_kernel_irq_routing_entry *e,
++		struct kvm *kvm, int irq_source_id,
++		int level, bool line_status)
++{
++	struct kvm_msi msi;
++
++	if (!level)
++		return -1;
++
++	msi.address_lo = e->msi.address_lo;
++	msi.address_hi = e->msi.address_hi;
++	msi.data = e->msi.data;
++	msi.flags = e->msi.flags;
++	msi.devid = e->msi.devid;
++
++	return kvm_riscv_aia_inject_msi(kvm, &msi);
++}
++
++static int kvm_riscv_set_irq(struct kvm_kernel_irq_routing_entry *e,
++			     struct kvm *kvm, int irq_source_id,
++			     int level, bool line_status)
++{
++	return kvm_riscv_aia_inject_irq(kvm, e->irqchip.pin, level);
++}
++
++int kvm_riscv_setup_default_irq_routing(struct kvm *kvm, u32 lines)
++{
++	struct kvm_irq_routing_entry *ents;
++	int i, rc;
++
++	ents = kzalloc_objs(*ents, lines);
++	if (!ents)
++		return -ENOMEM;
++
++	for (i = 0; i < lines; i++) {
++		ents[i].gsi = i;
++		ents[i].type = KVM_IRQ_ROUTING_IRQCHIP;
++		ents[i].u.irqchip.irqchip = 0;
++		ents[i].u.irqchip.pin = i;
 +	}
-+	off = 0;
-+	for (i = 0; i < np; i++) {
-+		if (to_guest) {
-+			if (mmu_invalidate_retry_gfn_unsafe(v->vcpu.kvm,
-+							    mmu_seq_arr[i], gfn_arr[i])) {
-+				rc = -EAGAIN;
-+				goto out;
-+			}
-+			memcpy((void *)hva[i], (char *)buf + off, chunk[i]);
-+			mark_page_dirty(v->vcpu.kvm, gfn_arr[i]);
-+		} else {
-+			memcpy((char *)buf + off, (void *)hva[i], chunk[i]);
-+		}
-+		off += chunk[i];
-+	}
-+out:
-+	for (i = 0; i < np; i++) {
-+		if (to_guest && pages[i])
-+			set_page_dirty(pages[i]);
-+		if (pages[i])
-+			put_page(pages[i]);
-+	}
-+	if (rc == -EAGAIN) {
-+		v->fault_pte = 0;
-+		v->exit_to_host = true;
-+		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+	}
++	rc = kvm_set_irq_routing(kvm, ents, lines, 0);
++	kfree(ents);
++
 +	return rc;
 +}
 +
-+static void pvm_tf_to_pt_regs(struct pvm_trap_frame *tf, struct pt_regs *r,
-+			      unsigned long status, unsigned long cause,
-+			      unsigned long tval)
++bool kvm_arch_can_set_irq_routing(struct kvm *kvm)
 +{
-+	r->epc = tf->sepc; r->ra = tf->ra; r->sp = tf->sp; r->gp = tf->gp; r->tp = tf->tp;
-+	r->t0 = tf->t0; r->t1 = tf->t1; r->t2 = tf->t2;
-+	r->s0 = tf->s0; r->s1 = tf->s1;
-+	r->a0 = tf->a0; r->a1 = tf->a1; r->a2 = tf->a2; r->a3 = tf->a3;
-+	r->a4 = tf->a4; r->a5 = tf->a5; r->a6 = tf->a6; r->a7 = tf->a7;
-+	r->s2 = tf->s2; r->s3 = tf->s3; r->s4 = tf->s4; r->s5 = tf->s5;
-+	r->s6 = tf->s6; r->s7 = tf->s7; r->s8 = tf->s8; r->s9 = tf->s9;
-+	r->s10 = tf->s10; r->s11 = tf->s11;
-+	r->t3 = tf->t3; r->t4 = tf->t4; r->t5 = tf->t5; r->t6 = tf->t6;
-+	r->status = status; r->badaddr = tval; r->cause = cause; r->orig_a0 = tf->a0;
++	return irqchip_in_kernel(kvm);
 +}
 +
-+static void pvm_pt_regs_to_tf(struct pt_regs *r, struct pvm_trap_frame *tf)
++int kvm_set_routing_entry(struct kvm *kvm,
++			  struct kvm_kernel_irq_routing_entry *e,
++			  const struct kvm_irq_routing_entry *ue)
 +{
-+	tf->sepc = r->epc; tf->ra = r->ra; tf->gp = r->gp; tf->tp = r->tp;
-+	tf->t0 = r->t0; tf->t1 = r->t1; tf->t2 = r->t2;
-+	tf->s0 = r->s0; tf->s1 = r->s1;
-+	tf->a0 = r->a0; tf->a1 = r->a1; tf->a2 = r->a2; tf->a3 = r->a3;
-+	tf->a4 = r->a4; tf->a5 = r->a5; tf->a6 = r->a6; tf->a7 = r->a7;
-+	tf->s2 = r->s2; tf->s3 = r->s3; tf->s4 = r->s4; tf->s5 = r->s5;
-+	tf->s6 = r->s6; tf->s7 = r->s7; tf->s8 = r->s8; tf->s9 = r->s9;
-+	tf->s10 = r->s10; tf->s11 = r->s11;
-+	tf->t3 = r->t3; tf->t4 = r->t4; tf->t5 = r->t5; tf->t6 = r->t6;
-+}
++	int r = -EINVAL;
 +
-+/*
-+ * Deliver a virtual event via PVCS. Returns 0 on success, negative on failure
-+ * (caller falls back to stvec injection if PVCS stack is temporarily unmapped).
-+ */
-+int pvm_pvcs_deliver_event(struct vcpu_pvm *v, unsigned long cause, unsigned long tval)
-+{
-+	struct pvm_riscv_vcpu_struct *p = pvm_pvcs_ptr(v);
-+	struct pvm_trap_frame *tf = &v->tf;
-+	unsigned long frame_va, fs = v->v_sstatus & SR_FS;
-+	bool from_user = (v->mode == PVM_MODE_USER);
-+	bool if_set;
-+
-+	if (!p || !v->event_entry)
-+		return -EINVAL;
-+	if (from_user && (v->kernel_dirty || v->sup_synced_satp != v->v_satp)) {
-+		/* Sync supervisor shadow in process context (IRQs enabled), then retry */
-+		v->kernel_dirty = true;
-+		v->exit_to_host = true;
-+		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+		return -EAGAIN;
-+	}
-+
-+	pvm_pvcs_sync_if(v);
-+	if_set = !!(p->event_flags & PVM_EVENT_FLAGS_IF);
-+
-+	frame_va = ((from_user ? p->kernel_sp : tf->sp) - PVM_PT_FRAME_SIZE) & ~15UL;
-+
-+	/* Build standard Linux pt_regs on the guest kernel stack in one page walk */
-+	{
-+		struct pt_regs regs;
-+
-+		unsigned long status = (v->v_sstatus & ~(SR_SPP | SR_SIE | SR_SPIE | SR_FS)) |
-+				       fs | (from_user ? 0 : SR_SPP) | (if_set ? SR_SPIE : 0);
-+		int rc;
-+
-+		pvm_tf_to_pt_regs(tf, &regs, status, cause, tval);
-+		rc = pvm_pvcs_copy_frame(v, frame_va, &regs, sizeof(regs), true);
-+		if (rc)
-+			return rc;
-+	}
-+
-+	WRITE_ONCE(p->scause, cause);
-+	WRITE_ONCE(p->stval, tval);
-+	WRITE_ONCE(p->event_vector, PVM_PVCS_EVENT_VECTOR_STD | (cause & 0xff));
-+	/* Mask virtual IF on supervisor entry and update v_sstatus SPP/SPIE/SIE. */
-+	clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+	v->v_sstatus = (v->v_sstatus & ~(SR_SPP | SR_SIE | SR_SPIE)) |
-+		       (from_user ? 0 : SR_SPP) | (if_set ? SR_SPIE : 0);
-+	if (!from_user)
-+		v->v_sscratch = 0;
-+
-+	if (from_user) {
-+		/* Save user return state in PVCS */
-+		p->sepc = tf->sepc;
-+		p->sstatus = (v->v_sstatus & SR_UXL) | fs | (if_set ? SR_SPIE : 0);
-+		p->sp = tf->sp; p->tp = tf->tp;
-+		p->ra = tf->ra; p->gp = tf->gp;
-+		p->t0 = tf->t0; p->t1 = tf->t1; p->t2 = tf->t2;
-+		p->t3 = tf->t3; p->t4 = tf->t4; p->t5 = tf->t5; p->t6 = tf->t6;
-+		p->a0 = tf->a0; p->a1 = tf->a1; p->a2 = tf->a2; p->a3 = tf->a3;
-+		p->a4 = tf->a4; p->a5 = tf->a5; p->a6 = tf->a6; p->a7 = tf->a7;
-+		p->s0 = tf->s0; p->s1 = tf->s1; p->s2 = tf->s2; p->s3 = tf->s3;
-+		p->s4 = tf->s4; p->s5 = tf->s5; p->s6 = tf->s6; p->s7 = tf->s7;
-+		p->s8 = tf->s8; p->s9 = tf->s9; p->s10 = tf->s10; p->s11 = tf->s11;
-+		WRITE_ONCE(p->event_origin, PVM_EVENT_ORIGIN_USER);
-+
-+		v->mode = PVM_MODE_SUPERVISOR;
-+		tf->tp = p->kernel_tp;
-+		tf->sepc = (cause == 8 && v->syscall_entry) ?
-+			   v->syscall_entry : v->event_entry;
-+	} else {
-+		WRITE_ONCE(p->event_origin, PVM_EVENT_ORIGIN_SUPERVISOR);
-+		tf->sepc = v->event_entry + PVM_EVENT_ENTRY_SUP_OFFSET;
-+	}
-+
-+	tf->sp = frame_va;
-+	tf->sstatus = (tf->sstatus & ~(SR_SPP | SR_SIE)) | SR_SPIE;
-+	v->hctx.loaded_satp = 0;
-+	pvm_pvcs_mark_dirty(v);
-+	return 0;
-+}
-+
-+/*
-+ * Returns 1 if hypercall handled and vCPU may resume directly,
-+ *         2 if hypercall requested exit to host,
-+ *         0 if not a PVM hypercall.
-+ */
-+int pvm_pvcs_hypercall(struct vcpu_pvm *v)
-+{
-+	struct pvm_trap_frame *tf = &v->tf;
-+	unsigned long nr = tf->a7;
-+	struct pvm_riscv_vcpu_struct *p;
-+	long ret = 0;
-+
-+	if (nr < PVM_HC_SPECIAL_BASE || nr >= PVM_HC_SPECIAL_MAX)
-+		return 0;
-+
-+	p = pvm_pvcs_ptr(v);
-+
-+	switch (nr) {
-+	case PVM_HC_FEATURES:
-+		tf->a0 = PVM_RISCV_MAGIC;
-+		tf->a1 = PVM_RISCV_ABI_VERSION;
-+		tf->sepc += 4;
-+		return 1;
-+	case PVM_HC_SET_PVCS: {
-+		unsigned long va = tf->a0, gpa, pte = 0, uhva;
-+		struct page *page = NULL;
-+		int level = 0;
-+
-+		if ((va & (PAGE_SIZE - 1)) || !pvm_pvcs_kernel_va_ok(va)) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		gpa = pvm_guest_walk(v, va, &pte, &level);
-+		if (gpa == PVM_INVALID_GPA) {
-+			if (v->need_gup)
-+				return 2; /* fault in PGD and retry hypercall */
-+			ret = -EINVAL;
-+			break;
-+		}
-+		if ((pte & (PVM_PTE_V | PVM_PTE_R | PVM_PTE_W)) !=
-+		    (PVM_PTE_V | PVM_PTE_R | PVM_PTE_W) || (pte & PVM_PTE_U)) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		uhva = gfn_to_hva(v->vcpu.kvm, gpa >> PAGE_SHIFT);
-+		if (kvm_is_error_hva(uhva) || pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT)) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		if (get_user_pages_fast_only(uhva, 1, FOLL_WRITE, &page) != 1) {
-+			v->fault_gfn = gpa >> PAGE_SHIFT;
-+			v->need_gup = true;
-+			v->exit_to_host = true;
-+			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+			return 2; /* retry hypercall after GUP */
-+		}
-+		{
-+			struct page *old_page;
-+			unsigned long sl_flags;
-+
-+			/* Serialize with async pvm_pvcs_update_ip() readers under sip_lock. */
-+			raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
-+			old_page = v->pvcs_page;
-+			v->pvcs_va = va;
-+			v->pvcs_gpa = gpa & ~(PAGE_SIZE - 1);
-+			v->pvcs_page = page;
-+			v->pvcs_registered = true;
-+			p = (struct pvm_riscv_vcpu_struct *)page_address(page);
-+			WRITE_ONCE(p->event_flags, (v->v_sstatus & SR_SIE) ? PVM_EVENT_FLAGS_IF : 0);
-+			raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-+			if (old_page)
-+				put_page(old_page);
-+		}
-+		pvm_pvcs_mark_dirty(v);
++	switch (ue->type) {
++	case KVM_IRQ_ROUTING_IRQCHIP:
++		e->set = kvm_riscv_set_irq;
++		e->irqchip.irqchip = ue->u.irqchip.irqchip;
++		e->irqchip.pin = ue->u.irqchip.pin;
++		if ((e->irqchip.pin >= KVM_IRQCHIP_NUM_PINS) ||
++		    (e->irqchip.irqchip >= KVM_NR_IRQCHIPS))
++			goto out;
 +		break;
-+	}
-+	case PVM_HC_SET_EVENT_ENTRY:
-+		if (!pvm_pvcs_kernel_va_ok(tf->a0) ||
-+		    !pvm_pvcs_kernel_va_ok(tf->a0 + PVM_EVENT_ENTRY_SUP_OFFSET)) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		v->event_entry = tf->a0;
-+		if (v->pvcs_page)
-+			v->pvcs_enabled = true;
++	case KVM_IRQ_ROUTING_MSI:
++		e->set = kvm_set_msi;
++		e->msi.address_lo = ue->u.msi.address_lo;
++		e->msi.address_hi = ue->u.msi.address_hi;
++		e->msi.data = ue->u.msi.data;
++		e->msi.flags = ue->flags;
++		e->msi.devid = ue->u.msi.devid;
 +		break;
-+	case PVM_HC_SET_SYSCALL_ENTRY:
-+		if (!pvm_pvcs_kernel_va_ok(tf->a0)) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		v->syscall_entry = tf->a0;
-+		break;
-+	case PVM_HC_LOAD_PGTBL: {
-+		unsigned long new_satp = tf->a1, old_satp = v->v_satp, pte = 0, gpa;
-+		unsigned long mode = new_satp >> 60;
-+
-+		if (tf->a0 & ~PVM_LOAD_PGTBL_FLAGS_TLB) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		int level = 0;
-+
-+		if (mode != 0 && mode != 8) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		new_satp &= (SATP_SV39 | ((1UL << 44) - 1));
-+		if (mode == 8 && v->pvcs_va) {
-+			/* Validate against candidate PGD before committing */
-+			v->v_satp = new_satp;
-+			gpa = pvm_guest_walk(v, v->pvcs_va, &pte, &level);
-+			if (gpa == PVM_INVALID_GPA ||
-+			    (gpa & ~(PAGE_SIZE - 1)) != v->pvcs_gpa || !(pte & PVM_PTE_W)) {
-+				bool gup = v->need_gup;
-+
-+				v->v_satp = old_satp;
-+				if (gup) {
-+					/* Keep a0/a1 intact: sepc is not advanced, so the guest retries. */
-+					v->exit_to_host = true;
-+					v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+					return 2;
-+				}
-+				ret = -EINVAL;
-+				break;
-+			}
-+		}
-+		v->v_satp = new_satp;
-+		v->fault_va = 0;
-+		v->fault_pte = 0;
-+		v->kernel_dirty = true;
-+		v->user_dirty = true;
-+		v->hctx.loaded_satp = 0;
-+		/*
-+		 * Rebuild shadow in process context with IRQs enabled, then resume
-+		 * after the ecall (must advance sepc to avoid re-issuing the HC).
-+		 */
-+		tf->sepc += 4;
-+		v->exit_to_host = true;
-+		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+		tf->a0 = 0;
-+		tf->a1 = 0;
-+		return 2;
-+	}
-+	case PVM_HC_TLB_FLUSH:
-+		/*
-+		 * Rebuild/drop shadow mappings in process context with IRQs enabled
-+		 * so page-table subtrees are not torn down with IRQs off.
-+		 */
-+		v->kernel_dirty = true;
-+		v->user_dirty = true;
-+		v->hctx.loaded_satp = 0;
-+		tf->a0 = 0;
-+		tf->a1 = 0;
-+		tf->sepc += 4;
-+		v->exit_to_host = true;
-+		v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+		return 2;
-+	case PVM_HC_TLB_INVLPG:
-+		pvm_shadow_invlpg_root(v, v->sup_root_pa, tf->a0);
-+		pvm_shadow_invlpg_root(v, v->user_root_pa, tf->a0);
-+		v->hctx.loaded_satp = 0;
-+		break;
-+	case PVM_HC_IRQ_WIN:
-+		if (p) {
-+			clear_bit(PVM_EVENT_FLAGS_IP_BIT, (unsigned long *)&p->event_flags);
-+			pvm_pvcs_mark_dirty(v);
-+			pvm_vcpu_refresh_sip(v);
-+			if ((p->event_flags & PVM_EVENT_FLAGS_IF) && (v->v_sip & v->v_sie)) {
-+				unsigned long pend = v->v_sip & v->v_sie;
-+				int bit = (pend & (1UL << 9)) ? 9 : ((pend & (1UL << 1)) ? 1 : 5);
-+
-+				tf->sepc += 4;
-+				if (!pvm_pvcs_deliver_event(v, (1UL << 63) | bit, 0)) {
-+					tf->a0 = 0;
-+					tf->a1 = 0;
-+					return v->exit_to_host ? 2 : 1;
-+				}
-+				tf->sepc -= 4;
-+			}
-+		}
-+		break;
-+	case PVM_HC_ERETU:
-+		if (!p) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		tf->sepc = p->sepc;
-+		tf->sp = p->sp; tf->tp = p->tp;
-+		tf->ra = p->ra; tf->gp = p->gp;
-+		tf->t0 = p->t0; tf->t1 = p->t1; tf->t2 = p->t2;
-+		tf->t3 = p->t3; tf->t4 = p->t4; tf->t5 = p->t5; tf->t6 = p->t6;
-+		tf->a0 = p->a0; tf->a1 = p->a1; tf->a2 = p->a2; tf->a3 = p->a3;
-+		tf->a4 = p->a4; tf->a5 = p->a5; tf->a6 = p->a6; tf->a7 = p->a7;
-+		tf->s0 = p->s0; tf->s1 = p->s1; tf->s2 = p->s2; tf->s3 = p->s3;
-+		tf->s4 = p->s4; tf->s5 = p->s5; tf->s6 = p->s6; tf->s7 = p->s7;
-+		tf->s8 = p->s8; tf->s9 = p->s9; tf->s10 = p->s10; tf->s11 = p->s11;
-+		/* sret to U-mode: SPP=0, SIE=SPIE, SPIE=1. */
-+		v->v_sstatus = (v->v_sstatus & ~(SR_FS | SR_UXL | SR_SPP | SR_SIE | SR_SPIE)) |
-+			       (p->sstatus & (SR_FS | SR_UXL)) | SR_SIE | SR_SPIE;
-+		v->v_sscratch = p->kernel_tp;
-+		v->mode = PVM_MODE_USER;
-+		set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+		pvm_pvcs_mark_dirty(v);
-+		pvm_vcpu_refresh_sip(v);
-+		if (v->v_sip & v->v_sie) {
-+			unsigned long pend = v->v_sip & v->v_sie;
-+			int bit = (pend & (1UL << 9)) ? 9 : ((pend & (1UL << 1)) ? 1 : 5);
-+
-+			pvm_pvcs_deliver_event(v, (1UL << 63) | bit, 0);
-+		}
-+		if (v->user_dirty || v->exit_to_host) {
-+			v->exit_to_host = true;
-+			v->vcpu.run->exit_reason = KVM_EXIT_INTR;
-+			return 2;
-+		}
-+		return 1;
-+	case PVM_HC_SRET: {
-+		unsigned long frame_va = tf->a0, status;
-+		struct pt_regs regs;
-+		int rc;
-+
-+		if (!p) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		rc = pvm_pvcs_copy_frame(v, frame_va, &regs, sizeof(regs), false);
-+		if (rc) {
-+			if (rc == -EAGAIN)
-+				return 2;
-+			ret = -EFAULT;
-+			break;
-+		}
-+		pvm_pt_regs_to_tf(&regs, tf);
-+		/*
-+		 * frame_va was aligned down to 16 bytes for the kernel C ABI;
-+		 * recover the exact interrupted sp from pt_regs. Kernel threads
-+		 * enter ret_from_exception via ret_from_fork with regs.sp == 0.
-+		 */
-+		tf->sp = regs.sp ? regs.sp : (frame_va + PVM_PT_FRAME_SIZE);
-+		status = regs.status;
-+		if (status & SR_SPP) {
-+			v->v_sstatus = (status & ~(SR_SIE | SR_SPIE)) |
-+				       ((status & SR_SPIE) ? SR_SIE : 0) | SR_SPIE;
-+			v->v_sscratch = 0;
-+		} else {
-+			v->v_sstatus = (status & ~(SR_SPP | SR_SIE | SR_SPIE)) | SR_SPIE;
-+		}
-+		status = v->v_sstatus;
-+		if (status & SR_SIE)
-+			set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+		else
-+			clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+		pvm_pvcs_mark_dirty(v);
-+		v->mode = PVM_MODE_SUPERVISOR;
-+		pvm_vcpu_refresh_sip(v);
-+		if ((status & SR_SPIE) && (v->v_sip & v->v_sie)) {
-+			unsigned long pend = v->v_sip & v->v_sie;
-+			int bit = (pend & (1UL << 9)) ? 9 : ((pend & (1UL << 1)) ? 1 : 5);
-+
-+			pvm_pvcs_deliver_event(v, (1UL << 63) | bit, 0);
-+		}
-+		return 1;
-+	}
 +	default:
-+		ret = -ENOSYS;
-+		break;
++		goto out;
 +	}
-+
-+	tf->a0 = (unsigned long)ret;
-+	tf->a1 = 0;
-+	tf->sepc += 4;
-+	return v->exit_to_host ? 2 : 1;
++	r = 0;
++out:
++	return r;
 +}
 +
-+void pvm_pvcs_set_if(struct vcpu_pvm *v, bool enable)
++int kvm_arch_set_irq_inatomic(struct kvm_kernel_irq_routing_entry *e,
++			      struct kvm *kvm, int irq_source_id, int level,
++			      bool line_status)
 +{
-+	struct pvm_riscv_vcpu_struct *p = pvm_pvcs_ptr(v);
-+	bool was;
++	if (!level)
++		return -EWOULDBLOCK;
 +
-+	if (!p)
-+		return;
-+	was = !!(READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF);
-+	if (enable)
-+		set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+	else
-+		clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+	if (was != enable)
-+		pvm_pvcs_mark_dirty(v);
++	switch (e->type) {
++	case KVM_IRQ_ROUTING_MSI:
++		return kvm_set_msi(e, kvm, irq_source_id, level, line_status);
++
++	case KVM_IRQ_ROUTING_IRQCHIP:
++		return kvm_riscv_set_irq(e, kvm, irq_source_id,
++					 level, line_status);
++	}
++
++	return -EWOULDBLOCK;
 +}
 +
-+void pvm_pvcs_mark_dirty(struct vcpu_pvm *v)
++bool kvm_arch_irqchip_in_kernel(struct kvm *kvm)
 +{
-+	if (v->pvcs_page)
-+		set_page_dirty(v->pvcs_page);
-+	if (!v->pvcs_registered)
-+		return;
-+	/*
-+	 * Async callers (hrtimer, remote SBI IPI, KVM_INTERRUPT ioctl) defer
-+	 * the dirty-bitmap update to pvm_vcpu_run(), which holds vcpu_load
-+	 * and kvm->srcu for this vCPU.
-+	 */
-+	if (kvm_get_running_vcpu() != &v->vcpu || irqs_disabled()) {
-+		WRITE_ONCE(v->pvcs_dirty, 1);
-+		return;
-+	}
-+	mark_page_dirty(v->vcpu.kvm, v->pvcs_gpa >> PAGE_SHIFT);
++	return irqchip_in_kernel(kvm);
 +}
-diff --git a/arch/riscv/kvm/pvm/pvm.c b/arch/riscv/kvm/pvm/pvm.c
-index ec10128e26..c70b07be77 100644
---- a/arch/riscv/kvm/pvm/pvm.c
-+++ b/arch/riscv/kvm/pvm/pvm.c
-@@ -40,6 +40,8 @@ void pvm_vcpu_refresh_sip(struct vcpu_pvm *v)
- 	raw_spin_lock_irqsave(&v->sip_lock, flags);
- 	__pvm_vcpu_refresh_sip(v);
- 	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
-+	if (v->pvcs_enabled)
-+		pvm_pvcs_update_ip(v, (v->v_sip & v->v_sie) != 0);
- }
- 
- static void pvm_vcpu_set_timer_pending(struct vcpu_pvm *v, bool pending)
-@@ -50,6 +52,7 @@ static void pvm_vcpu_set_timer_pending(struct vcpu_pvm *v, bool pending)
- 	v->timer_pending = pending;
- 	__pvm_vcpu_refresh_sip(v);
- 	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
-+	pvm_pvcs_update_ip(v, (READ_ONCE(v->v_sip) & READ_ONCE(v->v_sie)) != 0);
- }
- 
- static void pvm_vcpu_set_sw_ssip(struct vcpu_pvm *v, unsigned long val)
-@@ -60,6 +63,7 @@ static void pvm_vcpu_set_sw_ssip(struct vcpu_pvm *v, unsigned long val)
- 	v->sw_ssip = val & 0x2UL;
- 	__pvm_vcpu_refresh_sip(v);
- 	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
-+	pvm_pvcs_update_ip(v, (READ_ONCE(v->v_sip) & READ_ONCE(v->v_sie)) != 0);
- }
- 
- static inline unsigned long tf_get(struct pvm_trap_frame *tf, int idx)
-@@ -184,6 +188,7 @@ static void pvm_deliver_trap(struct vcpu_pvm *v, unsigned long cause, unsigned l
- 	v->v_stval = tval;
- 	v->v_sstatus = (v->v_sstatus & ~(SR_SPP | SR_SIE | SR_SPIE | SR_FS)) |
- 		       spp | (sie ? SR_SPIE : 0) | fs;
-+	pvm_pvcs_set_if(v, false);
- 
- 	if (v->mode == PVM_MODE_USER) {
- 		v->mode = PVM_MODE_SUPERVISOR;
-@@ -200,6 +205,10 @@ static int pvm_maybe_inject_irq(struct vcpu_pvm *v)
- 	unsigned long pending = v->v_sip & v->v_sie;
- 	int bit = -1;
- 
-+	if (v->pvcs_enabled) {
-+		pvm_pvcs_sync_if(v);
-+		pvm_pvcs_update_ip(v, pending != 0);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("RISC-V KVM core and backend dispatcher");
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 8aba426a32..1bd849f7c5 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -8,6 +8,8 @@
+ #include <linux/cpufeature.h>
+ #include <linux/errno.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <asm/kvm_gstage.h>
+diff --git a/arch/riscv/kvm/h_ops.c b/arch/riscv/kvm/h_ops.c
+new file mode 100644
+index 0000000000..6655b8926b
+--- /dev/null
++++ b/arch/riscv/kvm/h_ops.c
+@@ -0,0 +1,81 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * RISC-V Hypervisor-extension KVM backend operations.
++ */
++#include <linux/kvm_host.h>
++#include <linux/kvm_types.h>
++#include <asm/kvm_gstage.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
++
++static int kvm_h_check_extension(struct kvm *kvm, long ext)
++{
++	switch (ext) {
++	case KVM_CAP_PRE_FAULT_MEMORY:
++	case KVM_CAP_SET_GUEST_DEBUG:
++		return 1;
++	case KVM_CAP_VM_GPA_BITS:
++		if (!kvm)
++			return kvm_riscv_gstage_gpa_bits(kvm_riscv_gstage_max_pgd_levels);
++		return kvm_riscv_gstage_gpa_bits(kvm->arch.pgd_levels);
++	default:
++		return 0;
 +	}
- 	if (!pending)
- 		return 0;
- 	if (v->mode == PVM_MODE_SUPERVISOR && !(v->v_sstatus & SR_SIE))
-@@ -215,6 +224,14 @@ static int pvm_maybe_inject_irq(struct vcpu_pvm *v)
- 		return 0;
- 
- 	pvm_vcpu_refresh_sip(v);
-+	if (v->pvcs_enabled) {
-+		int rc = pvm_pvcs_deliver_event(v, (1UL << 63) | (unsigned long)bit, 0);
++}
 +
-+		if (rc == -EAGAIN)
-+			return -EAGAIN;
-+		if (!rc)
-+			return 1;
-+	}
- 	pvm_deliver_trap(v, (1UL << 63) | (unsigned long)bit, 0);
- 	return 1;
++const struct kvm_riscv_ops kvm_riscv_h_ops = {
++	.name = "riscv-h",
++	.check_extension = kvm_h_check_extension,
++	.dev_ioctl = kvm_h_dev_ioctl,
++	.enable_virtualization_cpu = kvm_h_enable_virtualization_cpu,
++	.disable_virtualization_cpu = kvm_h_disable_virtualization_cpu,
++	.init_vm = kvm_h_init_vm,
++	.destroy_vm = kvm_h_destroy_vm,
++	.vm_enable_cap = kvm_h_vm_enable_cap,
++	.vm_ioctl = kvm_h_vm_ioctl,
++	.mmu_enable_log_dirty_pt_masked = kvm_h_mmu_enable_log_dirty_pt_masked,
++	.sync_dirty_log = kvm_h_sync_dirty_log,
++	.free_memslot = kvm_h_free_memslot,
++	.memslots_updated = kvm_h_memslots_updated,
++	.flush_shadow_all = kvm_h_flush_shadow_all,
++	.flush_shadow_memslot = kvm_h_flush_shadow_memslot,
++	.commit_memory_region = kvm_h_commit_memory_region,
++	.prepare_memory_region = kvm_h_prepare_memory_region,
++	.pre_fault_allowed = kvm_h_pre_fault_allowed,
++	.vcpu_pre_fault_memory = kvm_h_vcpu_pre_fault_memory,
++	.mmu_ioremap = kvm_h_mmu_ioremap,
++	.mmu_iounmap = kvm_h_mmu_iounmap,
++	.unmap_gfn_range = kvm_h_unmap_gfn_range,
++	.age_gfn = kvm_h_age_gfn,
++	.test_age_gfn = kvm_h_test_age_gfn,
++	.flush_remote_tlbs_range = kvm_h_flush_remote_tlbs_range,
++	.vcpu_precreate = kvm_h_vcpu_precreate,
++	.vcpu_create = kvm_h_vcpu_create,
++	.vcpu_postcreate = kvm_h_vcpu_postcreate,
++	.vcpu_destroy = kvm_h_vcpu_destroy,
++	.vcpu_runnable = kvm_h_vcpu_runnable,
++	.vcpu_in_kernel = kvm_h_vcpu_in_kernel,
++#ifdef CONFIG_GUEST_PERF_EVENTS
++	.vcpu_get_ip = kvm_h_vcpu_get_ip,
++#endif
++	.vcpu_fault = kvm_h_vcpu_fault,
++	.vcpu_unlocked_ioctl = kvm_h_vcpu_unlocked_ioctl,
++	.vcpu_ioctl = kvm_h_vcpu_ioctl,
++	.vcpu_get_sregs = kvm_h_vcpu_get_sregs,
++	.vcpu_set_sregs = kvm_h_vcpu_set_sregs,
++	.vcpu_get_fpu = kvm_h_vcpu_get_fpu,
++	.vcpu_set_fpu = kvm_h_vcpu_set_fpu,
++	.vcpu_translate = kvm_h_vcpu_translate,
++	.vcpu_get_regs = kvm_h_vcpu_get_regs,
++	.vcpu_set_regs = kvm_h_vcpu_set_regs,
++	.vcpu_get_mpstate = kvm_h_vcpu_get_mpstate,
++	.vcpu_set_mpstate = kvm_h_vcpu_set_mpstate,
++	.vcpu_set_guest_debug = kvm_h_vcpu_set_guest_debug,
++	.vcpu_load = kvm_h_vcpu_load,
++	.vcpu_put = kvm_h_vcpu_put,
++	.vcpu_run = kvm_h_vcpu_run,
++	.vcpu_set_interrupt = kvm_h_vcpu_set_interrupt,
++	.vcpu_unset_interrupt = kvm_h_vcpu_unset_interrupt,
++	.vcpu_has_interrupts = kvm_h_vcpu_has_interrupts,
++	.cpu_has_pending_timer = kvm_h_cpu_has_pending_timer,
++};
+diff --git a/arch/riscv/kvm/h_ops.h b/arch/riscv/kvm/h_ops.h
+new file mode 100644
+index 0000000000..ff5bfa12ce
+--- /dev/null
++++ b/arch/riscv/kvm/h_ops.h
+@@ -0,0 +1,84 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __KVM_RISCV_H_OPS_H
++#define __KVM_RISCV_H_OPS_H
++
++#include <linux/kvm_host.h>
++#include <linux/kvm_types.h>
++
++long kvm_h_dev_ioctl(struct file *filp,
++			unsigned int ioctl, unsigned long arg);
++int kvm_h_enable_virtualization_cpu(void);
++void kvm_h_disable_virtualization_cpu(void);
++int kvm_h_init_vm(struct kvm *kvm, unsigned long type);
++void kvm_h_destroy_vm(struct kvm *kvm);
++int kvm_h_vm_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap);
++int kvm_h_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg);
++void kvm_h_mmu_enable_log_dirty_pt_masked(struct kvm *kvm,
++					     struct kvm_memory_slot *slot,
++					     gfn_t gfn_offset,
++					     unsigned long mask);
++void kvm_h_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot);
++void kvm_h_free_memslot(struct kvm *kvm, struct kvm_memory_slot *free);
++void kvm_h_memslots_updated(struct kvm *kvm, u64 gen);
++void kvm_h_flush_shadow_all(struct kvm *kvm);
++void kvm_h_flush_shadow_memslot(struct kvm *kvm,
++				   struct kvm_memory_slot *slot);
++void kvm_h_commit_memory_region(struct kvm *kvm,
++				struct kvm_memory_slot *old,
++				const struct kvm_memory_slot *new,
++				enum kvm_mr_change change);
++int kvm_h_prepare_memory_region(struct kvm *kvm,
++				const struct kvm_memory_slot *old,
++				struct kvm_memory_slot *new,
++				enum kvm_mr_change change);
++int kvm_h_pre_fault_allowed(struct kvm_vcpu *vcpu);
++long kvm_h_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
++				    struct kvm_pre_fault_memory *range);
++int kvm_h_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
++			  unsigned long size, bool writable, bool in_atomic);
++void kvm_h_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size);
++bool kvm_h_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range);
++bool kvm_h_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range);
++bool kvm_h_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range);
++int kvm_h_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
++int kvm_h_vcpu_precreate(struct kvm *kvm, unsigned int id);
++int kvm_h_vcpu_create(struct kvm_vcpu *vcpu);
++void kvm_h_vcpu_postcreate(struct kvm_vcpu *vcpu);
++void kvm_h_vcpu_destroy(struct kvm_vcpu *vcpu);
++int kvm_h_vcpu_runnable(struct kvm_vcpu *vcpu);
++bool kvm_h_vcpu_in_kernel(struct kvm_vcpu *vcpu);
++#ifdef CONFIG_GUEST_PERF_EVENTS
++unsigned long kvm_h_vcpu_get_ip(struct kvm_vcpu *vcpu);
++#endif
++vm_fault_t kvm_h_vcpu_fault(struct kvm_vcpu *vcpu, struct vm_fault *vmf);
++long kvm_h_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl,
++				  unsigned long arg);
++long kvm_h_vcpu_ioctl(struct file *filp,
++			 unsigned int ioctl, unsigned long arg);
++int kvm_h_vcpu_get_sregs(struct kvm_vcpu *vcpu,
++				  struct kvm_sregs *sregs);
++int kvm_h_vcpu_set_sregs(struct kvm_vcpu *vcpu,
++				  struct kvm_sregs *sregs);
++int kvm_h_vcpu_get_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu);
++int kvm_h_vcpu_set_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu);
++int kvm_h_vcpu_translate(struct kvm_vcpu *vcpu,
++				  struct kvm_translation *tr);
++int kvm_h_vcpu_get_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs);
++int kvm_h_vcpu_set_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs);
++int kvm_h_vcpu_get_mpstate(struct kvm_vcpu *vcpu,
++				    struct kvm_mp_state *mp_state);
++int kvm_h_vcpu_set_mpstate(struct kvm_vcpu *vcpu,
++				    struct kvm_mp_state *mp_state);
++int kvm_h_vcpu_set_guest_debug(struct kvm_vcpu *vcpu,
++					struct kvm_guest_debug *dbg);
++void kvm_h_vcpu_load(struct kvm_vcpu *vcpu, int cpu);
++void kvm_h_vcpu_put(struct kvm_vcpu *vcpu);
++int kvm_h_vcpu_run(struct kvm_vcpu *vcpu);
++int kvm_h_vcpu_set_interrupt(struct kvm_vcpu *vcpu, unsigned int irq);
++int kvm_h_vcpu_unset_interrupt(struct kvm_vcpu *vcpu, unsigned int irq);
++bool kvm_h_vcpu_has_interrupts(struct kvm_vcpu *vcpu, u64 mask);
++int kvm_h_cpu_has_pending_timer(struct kvm_vcpu *vcpu);
++
++extern const struct kvm_riscv_ops kvm_riscv_h_ops;
++
++#endif
+diff --git a/arch/riscv/kvm/isa.c b/arch/riscv/kvm/isa.c
+index 72e3dc15d2..becaa5bce4 100644
+--- a/arch/riscv/kvm/isa.c
++++ b/arch/riscv/kvm/isa.c
+@@ -115,6 +115,7 @@ unsigned long kvm_riscv_base2isa_ext(unsigned long base_ext)
+ 
+ 	return KVM_RISCV_ISA_EXT_MAX;
  }
-@@ -227,6 +244,8 @@ static unsigned long pvm_vcsr_read(struct vcpu_pvm *v, int csr, int *ok)
- 	*ok = 1;
- 	switch (csr) {
- 	case 0x100:
-+		if (v->pvcs_enabled)
-+			pvm_pvcs_sync_if(v);
- 		val = (v->v_sstatus & ~SR_SD) |
- 		      (((v->v_sstatus & SR_FS) == SR_FS) ? SR_SD : 0);
- 		break;
-@@ -310,9 +329,13 @@ static void pvm_vcsr_write(struct vcpu_pvm *v, int csr, unsigned long val, int *
- 			v->hctx.loaded_satp = 0;
- 		}
- 		v->v_sstatus = (v->v_sstatus & SR_UXL) | val;
-+		if (v->pvcs_enabled)
-+			pvm_pvcs_set_if(v, val & SR_SIE);
- 		break;
- 	case 0x104:
- 		v->v_sie = val & 0x222;
-+		if (v->pvcs_enabled)
-+			pvm_pvcs_update_ip(v, (v->v_sip & v->v_sie) != 0);
- 		break;
- 	case 0x105:
- 		v->v_stvec = val & ~2UL;
-@@ -408,6 +431,7 @@ static bool pvm_emulate_priv_insn(struct vcpu_pvm *v, u32 insn)
- 			unsigned long new_sie = (old & SR_SPIE) ? SR_SIE : 0;
++EXPORT_SYMBOL_GPL(kvm_riscv_base2isa_ext);
  
- 			v->v_sstatus = (old & ~(SR_SPP | SR_SIE | SR_SPIE)) | SR_SPIE | new_sie;
-+			pvm_pvcs_set_if(v, new_sie);
- 			tf->sepc = v->v_sepc;
- 			if (to_user) {
- 				v->mode = PVM_MODE_USER;
-@@ -675,6 +699,7 @@ static void pvm_handle_sbi(struct vcpu_pvm *v)
- 				unsigned long sl_flags;
+ int __kvm_riscv_isa_check_host(unsigned long kvm_ext, unsigned long *base_ext)
+ {
+@@ -148,6 +149,7 @@ int __kvm_riscv_isa_check_host(unsigned long kvm_ext, unsigned long *base_ext)
  
- 				raw_spin_lock_irqsave(&tv->sip_lock, sl_flags);
-+				tv->pvcs_enabled = false;
- 				tv->guest_idle = false;
- 				tv->mmio_pending = false;
- 				tv->need_gup = false;
-@@ -699,6 +724,7 @@ static void pvm_handle_sbi(struct vcpu_pvm *v)
- 				smp_store_release(&tv->mp_state, KVM_MP_STATE_RUNNABLE);
- 				tv->hsm_starting = false;
- 				raw_spin_unlock_irqrestore(&tv->sip_lock, sl_flags);
-+					pvm_pvcs_update_ip(tv, false);
- 			}
- 			kvm_vcpu_kick(target);
- 		} else if (fid == 1) { /* hart_stop */
-@@ -1210,8 +1236,22 @@ unsigned long pvm_vcpu_trap_handler(struct vcpu_pvm *v, struct pvm_trap_frame *t
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(__kvm_riscv_isa_check_host);
  
- 	if (cause == 8) {
- 		if (v->mode == PVM_MODE_SUPERVISOR) {
-+			int hc = pvm_pvcs_hypercall(v);
-+
-+			if (hc == 2)
-+				goto out_host;
-+			if (hc == 1)
-+				goto resume_guest;
- 			pvm_handle_sbi(v);
- 		} else {
-+			if (v->pvcs_enabled) {
-+				int rc = pvm_pvcs_deliver_event(v, 8, 0);
-+
-+				if (rc == -EAGAIN)
-+					goto out_host;
-+				if (!rc)
-+					goto resume_guest;
-+			}
- 			pvm_deliver_trap(v, 8, 0);
- 			goto resume_guest;
- 		}
-@@ -1222,24 +1262,51 @@ unsigned long pvm_vcpu_trap_handler(struct vcpu_pvm *v, struct pvm_trap_frame *t
- 			unsigned long pa = pvm_guest_walk(v, tf->sepc, NULL, NULL);
- 			unsigned long hva;
+ bool kvm_riscv_isa_enable_allowed(unsigned long ext)
+ {
+@@ -171,6 +173,7 @@ bool kvm_riscv_isa_enable_allowed(unsigned long ext)
  
-+			if (v->need_gup)
-+				goto out_host;
- 			if (pa != PVM_INVALID_GPA && !pvm_gpa_to_hva(v, pa, &hva, false) &&
- 			    !((tf->sepc & (PAGE_SIZE - 1)) == PAGE_SIZE - 2))
- 				insn = *(u32 *)hva;
- 		}
- 		if (!pvm_emulate_priv_insn(v, insn)) {
-+			if (v->pvcs_enabled) {
-+				int rc = pvm_pvcs_deliver_event(v, 2, insn);
-+
-+				if (rc == -EAGAIN)
-+					goto out_host;
-+				if (!rc)
-+					goto resume_guest;
-+			}
- 			pvm_deliver_trap(v, 2, insn);
- 			goto resume_guest;
- 		}
- 	} else if (cause == 12 || cause == 13 || cause == 15) {
- 		if (!pvm_resolve_fault(v)) {
-+			if (v->pvcs_enabled) {
-+				int rc = pvm_pvcs_deliver_event(v, cause, tf->stval);
-+
-+				if (rc == -EAGAIN)
-+					goto out_host;
-+				if (!rc)
-+					goto resume_guest;
-+			}
- 			pvm_deliver_trap(v, cause, tf->stval);
- 			goto resume_guest;
- 		}
- 	} else {
-+		if (v->pvcs_enabled) {
-+			int rc = pvm_pvcs_deliver_event(v, cause, tf->stval);
-+
-+			if (rc == -EAGAIN)
-+				goto out_host;
-+			if (!rc)
-+				goto resume_guest;
-+		}
- 		pvm_deliver_trap(v, cause, tf->stval);
- 		goto resume_guest;
+ 	return true;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_isa_enable_allowed);
+ 
+ bool kvm_riscv_isa_disable_allowed(unsigned long ext)
+ {
+@@ -261,3 +264,4 @@ bool kvm_riscv_isa_disable_allowed(unsigned long ext)
+ 
+ 	return true;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_isa_disable_allowed);
+diff --git a/arch/riscv/kvm/main.c b/arch/riscv/kvm/main.c
+index 0725c8e03c..19024715c9 100644
+--- a/arch/riscv/kvm/main.c
++++ b/arch/riscv/kvm/main.c
+@@ -10,6 +10,8 @@
+ #include <linux/err.h>
+ #include <linux/module.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/cpu_pm.h>
+ #include <asm/cpufeature.h>
+ #include <asm/kvm_mmu.h>
+@@ -40,7 +42,7 @@ static void kvm_riscv_setup_vendor_features(void)
+ 	}
+ }
+ 
+-long kvm_arch_dev_ioctl(struct file *filp,
++long kvm_h_dev_ioctl(struct file *filp,
+ 			unsigned int ioctl, unsigned long arg)
+ {
+ 	return -EINVAL;
+@@ -75,7 +77,7 @@ static void kvm_riscv_csr_cleanup(void)
+ 	kvm_riscv_clear_former_vcpu();
+ }
+ 
+-int kvm_arch_enable_virtualization_cpu(void)
++int kvm_h_enable_virtualization_cpu(void)
+ {
+ 	int rc;
+ 
+@@ -91,7 +93,7 @@ int kvm_arch_enable_virtualization_cpu(void)
+ 	return 0;
+ }
+ 
+-void kvm_arch_disable_virtualization_cpu(void)
++void kvm_h_disable_virtualization_cpu(void)
+ {
+ 	kvm_riscv_aia_disable();
+ 	kvm_riscv_csr_cleanup();
+@@ -165,9 +167,13 @@ static int __init riscv_kvm_init(void)
+ 		return -ENODEV;
  	}
  
-+out_host:
- 	if (v->exit_to_host) {
- 		local_irq_disable();
- 		srcu_read_unlock(&v->vcpu.kvm->srcu, srcu_idx);
-@@ -1247,6 +1314,8 @@ unsigned long pvm_vcpu_trap_handler(struct vcpu_pvm *v, struct pvm_trap_frame *t
++	rc = kvm_riscv_backend_register(&kvm_riscv_h_ops);
++	if (rc)
++		return rc;
++
+ 	rc = kvm_riscv_nacl_init();
+ 	if (rc && rc != -ENODEV)
+-		return rc;
++		goto err_unregister_backend;
+ 
+ 	kvm_riscv_gstage_mode_detect();
+ 	switch (kvm_riscv_gstage_max_pgd_levels) {
+@@ -184,17 +190,15 @@ static int __init riscv_kvm_init(void)
+ 		str = "Sv57x4";
+ 		break;
+ 	default:
+-		kvm_riscv_nacl_exit();
+-		return -ENODEV;
++		rc = -ENODEV;
++		goto err_exit_nacl;
  	}
  
- resume_guest:
-+	if (v->pvcs_enabled)
-+		pvm_pvcs_sync_if(v);
+ 	kvm_riscv_gstage_vmid_detect();
+ 
+ 	rc = kvm_riscv_aia_init();
+-	if (rc && rc != -ENODEV) {
+-		kvm_riscv_nacl_exit();
+-		return rc;
+-	}
++	if (rc && rc != -ENODEV)
++		goto err_exit_nacl;
+ 
+ 	kvm_info("hypervisor extension available\n");
+ 
+@@ -263,6 +267,10 @@ static int __init riscv_kvm_init(void)
+ 		cpu_pm_unregister_notifier(&kvm_riscv_cpu_pm_nb);
+ err_teardown:
+ 	kvm_riscv_teardown();
++err_exit_nacl:
++	kvm_riscv_nacl_exit();
++err_unregister_backend:
++	kvm_riscv_backend_unregister(&kvm_riscv_h_ops);
+ 	return rc;
+ }
+ module_init(riscv_kvm_init);
+@@ -276,5 +284,9 @@ static void __exit riscv_kvm_exit(void)
+ 		cpu_pm_unregister_notifier(&kvm_riscv_cpu_pm_nb);
+ 
+ 	kvm_riscv_teardown();
++	kvm_riscv_backend_unregister(&kvm_riscv_h_ops);
+ }
+ module_exit(riscv_kvm_exit);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("RISC-V Hypervisor extension KVM backend");
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index 6b7fd567d8..b79d718b06 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -12,6 +12,8 @@
+ #include <linux/uaccess.h>
+ #include <linux/vmalloc.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/sched/signal.h>
+ #include <asm/kvm_mmu.h>
+ #include <asm/kvm_nacl.h>
+@@ -37,7 +39,7 @@ static void mmu_wp_memory_region(struct kvm *kvm, int slot)
+ 		kvm_flush_remote_tlbs_memslot(kvm, memslot);
+ }
+ 
+-int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
++int kvm_h_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 			  unsigned long size, bool writable, bool in_atomic)
+ {
+ 	int ret = 0;
+@@ -90,7 +92,7 @@ static void riscv_mmu_resched_rwlock_write(struct kvm *kvm)
+ 	cond_resched_rwlock_write(&kvm->mmu_lock);
+ }
+ 
+-void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
++void kvm_h_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
+ {
+ 	struct kvm_gstage gstage;
+ 
+@@ -159,7 +161,7 @@ static bool mmu_split_huge_pages(struct kvm_gstage *gstage,
+ 	return flush;
+ }
+ 
+-void kvm_arch_mmu_enable_log_dirty_pt_masked(struct kvm *kvm,
++void kvm_h_mmu_enable_log_dirty_pt_masked(struct kvm *kvm,
+ 					     struct kvm_memory_slot *slot,
+ 					     gfn_t gfn_offset,
+ 					     unsigned long mask)
+@@ -180,28 +182,28 @@ void kvm_arch_mmu_enable_log_dirty_pt_masked(struct kvm *kvm,
+ 
  	/*
- 	 * Reflect emulated sstatus writes (FS, SUM, MXR) on U-mode re-entry.
- 	 * Hardware SIE must stay 0 in the switcher and SPIE=1 on sret; guest
-@@ -1371,6 +1440,8 @@ int pvm_vcpu_run(struct kvm_vcpu *vcpu)
- 			break;
- 		}
- 		pvm_service_tlb_flush(v);
-+		if (xchg(&v->pvcs_dirty, 0))
-+			pvm_pvcs_mark_dirty(v);
- 		if (READ_ONCE(v->mp_state) != KVM_MP_STATE_RUNNABLE) {
- 			kvm_pvm_vcpu_block(vcpu);
- 			if (need_resched())
-@@ -1643,6 +1714,10 @@ out_signal:;
- 			 * re-entering the guest.
- 			 */
- 			pvm_vcpu_refresh_sip(v);
-+			if (v->pvcs_enabled) {
-+				pvm_pvcs_sync_if(v);
-+				pvm_pvcs_update_ip(v, (v->v_sip & v->v_sie) != 0);
-+			}
- 			if ((v->v_sip & v->v_sie) &&
- 			    (v->mode == PVM_MODE_USER || (v->v_sstatus & SR_SIE))) {
- 				v->guest_idle = false;
-@@ -2114,10 +2189,17 @@ void pvm_vcpu_uninit_pvm(struct kvm_vcpu *vcpu)
+ 	 * Remote TLB flush is not needed here since callers of
+-	 * kvm_arch_mmu_enable_log_dirty_pt_masked() already do it.
++	 * kvm_h_mmu_enable_log_dirty_pt_masked() already do it.
+ 	 */
+ }
  
- 	hrtimer_cancel(&v->timer);
- 	{
-+		struct page *old_page;
- 		unsigned long sl_flags;
+-void kvm_arch_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot)
++void kvm_h_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot)
+ {
+ }
  
- 		raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
-+		old_page = v->pvcs_page;
-+		v->pvcs_page = NULL;
-+		v->pvcs_enabled = false;
-+		v->pvcs_registered = false;
- 		raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-+		if (old_page)
-+			put_page(old_page);
+-void kvm_arch_free_memslot(struct kvm *kvm, struct kvm_memory_slot *free)
++void kvm_h_free_memslot(struct kvm *kvm, struct kvm_memory_slot *free)
+ {
+ }
+ 
+-void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen)
++void kvm_h_memslots_updated(struct kvm *kvm, u64 gen)
+ {
+ }
+ 
+-void kvm_arch_flush_shadow_all(struct kvm *kvm)
++void kvm_h_flush_shadow_all(struct kvm *kvm)
+ {
+ 	kvm_riscv_mmu_free_pgd(kvm);
+ }
+ 
+-void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
++void kvm_h_flush_shadow_memslot(struct kvm *kvm,
+ 				   struct kvm_memory_slot *slot)
+ {
+ 	gpa_t gpa = slot->base_gfn << PAGE_SHIFT;
+@@ -237,7 +239,7 @@ static void mmu_split_memory_region(struct kvm *kvm, int slot)
+ 		kvm_flush_remote_tlbs_memslot(kvm, memslot);
+ }
+ 
+-void kvm_arch_commit_memory_region(struct kvm *kvm,
++void kvm_h_commit_memory_region(struct kvm *kvm,
+ 				struct kvm_memory_slot *old,
+ 				const struct kvm_memory_slot *new,
+ 				enum kvm_mr_change change)
+@@ -256,7 +258,7 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
  	}
- 	kvm_pvm_aia_vcpu_deinit(vcpu);
- 	pvm_mmu_destroy_vcpu(v);
-diff --git a/arch/riscv/kvm/pvm/pvm.h b/arch/riscv/kvm/pvm/pvm.h
-index 634e98d590..a64648e3da 100644
---- a/arch/riscv/kvm/pvm/pvm.h
-+++ b/arch/riscv/kvm/pvm/pvm.h
-@@ -156,6 +156,15 @@ struct vcpu_pvm {
- 	int pm_level;
- 	DECLARE_BITMAP(isa_ext, KVM_RISCV_ISA_EXT_MAX);
+ }
  
-+	/* PVCS fast event path */
-+	unsigned long pvcs_va;
-+	unsigned long pvcs_gpa;
-+	struct page *pvcs_page;
-+	unsigned long event_entry;
-+	unsigned long syscall_entry;
-+	bool pvcs_enabled;
-+	bool pvcs_registered;
-+	int pvcs_dirty;
- 	unsigned long fault_va;
- 	unsigned long fault_pte;
- 	unsigned long *fault_pte_hva;
-@@ -300,6 +309,13 @@ int kvm_pvm_io_bus_read(struct kvm_vcpu *vcpu, gpa_t addr, int len, void *val);
- void pvm_tf_to_regs(struct vcpu_pvm *v);
- int kvm_pvm_io_bus_write(struct kvm_vcpu *vcpu, gpa_t addr, int len, const void *val);
+-int kvm_arch_prepare_memory_region(struct kvm *kvm,
++int kvm_h_prepare_memory_region(struct kvm *kvm,
+ 				const struct kvm_memory_slot *old,
+ 				struct kvm_memory_slot *new,
+ 				enum kvm_mr_change change)
+@@ -330,7 +332,7 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ 	return ret;
+ }
  
-+/* PVCS fast event path */
-+void pvm_pvcs_sync_if(struct vcpu_pvm *v);
-+void pvm_pvcs_set_if(struct vcpu_pvm *v, bool enable);
-+void pvm_pvcs_mark_dirty(struct vcpu_pvm *v);
-+void pvm_pvcs_update_ip(struct vcpu_pvm *v, bool pending_enabled);
-+int pvm_pvcs_deliver_event(struct vcpu_pvm *v, unsigned long cause, unsigned long tval);
-+int pvm_pvcs_hypercall(struct vcpu_pvm *v);
- int pvm_try_map_huge_roots(struct vcpu_pvm *v, unsigned long va, unsigned long gpa,
- 			   unsigned long pte_flags, bool is_user_page,
- 			   unsigned long mmu_seq);
+-bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
++bool kvm_h_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+ 	struct kvm_gstage gstage;
+ 
+@@ -364,12 +366,12 @@ static bool kvm_riscv_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range,
+ 					  range->end << PAGE_SHIFT, test_only);
+ }
+ 
+-bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
++bool kvm_h_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+ 	return kvm_riscv_age_gfn(kvm, range, false);
+ }
+ 
+-bool kvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
++bool kvm_h_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+ 	return kvm_riscv_age_gfn(kvm, range, true);
+ }
+@@ -751,12 +753,12 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct kvm_memory_slot *memslot,
+ 	return ret;
+ }
+ 
+-int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
++int kvm_h_pre_fault_allowed(struct kvm_vcpu *vcpu)
+ {
+ 	return 0;
+ }
+ 
+-long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
++long kvm_h_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
+ 				    struct kvm_pre_fault_memory *range)
+ {
+ 	struct kvm_gstage_mapping out_map = { 0 };
+diff --git a/arch/riscv/kvm/nacl.c b/arch/riscv/kvm/nacl.c
+index 87bcdc0c76..de3e02b59f 100644
+--- a/arch/riscv/kvm/nacl.c
++++ b/arch/riscv/kvm/nacl.c
+@@ -8,11 +8,17 @@
+ #include <asm/kvm_nacl.h>
+ 
+ DEFINE_STATIC_KEY_FALSE(kvm_riscv_nacl_available);
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_available);
+ DEFINE_STATIC_KEY_FALSE(kvm_riscv_nacl_sync_csr_available);
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_sync_csr_available);
+ DEFINE_STATIC_KEY_FALSE(kvm_riscv_nacl_sync_hfence_available);
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_sync_hfence_available);
+ DEFINE_STATIC_KEY_FALSE(kvm_riscv_nacl_sync_sret_available);
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_sync_sret_available);
+ DEFINE_STATIC_KEY_FALSE(kvm_riscv_nacl_autoswap_csr_available);
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_autoswap_csr_available);
+ DEFINE_PER_CPU(struct kvm_riscv_nacl, kvm_riscv_nacl);
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl);
+ 
+ void __kvm_riscv_nacl_hfence(void *shmem,
+ 			     unsigned long control,
+@@ -61,6 +67,7 @@ void __kvm_riscv_nacl_hfence(void *shmem,
+ 	entp = shmem + SBI_NACL_SHMEM_HFENCE_ENTRY_CONFIG(i);
+ 	WRITE_ONCE(*entp, cpu_to_lelong(control));
+ }
++EXPORT_SYMBOL_GPL(__kvm_riscv_nacl_hfence);
+ 
+ int kvm_riscv_nacl_enable(void)
+ {
+@@ -80,6 +87,7 @@ int kvm_riscv_nacl_enable(void)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_enable);
+ 
+ void kvm_riscv_nacl_disable(void)
+ {
+@@ -89,6 +97,7 @@ void kvm_riscv_nacl_disable(void)
+ 	sbi_ecall(SBI_EXT_NACL, SBI_EXT_NACL_SET_SHMEM,
+ 		  SBI_SHMEM_DISABLE, SBI_SHMEM_DISABLE, 0);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_disable);
+ 
+ void kvm_riscv_nacl_exit(void)
+ {
+@@ -109,7 +118,9 @@ void kvm_riscv_nacl_exit(void)
+ 		nacl->shmem = NULL;
+ 		nacl->shmem_phys = 0;
+ 	}
++	static_branch_disable(&kvm_riscv_nacl_available);
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_exit);
+ 
+ static long nacl_probe_feature(long feature_id)
+ {
+@@ -161,3 +172,4 @@ int kvm_riscv_nacl_init(void)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(kvm_riscv_nacl_init);
+diff --git a/arch/riscv/kvm/tlb.c b/arch/riscv/kvm/tlb.c
+index cfff35d017..287abf75d6 100644
+--- a/arch/riscv/kvm/tlb.c
++++ b/arch/riscv/kvm/tlb.c
+@@ -11,6 +11,8 @@
+ #include <linux/overflow.h>
+ #include <linux/smp.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/cacheflush.h>
+ #include <asm/csr.h>
+ #include <asm/cpufeature.h>
+@@ -550,7 +552,7 @@ void kvm_riscv_hfence_vvma_all(struct kvm *kvm,
+ 			    KVM_REQ_HFENCE_VVMA_ALL, &data);
+ }
+ 
+-int kvm_arch_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
++int kvm_h_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
+ {
+ 	kvm_riscv_hfence_gvma_vmid_gpa(kvm, -1UL, 0,
+ 				       gfn << PAGE_SHIFT, nr_pages << PAGE_SHIFT,
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 1fe48918f5..62c5bac745 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -16,6 +16,8 @@
+ #include <linux/sched/signal.h>
+ #include <linux/fs.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/cacheflush.h>
+ #include <asm/kvm_mmu.h>
+ #include <asm/kvm_nacl.h>
+@@ -37,33 +39,6 @@ void kvm_riscv_clear_former_vcpu(void)
+ 	__this_cpu_write(kvm_former_vcpu, NULL);
+ }
+ 
+-const struct kvm_stats_desc kvm_vcpu_stats_desc[] = {
+-	KVM_GENERIC_VCPU_STATS(),
+-	STATS_DESC_COUNTER(VCPU, ecall_exit_stat),
+-	STATS_DESC_COUNTER(VCPU, wfi_exit_stat),
+-	STATS_DESC_COUNTER(VCPU, wrs_exit_stat),
+-	STATS_DESC_COUNTER(VCPU, mmio_exit_user),
+-	STATS_DESC_COUNTER(VCPU, mmio_exit_kernel),
+-	STATS_DESC_COUNTER(VCPU, csr_exit_user),
+-	STATS_DESC_COUNTER(VCPU, csr_exit_kernel),
+-	STATS_DESC_COUNTER(VCPU, signal_exits),
+-	STATS_DESC_COUNTER(VCPU, exits),
+-	STATS_DESC_COUNTER(VCPU, instr_illegal_exits),
+-	STATS_DESC_COUNTER(VCPU, load_misaligned_exits),
+-	STATS_DESC_COUNTER(VCPU, store_misaligned_exits),
+-	STATS_DESC_COUNTER(VCPU, load_access_exits),
+-	STATS_DESC_COUNTER(VCPU, store_access_exits),
+-};
+-
+-const struct kvm_stats_header kvm_vcpu_stats_header = {
+-	.name_size = KVM_STATS_NAME_SIZE,
+-	.num_desc = ARRAY_SIZE(kvm_vcpu_stats_desc),
+-	.id_offset = sizeof(struct kvm_stats_header),
+-	.desc_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE,
+-	.data_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE +
+-		       sizeof(kvm_vcpu_stats_desc),
+-};
+-
+ static void kvm_riscv_vcpu_context_reset(struct kvm_vcpu *vcpu,
+ 					 bool kvm_sbi_reset)
+ {
+@@ -103,7 +78,7 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
+ 	get_cpu();
+ 	loaded = (vcpu->cpu != -1);
+ 	if (loaded)
+-		kvm_arch_vcpu_put(vcpu);
++		kvm_h_vcpu_put(vcpu);
+ 
+ 	vcpu->arch.last_exit_cpu = -1;
+ 
+@@ -134,11 +109,11 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
+ 
+ 	/* Reset the guest CSRs for hotplug usecase */
+ 	if (loaded)
+-		kvm_arch_vcpu_load(vcpu, smp_processor_id());
++		kvm_h_vcpu_load(vcpu, smp_processor_id());
+ 	put_cpu();
+ }
+ 
+-int kvm_arch_vcpu_precreate(struct kvm *kvm, unsigned int id)
++int kvm_h_vcpu_precreate(struct kvm *kvm, unsigned int id)
+ {
+ 	if (kvm_riscv_aia_initialized(kvm))
+ 		return -EBUSY;
+@@ -146,7 +121,7 @@ int kvm_arch_vcpu_precreate(struct kvm *kvm, unsigned int id)
+ 	return 0;
+ }
+ 
+-int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
++int kvm_h_vcpu_create(struct kvm_vcpu *vcpu)
+ {
+ 	int rc;
+ 
+@@ -200,7 +175,7 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
+ 	return 0;
+ }
+ 
+-void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
++void kvm_h_vcpu_postcreate(struct kvm_vcpu *vcpu)
+ {
+ 	/**
+ 	 * vcpu with id 0 is the designated boot cpu.
+@@ -211,7 +186,7 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
+ 		kvm_riscv_vcpu_power_off(vcpu);
+ }
+ 
+-void kvm_arch_vcpu_destroy(struct kvm_vcpu *vcpu)
++void kvm_h_vcpu_destroy(struct kvm_vcpu *vcpu)
+ {
+ 	kvm_riscv_vcpu_sbi_deinit(vcpu);
+ 
+@@ -230,35 +205,35 @@ void kvm_arch_vcpu_destroy(struct kvm_vcpu *vcpu)
+ 	kvm_riscv_vcpu_free_vector_context(vcpu);
+ }
+ 
+-int kvm_cpu_has_pending_timer(struct kvm_vcpu *vcpu)
++int kvm_h_cpu_has_pending_timer(struct kvm_vcpu *vcpu)
+ {
+ 	return kvm_riscv_vcpu_timer_pending(vcpu);
+ }
+ 
+-int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
++int kvm_h_vcpu_runnable(struct kvm_vcpu *vcpu)
+ {
+-	return (kvm_riscv_vcpu_has_interrupts(vcpu, -1ULL) &&
++	return (kvm_h_vcpu_has_interrupts(vcpu, -1ULL) &&
+ 		!kvm_riscv_vcpu_stopped(vcpu) && !vcpu->arch.pause);
+ }
+ 
+-bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
++bool kvm_h_vcpu_in_kernel(struct kvm_vcpu *vcpu)
+ {
+ 	return (vcpu->arch.guest_context.sstatus & SR_SPP) ? true : false;
+ }
+ 
+ #ifdef CONFIG_GUEST_PERF_EVENTS
+-unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
++unsigned long kvm_h_vcpu_get_ip(struct kvm_vcpu *vcpu)
+ {
+ 	return vcpu->arch.guest_context.sepc;
+ }
+ #endif
+ 
+-vm_fault_t kvm_arch_vcpu_fault(struct kvm_vcpu *vcpu, struct vm_fault *vmf)
++vm_fault_t kvm_h_vcpu_fault(struct kvm_vcpu *vcpu, struct vm_fault *vmf)
+ {
+ 	return VM_FAULT_SIGBUS;
+ }
+ 
+-long kvm_arch_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl,
++long kvm_h_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl,
+ 				  unsigned long arg)
+ {
+ 	struct kvm_vcpu *vcpu = filp->private_data;
+@@ -271,15 +246,15 @@ long kvm_arch_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl,
+ 			return -EFAULT;
+ 
+ 		if (irq.irq == KVM_INTERRUPT_SET)
+-			return kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_VS_EXT);
++			return kvm_h_vcpu_set_interrupt(vcpu, IRQ_VS_EXT);
+ 		else
+-			return kvm_riscv_vcpu_unset_interrupt(vcpu, IRQ_VS_EXT);
++			return kvm_h_vcpu_unset_interrupt(vcpu, IRQ_VS_EXT);
+ 	}
+ 
+ 	return -ENOIOCTLCMD;
+ }
+ 
+-long kvm_arch_vcpu_ioctl(struct file *filp,
++long kvm_h_vcpu_ioctl(struct file *filp,
+ 			 unsigned int ioctl, unsigned long arg)
+ {
+ 	struct kvm_vcpu *vcpu = filp->private_data;
+@@ -326,40 +301,40 @@ long kvm_arch_vcpu_ioctl(struct file *filp,
+ 	return r;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_get_sregs(struct kvm_vcpu *vcpu,
++int kvm_h_vcpu_get_sregs(struct kvm_vcpu *vcpu,
+ 				  struct kvm_sregs *sregs)
+ {
+ 	return -EINVAL;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_set_sregs(struct kvm_vcpu *vcpu,
++int kvm_h_vcpu_set_sregs(struct kvm_vcpu *vcpu,
+ 				  struct kvm_sregs *sregs)
+ {
+ 	return -EINVAL;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_get_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
++int kvm_h_vcpu_get_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
+ {
+ 	return -EINVAL;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_set_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
++int kvm_h_vcpu_set_fpu(struct kvm_vcpu *vcpu, struct kvm_fpu *fpu)
+ {
+ 	return -EINVAL;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_translate(struct kvm_vcpu *vcpu,
++int kvm_h_vcpu_translate(struct kvm_vcpu *vcpu,
+ 				  struct kvm_translation *tr)
+ {
+ 	return -EINVAL;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_get_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
++int kvm_h_vcpu_get_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
+ {
+ 	return -EINVAL;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_set_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
++int kvm_h_vcpu_set_regs(struct kvm_vcpu *vcpu, struct kvm_regs *regs)
+ {
+ 	return -EINVAL;
+ }
+@@ -430,7 +405,7 @@ void kvm_riscv_vcpu_sync_interrupts(struct kvm_vcpu *vcpu)
+ 	kvm_riscv_vcpu_timer_sync(vcpu);
+ }
+ 
+-int kvm_riscv_vcpu_set_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
++int kvm_h_vcpu_set_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
+ {
+ 	unsigned long flags;
+ 
+@@ -458,7 +433,7 @@ int kvm_riscv_vcpu_set_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
+ 	return 0;
+ }
+ 
+-int kvm_riscv_vcpu_unset_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
++int kvm_h_vcpu_unset_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
+ {
+ 	unsigned long flags;
+ 
+@@ -484,7 +459,7 @@ int kvm_riscv_vcpu_unset_interrupt(struct kvm_vcpu *vcpu, unsigned int irq)
+ 	return 0;
+ }
+ 
+-bool kvm_riscv_vcpu_has_interrupts(struct kvm_vcpu *vcpu, u64 mask)
++bool kvm_h_vcpu_has_interrupts(struct kvm_vcpu *vcpu, u64 mask)
+ {
+ 	unsigned long flags;
+ 	unsigned long ie;
+@@ -536,7 +511,7 @@ bool kvm_riscv_vcpu_stopped(struct kvm_vcpu *vcpu)
+ 	return READ_ONCE(vcpu->arch.mp_state.mp_state) == KVM_MP_STATE_STOPPED;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_get_mpstate(struct kvm_vcpu *vcpu,
++int kvm_h_vcpu_get_mpstate(struct kvm_vcpu *vcpu,
+ 				    struct kvm_mp_state *mp_state)
+ {
+ 	*mp_state = READ_ONCE(vcpu->arch.mp_state);
+@@ -544,7 +519,7 @@ int kvm_arch_vcpu_ioctl_get_mpstate(struct kvm_vcpu *vcpu,
+ 	return 0;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
++int kvm_h_vcpu_set_mpstate(struct kvm_vcpu *vcpu,
+ 				    struct kvm_mp_state *mp_state)
+ {
+ 	int ret = 0;
+@@ -573,7 +548,7 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
+ 	return ret;
+ }
+ 
+-int kvm_arch_vcpu_ioctl_set_guest_debug(struct kvm_vcpu *vcpu,
++int kvm_h_vcpu_set_guest_debug(struct kvm_vcpu *vcpu,
+ 					struct kvm_guest_debug *dbg)
+ {
+ 	if (dbg->control & KVM_GUESTDBG_ENABLE)
+@@ -585,7 +560,7 @@ int kvm_arch_vcpu_ioctl_set_guest_debug(struct kvm_vcpu *vcpu,
+ 	return 0;
+ }
+ 
+-void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
++void kvm_h_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ {
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
+@@ -657,7 +632,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 	vcpu->cpu = cpu;
+ }
+ 
+-void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
++void kvm_h_vcpu_put(struct kvm_vcpu *vcpu)
+ {
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
+@@ -812,7 +787,7 @@ static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+ 	/*
+ 	 * We save trap CSRs (such as SEPC, SCAUSE, STVAL, HTVAL, and
+ 	 * HTINST) here because we do local_irq_enable() after this
+-	 * function in kvm_arch_vcpu_ioctl_run() which can result in
++	 * function in kvm_h_vcpu_run() which can result in
+ 	 * an interrupt immediately after local_irq_enable() and can
+ 	 * potentially change trap CSRs.
+ 	 */
+@@ -890,7 +865,7 @@ static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+ 	kvm_riscv_vcpu_swap_in_host_state(vcpu);
+ }
+ 
+-int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
++int kvm_h_vcpu_run(struct kvm_vcpu *vcpu)
+ {
+ 	int ret;
+ 	struct kvm_cpu_trap trap;
+diff --git a/arch/riscv/kvm/vcpu_config.c b/arch/riscv/kvm/vcpu_config.c
+index 9b8e4f1f12..545fbf3cd8 100644
+--- a/arch/riscv/kvm/vcpu_config.c
++++ b/arch/riscv/kvm/vcpu_config.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/kvm_nacl.h>
+ 
+ #define KVM_HEDELEG_DEFAULT	(BIT(EXC_INST_MISALIGNED) | \
+diff --git a/arch/riscv/kvm/vcpu_exit.c b/arch/riscv/kvm/vcpu_exit.c
+index cab46eb32e..d8d1630fab 100644
+--- a/arch/riscv/kvm/vcpu_exit.c
++++ b/arch/riscv/kvm/vcpu_exit.c
+@@ -7,6 +7,8 @@
+  */
+ 
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/csr.h>
+ #include <asm/insn-def.h>
+ #include <asm/kvm_mmu.h>
+diff --git a/arch/riscv/kvm/vcpu_fp.c b/arch/riscv/kvm/vcpu_fp.c
+index bb11e6757d..aad0eed090 100644
+--- a/arch/riscv/kvm/vcpu_fp.c
++++ b/arch/riscv/kvm/vcpu_fp.c
+@@ -10,6 +10,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/nospec.h>
+ #include <linux/uaccess.h>
+ #include <asm/cpufeature.h>
+diff --git a/arch/riscv/kvm/vcpu_insn.c b/arch/riscv/kvm/vcpu_insn.c
+index af752275c2..5a02b1d6ca 100644
+--- a/arch/riscv/kvm/vcpu_insn.c
++++ b/arch/riscv/kvm/vcpu_insn.c
+@@ -6,6 +6,8 @@
+ 
+ #include <linux/bitops.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ 
+ #include <asm/cpufeature.h>
+ #include <asm/insn.h>
+@@ -67,7 +69,7 @@ static int truly_virtual_insn(struct kvm_vcpu *vcpu, struct kvm_run *run,
+  */
+ void kvm_riscv_vcpu_wfi(struct kvm_vcpu *vcpu)
+ {
+-	if (!kvm_arch_vcpu_runnable(vcpu)) {
++	if (!kvm_h_vcpu_runnable(vcpu)) {
+ 		kvm_vcpu_srcu_read_unlock(vcpu);
+ 		kvm_vcpu_halt(vcpu);
+ 		kvm_vcpu_srcu_read_lock(vcpu);
+diff --git a/arch/riscv/kvm/vcpu_onereg.c b/arch/riscv/kvm/vcpu_onereg.c
+index f16e25098a..4bb64e1c0a 100644
+--- a/arch/riscv/kvm/vcpu_onereg.c
++++ b/arch/riscv/kvm/vcpu_onereg.c
+@@ -13,6 +13,8 @@
+ #include <linux/nospec.h>
+ #include <linux/uaccess.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/cacheflush.h>
+ #include <asm/cpufeature.h>
+ #include <asm/kvm_isa.h>
+diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
+index ea78861909..2a8271c97c 100644
+--- a/arch/riscv/kvm/vcpu_pmu.c
++++ b/arch/riscv/kvm/vcpu_pmu.c
+@@ -11,6 +11,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/nospec.h>
+ #include <linux/overflow.h>
+ #include <linux/perf/riscv_pmu.h>
+@@ -329,7 +331,7 @@ static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
+ 	perf_event->hw.sample_period = period;
+ 
+ 	set_bit(pmc->idx, kvpmu->pmc_overflown);
+-	kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
++	kvm_h_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
+ 
+ 	rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
+ }
+diff --git a/arch/riscv/kvm/vcpu_sbi.c b/arch/riscv/kvm/vcpu_sbi.c
+index 1c4f874368..8e17f8029e 100644
+--- a/arch/riscv/kvm/vcpu_sbi.c
++++ b/arch/riscv/kvm/vcpu_sbi.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_sbi.h>
+ 
+diff --git a/arch/riscv/kvm/vcpu_sbi_base.c b/arch/riscv/kvm/vcpu_sbi_base.c
+index 06fdd5f693..e999fffa26 100644
+--- a/arch/riscv/kvm/vcpu_sbi_base.c
++++ b/arch/riscv/kvm/vcpu_sbi_base.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/version.h>
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_sbi.h>
+diff --git a/arch/riscv/kvm/vcpu_sbi_forward.c b/arch/riscv/kvm/vcpu_sbi_forward.c
+index 5a3c75eb23..c6f07eac9d 100644
+--- a/arch/riscv/kvm/vcpu_sbi_forward.c
++++ b/arch/riscv/kvm/vcpu_sbi_forward.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/kvm_vcpu_sbi.h>
+ #include <asm/sbi.h>
+ 
+diff --git a/arch/riscv/kvm/vcpu_sbi_fwft.c b/arch/riscv/kvm/vcpu_sbi_fwft.c
+index 79a83f1145..91de24679e 100644
+--- a/arch/riscv/kvm/vcpu_sbi_fwft.c
++++ b/arch/riscv/kvm/vcpu_sbi_fwft.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/cpufeature.h>
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_sbi.h>
+diff --git a/arch/riscv/kvm/vcpu_sbi_hsm.c b/arch/riscv/kvm/vcpu_sbi_hsm.c
+index 06a15629c2..e2b6861e24 100644
+--- a/arch/riscv/kvm/vcpu_sbi_hsm.c
++++ b/arch/riscv/kvm/vcpu_sbi_hsm.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/wordpart.h>
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_sbi.h>
+diff --git a/arch/riscv/kvm/vcpu_sbi_pmu.c b/arch/riscv/kvm/vcpu_sbi_pmu.c
+index a020d979d1..dcba1d129c 100644
+--- a/arch/riscv/kvm/vcpu_sbi_pmu.c
++++ b/arch/riscv/kvm/vcpu_sbi_pmu.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/csr.h>
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_sbi.h>
+diff --git a/arch/riscv/kvm/vcpu_sbi_replace.c b/arch/riscv/kvm/vcpu_sbi_replace.c
+index c2f1f7f264..78af505c43 100644
+--- a/arch/riscv/kvm/vcpu_sbi_replace.c
++++ b/arch/riscv/kvm/vcpu_sbi_replace.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_timer.h>
+ #include <asm/kvm_vcpu_pmu.h>
+@@ -78,7 +80,7 @@ static int kvm_sbi_ext_ipi_handler(struct kvm_vcpu *vcpu, struct kvm_run *run,
+ 			if (!(hmask & (1UL << hart_bit)))
+ 				continue;
+ 		}
+-		ret = kvm_riscv_vcpu_set_interrupt(tmp, IRQ_VS_SOFT);
++		ret = kvm_h_vcpu_set_interrupt(tmp, IRQ_VS_SOFT);
+ 		if (ret < 0)
+ 			break;
+ 		sentmask |= 1UL << hart_bit;
+diff --git a/arch/riscv/kvm/vcpu_sbi_sta.c b/arch/riscv/kvm/vcpu_sbi_sta.c
+index ebdd1435ab..b2e911d0ee 100644
+--- a/arch/riscv/kvm/vcpu_sbi_sta.c
++++ b/arch/riscv/kvm/vcpu_sbi_sta.c
+@@ -6,6 +6,8 @@
+ #include <linux/kconfig.h>
+ #include <linux/kernel.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/mm.h>
+ #include <linux/sizes.h>
+ #include <linux/uaccess.h>
+diff --git a/arch/riscv/kvm/vcpu_sbi_system.c b/arch/riscv/kvm/vcpu_sbi_system.c
+index 6f64a59e5d..298e60cfa1 100644
+--- a/arch/riscv/kvm/vcpu_sbi_system.c
++++ b/arch/riscv/kvm/vcpu_sbi_system.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/wordpart.h>
+ 
+ #include <asm/kvm_vcpu_sbi.h>
+diff --git a/arch/riscv/kvm/vcpu_sbi_v01.c b/arch/riscv/kvm/vcpu_sbi_v01.c
+index de544ea3f2..75899714c4 100644
+--- a/arch/riscv/kvm/vcpu_sbi_v01.c
++++ b/arch/riscv/kvm/vcpu_sbi_v01.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/sbi.h>
+ #include <asm/kvm_vcpu_timer.h>
+ #include <asm/kvm_vcpu_sbi.h>
+@@ -44,7 +46,7 @@ static int kvm_sbi_ext_v01_handler(struct kvm_vcpu *vcpu, struct kvm_run *run,
+ 		ret = kvm_riscv_vcpu_timer_next_event(vcpu, next_cycle);
+ 		break;
+ 	case SBI_EXT_0_1_CLEAR_IPI:
+-		ret = kvm_riscv_vcpu_unset_interrupt(vcpu, IRQ_VS_SOFT);
++		ret = kvm_h_vcpu_unset_interrupt(vcpu, IRQ_VS_SOFT);
+ 		break;
+ 	case SBI_EXT_0_1_SEND_IPI:
+ 		if (cp->a0) {
+@@ -56,13 +58,13 @@ static int kvm_sbi_ext_v01_handler(struct kvm_vcpu *vcpu, struct kvm_run *run,
+ 				rvcpu = kvm_get_vcpu_by_id(vcpu->kvm, i);
+ 				if (!rvcpu)
+ 					continue;
+-				ret = kvm_riscv_vcpu_set_interrupt(rvcpu, IRQ_VS_SOFT);
++				ret = kvm_h_vcpu_set_interrupt(rvcpu, IRQ_VS_SOFT);
+ 				if (ret < 0)
+ 					break;
+ 			}
+ 		} else {
+ 			kvm_for_each_vcpu(i, rvcpu, kvm) {
+-				ret = kvm_riscv_vcpu_set_interrupt(rvcpu, IRQ_VS_SOFT);
++				ret = kvm_h_vcpu_set_interrupt(rvcpu, IRQ_VS_SOFT);
+ 				if (ret < 0)
+ 					break;
+ 			}
+diff --git a/arch/riscv/kvm/vcpu_timer.c b/arch/riscv/kvm/vcpu_timer.c
+index 79500aa611..89fdb4bf6c 100644
+--- a/arch/riscv/kvm/vcpu_timer.c
++++ b/arch/riscv/kvm/vcpu_timer.c
+@@ -9,6 +9,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/uaccess.h>
+ #include <clocksource/timer-riscv.h>
+ #include <asm/delay.h>
+@@ -54,7 +56,7 @@ static enum hrtimer_restart kvm_riscv_vcpu_hrtimer_expired(struct hrtimer *h)
+ 	}
+ 
+ 	t->next_set = false;
+-	kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_VS_TIMER);
++	kvm_h_vcpu_set_interrupt(vcpu, IRQ_VS_TIMER);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+@@ -94,7 +96,7 @@ static int kvm_riscv_vcpu_update_hrtimer(struct kvm_vcpu *vcpu, u64 ncycles)
+ 	if (!t->init_done)
+ 		return -EINVAL;
+ 
+-	kvm_riscv_vcpu_unset_interrupt(vcpu, IRQ_VS_TIMER);
++	kvm_h_vcpu_unset_interrupt(vcpu, IRQ_VS_TIMER);
+ 
+ 	delta_ns = kvm_riscv_delta_cycles2ns(ncycles, gt, t);
+ 	t->next_cycles = ncycles;
+diff --git a/arch/riscv/kvm/vcpu_vector.c b/arch/riscv/kvm/vcpu_vector.c
+index fefc2857f7..0be5ee3598 100644
+--- a/arch/riscv/kvm/vcpu_vector.c
++++ b/arch/riscv/kvm/vcpu_vector.c
+@@ -10,6 +10,8 @@
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <linux/nospec.h>
+ #include <linux/uaccess.h>
+ #include <asm/cpufeature.h>
+diff --git a/arch/riscv/kvm/vm.c b/arch/riscv/kvm/vm.c
+index e524983543..bde1b93391 100644
+--- a/arch/riscv/kvm/vm.c
++++ b/arch/riscv/kvm/vm.c
+@@ -11,24 +11,11 @@
+ #include <linux/module.h>
+ #include <linux/uaccess.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/kvm_mmu.h>
+ 
+-const struct kvm_stats_desc kvm_vm_stats_desc[] = {
+-	KVM_GENERIC_VM_STATS()
+-};
+-static_assert(ARRAY_SIZE(kvm_vm_stats_desc) ==
+-		sizeof(struct kvm_vm_stat) / sizeof(u64));
+-
+-const struct kvm_stats_header kvm_vm_stats_header = {
+-	.name_size = KVM_STATS_NAME_SIZE,
+-	.num_desc = ARRAY_SIZE(kvm_vm_stats_desc),
+-	.id_offset =  sizeof(struct kvm_stats_header),
+-	.desc_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE,
+-	.data_offset = sizeof(struct kvm_stats_header) + KVM_STATS_NAME_SIZE +
+-		       sizeof(kvm_vm_stats_desc),
+-};
+-
+-int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
++int kvm_h_init_vm(struct kvm *kvm, unsigned long type)
+ {
+ 	int r;
+ 
+@@ -49,7 +36,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+ 	return 0;
+ }
+ 
+-void kvm_arch_destroy_vm(struct kvm *kvm)
++void kvm_h_destroy_vm(struct kvm *kvm)
+ {
+ 	kvm_destroy_vcpus(kvm);
+ 
+@@ -61,164 +48,7 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+ 	kvm_mmu_free_memory_cache(&kvm->arch.pgd_split_page_cache);
+ }
+ 
+-int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irql,
+-			  bool line_status)
+-{
+-	if (!irqchip_in_kernel(kvm))
+-		return -ENXIO;
+-
+-	return kvm_riscv_aia_inject_irq(kvm, irql->irq, irql->level);
+-}
+-
+-int kvm_set_msi(struct kvm_kernel_irq_routing_entry *e,
+-		struct kvm *kvm, int irq_source_id,
+-		int level, bool line_status)
+-{
+-	struct kvm_msi msi;
+-
+-	if (!level)
+-		return -1;
+-
+-	msi.address_lo = e->msi.address_lo;
+-	msi.address_hi = e->msi.address_hi;
+-	msi.data = e->msi.data;
+-	msi.flags = e->msi.flags;
+-	msi.devid = e->msi.devid;
+-
+-	return kvm_riscv_aia_inject_msi(kvm, &msi);
+-}
+-
+-static int kvm_riscv_set_irq(struct kvm_kernel_irq_routing_entry *e,
+-			     struct kvm *kvm, int irq_source_id,
+-			     int level, bool line_status)
+-{
+-	return kvm_riscv_aia_inject_irq(kvm, e->irqchip.pin, level);
+-}
+-
+-int kvm_riscv_setup_default_irq_routing(struct kvm *kvm, u32 lines)
+-{
+-	struct kvm_irq_routing_entry *ents;
+-	int i, rc;
+-
+-	ents = kzalloc_objs(*ents, lines);
+-	if (!ents)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < lines; i++) {
+-		ents[i].gsi = i;
+-		ents[i].type = KVM_IRQ_ROUTING_IRQCHIP;
+-		ents[i].u.irqchip.irqchip = 0;
+-		ents[i].u.irqchip.pin = i;
+-	}
+-	rc = kvm_set_irq_routing(kvm, ents, lines, 0);
+-	kfree(ents);
+-
+-	return rc;
+-}
+-
+-bool kvm_arch_can_set_irq_routing(struct kvm *kvm)
+-{
+-	return irqchip_in_kernel(kvm);
+-}
+-
+-int kvm_set_routing_entry(struct kvm *kvm,
+-			  struct kvm_kernel_irq_routing_entry *e,
+-			  const struct kvm_irq_routing_entry *ue)
+-{
+-	int r = -EINVAL;
+-
+-	switch (ue->type) {
+-	case KVM_IRQ_ROUTING_IRQCHIP:
+-		e->set = kvm_riscv_set_irq;
+-		e->irqchip.irqchip = ue->u.irqchip.irqchip;
+-		e->irqchip.pin = ue->u.irqchip.pin;
+-		if ((e->irqchip.pin >= KVM_IRQCHIP_NUM_PINS) ||
+-		    (e->irqchip.irqchip >= KVM_NR_IRQCHIPS))
+-			goto out;
+-		break;
+-	case KVM_IRQ_ROUTING_MSI:
+-		e->set = kvm_set_msi;
+-		e->msi.address_lo = ue->u.msi.address_lo;
+-		e->msi.address_hi = ue->u.msi.address_hi;
+-		e->msi.data = ue->u.msi.data;
+-		e->msi.flags = ue->flags;
+-		e->msi.devid = ue->u.msi.devid;
+-		break;
+-	default:
+-		goto out;
+-	}
+-	r = 0;
+-out:
+-	return r;
+-}
+-
+-int kvm_arch_set_irq_inatomic(struct kvm_kernel_irq_routing_entry *e,
+-			      struct kvm *kvm, int irq_source_id, int level,
+-			      bool line_status)
+-{
+-	if (!level)
+-		return -EWOULDBLOCK;
+-
+-	switch (e->type) {
+-	case KVM_IRQ_ROUTING_MSI:
+-		return kvm_set_msi(e, kvm, irq_source_id, level, line_status);
+-
+-	case KVM_IRQ_ROUTING_IRQCHIP:
+-		return kvm_riscv_set_irq(e, kvm, irq_source_id,
+-					 level, line_status);
+-	}
+-
+-	return -EWOULDBLOCK;
+-}
+-
+-bool kvm_arch_irqchip_in_kernel(struct kvm *kvm)
+-{
+-	return irqchip_in_kernel(kvm);
+-}
+-
+-int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+-{
+-	int r;
+-
+-	switch (ext) {
+-	case KVM_CAP_IRQCHIP:
+-		r = kvm_riscv_aia_available();
+-		break;
+-	case KVM_CAP_IOEVENTFD:
+-	case KVM_CAP_USER_MEMORY:
+-	case KVM_CAP_DESTROY_MEMORY_REGION_WORKS:
+-	case KVM_CAP_ONE_REG:
+-	case KVM_CAP_READONLY_MEM:
+-	case KVM_CAP_MP_STATE:
+-	case KVM_CAP_IMMEDIATE_EXIT:
+-	case KVM_CAP_SET_GUEST_DEBUG:
+-	case KVM_CAP_PRE_FAULT_MEMORY:
+-		r = 1;
+-		break;
+-	case KVM_CAP_NR_VCPUS:
+-		r = min_t(unsigned int, num_online_cpus(), KVM_MAX_VCPUS);
+-		break;
+-	case KVM_CAP_MAX_VCPUS:
+-		r = KVM_MAX_VCPUS;
+-		break;
+-	case KVM_CAP_NR_MEMSLOTS:
+-		r = KVM_USER_MEM_SLOTS;
+-		break;
+-	case KVM_CAP_VM_GPA_BITS:
+-		if (!kvm)
+-			r = kvm_riscv_gstage_gpa_bits(kvm_riscv_gstage_max_pgd_levels);
+-		else
+-			r = kvm_riscv_gstage_gpa_bits(kvm->arch.pgd_levels);
+-		break;
+-	default:
+-		r = 0;
+-		break;
+-	}
+-
+-	return r;
+-}
+-
+-int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
++int kvm_h_vm_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
+ {
+ 	if (cap->flags)
+ 		return -EINVAL;
+@@ -272,7 +102,7 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
+ 	}
+ }
+ 
+-int kvm_arch_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
++int kvm_h_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+ {
+ 	return -EINVAL;
+ }
+diff --git a/arch/riscv/kvm/vmid.c b/arch/riscv/kvm/vmid.c
+index c15bdb1dd8..d83ba78d6d 100644
+--- a/arch/riscv/kvm/vmid.c
++++ b/arch/riscv/kvm/vmid.c
+@@ -13,6 +13,8 @@
+ #include <linux/module.h>
+ #include <linux/smp.h>
+ #include <linux/kvm_host.h>
++#include <asm/kvm_riscv_ops.h>
++#include "h_ops.h"
+ #include <asm/csr.h>
+ #include <asm/kvm_mmu.h>
+ #include <asm/kvm_tlb.h>
+diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
+index 572b854edf..aa058b82e4 100644
+--- a/virt/kvm/dirty_ring.c
++++ b/virt/kvm/dirty_ring.c
+@@ -259,6 +259,7 @@ bool kvm_dirty_ring_check_request(struct kvm_vcpu *vcpu)
+ 
+ 	return false;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_dirty_ring_check_request);
+ 
+ struct page *kvm_dirty_ring_get_page(struct kvm_dirty_ring *ring, u32 offset)
+ {
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index be9f4cc6e2..a5f26844fa 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -69,7 +69,6 @@
+ 
+ #include <linux/kvm_dirty_ring.h>
+ 
+-
+ /* Worst case buffer size needed for holding an integer. */
+ #define ITOA_MAX_LEN 12
+ 
+@@ -274,6 +273,7 @@ bool kvm_make_vcpus_request_mask(struct kvm *kvm, unsigned int req,
+ 
+ 	return called;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_vcpus_request_mask);
+ 
+ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
+ {
+@@ -331,6 +331,7 @@ void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
+ 	 */
+ 	kvm_flush_remote_tlbs(kvm);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs_range);
+ 
+ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
+ 				   const struct kvm_memory_slot *memslot)
+@@ -345,6 +346,7 @@ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
+ 	lockdep_assert_held(&kvm->slots_lock);
+ 	kvm_flush_remote_tlbs_range(kvm, memslot->base_gfn, memslot->npages);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs_memslot);
+ 
+ #ifdef KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE
+ static inline void *mmu_memory_cache_alloc_obj(struct kvm_mmu_memory_cache *mc,
+@@ -401,16 +403,19 @@ int __kvm_mmu_topup_memory_cache(struct kvm_mmu_memory_cache *mc, int capacity,
+ 	}
+ 	return 0;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(__kvm_mmu_topup_memory_cache);
+ 
+ int kvm_mmu_topup_memory_cache(struct kvm_mmu_memory_cache *mc, int min)
+ {
+ 	return __kvm_mmu_topup_memory_cache(mc, KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, min);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_mmu_topup_memory_cache);
+ 
+ int kvm_mmu_memory_cache_nr_free_objects(struct kvm_mmu_memory_cache *mc)
+ {
+ 	return mc->nobjs;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_mmu_memory_cache_nr_free_objects);
+ 
+ void kvm_mmu_free_memory_cache(struct kvm_mmu_memory_cache *mc)
+ {
+@@ -426,6 +431,7 @@ void kvm_mmu_free_memory_cache(struct kvm_mmu_memory_cache *mc)
+ 	mc->objects = NULL;
+ 	mc->capacity = 0;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_mmu_free_memory_cache);
+ 
+ void *kvm_mmu_memory_cache_alloc(struct kvm_mmu_memory_cache *mc)
+ {
+@@ -438,6 +444,7 @@ void *kvm_mmu_memory_cache_alloc(struct kvm_mmu_memory_cache *mc)
+ 	BUG_ON(!p);
+ 	return p;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_mmu_memory_cache_alloc);
+ #endif
+ 
+ static void kvm_vcpu_init(struct kvm_vcpu *vcpu, struct kvm *kvm, unsigned id)
+@@ -1007,7 +1014,6 @@ static umode_t kvm_stats_debugfs_mode(const struct kvm_stats_desc *desc)
+ 	}
+ }
+ 
+-
+ static void kvm_destroy_vm_debugfs(struct kvm *kvm)
+ {
+ 	int i;
+@@ -2351,7 +2357,6 @@ static int kvm_get_dirty_log_protect(struct kvm *kvm, struct kvm_dirty_log *log)
+ 	return 0;
+ }
+ 
+-
+ /**
+  * kvm_vm_ioctl_get_dirty_log - get and clear the log of dirty pages in a slot
+  * @kvm: kvm instance
+@@ -2882,6 +2887,7 @@ unsigned long gfn_to_hva_memslot_prot(struct kvm_memory_slot *slot,
+ 
+ 	return hva;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(gfn_to_hva_memslot_prot);
+ 
+ unsigned long gfn_to_hva_prot(struct kvm *kvm, gfn_t gfn, bool *writable)
+ {
+@@ -2896,6 +2902,7 @@ unsigned long kvm_vcpu_gfn_to_hva_prot(struct kvm_vcpu *vcpu, gfn_t gfn, bool *w
+ 
+ 	return gfn_to_hva_memslot_prot(slot, gfn, writable);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_vcpu_gfn_to_hva_prot);
+ 
+ static bool kvm_is_ad_tracked_page(struct page *page)
+ {
+@@ -3684,6 +3691,7 @@ void kvm_sigset_activate(struct kvm_vcpu *vcpu)
+ 	 */
+ 	sigprocmask(SIG_SETMASK, &vcpu->sigset, &current->real_blocked);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_sigset_activate);
+ 
+ void kvm_sigset_deactivate(struct kvm_vcpu *vcpu)
+ {
+@@ -3693,6 +3701,7 @@ void kvm_sigset_deactivate(struct kvm_vcpu *vcpu)
+ 	sigprocmask(SIG_SETMASK, &current->real_blocked, NULL);
+ 	sigemptyset(&current->real_blocked);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_sigset_deactivate);
+ 
+ static void grow_halt_poll_ns(struct kvm_vcpu *vcpu)
+ {
+@@ -3788,6 +3797,7 @@ bool kvm_vcpu_block(struct kvm_vcpu *vcpu)
+ 
+ 	return waited;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_vcpu_block);
+ 
+ static inline void update_halt_poll_stats(struct kvm_vcpu *vcpu, ktime_t start,
+ 					  ktime_t end, bool success)
+@@ -6567,6 +6577,7 @@ struct kvm_vcpu * __percpu *kvm_get_running_vcpus(void)
+ {
+         return &kvm_running_vcpu;
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_get_running_vcpus);
+ 
+ #ifdef CONFIG_GUEST_PERF_EVENTS
+ static unsigned int kvm_guest_state(void)
+@@ -6610,10 +6621,12 @@ void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
+ 
+ 	perf_register_guest_info_callbacks(&kvm_guest_cbs);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(__kvm_register_perf_callbacks);
+ void kvm_unregister_perf_callbacks(void)
+ {
+ 	perf_unregister_guest_info_callbacks(&kvm_guest_cbs);
+ }
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_unregister_perf_callbacks);
+ #endif
+ 
+ int kvm_init(unsigned vcpu_size, unsigned vcpu_align, struct module *module)
 -- 
 2.43.0
 
