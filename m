@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797863573;
-	b=RgaMxnSjRJMpl19EJvrgbpthwfj/yPXur4M1Gq3eMrpQQ5FDm939ylbbf7gD2+bLcuAJ
-	 881OGyai179v5X5FHbzO7ryOSOFfWdpHPmBGImZlWacJgRPVR5JF2V2V4WhaDiF2G+85M
-	 nJaOmVIs/0stHgDDNUqPJ/O1NVs1BYRvX0O2AjUOGaziSzbniyr3mH36m86ptcCxTnkGl
-	 wyghkztuEutAv/CXOkobBYO7Pjd3o++Mf6gYK4WjHqq3kj0fAeIYPNMv5FZRYeNBMABL2
-	 M75b5h1JabXioIVhPR/7lobpmgmgbRosY7Z/6YMiRgHOyUGf0HswN/EaHW02O7v/N8w==
+	b=Fq/m4s1GZFXz7L63DAQo1xcSwzq8iHA+zQLvh+wM3sgx91lgrGFi+LXZaS9fTgYvpYKo
+	 skLclvpBLLQUNMYdbvcDgJ00nVy4o/nTY2S8659nIUDsixFWMMogFe23LcwTJW4Wex02z
+	 bPkDcSnerqtOLaf1YciotIIWXJ+jfkMHrca9CVu85qHU4buy8soRbK6I4KcF+vRron0bC
+	 cHwuFW1ytvnUFzJahrJIGpDIakyE4gmUmFpSTsp54aFUtZH7/UOYPynl1iwtG63PX6Bzt
+	 EoD+EKPNAw9ML1zjpT2bRbjbXgPaFGftMX1eVgDYRTGAekxNlX6v9zTgSMTaXhyz5MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797863573;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=Vd6XbhfcQuaZ+oU4/gItqSuq5wfm2I59pcUeFLIDCc1Vrp9kKbJxQdHfBYpHsaPsGHKq
-	 U/IMTpp7YMmTVrnmINm/e+Haqv8lFzWeuyvNCdvENMaH2+uOoxOYnMms4NmRqezKMivM5
-	 NZqkrzwwAhQcOTdR/TeQXS34ltYGFP6TZ3Wd5Ql6Sz0AFJdFDfnCzAAj7bDryGCR3lTEz
-	 CLGyv/s2nTPaESEmMAAXhMoJkxC8kXuhBQzA7buQ7JcxYi3ckiQ6ngoROpCORxSIui2wN
-	 iSHgZh/2Js2C3YwGHrEB+XvifBJ1Gr45+N06s8zpbLRr5V9SNSDj0nVYBSLcPdA/i4g==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Gks26Lm/XuavfaZbq8d8sv7OjGFnTgME7q+m9nN/eeI=;
+	b=NH37hA1AzQRAtgX9UhDLmlLbs5wkS2UTdnbJ3sk/oDziGgKFdL3fU8fFAcjzc5YUfwZf
+	 Y2xgH/KiMsEgXcrobowGEYsy9cevrQ2bBX12bXwuTjLiJmbqaTgdPq1oJLDlFup0CEsR/
+	 vFjCtIFOAvQtyz7pm8aoioF13dHZtFzC9DSYLWc9BP98ycbSZTkKOyJKVea5ZKFfVPcGh
+	 ZOlVAqVi94PtKgFsfVRoUCXstv8Fwe1d4dCb1CYR7VtlNUO3o0Ii/iMwpjisUDlAeA0tP
+	 ZBMJRsh+bvRHAfnpyrw7alaowRlQYXzeN0qBjKNV962+etX/zW9+wPF4dAYnU0PeblA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CYl4Hyhr;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA31606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC322606A335;
 	Mon, 21 Dec 2026 14:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC322606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov
-Date: Mon, 21 Dec 2026 15:32:48 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797863570;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=tA9UKclrlcqkNQInZdnxOoGbg7R4B6hEn3LVuU6QmW+37SAV9Bis8Kjqc2x2apKoPgcxao
-	wTdTRS4c1NvVwo7MUVWU8+1sBEuBijdAny9Snijs7jn7FYDJepygPE50lF48d0ko/bBjst
-	hn+bj8XfE0v1SL1DfLiud+xmro8qEHL5pb48zqehymZ5dgwdqQNW2Q+bOkPYQBzNO9HU75
-	OfE4AMpoDFpU9Sf+HLbi0hUOUzYyum/rVN9wM6Dyk0N+t6V8DFvIXx1cLZQLFwJ7SJV4Oo
-	+BxbAtaBXoQ5i+9E/p++002Yi4BIrXiJHGbHGn6+ETBdjBxvdP3qQk7IsW89Eg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797863570;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=+wK5sRovKPNa76twBoM1EOYAs9eAhx+3E8hBurz+ZCEtJmVSpmdm4aOBqi6r9gZj2WK4YX
-	0tfh8iIc3Hz6LTAg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Message-ID: <20261221143248.qYFbdX5B@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CYl4Hyhr
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBULCn174243;
+	Mon, 21 Dec 2026 14:32:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=Gks26Lm/XuavfaZbq
+	8d8sv7OjGFnTgME7q+m9nN/eeI=; b=CYl4HyhrbmYoY6HB7rg0usASauJk+qsMl
+	1e5UZ7PsIy03HRMKmF+npbkd02mUfm4o5aDBJdnH/JaAjordBQQCKJIui+J+KJlU
+	M69sTPO56vk1Qwe265p7wk2TozQpe3kTt5u6E5SXbhbgpUnbeI3DbMo9vjgm0y3L
+	1PEB69Dr2bgNQn3yIwbFBB6HbJzRiovi8yyXCTPcRofiMd+Vmi4jOah2Rv5/qioX
+	M4UyS86bUzNFbhteH6+yW1ixUZ6kNpsVt6CHhGumHJiSh4Lf8Mheo1gHshJpnCG5
+	Hq0jQg+Yp1g62I9YB2kTnAaTmbMVxt3yiVa20DMjukIt8vOILdmQA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpagq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:32:35 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYDws3214306;
+	Mon, 21 Dec 2026 14:32:34 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pw9vk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:32:34 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEWXii30868042
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:32:33 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 53DB658063;
+	Mon, 21 Dec 2026 14:32:33 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D35845805E;
+	Mon, 21 Dec 2026 14:32:24 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:32:24 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Vipin Sharma <vipinsh@google.com>,
+        Raghavendra Rao Ananta <rananta@google.com>,
+        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
+        Josh Hilke <jrhilke@google.com>,
+        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
+        linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH 05/15] vfio: selftests: Add sPAPR TCE v2 IOMMU support
+Date: Mon, 21 Dec 2026 20:00:59 +0530
+Message-ID: <20261221143109.90438-6-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,25 +106,380 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: xm4Z98VWPqPLk-fPf0UGZLB2nTANUnVy
+X-Proofpoint-GUID: mtXa3B9qAws8HqKCbyMr8ZjfxxpgWjFy
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b293883 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=QCGfEXOeKLB-YOmnERAA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXzrYZ5fL0+0Xq
+ Agcc2E1j6oLAIqE/zg+4l4FsZcfaBDHgn7qjB4gWOGWJT1Z4Gc1VhyLnfWrYCdvCFIFxcOz6T2K
+ EwguKK926EnXQk2VhGJ1aevf+/bTcSU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/uh324WsnwlD
+ 4rZXJPJZV7sshiPipDQlqRM6vxTM7vgOo37voj7JjgPQwd0hc3XeInUG3MeBg8LubE3+a4kww6J
+ JtO9eDB1bO6iSq1Qx9usOM8DuaFqwFlx9u/VyN9TFfbIFQjXRqbvy9YM6GJVKmpe29cGCaCTCR/
+ 3rquY+F/eTj6NQVkV0hfzBcV4QeZREbElxpGEvm/LjzKIFX2YWl1pHQnIfIVgLn8TE6jnRH1J3H
+ 9j0lDXoa5DBgOdXhHeC5LbclqAqlpe418bR+rSkRjXTimyQEQiRRMHAisCXWIvR6xurB4n/d+X/
+ mFlcM73TkuHm9WgAbuK21ZeJJHB+eN7KmFBkWxZzZ2v2B6W3OhAXITw0dE4SGquahr2edcM4vpd
+ 0n+DR7T8Nhr1q9rAjEHCQ5Xz4eDY9bjlVlD5BcyxhbwEt8QWGt7LS6MDVjVUUvsQ0sL7azt/o07
+ lZGakEDnyPi5PjicAeg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1011
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210035
 
-On 2026-12-18 21:43:02 [+0100], Th=C3=A9o Lebrun wrote:
-> do_be() runs with interrupts disabled and ends by sending a SIGBUS
-> signal to userspace if the bus error came from User Mode.
->=20
-> Sending a signal on PREEMPT_RT systems must be done with interrupts
-> enabled because of sighand->siglock; re-enable them just before the
-> force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-> do_msa_fpe().
->=20
-> local_irq_enable() is put before die_if_kernel() to shrink the
-> irqs-off section a tiny bit.
+Add the sPAPR TCE v2 mode of the legacy VFIO container and discover
+its default DMA window and dynamic window capabilities. Skip devices
+without a usable default window.
 
-This looks reasonable. You may have similar issues with breakpoints.
+Keep sPAPR-specific initialization in iommu_spapr.c, with inline
+stubs for other architectures.
 
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Defer default mode selection and generic mapping test variants
+until memory registration support is available.
 
-Sebastian
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+---
+ .../vfio/lib/include/libvfio/iommu.h          |   9 ++
+ .../vfio/lib/include/libvfio/iommu_spapr.h    | 109 +++++++++++++++++
+ tools/testing/selftests/vfio/lib/iommu.c      |   7 ++
+ .../testing/selftests/vfio/lib/iommu_spapr.c  | 110 ++++++++++++++++++
+ tools/testing/selftests/vfio/lib/libvfio.mk   |   4 +
+ .../selftests/vfio/lib/vfio_pci_device.c      |   2 +
+ 6 files changed, 241 insertions(+)
+ create mode 100644 tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
+ create mode 100644 tools/testing/selftests/vfio/lib/iommu_spapr.c
+
+diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h b/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h
+index 050f06979a7e..bab63fe85397 100644
+--- a/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h
++++ b/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h
+@@ -4,8 +4,10 @@
+ 
+ #include <linux/list.h>
+ #include <linux/types.h>
++#include <linux/vfio.h>
+ 
+ #include <libvfio/assert.h>
++#include <libvfio/iommu_spapr.h>
+ 
+ typedef u64 iova_t;
+ 
+@@ -28,8 +30,14 @@ struct iommu {
+ 	int iommufd;
+ 	u32 ioas_id;
+ 	struct list_head dma_regions;
++	struct iommu_spapr spapr;
+ };
+ 
++static inline bool iommu_is_spapr(const struct iommu *iommu)
++{
++	return iommu->mode->iommu_type == VFIO_SPAPR_TCE_v2_IOMMU;
++}
++
+ /*
+  * Return true if the running kernel supports @iommu_mode. Fails the test if
+  * @iommu_mode is not a known mode.
+@@ -80,6 +88,7 @@ struct iommu_iova_range *iommu_iova_ranges(struct iommu *iommu, u32 *nranges);
+ #define MODE_VFIO_TYPE1V2_IOMMU "vfio_type1v2_iommu"
+ #define MODE_IOMMUFD_COMPAT_TYPE1 "iommufd_compat_type1"
+ #define MODE_IOMMUFD_COMPAT_TYPE1V2 "iommufd_compat_type1v2"
++#define MODE_VFIO_SPAPR_TCE_V2_IOMMU "vfio_spapr_tce_v2_iommu"
+ #define MODE_IOMMUFD "iommufd"
+ 
+ /*
+diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
+new file mode 100644
+index 000000000000..24c269bcb3fd
+--- /dev/null
++++ b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
+@@ -0,0 +1,109 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef SELFTESTS_VFIO_LIB_INCLUDE_LIBVFIO_IOMMU_SPAPR_H
++#define SELFTESTS_VFIO_LIB_INCLUDE_LIBVFIO_IOMMU_SPAPR_H
++
++#include <errno.h>
++#include <stdbool.h>
++#include <stddef.h>
++
++#include <linux/overflow.h>
++#include <linux/types.h>
++
++struct iommu;
++struct iommu_iova_range;
++struct dma_region;
++
++/* Page size of the default window, which the kernel creates with 4K pages. */
++#define SPAPR_DEFAULT_WINDOW_PAGE_SHIFT	12
++
++/*
++ * A DMA window of the sPAPR TCE v2 IOMMU.
++ *
++ * @owned is true for a window created by the selftest, which is the only kind
++ * of window the selftest may remove. The platform's default window is never
++ * owned by the selftest.
++ */
++struct iommu_spapr_window {
++	u64 start;
++	u64 size;
++	u32 page_shift;
++	bool valid;
++	bool owned;
++};
++
++/*
++ * sPAPR TCE v2 state of a struct iommu.
++ *
++ * @default_window is the window provided by the platform. @ddw is the dynamic
++ * window created by the selftest, if any. @active is the window used for IOVA
++ * allocation: NULL until the IOMMU is initialized, then either &@default_window
++ * or &@ddw.
++ */
++struct iommu_spapr {
++	bool initialized;
++	bool ddw_supported;
++	u64 pgsizes;
++	u32 max_windows;
++	u32 levels;
++	struct iommu_spapr_window default_window;
++	struct iommu_spapr_window ddw;
++	struct iommu_spapr_window *active;
++};
++
++static inline bool
++iommu_spapr_window_last(const struct iommu_spapr_window *window, u64 *last)
++{
++	/* A window of one byte has no range with start < last. */
++	if (!window->valid || window->size < 2)
++		return false;
++
++	return !check_add_overflow(window->start, window->size - 1, last);
++}
++
++#ifdef __powerpc64__
++
++/*
++ * Query the platform's default DMA window and the DDW capabilities with
++ * VFIO_IOMMU_SPAPR_TCE_GET_INFO. Returns 0 or -errno.
++ */
++int vfio_iommu_spapr_tce_get_default(struct iommu *iommu,
++				     struct iommu_spapr_window *window);
++
++/*
++ * Initialize the sPAPR state of @iommu once the IOMMU type has been set on the
++ * container. Does nothing for other IOMMU modes. Never creates a window.
++ */
++void iommu_spapr_init(struct iommu *iommu);
++
++/* Return IOVA ranges of the active window. Free with free(). */
++struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
++						 u32 *nranges);
++
++#else /* !__powerpc64__ */
++
++static inline int
++vfio_iommu_spapr_tce_get_default(struct iommu *iommu,
++				 struct iommu_spapr_window *window)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline int vfio_iommu_spapr_unregister_memory(struct iommu *iommu,
++						     void *vaddr, u64 size)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline void iommu_spapr_init(struct iommu *iommu)
++{
++}
++
++static inline struct iommu_iova_range *
++iommu_spapr_iova_ranges(struct iommu *iommu, u32 *nranges)
++{
++	return NULL;
++}
++
++#endif /* __powerpc64__ */
++
++#endif /* SELFTESTS_VFIO_LIB_INCLUDE_LIBVFIO_IOMMU_SPAPR_H */
+diff --git a/tools/testing/selftests/vfio/lib/iommu.c b/tools/testing/selftests/vfio/lib/iommu.c
+index bfd6bac10116..5665be7db1e6 100644
+--- a/tools/testing/selftests/vfio/lib/iommu.c
++++ b/tools/testing/selftests/vfio/lib/iommu.c
+@@ -44,6 +44,11 @@ static const struct iommu_mode iommu_modes[] = {
+ 		.container_path = "/dev/vfio/vfio",
+ 		.iommu_type = VFIO_TYPE1v2_IOMMU,
+ 	},
++	{
++		.name = MODE_VFIO_SPAPR_TCE_V2_IOMMU,
++		.container_path = "/dev/vfio/vfio",
++		.iommu_type = VFIO_SPAPR_TCE_v2_IOMMU,
++	},
+ 	{
+ 		.name = MODE_IOMMUFD_COMPAT_TYPE1,
+ 		.container_path = "/dev/iommu",
+@@ -395,6 +400,8 @@ struct iommu_iova_range *iommu_iova_ranges(struct iommu *iommu, u32 *nranges)
+ 
+ 	if (iommu->iommufd)
+ 		ranges = iommufd_iova_ranges(iommu, nranges);
++	else if (iommu_is_spapr(iommu))
++		ranges = iommu_spapr_iova_ranges(iommu, nranges);
+ 	else
+ 		ranges = vfio_iommu_iova_ranges(iommu, nranges);
+ 
+diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testing/selftests/vfio/lib/iommu_spapr.c
+new file mode 100644
+index 000000000000..67b5d1f58f43
+--- /dev/null
++++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
+@@ -0,0 +1,110 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <pthread.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include <sys/ioctl.h>
++
++#include <linux/overflow.h>
++#include <linux/types.h>
++#include <linux/vfio.h>
++
++#include <libvfio.h>
++
++int vfio_iommu_spapr_tce_get_default(struct iommu *iommu,
++				     struct iommu_spapr_window *window)
++{
++	struct vfio_iommu_spapr_tce_info info = {
++		.argsz = sizeof(info),
++	};
++	struct iommu_spapr *spapr = &iommu->spapr;
++
++	if (ioctl(iommu->container_fd, VFIO_IOMMU_SPAPR_TCE_GET_INFO, &info))
++		return -errno;
++
++	*window = (struct iommu_spapr_window){
++		.start = info.dma32_window_start,
++		.size = info.dma32_window_size,
++		.page_shift = SPAPR_DEFAULT_WINDOW_PAGE_SHIFT,
++		.valid = info.dma32_window_size > 0,
++		.owned = false,
++	};
++
++	spapr->ddw_supported = false;
++	spapr->pgsizes = 0;
++	spapr->max_windows = 0;
++	spapr->levels = 0;
++
++	if (info.flags & VFIO_IOMMU_SPAPR_INFO_DDW) {
++		spapr->pgsizes = info.ddw.pgsizes;
++		spapr->max_windows = info.ddw.max_dynamic_windows_supported;
++		spapr->levels = info.ddw.levels;
++
++		/*
++		 * max_dynamic_windows_supported is the number of DMA windows
++		 * the container can have, which includes the default window:
++		 *
++		 *  - PowerNV always reports IOMMU_TABLE_GROUP_MAX_TABLES (2).
++		 *  - pseries reports (u32)-1 if DDW does not apply to the
++		 *    device, 1 if the hypervisor has no window left besides the
++		 *    default one, and 2 otherwise.
++		 *
++		 * So any value > 0 as an s32 together with page sizes means
++		 * that DDW is supported, but a value of 1 leaves no room for
++		 * an additional window.
++		 */
++		spapr->ddw_supported = (s32)spapr->max_windows > 0 &&
++				       spapr->pgsizes != 0;
++	}
++
++	return 0;
++}
++
++void iommu_spapr_init(struct iommu *iommu)
++{
++	static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
++	struct iommu_spapr *spapr = &iommu->spapr;
++	int ret;
++
++	if (!iommu_is_spapr(iommu))
++		return;
++
++	/* Several threads may set up devices that share one IOMMU. */
++	pthread_mutex_lock(&lock);
++
++	if (!spapr->initialized) {
++		ret = vfio_iommu_spapr_tce_get_default(iommu, &spapr->default_window);
++		VFIO_ASSERT_EQ(ret, 0, "VFIO_IOMMU_SPAPR_TCE_GET_INFO failed\n");
++		if (!spapr->default_window.valid) {
++			fprintf(stderr,
++				"Platform reports an empty default DMA window, skipping test.\n");
++			pthread_mutex_unlock(&lock);
++			exit(KSFT_SKIP);
++		}
++
++		spapr->active = &spapr->default_window;
++		spapr->initialized = true;
++	}
++
++	pthread_mutex_unlock(&lock);
++}
++
++struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
++						 u32 *nranges)
++{
++	const struct iommu_spapr_window *window = iommu->spapr.active;
++	struct iommu_iova_range *ranges;
++	u64 last;
++
++	VFIO_ASSERT_NOT_NULL(window, "sPAPR IOMMU is not initialized\n");
++	VFIO_ASSERT_TRUE(iommu_spapr_window_last(window, &last), "Active window is invalid\n");
++
++	ranges = calloc_assert(1, sizeof(*ranges));
++	ranges[0] = (struct iommu_iova_range){
++		.start = window->start,
++		.last = last,
++	};
++
++	*nranges = 1;
++	return ranges;
++}
+diff --git a/tools/testing/selftests/vfio/lib/libvfio.mk b/tools/testing/selftests/vfio/lib/libvfio.mk
+index eff95828719e..ba840fb606e6 100644
+--- a/tools/testing/selftests/vfio/lib/libvfio.mk
++++ b/tools/testing/selftests/vfio/lib/libvfio.mk
+@@ -10,6 +10,10 @@ LIBVFIO_C += sysfs.c
+ LIBVFIO_C += vfio_pci_device.c
+ LIBVFIO_C += vfio_pci_driver.c
+ 
++ifneq (,$(filter powerpc ppc64 ppc64le,$(ARCH)))
++LIBVFIO_C += iommu_spapr.c
++endif
++
+ ifeq ($(ARCH:x86_64=x86),x86)
+ LIBVFIO_C += drivers/ioat/ioat.c
+ LIBVFIO_C += drivers/dsa/dsa.c
+diff --git a/tools/testing/selftests/vfio/lib/vfio_pci_device.c b/tools/testing/selftests/vfio/lib/vfio_pci_device.c
+index ec5db91ae35b..2bbca944609b 100644
+--- a/tools/testing/selftests/vfio/lib/vfio_pci_device.c
++++ b/tools/testing/selftests/vfio/lib/vfio_pci_device.c
+@@ -410,6 +410,8 @@ void vfio_container_set_iommu(struct vfio_pci_device *device)
+ 		VFIO_FAIL("VFIO_SET_IOMMU(%s) failed unexpectedly: %s\n",
+ 			  iommu->mode->name, strerror(err));
+ 	}
++
++	iommu_spapr_init(iommu);
+ }
+ 
+ static void vfio_pci_container_setup(struct vfio_pci_device *device,
+-- 
+2.54.0
+
