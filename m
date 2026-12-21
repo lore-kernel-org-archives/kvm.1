@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872103;
-	b=HurBxXXU75e/BzuBUnSZSZ7tB9e2RoSMsL0D524lYarNCgVWXwTiaGuLnGtOCNLJTfkh
-	 IkQY7Y/u0D6z0kfbbogOVW8DLhI3hzRxqKE8Vel8PDEWYIc90Hv51d/9jFIrjDlXyf5E0
-	 mk5ZCeZntxMal+gFhSOFFdqqrU3sZqNHUp6aH7s4+0TObFozyItU5KhQFid6/tqgPXShY
-	 7pFbElT9opC/oc736VPlj9TrUCVydJm6+oHapr/Frl0JARx4SF6WlDpHnY+GNC1favWh6
-	 /iQTOjuaPFlTklULKh+PzvzO7E0pP3YGzR9sC+M33G7b9l84sWvkhzMSuMp6B9O1yig==
+	t=1797872188;
+	b=1eQt47IqWKpOsTS7dc5czi9ZUvfysEGwwc4VHXkXfCWXH1FmJnnyKeL2jRsDWwXsKQoL
+	 8c96gkXt+F/g0i8lHo2I+oGn6ckRracgpat6tvmxTlgma5eULgiTZl3vuVr4sHK4pIISu
+	 k4z7cUi/3nb8L8b5ahOnO67Q2yYKEvceOvpfeelIS2H47D+30O8Igj5BLoqQtsq2ZCzts
+	 HAhA3awdlTy6oaB2UYSM1e82p5t2u7Fqp5yVf0N1MU2vHBViQBA3UWeIxKGzWAl6/7ZAf
+	 fzvxoBmHE8bmjF8ZePscAEl9gUUruKya7bIXNRHYQtPIg0E1Ar3kcZkyJCYr2+Lxnfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872188;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vTHnu2FxfTWY40o8vJY+u3473iaDQCA441Sh43hMKh0=;
-	b=ajIpkY6gXoDD8brfMM8LkkeAnrPiXI2ZhoqmAx71KYW3Z1l5kmbz2XJwGyzzyxHHvTOC
-	 NkbqHf4QZRXzCZJCpJ4836iQnS/3winb4pFYXjAmgIzf0mWjwbHetlag51WP8OL0foUVi
-	 r4l01lqWpzrH3MV02aHQMSZlQ3aVbDBpFh1VtaFUbCbtsonYQExEr0y24de+YRN+h9m9b
-	 PVeiYNtdRT4t6Zp/BtrK5lTWCeuXKKrkFEv7qmj+Kk5tYc4qaaRzNoWqfpDr8ihwQx5z7
-	 3ZDxOtYofHHPmdHMLggAuB/FHwTq9zFRKjUhtp6vpgTHM0S8GXCX4A00jM0W48dKt9g==
+	bh=9K0mbJ8cd8WCu5wq3rUg5jnihWq8mdUzZxrv9BOLRQw=;
+	b=LSKOChtfvremgYDJp/j9PfHFqkNzGuGSG0CSrJnjmmNqOTMY4XaW3e4Vs1F2yGl7Oye7
+	 HyPhjP0ZDjyQszEycz3blhSnfkQ9Vj3FjUvL8y+NjV8ZozTyCXzWa8gyFjhOaAg9q/9s+
+	 Ke4k07WyqDTDMEOTjYFPvTfl4IE/OTYgrGJcjhwKOCbCZfWThKhl+U9ElzHFBdNJ4oOml
+	 KiJqAR2Z5QpzDvIBEsEokIJK+RUhT/SljH6OkrLwqYFjUV73ybAvS1VMHjaQPBtyg0FN5
+	 I+gnyF/qONUfxUT0n1v8FKmi3WyytwgxM4umY1P/isBtrrJ+TIM/hNvPmzYJoakBovA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4Uidf9X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hPNMyC3/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DB3606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 16:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7651E606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 16:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4Uidf9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFAFE1F000D9;
-	Mon, 21 Dec 2026 16:55:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPNMyC3/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A68B1F000D9;
+	Mon, 21 Dec 2026 16:56:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872102;
-	bh=vTHnu2FxfTWY40o8vJY+u3473iaDQCA441Sh43hMKh0=;
+	s=k20260515; t=1797872188;
+	bh=9K0mbJ8cd8WCu5wq3rUg5jnihWq8mdUzZxrv9BOLRQw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V4Uidf9X1oCtLTa/WyyxBB26PiRn1lRguBoYvpGgRViWVN+dl2hvpUoq0YE+HoUiE
-	 m6do0OoKmJjSYCAbWKtJyf3/zJ4qmYuJ7XuSmDKFL7htzBAiq8XEHteB5K0zEcp6kG
-	 uwVMozEbMJKgKs5I0xpChI6JgOYD7Bmy+zRldiU+J+xpnjRGiWkXtziKKEsRLT4Zeq
-	 Mffa/dWz+WuWsAd8/rN9e2pPyOB/RvNTo4eHATE05ZMuwN22EMsh4bOornCaH1/9uP
-	 mhqqHMEB8+S91JdeDzNEYsVkpD4aOSSJgMP9BDjRpm7YWIVOdGOD7Zw2JWQUllL7Aa
-	 1eFtpOlquilUA==
-Message-ID: <sashiko-outbox-281968@kernel.org>
+	b=hPNMyC3/WAU/mwsheQknJVyBh5Osiz6bGIgyiWu0v2oSOK0/AU8qRajjlPZnabdx1
+	 C2XtjMQD8lncq8Cg70ZanBTdbOYo764vJdvjIzLoIqCy1a6/ZEcDF7MAt7nNfLW0rY
+	 VuMn44hs6vPS6ZbmNsNUsSVezEjklD3Dbe9CKgXrUxYJ4gJaqby6QyvjbskIX+gxju
+	 jqlWVImzr0HWhnHBxMLVV3jU4KvBFLjswkgTisb6CYdVLMMV1mehCfK/jyQYJg48Ej
+	 f7xchWvpT8dZj8tK/BbOrwrfPB+YdCGLDt0ai4F3iOWzlCSjJ4qLOh6qRTU3+2d+mm
+	 Y2po+J8Y+bb8A==
+Message-ID: <sashiko-outbox-281975@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 6/7] x86/virt/tdx: Re-initialize the extensions on
- runtime TDX module update
+Subject: Re: [PATCH v7 5/7] x86/virt/tdx: Make TDX module initialize the
+ extensions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xu Yilun" <yilun.xu@linux.intel.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261222-tdx-module-ext-v7-6-712075981c3c@linux.intel.com>
+In-Reply-To: <20261222-tdx-module-ext-v7-5-712075981c3c@linux.intel.com>
 References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
- <20261222-tdx-module-ext-v7-6-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-5-712075981c3c@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,76 +61,88 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:54:58 +0000
+Date: Mon, 21 Dec 2026 16:56:27 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] x86/virt/tdx: partial update state if
-  reinit_tdx_module_extensions() fails
-- [Medium] x86/virt/tdx: all-CPU IRQ-off stall from tdx_ext_init() in
-  stop_machine()
+- [Medium] x86/virt/tdx: leak and strand extension pages when
+  tdx_ext_init() fails
+- [Medium] x86/virt/tdx: UAF in is_pamt_page() after
+  init_tdx_module_extensions() failure
 --
 
-commit d05989279d58d2c3a0eb171ed6fa97ea7c468383
+commit 8814df211569c54c709da6fd817ac11415572cf9
 Author: Xu Yilun <yilun.xu@linux.intel.com>
 
-x86/virt/tdx: Re-initialize the extensions on runtime TDX module update
+x86/virt/tdx: Make TDX module initialize the extensions
 
-This commit drops __init from tdx_ext_init() and adds
-reinit_tdx_module_extensions() to re-initialize TDX module extensions via
-TDH.EXT.INIT during runtime updates in tdx_module_run_update().
+This commit defines TDH_EXT_INIT and calls tdx_ext_init() from
+init_tdx_module_extensions() after setting up extension memory.
 
 > diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index 5e00a6f8d013a..c560dfb1d38d2 100644
+> index 12c4fe66c3a62..5e00a6f8d013a 100644
 > --- a/arch/x86/virt/vmx/tdx/tdx.c
 > +++ b/arch/x86/virt/vmx/tdx/tdx.c
-
+> @@ -1344,12 +1344,35 @@ static __init int tdx_ext_mem_setup(void)
 [ ... ]
-
-> @@ -1558,6 +1571,10 @@ int tdx_module_run_update(void)
->  	if (ret)
->  		return ret;
+>  static __init int init_tdx_module_extensions(void)
+>  {
+> +	int ret;
+> +
+>  	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
+>  		return 0;
 > =20
-> +	ret =3D reinit_tdx_module_extensions();
+> -	return tdx_ext_mem_setup();
+> +	ret =3D tdx_ext_mem_setup();
 > +	if (ret)
 > +		return ret;
 > +
->  	ret =3D get_tdx_sys_info_version(&tdx_sysinfo.version);
->  	/*
->  	 * Only fails if there is something unexpected
+> +	return tdx_ext_init();
+>  }
 
 [Severity: Medium]
-Does returning early here leave the host and the TDX module in a diverged
-state when reinit_tdx_module_extensions() fails?
+Does this leak and strand the extension pages allocated by
+tdx_ext_mem_setup() when tdx_ext_init() fails?
 
-By this point TDH_SYS_UPDATE has already succeeded, tdx_module_shutdown()
-has cleared tdx_module_state.initialized, and tdx_fw_write() does no
-rollback.  If an incompatible update image makes TDH.EXT.INIT fail,
-tdx_sysinfo.version stays stale and tdx_module_state.initialized stays fals=
-e.
+tdx_ext_mem_setup() allocates ext.required_pages via alloc_contig_pages(),
+hands them to the TDX module with tdh_sys_mem_add(), and discards the page
+pointer.  If tdx_ext_init() then fails, init_tdx_module() jumps to
+err_reset_pamts, which resets and frees PAMT pages and TDMR metadata but
+leaves the extension pages permanently leaked without warning.
 
-KVM caches the tdx_sysinfo pointer once in tdx_hardware_setup() and keeps
-issuing SEAMCALLs against the new module with uninitialized extensions,
-while tdx_get_sysinfo() returns NULL and /sys/devices/faux/tdx_host/version
-fails with -ENXIO, blocking userspace from checking the active version.
+In addition, neither err_reset_pamts nor tdx_enable() calls
+tdx_sys_disable(), and tdx_enable() skips register_syscore(&tdx_syscore)
+on error.  Across kexec, those pages remain in TDX private memory without
+poison clearing, which can trigger #MC on X86_BUG_TDX_PW_MCE platforms and
+leave the TDX module active for the next kernel.
 
 [Severity: Medium]
-Can running TDH.EXT.INIT inside stop_machine_cpuslocked() stall all online
-CPUs with hard IRQs disabled for hundreds of milliseconds?
+Can a tdx_ext_init() failure cause a use-after-free in is_pamt_page() and
+leave the active TDX module reading freed PAMT pages?
 
-Commit "x86/virt/tdx: Make TDX module initialize the extensions" notes that
-TDH.EXT.INIT takes on the order of 100s of milliseconds, and
-reinit_tdx_module_extensions() runs it on every runtime update whenever
-TDX_FEATURES0_EXT is set.
+init_tdx_module_extensions() runs after init_tdmrs() has already completed
+TDX module initialization.  On failure, err_reset_pamts frees all PAMT
+pages and calls free_tdmr_list(&tdx_tdmr_list) without disabling the TDX
+module via tdx_sys_disable() or zeroing nr_consumed_tdmrs and tdmrs:
 
-While CPU 0 loops on TDX_INTERRUPTED_RESUMABLE in tdx_ext_init(), all other
-online CPUs busy-spin in do_seamldr_install_module() with hard IRQs disabled
-and without touch_nmi_watchdog() or rcu_momentary_eqs().
+CPU0                            CPU1 (#MC)
+init_tdx_module()
+  init_tdmrs()
+  tdx_ext_init() -> -EIO
+  tdmrs_free_pamt_all()
+  free_tdmr_list(...)
+                                tdx_dump_mce_info()
+                                  paddr_is_tdx_private()
+                                    TDH_PHYMEM_PAGE_RDMD <-- freed PAMT
+                                    is_pamt_page()
+                                      tdmr_entry(...)    <-- use-after-free
 
-This freezes running TDs and host interrupt handling, conflicting with the
-no-visible-impact requirement in Documentation/arch/x86/tdx.rst, and risks
-NMI hardlockup or RCU stall warnings when those thresholds are tight.
+On X86_BUG_TDX_PW_MCE CPUs, paddr_is_tdx_private() does not check
+tdx_module_state.initialized and invokes TDH_PHYMEM_PAGE_RDMD whenever VMX
+is enabled (before cpuhp_remove_state() finishes or later when KVM enables
+VMX).  The still-active module then reads freed PAMT pages, and a PT_RSVD
+result sends is_pamt_page() into the freed tdx_tdmr_list.tdmrs buffer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-tdx-module=
--ext-v7-0-712075981c3c@linux.intel.com?part=3D6
+-ext-v7-0-712075981c3c@linux.intel.com?part=3D5
