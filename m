@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871255;
-	b=z9swiqMgAuyvZDMc+suXzWwpA5pSgv0K1uR3W93YZeyeOc82hsLZVPzhBF/gPRjj5GDy
-	 X3l0jI46CK/jgdkPso9maUXoxXM3N18RWCdWWH381NXGt8F4XqlFcE8aUxLqK6ygWYoSO
-	 TiiDh8ZACN3VPha+omnyVpzF5I91LBCXjbOWtsgMzfxu/pEYdn6G3SVlW0WVM4HGt6QlH
-	 mkICXeiHku8tIrGlIBFktTvVyJA4PymdbxDDqowbTYOr+iB6prposgp8IGvn1PZ6zUaml
-	 h4O01bd81ivX4KukZ3aGLWDqF0VRTw8dDbXN7zEjp7SjjAOrmQV7AgF63hJnBcmgzuQ==
+	t=1797871265;
+	b=qWgeLkyDSCYCgGqdUwItwMM4+ZyMXmT0mZpWp2sACjP1iI9JeTyZJvVLGa2dtyJ7q+mw
+	 Wf3j+4rfiV83rXJEz9uG5CFiJfsZ0motgM7eHvNuw6FmrrTKOnP8zL6kW5ohZouoZPLH4
+	 xnEHVHOXPYJ2RhnF5FkSPOWmkPYy866NqpG4/yG+yegy4JmDubUyR4wvIGY7/kFMQEgtC
+	 K/ChfjyyLz9FZVfvuwGt4Ykl4DbCMKLt6fPomv1NKZFsmdv5SHNeX41askXCsHP0yWvty
+	 Yysz9ysszhbLiOPNlIih+zyYdA+tYILtWZ9uY3fVNPwjbyQaY8d36XC7vpI8vWTSbmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871265;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=SDiPK+FHPYwqrHYhT/G7cxUKvhkqQOkfbrB2RcClqHk=;
-	b=Lxhlwzbot4aeU11O+WLP6++6Dr79hZNOaMez17bQsh31vZ1Xe9qu+FgFgHZFBOjUxjBg
-	 U3G49N7ocEWxcexut/PS9vNgNVfGnGdstAReTwOxFpo2ldifkbeBBW7mRNoA6m/aKcP5q
-	 rNxPeM1FiC+1qAUkfWhnoEmB16jhG4oMPT8Hi747GOuKdS2Rn/y6QXvkGubQ/kxalDqEd
-	 bkEufAA/rTlQKFUQLsNoAv92WjFnE1AkhiWINnXO/apvHfs1Ro+4xbFYzc7buEeCNIY/V
-	 MmLZjiVb87JCNPOV0WKTPNXpHLIGv6t+i8qWw0LgfnyPVd+hKSbdh/4Y5X5oFQxKBIQ==
+	bh=f9G8oOo6iL71DK4TbjYbZFxfeanItVpMv8s9K52X+U4=;
+	b=oN1JcostpEVcykrhdZpZt+UUl6qSH6lV/s6wNkeBdxZW6obKrD8d0xbeNRrS+4LmrCXw
+	 C5ZQeJi6ePdoTRLuxm4ErmzYifH/pzm/fAEUU7qUUEFsBanUfIzo0TUb11TaLKlnCUHCF
+	 kAqi8/wEos1EgQjWo2Wif6mvimmuQ3ltQ0nx33SMAn7b3RxDihl8vbqjgLFXKICt0AGm3
+	 nKxNPA8I8i1cBqqdbglkHINQQUak9pJ8SfMIiOQJn5CZdORtPHVbrGKPDQw/gLb2X6527
+	 ozLZN13Op8S4X+mX25NVR4o5iqyELBmER4wkK8CWRRYmtWxBJjq4oBDUOky8ebGJU8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4mLzHVB;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e2r96jy+;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227A8606A33B;
-	Mon, 21 Dec 2026 16:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227A8606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8861606A337;
+	Mon, 21 Dec 2026 16:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8861606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4mLzHVB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e2r96jy+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797871255; x=1829407255;
+  t=1797871265; x=1829407265;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=SDiPK+FHPYwqrHYhT/G7cxUKvhkqQOkfbrB2RcClqHk=;
-  b=S4mLzHVBzE7W+vH/mGYRd6Za4F8IJosl5jUGqmczxsCGMSJbR6rSl0Eh
-   jcUjj0C6P/k5kfDLes0hE1p9QcfbNBf4luPjG4UgKAqlL5kAwOHyibAcg
-   1KOjy2VDf5RTleIo8miPfmZ0+0kZgJHAbbpY/xBFmWr6Fr16xA7CWrffw
-   8MA3jvHOrbta8SDuGMVu7WrBtzzdc2C3UDQ0FPMxCwBIg/e1NtMvdwWe4
-   DDuH3+lvsuW1q9X1FCQofl1G4Q2i8aWcEJR211ScKhDBw4HnEUD43ii1b
-   seExacgTAztEQpIuvCODzRA+dweEJQuSL9BF358McpYoyW3jN4O6hgLkG
-   A==;
-X-CSE-ConnectionGUID: UxKF24kPRzeQh5Y6Ws8H2A==
-X-CSE-MsgGUID: mAlW4SD3QfagrYnXYiyw2A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6967021"
+  bh=f9G8oOo6iL71DK4TbjYbZFxfeanItVpMv8s9K52X+U4=;
+  b=e2r96jy+V2UBYWbxphtSe4lqhgQkUjBLRiDVoBaxYy1274q6oSMoYVT1
+   Uat/idzDi56DjIoXU18CAm+ly07MoXQiwfUNU0sZsPDUqaT8fDeELKVno
+   H+d6DJca1AxVDV3OYNP51WP9XpIzenVeqzptFa+qJUDaEFFjkAtx6HL8i
+   5HlAV1ud3ZHEQ5vEW7wiD51XwgiMhNm8m09z+jzHX3t5C6fBw4rGxWJIw
+   1KQPg0o8XSDNCgELrjdIohBOdfNc9yIn9/zXpmZ0EtkVKnaa6MBcxiI8v
+   Ccub+TXUL1G7UuSaBpmICMjcHqkGsoHrQJCaIJIyD8TsoHTCxVzvM4Y94
+   w==;
+X-CSE-ConnectionGUID: 3/UXjAH3TRu6yjvkF8RMXw==
+X-CSE-MsgGUID: KMf1NemxR2in5rN9JHeh2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6967041"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6967021"
+   d="scan'208";a="6967041"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:40:55 -0800
-X-CSE-ConnectionGUID: QFOlcysVRtyA5aMPQXVjoA==
-X-CSE-MsgGUID: fUr2mmyzSI+GJc+Np8+pyQ==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:41:05 -0800
+X-CSE-ConnectionGUID: lRGZBRNUReKnM5oJr6rXjg==
+X-CSE-MsgGUID: Hs9CFOFKSpKRDjJ6GNZdpA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20483111"
+   d="scan'208";a="20483176"
 Received: from yilunxu-optiplex-7050.sh.intel.com (HELO [127.0.1.1]) ([10.239.47.46])
-  by fmviesa011.fm.intel.com with ESMTP; 21 Dec 2026 08:40:50 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 21 Dec 2026 08:41:00 -0800
 From: Xu Yilun <yilun.xu@linux.intel.com>
-Date: Tue, 22 Dec 2026 00:26:15 +0800
-Subject: [PATCH v7 5/7] x86/virt/tdx: Make TDX module initialize the
+Date: Tue, 22 Dec 2026 00:26:17 +0800
+Subject: [PATCH v7 7/7] Documentation/x86: Align DPAMT docs with TDX module
  extensions
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -77,7 +77,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-tdx-module-ext-v7-5-712075981c3c@linux.intel.com>
+Message-Id: <20261222-tdx-module-ext-v7-7-712075981c3c@linux.intel.com>
 References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
 In-Reply-To: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
 To: x86@kernel.org, linux-coco@lists.linux.dev, 
@@ -91,119 +91,62 @@ Cc: Kiryl Shutsemau <kas@kernel.org>,
  peter.fang@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, 
  chao.gao@intel.com, artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3437;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1960;
  i=yilun.xu@linux.intel.com; h=from:subject:message-id;
- bh=sIL7WYRrygkspju+TnHxCDjYcdxKWYgA1LlsPmDDpas=;
- b=owGbwMvMwCH2Zztz45IFPbcYT6slMWRrBnu8OLxL5sGnRlf13qDj/axmQUvn1c0XVgpm2XaN1
- UDI6KRQRycLgxgHg6GYIssCj1lOU9pnMW39tPMazBxWJpAhwjKVmTmleXoVpQ6ZeSWpOXrJ+bkM
- XJwCMFWTgxn+2bYccPszhf8dV4TiRT9Nl4WhcdH7mELWbpboyJ7waeGE5wz/LKe/CGu98/GHQOF
- vlYjpzOft1zZ/XRwW/pNNkuPb7sCzvAA=
+ bh=aFcO3RwyfXpM8vgpoxStmC2cwgziB9ONoC34WtN8KaU=;
+ b=owGbwMvMwCH2Zztz45IFPbcYT6slMWRrBnsmJ6TOSNwQ829ewJZ/O9Uak8X6P2lq3NbtTG8tX
+ TPrzXrRjk4WBjEOBkMxRZYFHrOcprTPYtr6aec1mDmsTCBDhGUqM3NK8/QqSh0y80pSc/SS83MZ
+ uDgFYKr6WhkZFp1/tUfuGct2YS7TxUxx08w3vPU6Pv3KXa2XtRatu1f/T2b4Z1aYMe9f1pJJPAJ
+ boy5tlzepK89o3CX25Z9FNltykUEEGwA=
 X-Developer-Key: i=yilun.xu@linux.intel.com; a=openpgp;
  fpr=A612D44FA98BA699FECC642BE2C8D72186AC3949
 
-Continue fleshing out the extension initialization process. At this
-point the kernel has provided all memory and the TDX module is ready to
-initialize the extensions on the memory.
+The changes for TDX module extensions indicate more "add-on features" to
+come. This makes some DPAMT docs no longer accurate:
 
-Initialize TDX module extensions via TDH.EXT.INIT. This process takes on
-the order of 100's of milliseconds, during which the TDX module loads
-its internal extension image into this memory and builds the execution
-environment. Once initialized, those add-on features can use their
-SEAMCALL leafs normally.
+- The docs currently identify DPAMT as an add-on feature, but it is
+  configured differently from other new add-ons. To easily refer to
+  both, exclude DPAMT from the "add-on" terminology.
 
-Note that TDH.EXT.INIT builds all configured extensions. The SEAMCALL
-leaf fails if any extension fails to initialize. The kernel does simple
-error handling: just fails the whole TDX initialization on any error.
-This aligns with the kernel's expectation that all configured extensions
-are essential to TDX runtime. If a nice-to-have extension appears in the
-future, this can be revisited. A potential solution is to have a new
-metadata field indicating which extensions get enabled/failed, then the
-kernel decides whether to continue or abort.
+- Some add-on features consume extension memory or metadata pages that
+  require PAMT backing. DPAMT also saves memory when these features are
+  not in use. Since add-ons can't be configured by users yet, don't list
+  them in docs, just make the current description more accurate.
 
 Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
-Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
 ---
-v6:
- - s/cause/because (Rick)
- - Refactor the log explaining the simple error handling. (Elena)
- - Remove the AI usage in the log (Rick)
+One of my local versions is:
 
-v5:
- - A new paragraph to describe the error handling.
- - Refactor the existing changelog.
- - Better clarify the AI usage.
+ ... This reduces the amount of memory that TDX consumes while TDs or
+ some add-on features are not in use.
 
-v4:
- - Specify what TDH.EXT.INIT is doing in the changelog (Rick)
- - Collect Reviewed-by tags
+It explicitly states we can switch off add-ons to save memory. But this
+doesn't help users on how to do it. In fact, they can't, so I dropped
+this version.
 
-v1:
- - Fix return value for SEAMCALL wrappers (Chao)
- - Print SEAMCALL error code for SEAMCALL wrappers (Xiaoyao)
- - Changelog & code comments
+v7:
+ - A new patch (Dave)
 ---
- arch/x86/virt/vmx/tdx/tdx.h |  1 +
- arch/x86/virt/vmx/tdx/tdx.c | 25 ++++++++++++++++++++++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
+ Documentation/arch/x86/tdx.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index 57aaea606ed6..2e9c26375db1 100644
---- a/arch/x86/virt/vmx/tdx/tdx.h
-+++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -50,6 +50,7 @@
- #define TDH_SYS_UPDATE			53
- #define TDH_PHYMEM_PAMT_ADD		58
- #define TDH_PHYMEM_PAMT_REMOVE		59
-+#define TDH_EXT_INIT			60
- #define TDH_SYS_MEM_ADD			61
- #define TDH_SYS_DISABLE			69
+diff --git a/Documentation/arch/x86/tdx.rst b/Documentation/arch/x86/tdx.rst
+index a36ea2bd4301..0f9f25aa978f 100644
+--- a/Documentation/arch/x86/tdx.rst
++++ b/Documentation/arch/x86/tdx.rst
+@@ -209,9 +209,10 @@ for it is allocated by the VMM, consumes up to about 0.4% of system
+ memory and needs to be supplied to the TDX module when the TDX module is
+ first loaded.
  
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 12c4fe66c3a6..5e00a6f8d013 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -1344,12 +1344,35 @@ static __init int tdx_ext_mem_setup(void)
- 	return ret;
- }
+-Dynamic PAMT is an add-on feature that allows a VMM to dynamically
++Dynamic PAMT is a TDX module feature that allows a VMM to dynamically
+ allocate the part of the PAMT which tracks 4KB pages. This reduces the
+-amount of memory that TDX consumes while TDs are not in use.
++amount of memory that TDX consumes when fewer pages are actually tracked
++by the TDX module, such as when TDs are not in use.
  
-+static __init int tdx_ext_init(void)
-+{
-+	struct tdx_module_args args = {};
-+	u64 ret;
-+
-+	do {
-+		ret = seamcall(TDH_EXT_INIT, &args);
-+	} while (ret == TDX_INTERRUPTED_RESUMABLE);
-+
-+	if (ret != TDX_SUCCESS) {
-+		pr_err("TDH.EXT.INIT failed: 0x%016llx\n", ret);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
- static __init int init_tdx_module_extensions(void)
- {
-+	int ret;
-+
- 	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
- 		return 0;
+ When Dynamic PAMT is in use, dmesg shows it like::
  
--	return tdx_ext_mem_setup();
-+	ret = tdx_ext_mem_setup();
-+	if (ret)
-+		return ret;
-+
-+	return tdx_ext_init();
- }
- 
- static __init int init_tdx_module(void)
 
 -- 
 2.25.1
