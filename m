@@ -1,56 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864724;
-	b=ISiRgx8y2QjpJFZdN6L6cYMjeLee6/9W13giNNA32kLAxUhz/x6wU8Qr7nNCUHycgTcx
-	 JnVaYeJLnpQ4K7KoJl0uzd1YMQcqhwbK/GgiGWUl2MmmRjwAirabiiN3pNB9TwinI2FYm
-	 5Mb2glmWR0mSsN1k/t79KZduWCFJ3ckCix1tiQ+uQQt+Ue78EjK075C4u8M8SFK6tkN0V
-	 DuqUqOFaL3sLvIRl3GDJCEPUghxt9KiRte1fBUxylpj8b2xlngxMNe7r3frrNtVnPB8XW
-	 yJ81MiLD6GKsWidKkdyUl9o/YP6w6uM/4b9aZdjLcglBsoBAgSnjwrwyJgTsvdoZieA==
+	t=1797865345;
+	b=sNC+yAJnyQS5l+sDoWV73bxBcZxO1/jPoMW6fbPKDQc1Ah6SA8ZaQfkSqi+sy7lkTEH0
+	 VLLzkxNHp+WUirU+nmxHdWaJM6fT5c9CCfo8/oUb9awEF3eyWatJENLzdLNQZJExM4xSw
+	 JfT1M16KF32fV6blUD4FXvpjK1mOIRqmzzQG5q9afyXMi6YFCWSCdv+MwHUy2Km8ZpM5h
+	 jSGKfJiLvpgWQxh2Mx/h8f6gvQJ6ML6cXhh8QQMH26giVYKWkJRDFQi84lmbuQMwQJLCY
+	 zsVdfo2r8zmf4I3PauDyw19yosqwJDDol9+TuRQ3YyRxoJJExWy8iQhQsWRfdfPsXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864724;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FurVVNmzX0rcv446tB2n5M4LOGFmEWRyXHHZQBaiLL8=;
-	b=yI52AKvTWvZStmusa7/5pAKGkl7EOZxMlUmFaOZacIYWgWCircdOl2+UrRrhsrjwiwS8
-	 zjxfuVYkrOisuhdr6NIXKS+XE9KVuDzeYPi2SGK98CUyF4beNjMjCE+Auo3jvdvE5eEuP
-	 ijkMZdoabD2Dt2ES8Bztii/0YLSwhgx5b6+J+Df7vJuBiZACXZxBBdRM8G/vzjPW9XgVa
-	 0BDfKBLmEex7FhtsfCmskSgWD8ROkGNH3T8E7TEZ7pdtFtc1RDB/tFC9vMI1s1BPWIwB3
-	 bXFrmk83zUg+QO/Ads/t6i/Zf2pRn7fM9leCoqRJTgNaKJW/+wu4ki0Vj1rZiddwLqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865345;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=bDyZhC6EpwIvIK3vLwlEWkXQ2WNRUsE5Icd6517lQ8Gbtd+Dt5gCm2vw8ACeat6u89mz
+	 bDaY+abl4v+nI1z0qBRZBG4KsVHRj/M1TGLX0ctxVZrbPNHTj42utJ/bvARnA5j14e37G
+	 z7BlblV6sKJsYKMNwT3TTckwKcToklKvfWJJvFH8SOjyk327rzSnneNCdEjbLOQmmU9f2
+	 7vCxCZzl4Q/Shae2vTHYd4YXjkh/VS3TnyGeuLXcwJoG1AyEjtabUwl8Wx+nFMcolj7gl
+	 YnskXMP3d0DfMxyTwN8LESngWZB07LTJHf3z+jjHzzhHi7HC11aSAtMal6z0p5bLFfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRlixaO8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659AA606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4E9606A685;
+	Mon, 21 Dec 2026 15:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4E9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRlixaO8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9FBC1F000D9;
-	Mon, 21 Dec 2026 14:52:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864724;
-	bh=FurVVNmzX0rcv446tB2n5M4LOGFmEWRyXHHZQBaiLL8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hRlixaO8Ax6njgz3c1bBrL/1Q0eci0ZqNZYVfbsHaxWk5iHnCykrrFN5gm6EiSEbq
-	 B0Z1B7gLxOeTZ3/9XDB6MN3djpjhpfi+0unZ4+zM01eV2HEfmZ3/Is08MUkq/eq3qb
-	 ngGPOfX5Z2bnkbY4DhYFvP19o+LYKC+SgBnWNOIzfAY66GdQ2l1eQLfWQEp5JPnQxk
-	 K3DNhu2KWcqMH9F+8xu1ZjmW7Q1fOaV+S+MupnVTX5xg7tCskc/wq/dl2XDE7rhXQU
-	 BVie5fzCNYDgeqjb2lDqQtcN97CbVOBB4NKISKf6wO/5Pi7NY21IkywktR9GBi+q9Y
-	 0Sp1FJCbe9n1Q==
-Message-ID: <sashiko-outbox-281838@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/15] vfio: selftests: Test sPAPR DMA mappings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221143109.90438-14-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
- <20261221143109.90438-14-nnmlinux@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW
+Date: Mon, 21 Dec 2026 16:02:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797865342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=tppOUnBTHZDKvee+U8C4mHqUyDuCrEfhagOtYTDJjaZEPawC3a0LecsS6G/SALM2wen9wB
+	DH4E9O5hTIxRlO8tj7mm2eXhh+neicj0SdioM4K4/GMvxTkT5enZ2NBxn6oteOZ2vCB1R1
+	u/weIJUkM9Hl6TR+9g/CSdsVAZ4ymP9HoXITbQdaenWijHH0tH/9oaUCDJswnWTkyT/KSQ
+	HP+ridKGC8b/fOym9KnUNXwW4bJkP+7Rkp0e5rYfO/fwlVTKC4UUP4e3WP/B6/+Td9dgNU
+	uHArNUztlrQNpFZQ4qJTAW5MAKnvSUDgnvT+LAJ24Bh6gHy0Xwe9GGDoCOqsyQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797865342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=7bO1AZeWqyJCRGEvl0I3MajyUnc/SbOXrkQW1jzBwksbQe7YxJjQWocL148vxXJsQIL+FN
+	DAJ3i4yhiBLhxZDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing
+ interrupts IRQF_NO_THREAD
+Message-ID: <20261221150220.TautEY8o@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,96 +113,28 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:52:03 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] vfio: selftests: spapr->levels fails with -EINVAL on PowerNV
-  hosts
-- [Low] vfio: selftests: duplicate ddw_unavailable() checks in dma map
-  setup
---
+On 2026-12-21 14:03:38 [+0100], Th=C3=A9o Lebrun wrote:
+> octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
+> interrupts: they read the pending MSIs, acknowledge the highest one and
+> call do_IRQ() on it. That type of irq demultiplexing was designed to be
+> done in hard irq context, which needs to be explicitly requested using
+> IRQF_NO_THREAD for PREEMPT_RT systems.
+>=20
+> While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
 
-commit 94fa4ea95ee1f638af679af5e24263c3a6f55b09
-Author: Narayana Murty N <nnmlinux@linux.ibm.com>
+If it works. irqdomain and such might be the proper way to go. If you
+don't see any issues with threaded-interrupts.
+I would assume that __octeon_msi_do_interrupt() could report multiple
+interrupts in a while loop. This looks that if two are active it will
+return and fire again.
 
-vfio: selftests: Test sPAPR DMA mappings
+> Fixes: e8635b484f64 ("MIPS: Add Cavium OCTEON PCI support.")
+> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-This commit adds sPAPR DMA mapping tests using the library helpers in both
-the default and dynamic windows, as well as a hugetlb mapping test for large
-TCE page sizes. It also adds the sPAPR TCE v2 IOMMU mode to the generic
-fixture variants.
-
-> diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/t=
-esting/selftests/vfio/vfio_spapr_ddw_test.c
-> index d8c4c4f81a34e..8a4ea68fa8e11 100644
-> --- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-> +++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-
-[ ... ]
-
-> @@ -605,6 +605,236 @@ TEST_F(vfio_spapr_ddw_test, cleanup_order)
-
-[ ... ]
-
-> +FIXTURE_SETUP(vfio_spapr_dma_map_test)
-> +{
-> +	struct iommu_spapr *spapr;
-> +	u32 page_shift;
-> +
-> +	if (!device_bdf)
-> +		SKIP(return, "No BDF provided\n");
-> +
-> +	self->iommu =3D iommu_init(variant->iommu_mode);
-> +	self->device =3D vfio_pci_device_init(device_bdf, self->iommu);
-> +	spapr =3D &self->iommu->spapr;
-> +
-> +	if (variant->dynamic_window) {
-> +		if (!spapr->ddw_supported)
-> +			SKIP(return, "Dynamic DMA windows not supported\n");
-> +		if (spapr->max_windows <=3D 1)
-> +			SKIP(return, "No additional dynamic DMA window available\n");
-
-[Severity: Low]
-Can this reuse ddw_unavailable(spapr) instead of duplicating the
-!spapr->ddw_supported and spapr->max_windows <=3D 1 checks and skip message=
-s?
-
-> +
-> +		page_shift =3D ddw_page_shift(spapr);
-> +		if (!ddw_anon_mappable(page_shift))
-> +			SKIP(return, "No base pages for TCE page size 2^%u\n", page_shift);
-> +		ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
-> +						    ddw_size(page_shift),
-> +						    spapr->levels ?: 1));
-> +	}
-
-[Severity: Medium]
-Does passing spapr->levels to iommu_spapr_ddw_create() fail with -EINVAL on
-PowerNV hosts?
-
-On PowerNV, VFIO_IOMMU_SPAPR_TCE_GET_INFO reports table_group->max_levels
-(POWERNV_IOMMU_MAX_LEVELS, 5) in info.ddw.levels, which is stored in
-spapr->levels. When iommu_spapr_ddw_create() passes levels =3D 5 down to
-pnv_pci_ioda2_table_alloc_pages(), the 55-bit address-width check rejects i=
-t:
-
-arch/powerpc/platforms/powernv/pci-ioda-tce.c:pnv_pci_ioda2_table_alloc_pag=
-es() {
-    ...
-	level_shift =3D max_t(unsigned int, level_shift, PAGE_SHIFT);
-
-	if ((level_shift - 3) * levels + page_shift >=3D 55)
-		return -EINVAL;
-    ...
-}
-
-Even with 4 KiB pages (PAGE_SHIFT =3D 12) and page_shift =3D 12,
-(12 - 3) * 5 + 12 =3D 57 >=3D 55, so the dynamic_window fixture setup and
-TEST_F(vfio_spapr_ddw_test, map_hugepage_in_window) (which also passes
-spapr->levels ?: 1) will fail unconditionally on PowerNV. Passing 1 level
-works on both pseries and PowerNV for these window sizes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143109.9043=
-8-1-nnmlinux@linux.ibm.com?part=3D13
+Sebastian
