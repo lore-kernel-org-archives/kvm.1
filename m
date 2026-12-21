@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872212;
-	b=iUZ9+ufJJ8xtWnEG5m+MFsCbFX58EJLv2MtSmxr8LkwBILpW9qvEJ8oKLjfssDRxUBKf
-	 huOfTvOOMeiCrY//FnPf1sOF2sg5irX3i4Hcmu95XZY8AXdbERmVjPt9o/YOJsqW5HNsB
-	 +BEs/cfHiZqfeLcoh8AY0Szb1zPnQuCyGk9+lWzQWYg5W7B+Tnv3A0Q8i+PQr2vyE1Wac
-	 0VCu82MASYx1bcMzJ8tcuLcBV/6VrZh+IIHeJKPoF5/2IbA4qBT3hbMOcFrfLCIebun89
-	 zJXSbzEKVB80KJd3HPY8iw8P+xenQ9q4NkN4bArTdP0IUrVPhAI1I3CcEbXlM5Y6izg==
+	t=1797872454;
+	b=ssQUvpvVioqP9yuMzCNRp0IZdUNvBdK22/5dsrO9z8cqagEXS1wM+ebKkB3jajVtWG7O
+	 aF267VNcsv+XNLlY/wGqH7XPIJdEG0a9zY1rm1qd0bSPmb2GSqSr6k06W9QSkYa3Plr1Q
+	 RBjAjxaUwvQN+mNhk/HsMtbU4KFEVvXzZlbh6zab1LV6QUXN3fSCjFFYmoV091ia5+/TL
+	 nWm7VVLpIoD9xXwUzN7n8Imphagq+Lz5yByjd0eoAim9y1Gjfq/oF/S/thSfVThT8MreI
+	 ao36I0sA+CUbMtv1oy/dff/HfyoW31E0lW412l7sCKInfcmRDOJzSeOUF/r0YbHG/1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872212;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
-	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=aiBni1oFdMbQi3v4cOjeELuTCmbohEyFmWLb0tG5hfU=;
-	b=oIsg8+2Q5QHJpqZUzjX8P2Y6YXciljlX0Bs9lDzl8k+Eqicy3sZeUaL8v8kiMJAguy4P
-	 dRlHnQFjYpZrooV4hxHB0BkLP1+rb1Od8wIHtpWqFC1hnP8J167El0v4SwLKT1A39Hkqn
-	 WIqrzMCKRu89CZmWYjDbofL56Pk26OOHk9eHWoUg8V7IPRsgWpdh6n7I6sJa23zJEnHBZ
-	 YSzlyeEXKmw8IJ+mWojDBAzFidND7sicZAQjA1zrKRZ8u1ClO2fkgsf2gdDSwinpv/73A
-	 nBCBTgSkM9xjlw6b+jE+1xiD35Xl3w1sucs17bJMfy+S1kItLPIbyuALzNNYO9aWwpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872454;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mdJm2kNQF8a5DkwxC0IFabxz8zabU6wtAXxQ/Kwjtis=;
+	b=ow30ZJ+4oX+OfjAKNifCayfUatmeR1xZKPnVxK1i+LW67qszQSnZp5HiwXUYbZsFFQ8z
+	 NFx4miA77TVoM9CHTagPaxDJyj86zsmhymQUA73I5zCRKBQuAqsP+ncOMuzKGMFvoFgLM
+	 HHKTTlTg0ICoi/S3t6w3u7j1+zQ0Leb1tjrrbyXRKAHpFWrSE0WSTEub75V8H2kdg9CMB
+	 ptGCI1V4Z5ZOk00GOXz2V+ZuAPRBWJDIxnvDzX5vmWK4qo9iq9KNRZKHaQyA4Bo4jDFG8
+	 iLF0V7V2wZUsm9cRELYM3E2DhHzji/s/5FDjJ0DJLBfcU3rYykYF5GwtuwOYPKXf0ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wnevrggo;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/3Tqo2J";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624A1606A33A;
-	Mon, 21 Dec 2026 16:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 624A1606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8289606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 17:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wnevrggo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1932EC10B74;
-	Mon, 21 Dec 2026 16:57:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8BEB860360;
-	Mon, 21 Dec 2026 16:56:48 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7507103C1A6A;
-	Mon, 21 Dec 2026 17:56:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797872201; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=aiBni1oFdMbQi3v4cOjeELuTCmbohEyFmWLb0tG5hfU=;
-	b=WnevrggoEhxualKw2dKOuUmUcrbnrG9mRh6Ef5+DH37N2cAssuk21KTHpMgGj2e/KrzDRy
-	iasngIrL9ufPN9EUJS63MaNwj13MpovlcCLjJFZoPjFTXt07eH2b7i2MpCYg+bE17l+5yh
-	IpS7LkP8IzUjXN7OlU5vcLG7Jmt0zgQwJVrX1bFTMuRoVh7nRrnozIRxEqnGHGkY4uCkF1
-	DnO60a4v9LA78uvRZfuRqQ2cvwHnDz5kJzPbqbvII9ZZy5RSkez73ZZGJeGVMPvHVwNCe6
-	V4eKGh2y9Lknt2plgS/wwwTDJcN7HB+SotXspHVWzhXHFp5tEF7Ho/4nep7Rmg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/3Tqo2J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BE711F000D9;
+	Mon, 21 Dec 2026 17:00:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797872453;
+	bh=mdJm2kNQF8a5DkwxC0IFabxz8zabU6wtAXxQ/Kwjtis=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H/3Tqo2J7aEv7XPExt/Pc5xoMofgtG7FNG8xMU1bvyDX3tl6W77x1TkDaDOPeIaKk
+	 PlI81g6uLgvi//sKtd0rFBG/Fmxe/oufTGqisz97QijwJHJaBM4S08nA1FHs5eeitE
+	 d0PDAov4KehNU/LN4Xe7R+4QCbU7yrtXkh8VXH6OqACC5Lwg6PnY16BkJF1uwNwfZr
+	 RmbCbKqxZm1fu+hT3TBj6pbeWUUan7O+FfZfDwge9ko5tpll+vGT/XqHLT4codjHPe
+	 +PV4TLJxgs8sAv4xclodW+fJQB8+6+jaET7f2Vhmk3ckyCZSt+7A/kbpl4OINBbv+t
+	 4p0QOFJU1V8Ug==
+Message-ID: <sashiko-outbox-281988@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 3/7] x86/virt/tdx: Add extra memory to TDX module for
+ the extensions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xu Yilun" <yilun.xu@linux.intel.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261222-tdx-module-ext-v7-3-712075981c3c@linux.intel.com>
+References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-3-712075981c3c@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,87 +60,59 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 17:56:25 +0100
-Message-Id: <DNQKI0428HLR.CI08BMALDD4B@bootlin.com>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH 21/21] MIPS: Allow to enable PREEMPT_RT
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "Sebastian Andrzej
- Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>,
- "Steven Rostedt" <rostedt@goodmis.org>, "Paul Burton"
- <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
- <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
- Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
- <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
- <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
- "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
- <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
- "Broadcom internal kernel review list"
- <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
- <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
- Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
- Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
- "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
- <anemo@mba.ocn.ne.jp>, "Paolo Bonzini" <pbonzini@redhat.com>, "Sanjay Lal"
- <sanjayl@kymasys.com>, "Kevin Brodsky" <kevin.brodsky@arm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Qi Zheng" <qi.zheng@linux.dev>,
- <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, "Vladimir Kondratiev"
- <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
- <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
- "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>
-To: "Huacai Chen" <chenhuacai@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
- <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
-In-Reply-To: <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 17:00:52 +0000
 
-Hello Huacai,
-
-On Mon Dec 21, 2026 at 2:48 PM CET, Huacai Chen wrote:
-> On Mon, Dec 21, 2026 at 9:05=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@boo=
-tlin.com> wrote:
->> MIPS meets all requirements in
->> Documentation/core-api/real-time/architecture-porting.rst:
->>
->>  - IRQ_FORCED_THREADING, with clockevent, PMU and IPI interrupts kept in
->>    hard irq context.
->>  - Kernel preemption.
->>  - POSIX CPU timers expire in task context.
->>  - Soft interrupts do not run on a separate stack.
->>  - No FPU or MSA use by the kernel itself.
->>  - Exception handlers enable irqs before sending signals.
->>  - Locks taken in hard irq context are raw spinlocks.
->>
->> Allow to enable PREEMPT_RT, except with MACH_DECSTATION and PCI_LANTIQ.
->> They take a spinlock_t shared with other drivers with irqs disabled:
->> rtc_lock in the DS1287 clockevent callbacks, ebu_lock in the Lantiq PCI
->> configuration space accessors.
->>
->> Lazy preemption is not supported yet, as MIPS does not use the generic
->> entry code.
->
-> We have tried generic entry code for MIPS:
-> https://lore.kernel.org/linux-mips/cover.1634177547.git.chenfeiyang@loong=
-son.cn/
-
-Thanks Huacai for the pointer. Honestly, we have no strong motivation
-for this feature. If someone is interested we can talk! Or just CC me,
-some reviewing/testing will be doable.
-
-Thanks,
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] x86/virt/tdx: tdh_sys_mem_add() logs stale TDH.EXT.MEM.ADD leaf
+  name
 --
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
 
+commit 07bf3300e582d0957ced9873dd2b6467c425414f
+Author: Xu Yilun <yilun.xu@linux.intel.com>
+
+x86/virt/tdx: Add extra memory to TDX module for the extensions
+
+This commit queries the TDX module for the memory required by module
+extensions, allocates a contiguous block of pages, and passes them to
+the module via the TDH_SYS_MEM_ADD SEAMCALL during initialization.
+
+> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+> index d65ca5af554da..4b02b215a4eb3 100644
+> --- a/arch/x86/virt/vmx/tdx/tdx.c
+> +++ b/arch/x86/virt/vmx/tdx/tdx.c
+> @@ -1210,6 +1210,140 @@ static __init int init_tdmrs(struct tdmr_info_lis=
+t *tdmr_list)
+
+[ ... ]
+
+> +static __init int tdh_sys_mem_add(struct tdx_hpa_list *hpa_list,
+> +				  unsigned int nr_pages)
+> +{
+> +	struct tdx_module_args args =3D {
+> +		.rcx =3D to_hpa_list_info(hpa_list, nr_pages),
+> +	};
+> +	u64 ret;
+> +
+> +	do {
+> +		/*
+> +		 * The TDX module overwrites RCX to track progress when this
+> +		 * SEAMCALL leaf is interrupted. Use seamcall_ret() to save and
+> +		 * pass the updated value back on retry.
+> +		 */
+> +		ret =3D seamcall_ret(TDH_SYS_MEM_ADD, &args);
+> +	} while (ret =3D=3D TDX_INTERRUPTED_RESUMABLE);
+> +
+> +	if (ret !=3D TDX_SUCCESS) {
+> +		pr_err("TDH.EXT.MEM.ADD failed: 0x%016llx\n", ret);
+> +		return -EIO;
+> +	}
+
+[Severity: Low]
+Should this pr_err() message say "TDH.SYS.MEM.ADD" instead of
+"TDH.EXT.MEM.ADD" to match the TDH_SYS_MEM_ADD leaf invoked above?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-tdx-module=
+-ext-v7-0-712075981c3c@linux.intel.com?part=3D3
