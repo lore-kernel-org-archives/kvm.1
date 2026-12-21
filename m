@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880177;
-	b=SZO3KRV3SFnMVxqpSGBReYid7hzb9Afg1YzIWoMTVZM0HUtCyPotnubVM5xYzgM23q95
-	 LmDBTANKIzIlb6GpKAwO371KxsWclVqaqfjI5wHLgImMd1eGdsUJmSqTatmRD0gAqCOMc
-	 9E9aYoT/hTPwRLWf2gOKLOv6tHz1ucZHjPKmd168rTeMoAt3tFBgZhQ8GziiyXY7wNqWU
-	 nCoD+OsCaYzYzFKmVTlIvCOnpoFACzkKCudG9t+g51L9bocZvEtBQQA5K+RyHeFawULzO
-	 0xwDKWeeJ/QmbgW/qOaaRXDVwPuB6zUgfE3iKBXIW+kbwI6mO4STCfHaA5gIQQ0VVAQ==
+	t=1797882181;
+	b=iPDETmW6pRVCVO85pDOaFwV8CdaF+ipBpRrQScDFWrm0SHUwI+KhQTem7GyTEsUrQD3N
+	 rfT925ouQitwg4QcLxe6b92b8Su/Kqd07rf4f2aQ9wWI4dAiDfV2Umwpw7r9woiVRuDHv
+	 jFahdC3pfIaXEffBe2G3j77GCXOW2nDXnWpZIlmv1HiDCXuihb22K+BF6arKYZ0GJZnh5
+	 v7XcBnwhQVUpsK00n9LJBgOdCFPQK++h2zB6oo1knmlsOdutlJWR9/jQ57pExqkXD0GrI
+	 BJQZIrA26mXRzS2NlsM24Ehq/5X/wxZMRDKhOFTbsdVYyQK7adztKyqD2wEqGcRx0iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880177;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:From:
-	 Subject:Cc:X-Mailer:References:In-Reply-To:
-	 X-Last-TLS-Session-Version;
-	bh=N9AinOj6tRze7uif1tiyxbxuWbohBvqPe5HPxCiyzLc=;
-	b=3zUa1exAsUJqMH7own2+7801NlXuF5EKzliXeC2nUF1jW4yYOXSS5ENWke5mi5iIvJOC
-	 srblfK++ga6gDxqCxeCLY4Z4eTIl5kQ6tuu6yu0LTmOoilARdWmXn4VS28tu/6HYYQ/P8
-	 aRu2MPlrlBVAMCnSvq9VSjBK6PjaAGEwO3QZESzKOtKtat8qAIiVna50TORg43HG86SRJ
-	 Ht/0HvkuXVb6M+CNHuyl5mDaMAnz3Xaa7o/PvJGry+SZQ18fX4K6X4gB3eriFCSlOyiCU
-	 shHyflesy8FuM44/1ah2hxAH5B9EHzNRWhMtl/0BIP509U4W+ax4vIb08vQDwZGf16Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=sgfWS+tWsMj7/YZJe8ysFZifO6IUqmbF10/EvwEiiMk=;
+	b=0hrQHSnc3NOGktPJz1IUzQFUhki0k5BnD1euCqMRGZBUleE3pYu2c9RA07TJemgluSV8
+	 YVrytcy023mAM5nx78YRZDYnaHV6DDMTwiCtsmyqDAc2AAMVHcjM8E1j/pU5+SFfIpCIr
+	 olJAk620MhjLAAHJvwr+Utffy+gybIf29fnSFmE8goYLYPa9rmZsa7+UYSFOEtb7g6qlU
+	 SA8JjLoU/dwNz2R9Gx14IrhSK3E0MRjE3PFfHhYqY2NjgUEMGdDHT7fQWkgGEfjioOMq0
+	 qm7pWhqH0I2zaT3YBvAkAYeoGkYdfrRrq/7hRowmaJiA0f7wHtue2W7Iu4EYldJOS7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mAsEB6nq;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CF28u8PW;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8140D606A643
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 19:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8140D606A643
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41207606A334
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 19:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41207606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mAsEB6nq
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D55264E41A74;
-	Mon, 21 Dec 2026 19:09:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9D8F660360;
-	Mon, 21 Dec 2026 19:09:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5F74E103C1B78;
-	Mon, 21 Dec 2026 20:09:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797880169; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=N9AinOj6tRze7uif1tiyxbxuWbohBvqPe5HPxCiyzLc=;
-	b=mAsEB6nqAalyBmODXUVzOu+XkxMuJQ414La52yfFsZydvnYPAeo2swtjybh6VB/InJeTzX
-	c6etX6XacgCJWde0L6CUFMQ9cX3AwVNWI3DpY1zLBcQcP2aNr18DPNe9rtn09+7BoXmp4s
-	M3bHlzvHpoAWrQQCJ8+qPkIyDZxWml/nL7Yfy6NxK49JtzNq7HxBvHj3o8MJtXgBJ/Am/r
-	y+c7o6bLkc5jmY5zgRsIc7QCTDBPzOFPoJFRirWg7Z3zqJxy1LabRPbLZgT4Rc3sPHZ+UX
-	eeKcHaPTxBGxlbmb3nGNB2UOcdShlMqg3b9Px+hfccWX7GR1xse64sNkwmByMg==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CF28u8PW
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce412136b8dso12548a12.2
+        for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 11:43:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797882179; x=1798486979; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sgfWS+tWsMj7/YZJe8ysFZifO6IUqmbF10/EvwEiiMk=;
+        b=CF28u8PWj46K9fbDENYkfHWDWN9+fAid2axpnlcvJZkPF4gDEY5M0pG4xEsHo25F6p
+         uEEkoZ7t6x2TPeczDb7EnD+qYdrE+mugGFBDLjWXStqZTkqf6uoXJZmcdR+pTIy6gijD
+         bhHQF+KehMk3PGOQXAJVDTRfPkqc/ju7r3Offo8TSxQFCsBniNgL2DKd+AD+qGtYw4Cq
+         xh3w3ENxbA222R/5ZRmygxVvDQfuXKI+yncTUWz+byuXCJMKJsq0puyFHbtgqD4Gb/UM
+         yT2Of/PgjJGzk1XDDIR3ATxocUh7mfXF/twQu4do+CMT4N7rUKeyKZWkY8QZzZYO85qn
+         9gFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797882179; x=1798486979;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sgfWS+tWsMj7/YZJe8ysFZifO6IUqmbF10/EvwEiiMk=;
+        b=KltHdVUY4ua9pd7P8bCKK4iOA0hW5+7wDWm63tuI2HVGKszIWzSIbsaSyqtaAspl1f
+         fLdZTg4flk4QC+zO08p/mGz8aMxHx1xqLuK3UrtbBka5Z+TexIFy6+HNudSOXFVmAOIJ
+         nsecoG674JkcG5UGfgBFbGzwJWo7NECNsOysy4YgSwBxoDQPkbVwnY28q4yC7oGZmksQ
+         wuavlNsHJClm0bej6n71x1rFaJnUcbTIqVxqnzdT2FNZJTm1p5LdmlkPFr4249iFC6at
+         wElHnb5nI9hoeQdT+6Maoi7dlNMzFkTTFJEnAaaC1s83T/kDe1EEY6TS6/bcYIyKkKCu
+         T+cw==
+X-Forwarded-Encrypted: i=1; AL+hErFU8bEj0DXzmGdSeZgt17e2EjQudzWIlsrisdKHLzLcsmCK3nbSTP9C8jpgp3dIhkT4f8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF657r/bsfUl1AKYwHCkZtdMLCWJBp+ot69mbL0CwGTDXXteYwg
+	gKsP5o/iMHK3tg6BBZwo4vv4063m8r9KMlNu7qNwv55dv/bHVZdUErbGgEgJLedKuUNUiseHsd6
+	iiD9Vjw==
+X-Received: from pjbpd14.prod.google.com ([2002:a17:90b:1dce:b0:3b3:e9f1:8371])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3b4b:b0:3b0:e2a9:3466
+ with SMTP id 98e67ed59e1d1-3b9b3f24f72mr5979214a91.16.1797882179331; Mon, 21
+ Dec 2026 11:42:59 -0800 (PST)
+Date: Mon, 21 Dec 2026 11:42:58 -0800
+In-Reply-To: <d85fa5be-0361-4e67-a3d3-5bde26e15a9c@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,180 +78,96 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 20:09:26 +0100
-Message-Id: <DNQNBUCBOJ1Q.36SXRGNSKIQQC@bootlin.com>
-To: <sashiko-reviews@lists.linux.dev>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH 21/21] MIPS: Allow to enable PREEMPT_RT
-Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Paul Cercueil"
- <paul.cercueil@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
- <sashiko-outbox-281700@kernel.org>
-In-Reply-To: <sashiko-outbox-281700@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20260806233609.212337-1-seanjc@google.com> <20260806233609.212337-12-seanjc@google.com>
+ <d85fa5be-0361-4e67-a3d3-5bde26e15a9c@intel.com>
+Message-ID: <aymBQnzso8z2STkc@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v6 11/51] x86/tsc: Add dedicated hypervisor hooks for
+ getting known TSC/CPU frequencies
+From: Sean Christopherson <seanjc@google.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
+	Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
+	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	John Stultz <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
+	David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>, 
+	Thomas Gleixner <tglx@linutronix.de>
+Content-Type: text/plain; charset="us-ascii"
 
-Hello sashiko-bot,
-
-On Mon Dec 21, 2026 at 2:33 PM CET,  wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [High] mips: early-boot request_irq() without IRQF_NO_THREAD crashes
->   under PREEMPT_RT
-> - [High] mips: sgi-ip22: ip22_be_interrupt() calls force_sig() in
->   hardirq under RT
-> - [High] mips: kvm: krealloc() with IRQs disabled in
->   kvm_vz_vcpu_save_wired() under RT
-> - [High] mips: ingenic: sleeping syscon regmap lock in TCU irqchip and
->   timer under RT
-> - [High] irqchip: irq-ingenic: missing IRQF_NO_THREAD on INTC cascade
->   under PREEMPT_RT
-> - [Medium] mips: alchemy: sleeping bcsr_regs lock in db1x_reset() and
->   db1x_pm_enter()
-> --
+On Wed, Dec 16, 2026, Dave Hansen wrote:
+> On 8/6/26 16:35, Sean Christopherson wrote:
+> >  .../admin-guide/kernel-parameters.txt         |  3 +-
+> >  arch/x86/include/asm/acrn.h                   |  5 ----
+> >  arch/x86/include/asm/x86_init.h               |  4 +++
+> >  arch/x86/kernel/cpu/acrn.c                    | 10 +++++--
+> >  arch/x86/kernel/cpu/mshyperv.c                |  6 ++--
+> >  arch/x86/kernel/cpu/vmware.c                  |  8 ++---
+> >  arch/x86/kernel/jailhouse.c                   |  6 ++--
+> >  arch/x86/kernel/kvmclock.c                    |  6 ++--
+> >  arch/x86/kernel/tsc.c                         | 29 ++++++++++++++-----
+> >  arch/x86/xen/time.c                           |  4 +--
+> >  10 files changed, 50 insertions(+), 31 deletions(-)
+> 
+> I think this needs to be refactored. This is both adding the new
+> hypervisor hooks and the code that interacts with the platform hooks.
+> Simultaneously, it moves several guests over.
 >
-> commit 9f3f4c9d8b5a13b77576144afed546a2763baabb
-> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
->
-> MIPS: Allow to enable PREEMPT_RT
->
-> This commit selects ARCH_SUPPORTS_RT for MIPS configurations except
-> MACH_DECSTATION and PCI_LANTIQ, allowing CONFIG_PREEMPT_RT to be enabled.
->
->> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
->> index 789ecf1521bf1..b2c3c0ad23fd8 100644
->> --- a/arch/mips/Kconfig
->> +++ b/arch/mips/Kconfig
->> @@ -26,6 +26,7 @@ config MIPS
->>  	select ARCH_USE_QUEUED_RWLOCKS
->>  	select ARCH_USE_QUEUED_SPINLOCKS
->>  	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
->> +	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ
->>  	select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT if MMU
->>  	select ARCH_WANT_IPC_PARSE_VERSION
->>  	select ARCH_WANT_LD_ORPHAN_WARN
->
-> [Severity: High]
-> Does enabling ARCH_SUPPORTS_RT crash early boot on SNI_RM, SGI_IP32,
-> CPU_LOONGSON2E, and ATH25 due to request_irq() calls in arch_init_irq()?
->
-> Under PREEMPT_RT, force_irqthreads() is always true, so request_irq()
-> without IRQF_NO_THREAD during init_IRQ() calls setup_irq_thread() ->
-> kthread_create() -> wake_up_process(kthreadd_task) before kthreadd
-> exists, causing a NULL pointer dereference.
->
-> This hits sni_a20r_irq_init(), SGI IP32's arch_init_irq(),
-> bonito_irq_init(), and ar2315_arch_init_irq() / ar5312_arch_init_irq().
-> These need IRQF_NO_THREAD, deferral past kthreadd startup (for SNI A20R),
-> or exclusion from ARCH_SUPPORTS_RT.
+> I was also surprised that the TDX/SEV hacks here:
+> 
+> >  	if (cc_platform_has(CC_ATTR_GUEST_SNP_SECURE_TSC))
+> >  		known_tsc_khz = snp_secure_tsc_init();
+> >  	else if (boot_cpu_has(X86_FEATURE_TDX_GUEST))
+> >  		known_tsc_khz = tdx_tsc_init();
+> >  
+> > +	/*
+> > +	 * If the TSC frequency wasn't provided by trusted firmware, try to get
+> > +	 * it from the hypervisor (which is untrusted when running as a CoCo guest).
+> > +	 */
+> > +	if (!known_tsc_khz && x86_init.hyper.get_tsc_khz)
+> > +		known_tsc_khz = x86_init.hyper.get_tsc_khz();
+> 
+> never ended up getting replaced by a "x86_init.hyper.get_tsc_khz" even
+> later in the series (unless my grepping is failing me).
 
-Agreed.
+Because they aren't hypervisor specific hooks, they're vendor specific "arch"
+hooks.  Critically, the information from snp_secure_tsc_init() and tdx_tsc_init()
+comes from trusted firmware, not from the untrusted hypervisor.
 
- - SNI A20R is going to be fixed by removing the only threaded IRQ
-   handler. See my Sashiko reply on [PATCH 14/21]:
-   https://lore.kernel.org/all/DNQMKTCBB9AW.3C7QM2F5XJZ3D@bootlin.com/
+> Some of this:
+> 
+> >  	if (early) {
+> > -		cpu_khz = x86_platform.calibrate_cpu();
+> > +		if (known_cpu_khz)
+> > +			cpu_khz = known_cpu_khz;
+> > +		else
+> > +			cpu_khz = x86_platform.calibrate_cpu();
+> 
+> looks, to my untrained eye, like it is simply adding functionality for
+> (known_)cpu_khz that's already present for tsc_early_khz/tsc_khz.
 
- - The rest (SGI IP32, Loongson 2E, ATH25) will need IRQF_NO_THREAD,
-   deferral or Kconfig exclusion. I like the first option the best, as
-   it keeps the code in the context it was expecting.
+No?  tsc_early_khz is a user-provided param, and this code *sets* tsc_khz. 
 
-> [Severity: High]
-> Can a userspace bus error on SGI_IP22 or SGI_IP28 sleep in hardirq
-> context under PREEMPT_RT?
->
-> plat_irq_dispatch() handles CAUSEF_IP6 via indy_buserror_irq() ->
-> ip22_be_interrupt() inside irq_enter()/irq_exit(), where both
-> ip22-berr.c and ip28-berr.c call force_sig(SIGBUS).
->
-> Under PREEMPT_RT, force_sig() acquires the sleeping sighand->siglock,
-> triggering a sleeping-in-atomic bug or deadlocking if the interrupted
-> task already holds siglock.
+> It _seems_ like something that deserves its own, separate patch and
+> discussion.
 
-This report looks correct. As the fix is non trivial, I prefer avoiding
-guesswork and instead refuse ARCH_SUPPORTS_RT for those.
+This is that patch.  I can elaborate on:
 
-Discussed with Sebastian in [PATCH 10/21]:
-https://lore.kernel.org/all/DNQJC5565364.301J7IBQB0O4I@bootlin.com/
+  explicitly prioritize hypervisor-provided frequencies over native methods
 
-> [Severity: High]
-> Is CONFIG_KVM safe under PREEMPT_RT when kvm_vz_vcpu_save_wired() calls
-> krealloc() with interrupts disabled?
->
-> When a VZ guest sets Guest.Wired above vcpu->arch.wired_tlb_limit,
-> kvm_arch_vcpu_ioctl_run() -> kvm_mips_vcpu_enter_exit() ->
-> kvm_vz_vcpu_run() -> kvm_vz_vcpu_save_wired() calls krealloc(...,
-> GFP_ATOMIC) with local IRQs disabled and inside guest_state_enter_irqoff(=
-).
->
-> Under PREEMPT_RT, the slab allocator acquires sleeping locks even for
-> GFP_ATOMIC, causing a sleeping-in-atomic bug or deadlock.  The wired_tlb
-> buffer would need to be preallocated or resized with interrupts enabled,
-> or KVM excluded from PREEMPT_RT.
+if that would help.  The TL;DR is that hypervisors have been hacking in overrides
+of native methods for years, this just formalizes that with dedicated APIs to
+clean up the hackery.
 
-Prealloc is doable because the worst case size is pretty small (~35KiB
-per vCPU). I'll look into that direction for V2.
-
-> [Severity: High]
-> Does the Ingenic TCU syscon regmap nest a sleeping lock inside raw
-> spinlocks and hardirq context on MACH_INGENIC under PREEMPT_RT?
->
-> Both drivers/irqchip/irq-ingenic-tcu.c and
-> drivers/clocksource/ingenic-timer.c obtain the TCU regmap via
-> device_node_to_regmap(), which uses syscon_regmap_config without
-> use_raw_spinlock and therefore protects accesses with a sleeping spinlock=
-_t.
->
-> ingenic_tcu_gc_unmask_enable_reg() calls regmap_write() under raw_spinloc=
-k
-> gc->lock, and ingenic_tcu_timer_read() and ingenic_tcu_cevt_cb() use the
-> same regmap with IRQs disabled.  If a process-context caller such as
-> drivers/clk/ingenic/tcu.c is preempted holding it, this can deadlock.
-
-This looks correct and with no easy fix. The Ingenic platform maintainer
-is a colleague, so we'll have a chat. :-)
-
-Either we fix it together, or refuse PREEMPT_RT to Ingenic.
-
-> [Severity: Medium]
-> Should bcsr_regs[].lock in arch/mips/alchemy/devboards/bcsr.c be a
-> raw_spinlock_t before enabling PREEMPT_RT on MIPS_ALCHEMY?
->
-> bcsr_read() and bcsr_write() acquire the sleeping spinlock_t
-> bcsr_regs[].lock, which db1x_pm_enter() calls during suspend with IRQs
-> disabled and db1x_reset() calls from emergency_restart() in hardirq
-> context.
->
-> On PREEMPT_RT this triggers sleeping-in-atomic splats during suspend or
-> emergency restart, and can deadlock instead of rebooting if a preempted
-> task holds bcsr_regs[BCSR_RESETS].lock.
-
-Yes. Easy fix: make spinlock raw.
-
-> [Severity: High]
-> Does ingenic_intc_of_init() in drivers/irqchip/irq-ingenic.c crash at
-> early boot and break INTC cascading on MACH_INGENIC under PREEMPT_RT?
->
-> During init_IRQ() -> irqchip_init(), ingenic_intc_of_init() calls
-> request_irq(parent_irq, intc_cascade, IRQF_NO_SUSPEND, ...) without
-> IRQF_NO_THREAD on a parent IRQ from mips_cpu_intc_map() that lacks
-> IRQ_NOTHREAD.
->
-> Under PREEMPT_RT, forced threading calls kthread_create() while
-> kthreadd_task is still NULL, crashing at boot.  Force-threading
-> intc_cascade() would also cause a level-triggered interrupt storm and
-> call generic_handle_domain_irq() outside hardirq context.
-
-IDK why Sashiko didn't group that with the first finding. Looks like the
-fix is a IRQF_NO_THREAD.
-
-Thanks,
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+> I _think_ I like where this is all going, though. This does start to pay
+> off in ~17/51.
