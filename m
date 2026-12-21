@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841657;
-	b=nxXbI91ytC7S4KzJk1eZi4LIpabuAg1u+oZ/wTXPA55obaSXSXgBNjjGcYFAsvMFuyeG
-	 wEYlGLA85QGcKpeRFH9P9EHnALZS5KT+CLu7tFiQ4QCALvLjV2Gho9/x0IFXDf2Le5PkY
-	 IqnSzPiPOEon7tUpXqUkgDozxxgAKbczfwYRGZ3KbZUnXJ/EYEW3oo/SvhOBf2XuriZYV
-	 2zXi1RqfD2QeWKolJ0v6BaYImlXtxXVvtpSotr9ttFpWFnriUQOTmVztGcuIAejiO51Y8
-	 VSeMqXLsmS+Xa4v4NMFjeXqFpELbaPsUxbsAJnahdbVYkO3zPPFCrPKOmJDSz8QMIfQ==
+	t=1797843570;
+	b=k+YlE7ykFhnsykrJbDMipQyFgoxMEn3peLVNyYc786p2uxRCg3mnSCpeJ3xM8M9kJxxx
+	 x8ENd2xqPOoyP+3AFIEt4iSxwULmp9lyHzBuwMlnHcEWbCLSx4zq853rnAAVDH1gkm6z1
+	 R0t2w4qWvxkFcle0/RluSr/Gede8WsORUbSusitTyw3KIFWhQB2be9Z28LT1AvYj9iInr
+	 /o69nDO/s3h0VOMQ08yNtp0MVwMj7tnxeHuodcKpeAxzOqTj+e6aB1U765iSqZMG31QWB
+	 yWh8llvgst3j5vvVl0l2fi4uDwSHThnfji9lEWVgMukDcCFP2tK6H3Fn4Brq3Dpqy7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841657;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
-	b=f1uWTGhCfOHbpR5WshAgryKnAeHljnxpN6OFV9CEzumlzsDrp+AJKAR5iwapLsblmPm1
-	 CyXcfwbZgLybhw9I29CjTKVs3HmIBGmJZMa99eg4yNBXNH2CQ92TvCDm5nNY6cYqGHIdW
-	 KGvqAnEZJtDADDhRSwbOotOkfS9SeFYMH/jTWY32wx19pHUOO6xHN21ILvHy4FDpqHQ/6
-	 90YD2d8JfvXNTAl39NvNXuL2BuV6UqoTk3qdpY/mM5Euxvk7ZnWdrPhf5FJD7kPNwmQGS
-	 fmWHwdDk0gbkNEz+mJrdL89TEcsXNHtAxZRoEJ0VeDMy8GZuXYMfvp+5NMlhWOQxJGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843570;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+kI4pM9UzxLIaMBpbURWwoKFdzDmw7o2zMA3N9hHEqQ=;
+	b=LGi6uAOIGA+kz9QVQ0J5IDPoM/R/BIqcRR+UrlhGYTJoBdI9vZUudZkf/kHOc+EZk5Cr
+	 kWcXWnWOeXwExDFaTSG25JRX8SYvkOCkr2iuYx8wqHfipokXImsHACbiOqDznFxp7MSZ8
+	 hSzaZ65Ppvmqs53Ot4GYhg4GYvnB0cQ0/2QSZfTrJ9jQ67Q/0/buGaGaV3wLDevozRfER
+	 UKCOZm7bjmAs2kBAubuPHdPuK3Fj6ONLNwFg52qStqTuQpezE4N//w2jB+Kq8q1grYKt3
+	 FnW5WRs9X2D4a6bP6fVUauJ6Y6hjwa1+3KVv2L/66iKEkzR7skzyldbnmGVNP83zLRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kcj+lB7q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39694606A334;
-	Mon, 21 Dec 2026 08:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39694606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE65606A335
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 08:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797841656; x=1829377656;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
-  b=ToKWlSP5uR/Q6HzQwunTqU7XWVvJhT7jPeLHTronxTyzaYsUbI3SAL00
-   0AtClwq2jM8LehybHkaRtBjviBeZM0i/0YEQYT3bJBGIBkwgqgwDdCmLz
-   EBNxve13Unhr1zZ72ctLHvPmzyAzP4sCp/82Z88LKw68SJ2WSuV/2p/CA
-   uJshuqn7zQ1e3Eew6Bb4roy6Od2EyB3sTodrMj01afnNSAGZ/P0HsPlcx
-   pIa7qLOXoA8T2rStcO5ZKjHa5OPR6qPAkueIL8SWa4+XO//ohz3odU6F/
-   4L14plWpljVj1R+RnnESpBXM/3Ryp5Y0zf7iHZL07hsW+YbbJMkEphuka
-   g==;
-X-CSE-ConnectionGUID: 2ovbzuMGR9y0RYLHuSS3Ww==
-X-CSE-MsgGUID: 7ALsLc0MR9u67yaU8yKiPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6922588"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6922588"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:09 -0800
-X-CSE-ConnectionGUID: Bi51Ib7nRIesppeVVaEl+w==
-X-CSE-MsgGUID: jlZs4ozKQqm2CLXo60EWFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18383058"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:05 -0800
-Message-ID: <e9a7f359-5a15-4eca-80cb-d6ec28f02496@linux.intel.com>
-Date: Mon, 21 Dec 2026 16:27:02 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kcj+lB7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16A901F000DA
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 08:59:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797843570;
+	bh=+kI4pM9UzxLIaMBpbURWwoKFdzDmw7o2zMA3N9hHEqQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Kcj+lB7qQvH6OW62Z1e2ZEP8CuSPP482Ts6prrZ66o4gRUH0Hs4Mr+kUv8qAX0OER
+	 YCRk9W+FICXB2qNihvDehyuGXeQPnHa7X8ywLcNXbb4cM6F4jkXw8creCEnC502OJY
+	 /MlxpywNa8G8jp8T+Sm8crumXYDivnoncMV1HH4FAD9wrIsYqebZ7xoNnh0NrJaWbw
+	 dUla323jxN4Y1JS3iid5vXKUXcUth3YAtyscTwR2DPhShTTcDRgobAluVm+VPzwuXG
+	 4DwHcFCr5F07YA1UzqnLDukZZOqSHP/JSkg97qG2KpRx3Dw8uix7sZrrOzaWKtB0mP
+	 BwuCvLDvu/T6Q==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c599178442fso365915566b.2
+        for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 00:59:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2iI33sT20psm/mP9t/d77YmesODgyd7zYL3eXH76/tO3D0lcl16Nult3cJUZ+pV/PjyM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbXz3HT3fACRzogfPUpTPWURrCakDT31ZBComLweb7Gg5TaJzJ
+	+GMOGRgyBVaB7HS0RcsV0I/2eHfzhxw8rHvfzEGY9lFLam6D7Q4KiTeZOEo0UQ1P7ppgPIoWhmk
+	md1Dj3+LFCeU3yYhzQiXebal9M1I4Hus=
+X-Received: by 2002:a17:907:2d07:b0:c56:b13f:3d83 with SMTP id
+ a640c23a62f3a-c599c700c3cmr328339966b.38.1797843568683; Mon, 21 Dec 2026
+ 00:59:28 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,182 +59,316 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM
- connect
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-7-baolu.lu@linux.intel.com>
- <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <tencent_AB5D379B053955DCEF6A55923421DD276B05@qq.com>
+ <b4a86616-7778-dc79-06fe-a1acdc15f832@loongson.cn> <CAAhV-H6Cw=JqRp6mnW5D3MX55MhV0LPB5dCx-GcRk0dxsxhdxQ@mail.gmail.com>
+ <d27c3f77-f81e-28f7-7075-e7f7a029626b@loongson.cn>
+In-Reply-To: <d27c3f77-f81e-28f7-7075-e7f7a029626b@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Mon, 21 Dec 2026 16:59:15 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H58eBH1xra_84RBfNdNxHdexve0T6KeKVQzKqpnF69bLw@mail.gmail.com>
+X-Gm-Features: Aa3M54pYYjvssN1zN-7XZ33H4pT_sfZRbKDUTVFvooakB_OdPyx7gopcfyhdgsM
+Message-ID: <CAAhV-H58eBH1xra_84RBfNdNxHdexve0T6KeKVQzKqpnF69bLw@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: KVM: Don't write emulation results to $r0
+To: Bibo Mao <maobibo@loongson.cn>
+Cc: Haichen Wu <970308389@qq.com>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
+	WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org, loongarch@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/18/2026 4:19 PM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->>
->> Assigning a device to a TD for private memory access requires DMA from
->> that device to be translated by structures controlled by the TDX module.
->> An Intel IOMMU with trusted DMA support provides a parallel set of
->> translation and invalidation resources for this purpose, initialized
->> when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host
->> keeps
->> the regular translation path.
->>
->> Issue TDH.IOMMU.SETUP on demand when the first device behind an
->> IOMMU
->> connects through the TSM, rather than for every capable IOMMU at probe
->> time, to avoid paying the resource cost (TDX metadata pages and half
->> of the domain ID space) for unused IOMMUs. A mutex serializes setup so
->> concurrent connects behind the same IOMMU set it up only once.
->>
->> Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
->> TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
->> last device disconnect could let the host allocate from the upper domain
->> ID range before a reconnect (such as after a link error), causing a
->> subsequent TDH.IOMMU.SETUP to fail.
->>
->> The IOMMU_MT parameter page lists two contiguous buffers for the
->> trusted invalidation queue, followed by the metadata pages. The TDX
->> module reports how many metadata pages it needs in its global metadata.
->> All of them are allocated as one physically contiguous block to keep
->> the bookkeeping simple. The parameter page itself is only read by
->> TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
->>
->> If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
->> the IOMMU acquired in the VT-d driver since the TDX module may still
->> reference them; later setup attempts (including after module reload)
->> will fail with -EBUSY.
-> 
-> Patch3 describes the two commands related to I/O stack setup, but the
-> entire description here is only about IOMMU.
-> 
-> btw the subject line "Enable trusted DMA" is incorrect. trusted DMA is
-> only enabled after a complex sequence. Here is only about initialization
-> or preparation of the I/O stack.
+On Mon, Dec 21, 2026 at 4:09=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
+e:
+>
+>
+>
+> On 2026/12/21 =E4=B8=8B=E5=8D=883:44, Huacai Chen wrote:
+> > On Mon, Dec 21, 2026 at 2:56=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> =
+wrote:
+> >>
+> >>
+> >>
+> >> On 2026/12/18 =E4=B8=8B=E5=8D=888:16, Haichen Wu wrote:
+> >>> The LoongArch register $r0 always reads as zero and writes to it are
+> >>> discarded. KVM does not follow this when it emulates an instruction: =
+the
+> >>> results of CPUCFG, CSR, IOCSR and MMIO read emulation are stored in
+> >>> vcpu->arch.gprs[rd] even if rd is 0.
+> >>>
+> >>> The guest entry code does not load $r0 from gprs[0], so the guest sti=
+ll
+> >>> reads zero from the real register. But gprs[0] keeps the stale value,
+> >>> because nothing clears it except KVM_SET_REGS, and KVM uses it as the
+> >>> operand of the instructions it emulates later. For example, after
+> >>> "ld.w $zero" from an emulated device, "st.w $zero" to a device writes
+> >>> the old load result instead of 0.
+> >>>
+> >>> This was seen with a clang-built Android guest kernel on QEMU. Tracin=
+g on
+> >>> the host showed the virtio-pci driver executing "st.w $zero" to selec=
+t
+> >>> feature word 0, while KVM passed non-zero values such as 0x21 to QEMU=
+.
+> >>> The driver then read the wrong feature bits, and virtio-gpu came up
+> >>> without 3D support. A load into $zero is what a compiler may generate
+> >>> for a readl() whose result is not used.
+> >>>
+> >>> Discard writes to $r0 in kvm_write_reg(), and use it for all register=
+s
+> >>> written by instruction emulation.
+> >>>
+> >>> RISC-V had the same problem with MMIO loads, see commit d8538f942fd1
+> >>> ("RISC-V: KVM: Don't write MMIO load result to x0").
+> >>>
+> >>> Tested on a Loongson-3A6000 host running mainline after v7.4-rc7, wit=
+h a
+> >>> small test that uses the KVM API directly: all four paths fail withou=
+t
+> >>> this patch and pass with it. An Android guest still boots and works.
+> >>>
+> >>> The problem was analysed, and this patch and the test were written, w=
+ith
+> >>> the help of an AI assistant (Claude Opus 5.5).
+> >>>
+> >>> Fixes: da50f5a693ff ("LoongArch: KVM: Implement handle csr exception"=
+)
+> >>> Fixes: 81efe043a351 ("LoongArch: KVM: Implement handle iocsr exceptio=
+n")
+> >>> Fixes: 13c82f5e6e50 ("LoongArch: KVM: Implement handle gspr exception=
+")
+> >>> Fixes: d5b65882d57c ("LoongArch: KVM: Implement handle mmio exception=
+")
+> >> Hi Haichen,
+> >>
+> >> That is actually a problem, I do not know serious about this issue.
+> >> In theory it is easy to reproduce with such code, however there is no
+> >> such bug report, maybe sw emulated CSR is seldomly used.
+> >>         csrwr $zero, sw_csr       // clear CSR sw emulated
+> >>         st.w  $zero, mmio_addr    // clear MMIO register
+> >>
+> >> I have a similar patch, however both modification are OK for me.
+> >>
+> >> @Huacai what is your point?
+> > I like simple solutions, but I don't know why kvm_save_guest_gprs
+> > should be changed.
+>
+> For example with "csrwr $zero, sw_csr", the CSR register will be set
+> with zero, old value is written to vcpu->arch.gprs[0]; with next
+> instruction "st.w $zero, mmio_addr", it will trap to host and write
+> vcpu->arch.gprs[0] to mmio_addr
+>
+> With kvm_save_guest_gprs modified, in every trap to host,
+> vcpu->arch.gprs[0] will be overwritten with $zero.
+Then I think Haichen's patch is better because it is easy to understand. :)
 
-Agreed on both. The subject is now "coco/tdx-host: Initialize the TDX
-I/O stack on first TSM connect", and the description is reworked to be
-consistent with patch 3.
+But should we do it like this to enforce gprs[0] is 0 always?
 
-> 
->>
->> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
->> ---
->>   drivers/virt/coco/tdx-host/Kconfig    |   1 +
->>   drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
->>   2 files changed, 210 insertions(+)
->>
->> diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-
->> host/Kconfig
->> index f8c8cc29d46c..285c36e0c68e 100644
->> --- a/drivers/virt/coco/tdx-host/Kconfig
->> +++ b/drivers/virt/coco/tdx-host/Kconfig
->> @@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
->>   	tristate
->>   	depends on INTEL_TDX_HOST
->>   	depends on PCI
->> +	depends on INTEL_IOMMU
-> 
-> this means firmware update is disabled once CONFIG_INTEL_IOMMU=n.
-> 
-> consider splitting new changes to a new file and conditionally compiled
-> against CONFIG_INTEL_IOMMU?
+ static inline void kvm_write_reg(struct kvm_vcpu *vcpu, int num,
+unsigned long val)
+ {
+  if (num =3D=3D 0)
+        vcpu->arch.gprs[num] =3D 0;
+  else
+        vcpu->arch.gprs[num] =3D val;
+ }
 
-I will drop the dependency. The intel-iommu tdx interface now has stubs
-for !CONFIG_INTEL_IOMMU, and tdx-host simply doesn't register the link
-tsm in that case, so firmware update keeps working.
+Huacai
 
-> 
->> +struct tdx_iommu {
->> +	struct list_head node;
->> +	struct dmar_tdx_params params;
->> +	u64 tdx_iommu_id;
-> 
-> s/tdx_iommu_id/id/
-> 
->> +
->> +/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
->> +static DEFINE_MUTEX(tdx_iommu_lock);
-> 
-> the tsm core already serializes concurrent connects via pci_tsm_rwsem
-
-I intend to keep this local lock for tdx_iommu_list. It's tdx-host's own
-internal state, and tdx_iommu_disable_all() walks this list outside of
-any tsm callback.
-
-pci_tsm_rwsem is private to the pci tsm core, and tdx-host can't assert
-that it's held. Therefore, there is no guarantee that upcoming
-operations like bind and unbind will hold pci_tsm_rwsem for writing, and
-they'll probably also need to look up the per-iommu state.
-
-I'll update the comment to clearly explain what this local lock
-protects.
-
-> 
->> +/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
->> +static int tdx_iommu_setup(struct tdx_iommu *tiommu)
->> +{
->> +	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
->> +	struct dmar_tdx_params *params = &tiommu->params;
->> +	struct tdx_iommu_mt_param *mt_param;
->> +	unsigned int nr_mt_pages;
->> +	unsigned int mt_order;
->> +	struct page *page;
->> +	void *mt_pages;
->> +	int ret;
->> +	u64 r;
->> +
->> +	if (!sysinfo)
->> +		return -ENXIO;
->> +
->> +	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
->> +	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
->> +		return -EINVAL;
->> +
->> +	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it.
->> */
-> 
-> what does it try to convey?
-
-The parameter page is only an input to TDH.IOMMU.SETUP and can be freed
-right after it.
-
-I reworded the comment to say that.
-
-> 
->> +	mt_param = kzalloc_obj(*mt_param);
->> +	if (!mt_param)
->> +		return -ENOMEM;
->> +
->> +	/* IOMMU_MT is only a few pages, so a single block is enough. */
->> +	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
->> +			     nr_mt_pages * SZ_4K);
->> +	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO,
->> mt_order);
-> 
-> probably give an example on the number of pages in the typical case
-
-Done. On the tested platform it's 4 IQ pages + 4 metadata pages, i.e. an
-order-3 allocation.
-
-Thanks,
-baolu
+>
+> Regards
+> Bibo Mao
+> >
+> > Huacai
+> >
+> >>
+> >> --- a/arch/loongarch/kvm/switch.S
+> >> +++ b/arch/loongarch/kvm/switch.S
+> >> @@ -32,7 +32,7 @@
+> >>     * and default value of base register is a2.
+> >>     */
+> >>    .macro kvm_save_guest_gprs base
+> >> -       .irp
+> >> n,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,2=
+7,28,29,30,31
+> >> +       .irp
+> >> n,0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26=
+,27,28,29,30,31
+> >>           st.d    $r\n, \base, GGPR_OFFSET(\n)
+> >>           .endr
+> >>    .endm
+> >> diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
+> >> index 76afd386abd2..ae899430500a 100644
+> >> --- a/arch/loongarch/kvm/vcpu.c
+> >> +++ b/arch/loongarch/kvm/vcpu.c
+> >> @@ -1008,9 +1008,10 @@ int kvm_arch_vcpu_ioctl_get_regs(struct kvm_vcp=
+u
+> >> *vcpu, struct kvm_regs *regs)
+> >>    {
+> >>           int i;
+> >>
+> >> -       for (i =3D 0; i < ARRAY_SIZE(vcpu->arch.gprs); i++)
+> >> +       for (i =3D 1; i < ARRAY_SIZE(vcpu->arch.gprs); i++)
+> >>                   regs->gpr[i] =3D vcpu->arch.gprs[i];
+> >>
+> >> +       regs->gpr[0] =3D 0;
+> >>           regs->pc =3D vcpu->arch.pc;
+> >>
+> >> Regards
+> >> Bibo Mao
+> >>> Cc: stable@vger.kernel.org
+> >>> Signed-off-by: Haichen Wu <970308389@qq.com>
+> >>> ---
+> >>>    arch/loongarch/include/asm/kvm_vcpu.h |  4 ++-
+> >>>    arch/loongarch/kvm/exit.c             | 40 +++++++++++++----------=
+----
+> >>>    2 files changed, 23 insertions(+), 21 deletions(-)
+> >>>
+> >>> diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/i=
+nclude/asm/kvm_vcpu.h
+> >>> index a70a32103..b69d48471 100644
+> >>> --- a/arch/loongarch/include/asm/kvm_vcpu.h
+> >>> +++ b/arch/loongarch/include/asm/kvm_vcpu.h
+> >>> @@ -139,7 +139,9 @@ static inline unsigned long kvm_read_reg(struct k=
+vm_vcpu *vcpu, int num)
+> >>>
+> >>>    static inline void kvm_write_reg(struct kvm_vcpu *vcpu, int num, u=
+nsigned long val)
+> >>>    {
+> >>> -     vcpu->arch.gprs[num] =3D val;
+> >>> +     /* $r0 always reads as zero, writes to it are discarded */
+> >>> +     if (num)
+> >>> +             vcpu->arch.gprs[num] =3D val;
+> >>>    }
+> >>>
+> >>>    static inline bool kvm_pvtime_supported(void)
+> >>> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
+> >>> index 3b6daa946..e8f6849d6 100644
+> >>> --- a/arch/loongarch/kvm/exit.c
+> >>> +++ b/arch/loongarch/kvm/exit.c
+> >>> @@ -43,18 +43,18 @@ static int kvm_emu_cpucfg(struct kvm_vcpu *vcpu, =
+larch_inst inst)
+> >>>        preempt_disable();
+> >>>        switch (index) {
+> >>>        case 0 ... (KVM_MAX_CPUCFG_REGS - 1):
+> >>> -             vcpu->arch.gprs[rd] =3D vcpu->arch.cpucfg[index];
+> >>> +             kvm_write_reg(vcpu, rd, vcpu->arch.cpucfg[index]);
+> >>>                break;
+> >>>        case CPUCFG_KVM_SIG:
+> >>>                /* CPUCFG emulation between 0x40000000 -- 0x400000ff *=
+/
+> >>> -             vcpu->arch.gprs[rd] =3D *(unsigned int *)KVM_SIGNATURE;
+> >>> +             kvm_write_reg(vcpu, rd, *(unsigned int *)KVM_SIGNATURE)=
+;
+> >>>                break;
+> >>>        case CPUCFG_KVM_FEATURE:
+> >>>                ret =3D vcpu->kvm->arch.pv_features & LOONGARCH_PV_FEA=
+T_MASK;
+> >>> -             vcpu->arch.gprs[rd] =3D ret;
+> >>> +             kvm_write_reg(vcpu, rd, ret);
+> >>>                break;
+> >>>        default:
+> >>> -             vcpu->arch.gprs[rd] =3D 0;
+> >>> +             kvm_write_reg(vcpu, rd, 0);
+> >>>                break;
+> >>>        }
+> >>>        preempt_enable();
+> >>> @@ -136,18 +136,18 @@ static int kvm_handle_csr(struct kvm_vcpu *vcpu=
+, larch_inst inst)
+> >>>        switch (rj) {
+> >>>        case 0: /* process csrrd */
+> >>>                val =3D kvm_emu_read_csr(vcpu, csrid);
+> >>> -             vcpu->arch.gprs[rd] =3D val;
+> >>> +             kvm_write_reg(vcpu, rd, val);
+> >>>                break;
+> >>>        case 1: /* process csrwr */
+> >>>                val =3D vcpu->arch.gprs[rd];
+> >>>                val =3D kvm_emu_write_csr(vcpu, csrid, val);
+> >>> -             vcpu->arch.gprs[rd] =3D val;
+> >>> +             kvm_write_reg(vcpu, rd, val);
+> >>>                break;
+> >>>        default: /* process csrxchg */
+> >>>                val =3D vcpu->arch.gprs[rd];
+> >>>                csr_mask =3D vcpu->arch.gprs[rj];
+> >>>                val =3D kvm_emu_xchg_csr(vcpu, csrid, csr_mask, val);
+> >>> -             vcpu->arch.gprs[rd] =3D val;
+> >>> +             kvm_write_reg(vcpu, rd, val);
+> >>>        }
+> >>>
+> >>>        return EMULATE_DONE;
+> >>> @@ -236,20 +236,20 @@ int kvm_emu_iocsr(larch_inst inst, struct kvm_r=
+un *run, struct kvm_vcpu *vcpu)
+> >>>    int kvm_complete_iocsr_read(struct kvm_vcpu *vcpu, struct kvm_run =
+*run)
+> >>>    {
+> >>>        enum emulation_result er =3D EMULATE_DONE;
+> >>> -     unsigned long *gpr =3D &vcpu->arch.gprs[vcpu->arch.io_gpr];
+> >>> +     unsigned int rd =3D vcpu->arch.io_gpr;
+> >>>
+> >>>        switch (run->iocsr_io.len) {
+> >>>        case 1:
+> >>> -             *gpr =3D *(s8 *)run->iocsr_io.data;
+> >>> +             kvm_write_reg(vcpu, rd, *(s8 *)run->iocsr_io.data);
+> >>>                break;
+> >>>        case 2:
+> >>> -             *gpr =3D *(s16 *)run->iocsr_io.data;
+> >>> +             kvm_write_reg(vcpu, rd, *(s16 *)run->iocsr_io.data);
+> >>>                break;
+> >>>        case 4:
+> >>> -             *gpr =3D *(s32 *)run->iocsr_io.data;
+> >>> +             kvm_write_reg(vcpu, rd, *(s32 *)run->iocsr_io.data);
+> >>>                break;
+> >>>        case 8:
+> >>> -             *gpr =3D *(s64 *)run->iocsr_io.data;
+> >>> +             kvm_write_reg(vcpu, rd, *(s64 *)run->iocsr_io.data);
+> >>>                break;
+> >>>        default:
+> >>>                kvm_pr_unimpl("Bad IOCSR length: %d, addr is 0x%lx\n",
+> >>> @@ -501,31 +501,31 @@ int kvm_emu_mmio_read(struct kvm_vcpu *vcpu, la=
+rch_inst inst)
+> >>>    int kvm_complete_mmio_read(struct kvm_vcpu *vcpu, struct kvm_run *=
+run)
+> >>>    {
+> >>>        enum emulation_result er =3D EMULATE_DONE;
+> >>> -     unsigned long *gpr =3D &vcpu->arch.gprs[vcpu->arch.io_gpr];
+> >>> +     unsigned int rd =3D vcpu->arch.io_gpr;
+> >>>
+> >>>        /* Update with new PC */
+> >>>        update_pc(&vcpu->arch);
+> >>>        switch (run->mmio.len) {
+> >>>        case 1:
+> >>>                if (vcpu->mmio_needed =3D=3D 2)
+> >>> -                     *gpr =3D *(s8 *)run->mmio.data;
+> >>> +                     kvm_write_reg(vcpu, rd, *(s8 *)run->mmio.data);
+> >>>                else
+> >>> -                     *gpr =3D *(u8 *)run->mmio.data;
+> >>> +                     kvm_write_reg(vcpu, rd, *(u8 *)run->mmio.data);
+> >>>                break;
+> >>>        case 2:
+> >>>                if (vcpu->mmio_needed =3D=3D 2)
+> >>> -                     *gpr =3D *(s16 *)run->mmio.data;
+> >>> +                     kvm_write_reg(vcpu, rd, *(s16 *)run->mmio.data)=
+;
+> >>>                else
+> >>> -                     *gpr =3D *(u16 *)run->mmio.data;
+> >>> +                     kvm_write_reg(vcpu, rd, *(u16 *)run->mmio.data)=
+;
+> >>>                break;
+> >>>        case 4:
+> >>>                if (vcpu->mmio_needed =3D=3D 2)
+> >>> -                     *gpr =3D *(s32 *)run->mmio.data;
+> >>> +                     kvm_write_reg(vcpu, rd, *(s32 *)run->mmio.data)=
+;
+> >>>                else
+> >>> -                     *gpr =3D *(u32 *)run->mmio.data;
+> >>> +                     kvm_write_reg(vcpu, rd, *(u32 *)run->mmio.data)=
+;
+> >>>                break;
+> >>>        case 8:
+> >>> -             *gpr =3D *(s64 *)run->mmio.data;
+> >>> +             kvm_write_reg(vcpu, rd, *(s64 *)run->mmio.data);
+> >>>                break;
+> >>>        default:
+> >>>                kvm_pr_unimpl("Bad MMIO length: %d, addr is 0x%lx\n",
+> >>>
+> >>> base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+> >>>
+> >>
+>
