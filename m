@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872188;
-	b=1eQt47IqWKpOsTS7dc5czi9ZUvfysEGwwc4VHXkXfCWXH1FmJnnyKeL2jRsDWwXsKQoL
-	 8c96gkXt+F/g0i8lHo2I+oGn6ckRracgpat6tvmxTlgma5eULgiTZl3vuVr4sHK4pIISu
-	 k4z7cUi/3nb8L8b5ahOnO67Q2yYKEvceOvpfeelIS2H47D+30O8Igj5BLoqQtsq2ZCzts
-	 HAhA3awdlTy6oaB2UYSM1e82p5t2u7Fqp5yVf0N1MU2vHBViQBA3UWeIxKGzWAl6/7ZAf
-	 fzvxoBmHE8bmjF8ZePscAEl9gUUruKya7bIXNRHYQtPIg0E1Ar3kcZkyJCYr2+Lxnfg==
+	t=1797872212;
+	b=iUZ9+ufJJ8xtWnEG5m+MFsCbFX58EJLv2MtSmxr8LkwBILpW9qvEJ8oKLjfssDRxUBKf
+	 huOfTvOOMeiCrY//FnPf1sOF2sg5irX3i4Hcmu95XZY8AXdbERmVjPt9o/YOJsqW5HNsB
+	 +BEs/cfHiZqfeLcoh8AY0Szb1zPnQuCyGk9+lWzQWYg5W7B+Tnv3A0Q8i+PQr2vyE1Wac
+	 0VCu82MASYx1bcMzJ8tcuLcBV/6VrZh+IIHeJKPoF5/2IbA4qBT3hbMOcFrfLCIebun89
+	 zJXSbzEKVB80KJd3HPY8iw8P+xenQ9q4NkN4bArTdP0IUrVPhAI1I3CcEbXlM5Y6izg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872188;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9K0mbJ8cd8WCu5wq3rUg5jnihWq8mdUzZxrv9BOLRQw=;
-	b=LSKOChtfvremgYDJp/j9PfHFqkNzGuGSG0CSrJnjmmNqOTMY4XaW3e4Vs1F2yGl7Oye7
-	 HyPhjP0ZDjyQszEycz3blhSnfkQ9Vj3FjUvL8y+NjV8ZozTyCXzWa8gyFjhOaAg9q/9s+
-	 Ke4k07WyqDTDMEOTjYFPvTfl4IE/OTYgrGJcjhwKOCbCZfWThKhl+U9ElzHFBdNJ4oOml
-	 KiJqAR2Z5QpzDvIBEsEokIJK+RUhT/SljH6OkrLwqYFjUV73ybAvS1VMHjaQPBtyg0FN5
-	 I+gnyF/qONUfxUT0n1v8FKmi3WyytwgxM4umY1P/isBtrrJ+TIM/hNvPmzYJoakBovA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872212;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
+	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=aiBni1oFdMbQi3v4cOjeELuTCmbohEyFmWLb0tG5hfU=;
+	b=oIsg8+2Q5QHJpqZUzjX8P2Y6YXciljlX0Bs9lDzl8k+Eqicy3sZeUaL8v8kiMJAguy4P
+	 dRlHnQFjYpZrooV4hxHB0BkLP1+rb1Od8wIHtpWqFC1hnP8J167El0v4SwLKT1A39Hkqn
+	 WIqrzMCKRu89CZmWYjDbofL56Pk26OOHk9eHWoUg8V7IPRsgWpdh6n7I6sJa23zJEnHBZ
+	 YSzlyeEXKmw8IJ+mWojDBAzFidND7sicZAQjA1zrKRZ8u1ClO2fkgsf2gdDSwinpv/73A
+	 nBCBTgSkM9xjlw6b+jE+1xiD35Xl3w1sucs17bJMfy+S1kItLPIbyuALzNNYO9aWwpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hPNMyC3/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wnevrggo;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7651E606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 16:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624A1606A33A;
+	Mon, 21 Dec 2026 16:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 624A1606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPNMyC3/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A68B1F000D9;
-	Mon, 21 Dec 2026 16:56:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872188;
-	bh=9K0mbJ8cd8WCu5wq3rUg5jnihWq8mdUzZxrv9BOLRQw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hPNMyC3/WAU/mwsheQknJVyBh5Osiz6bGIgyiWu0v2oSOK0/AU8qRajjlPZnabdx1
-	 C2XtjMQD8lncq8Cg70ZanBTdbOYo764vJdvjIzLoIqCy1a6/ZEcDF7MAt7nNfLW0rY
-	 VuMn44hs6vPS6ZbmNsNUsSVezEjklD3Dbe9CKgXrUxYJ4gJaqby6QyvjbskIX+gxju
-	 jqlWVImzr0HWhnHBxMLVV3jU4KvBFLjswkgTisb6CYdVLMMV1mehCfK/jyQYJg48Ej
-	 f7xchWvpT8dZj8tK/BbOrwrfPB+YdCGLDt0ai4F3iOWzlCSjJ4qLOh6qRTU3+2d+mm
-	 Y2po+J8Y+bb8A==
-Message-ID: <sashiko-outbox-281975@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 5/7] x86/virt/tdx: Make TDX module initialize the
- extensions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xu Yilun" <yilun.xu@linux.intel.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261222-tdx-module-ext-v7-5-712075981c3c@linux.intel.com>
-References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
- <20261222-tdx-module-ext-v7-5-712075981c3c@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wnevrggo
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1932EC10B74;
+	Mon, 21 Dec 2026 16:57:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8BEB860360;
+	Mon, 21 Dec 2026 16:56:48 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7507103C1A6A;
+	Mon, 21 Dec 2026 17:56:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797872201; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aiBni1oFdMbQi3v4cOjeELuTCmbohEyFmWLb0tG5hfU=;
+	b=WnevrggoEhxualKw2dKOuUmUcrbnrG9mRh6Ef5+DH37N2cAssuk21KTHpMgGj2e/KrzDRy
+	iasngIrL9ufPN9EUJS63MaNwj13MpovlcCLjJFZoPjFTXt07eH2b7i2MpCYg+bE17l+5yh
+	IpS7LkP8IzUjXN7OlU5vcLG7Jmt0zgQwJVrX1bFTMuRoVh7nRrnozIRxEqnGHGkY4uCkF1
+	DnO60a4v9LA78uvRZfuRqQ2cvwHnDz5kJzPbqbvII9ZZy5RSkez73ZZGJeGVMPvHVwNCe6
+	V4eKGh2y9Lknt2plgS/wwwTDJcN7HB+SotXspHVWzhXHFp5tEF7Ho/4nep7Rmg==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,89 +58,87 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:56:27 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 17:56:25 +0100
+Message-Id: <DNQKI0428HLR.CI08BMALDD4B@bootlin.com>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH 21/21] MIPS: Allow to enable PREEMPT_RT
+Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "Sebastian Andrzej
+ Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>,
+ "Steven Rostedt" <rostedt@goodmis.org>, "Paul Burton"
+ <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
+ <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
+ Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
+ <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
+ "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
+ <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
+ "Broadcom internal kernel review list"
+ <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
+ <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
+ Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
+ Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
+ "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
+ <anemo@mba.ocn.ne.jp>, "Paolo Bonzini" <pbonzini@redhat.com>, "Sanjay Lal"
+ <sanjayl@kymasys.com>, "Kevin Brodsky" <kevin.brodsky@arm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Qi Zheng" <qi.zheng@linux.dev>,
+ <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
+ <kvm@vger.kernel.org>, "Vladimir Kondratiev"
+ <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>
+To: "Huacai Chen" <chenhuacai@kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
+ <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
+In-Reply-To: <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] x86/virt/tdx: leak and strand extension pages when
-  tdx_ext_init() fails
-- [Medium] x86/virt/tdx: UAF in is_pamt_page() after
-  init_tdx_module_extensions() failure
+Hello Huacai,
+
+On Mon Dec 21, 2026 at 2:48 PM CET, Huacai Chen wrote:
+> On Mon, Dec 21, 2026 at 9:05=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@boo=
+tlin.com> wrote:
+>> MIPS meets all requirements in
+>> Documentation/core-api/real-time/architecture-porting.rst:
+>>
+>>  - IRQ_FORCED_THREADING, with clockevent, PMU and IPI interrupts kept in
+>>    hard irq context.
+>>  - Kernel preemption.
+>>  - POSIX CPU timers expire in task context.
+>>  - Soft interrupts do not run on a separate stack.
+>>  - No FPU or MSA use by the kernel itself.
+>>  - Exception handlers enable irqs before sending signals.
+>>  - Locks taken in hard irq context are raw spinlocks.
+>>
+>> Allow to enable PREEMPT_RT, except with MACH_DECSTATION and PCI_LANTIQ.
+>> They take a spinlock_t shared with other drivers with irqs disabled:
+>> rtc_lock in the DS1287 clockevent callbacks, ebu_lock in the Lantiq PCI
+>> configuration space accessors.
+>>
+>> Lazy preemption is not supported yet, as MIPS does not use the generic
+>> entry code.
+>
+> We have tried generic entry code for MIPS:
+> https://lore.kernel.org/linux-mips/cover.1634177547.git.chenfeiyang@loong=
+son.cn/
+
+Thanks Huacai for the pointer. Honestly, we have no strong motivation
+for this feature. If someone is interested we can talk! Or just CC me,
+some reviewing/testing will be doable.
+
+Thanks,
+
 --
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-commit 8814df211569c54c709da6fd817ac11415572cf9
-Author: Xu Yilun <yilun.xu@linux.intel.com>
-
-x86/virt/tdx: Make TDX module initialize the extensions
-
-This commit defines TDH_EXT_INIT and calls tdx_ext_init() from
-init_tdx_module_extensions() after setting up extension memory.
-
-> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index 12c4fe66c3a62..5e00a6f8d013a 100644
-> --- a/arch/x86/virt/vmx/tdx/tdx.c
-> +++ b/arch/x86/virt/vmx/tdx/tdx.c
-> @@ -1344,12 +1344,35 @@ static __init int tdx_ext_mem_setup(void)
-[ ... ]
->  static __init int init_tdx_module_extensions(void)
->  {
-> +	int ret;
-> +
->  	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
->  		return 0;
-> =20
-> -	return tdx_ext_mem_setup();
-> +	ret =3D tdx_ext_mem_setup();
-> +	if (ret)
-> +		return ret;
-> +
-> +	return tdx_ext_init();
->  }
-
-[Severity: Medium]
-Does this leak and strand the extension pages allocated by
-tdx_ext_mem_setup() when tdx_ext_init() fails?
-
-tdx_ext_mem_setup() allocates ext.required_pages via alloc_contig_pages(),
-hands them to the TDX module with tdh_sys_mem_add(), and discards the page
-pointer.  If tdx_ext_init() then fails, init_tdx_module() jumps to
-err_reset_pamts, which resets and frees PAMT pages and TDMR metadata but
-leaves the extension pages permanently leaked without warning.
-
-In addition, neither err_reset_pamts nor tdx_enable() calls
-tdx_sys_disable(), and tdx_enable() skips register_syscore(&tdx_syscore)
-on error.  Across kexec, those pages remain in TDX private memory without
-poison clearing, which can trigger #MC on X86_BUG_TDX_PW_MCE platforms and
-leave the TDX module active for the next kernel.
-
-[Severity: Medium]
-Can a tdx_ext_init() failure cause a use-after-free in is_pamt_page() and
-leave the active TDX module reading freed PAMT pages?
-
-init_tdx_module_extensions() runs after init_tdmrs() has already completed
-TDX module initialization.  On failure, err_reset_pamts frees all PAMT
-pages and calls free_tdmr_list(&tdx_tdmr_list) without disabling the TDX
-module via tdx_sys_disable() or zeroing nr_consumed_tdmrs and tdmrs:
-
-CPU0                            CPU1 (#MC)
-init_tdx_module()
-  init_tdmrs()
-  tdx_ext_init() -> -EIO
-  tdmrs_free_pamt_all()
-  free_tdmr_list(...)
-                                tdx_dump_mce_info()
-                                  paddr_is_tdx_private()
-                                    TDH_PHYMEM_PAGE_RDMD <-- freed PAMT
-                                    is_pamt_page()
-                                      tdmr_entry(...)    <-- use-after-free
-
-On X86_BUG_TDX_PW_MCE CPUs, paddr_is_tdx_private() does not check
-tdx_module_state.initialized and invokes TDH_PHYMEM_PAGE_RDMD whenever VMX
-is enabled (before cpuhp_remove_state() finishes or later when KVM enables
-VMX).  The still-active module then reads freed PAMT pages, and a PT_RSVD
-result sends is_pamt_page() into the freed tdx_tdmr_list.tdmrs buffer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-tdx-module=
--ext-v7-0-712075981c3c@linux.intel.com?part=3D5
