@@ -1,68 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822210;
-	b=tRKuRLo8l1HUmeSs20IVFkaS5eJMiWq0WJr+WgOmAG0EhdRoXl+kyYzzXYU2sesea9hv
-	 PrUBtrUM5bwuolQxwaEopQhMLx1FjOsowxp/t/+j5X16mHiy8wKnx021bL/cliupMLd+d
-	 DUnUxb0kNEPT/44/paWHWJn8SWG0vk/UabioR7ulp2dQhACLWw83nm3WaKRnqU1U1OlOt
-	 D8klLd5cHeJICLAlomFAC/bMrHCnljZEP2tXUoP4zJnN7IyPFp/pFUztQarZShS2VDrWM
-	 2kGt84W/sgVLur/Sj5VnbpYyvsAN3uANhYUo4c09fVRbCW5FoEbLldMYsM+zyIsaJow==
+	t=1797822488;
+	b=zRly5Wt4ZJlR9pUJJIbR37y5GpkVEe/0AEJT7Yz7fl/56v61HJwT5UdO0OdwOMfHzJGb
+	 2DDqk126cVkWZCD9hwE5KD4djIRY9Yf8doIv7jXDnvUYz+2/x5XKcuTbsidUQx7yaJbKR
+	 600h+fUmbK9wUIi0owQHGsNsAWVVRJpe1JhrGHcVWh/6qoLNFWg1rHWgai6AH0wpfkV7u
+	 GLJ9Uyd9N88OtOe5ePCSqlxb8S6DRMR6UEMjJCdr82KhzApu3UaYZvJeP36McX2LsoRdd
+	 ajy7UyPWNLkApzjxyW0QJ/zRqz/12gu5mNSUwuBHG2dti8dUDOX6xEHWeYuqzv1H6iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822210;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
-	b=ek1liU/2kGfxcMkyxXFK0P3t9iWepPapdWfy59gkFMBmnzyE335fAR3QMYtWyR7HF8Ri
-	 AH0pY0bhaBcUzX1k/OFm4Rgmc5wWVHQLamk+DIpa6OpuGWcBBgeymyE4a6JJuj1Fc1xAY
-	 +Tk3yAFvyfcPi9sPGd+RTmhfnhKY5AkAnofeRCJdxXcEVLuK77cIK4tfLRrPPFnq7q4UL
-	 8xaAoXR+eWB71QG1dQ8ye5TEmcCbe4TrhmitaUowLUiTFMFS07dnny3K+Vkun48WPLFzM
-	 ag0xz4u9spK9jduZ+JEOhCh6W7ZlS4U67OucrZUOUzk/3XKhZUgCySEbqdgUs0hNseA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sl0d6F3Fgmh4Xih5pcdXoVg3Yi9aYR/z4G780UUzhXw=;
+	b=xn4uFr0xW48eIuczGSbCPbIIqVHSa9tqE3JWb1x/wilugLJVoQKqXICykqhoGLsVgneU
+	 DZtsSotNX26JRoiMHKF/dbFJcdR9ZxOvq3uelTUSOPTp6KhZNEJ4tBm5xSToYnO6v7I4J
+	 1lEY02Ei7ybelPKBjexhiQZfyfORTyA/wzSjk2J/HIURNcADevRqD3VO5mSp/N7wafekO
+	 SwA7uCcGKFHtREmTkehurS/2jdF+tB2Cb3dNWbr+N3LC1oV4v7+ULtyLdYQPNf5iNhar3
+	 0SuLYiwJXJLDf0N7C/77l8wRyoLYNNa8Zj+WvJd6ynjxp9Od8y4tiZBClMMge4Oayig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9rxvham;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA8C606A31A;
-	Mon, 21 Dec 2026 03:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA8C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92296606A332
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 03:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92296606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fjTgktTG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9rxvham
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b7e7436bbeso26836757b3.2
+        for <kvm@vger.kernel.org>; Sun, 20 Dec 2026 19:08:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797822210; x=1829358210;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=+CK1rET4QVMZob1e2bAXbwNg7BXZ8hCHsaw61mBC9d8=;
-  b=fjTgktTGLUW4INGDyGLqah55Ri7YyY7m4Z5TspUlNXxaVF+elHY1/Ki2
-   SJHsRj4TMJTVuzkZmNd8kIEoen2PBEhNTcBTKdCytIcNG6dgH32lPUBWX
-   M67fPwvSAuCdJzvTS/TKmdkEN/jzy5RoxISoW0Q3ktNP34TJJ42vYlTrK
-   Di6c8nsY8XsgaDkfOUULsDAWi/FvQoCZQPnSjlVIsaoi8lW91CaAiVbk8
-   GFQ/BfjfLfN6K4fmzSOrLiEv0Yn1WE0mXxcsHiCiBvBSRc0ZJgf1JGcJz
-   UZkMYThcGRaoe230pg0MKgde2JBWaYtlVi/oYn5BE5N2h6ZFEFka97krG
-   Q==;
-X-CSE-ConnectionGUID: FM9iStVQSDGhVv4ZrBvgsA==
-X-CSE-MsgGUID: qL7Vf3iRRXiRsK4pfv3org==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6836372"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6836372"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:29 -0800
-X-CSE-ConnectionGUID: PrKMjrf9SRmqs/tx39BpMw==
-X-CSE-MsgGUID: LqOGKo8SQ9KAVHKEHao3nA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18856375"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:03:25 -0800
-Message-ID: <16f7ed4f-5ebe-451b-8eff-b78cc8a53377@linux.intel.com>
-Date: Mon, 21 Dec 2026 11:03:22 +0800
+        d=gmail.com; s=20260707; t=1797822486; x=1798427286; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sl0d6F3Fgmh4Xih5pcdXoVg3Yi9aYR/z4G780UUzhXw=;
+        b=o9rxvhamVBmFNwa54yl29+TfKwlnPDTCXdg0UUrPtihf2ytWT3ysa4CRltOooPXqee
+         ff0iT/3hROfMCEyXcFoG9hOvajxrc/hIVqWqFFHnRI1CqKr3hNuK5QPnRcNPxUBPaXSs
+         3txzfQhOwa7KhfpuOKUn7LKeBEEBgsAs2ta8kBunDitTLeOgPWGlBwee/iLHl/yO0X6o
+         K8WHpRE2miJ6TWC5lPxyOijMjOVB/xny8flLwcA3HHsQTg17h/OQFuhaE9tmeCBl5jV4
+         ErOOPLhqiD5cuiVJ6HyQ0z+nmBO8gsZ6bLSkT1y/2fwK2FNPsebOXfh9kqqL68sd7JHM
+         fHUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797822486; x=1798427286;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sl0d6F3Fgmh4Xih5pcdXoVg3Yi9aYR/z4G780UUzhXw=;
+        b=PNwpfVYCzlxdCWynDPDykbpSSF5YID6oiUZWHknZywmqiEOMrkyR6hPiBG3b0yvReO
+         UEZqhkCIRZPZjYbW3Gtacl48fN23AT68DIA8CLA83BIcj/vVwMWP97XNJSK9rEaEB+jG
+         Bc0nYSoecEEKCCQTlYUPE8rY8Mg7qU444khgqtQn7xXUAIfle2UqcZI0gDn0SJE/nJ3Y
+         KKU1ToGyK65M0Pup4dXeYcDaPqhaUvSSh6dXhQUwXerVDhpz6Ldb5UmEDP2xAnDtwH1y
+         2OLTXA/o2k1YcYhHQ1x6Cop4t6BVsD+bdbzmk533Zd0FWMhK2CiVu6mDGMCOVrVDFyMq
+         HLEw==
+X-Forwarded-Encrypted: i=1; AL+hErEm+/P2dwYiMu8zrmomKvDcxPdOhZTw8uythphVk3lO/tj6NkAm1y5i0V7+rVTx5H8q8aw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHm6UATi+TAiMwsMbtrvhAkAeIPsSkneoo+taLIW5ToOfuAoTLK
+	7MCbqEJ5LYF9wo7w97JAryLfNxmQrZnmJy2umvjSVm0w1ICUJiNVY6Kd
+X-Gm-Gg: AZFdTZfpt1rrlqMrnYdOrcSOj0FMqhGk0ITJzjKvN5HEkWSVdhmYr/kauu9g1k45/yz
+	1s3JeSWzPbqVklwWf6YhIQ2jHot7CBvryl7TVlHULk368FQZBKul20xpbrKI3/6D2GKmuY7PT3E
+	qb5G5SYK3NHsvfs5jM2oqFPGfG62uv6eu+HEMghkEqMGwKBirIYnCcGcqNS8YUfmt4u3/sEjE5n
+	dnA5H/b4A96Fmg8nkAXUgrOAP6llJ86BSN1zDY5OhWxJ4eimkUH3Ylvst9L2smL4ryQNxoAZmiL
+	pP4yUKz7zFbNnP7EtVSxdCXnp7KqSoancgkAlYtPJvfa63fLItA72azwuGX6evk35C0oR18xwMz
+	QBfjcZmXYZ+3C2qsN6RDc2DueN55fRrmeRH+Te69QU+9UUPqT0G/NoSmSTfz5fYp4hOweq4hUtd
+	IsK9KzkJ1OxlyTGvQZcyo1PboHHzctc3q3xDuVXQO6dExf5jazIG3ygnPQXR6MBBxrBuZUxqRfY
+	XfiPa7J10F4hVU12xnyTD5dNLAvQeYCtAXbiEVFCukEl2IpwVwioqnRzDbncL3x/TDNBAVNw0Tr
+	FAo4QGLtcGaVrfDsN0pvZyho3XmYj17ikwSVQEgVvitHnhXzx06u+u3i1m/zpo6j/Flg1bHyGWj
+	Umj7R2g==
+X-Received: by 2002:a05:690c:a401:10b0:8b8:fd84:4e59 with SMTP id 00721157ae682-8b8fd84532bmr3778767b3.51.1797822486490;
+        Sun, 20 Dec 2026 19:08:06 -0800 (PST)
+Received: from mm-saas.. ([162.142.111.32])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e84891sm28032177b3.16.2026.12.20.19.08.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 19:08:06 -0800 (PST)
+From: James Widner <jameswidner2@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] virtio-pci: Return -EINVAL for a reserved admin command status
+Date: Mon, 21 Dec 2026 03:08:05 +0000
+Message-ID: <20261221030805.2622669-1-jameswidner2@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,183 +100,126 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-2-baolu.lu@linux.intel.com>
- <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <SA2PR11MB484404DC69229FE5FAD7A13E8C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/18/2026 3:36 PM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->> Subject: [PATCH v4 1/6] iommu/vt-d: Add interface for tdx-host trusted DMA
-> 
-> remove 'tdx-host'
+vp_modern_admin_cmd_exec() returns -status for an admin command that
+completes with a status other than VIRTIO_ADMIN_STATUS_OK. The status
+is a 16-bit value chosen by the device, here the PF that owns the admin
+virtqueue, and above MAX_ERRNO -status is not an error code.
 
-Done.
+The virtio VFIO migration driver passes it to ERR_PTR(). With status
+0x8000 for VIRTIO_ADMIN_CMD_RESOURCE_OBJ_CREATE, IS_ERR() is false and
+virtiovf_pci_step_device_state_locked() uses ERR_PTR(-0x8000) as a
+pointer in the VFIO_DEVICE_FEATURE ioctl that moves the VF from STOP to
+RESUMING:
 
-> 
->>
->> An Intel IOMMU supporting trusted DMA (ECAP.TDXCS) provides a second
->> set
->> of DMA translation resources managed by the TDX module for devices
->> assigned to TDs. The tdx-host driver puts the IOMMU into TDX mode via
->> TDH.IOMMU.SETUP and exits it via TDH.IOMMU.CLEAR.
-> 
-> "An Intel IOMMU reporting the trusted DMA capability introduces a TDX
-> mode in which a new set of DMA translation resources, managed only by
-> the TDX module, control how a device accesses TD private memory securely."
-> 
+  BUG: unable to handle page fault for address: ffffffffffff8000
 
-Taken as is.
+Only reserved values above 4095 fault. By reading, a reserved value
+from 1 to 4095 comes back as an error code with the wrong meaning.
 
->>
->> Because the VT-d driver holds the IOMMU hardware information and owns
->> the
-> 
-> s/VT-d driver/intel-iommu driver/
-> 
-> as commented before, let's try to minimize terminologies. This series goes
-> beyond the IOMMU sub-system so we really want to be precise with descriptive
-> words for others lacking IOMMU background to understand.
+Return the matching errno for the six statuses the specification
+defines, using new uapi names with the specification's numbers (on
+Alpha, EAGAIN is 35), and -EINVAL for every other value, as the
+specification requires for a reserved status.
 
-Agreed. I replaced "VT-d driver" with "intel-iommu driver" and dropped
-terms like "DMAR unit" and "ECAP.TDXCS" from the commit message.
+Status 0x8000 faulted the mainline head of 19 December 2026 in a QEMU
+guest with an emulated PF/VF and a test device model, and returned
+EINVAL with this patch; status 22 returned EINVAL on both. Not run on
+hardware.
 
-> 
->> host hardware state that the second set of DMA translation resources
->> depends on, add an interface for tdx-host to query these parameters,
->> acquire that state before TDH.IOMMU.SETUP, and release it after
->> TDH.IOMMU.CLEAR succeeds:
-> 
-> here we want to say that the tdx mode entry/exit is managed by the
-> tsm driver which needs an interface to connect with the IOMMU instances
-> enumerated by intel-iommu driver. The architecture also imposes certain
-> restrictions on the host-side operations.
-> 
+This finding was researched and validated with substantial assistance
+from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
+Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
+and take responsibility for it.
 
-Yes. I rephrased it like this:
+Fixes: 92792ac752aa ("virtio-pci: Introduce admin command sending function")
+Cc: stable@vger.kernel.org # 6.8+
+Signed-off-by: James Widner <jameswidner2@gmail.com>
+---
+Not tested: status values other than 0x8000 and 22; the save and
+mode-set transitions, which by reading pass the value to ERR_PTR() in
+the same way; a build for Alpha. The runs were on mainline
+a7074f67f842; the two files changed here are the same there as on
+f9a8dc781b30.
 
-Entering and leaving TDX mode is managed by the TSM driver (tdx-host)
-through the TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR calls to the TDX
-module. The TSM driver needs an interface to connect with the IOMMU
-instances enumerated by the intel-iommu driver. The architecture also
-imposes certain restrictions on the host-side operations while an
-IOMMU is in TDX mode. For example, the TDX module owns half of the
-domain ID space, and the hardware ignores some host register writes.
+Stable: the negated status is returned from v6.8 on; the page fault
+needs the migration driver, in v6.13 and later.
 
-> 
->>
->> - dmar_tdx_get_params() resolves the DMAR unit for a PCI device and
->>    returns its register base address (used by the TDX module to identify
->>    the IOMMU) and NUMA node (for TDX metadata allocation).
->>
->> - dmar_tdx_acquire() runs before TDH.IOMMU.SETUP. It checks required
->>    preconditions, reserves the upper half of the domain ID space for
->>    the TDX module, and marks the IOMMU acquired.
-> 
-> I'd move DID reservation into a new patch.
+This patch is independent of the series "virtio: Do not trust the
+admin command result length" and applies with or without it.
 
-Done. It's now a separate patch.
+The test code and the logs are available on request.
 
-> 
->>
->> - dmar_tdx_release() undoes dmar_tdx_acquire() if TDH.IOMMU.SETUP fails
->>    or after TDH.IOMMU.CLEAR succeeds.
-> 
-> I still dislike leaking dmar into interfaces consumed by drivers outside of
-> iommu. 'intel_iommu_tdx_" prefix looks a lot cleaner IMHO.
-> 
-> and let's move them into iommu.c.
-> 
-> dmar.c should be really about init/enumeration/hotplug/etc. iommu.c then
-> includes everything about run-time resource/operations around an iommu.
-> 
-> previously we didn't pay much attention on it. but gradually we should make
-> it split more cleanly.
+ drivers/virtio/virtio_pci_modern.c | 28 +++++++++++++++++++++++++++-
+ include/uapi/linux/virtio_pci.h    |  6 ++++++
+ 2 files changed, 33 insertions(+), 1 deletion(-)
 
-Agreed. The interface is renamed to intel_iommu_tdx_{get_params,acquire,
-release}() and struct intel_iommu_tdx_params, and all of it is moved
-into iommu.c.
+diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+index 28ccb2130..5b3a4fd77 100644
+--- a/drivers/virtio/virtio_pci_modern.c
++++ b/drivers/virtio/virtio_pci_modern.c
+@@ -123,6 +123,32 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
+ 	return -EIO;
+ }
+ 
++/*
++ * The device chooses the status. The virtio specification fixes the numbers of
++ * its error statuses; they match the generic errno values, but errno values
++ * differ between architectures, so translate each one. A reserved value must
++ * be handled like VIRTIO_ADMIN_STATUS_EINVAL, and callers turn the result into
++ * an ERR_PTR(), so never return a value outside the errno range.
++ */
++static int vp_admin_status_to_errno(u16 status)
++{
++	switch (status) {
++	case VIRTIO_ADMIN_STATUS_ENXIO:
++		return -ENXIO;
++	case VIRTIO_ADMIN_STATUS_EAGAIN:
++		return -EAGAIN;
++	case VIRTIO_ADMIN_STATUS_ENOMEM:
++		return -ENOMEM;
++	case VIRTIO_ADMIN_STATUS_EBUSY:
++		return -EBUSY;
++	case VIRTIO_ADMIN_STATUS_ENOSPC:
++		return -ENOSPC;
++	case VIRTIO_ADMIN_STATUS_EINVAL:
++	default:
++		return -EINVAL;
++	}
++}
++
+ int vp_modern_admin_cmd_exec(struct virtio_device *vdev,
+ 			     struct virtio_admin_cmd *cmd)
+ {
+@@ -185,7 +211,7 @@ int vp_modern_admin_cmd_exec(struct virtio_device *vdev,
+ 		dev_err(&vdev->dev,
+ 			"admin command error: status(%#x) qualifier(%#x)\n",
+ 			status, le16_to_cpu(va_status->status_qualifier));
+-		ret = -status;
++		ret = vp_admin_status_to_errno(status);
+ 	}
+ 
+ err_cmd_exec:
+diff --git a/include/uapi/linux/virtio_pci.h b/include/uapi/linux/virtio_pci.h
+index e732e3456..88dab3db0 100644
+--- a/include/uapi/linux/virtio_pci.h
++++ b/include/uapi/linux/virtio_pci.h
+@@ -240,6 +240,12 @@ struct virtio_pci_cfg_cap {
+ 
+ /* Admin command status. */
+ #define VIRTIO_ADMIN_STATUS_OK		0
++#define VIRTIO_ADMIN_STATUS_ENXIO	6
++#define VIRTIO_ADMIN_STATUS_EAGAIN	11
++#define VIRTIO_ADMIN_STATUS_ENOMEM	12
++#define VIRTIO_ADMIN_STATUS_EBUSY	16
++#define VIRTIO_ADMIN_STATUS_EINVAL	22
++#define VIRTIO_ADMIN_STATUS_ENOSPC	28
+ 
+ /* Admin command opcode. */
+ #define VIRTIO_ADMIN_CMD_LIST_QUERY	0x0
 
-> 
->>
->> Reject DMAR hotplug on units advertising ECAP.TDXCS, as no platform
->> supports both features and this keeps cached DMAR pointers valid for
->> the system lifetime. Export the new symbols only to the tdx-host module.
-> 
-> " Reject DMAR hotplug on units advertising ECAP.TDXCS " should be in a
-> separate patch. It needs nothing new interfaces.
+base-commit: f9a8dc781b306222ea9e46d9128d067befdded7b
+-- 
+2.43.0
 
-Done. It's now a separate patch.
-
-> 
->>
->> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
->> ---
->>   drivers/iommu/intel/iommu.h |   3 +
->>   include/linux/dmar.h        |  19 +++++
->>   drivers/iommu/intel/dmar.c  | 139
->> ++++++++++++++++++++++++++++++++++++
->>   drivers/iommu/intel/iommu.c |   7 +-
->>   4 files changed, 165 insertions(+), 3 deletions(-)
->>
-> [...]
->   > @@ -47,9 +47,28 @@ struct dmar_drhd_unit {
->>   	u8	ignored:1; 		/* ignore drhd		*/
->>   	u8	include_all:1;
->>   	u8	gfx_dedicated:1;	/* graphic dedicated	*/
->> +	struct mutex tdx_lock;		/* serializes acquire/release */
-> 
-> this can be moved to struct intel_iommu once the majority logic is moved there.
-
-Done.
-
-> [...]
-> 
->> +
->> +static struct dmar_drhd_unit *dmar_tdx_find_drhd(struct pci_dev *pdev)
->> +{
->> +	struct dmar_drhd_unit *drhd;
->> +
->> +	if (!intel_iommu_enabled)
->> +		return ERR_PTR(-EOPNOTSUPP);
->> +
->> +	guard(rwsem_read)(&dmar_global_lock);
->> +
->> +	drhd = dmar_find_matched_drhd_unit(pdev);
->> +	if (!drhd || drhd->ignored || !drhd->iommu)
->> +		return ERR_PTR(-ENODEV);
->> +
->> +	if (!ecap_tdxcs(drhd->iommu->ecap))
->> +		return ERR_PTR(-EOPNOTSUPP);
->> +
->> +	return drhd;
-> 
-> can we use device_lookup_iommu() plus a check on ecap_tdxcs()?
-
-Yes. Done.
-
-Thanks,
-baolu
