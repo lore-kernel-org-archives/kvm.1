@@ -1,56 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864291;
-	b=b+O4CuGRC1XfzLDWusgkjib6peeduc64siLUMhIR622tsfYbR/7rZclNteKP/eGXygWv
-	 g1n4XhX77d/E1W/1QzpInL0W8/HafEItELnCCRZyWhhiZx8MfPnLFBj7cqxWfAqZUrWJk
-	 vz21fs2a+5AMWKoiTZUbacRCBpuVx/dW+0IhfPirLFtYR34HHPcUazx4rqNKLLY+ZOCVG
-	 cH3SlXEzA6a/XKR7wzcVfzUse9fuzCJZ2X7gPKsoGxTZQiyZPsSMx/6EWzf4taHs7ffSV
-	 ZHnmz+cci3zDdx6xvqxXyoQBgRMEbyFlBV8BAs6+z85rJlCCEVl0X+Ct455iN7kH8QA==
+	t=1797864408;
+	b=LmSHDaecBQqwM6nkYqFf/p0NjVmjf1KTtTeh+pgAEiuT+jfyr5xXaNqycJoORoFjnvwo
+	 EoDmE86lAHgStf9gVPMGn64M3th58xu+ugsmwjh1ojtV8ME7sHibMOjtM/hF14Kg+A05v
+	 z+5VVkq9wph6ltkuSpKW+Ub9n/VsEWW3N8u5cuvxA0PJS2Y6CqYCPNlCx5h4mYOwCdcdt
+	 1XX8AyU/9tP992NMn21khCnHKG1Bzc5ezak4lPkci2qGoI4kEAhjKRtzs1rFY0G35JHXm
+	 NmeRorc+TAP5boqPcF2cgkm9sLSEH7I5aU4nIQB9goQbz/jxu2Vcw10KJ35/VwJcf4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864291;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UTr8Wstj7d4/kGWA3Mp1sZ3QCMaPhGqKls755pZQrrk=;
-	b=bJyoxbsPJUR4IVbpqzr4RZfLuMpi9tmfxal7aLX5wAKOFxG2B1rRAsf4KTmBwNTy9wmI
-	 umBQKGKUzl7CVwfNPfbe8aEsA1VabY9lUUm/2dJM6A2CDF2yDr1gh6yReVWorYk/nOQym
-	 4+OFQ8+J10Df/qugSnQMohCBQuy1kA4LyLx2wrIfgXWvS32UTRHk37NEcfktsPdJ+oi5o
-	 bg0/PR2+3HM67fka9KJOmgiLw0BC/f/6haohdUy2UTnd3HS8wTQfs9EXlULYFB8EWxd7X
-	 2J4Y9XE9/Y9znya59i7XU1aS06vAHhnBKLqgwHDUf6M8IdR3ZFqs9RymncUK+y6Q6iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864408;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=Bx5aq6dVq5O+FZSr6oyLSozI1PTnfr3W5xSX75J8Ev26ZmVNBZWKZwCovgTK0H5T6umU
+	 dmq4oTGf05IabHlPwE25xFApGj5y26evxngB/YnT2i5JNNvpcRn+9AKU/9e+TTlYHjlb0
+	 FAVsGtkVGbCT8Kp0EpU+887FzWR5xJ1eixtffGdczcTtk96v5hz2JG8dpqypdWN1KdcES
+	 4bq4iBKUF8mX9tCuYNvQ3r266pwzCFcx6GbFDL2YUJJJpsLhincvsUoAPxumTz53GHXAe
+	 KN7JwMRQsa0kFpdpTBnL6BqwEzlCpvcQWxDDpa09Jp3uoaq540WK8TnMV1UKHTwWaew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0fh7Fqj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDA7606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85008606A333;
+	Mon, 21 Dec 2026 14:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85008606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0fh7Fqj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2B41F000D9;
-	Mon, 21 Dec 2026 14:44:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864291;
-	bh=UTr8Wstj7d4/kGWA3Mp1sZ3QCMaPhGqKls755pZQrrk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g0fh7FqjdWdCRNKW6YAofn9VTJXHf61zyg4RpWTU/BLTin40TB3vKMxvZTMGm1tR0
-	 gsNDjVYAckpPG83ejCxafe5N6GuzVXVI4/hXWqtl/APF6qAoCA21WSo/8OlwZ9KHcz
-	 36nnjAnzKyGx6sNWcaMkYWNucK3Dec/9ymrkc5dsk7CNX+CrOXW0AuVF5h7QoHZv8K
-	 Nj4YEWoufaVNGuzVNbIjI7/ZeVTleKusInIDRGmR2OCE+JMLq9PgMfj7DBbsEMFnjM
-	 u0R6cCPWJSQjStki6ov1JHWsg0Grl2s0wk/UqTkv6NCxAz6du3mkzR3mYtsbfm+OVQ
-	 jE5i4Ar2SK2uQ==
-Message-ID: <sashiko-outbox-281825@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/15] vfio: selftests: Add sPAPR DMA window helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221143109.90438-7-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
- <20261221143109.90438-7-nnmlinux@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K
+Date: Mon, 21 Dec 2026 15:46:43 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797864405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=0XqMBCKLwScLYSh13CTZi7wLpRIr0+DUudC7FOdWJbDKadScSMqyo6qKiIVrzPXfP00DEm
+	mq54Lkj66BZ26aDadlQZI4oFGyKb5vshPZTYegeu6NAxvLQpMp0xisyeMCjH8fFHClVroz
+	PLuxaDIq5vg5v3gfle36iguSRsdqANTFrUe+j96gblUIb6r1dtXEXrBqtOagAaVteWa2TY
+	ot/5u+hzgHg6g/JxcgvD35UPoJX/jrlLyto6GUaVMKQSIBxl0ZU2XAzW0UUbUf14M8IDp+
+	e2jKPbHWqnqgF2bYJFlcS+nMACGUR72FpzBqZNX5w2MrRciSYtPML8wVpyP7Yg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797864405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=eI1REd6KcW8B4lFnAiSq/SYlUcH9oBRkLu03sMN6BPx1TpMRS1DMnWlpvUrUokpodtxrPd
+	TZh2oGo5uWjBqzBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 12/21] MIPS: SGI-IP28: drop the uninitialised spinlock in
+ prom_cleanup()
+Message-ID: <20261221144643.khk_HvdF@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,67 +113,15 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:44:50 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vfio: selftests: iommu_spapr_ddw_create() rollback removes
-  default window
---
+On 2026-12-21 14:03:37 [+0100], Th=C3=A9o Lebrun wrote:
+> Cc: <stable+noautosel@kernel.org> # did the code even work?
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-commit eb299c4c74ceb93f11f593fb0b593969aa3fba97
-Author: Narayana Murty N <nnmlinux@linux.ibm.com>
+It is a UP so unless lockdep was enabled, it will never complain.
 
-vfio: selftests: Add sPAPR DMA window helpers
-
-This commit adds wrappers for the sPAPR TCE window creation, removal, and
-memory registration ioctls, along with helpers to create and remove a
-dynamic DMA window and switch the active window.
-
-> diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testi=
-ng/selftests/vfio/lib/iommu_spapr.c
-> index 67b5d1f58f439..63a105b6c614e 100644
-> --- a/tools/testing/selftests/vfio/lib/iommu_spapr.c
-> +++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
-
-[ ... ]
-
-> +int iommu_spapr_ddw_create(struct iommu *iommu, u32 page_shift, u64 size,
-> +			   u32 levels)
-> +{
-
-[ ... ]
-
-> +	/* The new window must not overlap the platform's default window. */
-> +	if (window.start <=3D default_last && spapr->default_window.start <=3D =
-last)
-> +		goto bad_window;
-> +
-> +	spapr->active =3D &spapr->ddw;
-> +	return 0;
-> +
-> +bad_window:
-> +	/* Hand the unusable window back; it is never made active. */
-> +	ret =3D vfio_iommu_spapr_tce_remove_window(iommu, window.start);
-> +	if (!ret)
-> +		spapr->ddw =3D (struct iommu_spapr_window){};
-> +
-> +	return ret ?: -EOVERFLOW;
-> +}
-
-[Severity: Low]
-Can the bad_window rollback path remove the platform's default window
-instead of the newly created dynamic window?
-
-When window.start falls inside spapr->default_window,
-VFIO_IOMMU_SPAPR_TCE_REMOVE resolves it via tce_iommu_find_table(),
-which scans container->tables[] from index 0 and returns the first match.
-
-Since the default window is in tables[0] and the new dynamic window is in
-tables[1], the kernel removes the default window and returns 0.  This
-clears spapr->ddw and leaves spapr->active pointing to the removed
-default window while leaking the dynamic window in the kernel.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143109.9043=
-8-1-nnmlinux@linux.ibm.com?part=3D6
+Sebastian
