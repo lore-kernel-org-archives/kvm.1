@@ -1,65 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857633;
-	b=fsSommDgvuK4JNRAW2ZMXT9bUoyfM5oaOhmzt/KyDNlPGx8Y57t3IfF8d1/o52jrqiih
-	 EfDMJEdCaRiy4BJugrfBgNaOW0HSpFi6MbqdqDCWNMbg09SZoUAq3ucucd12Y2G+QLEmS
-	 OoOUCMPtLnvJLWdZtbWDt97Nt53IffttwhCLTqIvZpYk4UGl12kJNF8R+UAfoi4OoP/k8
-	 P54ZxEQBFIRv+fE6QoiCgfFQ2v8H7Ppmrg2hcT8dfYr1x+VlPJYF1b348HaMGMAgCZmlk
-	 IKrAvgWvVmGmbMEo5SOCHX39GmDoAlvnu8baJKCLFpBFwaF7rI0IROWpU1pFaP0jo6A==
+	t=1797858259;
+	b=VdreWelSYuBN4hr/Nua03YLOlHnIiI+LnCr2U5IEVESX4xzpg0NJINC4b0TTFBT76Iuw
+	 AFq77scVjjF0fGKV0/+1NwBstzSryil/wdUFmVi2Iq0tySpbd+fV2irKkcagPJDE0cmkm
+	 R7YftzwTkckRvROqtOw2hWvk8UObMp0ED1/FlJ06hTED6FPdwoS2JFQ/7x0F5u1uME8w6
+	 kh4rNdavUbezIdBSal855Bl1y+5a/Y8C7uwRJRO99X/vx2B9PZkrs7sJq79wtH7uIiRFy
+	 ba6cSj9fxxiz98D91GByoL0KanGpkVdcza3XLwXDkOF3xr/VUhZsIBoctXsp8gpFSJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857633;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=9i3NeeJ1hoz2oyrSWYuOyuPQBCp3BiB685P5YT6ucWo=;
-	b=iLEmsotpugWWf59lKr3Xm0oxZQ+pyQTa53oB8Dc6nP1B4bl33jQ4h9fkw+XjnR6BV5UP
-	 0gDFkAKu8qbNBLWFDyBO45EKeRO0DgdTtMEbG158EbUVy4ghUzoYxCMpxVNfMh0qi9FeK
-	 PMKFVDezaDEn8pX1weqhSidbS4gAV6n8phUCmEfvQ3p17UCNqJttHralN77tvbyPC65ph
-	 HB30UyEbozhV2UAHOfSANNZ4F8lvMDE85uFGp9oFXuGKiAO4zBgH/x6ZfHylNrdpS3cQv
-	 JVciKVwTs2e/TLHIhUOckd6rMWOqQ+b7NcGobL9ycigFXEhZ9jQrXD++ueg/lIFyxPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858259;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Mailer:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=LGJBueT8u5bCcKFBfY+PmU9Vi2a0PJjyqEePBg0FbqM=;
+	b=1zvBhvohmV0PX61Fh+86fuU3tLxEJhPxAXX5dXSXtFn/FKqgkBcEJhjN5az050YL85ol
+	 A5PEWmgqcDIhvKis95+rGbldsavYeBLOJ4eb/rS+DhpVZz74mKhHw2rFRm1BxYanXahSw
+	 BPao2nQvu5SjpDsGMm40bwVsyYLQ6ka/VYnqaYsH9+kwU5N4SKEFaXCzcY6Ar37kLQkas
+	 hWAZE5Fr9+axUd80UFQvQCsVyrPVOYtj11tJyj77J3GqidoB75iwWfUtbbhxG5slyFpq/
+	 rXZ6L3Enbid/gR9Sq01NmAa9PbJsXvzf11hm0E10Q+MvfV4Dkui/g7fwnQ3+yoAwcaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQFduIKM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IS1DyjWU;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B1F606A333;
-	Mon, 21 Dec 2026 12:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E390C606A333;
+	Mon, 21 Dec 2026 13:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E390C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQFduIKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2471F000DC;
-	Mon, 21 Dec 2026 12:53:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797857632;
-	bh=9i3NeeJ1hoz2oyrSWYuOyuPQBCp3BiB685P5YT6ucWo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=BQFduIKMHWUlApeXCGESMrzkXRJH6Yuv3z5KGt6PbKb27HR/r0xyvrXaemfh53wdO
-	 oB8kQhv6N2AmthbJoT06KVKT7U59MtLWZNtZpPia6kDFT2CkTDNsfZVF4L/yIo6BwW
-	 PnsMJY/0VdvkeDMTWAOSC3xZvlf0rcNo5xKaDGD5zgIFDICefQab/5Y88Y1SOKgju2
-	 TKI4P4/LfWk/z390GOpRuJTI6++rKq7EOXCwdre7bJITUn51RhRa3jQEnUKPh7NjBS
-	 9RxmK8S+cLGJzeLZJvUSTHmozwYV5ZNfAM03LjAcnnKxlc6W7Aei3m7yEScYCywsRP
-	 npR7uzRatUR2g==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>,  Will Deacon <will@kernel.org>,  Lu
- Baolu <baolu.lu@linux.intel.com>,  Jason Gunthorpe <jgg@ziepe.ca>,  David
- Woodhouse <dwmw2@infradead.org>,  Vipin Sharma <vipinsh@google.com>,
-  Pranjal Shrivastava <praan@google.com>,  David Matlack
- <dmatlack@google.com>,  Robin Murphy <robin.murphy@arm.com>,  Kevin Tian
- <kevin.tian@intel.com>,  Alex Williamson <alex@shazbot.org>,  Shuah Khan
- <shuah@kernel.org>,  iommu@lists.linux.dev,  linux-kernel@vger.kernel.org,
-  kvm@vger.kernel.org,  Pratyush Yadav <pratyush@kernel.org>,  Pasha
- Tatashin <pasha.tatashin@soleen.com>,  Andrew Morton
- <akpm@linux-foundation.org>,  Ankit Soni <Ankit.Soni@amd.com>,  Nicolin
- Chen <nicolinc@nvidia.com>,  John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v9 01/18] liveupdate: Export symbols needed by modules
-In-Reply-To: <20261214011648.1324877-2-skhawaja@google.com> (Samiullah
-	Khawaja's message of "Mon, 14 Dec 2026 01:16:31 +0000")
-References: <20261214011648.1324877-1-skhawaja@google.com>
-	<20261214011648.1324877-2-skhawaja@google.com>
-Date: Mon, 21 Dec 2026 12:53:43 +0000
-Message-ID: <2vxzik0m6bhk.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IS1DyjWU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6F4E7C10B72;
+	Mon, 21 Dec 2026 13:04:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 151B660360;
+	Mon, 21 Dec 2026 13:04:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE644103C10BC;
+	Mon, 21 Dec 2026 14:03:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797858252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=LGJBueT8u5bCcKFBfY+PmU9Vi2a0PJjyqEePBg0FbqM=;
+	b=IS1DyjWUMueT/PqqanMTJvSPEXzuFEsXaGxaahorFh5YlP953IDK05FioDNx7mSgFxLJK3
+	tIY0aWlAwCko/8KbL32TJSKZcP5oN74DU/tePmkVHTKx5HVHfzUTFM639akf3M8RS1ti2i
+	V7pI9ZAo1d2GpxS/dIt4qHvd+Fyn5xOzRY1NHgWwJGu/7dCP7ft9Td62DO2OI9lCykMLRS
+	7P1LeX5mMPcqG5WuycUIKic07oARjd0M7URDhUZ0F+FJzVUSCiKOXTXz6KQ5+eTpyFAnGm
+	yKsUpjL73rTT9pYZjkPeNsuoIajqUoUN08xJ8/PSWw+GcVZO1S26XWfCoHO4eQ==
+From: =?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>,
+	Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	=?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH 11/21] MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+Date: Mon, 21 Dec 2026 14:03:36 +0100
+Message-ID: <20261218-rt-mips-preempt-rt-v1-11-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -69,29 +112,103 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 14 2026, Samiullah Khawaja wrote:
+On CPUs without EHINV, r4k_tlb_uniquify() allocates a buffer with
+kmalloc(GFP_ATOMIC) once the slab allocator is up. It runs once for the
+boot CPU then in two contexts with irqs off:
+- on secondary CPUs, from start_secondary() -> per_cpu_trap_init() ->
+  tlb_init();
+- on CPU PM exit, from the cpu_pm notifier.
 
-> From: Vipin Sharma <vipinsh@google.com>
->
-> Export liveupdate_register_file_handler() and
-> liveupdate_unregister_file_handler() so live update file handlers can
-> be registered from modules. iommufd uses them in a subsequent commit,
-> and it can be built as a module.
->
-> Reviewed-by: Samiullah Khawaja <skhawaja@google.com>
-> Reviewed-by: Pranjal Shrivastava <praan@google.com>
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> Signed-off-by: Vipin Sharma <vipinsh@google.com>
-> [skhawaja: reworded the commit message for iommufd]
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+On PREEMPT_RT, the allocator uses sleeping locks meaning zero alloc is
+acceptable in this context. As the alloc is only a temporary buffer, it
+is pretty easy to fix: allocate with memblock_alloc_raw() on the first
+call and never free.
 
-Acked-by: Pratyush Yadav (Google) <pratyush@kernel.org>
+Use memblock_alloc_raw() rather than standard kmalloc() because SLAB
+isn't ready on the first call to r4k_tlb_uniquify().
 
-[...]
+Notice we introduce serialisation on secondary CPU boot or CPU PM exit.
+A different tradeoff could be to alloc one buffer per CPU to avoid the
+shared resource.
+
+If a later CPU has more TLB entries than the boot CPU, skip the
+uniquification with a warning. Can that occur?!
+
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+---
+ arch/mips/mm/tlb-r4k.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+index 288fcfb8990a..dd8d002aed78 100644
+--- a/arch/mips/mm/tlb-r4k.c
++++ b/arch/mips/mm/tlb-r4k.c
+@@ -751,6 +751,11 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ 	}
+ }
+ 
++/* Uniquification buffer, shared by all CPUs and protected by tlb_vpns_lock. */
++static struct tlbent *tlb_vpns_buf;
++static int tlb_vpns_buf_entries;
++static DEFINE_RAW_SPINLOCK(tlb_vpns_lock);
++
+ /*
+  * Initialise all TLB entries with unique values that do not clash with
+  * what we have been handed over and what we'll be using ourselves.
+@@ -758,17 +763,27 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ static void __ref r4k_tlb_uniquify(void)
+ {
+ 	int tlbsize = current_cpu_data.tlbsize;
+-	bool use_slab = slab_is_available();
+-	phys_addr_t tlb_vpn_size;
+ 	struct tlbent *tlb_vpns;
++	unsigned long flags;
+ 
+-	tlb_vpn_size = tlbsize * sizeof(*tlb_vpns);
+-	tlb_vpns = (use_slab ?
+-		    kmalloc(tlb_vpn_size, GFP_ATOMIC) :
+-		    memblock_alloc_raw(tlb_vpn_size, sizeof(*tlb_vpns)));
+-	if (WARN_ON(!tlb_vpns))
++	/*
++	 * The boot CPU gets here before the slab allocator is up, so the
++	 * buffer comes from memblock. It is kept for the secondary CPUs and
++	 * for CPU PM exit, which get here with interrupts disabled, where
++	 * memory cannot be allocated on PREEMPT_RT.
++	 */
++	if (!tlb_vpns_buf && !slab_is_available()) {
++		tlb_vpns_buf = memblock_alloc_raw(tlbsize * sizeof(*tlb_vpns),
++						  sizeof(*tlb_vpns));
++		if (tlb_vpns_buf)
++			tlb_vpns_buf_entries = tlbsize;
++	}
++	if (WARN_ON(tlbsize > tlb_vpns_buf_entries))
+ 		return; /* Pray local_flush_tlb_all() is good enough. */
+ 
++	raw_spin_lock_irqsave(&tlb_vpns_lock, flags);
++	tlb_vpns = tlb_vpns_buf;
++
+ 	htw_stop();
+ 
+ 	r4k_tlb_uniquify_read(tlb_vpns, tlbsize);
+@@ -782,10 +797,8 @@ static void __ref r4k_tlb_uniquify(void)
+ 	tlbw_use_hazard();
+ 	htw_start();
+ 	flush_micro_tlb();
+-	if (use_slab)
+-		kfree(tlb_vpns);
+-	else
+-		memblock_free(tlb_vpns, tlb_vpn_size);
++
++	raw_spin_unlock_irqrestore(&tlb_vpns_lock, flags);
+ }
+ 
+ /*
 
 -- 
-Regards,
-Pratyush Yadav
+2.56.1
+
