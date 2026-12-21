@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839268;
-	b=Psom5N1n8Lqk/C828TK4RbY6CeM35j7FwI+5uYLCe3+0GrXUYpo+FBGZXtQMBtd5HbLL
-	 bPZE/qDcbjzQD1yXDi9A6Inn8ATYiBGQkgWNat3Ss0WC5ZcWV5IWfJTKHj7LUJMB8VUB/
-	 JXvxO5+vHJ18FezkNKW5UZusv/1kVqI2PoiKwABBLxUCKre9ZXbd3513YHc8zp7JVHDL0
-	 MTravAp0J2i0vBigZnU2ddDrPrpudTn2QSW9BISCO2emF+KCwxc95AJipt1voosR588xS
-	 5hcSrPVa45VXHzca5xlL3w1/z0smmkbZGkuAPv8hqaQeGBklXwgfP4ueNnIaYB1pdYw==
+	t=1797839438;
+	b=C0FUIzKGbEfusSdM/1pM0T/JOLpw71lNVGi4LRJLw1gJpIOQzYG7l0VTQ4BS3GKgaDoO
+	 mfOkmvtZRwYS4wEL1vvfTf+yS6d5R72lH276wSSSE05z0lwBSE1oMGGCefR6UT4P/y8hk
+	 xwCZPPuu8tvJy/gfyp3p6820WozpZCIQMbTLW9EcYzxmt96sTQ26SqXhAZdbHsX4Vjnrn
+	 OZ/pVvsNPlpqf94ZKW/e0yKq3oH6khTM129EqoIUPrU3txPfhUNMclaRJkrRQizkiHsph
+	 SzJ6nMB3hdxLreze63kUbpO2BU8NocMBmHmA4EvZkHvA5fbB8drJ9EBs+nCrjYmAAvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839438;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gigClQh/bQMWF+Re4wZ4sca6ekzZ5y9/a2sKwu8cic0=;
-	b=Alltrg8WJLY0xAfkhyU8w9QYQBQH6t3C1K0goDPJZLqVukecxo+6GOqYMFaUv9syKz84
-	 +Adt9c0gYesMIGv14Myb+9Tv60GKda3kpkQbnSS5h2M3seqlSo49Vb7JRHPhlH0mLCWS/
-	 Vz1bCQKrpLeRySgGSaP5kRnT8CmNgKtCElY16oH9BZnfIDk4/INuT1Iz8JBttxjTU6e97
-	 evyhWtszSljK+BD+O/aBTvLvcQ8Vz+valHxzOrCDGcRMhWDIt9n+moKETLS1sGGPNbg50
-	 w/FnPmCy8sl92zxTsBs0RGfIjeLgT2X+IKw2OrDwJW5IHpiT9k/OU9rajsRB3quSH2g==
+	bh=khCnMxJzXtiBn61SRB7mf0nCS1m83lQIANQLk8piuqg=;
+	b=WTuz4g076ZAOdP3eeuzDWwUBcItgWnnXsnN50WQEU5+8RxfIwY1gVPkcUTD60pGOrzkY
+	 WEpwemwWnIYLdyYoHyCDGxwUkDKq6YM4Zb4tT5Neoj/u5GaEm/PWCIC2PSEn3beF3AEWo
+	 tgPFzBh4uStlheYg5J2VrTmlUGxIpJekICUCoOWasI5ulUDo8zonEVUWTqIKMaeG3C3JP
+	 pwoiPn1mKxQ6WtBwuZyLjbhiBAdKa964pvs7dQqsLVcoWf1g7fGDMaO/AV07IuoWRckVP
+	 iz5BShiTDjbnm4pOsU3BvDhZqhNPzvGA3FC/l0kRaY/SAvoPR27pepoxtcDRsOfBZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxny9rkA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CHsZ/Zby";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73D5606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FB7606A334
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxny9rkA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 488141F000D9;
-	Mon, 21 Dec 2026 07:47:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHsZ/Zby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBDB1F000D9;
+	Mon, 21 Dec 2026 07:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839268;
-	bh=gigClQh/bQMWF+Re4wZ4sca6ekzZ5y9/a2sKwu8cic0=;
+	s=k20260515; t=1797839438;
+	bh=khCnMxJzXtiBn61SRB7mf0nCS1m83lQIANQLk8piuqg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pxny9rkArqoKcYa5YZ9JpLFzm4FaFEl7Axer9Mqgg+qeG0Q6dLT71EqA2zyMlCNtn
-	 bYioRIxlQN0Zw7xpE2ivLcePzx/fE4eM+nIdRoMXOBTVdXki0yXktIYk9uGIj8a4+g
-	 CTnQ57425Th71rba5GZPtCqPxd1oFRlGiTeP48u/xWcAN0bIg5hANL8HtLsvc0uylL
-	 KreGy/eHXtf+gLVZri4hoSkKYwglAtPpBjlPpIx5T64Y5mvNOxvBUXxvchCwXSE4pO
-	 g5tNIqjfWKd/sog9wFLg0Er+uOyNsIQAs6vcTuY2i+yjdJa11nCQy4MKhU9njX7D9Z
-	 5H/cb3NSlnL3Q==
-Message-ID: <sashiko-outbox-281123@kernel.org>
+	b=CHsZ/ZbyQ4idUDOEW7ybXltMfvobA7zHCiexeOXlzbDzCnZplscFkYQHjYnVvNsMC
+	 q6NdLkxkHMRkQtJf3+Kc+6v6e/GssCZngeovNCFPCFl1LG/IrnpUdViI2FoUAFQA3B
+	 RBgkYEUVP4MVqyNser3LmROhozgQWEN2LS+CdfVfn06+ogbkXacHJMFiSYys/Wls4+
+	 KduNjsFjnxrZ1jUTiAPBLamX/w4y0x4zToToOnFEqZ4Vy0o0Fhe0843E//ruLzPVWI
+	 SAsqDG4k3uFpLHgarZTAP0/utdeLG3jg2xJ/A0iFRpSR6fvLKTXCmrCJaUtoA5Wx4d
+	 QuQg0yqfn42Rg==
+Message-ID: <sashiko-outbox-281130@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 03/10] Documentation: KVM: Add RISC-V PVM
- specification
+Subject: Re: [RFC PATCH 02/10] RISC-V: Add PVM UAPI definitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ruoqing He" <ruoqing.he@lingcage.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221073645.3768556-4-ruoqing.he@lingcage.com>
+In-Reply-To: <20261221073645.3768556-3-ruoqing.he@lingcage.com>
 References: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
- <20261221073645.3768556-4-ruoqing.he@lingcage.com>
+ <20261221073645.3768556-3-ruoqing.he@lingcage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,96 +60,129 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 07:47:47 +0000
+Date: Mon, 21 Dec 2026 07:50:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] docs: kvm/riscv: contradiction on SBI HSM exits and user ecall
-  scope
-- [Low] docs: kvm/riscv: supervisor event delivery conflates exceptions
-  with IRQs
-- [Low] docs: kvm/riscv: invalid reStructuredText inline literal on
-  ecalls
-- [Low] docs: kvm/riscv: privileged instruction emulation omits
-  supervisor-only scope
+- [High] riscv: pvm: raw UL/ULL suffixes in UAPI header break assembly
+  inclusion
+- [Medium] riscv: pvm: UAPI event ABI relies on internal non-UAPI struct
+  pt_regs
+- [Medium] riscv: pvm: hypercall IDs squat on 256 SBI standard extension
+  IDs
 --
 
-commit 3176a54e5540d607b57dd47a6ba550e3edda2513
+commit 6e3d00675833221d00761c7a538cfc05a0cc5051
 Author: Ruoqing He <ruoqing.he@lingcage.com>
 
-Documentation: KVM: Add RISC-V PVM specification
+RISC-V: Add PVM UAPI definitions
 
-This commit adds Documentation/virt/kvm/riscv/pvm-spec.rst describing the
-RISC-V PVM design, Sv39 shadow paging layout, PVCS, hypercalls, and
-AIA/SBI mediation, and wires it into the KVM documentation index and
-MAINTAINERS.
+This commit adds arch/riscv/include/uapi/asm/pvm_para.h defining the
+RISC-V PVM VCPU struct layout, event flags, hypercall numbers, and ABI
+constants, and registers the header under KVM/riscv in MAINTAINERS.
 
-> diff --git a/Documentation/virt/kvm/riscv/pvm-spec.rst b/Documentation/vi=
-rt/kvm/riscv/pvm-spec.rst
+> diff --git a/arch/riscv/include/uapi/asm/pvm_para.h b/arch/riscv/include/=
+uapi/asm/pvm_para.h
 > new file mode 100644
-> index 0000000000000..70b6baefdb859
+> index 0000000000000..c9d03cf63de9a
 > --- /dev/null
-> +++ b/Documentation/virt/kvm/riscv/pvm-spec.rst
+> +++ b/arch/riscv/include/uapi/asm/pvm_para.h
+> @@ -0,0 +1,87 @@
+> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+> +#ifndef _UAPI_ASM_RISCV_PVM_PARA_H
+> +#define _UAPI_ASM_RISCV_PVM_PARA_H
+> +
+> +#ifndef __ASSEMBLER__
+> +#include <linux/types.h>
+> +#endif
+> +
+> +#define PVM_RISCV_MAGIC                 0x50564d52ULL /* "PVMR" */
+> +#define PVM_RISCV_ABI_VERSION           1
+> +
+> +/* Match x86 PVM hypercall number base for cross-arch tooling consistenc=
+y */
+> +#define PVM_HC_SPECIAL_MAX_NR           256
+> +#define PVM_HC_SPECIAL_BASE             0x17088200UL
+> +#define PVM_HC_SPECIAL_MAX              (PVM_HC_SPECIAL_BASE + PVM_HC_SP=
+ECIAL_MAX_NR)
+
+[Severity: Medium]
+Should PVM hypercalls use a single allocated SBI extension ID instead of
+reserving 256 raw ecall IDs inside the SBI standard extension range?
+
+On RISC-V, 0x10000000..0xFFFFFFFF is reserved for standard SBI extensions,
+whereas experimental (0x08000000..0x08FFFFFF) and vendor
+(0x09000000..0x09FFFFFF) extensions have dedicated ranges in asm/sbi.h.
+
+Claiming 0x17088200..0x170882ff directly in a7 bypasses
+SBI_EXT_BASE_PROBE_EXT discovery and risks colliding with future standard
+SBI extensions when native non-PVM kernels probe for PVM.  Using one SBI
+EID in a7 with function IDs in a6 would match KVM/riscv.
 
 [ ... ]
 
-> +- Privileged S-mode instructions executed in U-mode (S-CSR accesses,
-> +  ``sret``, ``sfence.vma``, ``wfi``) raise an illegal instruction except=
-ion
-> +  (``scause =3D 2``) and are emulated by the host.
+> +/* PVCS event_flags bits (aligned with x86 PVM ABI) */
+> +#define PVM_EVENT_FLAGS_IP_BIT          8
+> +#define PVM_EVENT_FLAGS_IP              (1UL << PVM_EVENT_FLAGS_IP_BIT)
+> +#define PVM_EVENT_FLAGS_IF_BIT          9
+> +#define PVM_EVENT_FLAGS_IF              (1UL << PVM_EVENT_FLAGS_IF_BIT)
+> +
+> +/* PVCS event_vector high bits (aligned with x86 PVM ABI) */
+> +#define PVM_PVCS_EVENT_VECTOR_STD_BIT   8
+> +#define PVM_PVCS_EVENT_VECTOR_STD       (1UL << PVM_PVCS_EVENT_VECTOR_ST=
+D_BIT)
+> +
+> +#define PVM_LOAD_PGTBL_FLAGS_TLB        (1UL << 0)
 
-[Severity: Low]
-Should this restrict host emulation of privileged S-mode instructions to
-guest supervisor mode?
+[Severity: High]
+Will the raw UL and ULL suffixes on PVM_RISCV_MAGIC, PVM_HC_SPECIAL_BASE,
+and these bitmasks break assembly files that include this header?
 
-Both guest supervisor and guest user code run in hardware U-mode, but
-pvm_emulate_priv_insn() only emulates sret, wfi, sfence.vma, and S-mode
-CSRs in guest supervisor mode and injects scause =3D 2 for guest user
-mode.
+This header guards <linux/types.h> and struct pvm_riscv_vcpu_struct with
+#ifndef __ASSEMBLER__ so .S files can include it, but neither GNU as nor
+Clang's integrated assembler accepts C UL/ULL suffixes in assembly
+expressions, so expanding any PVM_HC_* macro in assembly fails to build.
 
-The S-mode AIA CSR emulation description under "Interrupt controller and
-SBI mediation" omits this guest supervisor-only restriction as well.
-
-[ ... ]
-
-> +Guest ``ecall``s outside the PVM hypercall range are SBI calls and are
-> +virtualized by the host (BASE, TIME, IPI, RFENCE, HSM, SRST). HSM and SR=
-ST
-> +operate on virtual harts and exit to the VMM without affecting physical
-> +harts or resetting the host.
-
-[Severity: Low]
-The trailing s immediately after the ecall inline literal is invalid
-reStructuredText and triggers a Sphinx build warning with raw backticks
-in the output.  Using an escaped space before s or writing "ecall
-instructions" fixes the markup.
-
-[Severity: Low]
-Does this paragraph contradict the "Event delivery" and "Interrupt
-controller and SBI mediation" sections below?
-
-Only guest supervisor ecalls are handled as SBI calls (user ecalls go to
-syscall_entry), and pvm_handle_sbi() handles HSM in the host kernel
-rather than exiting to the VMM.  Only SRST and legacy shutdown exit to
-the VMM with KVM_EXIT_SYSTEM_EVENT.
+Also, the 1UL bitmasks target __u64 PVCS fields, which narrows them to
+32 bits on RV32 and clears bits 63:32 on bitwise negation.  Including
+<linux/const.h> and using _ULL(), _UL(), _BITULL(), and _BITUL() fixes
+both issues.
 
 [ ... ]
 
-> +2. From guest supervisor mode (when ``IF =3D=3D 1``): the host writes a
-> +   ``struct pt_regs`` frame onto the interrupted supervisor stack, clears
-> +   ``IF``, and enters ``event_entry + PVM_EVENT_ENTRY_SUP_OFFSET`` (512)
-> +   while staying on ``sup_root``. When ``IF =3D=3D 0``, the host sets ``=
-IP``.
+> +#ifndef __ASSEMBLER__
+> +/*
+> + * PVM VCPU Struct (PVCS) for RISC-V.
+> + * Mapped read/write in the PVM supervisor shadow page table, and unmapp=
+ed
+> + * in the PVM user shadow page table.
+> + *
+> + * User-return fields (sepc..s11) are modified by the hypervisor when
+> + * delivering an event from PVM user mode, and by the guest before
+> + * PVM_HC_ERETU. Supervisor-mode events use a pt_regs frame on the
+> + * interrupted supervisor stack and leave the user-return state intact.
+> + */
+> +struct pvm_riscv_vcpu_struct {
+> +	__u64 event_flags;   /* IF (bit 9), IP (bit 8) */
+> +	__u64 scause;        /* virtual scause of delivered event */
+> +	__u64 stval;         /* virtual stval (faulting addr / insn) */
+> +	__u64 event_vector;  /* PVM_PVCS_EVENT_VECTOR_* | cause */
+> +	__u64 event_origin;  /* PVM_EVENT_ORIGIN_* */
 
-[Severity: Low]
-Should this distinguish synchronous supervisor exceptions from
-asynchronous interrupts?
+[Severity: Medium]
+Can the UAPI event ABI rely on kernel-internal struct pt_regs for the
+supervisor event stack frame?
 
-IF and IP only gate asynchronous interrupts in pvm_maybe_inject_irq().
-Synchronous supervisor exceptions (such as illegal instructions or
-unresolvable page faults) are delivered immediately via
-pvm_pvcs_deliver_event() regardless of IF without setting IP.
+struct pt_regs in arch/riscv/include/asm/ptrace.h is intentionally
+decoupled from UAPI past struct user_regs_struct, and its trailing fields
+(status, badaddr, cause, orig_a0) use unsigned long and are not
+ABI-stable.
+
+Any future change to struct pt_regs will silently corrupt the guest stack
+and supervisor state restoration across host and guest kernel versions,
+and external consumers have no UAPI definition of the event frame.
+Defining a fixed-width __u64 UAPI event frame struct would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221073645.3768=
-556-1-ruoqing.he@lingcage.com?part=3D3
+556-1-ruoqing.he@lingcage.com?part=3D2
