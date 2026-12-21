@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840177;
-	b=VfMtegaYrFZwAjsjeBXlviIZ1WUnulhSD6EzmQ/JBUns+Yve+DVdwnebzd02IJFFqrBN
-	 /qubL7B48CEWwhAQ5bp+mIuE6fOqun1jNnoAAnoesgdWOz5mAXdlS/8RkcKFm+kqMyPTC
-	 A0shkyoUreQk4HUvKCS9STKj+3ZLGd04+OaT1yng2ET2D8V4oPi5/3OdGriHoF2gyX+js
-	 kPbPeliz3Yp0N6Tq408bl/SKh2JQ/rMADpBVAub+rto3LlUjEsV0nMg1YyjIypmAohPJQ
-	 ivM8PbUTWxxH+ljnEfbd3r0Ui3vZ/kgfHMCkZQOJYsxs0/1gmwGWVYo3NvF900OvvlA==
+	t=1797840213;
+	b=eFU8cteXOiSpaIbAoViU9Ay13UC2/ed0xLTkjeYCEPqhREnsyR2KS59XumchUNfYYcXG
+	 g5m+UuvztULeGasmkDHKs9EiqK7OQQ2V7NtUiKV5AKCFrzMP6y98tTqxUn57bNRjZokC8
+	 jwacLCML7VqK2hhUPklOtUvO0j+vvjVMBaJWes8T/+kpvfYu3EqjnGY7N5s1GCR0hTMUf
+	 RQo3pc6G8UyL2xWSUk9r8FTC4A5ynGfR59BUmnzJtscKg7Rsyw4LoA8gXIPFMg3CI1+qD
+	 szKd2nT9KTa1BLKuPIqO3XI88QfiBp8cIwhq5KHVVcmb0aajMLnhSS61B7VCdya8a/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840213;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=74ypCUgkCZiJTpKL5vMHq+xOM/5efblySZcoICM7hF4=;
-	b=rNJ81aIW2VA61mKc/mtlHUR91R5e/q/HVIaTT2f05Lzi5WGmh6VKsfGN62ZOwbifRaPs
-	 BiBbro5QW4d55sn3mO+5F9tXl24sLUCOgCIgiBU04Tgpg4pd2cMlI20OL5pcWeaoL4aOr
-	 4qSEESaM+y+4Ej2XrfyhQ2c24ibLhdoC/2ObAAJrTg4vWoXrvqkONWpMhfvV+BuH+Bkuk
-	 i1Yn35jnuMag6PGE+SMkyp+bpxRvQxfqucoSo0gemcAHj2n4ZcECocV48vBP3OiFUGAmB
-	 o7UT4/lqvA0i2tgGE/yGF8o3cc7NbC5jlkbeN2vVeaHOiw1XegAAVAHpVR7bTmRlStA==
+	bh=UClAUUorlQbRlZw/fk8ftP0jJReeFakfcMrscoPzqWY=;
+	b=lAhMHIjdZk3ST6N68Rc9s00HiRhbvhubMeCU8W762lcXNFf1A664k7CBf0J6AuFhZ0lF
+	 6AOHEGkbz9F/GiCM26T7tqkUz9s67yfsTMKZs0TftsDFIWet3gwc/2qihCcsZUbckQnzf
+	 jR0yIskalQWdY0yJJ7I4lpVrPZe+KPoMHf1w1cnUQcgSAYEnJDXFsrNO2PcbuXt3lafdk
+	 bFqGTXOTgLeXAanplB+dJFCXe0PeM82bKaTCX9BCyneI+PKJR1MZl8z2iJ9UvjdMHBCHZ
+	 8Lg+IgFWMkdMtti0hAZgBG8UIxTGKisCWHgcDTvotnZ1kSy6Jxq6Sv6fTDZUNHP0ICA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRD7iaON;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TY6IydMQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB86F606A31A
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 08:02:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E9F606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 08:03:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRD7iaON
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3867A1F000D9;
-	Mon, 21 Dec 2026 08:02:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TY6IydMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808D61F000D9;
+	Mon, 21 Dec 2026 08:03:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840177;
-	bh=74ypCUgkCZiJTpKL5vMHq+xOM/5efblySZcoICM7hF4=;
+	s=k20260515; t=1797840213;
+	bh=UClAUUorlQbRlZw/fk8ftP0jJReeFakfcMrscoPzqWY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KRD7iaON9JqnEc/aF4rJ7kPeDVrVx5sBDkDENa0MWt7geP036RHcI25BEoRLU1pdR
-	 1AOt9xPe42uBavKPSOP3oMg3vKsXInzK+0u3ZTcieyz+3wFgdWHQcueah7q2+aYNIg
-	 0OV3ZoUgurmiHlf4AsvI7hB28+WoM32uy2iy3lLkStyakwB6YFhidhwplZwy7wv8C3
-	 iPNcXxVVPRlut+R0Kw0hRAnKKOffcl/gWbKlyi2BMPCDLH876JtATI77Tpw9UI96eF
-	 Sto5KCRwBe5hvdstCT2FTNx7ct0CXRsjLC2Ird8Zb5hnJRp2Snb1a+3DOT1wkTtEAC
-	 vfBzSiaCz3Xmw==
-Message-ID: <sashiko-outbox-281172@kernel.org>
+	b=TY6IydMQZZnK4xFabZ4o/X09+mhhF7wj3p8JgwMJbr0VJBMUdBhKEL2vSusTIPqk4
+	 DM8fSfDXl10T0aT1zVhBjoYqn+h9aawgUSYbaIaZg6evcTtKf6ewZVx0V5V0JcrXCI
+	 sjqxYn7Yn2PMgVZeLYqVm0G5u2IK12lBZLLwYc0NjR5JnFATL41mgYt5OFBo0GXEJS
+	 v8ou0UQt5xi0VLkiMLBZS22Lkn7eZjygPCiGD8PGEIs7O/8d1Q00o0WYP/TobXjCd7
+	 Rt2q5HRorbsWXIczPHyoqEQB45hFyWh+268dijJCFj3ozXji8BrwsSYALI5FqAU+FF
+	 JCyr+C0WgZLbg==
+Message-ID: <sashiko-outbox-281175@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 07/10] KVM: riscv: Add PVCS fast path to PVM backend
+Subject: Re: [RFC PATCH 04/10] KVM: riscv: Add PVM shadow MMU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ruoqing He" <ruoqing.he@lingcage.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221073645.3768556-8-ruoqing.he@lingcage.com>
+In-Reply-To: <20261221073645.3768556-5-ruoqing.he@lingcage.com>
 References: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
- <20261221073645.3768556-8-ruoqing.he@lingcage.com>
+ <20261221073645.3768556-5-ruoqing.he@lingcage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,858 +60,1141 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:02:56 +0000
+Date: Mon, 21 Dec 2026 08:03:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 29 potential
+Thank you for your contribution! Sashiko AI review found 42 potential
 issues to consider:
-- [High] KVM: riscv: UAF and read-only pin write in pvm_guest_walk() A/D
-  bit update
-- [High] KVM: riscv: PVM_HC_SRET tests SR_SPIE instead of SR_SIE for IRQ
-  injection
-- [High] KVM: riscv: missing fault_write in PVCS GUP causes COW livelock
-- [High] KVM: riscv: pvm: UAF and NULL deref of pvcs_page in
-  pvm_pvcs_mark_dirty()
-- [High] KVM: riscv: pvm: pvcs_page pinned without mmu_notifier or
-  memslot invalidation
-- [High] KVM: riscv: pvm: set_page_dirty() called in hardirq and
-  raw_spinlock context
-- [High] KVM: riscv: pvm: raw_spinlock nesting in
-  pvm_shadow_invlpg_root()
-- [High] KVM: riscv: pvm: put_page() called with IRQs disabled in
-  PVM_HC_SET_PVCS
-- [High] KVM: riscv: pvm: per-event shadow remap and huge-page split in
-  PVCS fast path
-- [High] KVM: riscv: pvm: PVM_HC_TLB_INVLPG leaves stale shadow PTEs for
-  superpages
-- [High] KVM: riscv: pvm: pvm_vcpu_run() clobbers IRQ trap frame on
-  flush re-check
-- [High] KVM: riscv: unconditional PVCS ABI without cap negotiation or
-  ONE_REG state
-- [High] KVM: riscv: SBI HSM hart_start leaves stale pvcs_page and PVCS
-  fields
-- [High] KVM: riscv: TOCTOU race computing pending_enabled outside
-  v->sip_lock
-- [Medium] KVM: riscv: PVCS stack frame ABI couples to internal struct
-  pt_regs
-- [Medium] KVM: riscv: PVM_HC_SRET/ERETU skip sstatus sanitization and
-  SMAP flush
-- [Medium] KVM: riscv: PVCS registration ordering, IP init, and satp ABI
-  gaps
-- [Medium] KVM: riscv: PVM_HC_IRQ_WIN zeroes a0/a1 late and mishandles
-  event errors
-- [Medium] KVM: riscv: pvm: incomplete PVCS validation and setup in
-  pvm_pvcs_hypercall()
-- [Medium] KVM: riscv: pvm: infinite retry on -ENOMEM in
-  pvm_pvcs_copy_frame()
-- [Medium] KVM: riscv: pvm: TOCTOU mmu_notifier race in
-  pvm_pvcs_copy_frame()
-- [Medium] KVM: riscv: pvm: PVM_HC_SRET breaks guest mode, SMAP, and
-  sstatus masking
-- [Medium] KVM: riscv: pvm: PVM_HC_SET_PVCS drops pending IP bit in
-  event_flags
-- [Medium] KVM: riscv: pvm: pvm_vcpu_trap_handler() misses need_gup
-  after pvm_gpa_to_hva()
-- [Medium] KVM: riscv: deferred pvcs_dirty lost on userspace exit and
-  PVCS relocation
-- [Medium] KVM: riscv: pvm_pvcs_update_ip() doubles sip_lock and forces
-  PVCS RMW
-- [Low] KVM: riscv: pvm: PVM_HC_ERETU overwrites WARL SR_UXL and ignores
-  SR_SPIE
-- [Low] KVM: riscv: pvm: pvm_pvcs_deliver_event() omits SR_SD when SR_FS
-  is dirty
-- [Low] KVM: riscv: pvm: pvm_pvcs_copy_frame() allows PVM_PTE_U
-  supervisor pages
+- [High] KVM: riscv: pvm_unmap_gfn_range() defers put_page(), breaking
+  mmu_notifier
+- [High] KVM: riscv: pvm_rmap_walk_gfn() skips non-RWX 2M leaves and can
+  loop forever
+- [High] KVM: riscv: signed/unsigned wrap in pvm_try_map_huge_seq() OOB
+  put_page()
+- [High] KVM: riscv: pvm_try_map_huge_roots() bypasses SMAP and leaks
+  partial mappings
+- [High] KVM: riscv: 2M shadow fast-paths miss offset and permission
+  downgrade checks
+- [High] KVM: riscv: pvm_zap_all_vcpus() skips detaching shadow roots
+  when batch is NULL
+- [High] KVM: riscv: pvm_try_map_huge_seq() only marks page 0 of 512
+  dirty
+- [High] KVM: riscv: pvm_gfn_to_pfn_atomic() livelocks on read of shared
+  zero page
+- [High] KVM: riscv: shadow sync clears dirty flags and leaves need_gup
+  latched
+- [High] KVM: riscv: pvm_guest_walk() mishandles non-RAM GPAs, PT-WP,
+  and out_pte
+- [High] KVM: riscv: pvm_try_map_huge_seq() livelocks store faults under
+  WP
+- [High] KVM: riscv: pvm: UAF and RO-page corruption in pvm_guest_walk()
+- [High] KVM: riscv: pvm: unpinned GUP page UAF in pvm_gpa_to_hva() and
+  helpers
+- [High] KVM: riscv: pvm: sleeping/normal locks called inside
+  raw_spinlock_t
+- [High] KVM: riscv: premature unpin via overflow reap TOCTOU and unset
+  batch seqs
+- [High] KVM: riscv: set_page_dirty() on unlocked/put fast-GUP pages and
+  raw lock
+- [High] KVM: riscv: unbounded GFP_ATOMIC allocations in
+  pvm_pt_wp_mark()
+- [High] KVM: riscv: per-word TLB shootdown under mmu_lock in
+  pvm_shadow_wp_range()
+- [High] KVM: riscv: broken ADUE check, use-after-put, and racy RMW in
+  pvm_guest_walk()
+- [High] KVM: riscv: shadow PTEs omit ALT_THEAD_PMA and PFN reads omit
+  _PAGE_PFN_MASK
+- [High] KVM: riscv: pvm_mirror_range() ignores guest PTE A/D bits when
+  mirroring
+- [Medium] KVM: riscv: unconditional 48 KiB kvm_pvm_arch embedding in
+  struct kvm_arch
+- [Medium] KVM: riscv: pvm_age_gfn() uses global shadow_young and unmaps
+  pages
+- [Medium] KVM: riscv: host_mmu.c omits __GFP_ACCOUNT on guest-driven
+  allocations
+- [Medium] KVM: riscv: stripping X installs non-leaf L0 PTE and leaks
+  host page pin
+- [Medium] KVM: riscv: pvm_mirror_range() marks page dirty after
+  FOLL_WRITE fails
+- [Medium] KVM: riscv: pvm_sync_kernel_shadow() skips bare 4K pages and
+  dirty marking
+- [Medium] KVM: riscv: pvm: ignored emerg_batch OOM and leaked overflow
+  reap lists
+- [Medium] KVM: riscv: pvm: ignored xa_store() error in pvm_pt_wp_mark()
+- [Medium] KVM: riscv: pvm: unlocked L1 shadow table UAF in
+  pvm_sync_kernel_shadow()
+- [Medium] KVM: riscv: pvm: pvm_age_gfn() calls pvm_unmap_gfn_range()
+  without mmu_lock
+- [Medium] KVM: riscv: unmasked Sv39 guest PTE PPN bypasses PT
+  write-protection
+- [Medium] KVM: riscv: hardcoded PVM_HOST_SLOT_START unmaps host
+  vmemmap/fixmap
+- [Medium] KVM: riscv: duplicate/unconditional TLB shootdowns in
+  pvm_unmap_gfn_range()
+- [Medium] KVM: riscv: order-1 GFP_ATOMIC allocation in
+  pvm_reap_alloc_struct()
+- [Medium] KVM: riscv: 512-iteration lock loop and duplicate GUP in huge
+  shadow mapping
+- [Medium] KVM: riscv: unbounded IRQ-off v->mmu_lock hold in
+  pvm_detach_guest_range()
+- [Medium] KVM: riscv: double GUP in pvm_sync_kernel_shadow() and lock
+  hold in mirroring
+- [Medium] KVM: riscv: O(batches * vCPUs) IRQ-off scan in pvm_reap_try()
+  and 5 ms polling
+- [Low] KVM: riscv: pvm_map_leaf_seq_locked() uses unsafe
+  mmu_invalidate_retry
+- [Low] KVM: riscv: data race on kvm->stat.pvm_shadow_huge_split without
+  mmu_lock
+- [Low] KVM: riscv: W=3D1 unused-const warning, dead fields/helpers, and
+  huge_split stats
 --
 
-commit 1a7af16c8b82539fab0123b978567e3f8dd69ea6
+commit 67e0f5bd94dc9650ce009736061f0dae7acc04f1
 Author: Ruoqing He <ruoqing.he@lingcage.com>
 
-KVM: riscv: Add PVCS fast path to PVM backend
+KVM: riscv: Add PVM shadow MMU
 
-This patch adds the PVCS hypercall and event delivery fast path to the
-RISC-V PVM backend, allowing guest traps and interrupts to be delivered
-directly to guest event handlers from the switcher and exposing shared
-interrupt flags in PVCS memory.
+This commit adds host_mmu.c and pvm.h as the first unit of the RISC-V PVM
+shadow MMU backend, maintaining dual Sv39 shadow page tables per vCPU with
+reverse mappings, 2 MiB shadow leaves, and deferred TLB-shootdown page
+reclamation.  It also adds per-VM PVM state to struct kvm_arch and two
+hugepage counters to struct kvm_vm_stat.
 
-> diff --git a/arch/riscv/kvm/pvm/pvcs.c b/arch/riscv/kvm/pvm/pvcs.c
-> new file mode 100644
-> index 0000000000000..a1edfc7b22a7f
-> --- /dev/null
-> +++ b/arch/riscv/kvm/pvm/pvcs.c
-> @@ -0,0 +1,603 @@
+> diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/k=
+vm_host.h
+> index bdce08ca4b10d..b2955373817a4 100644
+> --- a/arch/riscv/include/asm/kvm_host.h
+> +++ b/arch/riscv/include/asm/kvm_host.h
+
 [ ... ]
-> +#define PVM_PT_FRAME_SIZE ALIGN(sizeof(struct pt_regs), 16)
+
+> @@ -81,7 +86,32 @@ struct kvm_vcpu_stat {
+>  struct kvm_arch_memory_slot {
+>  };
+> =20
+> +struct pvm_reap_batch;
+> +
+> +struct kvm_pvm_arch {
+> +	raw_spinlock_t wp_lock;
+> +	DECLARE_HASHTABLE(pt_wp_hash, 10);
+> +	struct xarray pt_wp_2m;
+> +	raw_spinlock_t pfn_lock;
+> +	struct xarray pfn_refs;
+> +	raw_spinlock_t rmap_lock;
+> +	DECLARE_HASHTABLE(rmap_hash, 12);
+> +	DECLARE_HASHTABLE(huge_hash, 10);
+> +	atomic_t rmap_wp_gen;
+> +	spinlock_t reap_lock;
+> +	struct list_head reap_batches;
+> +	struct list_head overflow_rmap;
+> +	struct list_head overflow_huge;
+> +	struct delayed_work reap_work;
+> +	struct pvm_reap_batch *emerg_batch;
+> +	bool emerg_in_use;
+> +	atomic_t shadow_young;
+> +	spinlock_t mmu_lock;
+> +	struct list_head shadow_pages;
+> +};
+> +
+>  struct kvm_arch {
+> +	struct kvm_pvm_arch pvm;
+>  	/* G-stage vmid */
+>  	struct kvm_vmid vmid;
 
 [Severity: Medium]
-Does defining the hypervisor-guest stack frame ABI directly in terms of the
-kernel-internal struct pt_regs risk silent binary layout mismatches between
-host and guest kernels?
+Should struct kvm_pvm_arch be dynamically allocated (e.g. with kvzalloc()
+during PVM VM init) rather than embedded unconditionally by value at offset=
+ 0
+of struct kvm_arch?
 
-pvm_pvcs_deliver_event() writes raw struct pt_regs bytes onto the guest
-kernel stack and PVM_HC_SRET reads them back, while
-arch/riscv/include/uapi/asm/ptrace.h explicitly decouples struct pt_regs
-from ABI stability.  If host and guest run different kernel versions with
-different struct pt_regs layouts, the guest stack and registers will be
-corrupted.  A fixed-layout UAPI struct in pvm_para.h would keep the ABI
-stable across kernel versions.
+The three inline hash tables add ~48 KiB on RV64 (~24 KiB on RV32), even wh=
+en
+CONFIG_KVM_PVM is disabled or the VM uses the H extension.  Because RISC-V
+uses the default kvm_arch_alloc_vm() (kzalloc_obj(struct kvm,
+GFP_KERNEL_ACCOUNT)), every KVM_CREATE_VM ioctl becomes an order-4 (64 KiB)
+physically contiguous allocation above PAGE_ALLOC_COSTLY_ORDER, which can
+stall or fail with -ENOMEM under fragmentation.
+
+Embedding pvm at the start of struct kvm_arch also shifts H-extension fields
+~49.5 KiB away from hot struct kvm fields, packs contending PVM locks and
+counters onto shared cachelines, and leaves mmu_lock and shadow_pages unuse=
+d.
+
+> diff --git a/arch/riscv/kvm/pvm/host_mmu.c b/arch/riscv/kvm/pvm/host_mmu.c
+> new file mode 100644
+> index 0000000000000..a4429864fb473
+> --- /dev/null
+> +++ b/arch/riscv/kvm/pvm/host_mmu.c
 
 [ ... ]
 
-> +void pvm_pvcs_update_ip(struct vcpu_pvm *v, bool pending_enabled)
+> +static unsigned long pvm_alloc_table(unsigned long *hva_out)
 > +{
-> +	struct pvm_riscv_vcpu_struct *p;
-> +	unsigned long sl_flags;
-> +	bool was_pending;
+> +	struct page *page =3D alloc_page(GFP_ATOMIC | __GFP_ZERO);
+
+[ ... ]
+
+> +static unsigned long pvm_alloc_l1(unsigned long *hva_out)
+> +{
+> +	struct page *page =3D alloc_pages(GFP_ATOMIC | __GFP_ZERO | __GFP_COMP,=
+ 1);
+
+[ ... ]
+
+> +static unsigned long pvm_alloc_l0(unsigned long *hva_out)
+> +{
+> +	struct page *page =3D alloc_pages(GFP_ATOMIC | __GFP_ZERO | __GFP_COMP,=
+ 1);
+
+[Severity: Medium]
+Should guest-driven shadow page table and metadata allocations pass
+__GFP_ACCOUNT?
+
+Surrounding RISC-V KVM code (such as kvm_riscv_gstage_alloc_pgd() and
+mmu.c) consistently uses __GFP_ACCOUNT or GFP_KERNEL_ACCOUNT.  Omitting it =
+in
+pvm_alloc_table(), pvm_alloc_l1(), pvm_alloc_l0(), pvm_map_leaf_seq_locked(=
+),
+pvm_try_map_huge_seq(), pvm_pt_wp_mark(), and pvm_reap_alloc_struct() lets a
+PVM guest allocate unbounded kernel memory outside its VMM memcg limit.
+
+[ ... ]
+
+> +static int pvm_pfn_ref_get(struct kvm *kvm, kvm_pfn_t pfn)
+> +{
+> +	struct kvm_pvm_arch *kpvm =3D to_kvm_pvm(kvm);
+> +	unsigned long irqflags;
+> +	void *entry;
+> +	int ret =3D 0;
 > +
-> +	/* Never called with sip_lock held (pvcs_page is swapped under sip_lock=
-). */
-> +	raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
-> +	p =3D pvm_pvcs_ptr(v);
-> +	if (!p) {
-> +		raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-> +		return;
+> +	raw_spin_lock_irqsave(&kpvm->pfn_lock, irqflags);
+> +	entry =3D xa_load(&kpvm->pfn_refs, pfn);
+> +	if (entry) {
+> +		void *old =3D xa_store(&kpvm->pfn_refs, pfn,
+> +				     xa_mk_value(xa_to_value(entry) + 1), GFP_ATOMIC);
+
+[Severity: High]
+Can acquiring XArray's spinlock_t xa_lock inside raw_spinlock_t kpvm->pfn_l=
+ock
+trigger lockdep invalid-wait-context splats and PREEMPT_RT crashes?
+
+XArray's xa_store() and xa_erase() take regular spinlock_t xa_lock, which
+cannot nest inside raw_spinlock_t under CONFIG_PROVE_RAW_LOCK_NESTING or
+PREEMPT_RT.  The same nesting occurs in pvm_pfn_ref_put(), pvm_pt_wp_mark(),
+and pvm_pt_wp_unmark() (which also calls kfree_rcu() under wp_lock).
+
+Likewise, pvm_map_leaf_seq_locked(), pvm_try_map_huge_seq(),
+pvm_free_subtree(), pvm_detach_guest_range(), and pvm_reap_free_batch() call
+alloc_pages(), free_pages(), kmalloc(), kfree(), set_page_dirty(), and
+put_page() while holding raw_spinlock_t v->mmu_lock or kpvm->rmap_lock.
+
+[ ... ]
+
+> +static int pvm_pfn_ref_get_range(struct kvm *kvm, kvm_pfn_t pfn, unsigne=
+d int nr)
+> +{
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	for (i =3D 0; i < nr; i++) {
+> +		ret =3D pvm_pfn_ref_get(kvm, pfn + i);
+
+[Severity: Medium]
+Does looping 512 times over pvm_pfn_ref_get() / pvm_pfn_ref_put() while
+holding kvm->mmu_lock and IRQ-off v->mmu_lock defeat the scalability of 2 M=
+iB
+shadow leaves?
+
+Each 2 MiB leaf install or zap takes and releases VM-wide kpvm->pfn_lock 512
+separate times with 512 xa_load()/xa_store() pairs.  On top of that,
+pvm_try_map_huge_seq() runs all 512 put_page(pages[i]) calls on its success
+path before releasing v->mmu_lock and kvm->mmu_lock, and
+pvm_try_map_huge_roots() calls pvm_try_map_huge_seq() twice for PVM_MODE_US=
+ER
+faults, doing two full 512-page GUPs and 1024 pfn_lock cycles for one fault.
+
+[ ... ]
+
+> +		pvm_pfn_ref_put_range(kvm, old >> 10, 512);
+> +		kvm->stat.pvm_shadow_huge_split++;
+
+[Severity: Low]
+Can kvm->stat.pvm_shadow_huge_split++ race across vCPUs here and in
+pvm_huge_defer_zap()?
+
+pvm_zap_l1_slot() is called via pvm_free_subtree() ->
+pvm_shadow_clear_guest_range() holding only per-vCPU v->mmu_lock without
+kvm->mmu_lock, and pvm_huge_defer_zap() is reached without kvm->mmu_lock fr=
+om
+lockless pvm_age_gfn().
+
+[ ... ]
+
+> +	if (write) {
+> +		set_page_dirty(page);
+> +		mark_page_dirty(v->vcpu.kvm, gfn);
 > +	}
-> +	was_pending =3D !!(READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IP);
-> +	if (pending_enabled)
-> +		set_bit(PVM_EVENT_FLAGS_IP_BIT, (unsigned long *)&p->event_flags);
-> +	else
-> +		clear_bit(PVM_EVENT_FLAGS_IP_BIT, (unsigned long *)&p->event_flags);
-> +	raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-> +	if (was_pending !=3D pending_enabled)
-> +		pvm_pvcs_mark_dirty(v);
+
+[Severity: High]
+Is it safe to call set_page_dirty() on an unlocked page obtained from
+get_user_pages_fast_only(), including from IRQ-disabled trap context?
+
+folio_mark_dirty() warns against use on unlocked fast-GUP folios because
+concurrent truncation of file-backed guest memory can free folio->mapping a=
+nd
+its inode, and it acquires regular spinlocks inside mapping/inode/wb paths.
+The same issue occurs in pvm_guest_walk() (after put_page(pg)),
+pvm_try_map_huge_seq() (under raw_spinlock_t v->mmu_lock), and
+pvm_mirror_range() (after put_page() in pvm_gfn_to_pfn_quiet()).  Core KVM
+uses kvm_set_page_dirty() or set_page_dirty_lock() in sleepable context with
+a page reference held.
+
+> +	*pfn_out =3D page_to_pfn(page);
+> +	put_page(page);
+> +	/*
+> +	 * Never map the host's shared zero page writable into a guest shadow:
+> +	 * guest writes would corrupt the shared zero page without host COW.
+> +	 * Route to process-context batch FOLL_WRITE GUP to allocate real pages.
+> +	 */
+> +	if (is_zero_pfn(*pfn_out)) {
+> +		v->fault_gfn =3D gfn;
+> +		v->fault_write =3D write && !pvm_gfn_is_readonly(v, gfn);
+> +		v->need_gup =3D true;
+> +		v->exit_to_host =3D true;
+> +		return -EAGAIN;
+> +	}
+> +	return 0;
 > +}
 
 [Severity: High]
-Can calling pvm_pvcs_mark_dirty() after dropping v->sip_lock cause a
-use-after-free or NULL pointer dereference on v->pvcs_page?
+Will a guest read of an untouched anonymous RAM page backed by the host
+shared zero page livelock the vCPU here?
 
-pvm_pvcs_update_ip() runs asynchronously from remote CPUs and hardirq
-handlers, drops v->sip_lock without pinning v->pvcs_page, and then calls
-pvm_pvcs_mark_dirty(), which loads v->pvcs_page twice unlocked to call
-set_page_dirty(v->pvcs_page):
+is_zero_pfn(*pfn_out) triggers even when write is false (or the memslot is
+read-only), setting v->fault_write =3D false and returning -EAGAIN.  The
+process-context GUP path then omits FOLL_WRITE and resolves the exact same
+shared zero page, so retrying the guest load loops forever.
 
-CPU0 (PVM_HC_SET_PVCS)            CPU1 (pvm_pvcs_update_ip)
-                                  raw_spin_lock_irqsave(&v->sip_lock)
-                                  ...
-                                  raw_spin_unlock_irqrestore(&v->sip_lock)
-                                  pvm_pvcs_mark_dirty(v)
-                                    if (v->pvcs_page)
-raw_spin_lock_irqsave(&v->sip_lock)
-  old_page =3D v->pvcs_page;
-  v->pvcs_page =3D page;
-raw_spin_unlock_irqrestore(&v->sip_lock)
-put_page(old_page);
-                                      set_page_dirty(v->pvcs_page); <-- UAF
+> +int pvm_gpa_to_hva(struct vcpu_pvm *v, unsigned long gpa, unsigned long =
+*hva, bool write)
+> +{
+> +	kvm_pfn_t pfn;
+> +	int r =3D pvm_gfn_to_pfn_atomic(v, gpa >> PAGE_SHIFT, write, &pfn);
+> +
+> +	if (r)
+> +		return r;
+> +	*hva =3D (unsigned long)page_address(pfn_to_page(pfn)) + (gpa & (PAGE_S=
+IZE - 1));
+> +	return 0;
+> +}
 
-If host userspace unmaps the old backing VMA, old_page is freed before
-set_page_dirty() touches it.  Similarly, pvm_vcpu_uninit_pvm() clears
-v->pvcs_page to NULL before kvm_pvm_aia_vcpu_deinit(), which allows the
-second unlocked load in pvm_pvcs_mark_dirty() to pass NULL to
-set_page_dirty().
+[Severity: High]
+Can callers of pvm_gpa_to_hva() and pvm_gfn_to_pfn_quiet() suffer
+use-after-free accesses because the GUP page reference is already dropped?
+
+Both pvm_gfn_to_pfn_atomic() and pvm_gfn_to_pfn_quiet() call put_page(page)
+before returning.  pvm_mirror_range() then dereferences the returned
+gpgd_hva, l1_hva, and l0_hva across nested 512-entry loops and
+cond_resched() calls, and calls set_page_dirty(pfn_to_page(pfn)) on an
+unpinned page that concurrent host unmap or reclaim may have freed.
 
 [ ... ]
 
-> +		gpa =3D pvm_guest_walk(v, cur, &pte, &level);
-
-[Severity: High]
-Does pvm_guest_walk() have a use-after-free and an unpinned write when
-updating Sv39 A/D bits?
-
-arch/riscv/kvm/pvm/host_mmu.c:pvm_guest_walk() {
-    ...
-		if (kvm_is_error_hva(hva) ||
-		    get_user_pages_fast_only(hva, 1, 0, &pg) !=3D 1) {
-    ...
-		if (pte & PVM_PTE_LEAF) {
-			unsigned long mask =3D (1UL << (12 + 9 * l)) - 1;
-			unsigned long pa_leaf =3D (pte >> 10) << 12;
-
-			put_page(pg);
-			if (pa_leaf & mask)
-				return PVM_INVALID_GPA;
-			/* Hardware A/D update (ADUE=3D0 in senvcfg): set A, and D for stores. */
-			if (!(v->v_senvcfg & (1UL << 63))) {
-				unsigned long ad =3D PVM_PTE_A |
-					((v->fault_write && (pte & PVM_PTE_W)) ? PVM_PTE_D : 0);
-				unsigned long *ptep =3D (unsigned long *)page_address(pg) + idx;
-
-				if ((*ptep & ad) !=3D ad) {
-					*ptep |=3D ad;
-					set_page_dirty(pg);
-    ...
-}
-
-pvm_guest_walk() pins the guest page-table page without FOLL_WRITE and
-calls put_page(pg) before dereferencing page_address(pg), writing *ptep,
-and calling set_page_dirty(pg).  Any guest page-table walk when ADUE is
-clear (including from pvm_pvcs_copy_frame(), PVM_HC_SET_PVCS, and
-PVM_HC_LOAD_PGTBL) can write through a freed or migrated page or corrupt
-a shared COW, zero, or KSM host page.
-
-> +		if (to_guest ? !(pte & PVM_PTE_W) : !(pte & PVM_PTE_R)) {
-> +			rc =3D -EFAULT;
+> +	raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
+> +	if (gfn !=3D PVM_INVALID_GFN) {
+> +		if (mmu_invalidate_retry_gfn_unsafe(v->vcpu.kvm, mmu_seq, gfn)) {
+> +			ret =3D -EAGAIN;
 > +			goto out;
 > +		}
 
 [Severity: Low]
-Should pvm_pvcs_copy_frame() reject (pte & PVM_PTE_U) here, just as
-PVM_HC_SET_PVCS does?
+Should this call mmu_invalidate_retry_gfn() instead of
+mmu_invalidate_retry_gfn_unsafe()?
 
-If a guest maps a PTE_U=3D1 page in the supervisor VA range,
-pvm_pvcs_copy_frame() skips installing it into sup_root_pa but still
-copies the supervisor pt_regs frame to or from that page regardless of
-sstatus.SUM.
-
-[ ... ]
-
-> +		if (get_user_pages_fast_only(uhva, 1, to_guest ? FOLL_WRITE : 0, &page=
-s[np]) !=3D 1) {
-> +			v->fault_gfn =3D gpa >> PAGE_SHIFT;
-> +			v->need_gup =3D true;
-> +			rc =3D -EAGAIN;
-> +			goto out;
-> +		}
-
-[Severity: High]
-Can leaving v->fault_write unset on a FOLL_WRITE fast-GUP failure cause an
-infinite livelock on COW or zero pages?
-
-When get_user_pages_fast_only() fails with FOLL_WRITE here (and in
-PVM_HC_SET_PVCS), pvm_vcpu_run() faults the page in with
-get_user_pages_unlocked() using FOLL_WRITE only if v->fault_write is true.
-If v->fault_write is stale false (for example after a read fault or a
-page-table page GUP in pvm_guest_walk()), the page stays read-only and the
-retried event or hypercall loops forever.  In addition, pvm_pvcs_copy_frame=
-()
-calls pvm_guest_walk() without setting v->fault_write =3D to_guest first, so
-pvm_guest_walk() can omit setting PVM_PTE_D on stack writes or set it
-spuriously on PVM_HC_SRET reads.
+include/linux/kvm_host.h documents that the _unsafe variant is only for
+lockless pre-checks and must be paired with the locked version under
+kvm->mmu_lock, which asserts lockdep_assert_held(&kvm->mmu_lock) and checks
+for uninitialized INVALID_GPA bounds.
 
 [ ... ]
 
-> +	/* Ensure supervisor stack pages are mapped in sup_root before copying.=
- */
-> +	if (to_guest) {
-> +		off =3D 0;
-> +		for (i =3D 0; i < np; i++) {
-> +			if (!(pte_arr[i] & PVM_PTE_U)) {
-> +				unsigned long fl =3D (pte_arr[i] & 0x3ff) | PVM_PTE_U;
-> +
-> +				if (pvm_pt_wp_check(v->vcpu.kvm, gfn_arr[i]) ||
-> +				    pvm_gfn_needs_dirty_wp(v, gfn_arr[i]))
-> +					fl &=3D ~PVM_PTE_W;
-> +				rc =3D pvm_map_leaf_seq(v, v->sup_root_pa, va + off,
-> +						      page_to_phys(pages[i]), fl, 0,
-> +						      mmu_seq_arr[i], gfn_arr[i]);
-> +				if (rc) {
-> +					rc =3D -EAGAIN;
-> +					goto out;
-> +				}
-> +			}
-> +			off +=3D chunk[i];
-> +		}
-> +	}
-
-[Severity: High]
-Does calling pvm_map_leaf_seq() unconditionally on every PVCS event defeat
-the fast path and shatter 2 MiB shadow huge pages?
-
-Because guest kernel stack PTEs always have PVM_PTE_U clear, every syscall,
-page fault, and interrupt runs pvm_map_leaf_seq() without checking whether
-v->sup_root_pa already maps that VA to the same host PFN.  Even on an
-unchanged 4 KiB mapping, pvm_map_leaf_seq() takes kvm->mmu_lock (where
-trylock contention turns -EBUSY into a full host exit), allocates and frees
-an rmap entry with GFP_ATOMIC, and updates pfn_refs twice; if the stack
-lives in a writable 2 MiB supervisor shadow huge page,
-pvm_map_leaf_seq_locked() zaps the L1 leaf and forces a host exit.
-
-[Severity: Medium]
-If pvm_map_leaf_seq() returns -ENOMEM (for example from a GFP_ATOMIC
-shadow table or rmap allocation failure), converting any non-zero rc to
--EAGAIN with KVM_EXIT_INTR makes pvm_vcpu_run() spin retrying the failing
-event indefinitely instead of exiting with KVM_EXIT_INTERNAL_ERROR like
-pvm_install_fault_mapping() does.  Should only transient -EBUSY and -EAGAIN
-be retried?
-
-> +	off =3D 0;
-> +	for (i =3D 0; i < np; i++) {
-> +		if (to_guest) {
-> +			if (mmu_invalidate_retry_gfn_unsafe(v->vcpu.kvm,
-> +							    mmu_seq_arr[i], gfn_arr[i])) {
-> +				rc =3D -EAGAIN;
+> +			if (!(flags & PVM_PTE_W) && gfn !=3D PVM_INVALID_GFN &&
+> +			    (pt[idx] >> 10) =3D=3D ((hpa >> PAGE_SHIFT) & ~511UL) &&
+> +			    (pt[idx] & flags & (PVM_PTE_R | PVM_PTE_X)) =3D=3D
+> +			    (flags & (PVM_PTE_R | PVM_PTE_X))) {
+> +				ret =3D 0;
 > +				goto out;
 > +			}
-> +			memcpy((void *)hva[i], (char *)buf + off, chunk[i]);
-> +			mark_page_dirty(v->vcpu.kvm, gfn_arr[i]);
+
+[Severity: High]
+Can this 2 MiB fast-path leave a guest VA mapped to the wrong 4 KiB page or
+bypass write-protection and SMEP?
+
+Masking hpa >> PAGE_SHIFT with ~511UL checks that the 2 MiB base matches
+without verifying ((va >> PAGE_SHIFT) & 511) =3D=3D ((hpa >> PAGE_SHIFT) & =
+511),
+so remapping a 4 KiB VA to a different offset within the same 2 MiB host
+frame silently translates to the wrong page.  It also omits checking
+!(pt[idx] & PVM_PTE_W) (and !(pt[idx] & PVM_PTE_X) when X is clear), leaving
+writable or executable 2 MiB leaves intact when read-only or non-executable
+permissions are requested.
+
+pvm_try_map_huge_seq() has the same superset permission check when matching
+an existing l1_pt[idx1] entry, failing to downgrade writable or executable
+2 MiB leaves.
+
+[ ... ]
+
+> +		pt[idx] =3D (new_pfn << 10) | (flags & ~PVM_PTE_G) |
+> +			  PVM_PTE_V | PVM_PTE_A | PVM_PTE_D;
+
+[Severity: High]
+Does writing raw Sv39 shadow leaf PTEs here and in pvm_try_map_huge_seq()
+break cache coherency on T-Head XTheadMae CPUs?
+
+Leaving bits [63:54] zero bypasses ALT_THEAD_PMA(), configuring guest RAM as
+non-cacheable, non-bufferable, and non-shareable in the shadow tables while
+the host linear map accesses the same RAM cacheably.  In addition, shadow
+PTE PFN reads throughout host_mmu.c use unmasked shifts (pte >> 10) instead
+of __page_val_to_pfn(), which will corrupt extracted PFNs once upper PTE
+attribute bits such as _PAGE_PMA_THEAD are set.
+
+[ ... ]
+
+> +	for (i =3D PVM_GUEST_SUP_SLOT_END; i < PVM_HOST_SLOT_START; i++) {
+> +		sup[i] =3D 0;
+> +		usr[i] =3D 0;
+> +	}
+> +	for (i =3D PVM_HOST_SLOT_START; i < PVM_HOST_SLOT_END; i++) {
+> +		sup[i] =3D host_pgd[i];
+> +		usr[i] =3D host_pgd[i];
+> +	}
 
 [Severity: Medium]
-Can a concurrent mmu_notifier invalidation race with this memcpy() and
-leave the guest stack frame lost or partially written?
+Can hardcoding PVM_HOST_SLOT_START to 275 unmap host vmemmap, PCI_IO, and
+fixmap when sizeof(struct page) exceeds 64 bytes?
 
-mmu_invalidate_retry_gfn_unsafe() is documented as a lockless pre-check
-that can return false negatives unless paired with mmu_invalidate_retry_gfn=
-()
-under kvm->mmu_lock (and the initial mmu_invalidate_seq read lacks a paired
-smp_rmb()).  A concurrent page migration or COW between the check and
-memcpy() causes the pt_regs frame to be written to the detached old page.
-Also, when a frame spans two pages (np =3D=3D 2), checking inside the copy =
-loop
-writes page 0 before page 1 fails and returns -EAGAIN, leaving the guest
-stack partially overwritten.
+On Sv39 with CONFIG_NUMA_BALANCING or CONFIG_KMSAN + CONFIG_MEMCG,
+STRUCT_PAGE_MAX_SHIFT becomes 7, doubling VMEMMAP_SIZE to 8 GiB and shifting
+VMEMMAP_START to PGD slot 272 and PCI_IO_START/FIXADDR_START to slot 271.
+Zeroing slots 268..274 with no check against pgd_index(FIXADDR_START) will
+oops on host S-mode vmemmap or fixmap accesses under the shadow satp.
 
 [ ... ]
 
-> +		unsigned long status =3D (v->v_sstatus & ~(SR_SPP | SR_SIE | SR_SPIE |=
- SR_FS)) |
-> +				       fs | (from_user ? 0 : SR_SPP) | (if_set ? SR_SPIE : 0);
-
-[Severity: Low]
-Should regs.status here (and p->sstatus below) synthesize SR_SD when
-fs =3D=3D SR_FS_DIRTY?
-
-pvm_vcpu_trap_handler() copies only SR_FS into v->v_sstatus, so
-pvm_vcsr_read() synthesizes SR_SD dynamically on sstatus reads.  Leaving
-SR_SD clear in pt_regs->status and pvcs->sstatus makes them inconsistent
-with CSR reads when the FPU state is dirty.
-
-[ ... ]
-
-> +		if (get_user_pages_fast_only(uhva, 1, FOLL_WRITE, &page) !=3D 1) {
-> +			v->fault_gfn =3D gpa >> PAGE_SHIFT;
-> +			v->need_gup =3D true;
-> +			v->exit_to_host =3D true;
-> +			v->vcpu.run->exit_reason =3D KVM_EXIT_INTR;
-> +			return 2; /* retry hypercall after GUP */
-> +		}
-> +		{
-> +			struct page *old_page;
-> +			unsigned long sl_flags;
+> +		if (pte & PVM_PTE_LEAF) {
+> +			unsigned long mask =3D (1UL << (12 + 9 * l)) - 1;
+> +			unsigned long pa_leaf =3D (pte >> 10) << 12;
 > +
-> +			/* Serialize with async pvm_pvcs_update_ip() readers under sip_lock. =
-*/
-> +			raw_spin_lock_irqsave(&v->sip_lock, sl_flags);
-> +			old_page =3D v->pvcs_page;
-> +			v->pvcs_va =3D va;
-> +			v->pvcs_gpa =3D gpa & ~(PAGE_SIZE - 1);
-> +			v->pvcs_page =3D page;
-> +			v->pvcs_registered =3D true;
-> +			p =3D (struct pvm_riscv_vcpu_struct *)page_address(page);
-> +			WRITE_ONCE(p->event_flags, (v->v_sstatus & SR_SIE) ? PVM_EVENT_FLAGS_=
-IF : 0);
-> +			raw_spin_unlock_irqrestore(&v->sip_lock, sl_flags);
-
-[Severity: High]
-Does pinning v->pvcs_page indefinitely without mmu_notifier or memslot
-synchronization allow KVM to keep accessing a stale or read-only page?
-
-PVM_HC_SET_PVCS pins the page without checking mmu_invalidate_seq, and
-neither pvm_unmap_gfn_range() nor kvm_pvm_commit_memory_region()
-invalidates or unpins v->pvcs_page.  If host MM migrates or COWs the page
-or userspace deletes or marks the memslot KVM_MEM_READONLY, the guest
-faults in the new mapping while KVM keeps reading and writing the stale
-pinned page.  Using kvm_gfn_to_pfn_cache (or invalidating on mmu_notifier
-and memslot updates) would keep the page synchronized.  In addition,
-swapping old_page here and releasing it in pvm_vcpu_uninit_pvm() drop the
-page without marking old_page dirty.
-
-[Severity: Medium]
-Does initializing p->event_flags without checking (v->v_sip & v->v_sie)
-drop an already-pending interrupt?
-
-If the guest registers PVCS while supervisor interrupts are masked
-(SR_SIE =3D=3D 0) and an enabled interrupt is already pending,
-pvm_vcpu_trap_handler() does not call pvm_maybe_inject_irq() on return.
-When the guest later enables interrupts via PVCS, it sees IP =3D=3D 0 and
-skips PVM_HC_IRQ_WIN, stalling the interrupt until another trap occurs.
-
-> +			if (old_page)
-> +				put_page(old_page);
-
-[Severity: High]
-Is it safe to call put_page(old_page) here (and put_page(pages[i]) in
-pvm_pvcs_copy_frame()) with hardware IRQs disabled in switcher trap
-context?
-
-If host userspace unmaps or punches a hole in the old backing VMA so
-v->pvcs_page holds the last reference, put_page() enters __folio_put() and
-runs page-cache release, memcg uncharge, or hugetlb/zone_device teardown
-with IRQs disabled, which acquires sleeping spinlock_t/local_lock locks on
-CONFIG_PREEMPT_RT.  Deferring the final put_page() to host process context
-avoids running folio teardown from the switcher stack.
-
-[ ... ]
-
-> +	case PVM_HC_SET_EVENT_ENTRY:
-> +		if (!pvm_pvcs_kernel_va_ok(tf->a0) ||
-> +		    !pvm_pvcs_kernel_va_ok(tf->a0 + PVM_EVENT_ENTRY_SUP_OFFSET)) {
-> +			ret =3D -EINVAL;
-> +			break;
-> +		}
-> +		v->event_entry =3D tf->a0;
-> +		if (v->pvcs_page)
-> +			v->pvcs_enabled =3D true;
-> +		break;
-[ ... ]
-> +		if (mode !=3D 0 && mode !=3D 8) {
-> +			ret =3D -EINVAL;
-> +			break;
-> +		}
-> +		new_satp &=3D (SATP_SV39 | ((1UL << 44) - 1));
-> +		if (mode =3D=3D 8 && v->pvcs_va) {
-
-[Severity: Medium]
-Are there a few registration and satp ABI inconsistencies across these
-hypercalls?
-
-PVM_HC_SET_EVENT_ENTRY enables v->pvcs_enabled when v->pvcs_page is set,
-but PVM_HC_SET_PVCS never enables it when v->event_entry is already set,
-so calling SET_EVENT_ENTRY before SET_PVCS leaves PVCS silently disabled.
-PVM_HC_LOAD_PGTBL also strips satp ASID bits [59:44] (unlike csrw satp in
-pvm_vcsr_write()) and allows switching to bare mode (mode =3D=3D 0) while
-leaving v->pvcs_enabled active, whereas csrw satp bypasses the pvcs_va /
-pvcs_gpa validation completely.  PVM_HC_SET_PVCS also does not map the
-PVCS page into sup_root as described in the spec.
-
-> +			/* Validate against candidate PGD before committing */
-> +			v->v_satp =3D new_satp;
-> +			gpa =3D pvm_guest_walk(v, v->pvcs_va, &pte, &level);
-> +			if (gpa =3D=3D PVM_INVALID_GPA ||
-> +			    (gpa & ~(PAGE_SIZE - 1)) !=3D v->pvcs_gpa || !(pte & PVM_PTE_W)) {
-
-[Severity: Medium]
-Should PVM_HC_LOAD_PGTBL also reject (pte & PVM_PTE_U) when validating
-v->pvcs_va in the candidate PGD?
-
-PVM_HC_SET_PVCS rejects PVM_PTE_U on the PVCS mapping, and
-pvm_guest_va_ok() rejects PTE_U pages in upper-half supervisor slots, so
-accepting a candidate PGD with PVM_PTE_U set on v->pvcs_va causes
-unexpected guest page faults when the supervisor accesses PVCS.
-(Relatedly, PVM_HC_SET_PVCS also leaves IP cleared when an IRQ is already
-pending and does not enable v->pvcs_enabled if v->event_entry was already
-registered, such as after HSM hart_start.)
-
-[ ... ]
-
-> +	case PVM_HC_TLB_INVLPG:
-> +		pvm_shadow_invlpg_root(v, v->sup_root_pa, tf->a0);
-> +		pvm_shadow_invlpg_root(v, v->user_root_pa, tf->a0);
-> +		v->hctx.loaded_satp =3D 0;
-> +		break;
-
-[Severity: High]
-Does calling pvm_shadow_invlpg_root() directly from PVM_HC_TLB_INVLPG
-trigger raw_spinlock nesting violations whenever an active shadow PTE is
-zapped?
-
-pvm_shadow_invlpg_root() takes raw_spin_lock_irqsave(&v->mmu_lock) and
-calls pvm_zap_l0_slot() or pvm_zap_l1_slot().  Those helpers call kfree()
-under raw_spinlock_t kpvm->rmap_lock, and call pvm_pfn_ref_put() which
-runs xa_erase()/xa_store() under raw_spinlock_t kpvm->pfn_lock and
-put_page() while raw_spinlock_t v->mmu_lock is still held, violating
-CONFIG_PROVE_RAW_LOCK_NESTING and sleeping inside raw_spinlock_t on
-CONFIG_PREEMPT_RT.
-
-[Severity: High]
-Does PVM_HC_TLB_INVLPG leave stale shadow PTEs behind when the guest
-invalidates a 2 MiB or 1 GiB superpage?
-
-RISC-V Linux's local_flush_tlb_range_asid() issues a single per-page TLB
-flush (PVM_HC_TLB_INVLPG) when invalidating a single 2 MiB PMD or 1 GiB
-PUD leaf.  Because pvm_shadow_invlpg_root() only zaps a single 4 KiB L0
-slot or a single 2 MiB L1 leaf, any 2 MiB guest superpage shadowed as 4 KiB
-L0 entries (or any 1 GiB guest gigapage shadowed at L1/L0 granularity)
-retains live shadow PTEs for the remaining sub-pages, causing silent guest
-memory corruption after the superpage is freed or remapped.
-
-> +	case PVM_HC_IRQ_WIN:
-> +		if (p) {
-> +			clear_bit(PVM_EVENT_FLAGS_IP_BIT, (unsigned long *)&p->event_flags);
-> +			pvm_pvcs_mark_dirty(v);
-> +			pvm_vcpu_refresh_sip(v);
-> +			if ((p->event_flags & PVM_EVENT_FLAGS_IF) && (v->v_sip & v->v_sie)) {
-> +				unsigned long pend =3D v->v_sip & v->v_sie;
-> +				int bit =3D (pend & (1UL << 9)) ? 9 : ((pend & (1UL << 1)) ? 1 : 5);
+> +			put_page(pg);
+> +			if (pa_leaf & mask)
+> +				return PVM_INVALID_GPA;
+> +			/* Hardware A/D update (ADUE=3D0 in senvcfg): set A, and D for stores=
+. */
+> +			if (!(v->v_senvcfg & (1UL << 63))) {
+> +				unsigned long ad =3D PVM_PTE_A |
+> +					((v->fault_write && (pte & PVM_PTE_W)) ? PVM_PTE_D : 0);
+> +				unsigned long *ptep =3D (unsigned long *)page_address(pg) + idx;
 > +
-> +				tf->sepc +=3D 4;
-> +				if (!pvm_pvcs_deliver_event(v, (1UL << 63) | bit, 0)) {
-> +					tf->a0 =3D 0;
-> +					tf->a1 =3D 0;
-> +					return v->exit_to_host ? 2 : 1;
+> +				if ((*ptep & ad) !=3D ad) {
+> +					*ptep |=3D ad;
+> +					set_page_dirty(pg);
+> +					mark_page_dirty(v->vcpu.kvm, pa >> PAGE_SHIFT);
 > +				}
-> +				tf->sepc -=3D 4;
+> +			}
+
+[Severity: High]
+Does calling put_page(pg) before *ptep |=3D ad and set_page_dirty(pg) cause=
+ a
+use-after-free write and folio corruption?
+
+Once put_page(pg) drops the only reference, concurrent host unmap or reclaim
+can free and reallocate pg before page_address(pg) is written and passed to
+set_page_dirty(pg).  Even without a race, pg was pinned without FOLL_WRITE
+and without checking pvm_gfn_is_readonly() or is_zero_pfn(), so writing
+through the linear map can corrupt read-only memslots, the shared zero page,
+or KSM/COW pages.
+
+[Severity: High]
+Is the ADUE check testing the wrong senvcfg bit with inverted polarity?
+
+In arch/riscv/include/asm/csr.h, bit 63 is ENVCFG_STCE, while ENVCFG_ADUE is
+bit 61, and ADUE=3D1 (not 0) enables hardware A/D updates.  When hardware A=
+/D
+updates are disabled, pvm_guest_walk() also never rejects leaf PTEs with A=
+=3D0
+or (fault_write && D=3D0) for Svade faults, and when updating A/D bits,
+*ptep |=3D ad is non-atomic and races with concurrent guest SMP PTE updates.
+
+> +			if (out_pte)
+> +				*out_pte =3D pte;
+> +			if (out_level)
+> +				*out_level =3D l;
+> +			return (pa_leaf & ~mask) | (va & mask);
+> +		}
+> +		pa =3D (pte >> 10) << 12;
+> +		pvm_pt_wp_mark(v->vcpu.kvm, pa >> PAGE_SHIFT);
+> +	}
+
+[Severity: High]
+Does pvm_guest_walk() have several edge-case errors around non-RAM GPAs,
+page-table write-protection, and out_pte?
+
+When kvm_is_error_hva(hva) indicates an unmapped or MMIO GPA, the shared
+branch latches v->need_gup and v->exit_to_host, causing KVM_EXIT_INTERNAL_E=
+RROR
+instead of injecting a guest fault.  At l =3D=3D 0, an invalid non-leaf PTE=
+ still
+reaches pvm_pt_wp_mark() with an arbitrary guest PPN before returning
+PVM_INVALID_GPA, while the guest root groot_pa is never passed to
+pvm_pt_wp_mark().  Finally, *out_pte =3D pte returns the pre-update local c=
+opy
+without the newly set A/D bits.
+
+[ ... ]
+
+> +	if (writable && pvm_huge_range_needs_wp(v, gfn0))
+> +		flags &=3D ~PVM_PTE_W;
+> +	if (!(flags & (PVM_PTE_R | PVM_PTE_X)))
+> +		return -EAGAIN;
+
+[Severity: High]
+Can silently stripping PVM_PTE_W here (and again under kvm->mmu_lock) cause
+an infinite store-fault livelock during dirty logging?
+
+When a writable 2 MiB request hits a block that needs write-protection,
+pvm_try_map_huge_seq() installs a read-only 2 MiB leaf and returns 0 instead
+of returning -EAGAIN to fall back to 4K.  On retry of the guest store fault,
+PVM_PTE_W is stripped again and the existing read-only 2 MiB leaf matches t=
+he
+stripped flags and returns 0 without splitting.
+
+[ ... ]
+
+> +	pinned =3D get_user_pages_fast(hva0, 512, (flags & PVM_PTE_W) ? FOLL_WR=
+ITE : 0, pages);
+> +	if (pinned !=3D 512) {
+> +		for (i =3D 0; i < pinned; i++)
+> +			put_page(pages[i]);
+> +		return -EAGAIN;
+> +	}
+
+[Severity: High]
+Will a negative return from get_user_pages_fast() wrap in i < pinned and
+overflow pages[] with out-of-bounds put_page() calls?
+
+Because i is unsigned int and pinned is int, a negative errno such as -EFAU=
+LT
+converts to ~4 billion, double-putting stale pointers in v->huge_gup_pages
+and then reading past the 512-entry array into adjacent heap memory.  This
+loop needs to guard on pinned > 0.
+
+[ ... ]
+
+> +	if (flags & PVM_PTE_W) {
+> +		set_page_dirty(pages[0]);
+> +		mark_page_dirty(kvm, gfn0);
+> +	}
+
+[Severity: High]
+Should all 512 pages and GFNs of a writable 2 MiB shadow leaf be marked
+dirty instead of only index 0?
+
+pvm_try_map_huge_seq() allows mapping 512 contiguous 4 KiB pages that belong
+to separate or split folios, so leaving pages[1..511] unmarked can silently
+drop guest writes on host writeback/reclaim, and leaving gfn0+1..gfn0+511
+unmarked misses dirty-ring logging.
+
+[ ... ]
+
+> +int pvm_try_map_huge_roots(struct vcpu_pvm *v, unsigned long va, unsigne=
+d long gpa,
+> +			   unsigned long pte_flags, bool is_user_page,
+> +			   unsigned long mmu_seq)
+> +{
+> +	unsigned long va2m =3D va & ~(PMD_SIZE - 1);
+> +	unsigned long gpa2m =3D gpa & ~(PMD_SIZE - 1);
+> +	unsigned long fl =3D pte_flags & (PVM_PTE_R | PVM_PTE_W | PVM_PTE_X | P=
+VM_PTE_U);
+> +	int rc1 =3D -EINVAL, rc2 =3D 0;
+> +	unsigned long mmu_s =3D READ_ONCE(v->vcpu.kvm->mmu_invalidate_seq);
+> +
+> +	(void)mmu_seq;
+> +	if (v->mode =3D=3D PVM_MODE_USER) {
+> +		if (!is_user_page)
+> +			return -EINVAL;
+> +		rc1 =3D pvm_try_map_huge_seq(v, v->user_root_pa, va2m, gpa2m, fl, true=
+, mmu_s);
+> +		if (rc1 =3D=3D -EBUSY)
+> +			return -EBUSY;
+> +		rc2 =3D pvm_try_map_huge_seq(v, v->sup_root_pa, va2m, gpa2m,
+> +					   (fl & ~PVM_PTE_X) | PVM_PTE_U, true, mmu_s);
+> +		if (rc2 =3D=3D -EBUSY)
+> +			return -EBUSY;
+> +	} else if (!is_user_page) {
+> +		rc1 =3D pvm_try_map_huge_seq(v, v->sup_root_pa, va2m, gpa2m,
+> +					   fl | PVM_PTE_U, false, mmu_s);
+> +	} else if (va < (1UL << 38)) {
+> +		rc1 =3D pvm_try_map_huge_seq(v, v->sup_root_pa, va2m, gpa2m,
+> +					   (fl & ~PVM_PTE_X) | PVM_PTE_U, true, mmu_s);
+> +	}
+
+[Severity: High]
+Does mirroring 2 MiB user pages into sup_root_pa without checking
+v->v_sstatus & SR_SUM bypass guest SMAP?
+
+User mappings in sup_root_pa are only cleared on a SUM 1->0 transition, so
+any 2 MiB user page faulted while SUM=3D0 remains accessible to guest
+supervisor mode.
+
+Also, for execute-only user pages, stripping PVM_PTE_X for sup_root_pa caus=
+es
+rc2 to fail with -EINVAL and return -EAGAIN while leaving the 2 MiB leaf
+installed in user_root_pa (the same partial mapping remains if rc2 fails wi=
+th
+-ENOMEM or -EAGAIN).  In addition, discarding the caller's mmu_seq via
+(void)mmu_seq and re-reading mmu_invalidate_seq with bare READ_ONCE() drops
+the caller's sequence snapshot.
+
+[ ... ]
+
+> +	if (pvm_gpa_to_hva(v, groot_pa, &gpgd_hva, false))
+> +		return;
+
+[Severity: High]
+Can a GUP failure in pvm_mirror_range() leave v->need_gup latched across
+guest entry while pvm_sync_kernel_shadow() and pvm_sync_user_shadow() clear
+kernel_dirty / user_dirty?
+
+pvm_gpa_to_hva() sets v->need_gup =3D true and v->exit_to_host =3D true on
+-EAGAIN, but pvm_mirror_range() returns void.  The callers still clear
+kernel_dirty or user_dirty after having torn down the shadow root, leaving
+v->need_gup latched true when entering U-mode so subsequent traps and real
+userspace exits are misrouted as GUP retries.
+
+[ ... ]
+
+> +		pvm_pt_wp_mark(v->vcpu.kvm, (p2 >> 10));
+> +		if (pvm_gpa_to_hva(v, (p2 >> 10) << 12, &l1_hva, false))
+> +			continue;
+
+[Severity: Medium]
+Can setting bit 62 or 63 in a guest L2 or L1 non-leaf PTE bypass shadow
+page-table write-protection?
+
+pvm_pt_wp_mark() receives unmasked (p2 >> 10) (and (p1 >> 10) below), which
+keeps guest PTE bits [63:62], whereas ((p2 >> 10) << 12) shifts them off and
+resolves the real child table GPA.  Both pvm_mirror_range() and
+pvm_guest_walk() also omit Sv39 reserved-bit [63:54] and non-leaf D/A/U
+validation and leak bits [61:54] into GPA bits [63:56].
+
+[ ... ]
+
+> +			for (k =3D 0; k < 512; k++) {
+> +				if ((k & 63) =3D=3D 0)
+> +					pvm_mmu_write_lock(v->vcpu.kvm);
+
+[Severity: Medium]
+Does holding VM-wide kvm->mmu_lock write lock across 64-entry batches of GU=
+P,
+write-protect checks, atomic allocations, and v->mmu_lock acquisitions in
+pvm_mirror_range() starve concurrent vCPUs and mmu_notifier invalidations?
+
+Also, in pvm_sync_kernel_shadow()'s bare-mode 4K loop, when fl & PVM_PTE_W =
+is
+set and the first pvm_gfn_to_pfn_quiet(..., true, &pfn) succeeds, the
+following if (!pvm_gfn_to_pfn_quiet(..., fl & PVM_PTE_W, &pfn)) performs a
+redundant second GUP for every writable page.
+
+[ ... ]
+
+> +				fl =3D (p0 & 0x3ff) | PVM_PTE_U;
+> +				if (pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT) ||
+> +				    pvm_pt_wp_check(v->vcpu.kvm, gpa >> PAGE_SHIFT) ||
+> +				    pvm_gfn_needs_dirty_wp(v, gpa >> PAGE_SHIFT))
+> +					fl &=3D ~PVM_PTE_W;
+
+[Severity: High]
+Can mirroring guest leaf PTEs without checking guest PVM_PTE_A or PVM_PTE_D
+cause silent guest data loss?
+
+pvm_map_leaf_seq_locked() unconditionally sets hardware PVM_PTE_A | PVM_PTE=
+_D
+in the shadow PTE.  If a guest PTE has A=3D0 or D=3D0, eager mirroring lets=
+ guest
+loads and stores succeed in hardware without faulting or updating the guest
+PTE's A/D bits, so guest reclaim or unmap treats modified pages as clean and
+discards guest writes.
+
+> +				if (strip_x && u)
+> +					fl &=3D ~PVM_PTE_X;
+
+[Severity: Medium]
+Does stripping PVM_PTE_X from an execute-only user PTE (R=3D0, W=3D0, X=3D1)
+install a reserved non-leaf L0 PTE and leak its host page pin?
+
+pvm_map_leaf_seq_locked() never verifies (flags & PVM_PTE_LEAF), so it calls
+pvm_pfn_ref_get() and writes a level-0 PTE with V=3D1 and R=3DW=3DX=3D0.  L=
+ater
+teardown in pvm_zap_l0_slot() and pvm_detach_subtree() gates
+pvm_pfn_ref_put() on (old & PVM_PTE_LEAF), leaking the pin until VM destroy.
+
+[ ... ]
+
+> +				} else {
+> +					if ((fl & PVM_PTE_W) && !pvm_gfn_is_readonly(v, gpa >> PAGE_SHIFT) =
+&&
+> +					    !pvm_gfn_needs_dirty_wp(v, gpa >> PAGE_SHIFT))
+> +						mark_page_dirty(v->vcpu.kvm, gpa >> PAGE_SHIFT);
+> +					fl &=3D ~PVM_PTE_W;
+> +					if (pvm_gfn_to_pfn_quiet(v->vcpu.kvm, gpa >> PAGE_SHIFT, false, &pf=
+n))
+> +						goto next_k; /* MMIO or fault-in: leave unmapped */
+> +				}
+
+[Severity: Medium]
+Should mark_page_dirty() be removed from this else branch?
+
+Execution only reaches this branch after FOLL_WRITE failed, right before
+PVM_PTE_W is cleared and before MMIO or unfaulted GPAs are filtered out,
+which records spurious dirty-log entries for pages mapped read-only or not
+mapped at all.
+
+[ ... ]
+
+> +				unsigned long pte2 =3D sup[(gpa >> 30) & 0x1ff];
+> +				unsigned long *l1p;
+> +
+> +				if ((pte2 & PVM_PTE_V) && (pte2 & PVM_PTE_LEAF))
+> +					break;
+> +				if (pte2 & PVM_PTE_V) {
+> +					l1p =3D (unsigned long *)pvm_pa_to_hva((pte2 >> 10) << 12);
+> +					if (l1p[(gpa >> 21) & 0x1ff] & PVM_PTE_V)
+> +						continue;
+> +				}
+
+[Severity: Medium]
+Can dereferencing l1p without v->mmu_lock during the initial bare-mode sync
+read a freed L1 shadow table?
+
+On the first KVM_RUN before vcpu->arch.ran_atleast_once is set, a concurrent
+bulk invalidation or memslot flush can detach and free the L1 table:
+
+CPU0 (vCPU initial sync)            CPU1 (pvm_zap_all_vcpus / reaper)
+pvm_sync_kernel_shadow()
+  pte2 =3D sup[...]
+  l1p =3D pvm_pa_to_hva(...)
+                                    pvm_detach_guest_range()
+                                      sup[...] =3D 0
+                                      list_add_tail(&pg->lru, &b->dead_pts)
+                                    pvm_reap_try()
+                                      !ran_atleast_once -> batch ready
+                                      free_pages(l1p, 1)
+  if (l1p[...] & PVM_PTE_V)  <-- use-after-free
+
+[ ... ]
+
+> +					if (!pvm_gfn_to_pfn_quiet(v->vcpu.kvm, gpa >> PAGE_SHIFT,
+> +								  fl & PVM_PTE_W, &pfn))
+> +						pvm_map_leaf_seq(v, v->sup_root_pa, gpa,
+> +								 pfn << PAGE_SHIFT, fl, 0,
+> +								 mmu_seq, gpa >> PAGE_SHIFT);
+> +				}
 > +			}
 > +		}
-> +		break;
+> +	} else {
+> +		/*
+> +		 * Tear down all guest shadow subtrees (slots 0..267) so stale 4K
+> +		 * mappings from split hugepages, text_poke, or previous mm cannot
+> +		 * survive a TLB flush or page-table switch. Host slots >=3D 275
+> +		 * are never touched.
+> +		 */
+> +		pvm_shadow_clear_guest_range(v, v->sup_root_pa, PVM_GUEST_SUP_SLOT_END=
+);
+> +		v->bare_dropped =3D true;
+> +		if (v->v_sstatus & SR_SUM)
+> +			if (v->v_sstatus & SR_SUM)
+> +			pvm_mirror_range(v, v->sup_root_pa, false, true, true);
 
 [Severity: Medium]
-Does PVM_HC_IRQ_WIN zero tf->a0/tf->a1 too late and undo its own sepc
-rewind on event delivery failure?
+Does the bare-mode 4K fallback skip pages 1..511 of non-huge 2 MiB blocks a=
+nd
+miss dirty marking?
 
-pvm_pvcs_deliver_event() snapshots tf->a0 and tf->a1 into pt_regs before
-they are cleared, so the interrupted caller gets stale pre-ecall a0/a1 on
-PVM_HC_SRET while the event handler receives zeroed a0/a1.  When
-pvm_pvcs_deliver_event() fails, tf->sepc -=3D 4 falls through to the functi=
-on
-epilogue, which immediately executes tf->sepc +=3D 4 and returns 0 with
-PVM_EVENT_FLAGS_IP_BIT already cleared, dropping the retry and the pending
-interrupt notification.
+Above, testing l1p[(gpa >> 21) & 0x1ff] & PVM_PTE_V without PVM_PTE_LEAF
+matches the L0 table allocated for page 0, skipping the rest of that 2 MiB
+block.  Writable bare-mode 4K pages installed by pvm_map_leaf_seq() also
+never call set_page_dirty() or mark_page_dirty().  Additionally,
+if (v->v_sstatus & SR_SUM) is duplicated on consecutive lines.
 
 [ ... ]
 
-> +		/* sret to U-mode: SPP=3D0, SIE=3DSPIE, SPIE=3D1. */
-> +		v->v_sstatus =3D (v->v_sstatus & ~(SR_FS | SR_UXL | SR_SPP | SR_SIE | =
-SR_SPIE)) |
-> +			       (p->sstatus & (SR_FS | SR_UXL)) | SR_SIE | SR_SPIE;
-> +		v->v_sscratch =3D p->kernel_tp;
-> +		v->mode =3D PVM_MODE_USER;
-> +		set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-
-[Severity: Low]
-Why does PVM_HC_ERETU copy unvalidated SR_UXL bits from guest-writable
-p->sstatus and unconditionally force SR_SIE and PVCS IF to 1?
-
-pvm_vcsr_write() preserves SR_UXL as a read-only WARL field, whereas
-PVM_HC_ERETU lets the guest write arbitrary encodings into v->v_sstatus.
-It also forces SR_SIE and IF to 1 instead of copying p->sstatus & SR_SPIE
-as the comment states.
-
-[ ... ]
-
-> +		status =3D regs.status;
-> +		if (status & SR_SPP) {
-> +			v->v_sstatus =3D (status & ~(SR_SIE | SR_SPIE)) |
-> +				       ((status & SR_SPIE) ? SR_SIE : 0) | SR_SPIE;
-> +			v->v_sscratch =3D 0;
-> +		} else {
-> +			v->v_sstatus =3D (status & ~(SR_SPP | SR_SIE | SR_SPIE)) | SR_SPIE;
-> +		}
-
-[Severity: Medium]
-Should PVM_HC_SRET sanitize regs.status, clear SR_SPP on supervisor
-return, and flush user-half shadow mappings when SR_SUM transitions from 1
-to 0?
-
-Unlike pvm_vcsr_write() for sstatus, PVM_HC_SRET copies guest-supplied
-regs.status into v->v_sstatus without masking reserved/read-only bits or
-preserving SR_UXL, leaves SR_SPP set in the if (status & SR_SPP) branch
-(contrary to RISC-V SRET semantics), and omits calling
-pvm_shadow_clear_guest_range(v, v->sup_root_pa, 256) when SR_SUM clears,
-leaving cached guest user mappings accessible to the guest supervisor.
-(PVM_HC_ERETU also overwrites read-only SR_UXL from p->sstatus.)
-
-> +		status =3D v->v_sstatus;
-> +		if (status & SR_SIE)
-> +			set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-> +		else
-> +			clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-> +		pvm_pvcs_mark_dirty(v);
-> +		v->mode =3D PVM_MODE_SUPERVISOR;
-
-[Severity: Medium]
-When !(regs.status & SR_SPP), why does PVM_HC_SRET still set
-v->mode =3D PVM_MODE_SUPERVISOR?
-
-The else branch clears SR_SPP and restores the frame's epc/sp, yet setting
-PVM_MODE_SUPERVISOR breaks guest-supervisor vs. guest-user privilege
-isolation instead of rejecting !(status & SR_SPP) with -EINVAL or switching
-to PVM_MODE_USER.  As noted above, this path also skips sstatus bitmasking,
-SR_UXL preservation, and the SR_SUM 1 -> 0 SMAP flush.
-
-> +		pvm_vcpu_refresh_sip(v);
-> +		if ((status & SR_SPIE) && (v->v_sip & v->v_sie)) {
-> +			unsigned long pend =3D v->v_sip & v->v_sie;
-> +			int bit =3D (pend & (1UL << 9)) ? 9 : ((pend & (1UL << 1)) ? 1 : 5);
+> +void pvm_pt_wp_mark(struct kvm *kvm, gfn_t gfn)
+> +{
+> +	struct kvm_pvm_arch *kpvm =3D to_kvm_pvm(kvm);
+> +	struct pvm_pt_wp_entry *e;
+> +	unsigned long flags;
 > +
-> +			pvm_pvcs_deliver_event(v, (1UL << 63) | bit, 0);
-> +		}
+> +	if (pvm_pt_wp_check(kvm, gfn))
+> +		return;
+> +	e =3D kmalloc(sizeof(*e), GFP_ATOMIC);
 
 [Severity: High]
-Should this test (status & SR_SIE) instead of (status & SR_SPIE)?
+Can a guest exhaust host GFP_ATOMIC memory by placing arbitrary non-RAM PPNs
+into guest page tables?
 
-Both branches above unconditionally set SR_SPIE in v->v_sstatus before
-reloading status =3D v->v_sstatus, so (status & SR_SPIE) is always true.
-Whenever an enabled virtual interrupt is pending, PVM_HC_SRET injects it
-immediately even when returning to an IRQ-disabled guest supervisor
-critical section (SR_SIE =3D=3D 0), causing guest kernel deadlocks or data
-corruption.  The return value of pvm_pvcs_deliver_event() is also ignored,
-so a delivery failure silently drops the immediate interrupt instead of
-falling back to stvec.
+pvm_guest_walk() and pvm_mirror_range() call pvm_pt_wp_mark() on guest PPNs
+before validating that the GFN belongs to a RAM memslot (and even for inval=
+id
+level-0 non-leaf PTEs).  Because pvm_pt_wp_mark() allocates unaccounted
+GFP_ATOMIC slab entries and sparse XArray nodes in pt_wp_2m across the full
+44-bit PPN space with no cap or eviction until VM teardown, a guest can
+exhaust host atomic memory reserves.
+
+> +	hash_add_rcu(kpvm->pt_wp_hash, &e->node, gfn);
+> +	{
+> +		unsigned long blk =3D gfn >> 9;
+> +		void *old =3D xa_load(&kpvm->pt_wp_2m, blk);
+> +		unsigned long cnt =3D old ? xa_to_value(old) : 0;
+> +
+> +		xa_store(&kpvm->pt_wp_2m, blk, xa_mk_value(cnt + 1), GFP_ATOMIC);
+> +	}
+
+[Severity: Medium]
+What happens if xa_store(&kpvm->pt_wp_2m, ...) returns XA_ERROR(-ENOMEM)?
+
+Ignoring the error leaves the GFN in pt_wp_hash while pt_wp_2m[blk] is
+missing or undercounted, allowing pvm_try_map_huge_seq() to map a writable
+2 MiB leaf over a live guest page table (or causing pvm_pt_wp_unmark() to
+erase the 2 MiB block marker while other guest page tables remain in the
+block).  Similarly, kmalloc() failure above silently leaves a guest page
+table untracked.
 
 [ ... ]
 
-> +void pvm_pvcs_mark_dirty(struct vcpu_pvm *v)
+> +static struct pvm_reap_batch *pvm_reap_alloc_struct(gfp_t gfp)
 > +{
-> +	if (v->pvcs_page)
-> +		set_page_dirty(v->pvcs_page);
-> +	if (!v->pvcs_registered)
-> +		return;
-> +	/*
-> +	 * Async callers (hrtimer, remote SBI IPI, KVM_INTERRUPT ioctl) defer
-> +	 * the dirty-bitmap update to pvm_vcpu_run(), which holds vcpu_load
-> +	 * and kvm->srcu for this vCPU.
-> +	 */
-> +	if (kvm_get_running_vcpu() !=3D &v->vcpu || irqs_disabled()) {
-> +		WRITE_ONCE(v->pvcs_dirty, 1);
-> +		return;
+> +	struct pvm_reap_batch *b;
+> +	int i;
+> +
+> +	b =3D kzalloc(sizeof(*b) + KVM_MAX_VCPUS * sizeof(int), gfp);
+
+[Severity: Medium]
+Does sizing b->seqs[] to KVM_MAX_VCPUS (1024) force an order-1 (8 KiB)
+GFP_ATOMIC allocation on every invalidation regardless of actual vCPU count?
+
+sizeof(*b) + KVM_MAX_VCPUS * sizeof(int) is 4168 bytes (kmalloc-8k), which
+fails readily under fragmentation and degrades into the global emerg_batch =
+or
+NULL fallback.  Sizing the array to the VM's actual vCPU count would keep
+typical VMs in small order-0 slab caches.
+
+[ ... ]
+
+> +	if (b =3D=3D kpvm->emerg_batch) {
+> +		unsigned long flags;
+> +
+> +		/* Drain overflow entries after global quiescence. */
+> +		raw_spin_lock_irqsave(&kpvm->rmap_lock, flags);
+> +		list_for_each_entry_safe(e, et, &kpvm->overflow_rmap, dead_node) {
+> +			list_del(&e->dead_node);
+> +			pvm_pfn_ref_put(kvm, e->pfn);
+> +			kfree(e);
+> +		}
+
+[ ... ]
+
+> +	raw_spin_lock_irq(&kpvm->rmap_lock);
+> +	list_splice_tail_init(&kpvm->overflow_rmap, &b->dead_rmap);
+> +	list_splice_tail_init(&kpvm->overflow_huge, &b->dead_huge);
+> +	raw_spin_unlock_irq(&kpvm->rmap_lock);
+
+[Severity: High]
+Can overflow entries be unpinned and freed before remote vCPUs complete the=
+ir
+TLB shootdown?
+
+Two paths break shootdown ordering.  First, pvm_reap_free_batch() drains
+kpvm->overflow_rmap and overflow_huge after pvm_reap_try() already checked
+quiescence and dropped reap_lock:
+
+CPU0 (pvm_reap_try)                 CPU1 (pvm_unmap_gfn_range)
+pvm_reap_batch_ready(emerg_batch)
+  -> true, move to ready list
+spin_unlock(&kpvm->reap_lock)
+                                    pvm_reap_batch_get() -> NULL
+                                    pvm_rmap_defer_zap()
+                                      list_add_tail(..., &overflow_rmap)
+pvm_reap_free_batch(emerg_batch)
+  pvm_pfn_ref_put() / put_page()  <-- before CPU1 requests shootdown
+                                    pvm_request_tlb_sync()
+
+Second, pvm_reap_queue() splices overflow_rmap/overflow_huge into b after
+b->seqs[] was already snapshotted in pvm_zap_all_vcpus(), and
+pvm_unmap_gfn_range() never passes b to pvm_reap_request_flush(), leaving
+b->seqs[] all -1 so pvm_reap_batch_ready() treats b as immediately ready.
+Unpinning early lets a guest with stale TLB entries read or write freed host
+pages.
+
+[ ... ]
+
+> +void pvm_reap_try(struct kvm *kvm)
+> +{
+> +	struct kvm_pvm_arch *kpvm =3D to_kvm_pvm(kvm);
+> +	struct pvm_reap_batch *b, *tmp;
+> +
+> +	LIST_HEAD(ready);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&kpvm->reap_lock, flags);
+> +	list_for_each_entry_safe(b, tmp, &kpvm->reap_batches, list) {
+> +		if (pvm_reap_batch_ready(kvm, b))
+> +			list_move_tail(&b->list, &ready);
 > +	}
-> +	mark_page_dirty(v->vcpu.kvm, v->pvcs_gpa >> PAGE_SHIFT);
+> +	spin_unlock_irqrestore(&kpvm->reap_lock, flags);
+
+[Severity: Medium]
+Does calling pvm_reap_try() on every vCPU's pvm_service_tlb_flush() create
+O(batches * vCPUs) IRQ-off lock contention on VM-wide kpvm->reap_lock?
+
+On a broadcast shootdown across N vCPUs, all N vCPUs contend on reap_lock to
+traverse kvm->vcpu_array for every pending batch, while pvm_reap_work_fn()
+also polls every 5 ms via delayed_work instead of reclaiming upon last-vCPU
+completion.
+
+[ ... ]
+
+> +void pvm_reap_init(struct kvm *kvm)
+> +{
+> +	struct kvm_pvm_arch *kpvm =3D to_kvm_pvm(kvm);
+> +
+> +	spin_lock_init(&kpvm->reap_lock);
+> +	INIT_LIST_HEAD(&kpvm->reap_batches);
+> +	INIT_LIST_HEAD(&kpvm->overflow_rmap);
+> +	INIT_LIST_HEAD(&kpvm->overflow_huge);
+> +	INIT_DELAYED_WORK(&kpvm->reap_work, pvm_reap_work_fn);
+> +	kpvm->emerg_batch =3D pvm_reap_alloc_struct(GFP_KERNEL);
+> +}
+
+[Severity: Medium]
+Can ignoring emerg_batch allocation failure here strand pinned host pages on
+overflow_rmap and overflow_huge?
+
+When pvm_reap_batch_get() returns NULL (either because emerg_batch is NULL =
+or
+already in use), dead entries spill onto overflow_rmap/overflow_huge and
+pvm_reap_queue(kvm, NULL) schedules reap_work without queuing a batch.
+pvm_reap_work_fn() only inspects kpvm->reap_batches and stops rescheduling
+once it is empty, leaving those pinned pages stranded until VM destruction.
+
+[ ... ]
+
+> +	/* Hold v->mmu_lock across the subtree walk to serialize with rmap walk=
+ers. */
+> +	raw_spin_lock_irqsave(&v->mmu_lock, irqflags);
+> +	for (i =3D 0; i < end_slot; i++) {
+> +		unsigned long pte =3D pt[i];
+> +
+> +		pt[i] =3D 0;
+> +		if ((pte & PVM_PTE_V) && !(pte & PVM_PTE_LEAF))
+> +			pvm_detach_subtree(v->vcpu.kvm, b, pvm_pa_to_hva((pte >> 10) << 12), =
+1);
+> +	}
+> +	raw_spin_unlock_irqrestore(&v->mmu_lock, irqflags);
+
+[Severity: Medium]
+Can holding IRQ-off v->mmu_lock across the entire recursive shadow subtree
+walk (and rmap_lock across all 512 L0 entries) cause soft lockups on large
+guests?
+
+Unlike pvm_shadow_clear_guest_range(), which drops v->mmu_lock between PGD
+slots, pvm_detach_guest_range() holds interrupts disabled across all 268/256
+PGD slots and every L1/L0 table, repeated for every vCPU in pvm_zap_all_vcp=
+us()
+under kvm->mmu_lock write lock.
+
+> +static void pvm_zap_all_vcpus(struct kvm *kvm)
+> +{
+> +	struct pvm_reap_batch *b =3D pvm_reap_batch_get(kvm);
+> +	struct kvm_vcpu *vcpu;
+> +	unsigned long idx;
+> +
+> +	kvm_for_each_vcpu(idx, vcpu, kvm) {
+> +		struct vcpu_pvm *v =3D to_pvm(vcpu);
+> +
+> +		if (b) {
+> +			if (v->sup_root_pa)
+> +				pvm_detach_guest_range(v, b, v->sup_root_pa,
+> +						       PVM_GUEST_SUP_SLOT_END);
+> +			if (v->user_root_pa)
+> +				pvm_detach_guest_range(v, b, v->user_root_pa, 256);
+> +		}
+> +		v->hctx.loaded_satp =3D 0;
+> +	}
+
+[Severity: High]
+If pvm_reap_batch_get() returns NULL, does skipping pvm_detach_guest_range()
+leave live shadow PTEs installed after mmu_notifier invalidation or memslot
+removal?
+
+pvm_unmap_gfn_range() still returns true to KVM's mmu_notifier handler even
+though no shadow PTEs were cleared, leaving stale writable mappings live
+(permanently in bare mode, where pvm_sync_kernel_shadow() does not clear
+sup_root_pa).
+
+[ ... ]
+
+> +				raw_spin_lock_irqsave(&v->mmu_lock, flags);
+> +				if ((*ptep & (PVM_PTE_V | PVM_PTE_LEAF)) =3D=3D
+> +				    (PVM_PTE_V | PVM_PTE_LEAF) &&
+> +				    (*ptep >> 10) =3D=3D hbatch[i].base_pfn) {
+> +					if (unmap)
+> +						pvm_huge_defer_zap(kvm, b, pt, idx);
+> +					else
+> +						*ptep &=3D ~PVM_PTE_W;
+
+[Severity: High]
+Does testing (*ptep & (PVM_PTE_V | PVM_PTE_LEAF)) =3D=3D (PVM_PTE_V | PVM_P=
+TE_LEAF)
+skip all non-RWX 2 MiB shadow leaves and risk an infinite loop?
+
+PVM_PTE_LEAF is (PVM_PTE_R | PVM_PTE_W | PVM_PTE_X), so this equality only
+holds when R, W, and X are all set simultaneously.  Normal RW data, RX code,
+RO pages, and all user leaves in sup_root_pa (where X is cleared) fail this
+check, leaving live mappings after mmu_notifier invalidation and skipping
+dirty-log write-protection.  When unmap is true and more than 8 non-RWX
+entries match base_gfn in huge_hash, none are unlinked and the outer loop
+spins forever under kvm->mmu_lock.  This should check
+(*ptep & PVM_PTE_V) && (*ptep & PVM_PTE_LEAF).
+
+[ ... ]
+
+> +void pvm_shadow_wp_range(struct kvm *kvm, struct kvm_memory_slot *slot,
+> +			 unsigned long gfn_offset, unsigned long mask)
+> +{
+> +	gfn_t base =3D slot->base_gfn + gfn_offset;
+> +	unsigned long bit;
+> +
+> +	if (!mask)
+> +		return;
+> +	for_each_set_bit(bit, &mask, BITS_PER_LONG)
+> +		pvm_rmap_walk_gfn(kvm, NULL, base + bit, false);
+> +	pvm_request_tlb_sync(kvm);
 > +}
 
 [Severity: High]
-Can calling set_page_dirty() unconditionally here (and in
-pvm_pvcs_copy_frame()) deadlock on file-backed guest memory or violate
-raw_spinlock nesting?
+Does calling pvm_request_tlb_sync() here cause a broadcast IPI storm under
+kvm->mmu_lock during dirty-log collection?
 
-pvm_pvcs_mark_dirty() runs before the deferral check from hardirq context
-(pvm_timer_fn() -> pvm_vcpu_set_timer_pending() -> pvm_pvcs_update_ip())
-and under raw_spinlock_t imsic->swfile_extirq_lock
-(imsic_swfile_extirq_update() -> kvm_riscv_vcpu_set_interrupt() ->
-pvm_vcpu_refresh_sip()).  For file-backed guest RAM (memfd, tmpfs,
-hugetlbfs), set_page_dirty() -> filemap_dirty_folio() ->
-__mark_inode_dirty() takes non-irqsave spin_lock(&inode->i_lock), which
-deadlocks if a timer hardirq interrupts the same CPU holding inode->i_lock
-and violates CONFIG_PROVE_RAW_LOCK_NESTING (and sleeps on PREEMPT_RT) when
-nested under raw_spinlock_t.  Calling set_page_dirty() on an unlocked GUP
-folio also races with concurrent file truncation freeing folio->mapping.
-
-> diff --git a/arch/riscv/kvm/pvm/pvm.c b/arch/riscv/kvm/pvm/pvm.c
-> index ec10128e263a7..c70b07be77e4a 100644
-> --- a/arch/riscv/kvm/pvm/pvm.c
-> +++ b/arch/riscv/kvm/pvm/pvm.c
-> @@ -40,6 +40,8 @@ void pvm_vcpu_refresh_sip(struct vcpu_pvm *v)
->  	raw_spin_lock_irqsave(&v->sip_lock, flags);
->  	__pvm_vcpu_refresh_sip(v);
->  	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
-> +	if (v->pvcs_enabled)
-> +		pvm_pvcs_update_ip(v, (v->v_sip & v->v_sie) !=3D 0);
->  }
-> =20
->  static void pvm_vcpu_set_timer_pending(struct vcpu_pvm *v, bool pending)
-> @@ -50,6 +52,7 @@ static void pvm_vcpu_set_timer_pending(struct vcpu_pvm =
-*v, bool pending)
->  	v->timer_pending =3D pending;
->  	__pvm_vcpu_refresh_sip(v);
->  	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
-> +	pvm_pvcs_update_ip(v, (READ_ONCE(v->v_sip) & READ_ONCE(v->v_sie)) !=3D =
-0);
->  }
-> =20
->  static void pvm_vcpu_set_sw_ssip(struct vcpu_pvm *v, unsigned long val)
-> @@ -60,6 +63,7 @@ static void pvm_vcpu_set_sw_ssip(struct vcpu_pvm *v, un=
-signed long val)
->  	v->sw_ssip =3D val & 0x2UL;
->  	__pvm_vcpu_refresh_sip(v);
->  	raw_spin_unlock_irqrestore(&v->sip_lock, flags);
-> +	pvm_pvcs_update_ip(v, (READ_ONCE(v->v_sip) & READ_ONCE(v->v_sie)) !=3D =
-0);
->  }
-
-[Severity: High]
-Can computing (v->v_sip & v->v_sie) !=3D 0 after releasing v->sip_lock race
-with a concurrent interrupt and clear PVM_EVENT_FLAGS_IP while an
-interrupt is pending?
-
-CPU0 (vCPU clearing SSIP)         CPU1 (hrtimer / SBI IPI / AIA)
-raw_spin_lock_irqsave(&sip_lock)
-  v->v_sip =3D 0;
-raw_spin_unlock_irqrestore(&sip_lock)
-pending =3D (v->v_sip & v->v_sie);
-  /* pending =3D=3D false */
-                                  raw_spin_lock_irqsave(&sip_lock)
-                                    v->v_sip |=3D BIT(5);
-                                  raw_spin_unlock_irqrestore(&sip_lock)
-                                  pvm_pvcs_update_ip(v, true)
-                                    /* sets PVM_EVENT_FLAGS_IP */
-pvm_pvcs_update_ip(v, false)
-  /* clears PVM_EVENT_FLAGS_IP */  <-- lost IRQ notification
-
-When the guest supervisor later re-enables interrupts via PVCS, it sees
-IP =3D=3D 0 and skips PVM_HC_IRQ_WIN, stalling interrupt delivery indefinit=
-ely.
-The same unlocked evaluation occurs in pvm_vcsr_write() (sie),
-pvm_maybe_inject_irq(), and HSM hart_start (which calls
-pvm_pvcs_update_ip(tv, false) after publishing KVM_MP_STATE_RUNNABLE and
-unlocking sip_lock), and v->pvcs_enabled is read/written unlocked across
-CPUs without synchronizing IP under sip_lock.  Updating IP inside the same
-sip_lock critical section closes this race.
-
-[Severity: Medium]
-Does calling pvm_pvcs_update_ip() right after dropping v->sip_lock double
-sip_lock acquisitions and force unnecessary atomic RMWs on the shared PVCS
-cacheline?
-
-pvm_vcpu_set_timer_pending() and pvm_vcpu_set_sw_ssip() call
-pvm_pvcs_update_ip() unconditionally even on non-PVCS guests, and a single
-IRQ injection in pvm_vcpu_run() stacks up to six sip_lock acquisitions
-across pvm_vcpu_refresh_sip(), pvm_pvcs_update_ip(), and
-pvm_maybe_inject_irq().  Inside pvm_pvcs_update_ip() and pvm_pvcs_set_if(),
-set_bit()/clear_bit() run even when the bit is unchanged, causing MESI
-cacheline bouncing on the guest's hot event_flags cacheline.
+Generic KVM calls kvm_arch_mmu_enable_log_dirty_pt_masked() once per 64-GFN
+word inside a single KVM_MMU_LOCK() critical section and already performs o=
+ne
+coalesced kvm_flush_remote_tlbs_memslot() after unlocking.  Calling
+pvm_request_tlb_sync() per word issues synchronous broadcast kicks and
+busy-waits thousands of times per memslot while holding kvm->mmu_lock.  In
+addition, calling pvm_rmap_walk_gfn() per set bit increments rmap_wp_gen on
+every GFN, re-walking and locking the same 2 MiB huge_hash entry up to 512
+times per 2 MiB leaf.
 
 [ ... ]
 
-> @@ -215,6 +224,14 @@ static int pvm_maybe_inject_irq(struct vcpu_pvm *v)
->  		return 0;
-> =20
->  	pvm_vcpu_refresh_sip(v);
-> +	if (v->pvcs_enabled) {
-> +		int rc =3D pvm_pvcs_deliver_event(v, (1UL << 63) | (unsigned long)bit,=
- 0);
+> +bool pvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+> +{
+> +	struct pvm_reap_batch *b;
+> +	gfn_t gfn;
 > +
-> +		if (rc =3D=3D -EAGAIN)
-> +			return -EAGAIN;
-> +		if (!rc)
-> +			return 1;
+> +	if (range->end - range->start > 4096) {
+> +		pvm_zap_all_vcpus(kvm);
+> +		return true;
 > +	}
->  	pvm_deliver_trap(v, (1UL << 63) | (unsigned long)bit, 0);
->  	return 1;
->  }
+> +	b =3D pvm_reap_batch_get(kvm);
+> +	for (gfn =3D range->start; gfn < range->end; gfn++)
+> +		pvm_rmap_walk_gfn(kvm, b, gfn, true);
+> +	pvm_request_tlb_sync(kvm);
+> +	pvm_reap_queue(kvm, b);
+> +	return true;
+> +}
 
 [Severity: High]
-Can pvm_vcpu_run() clobber the IRQ trap frame injected by
-pvm_maybe_inject_irq() if a flush request arrives before guest entry?
+Does deferring put_page() to a 5 ms delayed workqueue in pvm_unmap_gfn_rang=
+e()
+break the Linux mmu_notifier invalidation contract?
 
-arch/riscv/kvm/pvm/pvm.c:pvm_vcpu_run() {
-    ...
-		pvm_vcpu_refresh_sip(v);
-		if (pvm_maybe_inject_irq(v) =3D=3D -EAGAIN) {
-			local_irq_enable();
-			preempt_enable();
-			continue;
-		}
-    ...
-		if (READ_ONCE(v->tlb_flush_req) || READ_ONCE(v->mmu_sync_req) ||
-		    READ_ONCE(v->fence_i_req) ||
-		    v->kernel_dirty ||
-		    (v->mode =3D=3D PVM_MODE_USER && v->user_dirty)) {
-			...
-			continue;
-		}
-    ...
-}
-
-pvm_maybe_inject_irq() -> pvm_pvcs_deliver_event() mutates v->tf (sepc,
-sp, tp), switches v->mode to PVM_MODE_SUPERVISOR, writes PVCS, and pushes
-pt_regs onto the guest kernel stack without syncing v->tf back to v->regs.
-If the flush re-check then triggers continue, the next loop iteration runs
-pvm_regs_to_tf(v) and overwrites v->tf with the stale pre-IRQ v->regs,
-entering supervisor mode at the interrupted user PC with user sp and tp.
-
-[ ... ]
-
-> @@ -675,6 +699,7 @@ static void pvm_handle_sbi(struct vcpu_pvm *v)
->  				unsigned long sl_flags;
-> =20
->  				raw_spin_lock_irqsave(&tv->sip_lock, sl_flags);
-> +				tv->pvcs_enabled =3D false;
->  				tv->guest_idle =3D false;
->  				tv->mmio_pending =3D false;
->  				tv->need_gup =3D false;
-> @@ -699,6 +724,7 @@ static void pvm_handle_sbi(struct vcpu_pvm *v)
->  				smp_store_release(&tv->mp_state, KVM_MP_STATE_RUNNABLE);
->  				tv->hsm_starting =3D false;
->  				raw_spin_unlock_irqrestore(&tv->sip_lock, sl_flags);
-> +					pvm_pvcs_update_ip(tv, false);
->  			}
->  			kvm_vcpu_kick(target);
->  		} else if (fid =3D=3D 1) { /* hart_stop */
-
-[Severity: High]
-Does SBI HSM hart_start leave tv->pvcs_page pinned and the other PVCS
-fields stale across a hart restart?
-
-hart_start clears tv->pvcs_enabled, but leaves tv->pvcs_page, tv->pvcs_va,
-tv->pvcs_gpa, tv->pvcs_registered, tv->event_entry, tv->syscall_entry, and
-tv->pvcs_dirty intact.  Callers that check pvm_pvcs_ptr(v) without gating
-on pvcs_enabled (such as pvm_vcpu_set_timer_pending(),
-pvm_vcpu_set_sw_ssip(), and pvm_pvcs_update_ip(tv, false) right here) keep
-writing event_flags into the old guest physical page even after the
-restarted hart repurposes it, and stale pvcs_va/pvcs_gpa cause
-PVM_HC_LOAD_PGTBL on the restarted hart to reject valid page tables with
--EINVAL.
-
-[ ... ]
-
-> @@ -1222,24 +1262,51 @@ unsigned long pvm_vcpu_trap_handler(struct vcpu_p=
-vm *v, struct pvm_trap_frame *t
->  			unsigned long pa =3D pvm_guest_walk(v, tf->sepc, NULL, NULL);
->  			unsigned long hva;
-> =20
-> +			if (v->need_gup)
-> +				goto out_host;
->  			if (pa !=3D PVM_INVALID_GPA && !pvm_gpa_to_hva(v, pa, &hva, false) &&
->  			    !((tf->sepc & (PAGE_SIZE - 1)) =3D=3D PAGE_SIZE - 2))
->  				insn =3D *(u32 *)hva;
->  		}
->  		if (!pvm_emulate_priv_insn(v, insn)) {
+pvm_pfn_ref_get() takes an extra get_page() reference on every mapped host
+page, and pvm_unmap_gfn_range() returns while those references are still he=
+ld
+on the deferred reap batch.  Host MM callers such as page migration
+(folio_migrate_mapping()), compaction, THP split, KSM, reclaim, and memory
+hot-unplug check folio_ref_count() immediately after
+mmu_notifier_invalidate_range_start() and fail with -EAGAIN.
 
 [Severity: Medium]
-Should v->need_gup also be checked after pvm_gpa_to_hva() fails?
+Does unconditionally returning true from pvm_unmap_gfn_range() trigger a
+duplicate synchronous TLB shootdown?
 
-pvm_gpa_to_hva() -> pvm_gfn_to_pfn_atomic() sets v->need_gup =3D true and
-v->exit_to_host =3D true and returns -EAGAIN on a fast-GUP miss or shared
-zero PFN.  Without checking v->need_gup afterward, insn remains 0 (or 1),
-pvm_emulate_priv_insn() returns false, and the handler injects a spurious
-illegal-instruction trap into the guest instead of faulting in the code
-page and retrying.
+kvm_mmu_notifier_invalidate_range_start() sets flush_on_ret =3D true, so
+kvm_handle_hva_range() calls kvm_flush_remote_tlbs(kvm) under kvm->mmu_lock
+whenever this returns true, broadcasting a second synchronous IPI right aft=
+er
+pvm_zap_all_vcpus() or pvm_request_tlb_sync() already flushed.  For ranges
+<=3D 4096 GFNs, this also allocates a reap batch, acquires rmap_lock up to =
+8192
+times, and flushes even when zero shadow PTEs matched.
 
-[ ... ]
-
-> @@ -1371,6 +1440,8 @@ int pvm_vcpu_run(struct kvm_vcpu *vcpu)
->  			break;
->  		}
->  		pvm_service_tlb_flush(v);
-> +		if (xchg(&v->pvcs_dirty, 0))
-> +			pvm_pvcs_mark_dirty(v);
->  		if (READ_ONCE(v->mp_state) !=3D KVM_MP_STATE_RUNNABLE) {
+> +bool pvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+> +{
+> +	struct kvm_pvm_arch *kpvm =3D to_kvm_pvm(kvm);
+> +	bool was_young =3D atomic_xchg(&kpvm->shadow_young, 0) !=3D 0;
+> +
+> +	if (was_young)
+> +		pvm_unmap_gfn_range(kvm, range);
+> +	return was_young;
+> +}
 
 [Severity: Medium]
-Can deferred v->pvcs_dirty updates be lost on userspace exit or when the
-guest relocates PVCS?
+Does using a single VM-wide shadow_young flag and unmapping pages in
+pvm_age_gfn() break host reclaim aging and cause unnecessary fault storms?
 
-All trap-context PVCS writes run with IRQs disabled and defer
-mark_page_dirty() into v->pvcs_dirty.  Because v->pvcs_dirty is only
-flushed at the top of the pvm_vcpu_run() loop, breaking out to userspace
-on -EINTR, KVM_EXIT_MMIO, KVM_EXIT_SYSTEM_EVENT, or
-KVM_EXIT_INTERNAL_ERROR skips the flush, so a VMM stopping vCPUs before
-KVM_GET_DIRTY_LOG misses the final host writes to the PVCS page.
-Similarly, relocating PVCS in PVM_HC_SET_PVCS overwrites v->pvcs_gpa while
-v->pvcs_dirty may still be pending for the old GPA, permanently dropping
-the old page's dirty bit.
+In this commit shadow_young is never set, so pvm_age_gfn() always returns
+false; even when set, a single global flag is consumed by the first arbitra=
+ry
+GFN queried, reporting all other genuinely hot pages as cold.  Calling
+pvm_unmap_gfn_range() also turns lightweight page-aging scans into shadow P=
+TE
+teardowns, 8 KiB atomic allocations, broadcast TLB shootdowns, and guest
+re-fault storms.
+
+[Severity: Medium]
+Is pvm_age_gfn() missing kvm->mmu_lock when calling pvm_unmap_gfn_range()?
+
+arch/riscv/kvm/Kconfig selects KVM_MMU_LOCKLESS_AGING, so kvm_age_hva_range=
+()
+invokes kvm_age_gfn() without acquiring kvm->mmu_lock.  Calling
+pvm_unmap_gfn_range() locklessly races with kvm->mmu_lock holders on
+kvm->stat.pvm_shadow_huge_split and vCPU dirty/loaded_satp flags.
 
 > diff --git a/arch/riscv/kvm/pvm/pvm.h b/arch/riscv/kvm/pvm/pvm.h
-> index 634e98d590604..a64648e3da44f 100644
-> --- a/arch/riscv/kvm/pvm/pvm.h
+> new file mode 100644
+> index 0000000000000..6356ea1d89ade
+> --- /dev/null
 > +++ b/arch/riscv/kvm/pvm/pvm.h
-> @@ -156,6 +156,15 @@ struct vcpu_pvm {
->  	int pm_level;
->  	DECLARE_BITMAP(isa_ext, KVM_RISCV_ISA_EXT_MAX);
-> =20
-> +	/* PVCS fast event path */
-> +	unsigned long pvcs_va;
-> +	unsigned long pvcs_gpa;
-> +	struct page *pvcs_page;
-> +	unsigned long event_entry;
-> +	unsigned long syscall_entry;
-> +	bool pvcs_enabled;
-> +	bool pvcs_registered;
-> +	int pvcs_dirty;
->  	unsigned long fault_va;
 
-[Severity: High]
-Should PVCS be gated behind a discoverable KVM capability and have its
-vCPU registration state exposed via ONE_REG for live migration?
+[ ... ]
 
-pvm_vcpu_trap_handler() unconditionally exposes all PVCS hypercalls
-without any KVM_CHECK_EXTENSION / KVM_ENABLE_CAP opt-in, and none of the
-new PVCS fields in struct vcpu_pvm (pvcs_va, pvcs_gpa, event_entry,
-syscall_entry, pvcs_enabled) are exported in KVM_GET_REG_LIST or
-pvm_vcpu_{get,set}_reg().  After live migration or save/restore, the
-destination vCPU resumes with pvcs_page =3D=3D NULL and pvcs_enabled =3D=3D=
- false,
-causing PVM_HC_ERETU and PVM_HC_SRET to fail with -EINVAL and crashing the
-migrated guest.
+> +/* Whitelist of ISA extensions actually virtualized by PVM */
+> +static const unsigned short pvm_isa_ext_whitelist[] =3D {
+
+[Severity: Low]
+Does defining static const pvm_isa_ext_whitelist[] in pvm.h trigger
+-Wunused-const-variable warnings under W=3D1 builds for host_mmu.c and
+duplicate the array per translation unit?
+
+A few related cleanups: mmu_lock and shadow_pages in struct kvm_pvm_arch are
+unused, pvm_alloc_l1()/pvm_alloc_l0() and pvm_l1_gfns()/pvm_l0_gfns() in
+host_mmu.c are exact duplicates, and pvm_zap_l1_slot() increments
+pvm_shadow_huge_split even during full shadow teardown and vCPU destruction
+via pvm_free_subtree() (with both PVM counters also exposed in kvm_vm_stat
+when CONFIG_KVM_PVM is disabled).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221073645.3768=
-556-1-ruoqing.he@lingcage.com?part=3D7
+556-1-ruoqing.he@lingcage.com?part=3D4
