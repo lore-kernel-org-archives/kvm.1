@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874208;
-	b=VZC1YOc1pdasYkrx54iu58A9jqdW2yxF1SMtRYoV19khVzS9DnWyfbXLPCFl0j+kzqWQ
-	 JOd4ElLuxJLrtlauuzthXWxKq/pX65knILnEv569/494MbF5EzBzK0O5ZfAizlrk1JuSF
-	 MiwykbPELLG5m6tMYMQ4Mb85jM70syCgsmK6gIDa1v72SYgfEepeRLs2iNXJU1yWEqbDq
-	 rzJPeKB8vJeuTok2gqOeVJBhwWz+6mvw9mMk2XEHRELGQ3EzJOxQiOsDvXk9C7iQcwA8B
-	 47OUsgV++JTpECRh5KxaV5mAPTXMwzRk9h3BVyCKDQ0+VUYv9En7qm04tlvtItN3WSQ==
+	t=1797874946;
+	b=qpbKnwQ78tdWx1MvhcXY6PbC8cP2aD2u7KWj/DmAtptc8H6IVPYMZQ567qb2gGQicMlO
+	 8qSJsuzPwPR2B1m4Ts7tyx3jyFavPHHYpr9EFO0qzErCjrDwF/7GYjmN8DgD2Sv6wM/qF
+	 bSCPoz4Ql9se5tVWICkSnSNosqg0zLU2ooNahvgDXnfPJqh/qYqQqZG449o5NvUJiKEyZ
+	 c6Q76H76zV54d1O8eFzQviPX8Ow1ECwCGvygrGoxTqJM94qKOT6c0O2832rX0uH/NGLDG
+	 e4EpmjU50A2YFsNtXmVlLCbzZq6N6hj8LvIsJvJdsFTYgc2MLfzYgZWDEo0odFSIHnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HN+ExPcBiT1xLwoqSKgc4mPDoTZzUJPzl8ArUqqOBus=;
-	b=t9qmqhDV/gTfdQ5malTYujNFXWZl4nLfnVDcNhYwScZj4DQjM22fM+65MojX7yXmdwE7
-	 bs/TNriCU59XeY4zG1faA8+IoahxSYNHfEWjrMX71BRLx2rPSypI+66zxGdRAn+lRU+al
-	 aoRXk7HyOEeZxuo0C29liZYb7LyAgq8Ip6zHl6WGN/JNbFm/rR7aqgEQKwqVqw4vy/rDi
-	 VLpplHoIdd2IkSxOetN0f6iPXo7KYvsvn66jqNx5lRNjq5urvp4Zvs9Vh0U1VPjIVoAak
-	 ZeuwCgkEsxmm5Dok5HQgGyyBjvLRxEx4+v3Yo8w+ynz/9cEaI1QXGgPEQhOxKJ4Nqfw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
+	b=mG9fUBg8c6vw6KPwvO6znWIa0ptD9i0t8KG+lpOIJWHzKBzbRZcXXHGRL3Csx6xM6XYU
+	 +L9AUtMQVC9HI7rvo/tDHp8yCs4fhUEt7Lth94vxViD0h3eSh0+Wr09SuAt5OK4KyBwy2
+	 mrDfEL4BFVIgdMdU0m+on4GfjIDp3fVm0riYfNPE9WB5f/AOVR/0I7pc+LhC+915ys7QY
+	 /E643tuv6/1VVn+Rcj7+iQSGD0kyESO50XInPSRFhiEnMsf/J4WwqfznhbOt5BVLryd2r
+	 91tzcnh580eb/GXeBqdHZHxqTTVjmiVmip0Pc4R2+ic2n0ygXz9x9ylaMAG8qu+eQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6UIP48x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F756096467;
-	Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D863F6085E15;
+	Mon, 21 Dec 2026 17:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6UIP48x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11391F000E4;
-	Mon, 21 Dec 2026 17:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4E91F000D9;
+	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874208;
-	bh=HN+ExPcBiT1xLwoqSKgc4mPDoTZzUJPzl8ArUqqOBus=;
+	s=k20260515; t=1797874946;
+	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n6UIP48xXubb+3DGG2ijC7KpTS+0N30JP2mjysJKyGQKC0ff4AkKsx66Q4uIwP3Zj
-	 8o7/N3blWpn2YqR652Gk4Dk0Ljyh2UtXW/6KqLXvt8pAqHY54bSscMkLK5MfnA7uGt
-	 CJGnaXOJYDQo4np5DmpvcikJbsHB3ffbWlsvtBHkFKEWxRO+QLeiLSQRyItczRAvoQ
-	 jZCnNgtMlrzKq5XbKrhcX21OKdHDCpBIJvtndixXrRmousNYj4f7vMoGMUahdqLAy6
-	 PSJKCWePumWw9n3FLjHnKLCE3j98HmvG4yWk8EXoVfGBYA1f0uYAI4JnIIFQy2Pc97
-	 FyJJ6WfGlTZBg==
+	b=K7PIvg1NSwP0jQd6sjBxe2Dy5pKEHKFZEjOa/VySw+BEHmr6QbLnN23BqdJe1Ldor
+	 ZXsrvLAd/wMhOHIVatLN3bTHbzeh9m9AKpv1lwBxfjPtWTzMqVhsWL6o7SfX5GIGn3
+	 +Q16zw+Z5uOWlrPJSJMCZPiOFMvn45R5+igHoWP/rnBY338u53skOi49CtX5vW4Epa
+	 /C12GOnRtGA8L43X74yS4d4cMfpbhnvR4Ptd/Qymjt/kF1M13V6W6N15BGe9rzamNG
+	 fMAAcvaEnvebgVyzkT00DOd3p3KO6GapvAMMrXVDe7iUheMSNckp/QxnoKa6timP6T
+	 oJgVGsMrDMznQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shivansh Dhiman <shivansh.dhiman@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Sasha Levin <sashal@kernel.org>,
-	pbonzini@redhat.com,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Alex Williamson <alex@shazbot.org>,
 	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] KVM: SVM: Clear VMCB save area instead of entire VMCB on shutdown intercept
-Date: Mon, 21 Dec 2026 11:57:33 -0500
-Message-ID: <20261221171316.1184659-538-sashal@kernel.org>
+	intel-xe@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	alex.williamson@redhat.com
+Subject: [PATCH AUTOSEL 7.3] vfio/xe: Add CRI and NVL device IDs
+Date: Mon, 21 Dec 2026 12:04:28 -0500
+Message-ID: <20261221171316.1184659-953-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,372 +70,210 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shivansh Dhiman <shivansh.dhiman@amd.com>
+From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-[ Upstream commit bdd05706f146a6aa3d6e0847fc3b4c61bf40901e ]
+[ Upstream commit 60519dd563d91369bfae59f37895459a542eff66 ]
 
-The AMD APM previously stated that after an intercepted shutdown, the
-entire VMCB state is undefined. In practice, only the save area is
-undefined and most of the control area remains valid. Revision 3.45 of
-the APM now makes this explicit:
+Crescent Island (CRI), Nova Lake-S (NVL-S) and Nova Lake-P (NVL-P)
+support SR-IOV in the Xe driver. Add their PCI IDs to the xe-vfio-pci
+device table, so that the generated vfio_pci module aliases allow
+userspace to select this variant driver for their VFs.
 
-  "After an intercepted shutdown, the VMCB control area is valid (with
-   the exception of offsets 60h, 61h, and 68h) and the VMCB state save
-   area is undefined."
+Also reordered the table entries.
 
-KVM zeroes the entire VMCB before INITing the vCPU based on the old
-wording, discarding control area state that hardware preserves.
-
-Clear only the save area and the three undefined control area fields
-(int_ctl[15:0] and int_state) in line with the updated APM.
-
-Also explicitly clear EVENTINJ. Hardware clears it on #VMEXIT, but only
-if VMRUN fully entered the guest. Clearing it here should be
-unnecessary, since a shutdown can only happen if the guest actually ran.
-Do so anyway, as there is no reason to carry a stale event across the
-vCPU reset, and the cost is negligible.
-
-Signed-off-by: Shivansh Dhiman <shivansh.dhiman@amd.com>
-Link: https://patch.msgid.link/20261008062643.1183018-1-shivansh.dhiman@amd.com
-Signed-off-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Cc: Michał Winiarski <michal.winiarski@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Yishai Hadas <yishaih@nvidia.com>
+Cc: Shameer Kolothum <skolothumtho@nvidia.com>
+Cc: Kevin Tian <kevin.tian@intel.com>
+Cc: Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Reviewed-by: Michał Winiarski <michal.winiarski@intel.com>
+Link: https://lore.kernel.org/r/20261014131849.157593-2-satyanarayana.k.v.p@intel.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bdd05706f146` to the checked-out Linux v7.3.6 tree.** Its
-SVM shutdown handler erases the guest’s timestamp-counter offset along
-with the rest of the VMCB. On the ordinary non-nested INIT path, KVM
-retains the offset in software but does not write it back to the VMCB.
-If the same vCPU runs again before another offset write, hardware guest
-TSC reads use zero for the offset while KVM still reports the configured
-value. The patch fixes that discrepancy, applies cleanly, and builds on
-this tree. [Shutdown handler](/home/sasha/linux-
-cve/arch/x86/kvm/svm/svm.c:2159) · [SVM offset
-writer](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:1009) · [KVM offset
-readback](/home/sasha/linux-cve/arch/x86/kvm/x86.c:3292) · [AMD VMCB
-layout, Table B-1](https://kib.kiev.ua/x86docs/AMD/AMD64/24593_APM_v2-
-r3.45.pdf#page=829)
+**Recommendation: YES for 7.3.6.** This is a device-ID-only patch to a
+driver that already exists here, and the xe PF driver in this tree
+already marks all three platforms SR-IOV capable. Nothing else is needed
+for it to apply and build.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
+- **1.1** Record: [vfio/xe] [add] adds the Crescent Island (CRI), Nova
+  Lake-S (NVL-S) and Nova Lake-P (NVL-P) PCI IDs to the xe-vfio-pci
+  variant driver table.
+- **1.2** Record: tags are SoB from Satyanarayana K V P (Intel) and from
+  Alex Williamson, the VFIO maintainer. Reviewed-by is Michał Winiarski,
+  who wrote xe-vfio-pci. The Link: points at the lore submission. There
+  are Cc's to the NVIDIA and Intel VFIO people, kvm and intel-xe. No
+  Reported-by, Tested-by, Fixes or stable tag.
+- **1.3** Record: these platforms already support SR-IOV in xe, but
+  their VFs don't get the vfio_pci aliases. So userspace that picks a
+  variant driver by modalias (libvirt managed hostdev, for example)
+  can't select xe-vfio-pci for them. The fallback is plain vfio-pci,
+  which has no VF live migration and no PF notification on VF reset. The
+  table was also reordered.
+- **1.4** Record: not a hidden bug fix. It is the standard "new device
+  IDs for an existing driver" case.
 
-- **1.1 Record:** Subsystem `KVM: SVM`. Action `Clear`. The stated
-  intent is to narrow the VMCB clearing performed after an intercepted
-  shutdown.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shivansh
-  Dhiman <shivansh.dhiman@amd.com>`, `Link:` to the v2 submission, and
-  `Signed-off-by: Sean Christopherson <seanjc@google.com>`. The commit
-  has no reporter, tester, review, acknowledgment, `Fixes`, or stable-
-  copy trailer. [Linked submission](https://patch.msgid.link/20261008062
-  643.1183018-1-shivansh.dhiman@amd.com)
-- **1.3 Record:** The author attributes the full-page clear to older AMD
-  manual wording. Revision 3.45 specifies that the save area is
-  undefined and that only offsets `0x60`, `0x61`, and `0x68` are
-  exceptions to control-area validity. The message identifies loss of
-  valid state. It gives no affected kernel version, field-specific user
-  report, or crash trace. [AMD APM §15.14.3](https://kib.kiev.ua/x86docs
-  /AMD/AMD64/24593_APM_v2-r3.45.pdf#page=609)
-- **1.4 Record:** This is a correctness fix despite the neutral subject
-  verb. A nonzero TSC offset at `0x50` is a concrete example of valid
-  state lost in this checkout.
+## Phase 2: Diff
+- **2.1** Record: one file, `drivers/vfio/pci/xe/main.c`, +4/-1. Only
+  the `xe_vfio_pci_table[]` initializer changes. Surgical.
+- **2.2** Record: before, the table held PTL, WCL and BMG. After, it
+  holds BMG, CRI, NVLS, NVLP, PTL and WCL. BMG only moved. The only
+  effect is new module aliases and new driver_override matches.
+- **2.3** Record: category (h), hardware enablement through a device ID
+  table.
+- **2.4** Record: obviously correct, since all it does is expand macros
+  that already exist. The new IDs can't affect any other device, so
+  regression risk is close to zero.
 
-## Phase 2 — Diff
+## Phase 3: Git history
+- **3.1** Record: the table came from 1f5556ec8b9ef ("vfio/xe: Add
+  device specific vfio_pci driver variant…", merged through drm-
+  next-2025-12-05). Its pre-image (PTL/WCL/BMG) is byte-identical in
+  this tree. `has_sriov` was enabled for CRI in 5e0de2dfbc1bd (drm-
+  next-2025-12-03) and for NVL-S/NVL-P in 86ebfbf1fb152 ("drm/xe/sriov:
+  Mark NVL as SR-IOV capable", next-20260519). Both are present in
+  7.3.6.
+- **3.2** Record: no Fixes: tag. Not applicable.
+- **3.3** Record: standalone, single patch (`[PATCH]`, not part of a
+  series). The only post-v7.3 change in this tree under
+  `drivers/vfio/pci/xe/` is 210156f67547a, which is unrelated.
+- **3.4** Record: the author is an Intel xe SR-IOV contributor. The
+  reviewer is the driver's author, and the maintainer applied it.
+- **3.5** Record: there are no dependencies. `INTEL_CRI_IDS`,
+  `INTEL_NVLS_IDS` and `INTEL_NVLP_IDS` exist in
+  `include/drm/intel/pciids.h:891-918`. `git apply --check` succeeds
+  with offset -1.
 
-- **2.1 Record:** One file, `arch/x86/kvm/svm/svm.c`, with 20 additions
-  and 7 removals. The single hunk changes `shutdown_interception()`.
-- **2.2 Record:** Previously, non-SEV-ES shutdown handling called
-  `clear_page(svm->vmcb)` before synthesizing INIT. The replacement
-  zeroes `vmcb->save`, masks off `int_ctl[15:0]`, and zeroes
-  `int_state`, `event_inj`, and `event_inj_err`. The hunk also corrects
-  the architectural comment. The handler still performs SMM exit when
-  applicable, calls `kvm_vcpu_reset(vcpu, true)`, and returns
-  `KVM_EXIT_SHUTDOWN` to userspace.
-- **2.3 Record:** The bug is an overbroad reset. The VMCB contains guest
-  state that needs reinitialization alongside control fields that KVM
-  programs for hardware. Clearing the page destroys both. Explicitly
-  clearing the injection fields also preserves the old handler’s
-  behavior for pending injection.
-- **2.4 Record:** The writes match the local structure layout and the
-  AMD shutdown specification. The important qualification is that INIT
-  still deliberately reprograms some controls, including `int_ctl`. The
-  benefit is preserving valid fields that INIT does **not** reconstruct,
-  such as `tsc_offset`. No locking, allocation, or ABI changes are
-  involved. [Local VMCB layout](/home/sasha/linux-
-  cve/arch/x86/include/asm/svm.h:136) · [Local
-  initializer](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:1117)
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` by subject found no local commit, because the
+  patch isn't in local master. I fetched the thread by message-id with
+  `lei`. Alex replied "LGTM. Michał?", then Michał gave his Reviewed-by,
+  then Alex wrote "Applied to vfio next branch for v7.4." There was one
+  revision and no objections.
+- **4.2** Record: the VFIO maintainer and the xe-vfio-pci author both
+  reviewed it. kvm and intel-xe were Cc'd. Intel CI (BAT, FULL, KUnit)
+  reported success.
+- **4.3** Record: no bug report. This is enablement.
+- **4.4** Record: standalone patch.
+- **4.5** Record: there was no stable discussion in the thread.
 
-## Phase 3 — Git history
+## Phase 5: Code semantics
+- **5.1** Record: no functions change. Only data changes.
+- **5.2–5.4** Record: the table only matters to PCI matching and
+  modalias generation. The VF probe path is `xe_vfio_pci_init_dev()` →
+  `xe_vfio_pci_vf_init()`, which needs `xe_sriov_vfio_get_pf()`. VFs can
+  only exist when the PF is bound to xe, so this can't put a device into
+  a broken state. Migration is offered only when
+  `xe_sriov_pf_migration_supported()` says so, and that check is generic
+  (memirq), not tied to a platform list.
+- **5.5** Record: in this tree the xe PF table (`xe_pci.c:532-537`)
+  already lists all six platform families. This patch brings the vfio
+  table in line with it.
 
-- **3.1 Record:** Blame attributes the current `clear_page()` line to
-  `bc3d7c5570a0`, which moved it inside the SEV-ES guard. The original
-  whole-page wipe was `memset(..., 0, PAGE_SIZE)` in `46fe4ddd9dbb`.
-  That commit is an ancestor of v2.6.20 and local `HEAD`, and is absent
-  from v2.6.19. This dates the clearing behavior.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
-  `265e43530cb2` independently established when KVM switched from
-  reinitializing the VMCB alone to synthesizing a full INIT. That change
-  retained the whole-page wipe.
-- **3.3 Record:** Related local history includes `a2620f8932fa` for
-  leaving SMM on shutdown and `e27fc915c8f5` for control fields on
-  failed VMRUN. Neither restores the TSC offset erased by this handler.
-  The candidate was submitted as one patch.
-- **3.4 Record:** Dhiman also authored x86 KVM changes for DEBUGCTL,
-  DR6, and nested LBR virtualization. The checkout lists Christopherson
-  and Paolo Bonzini as KVM/x86 maintainers. Christopherson signed the
-  candidate and provided substantive review.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:14387)
-- **3.5 Record:** No prerequisite is needed. The referenced fields,
-  `GENMASK`, reset helper, and SEV-ES guard are available locally.
-  Applying and compiling the isolated patch verified this directly.
+## Phase 6: This tree
+- **6.1** Record: the tree is v7.3.6. The variant driver, the ID macros
+  and SR-IOV support for all three platforms are all present.
+- **6.2** Record: the patch applies cleanly (offset -1).
+- **6.3** Record: no earlier version of this change is present.
 
-## Phase 4 — Mailing-list evidence
+## Phase 7: Subsystem
+- **7.1** Record: VFIO PCI variant driver for Intel GPUs. Peripheral: it
+  only matters for Intel GPU SR-IOV virtualization.
+- **7.2** Record: active driver, with several fixes since it was added.
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 dated
-  August 24 and v2 dated October 8, 2026. An automated v1 review
-  questioned stale event injection. Christopherson explained the
-  distinction between a VM exit after guest entry and an early VMRUN
-  failure, and requested explicit clearing of both injection fields. V2
-  implemented that request. The retrieved threads contain no NAK or
-  stable nomination. [v1
-  review](https://lore.kernel.org/kvm/asSA2uApsOMMCvgI@google.com/) ·
-  [v2 submission](https://patch.msgid.link/20261008062643.1183018-1-
-  shivansh.dhiman@amd.com)
-- **4.2 Record:** `b4 dig -w` confirmed that both KVM/x86 maintainers,
-  the KVM and x86 lists, and AMD developers were recipients.
-  Christopherson’s reply establishes his review. Recipient status alone
-  establishes no review or testing by the others.
-- **4.3 Record:** The commit’s link leads to the patch. Neither revision
-  supplies a user incident, reproducer, sanitizer finding, or affected-
-  user count. The automated v1 comment concerns a proposed revision and
-  supplies no observed crash.
-- **4.4 Record:** The maintainer’s pull request identifies preservation
-  of the Page Modification Logging (PML) index as the principal upstream
-  motivation. This checkout lacks the AMD PML fields and the introducing
-  commit. The local case rests on the independently verified TSC offset.
-  [Maintainer’s pull request](https://kernelthread.org/t/20261119201813.
-  15320-1-seanjc@google.com)
-- **4.5 Record:** The successful exact-subject archive search returned
-  KVM and automated-review messages. Direct stable-list queries returned
-  HTTP 403 or a server error. A separate stable nomination or objection
-  therefore remains unverified.
+## Phase 8: Impact and risk
+- **8.1** Record: affects users of CRI, NVL-S or NVL-P who assign SR-IOV
+  VFs to VMs.
+- **8.2** Record: without the patch, these VFs fall back to generic
+  vfio-pci and lose migration support. CRI and NVL-P still need
+  `force_probe` for the PF in this tree, so in practice the main
+  beneficiary is NVL-S.
+- **8.3** Record: missing functionality, not a crash. Severity is
+  moderate for the affected users.
+- **8.4** Record: benefit is hardware enablement. Risk is very low (4
+  table lines, no logic change).
 
-## Phase 5 — Code semantics
-
-- **5.1 Record:** `shutdown_interception()` is the only modified
-  function.
-- **5.2 Record:** Its local caller is the SVM exit-handler dispatcher,
-  through the `SVM_EXIT_SHUTDOWN` table entry. `init_vmcb()` enables
-  that intercept. [Dispatch table](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/svm.c:3389) · [Dispatcher](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/svm.c:3630)
-- **5.3 Record:** The relevant reset chain is `kvm_vcpu_reset()` →
-  `svm_vcpu_reset()` → `init_vmcb()`. The initializer rebuilds selected
-  controls and marks the VMCB dirty for hardware reload. It omits
-  `tsc_offset`. The generic `kvmclock_reset()` resets paravirtual clock
-  state and also omits the TSC offset. [Generic
-  reset](/home/sasha/linux-cve/arch/x86/kvm/x86.c:9556) · [Clock
-  reset](/home/sasha/linux-cve/arch/x86/kvm/x86.c:1996) · [SVM
-  reset](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:1287)
-- **5.4 Record:** A VMM reaches the path through the vCPU `KVM_RUN`
-  ioctl, the x86 guest-run loop, and `svm_handle_exit()`. An intercepted
-  guest shutdown, including a triple fault, reaches the handler. The
-  exit path can report shutdown to userspace regardless of whether
-  userspace elects to run that vCPU again. [KVM_RUN](/home/sasha/linux-
-  cve/virt/kvm/kvm_main.c:4499) · [SVM exit handling](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/svm.c:3709)
-- **5.5 Record:** The SVM directory search found this single
-  `clear_page(svm->vmcb)` site. A sibling nested-SVM error path
-  explicitly clears both event-injection fields, providing a local
-  example of the same field handling. [Nested SVM](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/nested.c:1104)
-
-## Phase 6 — Checked-out tree
-
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile agrees. The full-page clear is present at
-  [svm.c line 2177](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:2177).
-- **6.2 Record:** `git apply --check --verbose` succeeded with a line
-  offset of −50. The unmodified upstream patch then applied to an
-  isolated copy and the patched `svm.o` compiled with `CONFIG_KVM_AMD=y`
-  and `CONFIG_KVM_SMM=y`. No backport adjustment was required.
-- **6.3 Record:** Inspection of the checked-out handler, reset
-  functions, TSC writer, and path-limited history found no equivalent
-  repair. In particular, `KVM_VCPU_TSC_OFFSET` readback still returns
-  the software copy after the hardware copy has been erased. [TSC
-  attribute implementation](/home/sasha/linux-
-  cve/arch/x86/kvm/x86.c:3292)
-
-## Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT**, specific to x86 KVM’s AMD SVM backend.
-  `CONFIG_KVM_AMD` selects the driver for supported SVM processors.
-  [Kconfig](/home/sasha/linux-cve/arch/x86/kvm/Kconfig:146)
-- **7.2 Record:** The subsystem is active. The most recent 20 local
-  `arch/x86/kvm` commits include November fixes for INIT, nested state,
-  and SVM. The shutdown page clear itself substantially predates those
-  changes.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is VMMs running guests through
-  the SVM backend on the non-SEV-ES shutdown path. The checkout’s
-  existing `.config` disables host KVM, so I enabled it in the isolated
-  verification build.
-- **8.2 Record:** An intercepted shutdown executes the wipe
-  deterministically. The clock discrepancy requires a nonzero offset and
-  reuse of the vCPU before another offset write. The verified host entry
-  point requires access to a KVM vCPU file descriptor. An arbitrary
-  unprivileged guest-process trigger and production frequency are
-  unverified.
-- **8.3 Record:** **MEDIUM severity**, guest timekeeping correctness.
-  AMD specifies that hardware adds the offset at `0x50` for guest
-  timestamp reads. KVM documents the offset as userspace-configurable,
-  including for migration. Losing it can therefore give a resumed guest
-  a different TSC from the one its VMM configured. The evidence
-  establishes the state mismatch without establishing a host crash,
-  security impact, or observed outage. [AMD Table B-
-  1](https://kib.kiev.ua/x86docs/AMD/AMD64/24593_APM_v2-
-  r3.45.pdf#page=829) · [KVM TSC-offset
-  documentation](/home/sasha/linux-
-  cve/Documentation/virt/kvm/devices/vcpu.rst:241)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  preserves a documented guest clock setting on an exceptional path. Its
-  field writes are narrow, the undefined state is still cleared, and the
-  existing reset and userspace exit sequence is retained. Hardware
-  runtime coverage is the principal remaining limit.
-
-## Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is a concrete local state
-mismatch, an architectural specification identifying the valid fields, a
-reviewed single-hunk correction, a clean apply, and successful focused
-testing. The limits are the conditional guest impact, absence of a
-reported incident, and lack of a hardware run. PML support and stable-
-list nomination contribute no weight to the verdict.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | AMD’s field definitions,
-successful patched-object build, and an executable byte-level test of
-the changed writes. |
-| Fixes a real user-affecting bug | **PASS** | A nonzero configured TSC
-offset survives in KVM software while the current handler erases the
-value used by hardware. |
-| Important issue | **PASS** | A reused vCPU can expose an incorrect
-guest timestamp counter. This is a functional correctness failure of
-medium severity. |
-| Small and contained | **PASS** | One shutdown handler, one hunk, 20
-added and 7 removed lines. |
-| No new features or APIs | **PASS** | The patch changes internal VMCB
-clearing and preserves `KVM_EXIT_SHUTDOWN`. |
-| Applies to this tree | **PASS** | Clean application and successful
-compilation against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This is a runtime
-correctness fix.
-
-**9.4 Record:** Backport the upstream patch as written to the checked-
-out tree.
+## Phase 9: Synthesis
+- **9.1** Evidence for: a pure device-ID addition to an existing driver.
+  The PF side already supports these platforms here, the patch applies
+  cleanly, and it was reviewed by the maintainer and the driver author.
+  Evidence against: it is not a bug fix, the platforms are new, and two
+  of them are still force-probe only. Unresolved: whether real users on
+  7.3.y will run these platforms under VFIO.
+- **9.2** Stable rules:
+  1. Obviously correct and tested: PASS (trivial, Intel CI green).
+  2. Fixes a real issue: PASS under the device-ID exception.
+  3. Important issue: FAIL as a bug, but the exception covers it.
+  4. Small: PASS (+4/-1).
+  5. No new features or APIs: PASS (new IDs only).
+  6. Applies to this tree: PASS.
+- **9.3** Record: exception category is "new device IDs for an existing
+  driver".
+- **9.4** Decision: YES.
 
 ## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit body, author, and complete trailers with `git
-show`. Checked AMD APM revision 3.45 §15.14.3 against the author’s
-description. The AMD portal did not expose the PDF text directly, so I
-verified the revision and wording in an archived copy of AMD’s manual. |
-| 2 | Inspected the upstream patch and `--numstat`, the local packed
-structures, and both reset implementations. Confirmed the single hunk,
-exact field writes, and retained shutdown sequence. |
-| 3 | Ran line-range blame, inspected `46fe4ddd9dbb`, `265e43530cb2`,
-and `bc3d7c5570a0`, and checked ancestry against release tags and
-`HEAD`. Ran file- and subsystem-limited history, subject, and author
-searches. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revisions’
-mailboxes, the maintainer’s review, and the pull request. Direct web
-access to some lore pages failed, but the original threads were
-recovered. Exact-subject and patch-ID searches succeeded. Direct stable-
-list search remained unavailable. |
-| 5 | Semcode was unavailable. Source searches and function-body
-inspection verified the ioctl, dispatch table, reset chain, TSC readers
-and writers, and sibling injection clearing. Confirmed that the ordinary
-vCPU load path has no unconditional TSC-offset rewrite. |
-| 6 | Checked `git describe HEAD`, the Makefile version, local file
-history, patch applicability, and absence of AMD PML fields. Applied the
-candidate only to a temporary source copy, built the patched object, and
-verified the reviewed checkout files still matched `HEAD`. |
-| 7 | Read `MAINTAINERS`, `arch/x86/kvm/Kconfig`, and the last 20 local
-subsystem commits. |
-| 8 | Cross-checked AMD’s TSC field definition, the KVM userspace
-attribute, and the local INIT code. Compiled the patch’s clearing
-statements against the real local structures and compared all 4,096
-bytes of a seeded page for each of three patterns. All comparisons and
-compile-time offset assertions passed. The first harness build used the
-compiler’s default C dialect and failed; it passed after using Kbuild’s
-GNU C11 dialect and kernel attribute spelling. |
-| 9 | Checked the results against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). **Unverified:** end-to-end SVM behavior on hardware
-because `/dev/kvm` was unavailable, production incidence, and a separate
-stable-list discussion. |
+- [Phase 1] Parsed the tags: Reviewed-by from Michał Winiarski, SoB from
+  Alex Williamson, Link: to lore. No Fixes, Reported-by or stable tag.
+- [Phase 2] Diff touches only `xe_vfio_pci_table[]` (+4/-1).
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on `xe_pci.c`
+  puts SR-IOV for CRI at 5e0de2dfbc1bd and for NVL at 86ebfbf1fb152,
+  both in this tree. The variant driver is 1f5556ec8b9ef, with the same
+  PTL/WCL/BMG table.
+- [Phase 3] `grep pciids.h`: all three new ID macros exist (lines 891,
+  901, 909).
+- [Phase 4] Read the thread via `lei q
+  m:20261014131849.157593-2-satyanarayana.k.v.p@intel.com`: Alex LGTM,
+  Michał R-b, "Applied to vfio next branch for v7.4", no objections, CI
+  success.
+- [Phase 4] `b4 dig -c <subject>` failed because the commit isn't in
+  local master. I used the lei lookup above instead.
+- [Phase 5] Read `xe_vfio_pci_vf_init()` and
+  `xe_sriov_pf_migration_supported()`: the probe needs an xe-bound PF,
+  and migration support has no platform list.
+- [Phase 6] `git apply --check` on the hunk: applies with offset -1.
+- [Phase 8] `nvlp_desc` and `cri_desc` have `require_force_probe = true`
+  in this tree. `nvls_desc` has no such line.
+- UNVERIFIED: how many 7.3.y users actually deploy these platforms with
+  VF passthrough.
 
 **YES**
 
- arch/x86/kvm/svm/svm.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ drivers/vfio/pci/xe/main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index ef1796aff6818..d7cfd4d41db4f 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -2163,18 +2163,31 @@ static int shutdown_interception(struct kvm_vcpu *vcpu)
+diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
+index fa6a29d8dfd2c..7dab3e024aa8a 100644
+--- a/drivers/vfio/pci/xe/main.c
++++ b/drivers/vfio/pci/xe/main.c
+@@ -577,9 +577,12 @@ static void xe_vfio_pci_remove(struct pci_dev *pdev)
+ }
  
- 
- 	/*
--	 * VMCB is undefined after a SHUTDOWN intercept.  INIT the vCPU to put
--	 * the VMCB in a known good state.  Unfortuately, KVM doesn't have
--	 * KVM_MP_STATE_SHUTDOWN and can't add it without potentially breaking
--	 * userspace.  At a platform view, INIT is acceptable behavior as
--	 * there exist bare metal platforms that automatically INIT the CPU
--	 * in response to shutdown.
-+	 * The VMCB save area is undefined after a SHUTDOWN intercept, as are
-+	 * control area offsets 60h, 61h, and 68h (int_ctl[15:0] and int_state).
-+	 * INIT the vCPU to put the VMCB in a known good state.  Unfortunately,
-+	 * KVM doesn't have KVM_MP_STATE_SHUTDOWN and can't add it without
-+	 * potentially breaking userspace.  At a platform view, INIT is
-+	 * acceptable behavior as there exist bare metal platforms that
-+	 * automatically INIT the CPU in response to shutdown.
- 	 *
- 	 * The VM save area for SEV-ES guests has already been encrypted so it
- 	 * cannot be reinitialized, i.e. synthesizing INIT is futile.
- 	 */
- 	if (!is_sev_es_guest(vcpu)) {
--		clear_page(svm->vmcb);
-+		struct vmcb_control_area *control = &svm->vmcb->control;
-+
-+		memset(&svm->vmcb->save, 0, sizeof(svm->vmcb->save));
-+		control->int_ctl &= ~GENMASK(15, 0);
-+		control->int_state = 0;
-+
-+		/*
-+		 * EVENTINJ is cleared on #VMEXIT, but only if VMRUN fully
-+		 * entered the guest.  Manually clear the fields even though it
-+		 * should be redundant, as there is no downside to doing so.
-+		 */
-+		control->event_inj = 0;
-+		control->event_inj_err = 0;
- #ifdef CONFIG_KVM_SMM
- 		if (is_smm(vcpu))
- 			kvm_smm_changed(vcpu, false);
+ static const struct pci_device_id xe_vfio_pci_table[] = {
++	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_CRI_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLS_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLP_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_PTL_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_WCL_IDS(INTEL_PCI_VFIO_DEVICE),
+-	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(pci, xe_vfio_pci_table);
 -- 
 2.53.0
 
