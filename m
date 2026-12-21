@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864457;
-	b=3vE7IZ5D+YPmx8ulyH0T0sHp925eEsHXSVm7J61qG1B0I1GVWXVLW4tdhiN/zdomTrGq
-	 PtTkQR2bMtsC4AVpQBzwM9P6FqlTVC5ZAEtvQW636pWcroVrkdSjFV2T3QfRPYDaCSpoO
-	 kGMvGDCTdeLZ9eit9d9qLpZP/jnouuQiZUR5L/u+U/rEyIDQp9yLLO0/4mUfMm/evAvVh
-	 LECYrg8RmiKKItf7n4nE+juFu0w3/L1TZl5wfT5HWbgsGKb3p6o/sS/OuIO97SYaKRFyc
-	 GyE4KqaN4o7dYJmU4lQRwa/J9o81O3jb36/N3mwBmE5t5qs5UpPm9u+AXGVyBwWyJbQ==
+	t=1797864472;
+	b=Yr4va1hOPcLgnXM34g89bXKYzAED0qLaQ8b+nLFOfISVr2sBoReS3WZN40PZcOgWf3EJ
+	 VkKrOrnmwgHDwCzyXug6Mwy5rcxaCyCmRa7Yo/YFC0B2FBBZNOrKNi1Jgh01QbkQ1B5nW
+	 aMGwLvxC87SGGp/Vw+wpvVGFpB5g7JlQW0hsL75aNoIKvA5NOcj8BvMeFivjhP5bh5PtH
+	 /54HYGgckEXvOaRh6hfoNh61UBUBmJe2mChNjskLfBBWRYOlqf7YucOhv2i0+5zwAc+Ls
+	 jcpnRTSzFW1gSkSa2IL8CFxxFvVDF7mmjEVnuunBJvtiLEa9fU7UzHM0gTDx9L5uI5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864472;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UsgZw5yiFcQmOO+WIP6QwrBHO6Ip17tr3Ytkdn6l6/g=;
-	b=449wPjILCphYROX/xzgMyO4MttQeAjiJkmthXjdFmRhjuVNT3ZVJ+/M1Txb9tucEFWms
-	 H4gYpQS9Kne77rKCf4oLRd6Aaf4FI1LaDJfTDR2aC7j+8I43m3agjuWMqMxU5/lmaSvaY
-	 zqMObMpf/sn8CnxORUwrI31/eWK9Uvd71HmPw/NR8cJu69R2Gzc8hJNyOZmYd6FcOzU1Y
-	 XXoc3rQrHz5XJEZUrJw8damX39/GD+lKJpKQ31hPbYg7bqyrWeRH6N80ShK6WjEZwyz/g
-	 radvJmid0240CWVnkzqRaQ+Bt2wS3y0SDYk7HQShzUs71KkPNOBlMH4gCKR6bCFgrog==
+	bh=ddx9dP2+WpGZLIBzyqXzuDoN4eH3AkdxwWv7iB9vGLM=;
+	b=gKZwVDaQ11Xq2TjTRrpxjWZDrlKlvZA+syt7+TUkm3cvUH0Hc2u4kbFJNZ4fpLLIBlTs
+	 QaanXNfdLmapGVR3R60919zpWUajmd2JeDwFPXnI//LOtyUMAT58KAVnayLKH5ALyN0h0
+	 EFBQRGCH2sXAn9B5OUmFB1MfnaIjcYPI1APX3lDJD6BBe/3nsmXx2mDzQZgxq7r3o8X2h
+	 dtredbmHtZ6KMyn+Z10/rA5s246a/AQ5Zr3sRQB0xOpIpRuhNs6SZeXx5QitkBijVj+fB
+	 Qd1+K9JSQIrMwFYfwIbzguZHwHdYLvwxFTsKQEvrF9mkztNMcBPsxim+MLmb2q+/loA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRgbgDjb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REWijEEU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FEF606A338
-	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2606606A31A
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 14:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRgbgDjb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB42A1F000D9;
-	Mon, 21 Dec 2026 14:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REWijEEU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E67C1F000D9;
+	Mon, 21 Dec 2026 14:47:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864457;
-	bh=UsgZw5yiFcQmOO+WIP6QwrBHO6Ip17tr3Ytkdn6l6/g=;
+	s=k20260515; t=1797864472;
+	bh=ddx9dP2+WpGZLIBzyqXzuDoN4eH3AkdxwWv7iB9vGLM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jRgbgDjbixcghfwOpQjgsE5VhkZFNfHP5cRF6fs0KxtmrwLLfUf9L7RkudG9iqtlG
-	 RUH4oXfCpCuuHZsWm2D8vzKfnVw+JXX+iFFpUWpR9CuompVmmDg3uogzSKorO3FCgD
-	 tyzs6bf0XB6VXXy0sW9g9RvAKmQbk8ga9uxfxOiL6XKcW3D4q/ayKiCx8dw1aaixBX
-	 YMQEWiRyWWeHOqvhrNndgisHziq1DADi9Gc/tZzOLTp32lx2Ovcs0zyfV7NHsJMk5p
-	 QmHcFKxg9U/D56GwAmvbOP0lln34xxyCq47/p9W5Wy/4aGEAHDD7gThZNTO5ZQ8Jm6
-	 wXgjB6C8AVFTQ==
-Message-ID: <sashiko-outbox-281828@kernel.org>
+	b=REWijEEUX/yLNXMRxx9zWsLRT16LQspByuwshZZmswbrxQccg8s0VjqJNjhHI4Afh
+	 6lzUaQk9JzZ3XIXTJm+Um7peTIuLAZ5DzYCUpvp+8Llz6YPtFcLJleJPtc1Yv8iDAH
+	 QiXJ5eiKmVZVw/rXO8SiYIdNE4osOG+bnlZb8dWGQhg0SlQg+V15MuZOCyVuf7L/DF
+	 5TgIpdIbBH16Mo4qWzV449pDHhuQnY6OQxenrZgrBMdI2K/T2HVEPz4t9egs9ieZAp
+	 Y8HY4oqbmhGcXyeW+RsL6lMwAvbKgFVrjiPSSD6MIIj4NhkqsLJFKoIj+lb8jLgFGo
+	 nMI31X58DvQCg==
+Message-ID: <sashiko-outbox-281830@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/15] vfio: selftests: Enable builds on 64-bit PowerPC
+Subject: Re: [PATCH 10/15] vfio: selftests: Support sPAPR DMA memory
+ registration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261221143109.90438-3-nnmlinux@linux.ibm.com>
+In-Reply-To: <20261221143109.90438-11-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
- <20261221143109.90438-3-nnmlinux@linux.ibm.com>
+ <20261221143109.90438-11-nnmlinux@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,165 +61,80 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:47:36 +0000
+Date: Mon, 21 Dec 2026 14:47:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] vfio: selftests: native LLVM builds fail on ppc64 and ppc64le
-- [Medium] vfio: selftests: VFIO_PPC_PROBE fails under Clang with
-  -Werror flags
-- [Medium] vfio: selftests: missing PCI config endianness conversion on
-  big-endian ppc64
-- [Low] vfio: selftests: unconditional VFIO_PPC_PROBE breaks PowerPC
-  clean target
-- [Low] vfio: selftests: duplicate lib.mk toolchain selection before
-  include
-- [Low] vfio: selftests: VFIO_PPC_CC overrides command-line CLANG_FLAGS
-  target
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] vfio: selftests: iommu_spapr_map() tracks failed region on
+  rollback error
 --
 
-commit 043ae473d635a7ea0be723cddb3aeb846bcb320f
+commit 438a8fa27f4c01cdf04e534c61ea6a922af909d1
 Author: Narayana Murty N <nnmlinux@linux.ibm.com>
 
-vfio: selftests: Enable builds on 64-bit PowerPC
+vfio: selftests: Support sPAPR DMA memory registration
 
-This patch enables building the VFIO selftests on 64-bit PowerPC by
-probing the effective GCC or Clang compiler for __powerpc64__ before
-deciding whether the target architecture is supported.
+This commit adds sPAPR TCE v2 DMA map and unmap support to libvfio by
+registering memory before mapping and unregistering it after unmapping,
+tracking mapping and registration states separately, and enabling sPAPR
+TCE v2 as the preferred default IOMMU mode.
 
-> diff --git a/tools/testing/selftests/vfio/Makefile b/tools/testing/selfte=
-sts/vfio/Makefile
-> index 2c32c48db5098..0dbaed5eaa91b 100644
-> --- a/tools/testing/selftests/vfio/Makefile
-> +++ b/tools/testing/selftests/vfio/Makefile
-> @@ -1,6 +1,45 @@
->  ARCH ?=3D $(shell uname -m)
-> =20
-> -ifeq (,$(filter $(ARCH),aarch64 arm64 x86 x86_64))
-> +VFIO_ARCH_SUPPORTED :=3D $(filter $(ARCH),aarch64 arm64 x86 x86_64)
+> diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testi=
+ng/selftests/vfio/lib/iommu_spapr.c
+> index 63a105b6c614e..ea89bbcf3ada6 100644
+> --- a/tools/testing/selftests/vfio/lib/iommu_spapr.c
+> +++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
 
 [ ... ]
 
-> +ifneq (,$(filter $(ARCH),powerpc ppc64 ppc64le))
-
-[Severity: Medium]
-Can the VFIO PCI selftests work on big-endian ppc64 without endianness
-conversion in libvfio?
-
-The kernel VFIO PCI config space ABI transfers little-endian values, while
-vfio_pci_config_read() and vfio_pci_config_write() in
-tools/testing/selftests/vfio/lib/include/libvfio/vfio_pci_device.h pass
-host-endian u16 and u32 buffers directly to pread() and pwrite().
-
-On big-endian ppc64, vfio_pci_config_readw() and readl() return
-byte-swapped PCI IDs and command bits, and vfio_pci_config_writew() writes
-byte-swapped bits to the PCI command register (for example, setting
-PCI_COMMAND_MASTER writes 0x0400 instead of 0x0004).  Should those helpers
-convert to and from little-endian, or should PowerPC builds be restricted
-to little-endian 64-bit targets?
-
-> +ifneq (,$(filter command% %override,$(origin CC)))
-> +VFIO_PPC_CC :=3D $(CC)
-> +else ifneq ($(LLVM),)
-> +ifeq ($(CROSS_COMPILE)$(filter powerpc,$(ARCH)),)
-> +$(error Specify CROSS_COMPILE or ARCH=3Dpowerpc to select the clang targ=
-et)
-> +endif
-
-[Severity: Medium]
-Does this break native LLVM=3D1 builds on ppc64le and ppc64 hosts?
-
-Running "make -C tools/testing/selftests TARGETS=3Dvfio LLVM=3D1" enters th=
-is
-Makefile with ARCH unset because tools/testing/selftests/Makefile does not
-export ARCH, so "ARCH ?=3D $(shell uname -m)" sets ARCH to ppc64le or ppc64
-and triggers this error.
-
-Setting ARCH to raw uname -m before including lib.mk also prevents lib.mk
-from auto-detecting the native triple via "$(CLANG) -print-target-triple"
-when ARCH is empty, and lib.mk has no CLANG_TARGET_FLAGS_ppc64le or
-CLANG_TARGET_FLAGS_ppc64 entry.  Passing ARCH=3Dpowerpc LLVM=3D1 on a native
-big-endian ppc64 host as the error suggests also forces
---target=3Dpowerpc64le-linux-gnu instead of the big-endian host target.
-
-> +VFIO_PPC_CC :=3D $(if $(filter %/,$(LLVM)),$(LLVM))clang$(if $(filter -%=
-,$(LLVM)),$(LLVM)) \
-> +	       $(CLANG_FLAGS) \
-> +	       $(if $(CROSS_COMPILE),--target=3D$(notdir $(CROSS_COMPILE:%-=3D%=
-)),--target=3Dpowerpc64le-linux-gnu)
-
-[Severity: Low]
-Can VFIO_PPC_CC override a --target=3D passed via command-line CLANG_FLAGS?
-
-In tools/testing/selftests/lib.mk, "CLANG_FLAGS +=3D --target=3D..." is a
-non-override assignment that GNU Make ignores when CLANG_FLAGS comes from
-the command line or "make -e".  Because VFIO_PPC_CC unconditionally
-appends --target=3Dpowerpc64le-linux-gnu after $(CLANG_FLAGS), invoking
-"make ARCH=3Dpowerpc LLVM=3D1 CLANG_FLAGS=3D--target=3Dpowerpc-linux-gnu" p=
-robes
-as 64-bit and then compiles as 32-bit in lib.mk instead of skipping the
-unsupported target.
-
-> +else
-> +VFIO_PPC_CC :=3D $(CROSS_COMPILE)gcc
-> +endif
-> +ifneq (,$(filter command% %override,$(origin CFLAGS)))
-> +VFIO_PPC_CFLAGS :=3D $(CFLAGS)
-> +else
-> +VFIO_PPC_CFLAGS :=3D $(USERCFLAGS) $(EXTRA_CFLAGS)
-> +endif
-
-[Severity: Low]
-Is it necessary to duplicate lib.mk's CC, LLVM, CROSS_COMPILE, and CFLAGS
-selection logic here?
-
-Mirroring lib.mk before including it already diverges in details such as
--fintegrated-as and CLANG_FLAGS origin handling, and will drift as lib.mk
-evolves.  Following tools/testing/selftests/x86/Makefile, this Makefile
-could include ../lib.mk first (with OVERRIDE_TARGETS =3D 1) and probe $(CC)
-directly before populating TEST_GEN_PROGS and all prerequisites.
-
-> +VFIO_PPC_PROBE :=3D $(shell echo __powerpc64__ | $(VFIO_PPC_CC) $(VFIO_P=
-PC_CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -x c -E -P - 2>/dev/null && echo ok)
-> +# A compiler that cannot be run is an error, not a 32-bit target.
-> +ifeq (,$(filter ok,$(VFIO_PPC_PROBE)))
-> +$(error Cannot run '$(VFIO_PPC_CC)' to detect the PowerPC word size)
-> +endif
-
-[Severity: Medium]
-Does VFIO_PPC_PROBE fail on top-level "make ARCH=3Dpowerpc LLVM=3D1
-kselftest-all" builds?
-
-scripts/Makefile.clang exports CLANG_FLAGS containing -fintegrated-as (or
--fno-integrated-as) together with -Werror=3Dunused-command-line-argument.
-Because this probe invokes Clang with -E only, Clang treats
--fintegrated-as as an unused argument, exits non-zero, and aborts make
-with the "Cannot run" error.
-
-Passing -Wno-unused-command-line-argument (or -Wno-error) to the -E probe
-would avoid this failure.
-
-> +ifneq (,$(filter 1,$(VFIO_PPC_PROBE)))
-> +VFIO_ARCH_SUPPORTED :=3D $(ARCH)
-> +endif
-> +endif
+> +int iommu_spapr_map(struct iommu *iommu, struct dma_region *region)
+> +{
+> +	int ret;
 > +
-> +ifeq (,$(VFIO_ARCH_SUPPORTED))
->  # Do nothing on unsupported architectures
->  include ../lib.mk
->  else
+> +	/* __iommu_map() has rejected a tracked region, so this one is new. */
+> +	INIT_LIST_HEAD(&region->link);
+> +	region->mapped =3D false;
+> +	region->registered =3D false;
+> +
+> +	ret =3D vfio_iommu_spapr_register_memory(iommu, region->vaddr, region->=
+size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	region->registered =3D true;
+> +
+> +	/* vfio_iommu_map() returns the errno of the ioctl, which is kept in re=
+t. */
+> +	ret =3D vfio_iommu_map(iommu, region);
+> +	if (!ret) {
+> +		region->mapped =3D true;
+> +		list_add(&region->link, &iommu->dma_regions);
+> +		return 0;
+> +	}
+> +
+> +	if (!vfio_iommu_spapr_unregister_memory(iommu, region->vaddr, region->s=
+ize))
+> +		region->registered =3D false;
+> +	else
+> +		list_add(&region->link, &iommu->dma_regions);
+> +
+> +	return ret;
+> +}
 
 [Severity: Low]
-Does running VFIO_PPC_PROBE unconditionally at parse time break the clean
-target on PowerPC?
+Can this leave a dangling pointer to region on iommu->dma_regions when
+mapping fails?
 
-After cross-building on a non-PowerPC host, running
-"make ARCH=3Dpowerpc kselftest-clean" without repeating CROSS_COMPILE probes
-host gcc, leaves VFIO_ARCH_SUPPORTED empty, and takes the unsupported
-branch that skips TEST_GEN_PROGS, EXTRA_CLEAN, and lib/libvfio.mk, so
-clean deletes nothing.  Conversely, cleaning when the configured
-cross-compiler is unavailable aborts make at parse time via $(error ...).
+When vfio_iommu_map() and the rollback vfio_iommu_spapr_unregister_memory()
+both fail, iommu_spapr_map() adds region to iommu->dma_regions while still
+returning an error.  This contradicts iommu.h, which documents that a
+region is tracked only after a successful map.
+
+Callers such as do_mmio_map_test() in vfio_dma_mapping_mmio_test.c pass a
+stack-allocated struct dma_region to __iommu_map() expecting failure and
+return without unmapping.  Once that stack frame is popped, later
+traversals of iommu->dma_regions hit a use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221143109.9043=
-8-1-nnmlinux@linux.ibm.com?part=3D2
+8-1-nnmlinux@linux.ibm.com?part=3D10
