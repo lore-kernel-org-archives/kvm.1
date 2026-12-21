@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875047;
-	b=b9/APWpiV6VuZDJpvqXND+XIdX5mOVWMyZsUFK98qzwUg3w7VBlioR5RDmfT2h9Hfbsp
-	 oN4lP/+xp6i/rOjWFthnB0J4BiSgY0sAhGDEQmSZGKuxSsJLutiqNBj5KBtS0DZf5HA4q
-	 jI7/04CCyos9HGTux2RKuuc+INgA+C4Sw+MnoVndQkOtWzyCcbGwNnaeNkdeH+rIyIjX3
-	 DHyAnB+uN0iv/HqyAXokG5RH1oYTl0mLXZ9AZJG2DzlTZT5MYEbCYaE+mspxjsBMJQaHZ
-	 +Wk8DhVCE/GqFZX4dBzxiMflMAyqHN+mQw0O7B7Nzv/PG6t7imtKhGLXC6OPyoR7DzA==
+	t=1797875363;
+	b=f4FarJAr2Ky1EGrfJV+gATQ8b5iH1cZm+QfVN4Xg0UBNtBRGG1URvRNungPaTQLDoPFs
+	 a2XVlnANLKVumBe7PKBx8fISgxjbDL6ecH6z113ABSBo2y1vbDwfz4ZSZFzHui3s9fS22
+	 AyWcVWRhJG+o5XI7h0Da6420/4KsfmT/iRZUe4ALpYjOueOXiVvvigj05sRDaPxsPTG6j
+	 M6U+Nr8z9oUJvRFLEOr/mpM3XPer0ef1ZX47eN9EGfbuBcnyQsRVJkBmqjlR0rhHkJTKc
+	 fIfqBjH1XlDVOy4fdf6lo8hL7ow1DfSmQEP/BrKsSrnL8ceXuahxFbXSoiw4d0MOiUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875047;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=tGZUbENQDU6LBFRB7Y6E5ARZFlOa+EV3/OXDLMxjYME=;
-	b=jPsRBgjQwrFchhApi8UHIi1l4EJhw2yVfeYX466fPBfQvCamkpLWbwTTZjqoGHWc0Jg3
-	 /p6FJrUFQz7UG8V6xcZtpvzw3vfqF0P9GlIMiJL9ANxeuTStcCGcSsg0i/DD84hQySOrz
-	 xbvD7m9HhBBewC/EEKNwB2gx6sIXGXII7ECqS1I8y1wJgBEKrqy1FNzpEcdV0QuJJRdM2
-	 E0otLza1vphDNN2ihjBmrPZypz8rkb4LeyGecjrHmMYt1CkmWwii351n8MyEIygkPTvqa
-	 DfxLbb57x7TUU24qTtIgVCV9aWM4xi0k5AThFCc0amtdPWg6uA+qfS5FhxfWJGxb1Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875363;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zOWerf3n5WjTwOriCc/8r8xoQ+L1n5CRnbqtfyQqQNc=;
+	b=JbhGPkxYwyNnk4ithdyyuFCMUNsqe4mlXaTX0JPiAh7IT2Ev+r+ZnaSCGhHkOmLq54qz
+	 n410bC+v05WigzeLaF4/vzKv96dX0p6dS8ow5V6R/hk881W1d2P/+tm8oVET2LARkkkBQ
+	 WvJVsjhaduHIMcgLVA7WCOXbgiMxp/koZxHZrVfYOgXcS3xAmsbbgVUw8u+klzSHvSKVY
+	 uyesmIfv83fgXKn0pf8L4V2WbV8NO73IGv8UrAidZSOxeqEnwSLpTUgjSljjrqNktu69o
+	 04Lwlzjtc/ZqgcSMoAtmvSflzglsgpn1FfEq8Olh4KFRbpcUfh+3Q3Oe+bq1vyV9NhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BssugsJp;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D1BpLqAA;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEBB60C9807;
-	Mon, 21 Dec 2026 17:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEBB60C9807
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BDD61A8128
+	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 17:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BDD61A8128
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BssugsJp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 275ABC10B74;
-	Mon, 21 Dec 2026 17:44:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BA25260360;
-	Mon, 21 Dec 2026 17:44:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C0866103C1963;
-	Mon, 21 Dec 2026 18:44:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797875044; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=tGZUbENQDU6LBFRB7Y6E5ARZFlOa+EV3/OXDLMxjYME=;
-	b=BssugsJpItuLPstOdfTLfeZSsybrxHvdWdO8uoeDoInXpDHHnHNSIMxpvfj27GqSoaxgnQ
-	65WcL87V04Qw6huZnpAru7bPSIhWVh0oTiIeLDCO8n5cKd4uLjNvotQ/2bS6cfccMiS/Oa
-	FWhkyQljvDAjU5+1WY4ROpY/Hhd73q9PdSMFXy6GEGQ7O3OcuMZ8TfNvnfo83YXY//G+eN
-	8N9XRFz/cVTmnEMQMmSb8uBPXYjpOm22hPyGCkMAAi4lVnxTXWdTl4J3YemJsHF/yIaYPZ
-	iKcnIAuYjrT2NlUb6zbY7IFjow7jqlwYecIyNN6Fqp5WKCXByDTTIo3DSVLnvw==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D1BpLqAA
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bba327a527so890588a91.3
+        for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 09:49:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797875362; x=1798480162; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zOWerf3n5WjTwOriCc/8r8xoQ+L1n5CRnbqtfyQqQNc=;
+        b=D1BpLqAA9/jJFXYOlGDZAPCreimnDN1gGJbzONjiZAmAoKQ0gvVkcKsA1SEyMG+4Cv
+         2CFeIILC8kOUPb0ci++xs8hium+HcWp6lzZ5O4OJY9tCMQcocyIjNJpiflM4MA56uPGZ
+         94Dr8tl9WMklsh/1jWi8Wpwu7bGBIiGP/34Vnyyl0BnYlpq6JIjQ69mMjLG7qk2wZz6q
+         EckMjQ1Qe/8Uai+5OXr6To6N7XQM3BYya+xg/JrSoxM1Gju9j6vvhdzqI0+UowAiTJ4l
+         c9Vs2kHPET8vyT3gsITnJEXwWsZPGTsHhH5iKWYCVnNF5zmDZnYlXbURtWBTK/hE7paV
+         pC7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797875362; x=1798480162;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zOWerf3n5WjTwOriCc/8r8xoQ+L1n5CRnbqtfyQqQNc=;
+        b=D06lSkagt4rjhgtD6D+UhRS/rJkuLR/3QuUqNjU7/eQ34b/8pPx0ZuF8ANgv5QvrkA
+         A7KoirTN04YbeTRQyhIZMKlYkRMfQ+UrFCM5vZuaonMjoer9y5N1RfVwblSJhXa1l7t1
+         tiP0NUr0/5HGyCUKqeF7M44XPYu31hT0WY8o5KfR/Dj24AVDodItn2ebKYiJphaaROrZ
+         gJWQEsvjWiHUau+N4fu/dIQC0L6k78Lx79xnVFDrfIqmyltIdlTlIMC0nnaGZvd3KhGN
+         si23tGcYw8/Uc2BcawazLREs6GjCdUbXazCO5xhFL2P7+54c9fR4wuEouqcb4o1+riry
+         XTJQ==
+X-Gm-Message-State: AB4q+uG8ZPjr7Y2u5N1qP9ZXFP8B28DFa/jTyL5pgRF+fUFQ/EmzkObd
+	PzAS3vDfKYCYeOv05dQBD3CrbG9X7JPTByBd0ODUUvXrclcvvtMbiNZ036TLzWhqTjwBFdcNPrp
+	pb1XcNQ==
+X-Received: from pjbhj4.prod.google.com ([2002:a17:90b:40c4:b0:3b9:357e:f3a3])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:40c4:b0:3bb:9fbc:54ea
+ with SMTP id 98e67ed59e1d1-3bb9fbc5538mr1127267a91.22.1797875361739; Mon, 21
+ Dec 2026 09:49:21 -0800 (PST)
+Date: Mon, 21 Dec 2026 09:49:20 -0800
+In-Reply-To: <CABgObfYcFxejfqmJ7WT457b5_iLgFNqKggrEBe9_fLmeCKZYYg@mail.gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,84 +79,104 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261216042525.65520-1-seanjc@google.com> <20261216042525.65520-7-seanjc@google.com>
+ <CABgObfYcFxejfqmJ7WT457b5_iLgFNqKggrEBe9_fLmeCKZYYg@mail.gmail.com>
+Message-ID: <aylmoP_8pokydSvB@seanjc-mac.roam.internal>
+Subject: Re: [GIT PULL] KVM: Uaccess hardening for 7.5
+From: Sean Christopherson <seanjc@google.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 18:44:01 +0100
-Message-Id: <DNQLIFW31Q2I.3NE50Q6T6V05Q@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: <sashiko-reviews@lists.linux.dev>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
- <sashiko-outbox-281673@kernel.org>
-In-Reply-To: <sashiko-outbox-281673@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hello sashiko-bot,
+On Fri, Dec 18, 2026, Paolo Bonzini wrote:
+> On Wed, Dec 16, 2026 at 5:25=E2=80=AFAM Sean Christopherson <seanjc@googl=
+e.com> wrote:
+> >
+> > Fix the underlying bugs/messes that contributed to the now-fixed bugs w=
+here KVM
+> > would perform uaccesses using the wrong address space, and add more har=
+dening
+> > to try and prevent such bugs from being introduced in the future.
+> >
+> > This will conflict with Linus' tree (KVM fixes that already landed).  T=
+he
+> > resolution from linux-next is right (or both Mark and I got it wrong; h=
+opefully
+> > it's the former).
+> >
+> > https://lore.kernel.org/all/axbN3eKahCVhnErQ@sirena.org.uk
+> >
+> > The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa7=
+5244:
+> >
+> >   Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+> >
+> > are available in the Git repository at:
+> >
+> >   https://github.com/kvm-x86/linux.git tags/kvm-x86-uaccess-7.5
+> >
+> > for you to fetch changes up to 26efe7b31b60aca005a6bfef37b494820f675ea7=
+:
+> >
+> >   KVM: x86: Rename __x86_set_memory_region() =3D> x86_set_internal_mems=
+lot() (2026-12-03 08:39:15 -0800)
+>=20
+> Pulled, thanks.
 
-On Mon Dec 21, 2026 at 2:16 PM CET,  wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mips: local_irq_enable() before die_if_kernel() in do_be()
->   breaks kernel oops
-> --
->
-> commit 51ccaf6269de3ef123672029c4e268b940148c63
-> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
->
-> MIPS: traps: enable interrupts before sending SIGBUS on bus error
->
-> This commit calls local_irq_enable() before die_if_kernel() and
-> force_sig(SIGBUS) in do_be() so that sending SIGBUS runs with interrupts
-> enabled on PREEMPT_RT kernels.
->
->> diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
->> index 8ec1e185b35ce..ec75112d36b43 100644
->> --- a/arch/mips/kernel/traps.c
->> +++ b/arch/mips/kernel/traps.c
->> @@ -490,6 +490,7 @@ asmlinkage void do_be(struct pt_regs *regs)
->>  		       SIGBUS) =3D=3D NOTIFY_STOP)
->>  		goto out;
->> =20
->> +	local_irq_enable();
->>  	die_if_kernel("Oops", regs);
->>  	force_sig(SIGBUS);
->
-> [Severity: Medium]
-> Can calling local_irq_enable() before die_if_kernel() break kernel-mode
-> bus error handling?
->
-> Unlike floating-point traps, bus errors can occur in hardirq context or
-> with an IRQ-safe lock held.  Enabling interrupts before die() runs allows
-> a pending interrupt to re-enter or self-deadlock before oops_enter() and
-> show_registers(), turning a diagnosable oops into a hang or stack overflo=
-w.
->
-> It also triggers lockdep's hardirqs-on checks before oops_enter()
-> disables lockdep.  Moving local_irq_enable() after die_if_kernel() limits
-> it to user-mode faults while adding only an inline !user_mode(regs) check
-> to the irqs-off section.
+The resolution in kvm/queue is wrong.  Looks like you clobbered the changes=
+ from:
 
-This is correct, I reproduced the lockdep splat intertwined in the BE:
+  fca5e4804655 ("KVM: Set mn_active_invalidate_count when the VM's mm is re=
+leased")
+  fd00a80aa395 ("KVM: WARN if there are in-flight memslot updates when a VM=
+'s process exits")
 
-   CM_ERROR=3D20c102409140001f CMBIU_AXI_RESP_ERR <>
-   CM_ADDR =3Df00000
-   CM_OTHER=3D0 0x0
-   Data bus error, epc =3D=3D c0000000000e0094, ra =3D=3D c0000000000e0090
-   ------------[ cut here ]------------
-   WARNING: kernel/locking/lockdep.c:4448 at trace_hardirqs_on+0xd0/0x138, =
-CPU#1: swapper/1/0
+E.g. this is what's sitting in kvm/queue
 
-The local_irq_enable() call will be moved just below die_if_kernel().
+	/*
+	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
+	 * to detect a unpaired start() or end().  KVM increments the count in
+	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
+	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
+	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
+	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
+	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start()=
+.
+	 */
+	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+	if (kvm->mn_active_invalidate_count)
+		kvm->mn_active_invalidate_count =3D 0;
+	else
+		WARN_ON_ONCE(kvm->mmu_invalidate_in_progress);
+	kvm_destroy_memslots(kvm);
 
-Thanks,
+Versus what's in linux-next (and what I expected):
 
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+        /*
+         * Sanity check KVM's tracking and internal use of start()+end(), e=
+.g.
+         * to detect a unpaired start() or end().  KVM increments the count=
+ in
+         * kvm_mmu_notifier_release(), so the count must be at least 1; and
+         * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
+         * its MMU notifier between kvm_mmu_invalidate_range_start() and
+         * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_cou=
+nt must
+         * have been elevated further by kvm_mmu_notifier_invalidate_range_=
+start().
+         */
+        WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_inval=
+idate_in_progress);
 
+        /*
+         * Squash the invalidate count so that arch code can update memslot=
+s
+         * as part of VM destruction.
+         *
+         * TODO: Drop this once KVM x86 no longer relies on setting interna=
+l
+         *       memslots to munmap() the corresponding VMAs.
+         */
+        kvm->mn_active_invalidate_count =3D 0;
+        kvm_destroy_memslots(kvm);
