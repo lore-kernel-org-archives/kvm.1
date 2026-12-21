@@ -1,37 +1,37 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838450;
-	b=H80AghQwmAGbbPJyk1+s3CBtOo/5K6mUTi60baGouOKrRRhCAVy3MsVBmr4dX/oeb1WX
-	 x/PErd216+lGsn9iteslWTXZCjs6Ei2TU2XNFMGO4nBQQplThcGo1C1zC9+Htdw5CQaUA
-	 PSQAJwpX7RFCfOcUI7R+YKyUmdCdA4cahgPoTG5pF+T+dcxwiB5HMjO3VXDYS29Qci80J
-	 v2P1EQns4Bd7hSJMDCpJU/oK578KDFIpbLgiEEIRCHvIqdyenrVdb13h95XEYhxt3wnZI
-	 5bRP+BjmVKnWh5+kmaIPqs5wGqpGZKbjRe0D1XxcCZihN8ValGdozfpZdQJAHZJJUTA==
+	t=1797838451;
+	b=HcmZcKwOiT0iuCN7OiYIYFh+MStbPsura8F3VDtvs4+BiPIJugVyknxfIMIGl1CrS3R+
+	 7krpGBSncmwv/+VeL2BBPMFg+tCm3q1YUQ4scFo34YPY4SIEo0YdyTi6oaTgVRd1TfsC2
+	 sTB3x0Bnn5G+MjxrhX8NcOh5hNpcUY7DcGgoDD3MR8Nr8bDVdMH/Iw/NtkE+zRTVeE1nd
+	 rPaiT1Q67zL1AXyi62UDvnOA/z0p7DbjxZA5sePe6zLqJ4RF6ixFAOiFhVVHbvYBFYqmI
+	 E5vpVBExK1eJsN7zcWL6rjEYHYmHWNre3dCUpZDcwbwGhQW/WG/rwbFYtxMD1gswH/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838451;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Mv9G0gykb9/2fL8TpCYatat69K48sdKBOOJHw7d4J1k=;
-	b=0ghXR7ShGmmj+MbB3jgjL1aBB/eNclFueFRXhBOGHjtyLsxuVBdHE72WYm5RiKeeLAAX
-	 2QU/uwE0tMI+CBl++XWZJVPHABHuBBqs87EM6VLu+795vzF2CmBgL17HxvEGeMp7n9f3y
-	 Itwysb0xTIpFJ6k+NKbvgZxkYtDUWxVQEA3E2LA3wKvBFDAfVrgKJ4NnscVLXeU6T1fMf
-	 AUHk+TcvyaTcuH266uM6+o9ltIChIeyKT/3GnMZ1QF+vQ9XwVZk7x79r8efa43nVBRch/
-	 8LoQHYRNdak1AizZQrBy6qcyYWCV3XEpD2jJjm17v6Zl0+QEdxoCReDJrQGwiNAC+6Q==
+	bh=TNR67F3grz1os1INO3WT6QJEVo/5UUEBkBBFcZEM05w=;
+	b=HOjajNp5t9o38cmhye1AOAvnL7cIx8b6x6KtA4cDGngtDsey3DfxlbbAmwOU7+BYvse/
+	 zBBhDYGOHeD6zxVpmJGrWBH0bQWS9OMcreCxEj/9KKrWr/WXioHKNMY4IKheC8ExYUqGh
+	 tIjDdy+Qv5fb+TUYgNxQu63Dlduflv74MdugEBmwR2C/ZU/71xU4cmjuEw3Mzl+qrMg+Z
+	 sBP5enH52Xe4ptLcGqLzlivX+X5srT2lqpmZBItMsbJE6BJXAg+eho0K5Tym+lqlRlAXy
+	 +4bpHJVvEpUM2mSsLE8+6WU8oZlkpR8skJU7x5cW9EmNmNDupJNwp/i33zL9sBtfNOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=lingcage.com;
 	spf=pass smtp.mailfrom=lingcage.com;
-	arc=none smtp.remote-ip=115.124.28.193
-Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	arc=none smtp.remote-ip=115.124.28.220
+Received: from out28-220.mail.aliyun.com (out28-220.mail.aliyun.com [115.124.28.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22014606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7572606A68B
 	for <kvm@vger.kernel.org>; Mon, 21 Dec 2026 07:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22014606A686
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7572606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lingcage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lingcage.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06893431|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0179348-0.00206963-0.979996;FP=10905204238433801451|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSdsxtm_1797838439;
-Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSdsxtm_1797838439 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0157591-0.00124436-0.982996;FP=9359325368693573318|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSdsxuT_1797838440;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSdsxuT_1797838440 cluster:ay29)
           by smtp.aliyun-inc.com;
           Mon, 21 Dec 2026 15:34:00 +0800
 From: Ruoqing He <ruoqing.he@lingcage.com>
@@ -43,9 +43,9 @@ Cc: kvm@vger.kernel.org,
 	palmer@dabbelt.com,
 	andrew.jones@linux.dev,
 	Ruoqing He <ruoqing.he@lingcage.com>
-Subject: [RFC PATCH 09/10] RISC-V: Add PVM guest PVCS support
-Date: Mon, 21 Dec 2026 07:33:07 +0000
-Message-ID: <20261221073308.3706469-10-ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 10/10] KVM: riscv: Add PVM selftests
+Date: Mon, 21 Dec 2026 07:33:08 +0000
+Message-ID: <20261221073308.3706469-11-ruoqing.he@lingcage.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221073308.3706469-1-ruoqing.he@lingcage.com>
 References: <20261221073308.3706469-1-ruoqing.he@lingcage.com>
@@ -60,818 +60,1601 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register a per-CPU PVCS page at boot and secondary CPU bringup, and hook
-ret_from_exception to return through PVCS. Interrupt flags are handled
-in shared PVCS memory without hypercalls. Event entry, return,
-page-granular TLB invalidation, full TLB flushes, and satp switches use
-PVCS entries and hypercalls inside KVM_RUN without exiting to the VMM.
+Add pvm_test, pvm_huge_test, and pvm_race_test for hosts running
+kvm-pvm.ko. They cover virtual S-CSR access, dirty logging, mmu_notifier
+invalidation, SMEP and SUM fault delivery, SMP HSM and IPI, 2 MiB shadow
+hugepages, PVCS bounds checks, ONE_REG listing, host COW isolation, and
+concurrent TLB shootdowns.
 
 Signed-off-by: Ruoqing He <ruoqing.he@lingcage.com>
 ---
- MAINTAINERS                       |   2 +
- arch/riscv/include/asm/irqflags.h |  43 ++++++-
- arch/riscv/include/asm/pvm_pvcs.h | 102 +++++++++++++++++
- arch/riscv/include/asm/tlbflush.h |  15 +++
- arch/riscv/kernel/Makefile        |   2 +
- arch/riscv/kernel/asm-offsets.c   |  16 +++
- arch/riscv/kernel/entry.S         |  10 ++
- arch/riscv/kernel/entry_pvm.S     | 180 +++++++++++++++++++++++++++++
- arch/riscv/kernel/pvm_guest.c     | 182 ++++++++++++++++++++++++++++++
- arch/riscv/kernel/setup.c         |   3 +-
- arch/riscv/kernel/smpboot.c       |   2 +
- arch/riscv/mm/context.c           |  14 ++-
- 12 files changed, 565 insertions(+), 6 deletions(-)
- create mode 100644 arch/riscv/include/asm/pvm_pvcs.h
- create mode 100644 arch/riscv/kernel/entry_pvm.S
- create mode 100644 arch/riscv/kernel/pvm_guest.c
+ tools/testing/selftests/kvm/Makefile.kvm      |   3 +
+ .../selftests/kvm/riscv/pvm_huge_test.c       | 316 ++++++++
+ .../selftests/kvm/riscv/pvm_race_test.c       | 735 ++++++++++++++++++
+ tools/testing/selftests/kvm/riscv/pvm_test.c  | 495 ++++++++++++
+ 4 files changed, 1549 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_huge_test.c
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_race_test.c
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_test.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 06176e966d..57a09d9d79 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14733,8 +14733,10 @@ S:	Maintained
- T:	git https://github.com/kvm-riscv/linux.git riscv_kvm_next
- F:	Documentation/virt/kvm/riscv/
- F:	arch/riscv/include/asm/kvm*
-+F:	arch/riscv/include/asm/pvm_pvcs.h
- F:	arch/riscv/include/uapi/asm/kvm*
- F:	arch/riscv/include/uapi/asm/pvm*.h
-+F:	arch/riscv/kernel/*pvm*
- F:	arch/riscv/kvm/
- F:	tools/testing/selftests/kvm/*/riscv/
- F:	tools/testing/selftests/kvm/riscv/
-diff --git a/arch/riscv/include/asm/irqflags.h b/arch/riscv/include/asm/irqflags.h
-index 6fd8cbfcfc..7b0f6203b2 100644
---- a/arch/riscv/include/asm/irqflags.h
-+++ b/arch/riscv/include/asm/irqflags.h
-@@ -3,33 +3,57 @@
-  * Copyright (C) 2012 Regents of the University of California
-  */
- 
--
- #ifndef _ASM_RISCV_IRQFLAGS_H
- #define _ASM_RISCV_IRQFLAGS_H
- 
- #include <asm/csr.h>
-+#include <asm/pvm_pvcs.h>
- 
- /* read interrupt enabled status */
- static inline unsigned long arch_local_save_flags(void)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available)) {
-+		unsigned long fl;
-+
-+		if (pvm_pvcs_save_flags(&fl))
-+			return fl;
-+	}
-+#endif
- 	return csr_read(CSR_STATUS);
- }
- 
- /* unconditionally enable interrupts */
- static inline void arch_local_irq_enable(void)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_irq_enable())
-+		return;
-+#endif
- 	csr_set(CSR_STATUS, SR_IE);
- }
- 
- /* unconditionally disable interrupts */
- static inline void arch_local_irq_disable(void)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_irq_disable())
-+		return;
-+#endif
- 	csr_clear(CSR_STATUS, SR_IE);
- }
- 
- /* get status and disable interrupts */
- static inline unsigned long arch_local_irq_save(void)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available)) {
-+		unsigned long flags;
-+
-+		if (pvm_pvcs_irq_save(&flags))
-+			return flags;
-+	}
-+#endif
- 	return csr_read_clear(CSR_STATUS, SR_IE);
- }
- 
-@@ -42,12 +66,29 @@ static inline int arch_irqs_disabled_flags(unsigned long flags)
- /* test hardware interrupt enable bit */
- static inline int arch_irqs_disabled(void)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available)) {
-+		int ret = pvm_pvcs_irqs_disabled();
-+
-+		if (ret >= 0)
-+			return ret;
-+	}
-+#endif
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
- 
- /* set interrupt enabled status */
- static inline void arch_local_irq_restore(unsigned long flags)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available)) {
-+		if (flags & SR_IE)
-+			arch_local_irq_enable();
-+		else
-+			arch_local_irq_disable();
-+		return;
-+	}
-+#endif
- 	csr_set(CSR_STATUS, flags & SR_IE);
- }
- 
-diff --git a/arch/riscv/include/asm/pvm_pvcs.h b/arch/riscv/include/asm/pvm_pvcs.h
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index b109eb4cc0..aaf4dfc185 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -237,6 +237,9 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
+ TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
+ TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
+ TEST_GEN_PROGS_riscv += riscv/ebreak_test
++TEST_GEN_PROGS_riscv += riscv/pvm_test
++TEST_GEN_PROGS_riscv += riscv/pvm_huge_test
++TEST_GEN_PROGS_riscv += riscv/pvm_race_test
+ TEST_GEN_PROGS_riscv += access_tracking_perf_test
+ TEST_GEN_PROGS_riscv += arch_timer
+ TEST_GEN_PROGS_riscv += coalesced_io_test
+diff --git a/tools/testing/selftests/kvm/riscv/pvm_huge_test.c b/tools/testing/selftests/kvm/riscv/pvm_huge_test.c
 new file mode 100644
-index 0000000000..f0e6ecebd4
+index 0000000000..508c7f2fb2
 --- /dev/null
-+++ b/arch/riscv/include/asm/pvm_pvcs.h
-@@ -0,0 +1,102 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_RISCV_PVM_PVCS_H
-+#define _ASM_RISCV_PVM_PVCS_H
-+
-+#ifdef CONFIG_PVM_GUEST
-+#include <linux/types.h>
-+#include <linux/compiler.h>
-+#include <asm/csr.h>
-+#include <uapi/asm/pvm_para.h>
-+
-+static inline unsigned long pvm_hypercall0(unsigned long nr)
-+{
-+	register unsigned long a7 __asm__("a7") = nr;
-+	register unsigned long a0 __asm__("a0");
-+	register unsigned long a1 __asm__("a1");
-+	__asm__ volatile("ecall" : "=r"(a0), "=r"(a1) : "r"(a7) : "memory");
-+	return a0;
-+}
-+
-+static inline unsigned long pvm_hypercall1(unsigned long nr, unsigned long arg0)
-+{
-+	register unsigned long a7 __asm__("a7") = nr;
-+	register unsigned long a0 __asm__("a0") = arg0;
-+	register unsigned long a1 __asm__("a1");
-+	__asm__ volatile("ecall" : "+r"(a0), "=r"(a1) : "r"(a7) : "memory");
-+	return a0;
-+}
-+
-+static inline unsigned long pvm_hypercall2(unsigned long nr, unsigned long arg0,
-+					   unsigned long arg1)
-+{
-+	register unsigned long a7 __asm__("a7") = nr;
-+	register unsigned long a0 __asm__("a0") = arg0;
-+	register unsigned long a1 __asm__("a1") = arg1;
-+	__asm__ volatile("ecall" : "+r"(a0), "+r"(a1) : "r"(a7) : "memory");
-+	return a0;
-+}
-+
++++ b/tools/testing/selftests/kvm/riscv/pvm_huge_test.c
+@@ -0,0 +1,316 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
 +/*
-+ * Probe for a PVM host with ecall(PVM_HC_FEATURES). U-mode cannot read
-+ * sstatus.SPP to detect its privilege level. PVM_HC_FEATURES lies outside
-+ * the allocated SBI EID ranges, so M-mode firmware returns
-+ * SBI_ERR_NOT_SUPPORTED, as does a native S-mode kernel.
++ * Verify 2 MiB PVM shadow hugepages: creation on THP-backed memory,
++ * on-demand 4 KiB splitting for dirty logging, and page-granular
++ * mmu_notifier invalidation of a 2 MiB shadow leaf.
 + */
-+static inline bool pvm_detect(void)
++#include "kselftest.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <stdint.h>
++#include <stddef.h>
++#include <string.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <errno.h>
++#include <sys/mman.h>
++#include <sys/ioctl.h>
++#include <linux/kvm.h>
++
++#define RAM_SIZE	(16UL << 20)
++#define RAM_BASE	0x80000000UL
++#define CODE_OFF	0x100000UL
++#define RES_OFF		0x200000UL
++#define DATA_OFF	0x400000UL
++
++static int kvm_fd, vmfd, vfd, stats_fd;
++static uint8_t *ram;
++static struct kvm_run *run;
++
++static uint32_t rv_lui(int rd, uint32_t imm20)
 +{
-+	return pvm_hypercall0(PVM_HC_FEATURES) == PVM_RISCV_MAGIC;
++	return (imm20 << 12) | (rd << 7) | 0x37;
 +}
 +
-+extern bool pvm_pvcs_available;
-+bool pvm_pvcs_cpu_active(void);
-+struct pvm_riscv_vcpu_struct *pvm_pvcs(void);
-+int pvm_pvcs_irq_enable(void);
-+bool pvm_pvcs_irq_disable(void);
-+int pvm_pvcs_save_flags(unsigned long *flags);
-+bool pvm_pvcs_irq_save(unsigned long *flags);
-+int pvm_pvcs_irqs_disabled(void);
-+extern char pvm_event_entry[];
-+extern char pvm_syscall_entry[];
-+void pvm_guest_init(void);
-+void pvm_cpu_init(unsigned int cpu);
-+
-+static inline void pvm_pvcs_fence(void)
++static uint32_t rv_addi(int rd, int rs1, int imm)
 +{
-+	__asm__ __volatile__ ("fence rw, rw" : : : "memory");
++	return ((uint32_t)(imm & 0xfff) << 20) | (rs1 << 15) | (rd << 7) | 0x13;
 +}
 +
-+static inline void pvm_write_satp(unsigned long satp)
++static uint32_t rv_ld(int rd, int rs1, int imm)
 +{
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active())
-+		pvm_hypercall2(PVM_HC_LOAD_PGTBL, PVM_LOAD_PGTBL_FLAGS_TLB, satp);
-+	else
-+		csr_write(CSR_SATP, satp);
++	return ((uint32_t)(imm & 0xfff) << 20) | (rs1 << 15) | (3 << 12) | (rd << 7) | 0x03;
 +}
 +
-+static inline void pvm_local_flush_tlb_all(void)
++static uint32_t rv_sd(int rs2, int rs1, int imm)
 +{
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active())
-+		pvm_hypercall0(PVM_HC_TLB_FLUSH);
-+	else
-+		__asm__ __volatile__ ("sfence.vma" : : : "memory");
++	uint32_t u = (uint32_t)imm & 0xfff;
++
++	return ((u >> 5) << 25) | (rs2 << 20) | (rs1 << 15) | (3 << 12) |
++	       ((u & 0x1f) << 7) | 0x23;
 +}
 +
-+static inline void pvm_local_flush_tlb_page(unsigned long addr)
++static void li32(uint32_t *c, int *n, int rd, uint32_t val)
 +{
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active())
-+		pvm_hypercall1(PVM_HC_TLB_INVLPG, addr);
-+	else
-+		__asm__ __volatile__ ("sfence.vma %0" : : "r" (addr) : "memory");
-+}
-+#else
-+#include <asm/csr.h>
-+static inline bool pvm_detect(void) { return false; }
-+static inline void pvm_guest_init(void) {}
-+static inline void pvm_cpu_init(unsigned int cpu) {}
-+static inline void pvm_write_satp(unsigned long satp)
-+{
-+	csr_write(CSR_SATP, satp);
-+}
-+#endif
++	int32_t lo = (int32_t)(val << 20) >> 20;
++	uint32_t hi = (uint32_t)((int32_t)(val - lo)) >> 12;
 +
-+#endif /* _ASM_RISCV_PVM_PVCS_H */
-diff --git a/arch/riscv/include/asm/tlbflush.h b/arch/riscv/include/asm/tlbflush.h
-index 9636d07fe9..8e9d5d980f 100644
---- a/arch/riscv/include/asm/tlbflush.h
-+++ b/arch/riscv/include/asm/tlbflush.h
-@@ -10,6 +10,9 @@
- #include <linux/mm_types.h>
- #include <asm/smp.h>
- #include <asm/errata_list.h>
-+#ifdef CONFIG_PVM_GUEST
-+#include <asm/pvm_pvcs.h>
-+#endif
- 
- #define FLUSH_TLB_MAX_SIZE      ((unsigned long)-1)
- #define FLUSH_TLB_NO_ASID       ((unsigned long)-1)
-@@ -40,6 +43,12 @@ static inline void local_sinval_vma(unsigned long vma, unsigned long asid)
- 
- static inline void local_flush_tlb_all(void)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active()) {
-+		pvm_local_flush_tlb_all();
-+		return;
++	c[(*n)++] = rv_lui(rd, hi);
++	c[(*n)++] = rv_addi(rd, rd, lo);
++	/* Zero-extend the 32-bit value sign-extended by lui on RV64 */
++	c[(*n)++] = (32U << 20) | (rd << 15) | (1 << 12) | (rd << 7) | 0x13;
++	c[(*n)++] = (32U << 20) | (rd << 15) | (5 << 12) | (rd << 7) | 0x13;
++}
++
++/* s1 = t0 + offset, built with 12-bit signed immediates */
++static void emit_add_off(uint32_t *c, int *n, unsigned int offset)
++{
++	while (offset >= 2048) {
++		c[(*n)++] = rv_addi(9, 9, 0x7ff);
++		c[(*n)++] = rv_addi(9, 9, 1);
++		offset -= 2048;
 +	}
-+#endif
- 	__asm__ __volatile__ ("sfence.vma" : : : "memory");
- }
- 
-@@ -54,6 +63,12 @@ static inline void local_flush_tlb_all_asid(unsigned long asid)
- /* Flush one page from local TLB */
- static inline void local_flush_tlb_page(unsigned long addr)
- {
-+#ifdef CONFIG_PVM_GUEST
-+	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active()) {
-+		pvm_local_flush_tlb_page(addr);
-+		return;
++	if (offset)
++		c[(*n)++] = rv_addi(9, 9, offset);
++}
++
++static void emit_srst(uint32_t *c, int *n)
++{
++	li32(c, n, 17, 0x53525354);
++	c[(*n)++] = rv_addi(16, 0, 0);
++	c[(*n)++] = rv_addi(10, 0, 0);
++	c[(*n)++] = rv_addi(11, 0, 0);
++	c[(*n)++] = 0x00000073;
++}
++
++static int one_reg(int reg_id, uint64_t val, int set)
++{
++	struct kvm_one_reg r = {
++		.id = KVM_REG_RISCV | KVM_REG_SIZE_U64 | reg_id,
++		.addr = (uint64_t)&val,
++	};
++
++	return ioctl(vfd, set ? KVM_SET_ONE_REG : KVM_GET_ONE_REG, &r);
++}
++
++static void run_guest(void)
++{
++	if (ioctl(vfd, KVM_RUN, 0) < 0) {
++		perror("KVM_RUN");
++		exit(1);
 +	}
-+#endif
- 	ALT_SFENCE_VMA_ADDR(addr);
- }
- 
-diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-index f54c336bf5..e1cdb60500 100644
---- a/arch/riscv/kernel/Makefile
-+++ b/arch/riscv/kernel/Makefile
-@@ -131,3 +131,5 @@ obj-$(CONFIG_GENERIC_CPU_VULNERABILITIES) += bugs.o
- obj-$(CONFIG_RISCV_USER_CFI) += usercfi.o
- 
- obj-$(CONFIG_RISCV_ISA_SSQOSID) += qos.o
++	if (run->exit_reason != KVM_EXIT_SYSTEM_EVENT) {
++		fprintf(stderr, "unexpected exit reason %d\n", run->exit_reason);
++		exit(1);
++	}
++}
 +
-+obj-$(CONFIG_PVM_GUEST)	+= pvm_guest.o entry_pvm.o
-diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-offsets.c
-index a75f0cfea1..f9889d18fa 100644
---- a/arch/riscv/kernel/asm-offsets.c
-+++ b/arch/riscv/kernel/asm-offsets.c
-@@ -6,6 +6,7 @@
- #define COMPILE_OFFSETS
- 
- #include <linux/kbuild.h>
-+#include <uapi/asm/pvm_para.h>
- #include <linux/mm.h>
- #include <linux/sched.h>
- #include <linux/ftrace.h>
-@@ -539,4 +540,19 @@ void asm_offsets(void)
- 	DEFINE(SBI_FWFT_SHADOW_STACK, SBI_FWFT_SHADOW_STACK);
- 	DEFINE(SBI_FWFT_SET_FLAG_LOCK, SBI_FWFT_SET_FLAG_LOCK);
- #endif
++static void read_vm_stats(int stats_fd, const char *key_mapped, const char *key_split,
++			  long long *mapped, long long *split)
++{
++	struct kvm_stats_header hdr;
++	struct kvm_stats_desc descs[64];
++	uint64_t values[64];
++	size_t desc_sz;
 +
-+#ifdef CONFIG_PVM_GUEST
-+	OFFSET(PVCS_EVENT_FLAGS, pvm_riscv_vcpu_struct, event_flags);
-+	OFFSET(PVCS_SEPC, pvm_riscv_vcpu_struct, sepc);
-+	OFFSET(PVCS_SSTATUS, pvm_riscv_vcpu_struct, sstatus);
-+	OFFSET(PVCS_SP, pvm_riscv_vcpu_struct, sp);
-+	OFFSET(PVCS_TP, pvm_riscv_vcpu_struct, tp);
-+	OFFSET(PVCS_RA, pvm_riscv_vcpu_struct, ra);
-+	OFFSET(PVCS_GP, pvm_riscv_vcpu_struct, gp);
-+	OFFSET(PVCS_T0, pvm_riscv_vcpu_struct, t0);
-+	OFFSET(PVCS_A0, pvm_riscv_vcpu_struct, a0);
-+	OFFSET(PVCS_S0, pvm_riscv_vcpu_struct, s0);
-+	OFFSET(PVCS_KERNEL_SP, pvm_riscv_vcpu_struct, kernel_sp);
-+	OFFSET(PVCS_KERNEL_TP, pvm_riscv_vcpu_struct, kernel_tp);
-+#endif
- }
-diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
-index 628b85e391..086a41c93a 100644
---- a/arch/riscv/kernel/entry.S
-+++ b/arch/riscv/kernel/entry.S
-@@ -210,6 +210,7 @@ SYM_CODE_START(handle_exception)
- 	/* Load the kernel shadow call stack pointer if coming from userspace */
- 	scs_load_current_if_from_user s1, s5
- 
-+SYM_CODE_START(pvm_handle_exception_common)
- #ifdef CONFIG_RISCV_ISA_V_PREEMPTIVE
- 	move a0, sp
- 	call riscv_v_context_nesting_start
-@@ -250,6 +251,15 @@ ASM_NOKPROBE(handle_exception)
-  *  - ret_from_fork
-  */
- SYM_CODE_START_NOALIGN(ret_from_exception)
-+#ifdef CONFIG_PVM_GUEST
-+	lw t0, TASK_TI_CPU_NUM(tp)
-+	la t1, pvm_pvcs_actives
-+	add t1, t1, t0
-+	lbu t0, 0(t1)
-+	beqz t0, 991f
-+	tail pvm_ret_from_exception
-+991:
-+#endif
- 	REG_L s0, PT_STATUS(sp)
- #ifdef CONFIG_RISCV_M_MODE
- 	/* the MPP value is too large to be used as an immediate arg for addi */
-diff --git a/arch/riscv/kernel/entry_pvm.S b/arch/riscv/kernel/entry_pvm.S
-new file mode 100644
-index 0000000000..76e0b3538a
---- /dev/null
-+++ b/arch/riscv/kernel/entry_pvm.S
-@@ -0,0 +1,180 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * RISC-V PVM PVCS event entries and return path.
-+ *
-+ * The hypervisor has already built a standard struct pt_regs on the guest
-+ * kernel stack (pvcs->kernel_sp for user-origin events, interrupted sp for
-+ * supervisor-origin events) and masked PVCS IF.
-+ */
-+#include <linux/linkage.h>
-+#include <asm/asm.h>
-+#include <asm/csr.h>
-+#include <asm/asm-offsets.h>
-+#include <asm/scs.h>
-+#include <uapi/asm/pvm_para.h>
++	*mapped = *split = 0;
++	if (stats_fd < 0)
++		return;
++	if (pread(stats_fd, &hdr, sizeof(hdr), 0) != sizeof(hdr))
++		return;
++	if (hdr.num_desc > 64)
++		return;
++	desc_sz = sizeof(struct kvm_stats_desc) + hdr.name_size;
++	if (pread(stats_fd, descs, hdr.num_desc * desc_sz, hdr.desc_offset) < 0)
++		return;
++	if (pread(stats_fd, values, hdr.num_desc * sizeof(uint64_t), hdr.data_offset) < 0)
++		return;
++	for (unsigned int i = 0; i < hdr.num_desc; i++) {
++		const char *name = (const char *)descs + i * desc_sz +
++				   offsetof(struct kvm_stats_desc, name);
 +
-+/* PVCS_* offsets are generated from asm-offsets.c */
++		if (!strcmp(name, key_mapped))
++			*mapped = values[i];
++		else if (!strcmp(name, key_split))
++			*split = values[i];
++	}
++}
 +
-+	.section .irqentry.text, "ax"
-+	.option push
-+	.option norelax
-+	.option norvc
-+	.align 6
-+SYM_CODE_START(pvm_syscall_entry)
-+	j .Lpvm_from_user
-+	.align 6
-+SYM_CODE_START(pvm_event_entry)
-+.Lpvm_from_user:
-+	nop
-+	load_global_pointer
-+	scs_load_current
-+	REG_L t0, PT_SP(sp)
-+	REG_S t0, TASK_TI_USER_SP(tp)
-+	REG_L s4, PT_CAUSE(sp)
-+	tail pvm_handle_exception_common
++static void setup_vm(void)
++{
++	struct kvm_userspace_memory_region mr = {0};
++	int mmap_sz;
 +
-+	. = pvm_event_entry + PVM_EVENT_ENTRY_SUP_OFFSET
-+SYM_CODE_START(pvm_sup_event_entry)
-+	load_global_pointer
-+	REG_L s4, PT_CAUSE(sp)
-+	/* Kernel page fault: flush shadow TLB in case a vmalloc mapping appeared */
-+	li t0, 12
-+	beq s4, t0, .Lpvm_sup_pf
-+	li t0, 13
-+	beq s4, t0, .Lpvm_sup_pf
-+	li t0, 15
-+	beq s4, t0, .Lpvm_sup_pf
-+	tail pvm_handle_exception_common
-+.Lpvm_sup_pf:
-+	REG_L t0, PT_BADADDR(sp)
-+	bltz t0, 1f
-+	tail pvm_handle_exception_common
-+1:
-+	li a7, PVM_HC_TLB_FLUSH
-+	ecall
-+	REG_L s4, PT_CAUSE(sp)
-+	tail pvm_handle_exception_common
-+SYM_CODE_END(pvm_sup_event_entry)
++	vmfd = ioctl(kvm_fd, KVM_CREATE_VM, 0);
++	ram = mmap(NULL, RAM_SIZE, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	madvise(ram, RAM_SIZE, MADV_HUGEPAGE);
++	memset(ram, 0, RAM_SIZE);
++	/* Synchronously collapse into THPs so the test does not depend on defrag */
++	(void)madvise(ram, RAM_SIZE, MADV_COLLAPSE);
++	memset(ram + DATA_OFF, 0x11, 2UL << 20);
++	mr.slot = 0;
++	mr.guest_phys_addr = RAM_BASE;
++	mr.memory_size = RAM_SIZE;
++	mr.userspace_addr = (uint64_t)ram;
++	if (ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr)) {
++		perror("KVM_SET_USER_MEMORY_REGION");
++		exit(1);
++	}
++	stats_fd = ioctl(vmfd, KVM_GET_STATS_FD, 0);
++	vfd = ioctl(vmfd, KVM_CREATE_VCPU, 0);
++	mmap_sz = ioctl(kvm_fd, KVM_GET_VCPU_MMAP_SIZE, 0);
++	run = mmap(NULL, mmap_sz, PROT_READ | PROT_WRITE, MAP_SHARED, vfd, 0);
++	one_reg(KVM_REG_RISCV_CORE | KVM_REG_RISCV_CORE_REG(regs.pc),
++		RAM_BASE + CODE_OFF, 1);
++}
 +
-+/*
-+ * Called from ret_from_exception when pvm_pvcs_actives[cpu] is set.
-+ * All GPRs are saved in pt_regs(sp).
-+ */
-+SYM_CODE_START_NOALIGN(pvm_ret_from_exception)
-+	REG_L s0, PT_STATUS(sp)
-+	andi s0, s0, SR_SPP
-+	bnez s0, .Lpvm_ret_sup
++static void teardown_vm(void)
++{
++	close(stats_fd);
++	close(vfd);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
 +
-+	/* Return to PVM user mode via PVCS + PVM_HC_ERETU. */
-+#ifdef CONFIG_RISCV_ISA_V_PREEMPTIVE
-+	move a0, sp
-+	call riscv_v_context_nesting_end
-+#endif
-+#ifdef CONFIG_KSTACK_ERASE
-+	call stackleak_erase_on_task_stack
-+#endif
-+	addi t0, sp, PT_SIZE_ON_STACK
-+	REG_S t0, TASK_TI_KERNEL_SP(tp)
-+	scs_save_current
-+	addi t0, sp, PT_SIZE_ON_STACK
++/* Emit guest code reading DATA_OFF + read_off into res[res_idx] */
++static void emit_read(uint32_t *c, int *n, unsigned int read_off, int res_idx)
++{
++	li32(c, n, 5, RAM_BASE + DATA_OFF);
++	li32(c, n, 6, RAM_BASE + RES_OFF);
++	c[(*n)++] = rv_addi(9, 5, 0);
++	emit_add_off(c, n, read_off);
++	c[(*n)++] = rv_ld(7, 9, 0);
++	c[(*n)++] = rv_sd(7, 6, res_idx * 8);
++	emit_srst(c, n);
++}
 +
-+	lw t2, TASK_TI_CPU_NUM(tp)
-+	slli t2, t2, 3
-+	la t1, pvm_pvcs_vas
-+	add t1, t1, t2
-+	ld t1, 0(t1)
-+	sd tp, PVCS_KERNEL_TP(t1)
-+	sd t0, PVCS_KERNEL_SP(t1)
++static void test_huge_dirty_split(long long m0, long long s0)
++{
++	struct kvm_userspace_memory_region mr = {
++		.slot = 0,
++		.flags = KVM_MEM_LOG_DIRTY_PAGES,
++		.guest_phys_addr = RAM_BASE,
++		.memory_size = RAM_SIZE,
++		.userspace_addr = (uint64_t)ram,
++	};
++	uint64_t dwords[64] = {0};
++	struct kvm_dirty_log log = { .slot = 0, .dirty_bitmap = dwords };
++	volatile uint64_t *res;
++	long long m1, s1;
++	uint32_t *c;
++	int n = 0, total_dirty = 0;
++	int data_word = (DATA_OFF + 0x1000) >> 18;
++	int data_bit = ((DATA_OFF + 0x1000) >> 12) & 63;
 +
-+	REG_L a2, PT_EPC(sp)
-+
-+	sd a2, PVCS_SEPC(t1)
-+	REG_L t0, PT_STATUS(sp)
-+	sd t0, PVCS_SSTATUS(t1)
-+	REG_L t0, PT_SP(sp)
-+	sd t0, PVCS_SP(t1)
-+	REG_L t0, PT_TP(sp)
-+	sd t0, PVCS_TP(t1)
-+	REG_L t0, PT_RA(sp)
-+	sd t0, PVCS_RA(t1)
-+	REG_L t0, PT_GP(sp)
-+	sd t0, PVCS_GP(t1)
-+	REG_L t0, PT_T0(sp)
-+	sd t0, (PVCS_T0 + 0)(t1)
-+	REG_L t0, PT_T1(sp)
-+	sd t0, (PVCS_T0 + 8)(t1)
-+	REG_L t0, PT_T2(sp)
-+	sd t0, (PVCS_T0 + 16)(t1)
-+	REG_L t0, PT_T3(sp)
-+	sd t0, (PVCS_T0 + 24)(t1)
-+	REG_L t0, PT_T4(sp)
-+	sd t0, (PVCS_T0 + 32)(t1)
-+	REG_L t0, PT_T5(sp)
-+	sd t0, (PVCS_T0 + 40)(t1)
-+	REG_L t0, PT_T6(sp)
-+	sd t0, (PVCS_T0 + 48)(t1)
-+	REG_L t0, PT_A0(sp)
-+	sd t0, (PVCS_A0 + 0)(t1)
-+	REG_L t0, PT_A1(sp)
-+	sd t0, (PVCS_A0 + 8)(t1)
-+	REG_L t0, PT_A2(sp)
-+	sd t0, (PVCS_A0 + 16)(t1)
-+	REG_L t0, PT_A3(sp)
-+	sd t0, (PVCS_A0 + 24)(t1)
-+	REG_L t0, PT_A4(sp)
-+	sd t0, (PVCS_A0 + 32)(t1)
-+	REG_L t0, PT_A5(sp)
-+	sd t0, (PVCS_A0 + 40)(t1)
-+	REG_L t0, PT_A6(sp)
-+	sd t0, (PVCS_A0 + 48)(t1)
-+	REG_L t0, PT_A7(sp)
-+	sd t0, (PVCS_A0 + 56)(t1)
-+	REG_L t0, PT_S0(sp)
-+	sd t0, (PVCS_S0 + 0)(t1)
-+	REG_L t0, PT_S1(sp)
-+	sd t0, (PVCS_S0 + 8)(t1)
-+	REG_L t0, PT_S2(sp)
-+	sd t0, (PVCS_S0 + 16)(t1)
-+	REG_L t0, PT_S3(sp)
-+	sd t0, (PVCS_S0 + 24)(t1)
-+	REG_L t0, PT_S4(sp)
-+	sd t0, (PVCS_S0 + 32)(t1)
-+	REG_L t0, PT_S5(sp)
-+	sd t0, (PVCS_S0 + 40)(t1)
-+	REG_L t0, PT_S6(sp)
-+	sd t0, (PVCS_S0 + 48)(t1)
-+	REG_L t0, PT_S7(sp)
-+	sd t0, (PVCS_S0 + 56)(t1)
-+	REG_L t0, PT_S8(sp)
-+	sd t0, (PVCS_S0 + 64)(t1)
-+	REG_L t0, PT_S9(sp)
-+	sd t0, (PVCS_S0 + 72)(t1)
-+	REG_L t0, PT_S10(sp)
-+	sd t0, (PVCS_S0 + 80)(t1)
-+	REG_L t0, PT_S11(sp)
-+	sd t0, (PVCS_S0 + 88)(t1)
++	setup_vm();
++	mr.userspace_addr = (uint64_t)ram;
++	res = (volatile uint64_t *)(ram + RES_OFF);
++	c = (uint32_t *)(ram + CODE_OFF);
 +
 +	/*
-+	 * Keep PVCS IF masked until PVM_HC_ERETU: the hypervisor switches to
-+	 * user mode, sets IF and delivers any pending interrupt atomically as
-+	 * a user-origin event. Enabling IF before ERETU would allow an IRQ to
-+	 * preempt or migrate this task while its user registers reside in the
-+	 * per-CPU PVCS page rather than in pt_regs on its own kernel stack.
++	 * Map the 2 MiB data block read-only via dirty logging, then store to
++	 * DATA_OFF + 0x1000 to force an on-demand split of the 2 MiB leaf.
 +	 */
-+	fence rw, rw
-+	li a7, PVM_HC_ERETU
-+	ecall
-+1:	j 1b
++	li32(c, &n, 5, RAM_BASE + DATA_OFF);
++	li32(c, &n, 6, RAM_BASE + RES_OFF);
++	c[n++] = rv_ld(7, 5, 0);
++	c[n++] = rv_sd(7, 6, 0);
++	li32(c, &n, 8, 0xdead);
++	c[n++] = rv_addi(9, 5, 0);
++	emit_add_off(c, &n, 0x1000);
++	c[n++] = rv_sd(8, 9, 0);
++	emit_srst(c, &n);
 +
-+.Lpvm_ret_sup:
-+#ifdef CONFIG_RISCV_ISA_V_PREEMPTIVE
-+	move a0, sp
-+	call riscv_v_context_nesting_end
-+#endif
-+	mv a0, sp
-+	li a7, PVM_HC_SRET
-+	ecall
-+1:	j 1b
-+SYM_CODE_END(pvm_ret_from_exception)
++	if (ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr)) {
++		perror("KVM_SET_USER_MEMORY_REGION");
++		exit(1);
++	}
++	run_guest();
++	read_vm_stats(stats_fd, "pvm_shadow_huge_mapped", "pvm_shadow_huge_split", &m1, &s1);
 +
-+	.option pop
-diff --git a/arch/riscv/kernel/pvm_guest.c b/arch/riscv/kernel/pvm_guest.c
++	if (ioctl(vmfd, KVM_GET_DIRTY_LOG, &log)) {
++		perror("KVM_GET_DIRTY_LOG");
++		exit(1);
++	}
++	for (int i = 0; i < 64; i++)
++		total_dirty += __builtin_popcountll(dwords[i]);
++
++	ksft_test_result(m1 > m0 && s1 > s0 &&
++			 (dwords[data_word] & (1ULL << data_bit)) &&
++			 total_dirty == 2 && res[0] == 0x1111111111111111ULL,
++			 "2 MiB shadow hugepage dirty logging and 4 KiB split\n");
++	teardown_vm();
++}
++
++static void test_huge_madvise_split(long long m0, long long s0)
++{
++	volatile uint64_t *res;
++	long long m1 = 0, s1 = 0, m2, s2, m3, s3;
++	uint64_t first;
++	uint32_t *c;
++	int n = 0;
++
++	read_vm_stats(stats_fd, "pvm_shadow_huge_mapped", "pvm_shadow_huge_split", &m1, &s1);
++	setup_vm();
++	res = (volatile uint64_t *)(ram + RES_OFF);
++	c = (uint32_t *)(ram + CODE_OFF);
++
++	/* Without dirty logging, the store maps a writable 2 MiB shadow leaf */
++	li32(c, &n, 5, RAM_BASE + DATA_OFF);
++	li32(c, &n, 6, RAM_BASE + RES_OFF);
++	c[n++] = rv_addi(9, 5, 0);
++	emit_add_off(c, &n, 0x2000);
++	c[n++] = rv_addi(8, 0, 0x55);
++	c[n++] = rv_sd(8, 9, 0);
++	emit_add_off(c, &n, 0x1000);
++	c[n++] = rv_ld(7, 9, 0);
++	c[n++] = rv_sd(7, 6, 0);
++	emit_srst(c, &n);
++
++	*(uint64_t *)(ram + DATA_OFF + 0x3000) = 0xaa;
++	run_guest();
++	read_vm_stats(stats_fd, "pvm_shadow_huge_mapped", "pvm_shadow_huge_split", &m2, &s2);
++	first = res[0];
++
++	/* A 4 KiB invalidation inside the 2 MiB leaf splits it on demand */
++	madvise(ram + DATA_OFF + 0x3000, 4096, MADV_DONTNEED);
++	*(uint64_t *)(ram + DATA_OFF + 0x3000) = 0xbb;
++
++	n = 0;
++	emit_read(c, &n, 0x3000, 1);
++	one_reg(KVM_REG_RISCV_CORE | KVM_REG_RISCV_CORE_REG(regs.pc),
++		RAM_BASE + CODE_OFF, 1);
++	run_guest();
++	read_vm_stats(stats_fd, "pvm_shadow_huge_mapped", "pvm_shadow_huge_split", &m3, &s3);
++
++	ksft_test_result(first == 0xaa && res[1] == 0xbb &&
++			 m2 > m1 && s3 > s2,
++			 "mmu_notifier 4 KiB invalidation of a 2 MiB shadow leaf\n");
++	teardown_vm();
++}
++
++int main(void)
++{
++	long long m0 = 0, s0 = 0;
++
++	alarm(60);
++	ksft_print_header();
++	ksft_set_plan(2);
++
++	kvm_fd = open("/dev/kvm", O_RDWR);
++	if (kvm_fd < 0)
++		ksft_exit_skip("/dev/kvm not available\n");
++	if (access("/sys/module/kvm_pvm", F_OK) != 0)
++		ksft_exit_skip("kvm-pvm backend not loaded\n");
++
++	if (access("/sys/kernel/mm/transparent_hugepage/enabled", R_OK) != 0)
++		ksft_exit_skip("transparent hugepages not available\n");
++
++	test_huge_dirty_split(m0, s0);
++	test_huge_madvise_split(m0, s0);
++	close(kvm_fd);
++	ksft_finished();
++	return 0;
++}
+diff --git a/tools/testing/selftests/kvm/riscv/pvm_race_test.c b/tools/testing/selftests/kvm/riscv/pvm_race_test.c
 new file mode 100644
-index 0000000000..59e36a4fe6
+index 0000000000..62d8d4ef13
 --- /dev/null
-+++ b/arch/riscv/kernel/pvm_guest.c
-@@ -0,0 +1,182 @@
++++ b/tools/testing/selftests/kvm/riscv/pvm_race_test.c
+@@ -0,0 +1,735 @@
++#include <errno.h>
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++/*
++ * Exercise PVM memslot updates, dirty logging of heavily aliased guest
++ * mappings, and concurrent SBI RFENCE, KVM_RUN re-entry, and mmu_notifier
++ * invalidations.
++ */
++#include "kselftest.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <stdint.h>
++#include <stddef.h>
++#include <string.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <errno.h>
++#include <pthread.h>
++#include <signal.h>
++#include <sys/mman.h>
++#include <sys/ioctl.h>
++#include <linux/kvm.h>
++#include <sys/wait.h>
++#include <asm/pvm_para.h>
++
++#define RAM_SIZE	(320UL << 20)
++#define RAM_BASE	0x80000000UL
++#define CODE_OFF	0x100000UL
++#define PT_OFF		0x200000UL
++#define DATA_OFF	0x400000UL
++#define DATA_GPA	(RAM_BASE + DATA_OFF)
++#define NR_ALIASES	100
++
++static int kvm_fd, vmfd;
++static uint8_t *ram;
++static int vfd[2];
++static struct kvm_run *run[2];
++static volatile int stop_flag;
++static volatile int race_errors;
++static volatile long rfence_runs, mmio_exits, run_calls0, run_calls1;
++
++static void on_usr1(int sig)
++{
++	(void)sig;
++}
++
++static uint32_t rv_lui(int rd, uint32_t imm20)
++{
++	return (imm20 << 12) | (rd << 7) | 0x37;
++}
++
++static uint32_t rv_addi(int rd, int rs1, int imm)
++{
++	return ((uint32_t)(imm & 0xfff) << 20) | (rs1 << 15) | (rd << 7) | 0x13;
++}
++
++static uint32_t rv_ld(int rd, int rs1, int imm)
++{
++	return ((uint32_t)(imm & 0xfff) << 20) | (rs1 << 15) | (3 << 12) | (rd << 7) | 0x03;
++}
++
++static uint32_t rv_sd(int rs2, int rs1, int imm)
++{
++	uint32_t u = (uint32_t)imm & 0xfff;
++
++	return ((u >> 5) << 25) | (rs2 << 20) | (rs1 << 15) | (3 << 12) |
++	       ((u & 0x1f) << 7) | 0x23;
++}
++
++static void li32(uint32_t *c, int *n, int rd, uint32_t val)
++{
++	int32_t lo = (int32_t)(val << 20) >> 20;
++	uint32_t hi = (uint32_t)((int32_t)(val - lo)) >> 12;
++
++	c[(*n)++] = rv_lui(rd, hi);
++	c[(*n)++] = rv_addi(rd, rd, lo);
++	c[(*n)++] = (32U << 20) | (rd << 15) | (1 << 12) | (rd << 7) | 0x13;
++	c[(*n)++] = (32U << 20) | (rd << 15) | (5 << 12) | (rd << 7) | 0x13;
++}
++
++static void emit_srst(uint32_t *c, int *n)
++{
++	li32(c, n, 17, 0x53525354);
++	c[(*n)++] = rv_addi(16, 0, 0);
++	c[(*n)++] = rv_addi(10, 0, 0);
++	c[(*n)++] = rv_addi(11, 0, 0);
++	c[(*n)++] = 0x00000073;
++}
++
++static int one_reg(int fd, int reg_id, uint64_t val, int set)
++{
++	struct kvm_one_reg r = {
++		.id = KVM_REG_RISCV | KVM_REG_SIZE_U64 | reg_id,
++		.addr = (uint64_t)&val,
++	};
++
++	return ioctl(fd, set ? KVM_SET_ONE_REG : KVM_GET_ONE_REG, &r);
++}
++
++static int csr_reg(int off)
++{
++	return KVM_REG_RISCV_CSR | KVM_REG_RISCV_CSR_GENERAL |
++	       (off / sizeof(unsigned long));
++}
++
++static void setup_vm(void)
++{
++	struct kvm_userspace_memory_region mr = {0};
++
++	vmfd = ioctl(kvm_fd, KVM_CREATE_VM, 0);
++	{
++		struct kvm_enable_cap cap = {
++			.cap = KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2,
++			.args = { KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE },
++		};
++		ioctl(vmfd, KVM_ENABLE_CAP, &cap);
++	}
++	ram = mmap(NULL, RAM_SIZE, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	memset(ram, 0, RAM_SIZE);
++	mr.slot = 0;
++	mr.guest_phys_addr = RAM_BASE;
++	mr.memory_size = RAM_SIZE;
++	mr.userspace_addr = (uint64_t)ram;
++	if (ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr)) {
++		perror("KVM_SET_USER_MEMORY_REGION");
++		exit(1);
++	}
++}
++
++static void make_vcpu(int id, uint64_t pc)
++{
++	int sz = ioctl(kvm_fd, KVM_GET_VCPU_MMAP_SIZE, 0);
++
++	vfd[id] = ioctl(vmfd, KVM_CREATE_VCPU, id);
++	run[id] = mmap(NULL, sz, PROT_READ | PROT_WRITE, MAP_SHARED, vfd[id], 0);
++	one_reg(vfd[id], KVM_REG_RISCV_CORE | KVM_REG_RISCV_CORE_REG(regs.pc), pc, 1);
++}
++
++static void test_memslot_updates(void)
++{
++	struct kvm_userspace_memory_region mr = {
++		.slot = 0,
++		.flags = KVM_MEM_LOG_DIRTY_PAGES,
++		.guest_phys_addr = RAM_BASE,
++		.memory_size = RAM_SIZE,
++		.userspace_addr = (uint64_t)ram,
++	};
++	uint32_t *c;
++	int n = 0, rc;
++
++	setup_vm();
++	mr.userspace_addr = (uint64_t)ram;
++	make_vcpu(0, RAM_BASE + CODE_OFF);
++	c = (uint32_t *)(ram + CODE_OFF);
++	emit_srst(c, &n);
++	ioctl(vfd[0], KVM_RUN, 0);
++
++	/* Enable dirty logging on a populated slot, then delete the slot */
++	rc = ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr);
++	if (!rc) {
++		memset(&mr, 0, sizeof(mr));
++		mr.slot = 0;
++		rc = ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr);
++	}
++
++	ksft_test_result(rc == 0, "memslot KVM_MR_FLAGS_ONLY and KVM_MR_DELETE\n");
++	close(vfd[0]);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
++
++static void test_many_aliases_dirtylog(void)
++{
++	struct kvm_userspace_memory_region mr = {
++		.slot = 0,
++		.flags = KVM_MEM_LOG_DIRTY_PAGES,
++		.guest_phys_addr = RAM_BASE,
++		.memory_size = RAM_SIZE,
++		.userspace_addr = (uint64_t)ram,
++	};
++	uint64_t *pgd, *l1, *l1_hi;
++	size_t bytes = ((RAM_SIZE >> 12) + 63) / 64 * 8;
++	uint32_t *c;
++	int n = 0, loop, ok = 1;
++	int data_word = DATA_OFF >> 18;
++	int data_bit = (DATA_OFF >> 12) & 63;
++
++	setup_vm();
++	mr.userspace_addr = (uint64_t)ram;
++	make_vcpu(0, RAM_BASE + CODE_OFF);
++	if (ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr)) {
++		perror("KVM_SET_USER_MEMORY_REGION");
++		exit(1);
++	}
++
++	/*
++	 * Map DATA_GPA at NR_ALIASES distinct 4 KiB user GVAs so a single GFN
++	 * overflows a single rmap hash bucket batch during dirty-log WP walks.
++	 */
++	pgd = (uint64_t *)(ram + PT_OFF);
++	l1 = (uint64_t *)(ram + PT_OFF + 0x1000);
++	pgd[0] = (((RAM_BASE + PT_OFF + 0x1000) >> 12) << 10) | 1;
++	for (int x = 0; x < 4; x++) {
++		uint64_t *l0 = (uint64_t *)(ram + PT_OFF + 0x2000 + x * 0x1000);
++
++		l1[x] = (((RAM_BASE + PT_OFF + 0x2000 + x * 0x1000) >> 12) << 10) | 1;
++		for (int j = 0; j < 512; j++)
++			l0[j] = ((DATA_GPA >> 12) << 10) | 0xdf;
++	}
++
++	/* Map guest code at RAM_BASE via 2 MiB supervisor PMD leaves */
++	l1_hi = (uint64_t *)(ram + PT_OFF + 0x6000);
++	pgd[2] = (((RAM_BASE + PT_OFF + 0x6000) >> 12) << 10) | 1;
++	for (int j = 0; j < 16; j++)
++		l1_hi[j] = (((RAM_BASE + j * 0x200000UL) >> 12) << 10) | 0xcf;
++
++	c = (uint32_t *)(ram + CODE_OFF);
++	c[n++] = rv_addi(5, 0, 0);
++	c[n++] = rv_addi(6, 0, NR_ALIASES);
++	c[n++] = rv_addi(7, 0, 0x55);
++	loop = n;
++	c[n++] = rv_sd(7, 5, 0);
++	c[n++] = rv_addi(5, 5, 0x700);
++	c[n++] = rv_addi(5, 5, 0x700);
++	c[n++] = rv_addi(5, 5, 0x200);
++	c[n++] = rv_addi(6, 6, -1);
++	{
++		uint32_t off = (uint32_t)((loop - n) * 4);
++
++		c[n++] = (((off >> 12) & 1) << 31) | (((off >> 5) & 0x3f) << 25) |
++			 (0 << 20) | (6 << 15) | (1 << 12) |
++			 (((off >> 1) & 0xf) << 8) | (((off >> 11) & 1) << 7) | 0x63;
++	}
++	emit_srst(c, &n);
++
++	/* Enter guest supervisor mode (SPP=1) with Sv39 paging enabled */
++	one_reg(vfd[0], csr_reg(offsetof(struct kvm_riscv_csr, sstatus)), (1UL << 8) | (1UL << 18), 1);
++	one_reg(vfd[0], csr_reg(offsetof(struct kvm_riscv_csr, sepc)),
++		RAM_BASE + CODE_OFF, 1);
++	one_reg(vfd[0], csr_reg(offsetof(struct kvm_riscv_csr, satp)),
++		(8UL << 60) | ((RAM_BASE + PT_OFF) >> 12), 1);
++
++	for (int round = 0; round < 4; round++) {
++		uint64_t *bmp = calloc(1, bytes);
++		struct kvm_dirty_log dl = { .slot = 0, .dirty_bitmap = bmp };
++		struct kvm_clear_dirty_log cl = {
++			.slot = 0,
++			.first_page = 0,
++			.num_pages = RAM_SIZE >> 12,
++			.dirty_bitmap = bmp,
++		};
++
++		one_reg(vfd[0], KVM_REG_RISCV_CORE | KVM_REG_RISCV_CORE_REG(regs.pc),
++			RAM_BASE + CODE_OFF, 1);
++		if (ioctl(vfd[0], KVM_RUN, 0)) {
++			perror("KVM_RUN");
++			exit(1);
++		}
++		if (ioctl(vmfd, KVM_GET_DIRTY_LOG, &dl) ||
++		    !(bmp[data_word] & (1ULL << data_bit)))
++			ok = 0;
++
++		for (size_t i = 0; i < bytes / 8; i++)
++			bmp[i] = ~0ULL;
++		if (ioctl(vmfd, KVM_CLEAR_DIRTY_LOG, &cl)) {
++			perror("KVM_CLEAR_DIRTY_LOG");
++			exit(1);
++		}
++		free(bmp);
++	}
++
++	ksft_test_result(ok, "dirty logging with 100 GVA aliases of one GFN\n");
++	close(vfd[0]);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
++
++static void *vcpu0_rfence_worker(void *arg)
++{
++	(void)arg;
++	while (!stop_flag) {
++		__sync_fetch_and_add(&run_calls0, 1);
++		if (ioctl(vfd[0], KVM_RUN, 0) < 0) {
++			if (errno == EINTR)
++				continue;
++			race_errors++;
++			break;
++		}
++		if (run[0]->exit_reason != KVM_EXIT_SYSTEM_EVENT) {
++			race_errors++;
++			break;
++		}
++		__sync_fetch_and_add(&rfence_runs, 1);
++		one_reg(vfd[0], KVM_REG_RISCV_CORE | KVM_REG_RISCV_CORE_REG(regs.pc),
++			RAM_BASE + CODE_OFF, 1);
++	}
++	return NULL;
++}
++
++static void *vcpu1_reenter_worker(void *arg)
++{
++	(void)arg;
++	while (!stop_flag) {
++		run[1]->immediate_exit = 0;
++		__sync_fetch_and_add(&run_calls1, 1);
++		if (ioctl(vfd[1], KVM_RUN, 0) < 0) {
++			if (errno == EINTR)
++				continue;
++			race_errors++;
++			break;
++		}
++		if (run[1]->exit_reason == KVM_EXIT_MMIO &&
++		    run[1]->mmio.is_write && run[1]->mmio.len == 4) {
++			uint32_t v;
++
++			memcpy(&v, run[1]->mmio.data, 4);
++			if (v != 0x1234) {
++				race_errors++;
++				break;
++			}
++			__sync_fetch_and_add(&mmio_exits, 1);
++			one_reg(vfd[1], KVM_REG_RISCV_CORE | KVM_REG_RISCV_CORE_REG(regs.pc),
++				RAM_BASE + CODE_OFF + 0x1000, 1);
++		} else {
++			race_errors++;
++			break;
++		}
++	}
++	return NULL;
++}
++
++static void test_concurrent_races(void)
++{
++	struct kvm_userspace_memory_region mr = {
++		.slot = 0,
++		.flags = KVM_MEM_LOG_DIRTY_PAGES,
++		.guest_phys_addr = RAM_BASE,
++		.memory_size = RAM_SIZE,
++		.userspace_addr = (uint64_t)ram,
++	};
++	struct kvm_mp_state mp = { .mp_state = KVM_MP_STATE_RUNNABLE };
++	struct sigaction sa = { .sa_handler = on_usr1, .sa_flags = 0 };
++	size_t bmp_bytes = ((RAM_SIZE >> 12) + 63) / 64 * 8;
++	uint64_t *bmp = malloc(bmp_bytes);
++	uint32_t *c0, *c1;
++	pthread_t t0, t1;
++	int n = 0;
++
++	stop_flag = 0;
++	race_errors = 0;
++	rfence_runs = mmio_exits = 0;
++	setup_vm();
++	mr.userspace_addr = (uint64_t)ram;
++	make_vcpu(0, RAM_BASE + CODE_OFF);
++	make_vcpu(1, RAM_BASE + CODE_OFF + 0x1000);
++	if (ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mr)) {
++		perror("KVM_SET_USER_MEMORY_REGION");
++		exit(1);
++	}
++
++	/* CPU0: SBI RFENCE(mask=3), store to RAM, SRST */
++	c0 = (uint32_t *)(ram + CODE_OFF);
++	li32(c0, &n, 17, 0x52464e43);
++	c0[n++] = rv_addi(16, 0, 0);
++	c0[n++] = rv_addi(10, 0, 3);
++	c0[n++] = rv_addi(11, 0, 0);
++	c0[n++] = rv_addi(12, 0, 0x700); /* non-zero start_addr in a2; fid must come from a6 */
++	c0[n++] = rv_addi(13, 0, 0);
++	c0[n++] = rv_addi(14, 0, 0);
++	c0[n++] = 0x00000073;
++	li32(c0, &n, 5, DATA_GPA + 32);
++	c0[n++] = rv_sd(10, 5, 0); /* record RFENCE return value (expect 0) */
++	li32(c0, &n, 5, RAM_BASE + 0x800000);
++	c0[n++] = rv_addi(6, 0, 0x77);
++	c0[n++] = rv_sd(6, 5, 0);
++	emit_srst(c0, &n);
++
++	/* CPU1: store to RAM, then MMIO store to exit and immediately re-enter */
++	c1 = (uint32_t *)(ram + CODE_OFF + 0x1000);
++	n = 0;
++	li32(c1, &n, 5, RAM_BASE + 0x900000);
++	c1[n++] = rv_addi(6, 0, 0x66);
++	c1[n++] = rv_sd(6, 5, 0);
++	li32(c1, &n, 5, 0x10000000);
++	li32(c1, &n, 6, 0x1234);
++	c1[n++] = (6 << 20) | (5 << 15) | (2 << 12) | 0x23;
++	c1[n++] = 0x0000006f;
++
++	sigaction(SIGUSR1, &sa, NULL);
++	if (ioctl(vfd[1], KVM_SET_MP_STATE, &mp)) {
++		perror("KVM_SET_MP_STATE");
++		exit(1);
++	}
++	if (pthread_create(&t1, NULL, vcpu1_reenter_worker, NULL) ||
++	    pthread_create(&t0, NULL, vcpu0_rfence_worker, NULL)) {
++		perror("pthread_create");
++		exit(1);
++	}
++
++	for (int iter = 0; iter < 40; iter++) {
++		struct kvm_clear_dirty_log cl = {
++			.slot = 0,
++			.first_page = 0,
++			.num_pages = RAM_SIZE >> 12,
++			.dirty_bitmap = bmp,
++		};
++
++		madvise(ram + 0x800000, 4096, MADV_DONTNEED);
++		if ((iter % 10) == 0)
++			madvise(ram + 0x1000000, 64UL << 20, MADV_DONTNEED);
++		mprotect(ram + 0x900000, 4096, PROT_READ);
++		mprotect(ram + 0x900000, 4096, PROT_READ | PROT_WRITE);
++		memset(bmp, 0xff, bmp_bytes);
++		if (ioctl(vmfd, KVM_CLEAR_DIRTY_LOG, &cl)) {
++			perror("KVM_CLEAR_DIRTY_LOG");
++			race_errors++;
++			break;
++		}
++		usleep(1000);
++	}
++	for (int w = 0; w < 1000 && (rfence_runs < 5 || mmio_exits < 5); w++)
++		usleep(10000);
++	stop_flag = 1;
++	pthread_kill(t0, SIGUSR1);
++	pthread_kill(t1, SIGUSR1);
++	pthread_join(t0, NULL);
++	pthread_join(t1, NULL);
++	free(bmp);
++
++	ksft_test_result(race_errors == 0 && rfence_runs > 0 && mmio_exits > 0 &&
++			 *(uint64_t *)(ram + DATA_OFF + 32) == 0,
++			 "concurrent RFENCE, KVM_RUN re-entry, and mmu_notifier invalidations\n");
++	close(vfd[0]);
++	close(vfd[1]);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
++
++/*
++ * A read fault pins the host page without FOLL_WRITE, so the shadow mapping
++ * must be installed read-only and upgraded on the first store fault. Verify
++ * that a guest read followed by a write cannot modify the parent process's
++ * private COW page after fork().
++ */
++static void test_fork_cow_isolation(void)
++{
++	size_t sz = 8UL << 20;
++	uint8_t *mem = mmap(NULL, sz, PROT_READ | PROT_WRITE,
++			    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	volatile uint64_t *data = (volatile uint64_t *)(mem + DATA_OFF);
++	pid_t pid;
++	int status = 0, ok;
++
++	memset(mem, 0, sz);
++	*data = 0x1111111111111111ULL;
++	pid = fork();
++	if (pid == 0) {
++		struct kvm_userspace_memory_region mr = {0};
++		struct kvm_one_reg pc = {
++			.id = KVM_REG_RISCV | KVM_REG_SIZE_U64 | KVM_REG_RISCV_CORE,
++			.addr = (uint64_t)&(uint64_t){RAM_BASE + 0x80000},
++		};
++		uint32_t *c = (uint32_t *)(mem + 0x80000);
++		int vm, vcpu, n = 0;
++
++		vm = ioctl(kvm_fd, KVM_CREATE_VM, 0);
++		mr.guest_phys_addr = RAM_BASE;
++		mr.memory_size = sz;
++		mr.userspace_addr = (uint64_t)mem;
++		ioctl(vm, KVM_SET_USER_MEMORY_REGION, &mr);
++		vcpu = ioctl(vm, KVM_CREATE_VCPU, 0);
++		li32(c, &n, 5, DATA_GPA);
++		li32(c, &n, 6, RAM_BASE + 0x300000);
++		c[n++] = rv_ld(7, 5, 0);
++		c[n++] = rv_sd(7, 6, 0);
++		li32(c, &n, 8, 0x22222222);
++		c[n++] = rv_sd(8, 5, 0);
++		emit_srst(c, &n);
++		ioctl(vcpu, KVM_SET_ONE_REG, &pc);
++		if (ioctl(vcpu, KVM_RUN, 0))
++			_exit(1);
++		_exit(*(uint64_t *)(mem + 0x300000) == 0x1111111111111111ULL ? 0 : 2);
++	}
++	waitpid(pid, &status, 0);
++	ok = WIFEXITED(status) && WEXITSTATUS(status) == 0 &&
++	     *data == 0x1111111111111111ULL;
++	munmap(mem, sz);
++	ksft_test_result(ok, "fork COW isolation across guest read-then-write faults\n");
++}
++
++/*
++ * Guest TLB_INVLPG hypercalls must only walk guest shadow slots and must
++ * never descend into the host-aliased upper PGD slots.
++ */
++#define LOW_USR_CODE	0x300000UL
++#define LOW_SUP_VA	0x600000UL
++#define LOW_USR_VA	0x800000UL
++#define SUP_PVCS_VA	0xffffffc000200000UL
++#define TRAP_GPA	(RAM_BASE + 0x700000UL)
++
++static void rv_csrw(uint32_t *c, int *n, int csr, int rs)
++{
++	c[(*n)++] = ((uint32_t)csr << 20) | (rs << 15) | (1 << 12) | 0x73;
++}
++
++static void rv_csrr(uint32_t *c, int *n, int rd, int csr)
++{
++	c[(*n)++] = ((uint32_t)csr << 20) | (2 << 12) | (rd << 7) | 0x73;
++}
++
++static void rv_csrs(uint32_t *c, int *n, int csr, int rs)
++{
++	c[(*n)++] = ((uint32_t)csr << 20) | (rs << 15) | (2 << 12) | 0x73;
++}
++
++/*
++ * Sv39 table at PT_OFF:
++ *  - PGD[2]:   16 x 2M supervisor leaves covering RAM_BASE..RAM_BASE+32M (code, trap, data)
++ *  - PGD[0]:   0x200000 (U code alias), 0x600000 (S page), 0x800000 (U page -> DATA_GPA)
++ *  - PGD[256]: 0xffffffc000200000 (S 4K PVCS page)
++ */
++static void build_priv_pagetable(void)
++{
++	uint64_t *pgd = (uint64_t *)(ram + PT_OFF);
++	uint64_t *l1_lo = (uint64_t *)(ram + PT_OFF + 0x1000);
++	uint64_t *l1_hi = (uint64_t *)(ram + PT_OFF + 0x2000);
++	uint64_t *l0_hi = (uint64_t *)(ram + PT_OFF + 0x3000);
++	uint64_t *l1_code = (uint64_t *)(ram + PT_OFF + 0x4000);
++
++	*(uint64_t *)(ram + DATA_OFF) = 0xfeedfacecafebeefULL;
++	pgd[2] = (((RAM_BASE + PT_OFF + 0x4000) >> 12) << 10) | 1;
++	for (int j = 0; j < 16; j++)
++		l1_code[j] = (((RAM_BASE + j * 0x200000UL) >> 12) << 10) | 0xcf;
++
++	pgd[0] = (((RAM_BASE + PT_OFF + 0x1000) >> 12) << 10) | 1;
++	l1_lo[1] = (((RAM_BASE + 0x200000UL) >> 12) << 10) | 0xdf;
++	l1_lo[3] = (((RAM_BASE + 0x600000UL) >> 12) << 10) | 0xcf;
++	l1_lo[4] = (((RAM_BASE + 0x400000UL) >> 12) << 10) | 0xdf;
++
++	pgd[256] = (((RAM_BASE + PT_OFF + 0x2000) >> 12) << 10) | 1;
++	l1_hi[1] = (((RAM_BASE + PT_OFF + 0x3000) >> 12) << 10) | 1;
++	l0_hi[0] = (((RAM_BASE + 0x600000UL) >> 12) << 10) | 0xcf;
++}
++
++static void set_guest_sv39(uint64_t pc, uint64_t sstatus)
++{
++	one_reg(vfd[0], csr_reg(offsetof(struct kvm_riscv_csr, sstatus)), sstatus, 1);
++	one_reg(vfd[0], csr_reg(offsetof(struct kvm_riscv_csr, sepc)), pc, 1);
++	one_reg(vfd[0], csr_reg(offsetof(struct kvm_riscv_csr, satp)),
++		(8UL << 60) | ((RAM_BASE + PT_OFF) >> 12), 1);
++}
++
++static void test_pvcs_invlpg_bounds(void)
++{
++	uint32_t *c;
++	int n = 0;
++
++	setup_vm();
++	make_vcpu(0, RAM_BASE + CODE_OFF);
++	build_priv_pagetable();
++	c = (uint32_t *)(ram + CODE_OFF);
++
++	/* Probe PVM_HC_FEATURES in bare mode */
++	li32(c, &n, 17, PVM_HC_FEATURES);
++	c[n++] = 0x00000073;
++	li32(c, &n, 5, DATA_GPA);
++	c[n++] = rv_sd(10, 5, 0);
++	c[n++] = rv_sd(11, 5, 8);
++
++	/* Register PVCS at a supervisor-half VA, then try TLB_INVLPG on host slot 511 */
++	li32(c, &n, 10, 0x00200000);
++	c[n++] = rv_addi(6, 0, -1);
++	c[n++] = (38U << 20) | (6 << 15) | (1 << 12) | (6 << 7) | 0x13; /* slli t1,t1,38 */
++	c[n++] = (6 << 20) | (10 << 15) | (6 << 12) | (10 << 7) | 0x33; /* or a0,a0,t1 */
++	li32(c, &n, 17, PVM_HC_SET_PVCS);
++	c[n++] = 0x00000073;
++	li32(c, &n, 5, DATA_GPA);
++	c[n++] = rv_sd(10, 5, 16);
++
++	c[n++] = rv_addi(10, 0, -1);
++	li32(c, &n, 17, PVM_HC_TLB_INVLPG);
++	c[n++] = 0x00000073;
++	li32(c, &n, 5, DATA_GPA);
++	c[n++] = rv_sd(10, 5, 24);
++	emit_srst(c, &n);
++
++	set_guest_sv39(RAM_BASE + CODE_OFF, 1UL << 8);
++	if (ioctl(vfd[0], KVM_RUN, 0)) {
++		perror("KVM_RUN");
++		exit(1);
++	}
++	uint64_t *out = (uint64_t *)(ram + DATA_OFF);
++	ksft_test_result(out[0] == PVM_RISCV_MAGIC && out[2] == 0 && out[3] == 0 &&
++			 run[0]->exit_reason == KVM_EXIT_SYSTEM_EVENT,
++			 "PVCS registration in supervisor half and TLB_INVLPG bounds check\n");
++	close(vfd[0]);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
++
++static void test_u_to_s_and_sum_faults(void)
++{
++	uint32_t *c, *th, *uc;
++	int n = 0, tn = 0, un = 0, after_u;
++	uint32_t beq_ecall;
++
++	setup_vm();
++	make_vcpu(0, RAM_BASE + CODE_OFF);
++	build_priv_pagetable();
++	c = (uint32_t *)(ram + CODE_OFF);
++
++	/* Trap handler at TRAP_GPA (supervisor 2M leaf): count, save scause, skip 4 */
++	th = (uint32_t *)(ram + 0x700000);
++	rv_csrr(th, &tn, 5, 0x142);
++	li32(th, &tn, 7, DATA_GPA + 64);
++	th[tn++] = rv_ld(28, 7, 0);
++	th[tn++] = rv_addi(28, 28, 1);
++	th[tn++] = rv_sd(28, 7, 0);
++	th[tn++] = rv_sd(5, 7, 8);
++	th[tn++] = rv_addi(28, 0, 8);
++	beq_ecall = tn;
++	th[tn++] = 0;
++	rv_csrr(th, &tn, 28, 0x141);
++	th[tn++] = rv_addi(28, 28, 4);
++	rv_csrw(th, &tn, 0x141, 28);
++	th[tn++] = 0x10200073;
++	{
++		uint32_t off = (uint32_t)((tn - beq_ecall) * 4);
++		th[beq_ecall] = (((off >> 12) & 1) << 31) | (((off >> 5) & 0x3f) << 25) |
++				(28 << 20) | (5 << 15) | (0 << 12) |
++				(((off >> 1) & 0xf) << 8) | (((off >> 11) & 1) << 7) | 0x63;
++	}
++	rv_csrw(th, &tn, 0x141, 10); /* sepc = a0 (S-mode continuation) */
++	th[tn++] = rv_addi(28, 0, 1);
++	th[tn++] = (8U << 20) | (28 << 15) | (1 << 12) | (28 << 7) | 0x13;
++	rv_csrs(th, &tn, 0x100, 28);
++	th[tn++] = 0x10200073;
++
++	/* U-mode stub at RAM_BASE + 0x300000 (LOW_USR_CODE) */
++	after_u = 48;
++	uc = (uint32_t *)(ram + 0x300000);
++	li32(uc, &un, 5, LOW_SUP_VA);
++	uc[un++] = rv_ld(6, 5, 0); /* U->S load: must fault with scause 13 */
++	li32(uc, &un, 10, RAM_BASE + CODE_OFF + after_u * 4);
++	uc[un++] = 0x00000073;     /* ecall(a0 = S-mode continuation) */
++
++	/* S-mode main flow */
++	li32(c, &n, 5, TRAP_GPA);
++	rv_csrw(c, &n, 0x105, 5);
++	li32(c, &n, 5, LOW_USR_CODE);
++	rv_csrw(c, &n, 0x141, 5);
++	rv_csrw(c, &n, 0x100, 0); /* SPP=0, SUM=0 */
++	c[n++] = 0x10200073;      /* sret to U-mode */
++	while (n < after_u)
++		c[n++] = 0x00000013;
++
++	/* S-mode continuation: SUM=0 load from U page must fault; SUM=1 must succeed */
++	li32(c, &n, 5, LOW_USR_VA);
++	c[n++] = rv_ld(6, 5, 0);
++	li32(c, &n, 6, 1U << 18);
++	rv_csrs(c, &n, 0x100, 6);
++	li32(c, &n, 5, LOW_USR_VA);
++	c[n++] = rv_ld(7, 5, 0);
++	li32(c, &n, 5, DATA_GPA + 64);
++	c[n++] = rv_sd(7, 5, 16);
++	emit_srst(c, &n);
++
++	set_guest_sv39(RAM_BASE + CODE_OFF, 1UL << 8);
++	if (ioctl(vfd[0], KVM_RUN, 0)) {
++		perror("KVM_RUN");
++		exit(1);
++	}
++	uint64_t *out = (uint64_t *)(ram + DATA_OFF + 64);
++	ksft_test_result(out[0] == 3 && out[1] == 13 && out[2] == 0xfeedfacecafebeefULL,
++			 "U->S page fault injection and S->U SUM enforcement\n");
++	close(vfd[0]);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
++
++static void test_onereg_list_sweep(void)
++{
++	struct kvm_reg_list *list;
++	int n, bad = 0;
++
++	setup_vm();
++	make_vcpu(0, RAM_BASE + CODE_OFF);
++	n = 1024;
++	list = calloc(1, sizeof(*list) + n * sizeof(uint64_t));
++	list->n = n;
++	if (ioctl(vfd[0], KVM_GET_REG_LIST, list)) {
++		bad++;
++	} else {
++		for (unsigned int i = 0; i < list->n; i++) {
++			uint64_t buf[2] = {0};
++			struct kvm_one_reg r = { .id = list->reg[i], .addr = (uint64_t)buf };
++
++			if (ioctl(vfd[0], KVM_GET_ONE_REG, &r)) {
++				fprintf(stderr, "GET_ONE_REG failed for id 0x%llx (errno %d)\n",
++					(unsigned long long)r.id, errno);
++				bad++;
++			}
++		}
++	}
++	ksft_test_result(bad == 0, "KVM_GET_REG_LIST -> KVM_GET_ONE_REG sweep (%d regs)", n);
++	free(list);
++	close(vfd[0]);
++	close(vmfd);
++	munmap(ram, RAM_SIZE);
++}
++
++int main(void)
++{
++	alarm(60);
++	ksft_print_header();
++	ksft_set_plan(7);
++
++	kvm_fd = open("/dev/kvm", O_RDWR);
++	if (kvm_fd < 0)
++		ksft_exit_skip("/dev/kvm not available\n");
++	if (access("/sys/module/kvm_pvm", F_OK) != 0)
++		ksft_exit_skip("kvm-pvm backend not loaded\n");
++
++	test_memslot_updates();
++	test_many_aliases_dirtylog();
++	test_concurrent_races();
++	test_fork_cow_isolation();
++	test_pvcs_invlpg_bounds();
++	test_u_to_s_and_sum_faults();
++	test_onereg_list_sweep();
++	close(kvm_fd);
++	ksft_finished();
++	return 0;
++}
+diff --git a/tools/testing/selftests/kvm/riscv/pvm_test.c b/tools/testing/selftests/kvm/riscv/pvm_test.c
+new file mode 100644
+index 0000000000..ab9bbe31df
+--- /dev/null
++++ b/tools/testing/selftests/kvm/riscv/pvm_test.c
+@@ -0,0 +1,495 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * RISC-V PVM guest paravirtualization: per-CPU PVCS setup.
++ * RISC-V KVM PVM (Pagetable-based Virtual Machine) selftest.
++ * Exercises the PVM backend without requiring the hardware Hypervisor (H)
++ * extension:
++ *   1. Bare-mode bootstrap, virtual S-CSR mediation, and SBI SRST exit.
++ *   2. KVM dirty logging (KVM_GET/CLEAR_DIRTY_LOG) with shadow write-protect.
++ *   3. mmu_notifier / rmap shadow invalidation on madvise(MADV_DONTNEED).
++ *   4. SMEP and reserved Sv39 PTE fault delivery (no host lockup).
++ *   5. 2-vCPU SMP bring-up via SBI HSM + SBI IPI/RFENCE shootdown.
 + */
-+#include <linux/init.h>
-+#include <linux/memblock.h>
-+#include <linux/printk.h>
-+#include <linux/cpumask.h>
-+#include <linux/percpu.h>
-+#include <linux/preempt.h>
-+#include <linux/pgtable.h>
-+#include <asm/fixmap.h>
-+#include <uapi/asm/pvm_para.h>
-+#include <linux/export.h>
-+#include <asm/pvm_pvcs.h>
++#define _GNU_SOURCE
++#include <stdio.h>
++#include <stdlib.h>
++#include <stdint.h>
++#include <string.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <errno.h>
++#include <pthread.h>
++#include <signal.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/wait.h>
 +
-+static bool pvm_disabled;
-+static bool pvm_detected;
++#include "kvm_util.h"
++#include "test_util.h"
 +
-+static int __init pvm_nopvcs_setup(char *str)
++#define REG_RISCV_PC	(KVM_REG_RISCV | KVM_REG_SIZE_U64 | KVM_REG_RISCV_CORE | 0)
++#define RAM_BASE	0x80000000UL
++#define RAM_SIZE	(8UL << 20)
++#define NPAGES		(RAM_SIZE / 4096)
++#define BM_WORDS	(NPAGES / 64)
++#define CODE_OFF	0x200000UL
++
++static uint32_t rv_lui(int rd, uint32_t imm20)
 +{
-+	pvm_disabled = true;
-+	return 1;
-+}
-+early_param("nopvcs", pvm_nopvcs_setup);
-+
-+bool pvm_pvcs_available __ro_after_init;
-+u8 pvm_pvcs_actives[NR_CPUS];
-+unsigned long pvm_pvcs_vas[NR_CPUS];
-+
-+bool pvm_pvcs_cpu_active(void)
-+{
-+	return READ_ONCE(pvm_pvcs_actives[raw_smp_processor_id()]) != 0;
++	return (imm20 << 12) | (rd << 7) | 0x37;
 +}
 +
-+/*
-+ * Single lookup helper: returns NULL if PVCS is not active on this CPU.
-+ * Uses raw_smp_processor_id() because irqflags helpers run in both
-+ * preemptible (IF=1) and non-preemptible (IF=0) contexts.
-+ */
-+struct pvm_riscv_vcpu_struct *pvm_pvcs(void)
++static uint32_t rv_addi(int rd, int rs1, int imm)
 +{
-+	unsigned int cpu = raw_smp_processor_id();
-+
-+	if (!READ_ONCE(pvm_pvcs_actives[cpu]))
-+		return NULL;
-+	return (struct pvm_riscv_vcpu_struct *)READ_ONCE(pvm_pvcs_vas[cpu]);
++	return (((uint32_t)imm & 0xfff) << 20) | (rs1 << 15) | (rd << 7) | 0x13;
 +}
 +
-+void pvm_cpu_init(unsigned int cpu)
++static uint32_t rv_ld(int rd, int rs1, int imm)
 +{
-+	if (!pvm_detected)
-+		return;
-+
-+	if (pvm_hypercall1(PVM_HC_SET_PVCS, pvm_pvcs_vas[cpu]))
-+		return;
-+	if (pvm_hypercall1(PVM_HC_SET_EVENT_ENTRY, (unsigned long)pvm_event_entry))
-+		return;
-+	if (pvm_hypercall1(PVM_HC_SET_SYSCALL_ENTRY, (unsigned long)pvm_syscall_entry))
-+		return;
-+
-+	WRITE_ONCE(pvm_pvcs_actives[cpu], 1);
-+	pr_info_once("pvm: PVCS fast event path enabled\n");
++	return (((uint32_t)imm & 0xfff) << 20) | (rs1 << 15) | (3 << 12) | (rd << 7) | 0x03;
 +}
 +
-+void __init pvm_guest_init(void)
++static uint32_t rv_sd(int rs2, int rs1, int imm)
 +{
-+	BUILD_BUG_ON(FIX_PVCS <= FIX_FDT);
++	uint32_t u = (uint32_t)imm & 0xfff;
 +
-+	int cpu;
++	return ((u >> 5) << 25) | (rs2 << 20) | (rs1 << 15) | (3 << 12) |
++	       ((u & 0x1f) << 7) | 0x23;
++}
 +
-+	if (pvm_disabled || !pvm_detect())
-+		return;
++static uint32_t rv_csrrw(int rd, int csr, int rs1)
++{
++	return (csr << 20) | (rs1 << 15) | (1 << 12) | (rd << 7) | 0x73;
++}
 +
-+	for_each_possible_cpu(cpu) {
-+		void *pvcs_page = memblock_alloc(PAGE_SIZE, PAGE_SIZE);
++static uint32_t rv_csrrs(int rd, int csr, int rs1)
++{
++	return (csr << 20) | (rs1 << 15) | (2 << 12) | (rd << 7) | 0x73;
++}
 +
-+		if (!pvcs_page)
-+			return;
-+		memset(pvcs_page, 0, PAGE_SIZE);
-+		set_fixmap(FIX_PVCS + cpu, __pa(pvcs_page));
-+		pvm_pvcs_vas[cpu] = (unsigned long)__fix_to_virt(FIX_PVCS + cpu);
++static void rv_li32(uint32_t *code, int *n, int rd, uint32_t val)
++{
++	int32_t lo = (int32_t)(val << 20) >> 20; /* sign-extended low 12 bits */
++	uint32_t hi = (uint32_t)((int64_t)val - lo) >> 12;
++
++	code[(*n)++] = rv_lui(rd, hi);
++	code[(*n)++] = rv_addi(rd, rd, lo);
++}
++
++static int kvm_fd;
++
++static int pvm_create_vm(uint8_t **ram_out, uint32_t mem_flags)
++{
++	uint8_t *ram;
++	struct kvm_userspace_memory_region mem = {
++		.slot = 0,
++		.flags = mem_flags,
++		.guest_phys_addr = RAM_BASE,
++		.memory_size = RAM_SIZE,
++	};
++	int vmfd;
++
++	vmfd = ioctl(kvm_fd, KVM_CREATE_VM, 0);
++	{
++		struct kvm_enable_cap cap = {
++			.cap = KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2,
++			.args = { KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE },
++		};
++		ioctl(vmfd, KVM_ENABLE_CAP, &cap);
 +	}
++	TEST_ASSERT(vmfd >= 0, "KVM_CREATE_VM failed: %d", errno);
 +
-+	pvm_detected = true;
-+	pvm_pvcs_available = true;
-+	pvm_cpu_init(0);
++	ram = mmap(NULL, RAM_SIZE, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	TEST_ASSERT(ram != MAP_FAILED, "mmap failed");
++	memset(ram, 0, RAM_SIZE);
++	mem.userspace_addr = (uintptr_t)ram;
++	TEST_ASSERT(!ioctl(vmfd, KVM_SET_USER_MEMORY_REGION, &mem),
++		    "KVM_SET_USER_MEMORY_REGION failed: %d", errno);
++	*ram_out = ram;
++	return vmfd;
 +}
 +
-+/*
-+ * Preempt-safe per-CPU PVCS irqflag helpers: pin preemption across the
-+ * per-CPU PVCS lookup, event_flags RMW, and IRQ_WIN check so a task
-+ * migrating between CPUs (when IF=1) never updates the wrong CPU's PVCS.
-+ */
-+notrace int pvm_pvcs_save_flags(unsigned long *flags)
++static int pvm_create_vcpu(int vmfd, int id, unsigned long pc, struct kvm_run **run_out)
 +{
-+	struct pvm_riscv_vcpu_struct *p;
++	struct kvm_one_reg reg = { .id = REG_RISCV_PC, .addr = (uintptr_t)&pc };
++	int vfd, sz;
++	struct kvm_run *run;
 +
-+	preempt_disable_notrace();
-+	p = pvm_pvcs();
-+	if (p)
-+		*flags = (READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF) ? SR_IE : 0;
-+	preempt_enable_no_resched();
-+	return p != NULL;
++	vfd = ioctl(vmfd, KVM_CREATE_VCPU, id);
++	TEST_ASSERT(vfd >= 0, "KVM_CREATE_VCPU(%d) failed: %d", id, errno);
++	sz = ioctl(kvm_fd, KVM_GET_VCPU_MMAP_SIZE, 0);
++	run = mmap(NULL, sz, PROT_READ | PROT_WRITE, MAP_SHARED, vfd, 0);
++	TEST_ASSERT(run != MAP_FAILED, "vcpu mmap failed");
++	TEST_ASSERT(!ioctl(vfd, KVM_SET_ONE_REG, &reg), "SET pc failed: %d", errno);
++	*run_out = run;
++	return vfd;
 +}
 +
-+notrace int pvm_pvcs_irq_enable(void)
++static void emit_srst(uint32_t *code, int *n)
 +{
-+	struct pvm_riscv_vcpu_struct *p;
-+	bool pending;
++	rv_li32(code, n, 17, 0x53525354);
++	code[(*n)++] = rv_addi(16, 0, 0);
++	code[(*n)++] = rv_addi(10, 0, 0);
++	code[(*n)++] = rv_addi(11, 0, 0);
++	code[(*n)++] = 0x00000073;
++}
 +
-+	preempt_disable_notrace();
-+	p = pvm_pvcs();
-+	if (!p) {
-+		preempt_enable_no_resched();
-+		return 0;
++static void run_until_shutdown(int vfd, struct kvm_run *run)
++{
++	TEST_ASSERT(!ioctl(vfd, KVM_RUN, 0), "KVM_RUN failed: %d", errno);
++	TEST_ASSERT(run->exit_reason == KVM_EXIT_SYSTEM_EVENT,
++		    "Expected KVM_EXIT_SYSTEM_EVENT, got %d", run->exit_reason);
++	TEST_ASSERT(run->system_event.type == KVM_SYSTEM_EVENT_SHUTDOWN,
++		    "Expected SHUTDOWN event, got %u", run->system_event.type);
++}
++
++/* 1. Bare-mode bootstrap, virtual S-CSR read/write, and SRST shutdown */
++static void test_bootstrap_csr_srst(void)
++{
++	uint8_t *ram;
++	uint32_t *code;
++	int vmfd, vfd, n = 0;
++	struct kvm_run *run;
++
++	vmfd = pvm_create_vm(&ram, 0);
++	code = (uint32_t *)(ram + CODE_OFF);
++	vfd = pvm_create_vcpu(vmfd, 0, RAM_BASE + CODE_OFF, &run);
++
++	/* t0 = 0x80201000 (zero-extended); csrw stvec, t0; csrr t1, stvec; sd t1, 0(t0) */
++	code[n++] = rv_lui(5, 0x80021); code[n++] = 0x02029293; code[n++] = 0x0202d293;
++	code[n++] = rv_csrrw(0, 0x105, 5);
++	code[n++] = rv_csrrs(6, 0x105, 0);
++	code[n++] = rv_sd(6, 5, 0);
++	emit_srst(code, &n);
++
++	run_until_shutdown(vfd, run);
++	TEST_ASSERT(*(uint64_t *)(ram + 0x21000) == RAM_BASE + 0x21000,
++		    "Virtual stvec readback mismatch: 0x%lx", *(uint64_t *)(ram + 0x21000));
++	close(vfd); close(vmfd); munmap(ram, RAM_SIZE);
++}
++
++/* 2. KVM dirty logging across two rounds of KVM_GET/CLEAR_DIRTY_LOG */
++static void test_dirty_logging(void)
++{
++	uint8_t *ram;
++	uint32_t *code;
++	int vmfd, vfd;
++	struct kvm_run *run;
++
++	vmfd = pvm_create_vm(&ram, KVM_MEM_LOG_DIRTY_PAGES);
++	code = (uint32_t *)(ram + CODE_OFF);
++	vfd = pvm_create_vcpu(vmfd, 0, RAM_BASE + CODE_OFF, &run);
++
++	for (int round = 1; round <= 2; round++) {
++		int pages[2] = { round == 1 ? 0x21 : 0x22, round == 1 ? 0x23 : 0x24 };
++		uint64_t bm[BM_WORDS] = { 0 };
++		struct kvm_dirty_log log = { .slot = 0, .dirty_bitmap = bm };
++
++		struct kvm_clear_dirty_log clr = {
++			.slot = 0, .num_pages = NPAGES, .first_page = 0, .dirty_bitmap = bm,
++		};
++		unsigned long pc = RAM_BASE + CODE_OFF;
++		struct kvm_one_reg reg = { .id = REG_RISCV_PC, .addr = (uintptr_t)&pc };
++		int n = 0;
++
++		for (int i = 0; i < 2; i++) {
++			code[n++] = rv_lui(5, 0x80000 + pages[i]);
++			code[n++] = 0x02029293; code[n++] = 0x0202d293;
++			code[n++] = rv_addi(6, 0, 0x55);
++			code[n++] = rv_sd(6, 5, 0);
++		}
++		emit_srst(code, &n);
++		TEST_ASSERT(!ioctl(vfd, KVM_SET_ONE_REG, &reg), "SET pc failed");
++		run_until_shutdown(vfd, run);
++
++		TEST_ASSERT(!ioctl(vmfd, KVM_GET_DIRTY_LOG, &log), "KVM_GET_DIRTY_LOG failed");
++		for (int i = 0; i < 2; i++)
++			TEST_ASSERT(bm[pages[i] / 64] & (1ULL << (pages[i] % 64)),
++				    "Round %d: page 0x%x not logged dirty", round, pages[i]);
++		TEST_ASSERT(!ioctl(vmfd, KVM_CLEAR_DIRTY_LOG, &clr), "KVM_CLEAR_DIRTY_LOG failed");
++		memset(bm, 0, sizeof(bm));
++		TEST_ASSERT(!ioctl(vmfd, KVM_GET_DIRTY_LOG, &log), "KVM_GET_DIRTY_LOG failed");
++		for (int w = 0; w < BM_WORDS; w++)
++			TEST_ASSERT(bm[w] == 0, "Dirty bitmap not cleared at word %d", w);
 +	}
-+	set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+	pvm_pvcs_fence();
-+	pending = (READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IP) != 0;
-+	/*
-+	 * Drop the preempt-disable reference before PVM_HC_IRQ_WIN: the host
-+	 * may synchronously vector into the guest IRQ handler, which must run
-+	 * with normal preemption state.
-+	 */
-+	preempt_enable();
-+	if (pending)
-+		pvm_hypercall0(PVM_HC_IRQ_WIN);
-+	return 1;
++	close(vfd); close(vmfd); munmap(ram, RAM_SIZE);
 +}
 +
-+notrace bool pvm_pvcs_irq_disable(void)
++/* 3. mmu_notifier / rmap invalidation on madvise(MADV_DONTNEED) */
++static void test_mmu_notifier_rmap(void)
 +{
-+	struct pvm_riscv_vcpu_struct *p;
++	uint8_t *ram;
++	uint32_t *code;
++	int vmfd, vfd;
++	struct kvm_run *run;
 +
-+	preempt_disable_notrace();
-+	p = pvm_pvcs();
-+	if (p) {
-+		clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+		pvm_pvcs_fence();
++	vmfd = pvm_create_vm(&ram, 0);
++	code = (uint32_t *)(ram + CODE_OFF);
++	vfd = pvm_create_vcpu(vmfd, 0, RAM_BASE + CODE_OFF, &run);
++
++	for (int round = 1; round <= 2; round++) {
++		int out_page = 0x22 + round;
++		unsigned long pc = RAM_BASE + CODE_OFF;
++		struct kvm_one_reg reg = { .id = REG_RISCV_PC, .addr = (uintptr_t)&pc };
++		uint64_t expected = (round == 1) ? 0xAA : 0xBB;
++		int n = 0;
++
++		*(uint64_t *)(ram + 0x21000) = expected;
++		*(uint64_t *)(ram + ((unsigned long)out_page << 12)) = 0;
++
++		code[n++] = rv_lui(5, 0x80021); code[n++] = 0x02029293; code[n++] = 0x0202d293;
++		code[n++] = rv_lui(6, 0x80000 + out_page); code[n++] = 0x02031313; code[n++] = 0x02035313;
++		code[n++] = rv_ld(7, 5, 0);
++		code[n++] = rv_sd(7, 6, 0);
++		code[n++] = rv_sd(7, 5, 8); /* pin writable mapping too */
++		emit_srst(code, &n);
++
++		TEST_ASSERT(!ioctl(vfd, KVM_SET_ONE_REG, &reg), "SET pc failed");
++		run_until_shutdown(vfd, run);
++		TEST_ASSERT(*(uint64_t *)(ram + ((unsigned long)out_page << 12)) == expected,
++			    "Round %d: stale shadow mapping after madvise", round);
++		if (round == 1)
++			TEST_ASSERT(!madvise(ram + 0x21000, 0x1000, MADV_DONTNEED),
++				    "madvise(MADV_DONTNEED) failed");
 +	}
-+	preempt_enable_no_resched();
-+	return p != NULL;
++	close(vfd); close(vmfd); munmap(ram, RAM_SIZE);
 +}
 +
-+notrace bool pvm_pvcs_irq_save(unsigned long *flags)
++/* 4. SMEP and reserved Sv39 PTE must fault to the guest, never lock the host */
++static void test_smep_reserved_pte(void)
 +{
-+	struct pvm_riscv_vcpu_struct *p;
++	uint8_t *ram;
++	uint32_t *code;
++	uint64_t *pgd, *l1_low, *l0, *l1_hi;
++	unsigned long pc = RAM_BASE + CODE_OFF;
++	struct kvm_one_reg reg = { .id = REG_RISCV_PC, .addr = (uintptr_t)&pc };
++	int vmfd, vfd, n = 0, a0, f1, a1, f2, trap_idx, bne_idx, skip_idx;
++	struct kvm_run *run;
++	unsigned long s11 = 0, t3 = 0;
 +
-+	preempt_disable_notrace();
-+	p = pvm_pvcs();
-+	if (!p) {
-+		preempt_enable_no_resched();
-+		return false;
++	vmfd = pvm_create_vm(&ram, 0);
++	vfd = pvm_create_vcpu(vmfd, 0, pc, &run);
++	code = (uint32_t *)(ram + CODE_OFF);
++	pgd = (uint64_t *)(ram + 0x300000);
++	l1_low = (uint64_t *)(ram + 0x301000);
++	l0 = (uint64_t *)(ram + 0x302000);
++	l1_hi = (uint64_t *)(ram + 0x303000);
++
++	pgd[2] = ((0x80000000UL >> 12) << 10) | 0x0f;
++	pgd[0] = (((RAM_BASE + 0x301000) >> 12) << 10) | 1;
++	l1_low[0] = (((RAM_BASE + 0x302000) >> 12) << 10) | 1;
++	l0[0x10] = (((RAM_BASE + 0x304000) >> 12) << 10) | 0x1f; /* U|R|X|V */
++	l0[0x20] = (((RAM_BASE + 0x305000) >> 12) << 10) | 0x05; /* V|W (reserved) */
++	pgd[256] = (((RAM_BASE + 0x303000) >> 12) << 10) | 1;
++	l1_hi[1] = (((RAM_BASE + 0x200000) >> 12) << 10) | 0x0f;
++	*(uint32_t *)(ram + 0x304000) = 0x00008067;
++
++	a0 = n; code[n++] = 0x00000297;
++	f1 = n; code[n++] = rv_addi(5, 5, 0); code[n++] = rv_ld(5, 5, 0);
++	code[n++] = rv_csrrw(0, 0x105, 5);
++	code[n++] = rv_addi(27, 0, 0);
++	a1 = n; code[n++] = 0x00000297;
++	f2 = n; code[n++] = rv_addi(5, 5, 0); code[n++] = rv_ld(5, 5, 0);
++	code[n++] = rv_csrrw(0, 0x180, 5);
++	code[n++] = 0x12000073; /* sfence.vma */
++
++	/* SMEP: S-mode fetch from user VA 0x10000 */
++	code[n++] = rv_addi(5, 0, 0x10); code[n++] = 0x00c29293; code[n++] = 0x000280e7;
++	/* Reserved PTE store to VA 0x20000 */
++	code[n++] = rv_addi(5, 0, 0x20); code[n++] = 0x00c29293; code[n++] = rv_sd(27, 5, 0);
++	emit_srst(code, &n);
++
++	trap_idx = n;
++	code[n++] = rv_csrrs(28, 0x142, 0);
++	code[n++] = rv_addi(27, 27, 1);
++	code[n++] = rv_csrrs(29, 0x141, 0);
++	code[n++] = rv_addi(29, 29, 4);
++	code[n++] = rv_addi(30, 0, 1);
++	bne_idx = n; code[n++] = 0;
++	code[n++] = rv_lui(29, 0x80200);
++	code[n++] = 0x020e9e93; code[n++] = 0x020ede93;
++	code[n++] = rv_addi(29, 29, 0x34);
++	skip_idx = n;
++	{
++		uint32_t imm = (skip_idx - bne_idx) * 4;
++
++		code[bne_idx] = (((imm >> 12) & 1) << 31) | (((imm >> 5) & 0x3f) << 25) |
++				(30 << 20) | (27 << 15) | (1 << 12) |
++				(((imm >> 1) & 0xf) << 8) | (((imm >> 11) & 1) << 7) | 0x63;
 +	}
-+	*flags = (READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF) ? SR_IE : 0;
-+	clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
-+	pvm_pvcs_fence();
-+	preempt_enable_no_resched();
-+	return true;
++	code[n++] = rv_csrrw(0, 0x141, 29);
++	code[n++] = 0x10200073; /* sret */
++
++	*(uint64_t *)(ram + CODE_OFF + 0x100) = 0xffffffc000200000UL + trap_idx * 4;
++	*(uint64_t *)(ram + CODE_OFF + 0x108) = (8ULL << 60) | ((RAM_BASE + 0x300000) >> 12);
++	code[f1] = rv_addi(5, 5, 0x100 - a0 * 4);
++	code[f2] = rv_addi(5, 5, 0x108 - a1 * 4);
++
++	run_until_shutdown(vfd, run);
++	reg.id = REG_RISCV_PC + 27; reg.addr = (uintptr_t)&s11;
++	ioctl(vfd, KVM_GET_ONE_REG, &reg);
++	reg.id = REG_RISCV_PC + 28; reg.addr = (uintptr_t)&t3;
++	ioctl(vfd, KVM_GET_ONE_REG, &reg);
++	TEST_ASSERT(s11 == 2 && t3 == 15, "Expected 2 guest faults (last=15), got %lu/%lu", s11, t3);
++	close(vfd); close(vmfd); munmap(ram, RAM_SIZE);
 +}
 +
-+int pvm_pvcs_irqs_disabled(void)
++struct smp_ctx {
++	int vfd[2];
++
++	uint8_t *ram;
++};
++
++static void *smp_vcpu_thread(void *arg)
 +{
-+	struct pvm_riscv_vcpu_struct *p;
-+	int disabled = 0;
++	struct smp_ctx *ctx = arg;
++	struct kvm_run *run;
++	int sz = ioctl(kvm_fd, KVM_GET_VCPU_MMAP_SIZE, 0);
 +
-+	preempt_disable_notrace();
-+	p = pvm_pvcs();
-+	if (p)
-+		disabled = !(READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF);
-+	preempt_enable_no_resched();
-+	return p ? disabled : -1;
++	run = mmap(NULL, sz, PROT_READ | PROT_WRITE, MAP_SHARED, ctx->vfd[1], 0);
++	while (1) {
++		if (ioctl(ctx->vfd[1], KVM_RUN, 0) < 0) {
++			if (errno == EINTR)
++				continue;
++			break;
++		}
++		if (run->exit_reason == KVM_EXIT_SYSTEM_EVENT)
++			break;
++	}
++	return NULL;
 +}
 +
-+EXPORT_SYMBOL_GPL(pvm_pvcs_available);
-+EXPORT_SYMBOL_GPL(pvm_pvcs_cpu_active);
-+EXPORT_SYMBOL_GPL(pvm_pvcs_irq_enable);
-+EXPORT_SYMBOL_GPL(pvm_pvcs_irq_disable);
-+EXPORT_SYMBOL_GPL(pvm_pvcs_irq_save);
-+EXPORT_SYMBOL_GPL(pvm_pvcs_save_flags);
-+EXPORT_SYMBOL_GPL(pvm_pvcs_irqs_disabled);
-diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
-index d79f99b860..8fb01daab6 100644
---- a/arch/riscv/kernel/setup.c
-+++ b/arch/riscv/kernel/setup.c
-@@ -29,6 +29,7 @@
- #include <asm/cacheflush.h>
- #include <asm/cpufeature.h>
- #include <asm/early_ioremap.h>
-+#include <asm/pvm_pvcs.h>
- #include <asm/pgtable.h>
- #include <asm/setup.h>
- #include <asm/set_memory.h>
-@@ -345,7 +346,7 @@ void __init setup_arch(char **cmdline_p)
- #ifdef CONFIG_SMP
- 	setup_smp();
- #endif
--
-+	pvm_guest_init();
- 	if (!acpi_disabled) {
- 		acpi_init_rintc_map();
- 		acpi_map_cpus_to_nodes();
-diff --git a/arch/riscv/kernel/smpboot.c b/arch/riscv/kernel/smpboot.c
-index a9de2dae80..8c15f1dce0 100644
---- a/arch/riscv/kernel/smpboot.c
-+++ b/arch/riscv/kernel/smpboot.c
-@@ -34,6 +34,7 @@
- #include <asm/tlbflush.h>
- #include <asm/sections.h>
- #include <asm/smp.h>
-+#include <asm/pvm_pvcs.h>
- #include <uapi/asm/hwcap.h>
- #include <asm/vector.h>
- 
-@@ -239,6 +240,7 @@ asmlinkage __visible void smp_callin(void)
- 
- 	store_cpu_topology(curr_cpuid);
- 	notify_cpu_starting(curr_cpuid);
-+	pvm_cpu_init(curr_cpuid);
- 
- 	riscv_ipi_enable();
- 
-diff --git a/arch/riscv/mm/context.c b/arch/riscv/mm/context.c
-index 55c20ad1f7..9426d816a9 100644
---- a/arch/riscv/mm/context.c
-+++ b/arch/riscv/mm/context.c
-@@ -16,6 +16,7 @@
- #include <asm/cacheflush.h>
- #include <asm/mmu_context.h>
- #include <asm/switch_to.h>
-+#include <asm/pvm_pvcs.h>
- 
- #ifdef CONFIG_MMU
- 
-@@ -189,9 +190,9 @@ static void set_mm_asid(struct mm_struct *mm, unsigned int cpu)
- 	raw_spin_unlock_irqrestore(&context_lock, flags);
- 
- switch_mm_fast:
--	csr_write(CSR_SATP, virt_to_pfn(mm->pgd) |
--		  (cntx2asid(cntx) << SATP_ASID_SHIFT) |
--		  satp_mode);
-+	pvm_write_satp(virt_to_pfn(mm->pgd) |
-+		       (cntx2asid(cntx) << SATP_ASID_SHIFT) |
-+		       satp_mode);
- 
- 	if (need_flush_tlb)
- 		local_flush_tlb_all();
-@@ -200,7 +201,7 @@ static void set_mm_asid(struct mm_struct *mm, unsigned int cpu)
- static void set_mm_noasid(struct mm_struct *mm)
- {
- 	/* Switch the page table and blindly nuke entire local TLB */
--	csr_write(CSR_SATP, virt_to_pfn(mm->pgd) | satp_mode);
-+	pvm_write_satp(virt_to_pfn(mm->pgd) | satp_mode);
- 	local_flush_tlb_all_asid(0);
- }
- 
-@@ -228,6 +229,11 @@ static int __init asids_init(void)
- {
- 	unsigned long asid_bits, old;
- 
-+#ifdef CONFIG_PVM_GUEST
-+	if ((READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active()))
-+		return 0;
-+#endif
++static void on_usr1(int sig) { (void)sig; }
 +
- 	/* Figure-out number of ASID bits in HW */
- 	old = csr_read(CSR_SATP);
- 	asid_bits = old | (SATP_ASID_MASK << SATP_ASID_SHIFT);
++/* 5. 2-vCPU SMP: HSM hart_start + shared counter + SBI IPI/RFENCE */
++static void test_smp_hsm_ipi_rfence(void)
++{
++	struct sigaction sa = { .sa_handler = on_usr1, .sa_flags = 0 };
++	struct smp_ctx ctx;
++	struct kvm_run *run0;
++
++	pthread_t th;
++	uint32_t *c0, *c1;
++
++	volatile uint64_t *shared;
++	int vmfd, n;
++
++	sigemptyset(&sa.sa_mask);
++	sigaction(SIGUSR1, &sa, NULL);
++
++	vmfd = pvm_create_vm(&ctx.ram, 0);
++	shared = (volatile uint64_t *)(ctx.ram + 0x300000);
++	shared[0] = 0;
++	shared[1] = 0;
++
++	/* CPU0: hart_start(1, 0x80201000, 0); wait shared[1]>=1; RFENCE+IPI; wait shared[1]>=64; SRST */
++	c0 = (uint32_t *)(ctx.ram + CODE_OFF);
++	n = 0;
++	rv_li32(c0, &n, 17, 0x48534d);
++	c0[n++] = rv_addi(16, 0, 0); c0[n++] = rv_addi(10, 0, 1);
++	c0[n++] = rv_lui(11, 0x80201); c0[n++] = 0x02059593; c0[n++] = 0x0205d593;
++	c0[n++] = rv_addi(12, 0, 0); c0[n++] = 0x00000073;
++	c0[n++] = rv_lui(5, 0x80300); c0[n++] = 0x02029293; c0[n++] = 0x0202d293;
++	c0[n++] = rv_sd(10, 5, 0); /* shared[0] = hart_start sbiret.error */
++	c0[n++] = rv_ld(6, 5, 8);
++	c0[n++] = 0x00031463; /* bne t1, zero, +8 -> falls through when shared[1]!=0 */
++	c0[n++] = 0xff5ff06f; /* j w1 */
++	for (int i = 0; i < 32; i++) {
++		/* SBI RFENCE(mask=3, base=0) */
++		rv_li32(c0, &n, 17, 0x52464e43);
++		c0[n++] = rv_addi(16, 0, 0); c0[n++] = rv_addi(10, 0, 3); c0[n++] = rv_addi(11, 0, 0);
++		c0[n++] = 0x00000073;
++		/* SBI IPI(mask=3, base=0) */
++		rv_li32(c0, &n, 17, 0x735049);
++		c0[n++] = rv_addi(16, 0, 0); c0[n++] = rv_addi(10, 0, 3); c0[n++] = rv_addi(11, 0, 0);
++		c0[n++] = 0x00000073;
++	}
++	/* Bounded wait until AP has written shared[1] >= 65 */
++	c0[n++] = rv_addi(7, 0, 64);
++	rv_li32(c0, &n, 28, 2000000);
++	int w2 = n;
++	c0[n++] = rv_ld(6, 5, 8);
++	int bge_idx = n; c0[n++] = 0;
++
++	c0[n++] = rv_addi(28, 28, -1);
++	{
++		uint32_t off = (uint32_t)((w2 - n) * 4);
++
++		c0[n++] = (((off >> 12) & 1) << 31) | (((off >> 5) & 0x3f) << 25) |
++			  (0 << 20) | (28 << 15) | (1 << 12) |
++			  (((off >> 1) & 0xf) << 8) | (((off >> 11) & 1) << 7) | 0x63;
++	}
++	int done_idx = n;
++
++	{
++		uint32_t off1 = (done_idx - bge_idx) * 4;
++
++		c0[bge_idx] = (((off1 >> 12) & 1) << 31) | (((off1 >> 5) & 0x3f) << 25) |
++			      (7 << 20) | (6 << 15) | (5 << 12) |
++			      (((off1 >> 1) & 0xf) << 8) | (((off1 >> 11) & 1) << 7) | 0x63;
++	}
++	emit_srst(c0, &n);
++
++	/* CPU1: write shared[1] 1..64 */
++	c1 = (uint32_t *)(ctx.ram + CODE_OFF + 0x1000);
++	n = 0;
++	c1[n++] = rv_lui(5, 0x80300); c1[n++] = 0x02029293; c1[n++] = 0x0202d293;
++	c1[n++] = rv_addi(6, 0, 1);
++	int l1 = n;
++
++	c1[n++] = rv_sd(6, 5, 8);
++	c1[n++] = rv_addi(6, 6, 1);
++	c1[n++] = rv_addi(7, 0, 65);
++	/* blt t1, t2, l1 */
++	{
++		uint32_t off = (uint32_t)((l1 - n) * 4);
++
++		c1[n++] = (((off >> 12) & 1) << 31) | (((off >> 5) & 0x3f) << 25) |
++			  (7 << 20) | (6 << 15) | (4 << 12) |
++			  (((off >> 1) & 0xf) << 8) | (((off >> 11) & 1) << 7) | 0x63;
++	}
++	emit_srst(c1, &n);
++
++	ctx.vfd[0] = pvm_create_vcpu(vmfd, 0, RAM_BASE + CODE_OFF, &run0);
++	ctx.vfd[1] = pvm_create_vcpu(vmfd, 1, RAM_BASE + CODE_OFF + 0x1000, &run0);
++	TEST_ASSERT(!pthread_create(&th, NULL, smp_vcpu_thread, &ctx), "pthread_create failed");
++
++	run0 = mmap(NULL, ioctl(kvm_fd, KVM_GET_VCPU_MMAP_SIZE, 0), PROT_READ | PROT_WRITE, MAP_SHARED, ctx.vfd[0], 0);
++	for (int i = 0; i < 1000; i++) {
++		TEST_ASSERT(!ioctl(ctx.vfd[0], KVM_RUN, 0), "CPU0 KVM_RUN failed: %d", errno);
++		if (run0->exit_reason == KVM_EXIT_SYSTEM_EVENT)
++			break;
++	}
++	TEST_ASSERT(shared[1] == 64, "AP did not execute via HSM hart_start (shared=%lu)", shared[1]);
++	pthread_kill(th, SIGUSR1);
++	pthread_join(th, NULL);
++	close(ctx.vfd[0]); close(ctx.vfd[1]); close(vmfd); munmap(ctx.ram, RAM_SIZE);
++}
++
++int main(void)
++{
++	kvm_fd = open("/dev/kvm", O_RDWR);
++	if (kvm_fd < 0)
++		ksft_exit_skip("/dev/kvm not available\n");
++	if (!kvm_has_cap(KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2))
++		ksft_exit_skip("RISC-V PVM backend not loaded\n");
++
++	alarm(3);
++	ksft_print_header();
++	ksft_set_plan(5);
++
++	test_bootstrap_csr_srst();
++	ksft_test_result_pass("bootstrap_csr_srst\n");
++	test_dirty_logging();
++	ksft_test_result_pass("dirty_logging\n");
++	test_mmu_notifier_rmap();
++	ksft_test_result_pass("mmu_notifier_rmap\n");
++	test_smep_reserved_pte();
++	ksft_test_result_pass("smep_reserved_pte\n");
++	test_smp_hsm_ipi_rfence();
++	ksft_test_result_pass("smp_hsm_ipi_rfence\n");
++
++	close(kvm_fd);
++	ksft_finished();
++	return 0;
++}
 -- 
 2.43.0
 
