@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797969599;
-	b=RLi2uaeR91iJ9J2PvcNZQLfPRSa0n1HHuOcVUkHMXtHl7ihsu7kJ7EIVWgKZlFyhYNEk
-	 dV6FSIjiYDn56YvDnc3oQKEcG61Ky+fQZLjeCOLZ34rUslX2z6dTiqBSEPg3WbLUCNqyG
-	 /8ZZAnn/eVkimwN/GbOkPMCHbzLbtDH+QImExtrpu4ZVdPIGgeoMnq/XCdpnbT8NIBfST
-	 Ie/T2Bv9HquDDvfcsYVCEHd+ihiAHu0lNzQiO+IvnrGznSjOH/LDVuDnxp6+yPZbmztVz
-	 uIhqMP01OxMG25BEkwk2OPYUzzmJSBnpQUJvFozRcwK44pzlOEglWZ21jO/3JTXoyQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969599;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3NK5o46KP5eHCKuzIbwjoHxT17HHeTKUuvMDQoi8WeQ=;
-	b=xAXHhPsmmYmfveePQGfP1RjgjJWTm1FySkE65du08JSivY5uS0bZ3Ze/d5/ZC17MXOoA
-	 X6pKRiXwL0IX6QuoEm7EABEWOz0CFThaJb/vaFJNudVdlq+VcVfwPpEaljXtReiK8BTNO
-	 fFn3tsfqtIjPvNxINKPZZ9paVSCkkL72nQwPuWrRLwHiaTHeLL6EQj60N9nTF13wZhmiL
-	 bIn2+iMZlZe5OWo9EtGOGn41mo0cVmK8kQVzBlSBW9Up2dhKVgXDWgxfqxo+b9DiVjqsc
-	 CQhaNd2DV5e8P6I6W/A7DVfRdh7UKiBSK3PFK2bnOXq8nc5mWs58VuP3VkjFWA7rzDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAJT11RJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06533606A31A;
-	Tue, 22 Dec 2026 19:59:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAJT11RJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797969598;
-	b=JdmeVBqArYttuoWdmxy1Bj8K7cScVjWOK9EyduACuuqm9D0r1mt/W2Swehzdb8g8XufG
-	 nAABBHzC1i5yDwHGhAHg6/DRUJ9yDFfPaUOTcd3CIrFQ/Y7JqlhZWCySdr82U5UM8vEac
-	 xVH42wmUbvBkO606kNCXBQltNysZZvv5SgmUoMjherkKDCQ0XOROf1lQ32QASiaCHyCCE
-	 TJK6q/mJr+8EK0bt/Ycxz1cnJdkzC+eySMq1P1OgIi22SIyTnd/cX5Uwd1oiDgTqKfFxl
-	 rV/6KZG1N1Re/Gl8Bct3ixMcaZb4fHPLLeuPqaqBA1wITpN38k+KjK7xWBSfTVFQAIQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797969598;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3NK5o46KP5eHCKuzIbwjoHxT17HHeTKUuvMDQoi8WeQ=;
-	b=C4ImQDNFCY9IeTRy/w0b1onR2MvH7S6ofDNlMGGM4cMk2SB+lNtzD3pIp7vhWabLMnE6
-	 1KOmkPJzPtHAYEZCiAoGQHOU1JYS2eoVn6BkvzYHxZilPNzelg6PDu0hDZZ7Hf6SZuR3v
-	 JawxOpH54GkSPG/onSvLHDJCMrtvimmcoIQkaeA8FBVRwmEIXD9blg+x+Hr0joBmEpV8Y
-	 c9z9IEnN6E0SIFVD2FIbQpvP5unpy195XUB/doVu0YsKBNF2Ivmynise/v230Du8abY0G
-	 iKCjHtrQ32+rVNqxlgS5KoASgz5Iw0UVtHG4FYWS4PCPO2a1qHtKzCdGwLo/W1eSUWg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797975385;
+	b=1ilSMfhXSepfMPx2YWFbmxuAkziVKGGXE1wpuo7Nbv1zL5T8ytzOYBiwatJ3ECdQxvgQ
+	 1bCyQz6J3B97+aEV/yk+PrLiNVE/xBp3//e0GdysybrjDoy0oiLDz2pSMpTvmp9P+H+kF
+	 KSnJvZ0DGrhcG2IdERbKDjX1HSerm7twWghtLo3sAFUsJS1O5qJbv6jLSnaDgtgjVEZf+
+	 ch9YMBaw8z5DPcwxipi2xFb80bfJYfT2/Mnvpx+2fjunCmOcZXEy9lqEt5gDqqhIwkjAB
+	 YgOg/O5CV3zFZV0kgkyEVa1tgyTQeqXkD5dCsJLxIABi0Pv4uWTlvk7JX1Y9G43MHJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975385;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wl4KVQRXS3o6Y4LwW4x90oKBMq8V38UvgdwR7X12dxA=;
+	b=Yc7uPPZj4eazWiKTVyTjvLQKdm/MxyAxDVYFskVVmTxt+1Wkiu4/WELIuaQnEbrquxTO
+	 VhbHn0ARePtAWWyIr+sGgOUZAkvsglcraB5vXcbI5kMFR8XpHwP4uPvEk82azexAYqwpV
+	 Os1W6KPE0yNqoqQbl0kFLgIpN8PlMr2LpZZ3OmbJm4J1VXVl6zNAhn8JTwQ8LGnEMbKYk
+	 F5mvaGfxGX1Sg1WKoxJuqtxoCZJyjNdIbJaijsDVZbr64UFYYRs20FTOE+lxQQNIarxg0
+	 D6q5ETQFGvfy9pRXFFylSMr2AsbLyevbNiMCRYZlSTyj8QR4ZGj8zUQzfFAaokkuGtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=py7UXBTX;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 43EE11F000D9;
-	Tue, 22 Dec 2026 19:59:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969598;
-	bh=3NK5o46KP5eHCKuzIbwjoHxT17HHeTKUuvMDQoi8WeQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LAJT11RJXG2oVxokK87gCA/Bi3lC69WkRxwYguxl//VNwFYAK2EKDVfRxj1upsBhM
-	 zeHu5Bu60zL7QIMaPTVuZusjPW3+tC0GdmA6Yv4FqIPZcCHI/ry8mfmAhXA7vXiFrW
-	 2H9AfObk0bOQNrB7xLIYA9xU0Dp9LOjhU4rWRX5EkytWXs7Hd7c3nxf0PP0iB98hOq
-	 FuMtgsnFv6Cfe1oIf0LHgM2WCKkX9W2ijHTTpU4Sq6KfGLdTMv4acMpx7Ng0I/wPoM
-	 Oelloy5kPO9K+MMt/Jyp1xH8io9nHDcA4BpusH8qHs8ZI6L3Kks8IenOY8ZFPhjGnl
-	 IBlVXUlIoAJ9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 92FDA56A94;
-	Tue, 22 Dec 2026 19:59:57 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 22 Dec 2026 19:59:57 +0000
-Subject: [PATCH RFC net-next v3] vsockmon: require CAP_NET_ADMIN in the
- initial user namespace
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48AC606A31A
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 21:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48AC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=py7UXBTX
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bba05c1250so1632286a91.2
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 13:36:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797975384; x=1798580184; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wl4KVQRXS3o6Y4LwW4x90oKBMq8V38UvgdwR7X12dxA=;
+        b=py7UXBTXPeJARm56AUtH5QFs/muSmV52VO+LT7+/7PqksDWjExwL+7q4EzzMVcqama
+         zwSOm8TxRTJipdfJSR02YidCP2L7Ved7Frix7AepdcZsdULX0gkkNgEnnsPj6h1uAm4S
+         dCW46VwqZGq51/5y72bsWVQBntB2hdBVoo3reuBkk/IXV70waVI6tstDEajrfwORr3HG
+         ++adMd4nyzCpIWWAlAMgzyMbk4yR2gXOwCNfVhlQpNSMs4+z4hWrlAr+904QK0BU0gPz
+         YAnpJfYHmEmJuMRanRtwOsQF8aMRklR463D5lQrQmqW8xI8u9DXWGgM+8yCbt9ppgTco
+         wVeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797975384; x=1798580184;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wl4KVQRXS3o6Y4LwW4x90oKBMq8V38UvgdwR7X12dxA=;
+        b=U6PajwzfDih5XYPsLA8k01Tesmram3vRDjn6KHPSJsVdREiyehjgB8VsbJI1edd38N
+         PtPisEVFLYzl6DkXdD0rOhNL+Qfl111hkbuHeE2+v6aUXjXZbwo/t5KHV3ARFI8a6qKy
+         nwPBoKDRvLcqW0ANg4NzeuemNUxPoK+8AFuNcJnhAmaT0FRKv5akgXpWFxaVLFqTRBc3
+         sOEBRkWkjEYdj4NRUBbnOlR9ZvKfX5r7Yy5xklnv+nd+KhQTstxu7TbZRmi6R22tDLyb
+         zW6PN87f7t771j1iZ98QHiXc7O/Xk3s9VCLpD1ooFpdvBbnWqhk3FwEuQV88pHFTUg76
+         IrOA==
+X-Forwarded-Encrypted: i=1; AL+hErHC+RMkUSCaT3QNOByIpy/n4OctNxunSMP+ejlXNhYADcOjb927z0nNNLbijiegYfoO9v4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfHVRKDqjcNO+7oFLCenWRRU7FUXsVezFZsUUBQBFtKmfRGVQf
+	qpicNVjRORdCnpuK4ji0w2Cw9M07yJNq7pGj2vRGI5FwcDOyT96cDbS8tvGdXfprrXoL7yEUwvB
+	kAxr2Cw==
+X-Received: from pjbgg13.prod.google.com ([2002:a17:90b:a0d:b0:3bb:9f07:1f23])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3849:b0:3bb:9967:dda3
+ with SMTP id 98e67ed59e1d1-3bbbb7dc7f8mr3524564a91.47.1797975383988; Tue, 22
+ Dec 2026 13:36:23 -0800 (PST)
+Date: Tue, 22 Dec 2026 13:36:23 -0800
+In-Reply-To: <20261222151431.2706998-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -82,150 +77,58 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-vsockmon-init-cap-v3-1-528f5f7a6bc2@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OsQ6CMBiEX8V0toRWQHAyMfEBXI1DKacWY0vaU
- iGEdxdwcTCO999/391AHKyCI7vVQCyCcsroSWzWKyLvQt9AVTVpwmOeMR4XNDgjH0+jqdLKUyk
- aupUQFQpkRVqRKddYXFW3MM/kdDzMNw1PNTpPLp8H15Y1pJ/Js31XzhvbLysCW4J/CgOjjCY83
- TKgRJ4k+1o84Zx49bCRNFH7WHoC/yKx+BeJT6ScX6VAkueixC/SOI5vybgy/icBAAA=
-X-Change-ID: 20261209-vsockmon-init-cap-7ceade9e695d
-To: Stefano Garzarella <sgarzare@osdev.it>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
- Stefan Hajnoczi <stefanha@redhat.com>, virtualization@lists.linux.dev, 
- kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969597; l=5060;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=XuqYRebZfEaDheia3TOsb18AwI1MGG9QfyjENCs5H/g=;
- b=5R6Y8Db4sbALYmTCzTJ2M1+K4Xaau9gsdQGDtECH+FEdSFqsU8TJKaSjGc4Ksbbf8tty2/sYN
- dEYXSXAf0DzBK/LEKQUV6NqrEbSPRXEF7FEjUuVWaCABpeFcknOm6Wn
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261222151431.2706998-1-amirmohammad.eftekhar@cispa.de>
+Message-ID: <ayrtVxVdEcRNoHWx@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM
+ creation fails
+From: Sean Christopherson <seanjc@google.com>
+To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Cc: pbonzini@redhat.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, amirmohammadeftekhar@gmail.com
+Content-Type: text/plain; charset="us-ascii"
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Tue, Dec 22, 2026, Amirmohammad Eftekhar wrote:
+> sev_guest() asserts that kvm->lock is held, with a waiver for VMs that are
+> being torn down, i.e. whose users_count is zero.  That waiver doesn't
+> cover a VM that is torn down because its creation failed.  If
+> KVM_CREATE_VM fails after kvm_arch_init_vm(), kvm_create_vm() calls
+> kvm_arch_destroy_vm() without kvm->lock and before it drops users_count,
+> so sev_vm_destroy() triggers a false positive with CONFIG_PROVE_LOCKING=y:
 
-vsock taps copy every packet the virtio, vhost and loopback transports
-send or receive to the vsockmon devices of every namespace that can reach
-it, which by default is every namespace. Creating a vsockmon only needs
-CAP_NET_ADMIN in the caller's network namespace, which RTM_NEWLINK checks
-against the namespace's owning user namespace. Any user gets that by
-creating a user namespace, so an unprivileged user can capture vsock
-traffic, payload included: host agents talking to guests over vhost-vsock,
-a guest's channel to its host, and other users' loopback streams.
+Well that's just silly.  I can't think of any reason why the refcount needs to
+be initialized prior to calling into arch code.  Handing out references at that
+stage *can't* be safe, as the VM is still not ready.  KVM needs to initialize
+the refcount before adding the VM to vm_list, but AFAICT that's it.  I.e.  
 
-This predates vsock namespace support. Taps were global before it, and
-creating the device never required more than namespace-local
-CAP_NET_ADMIN, so the check that "CAP_NET_ADMIN is needed to sniff"
-appeared to give has not held since vsockmon was added.
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 93bd8526ba8e..6c863274404a 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -1238,8 +1238,6 @@ static struct kvm *kvm_create_vm(unsigned long type, const char *fdname)
+ 	if (r)
+ 		goto out_err_no_irq_routing;
 
-Commit 2388bb763e32 ("vsock: only deliver taps to namespaces that can
-reach the device") filters taps by vsock namespace mode, which protects
-local-mode namespaces. A new namespace is in global mode unless an
-administrator opts in to local mode, and global namespaces reach each
-other, so the default configuration stays open after that commit.
+-	refcount_set(&kvm->users_count, 1);
+-
+ 	for (i = 0; i < kvm_arch_nr_memslot_as_ids(kvm); i++) {
+ 		for (j = 0; j < 2; j++) {
+ 			slots = &kvm->__memslots[i][j];
+@@ -1289,6 +1287,8 @@ static struct kvm *kvm_create_vm(unsigned long type, const char *fdname)
+ 	if (r)
+ 		goto out_err_no_debugfs;
 
-Require CAP_NET_ADMIN in the initial user namespace to create a vsockmon.
-
-The only behaviour change is for a vsockmon created from a non-initial
-user namespace, which now fails with an extack message. Root in the
-initial user namespace, including privileged containers that share it,
-is unaffected.
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for reviewers (not for the commit):
-- RFC only because net-next is closed for the merge window. I will
-  repost it as PATCH net-next when net-next reopens. The code is final
-  unless review changes it.
-- v3 addresses Jakub's review of v2: the netns_immutable flag is gone
-  (with the capable() check, only root can create a vsockmon, and where
-  root moves it is root's call), and the comment keeps only the sentence
-  that explains why.
-  https://lore.kernel.org/all/20261218162511.3b9b2d30@kernel.org/
-- Background, unchanged from v2: this follows Stefano's question on
-  2388bb763e32 ("vsock: only deliver taps to namespaces that can reach
-  the device"). Creating a vsockmon has always passed only RTM_NEWLINK's
-  netlink_net_capable(), so the initial-user-namespace requirement is
-  new, not a restoration of something the netns series removed.
-- The Fixes tag is there because netdev asks for one on fixes. If you
-  would rather this not reach stable because of the behaviour change,
-  I'm happy to drop it.
-- Tested on x86_64 net-next 52ea7895c537 (QEMU, KASAN), with and without
-  the patch. Without it, an unprivileged user in a new user and network
-  namespace created a vsockmon. With it, that fails with the extack
-  message; root in the initial namespace can still create a vsockmon,
-  capture loopback vsock traffic (payload seen) and move the device to
-  another netns. No KASAN or WARN reports in either kernel.
-- Found and fixed with AI assistance, per
-  Documentation/process/coding-assistants.rst.
----
-Changes in v3:
-- Drop the netns_immutable flag (Jakub).
-- Drop the comment sentence that restated the code (Jakub).
-- Update the commit message to match.
-- Sent as RFC while net-next is closed.
-- Link to v2: https://patch.msgid.link/20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk
-
-Changes in v2:
-- Add the missing Signed-off-by. No code change.
-- Link to v1: https://patch.msgid.link/20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk
----
- drivers/net/vsockmon.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
-index 53fb76d574c6..2ef95c5775ef 100644
---- a/drivers/net/vsockmon.c
-+++ b/drivers/net/vsockmon.c
-@@ -97,10 +97,28 @@ static void vsockmon_setup(struct net_device *dev)
- 	dev->pcpu_stat_type = NETDEV_PCPU_STAT_LSTATS;
- }
- 
-+static int vsockmon_newlink(struct net_device *dev,
-+			    struct rtnl_newlink_params *params,
-+			    struct netlink_ext_ack *extack)
-+{
-+	/* vsock taps receive packets from every network namespace that can
-+	 * reach the sender, and on kernels or configurations without vsock
-+	 * namespace isolation that is all of them.
-+	 */
-+	if (!capable(CAP_NET_ADMIN)) {
-+		NL_SET_ERR_MSG(extack,
-+			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace");
-+		return -EPERM;
-+	}
++	refcount_set(&kvm->users_count, 1);
 +
-+	return register_netdevice(dev);
-+}
-+
- static struct rtnl_link_ops vsockmon_link_ops __read_mostly = {
- 	.kind			= "vsockmon",
- 	.priv_size		= sizeof(struct vsockmon),
- 	.setup			= vsockmon_setup,
-+	.newlink		= vsockmon_newlink,
- };
- 
- static __init int vsockmon_register(void)
-
----
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-change-id: 20261209-vsockmon-init-cap-7ceade9e695d
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+ 	mutex_lock(&kvm_lock);
+ 	list_add(&kvm->vm_list, &vm_list);
+ 	mutex_unlock(&kvm_lock);
+@@ -1308,7 +1308,6 @@ static struct kvm *kvm_create_vm(unsigned long type, const char *fdname)
+ out_err_no_disable:
+ 	kvm_arch_destroy_vm(kvm);
+ out_err_no_arch_destroy_vm:
+-	WARN_ON_ONCE(!refcount_dec_and_test(&kvm->users_count));
+ 	for (i = 0; i < KVM_NR_BUSES; i++)
+ 		kfree(kvm_get_bus_for_destruction(kvm, i));
+ 	kvm_free_irq_routing(kvm);
