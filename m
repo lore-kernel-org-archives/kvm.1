@@ -1,48 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939830;
-	b=LvVoCnkl8w8S3gA476O6w3x5O29Z9lUqxTqfMBv+/HPpfxHL6xd2MUpMRGdX3q+3kofI
-	 05cxCHPL+OcSQoOFIYnCRIdhQfEvoEt/2XxxYKwjayQMvABlZJVIFHQrdvT4Gh5TbIpsc
-	 t7vw4HdvEUwB37yY8DMj3Y8aOJ0peOgiGKbAF15cwS2w21QnDF4IStv+oKJucEOroliOe
-	 S9wIHT6NbVJTstSP81OMfbPrIV30C7nV6MTPQgxKiCoeGBMus3ZkiG+n4W693IMvNXy2V
-	 mLNGE688YkvBLqQz5nz3AucCgswgtl4J8+q8TeaDyZ8dTHQpgLt9k6JP5KKXOoi+AZA==
+	t=1797940120;
+	b=RcLhj8i8/WXFHq5WI7MYcVoZYnZv1diG2gOjeV/lkNAP9rhdzaJMSCqtNdVl+mh/6R+H
+	 4AjfAKlCaxbwLQEYnm3pWq7yprFuIOTOa9O9+3qIawUB1HvQyy0uwoF5wSrmUNwR0AKIP
+	 4B3+Ijrk9UVqiS/vaw7ZDvgTMzTOYiIrM92v9HcxrivDeJncDkaNfnD+RONtn5VpSrkIm
+	 IYkwddqySi8YqehQ++EmreWIorMWzAmE2NtT//kE/J8YntcCGJ40O0oKs0J760lydWEin
+	 DJMFhnOwpNwQNo2gQSuVPijP/z0BXee07BwFbvSHTRPPzSXEmEReCUwNDTer9cMy48w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939830;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=76042vnaNefYPpnCwYD+Gk/WNjjIcuTaU/kxhGLQCks=;
-	b=W+3dyVabCxrvqku9xfK1UIYjoUAHKT9Znwm2exj+/GPslaOORQ5pO2qQzRRO/fw2gYWB
-	 0WdOZPM3uKDQ8GBCT6LnKR4Q48E8BCtYkN0PnWgnJ2+3Zbhntjh2fkQFsPgQLU0tCK4k2
-	 E4fBc67XNtpJapGBr+HWnbyC09UA412t85IXXNH0pzVLZyKqB5oz9tx8NApz0mRZa6f7w
-	 pmnOoIeohanLVkrpUjNirBVZG+aOPBqEGs1Vb5ge4Rjt34oxRaSm8vHvq4KswA7eQ9qTM
-	 QACpAwyEUah/em/pUF9s8D/RUHawRhnBgqrFDzUZ3irsWuQ3NujF6RJZHzyGP+lS5zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940120;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=Sr1+23La5zsIIoUcD49UEa3n0T/BWrEufx5fNBtNi6Q=;
+	b=T9UsJw2sZI8Cnb/ucBdZwZ0EMPgnP/IL99mpG5sOC6IS8qtBH0VSGq1J/A5hNmPdkuNV
+	 phTM64b5G2NXm5ZYiJ2F+nob6OnZwscJCjYc1x0OPfNNyhGs4IfPpSgGo6ik2H05t+qjT
+	 oznuxiODVeK89dObYFkpL9QQk2IHjap+KajHiBLc1V7TwBoOVsSsvssjv3GfMqVB1G4ti
+	 XUEBNqJyB3qm0TA1LSQL5tuZK1KDvDVq5DdXDeK5XmLVx2JPXC0EvPHO9Qn2+KBI6pFJu
+	 QVJEJWDlGxPXWjMaGO9GcaoZJnZILD+6akea9/kAxUy1H+fqaYeG+6S75COhkv6ktHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6493A606A69D;
-	Tue, 22 Dec 2026 11:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6493A606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.2.5.213])
-	by gateway (Coremail) with SMTP id _____8AxXdBrYiprLTYrAA--.24043S3;
-	Tue, 22 Dec 2026 19:43:39 +0800 (CST)
-Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAxGs5qYiprOE9AAA--.58692S2;
-	Tue, 22 Dec 2026 19:43:38 +0800 (CST)
-From: Bibo Mao <maobibo@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>,
-	kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] LoongArch: KVM: Remove lock parameter from kvm_flush_range()
-Date: Tue, 22 Dec 2026 19:43:29 +0800
-Message-Id: <20261222114329.2019762-1-maobibo@loongson.cn>
-X-Mailer: git-send-email 2.39.3
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=N4d9dwXA;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF84606A688;
+	Tue, 22 Dec 2026 11:48:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFF84606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=N4d9dwXA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=Sr1+23La5zsIIoUcD49UEa3n0T/BWrEufx5fNBtNi6Q=; b=N4d9dwXA/GF8sNdUPXf6FRUmix
+	m4wEeXf4oWeTradNuHBxVwQfSg2TPo2uK2lirBT9Flq2cklUxuCzraotM0EPLxRuAeYS2bfyBj1tW
+	KLyC6Aow7OxoJg2F5LSGt3LmhaSb+0FwdOa7aZMqU2zrQxtmENU2TeypFXQKk3jNuajXOVNHFsDVX
+	Aq91TkcBR3Y9OJEiH3NFGOIPjx8yW6TlJ6YLmGR5A6cVVrEcJGiwBr1n5TmtroeA2/5W7P3ajGDnY
+	Ly6z5Wv2gb+LzWHBuIyxIUNPe0GQvtYy9soNgL384OYTt+EGIoxCwO9DH307G2PvU2jfHXIoIISRM
+	mCaTd1QA==;
+Received: from mailer.gwdg.de ([134.76.10.26]:52638)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xfyM6-008kCf-2J;
+	Tue, 22 Dec 2026 12:48:34 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xfyM6-00000000Oqm-2n5h;
+	Tue, 22 Dec 2026 12:48:34 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
+ 2026 12:48:29 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <mlevitsk@redhat.com>,
+	<santosh.shukla@amd.com>, <yosry@kernel.org>, <jmattson@google.com>,
+	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
+Subject: [PATCH v2 2/2] KVM: selftests: Add a test for NMIs pending across SMM entry
+Date: Tue, 22 Dec 2026 12:48:17 +0100
+Message-ID: <20261222114817.2449710-3-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222114817.2449710-1-amirmohammad.eftekhar@cispa.de>
+References: <20261222114817.2449710-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,82 +85,114 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxGs5qYiprOE9AAA--.58692S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
+Content-Type: text/plain
+X-ClientProxiedBy: MBX19-GWD-05.um.gwdg.de (10.108.142.58) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-kvm_flush_range() currently takes a parameter indicating whether it
-should acquire mmu_lock. This was needed because some callers already
-hold mmu_lock. However, with the kvm_arch_flush_shadow_all() API,
-the shadow-flush path is invoked when the VM is destroyed, so any
-savings from skipping mmu_lock are negligible.
+Queue two NMIs and an SMI before KVM_RUN.  The SMI goes first and SMM
+entry blocks NMIs until RSM, so the guest should see exactly one NMI
+after RSM.  Without the previous patch it sees two, and on hosts with
+vNMI, KVM also WARNs in svm_enable_nmi_window().
 
-Drop the lock parameter and always take mmu_lock inside
-kvm_flush_range() for simplicity.
-
-Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 ---
- arch/loongarch/kvm/mmu.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |  1 +
+ .../selftests/kvm/x86/smm_nmi_pending_test.c  | 72 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/x86/smm_nmi_pending_test.c
 
-diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-index 67e2d108800a..459a1267034c 100644
---- a/arch/loongarch/kvm/mmu.c
-+++ b/arch/loongarch/kvm/mmu.c
-@@ -285,11 +285,10 @@ static int kvm_ptw_top(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
-  * @kvm:	KVM pointer.
-  * @start_gfn:	Guest frame number of first page in GPA range to flush.
-  * @end_gfn:	Guest frame number of last page in GPA range to flush.
-- * @lock:	Whether to hold mmu_lock or not
-  *
-  * Flushes a range of GPA mappings from the GPA page tables.
-  */
--static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int lock)
-+static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn)
- {
- 	int ret;
- 	kvm_ptw_ctx ctx;
-@@ -300,16 +299,14 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
- 	kvm_ptw_prepare(kvm, &ctx);
- 	INIT_LIST_HEAD(&ctx.list);
- 
--	if (lock)
--		spin_lock(&kvm->mmu_lock);
-+	spin_lock(&kvm->mmu_lock);
- 	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
- 			  end_gfn << PAGE_SHIFT, &ctx);
- 
- 	/* Flush vpid for each vCPU individually */
- 	if (ret)
- 		kvm_flush_remote_tlbs(kvm);
--	if (lock)
--		spin_unlock(&kvm->mmu_lock);
-+	spin_unlock(&kvm->mmu_lock);
- 
- 	/*
- 	 * free pte table page after mmu_lock
-@@ -494,7 +491,7 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
- 
- void kvm_arch_flush_shadow_all(struct kvm *kvm)
- {
--	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT, 0);
-+	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
- }
- 
- void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
-@@ -503,7 +500,7 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot
- 	 * The slot has been made invalid (ready for moving or deletion), so we
- 	 * need to ensure that it can no longer be accessed by any guest vCPUs.
- 	 */
--	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages, 1);
-+	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages);
- }
- 
- bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
-
-base-commit: 0c96cc29d5403fd53da416cbb3689282fecf5b24
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 68da5c6cdc43..93677f0ec396 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -125,6 +125,7 @@ TEST_GEN_PROGS_x86 += x86/save_restore_pf_stress_test
+ TEST_GEN_PROGS_x86 += x86/set_boot_cpu_id
+ TEST_GEN_PROGS_x86 += x86/set_sregs_test
+ TEST_GEN_PROGS_x86 += x86/smaller_maxphyaddr_emulation_test
++TEST_GEN_PROGS_x86 += x86/smm_nmi_pending_test
+ TEST_GEN_PROGS_x86 += x86/smm_test
+ TEST_GEN_PROGS_x86 += x86/state_test
+ TEST_GEN_PROGS_x86 += x86/vmx_preemption_timer_test
+diff --git a/tools/testing/selftests/kvm/x86/smm_nmi_pending_test.c b/tools/testing/selftests/kvm/x86/smm_nmi_pending_test.c
+new file mode 100644
+index 000000000000..b4991507c097
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/smm_nmi_pending_test.c
+@@ -0,0 +1,72 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Queue two NMIs and an SMI while the vCPU is outside the guest, so that all
++ * three are pending at the next VM-Enter.  The SMI has priority, and SMM entry
++ * blocks NMIs until RSM, so at most one NMI may still be pending afterwards:
++ * the guest must take exactly one NMI after the SMI handler's RSM.
++ *
++ * With vNMI, KVM used to keep one NMI in V_NMI_PENDING and one in software
++ * across SMM entry, request an NMI window with NMIs blocked (a WARN in
++ * svm_enable_nmi_window()), and deliver both NMIs after RSM.
++ */
++#include "test_util.h"
++#include "kvm_util.h"
++#include "processor.h"
++#include "smm.h"
++
++#define SMRAM_GPA	0x1000000
++
++static u8 smi_handler[] = {
++	0x0f, 0xaa,	/* rsm */
++};
++
++static volatile u32 nr_nmis;
++
++static void guest_nmi_handler(struct ex_regs *regs)
++{
++	nr_nmis++;
++}
++
++static void guest_code(void)
++{
++	GUEST_SYNC(0);
++	/* The SMI and the NMIs are taken here, on re-entry. */
++	asm volatile("nop; nop; nop");
++	GUEST_ASSERT_EQ(nr_nmis, 1);
++	GUEST_DONE();
++}
++
++int main(int argc, char *argv[])
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	struct ucall uc;
++
++	TEST_REQUIRE(kvm_has_cap(KVM_CAP_X86_SMM));
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
++	vm_install_exception_handler(vm, NMI_VECTOR, guest_nmi_handler);
++	setup_smram(vm, vcpu, SMRAM_GPA, smi_handler, sizeof(smi_handler));
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
++
++	vcpu_ioctl(vcpu, KVM_NMI, NULL);
++	vcpu_ioctl(vcpu, KVM_NMI, NULL);
++	vcpu_ioctl(vcpu, KVM_SMI, NULL);
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++	switch (get_ucall(vcpu, &uc)) {
++	case UCALL_DONE:
++		break;
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++	default:
++		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
++	}
++
++	kvm_vm_free(vm);
++	return 0;
++}
 -- 
-2.39.3
+2.34.1
 
