@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.130.129.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940576;
-	b=icaKb1FwQvxp5poZeeYGv1u+QlZhOFFqIFhn/qeCkn28gvDMUyn7Fr7T+4BR0t8fIfPI
-	 McBl3YrRQ+Q+i7VDVjR6WzvAAJW6KPwwV0D4F198dOfJohb7npLlF0O/PFtzdeOuCjcmg
-	 eJXL+sbWJSr8VoZRQOm8jvwHPB7QYOOLLpCji09nEhJ0KIgemxTF+bKxeXngXRA3sIYy2
-	 IlxW8MjTEFpFOuQclSBVONEd13wkbohAKTiMiHIQRd2qGwpwn1RwR/P1mPiyfZvNsG8s1
-	 m3j4+GHkZQ/Mbqe/LFbZJDmhPOQk3zp/ssvVy5dqNVVb8ZuvAKg8QM9a8NpxNeIzljw==
+	t=1797945270;
+	b=GtM93oi8n5DOMGUmIs244H4Qgy/sm67Kp2TWRurrHUvEjWfvvDp8ADV/q2zEpv5ZcxuA
+	 A9YDWJTXax51SrNxd2lOAB9QPvgU8EXAfWJfCXH6i0dbG+tWk3OHq5M3Rn6xp7RSLdulq
+	 DZkecuuergYoiNqEBzpuIgLOjTvI30w7QkGMC8RSr1WRstujw9q8O7jRaRaY8ldVmaHjH
+	 tDzZvZ+Fu88HK+eI0+42AtYQKW2D9hwSEBLfqyeGbQehMpTOqgJl3s2wLYxcMkvuAyoO4
+	 UPxS3zp9IFgvOHxIhP/eap/pqGicJCUEzA4eJoRka2jNhcptixPpOFIdiHl5R8Ti4MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940576;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:User-Agent:MIME-Version:
-	 Content-Type;
-	bh=m1TI7ew5yvGUUdB1tvRrXH+CgCJSD0JKogGdfsxyaYE=;
-	b=GXSgk7vx8AYN7ixWvVkK/XDqNoOZfDSUdlDWZTx62q+dhXjFIOBQTND1b21Z9uTbkb9V
-	 aV8nkSjCVwpWTblv2SH4XwgmoZ9aNCA60/9ooM8FpGqzhChttjx7Bdw62pUQ2Z0MN/235
-	 sCzklY5RJMXfUInaXS9qjZAoKqvUKDZDAe4j/Jqr5tgfVRGClCJ534BzO/7o0xCiFBHt8
-	 4BoTxARktJqM3H90o3KazF4nNCTvi/2+ucpcfWysglim/H3zzqjx315hEjQj6KWjsk6mt
-	 MQKfTUNL7kEpofCcL1oM/1XYC5KQFOC+0PCDAHJsSlTJGFAtNQhCMnPREvpReKeKk9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945270;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
+	b=QkaQcb3SGhRWm+3+VqjEA26H+pXwvkccIiNA0o1jGrRRzmfn0hfvzbA4Vu9l5A+zDEpb
+	 nmbaquhUpJcLBFocnvJ78GyqHycWlPx3iqlVtHJsAJsGtL9SK7p6alH/C9RmyNZi9L1P0
+	 Y5SnHgt1Wf1mP9ubgfABP0biMKBfkQSXZWIN/fGiFyRv6PfjIaYg9IV6O0a33o3OXXM/F
+	 lAlqTBq1cFcF8TfrsYVqiGnrcetrFCqSU1mq2XcTHVz4H9p6UHp2AlkIwh9npdPQgDOH0
+	 e7lDCnScgi+Sb0g8p5RSJ5NPBpH2VOaJf5VQpiJ0Zt7b63ZrFGPuIaM1Cp4BTkD237w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pond.sub.org;
-	spf=pass smtp.mailfrom=pond.sub.org;
-	dkim=pass header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=C9vzuFxE;
-	arc=none smtp.remote-ip=94.130.129.15
-Received: from oxygen.pond.sub.org (oxygen.pond.sub.org [94.130.129.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822A6606A338
-	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 11:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 822A6606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pond.sub.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pond.sub.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE15606A334
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 13:14:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE15606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=C9vzuFxE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
-	t=1797940546; bh=tO0gEYZuWRt8Y8VFm3OqKd+E6Hd02FHK1Md46KxDDoY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=C9vzuFxEfKA3w+5t3qJDTJlDgXJMZMPjEo9g0tLZhWxgICJabGSLIDkbhfsBwrzNh
-	 CjxWrbeLII6vqioqcwoAzsgVMBLRPfRV1Jl4dWZTe/D1frJQaIKQcL5/vVERkoumEc
-	 +3h0B7p0VwHRZNprDRGxt2p0lTvtRCrpp5MW9J58=
-Received: from blackfin.pond.sub.org (p200300d36f48e600030f207ad144a0d1.dip0.t-ipconnect.de [IPv6:2003:d3:6f48:e600:30f:207a:d144:a0d1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by oxygen.pond.sub.org (Postfix) with ESMTPSA id 3B84520599;
-	Tue, 22 Dec 2026 12:55:46 +0100 (CET)
-Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
-	id 1EBD821E6756; Tue, 22 Dec 2026 12:56:00 +0100 (CET)
-From: Markus Armbruster <armbru@pond.sub.org>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: berrange@redhat.com,  kchamart@redhat.com,
-  pierrick.bouvier@oss.qualcomm.com,  peter.maydell@linaro.org,
-  mst@redhat.com,  cohuck@redhat.com,  pbonzini@redhat.com,
-  eblake@redhat.com,  enju.kohei@fujitsu.com,
-  lorenzo.pieralisi@linaro.org,  gshan@redhat.com,  michael.roth@amd.com,
-  qemu-devel@nongnu.org,  qemu-arm@nongnu.org,  kvm@vger.kernel.org
-Subject: Re: [PATCH v8 02/24] target/arm: Add confidential guest support
-In-Reply-To: <20261217213757.2945959-3-mathieu.poirier@linaro.org>
-References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
-	<20261217213757.2945959-3-mathieu.poirier@linaro.org>
-Date: Tue, 22 Dec 2026 12:56:00 +0100
-Message-ID: <87wlp1ttpr.fsf@pond.sub.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso527476b3a.0
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 05:14:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797945269; x=1798550069; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
+        b=W5XwYleThHVNUWoUJlfw4v9o4QryJgH3fL0eb9siPkGH/I6gnT6J1/8HcaSRCe4fxf
+         5UcVsLH3V5CHkm3Y+/HJPDwxhsIw8RCjhIyVZeiMUR2wvnUzRgdW6FQU7LsbMbU/Z5vY
+         zQcCg6v43uFoVEH/cQwxkn+EgRJGRp6sf0DW4bJjopJx4p8t7gJ0CHyMAEYigW/RyD2t
+         0mcSVs1trGqxxdQr2Fsws8pmnbsLn+Vhn9VnvD2yRBoO3NHLeefBQTJ0R1HBRAaTGqqU
+         G3yrHKrGv89T5vN6y2RDpDRPwYJvKzHmuPJrqexqWBelR85+QtWPCJqoBEWSeLYSB8K4
+         iP6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797945269; x=1798550069;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
+        b=N5GgqgqP8eL2kbPoGVsBGmvK1FVnJWPao1a6FWuxchZG6mBla3GhAoBTGtERdeqXQL
+         cx8BCL4/Zkw1pSeRLnoPbM3PFQHM9eB7s52X9zGMCxZ8Y5hOv6jN0XoHoYoT99SWs9Fr
+         QBcUccS+kJ37kB95um0rStw8ol6hERFaK3pG6P4uGAP2WueY2R3yRjv+NXdznBB7VJzz
+         B9oeTBYPhNfDhawheL40P/vLNXFBAyOqhxE9vE8EHmkXug3svyyqwf8698hpOcB90buA
+         75bmRhHWG4ITanaNVuDPYnih4724Dv1fctV6BE+GXXkfw77fAvoGmhDrHpvGJP1HIU33
+         4o9Q==
+X-Forwarded-Encrypted: i=1; AL+hErEfyMH0lqSOEpXb4qX4E8AQ9qqudwEbts12YnuhQyrESPYOaAtvM5ZuMP1ZG0eLGnia4tQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjN5Aq7wGIjErtzm9vqYbSZsD43746D6+a2O00eaW/rrOTVlbn
+	sAHU6KwABZzfSaoxSp8eG0jJ/vAcpYNqsTbZEEZDF+4nIlezBKqBVAcW
+X-Gm-Gg: AZFdTZdEPHhfO39hRPT17YvmoyT2LPSmIzbGICneewLr5Q+a+j5rxQtp59G+p3j6gF3
+	Rqsc73SYFf9Fqn0/T49Gvt5Kj2lGU2jhssh8zAPT+qbR9RUqthbWMrYKNa5/d+siTxZeZaz06rM
+	gHZSYVrexUj7ckLfX9qEAcAeT2IAsIS4vO4iO9/Zif9ZjRoU1CbTMGtey7fSIVfaTFQDL4PiUVp
+	6WEC82+/1T3jySVuYqyQ7ZH++VUA/ESFkJD9TwWGU87Fs30FuNu9yIarzRc2gajQDcV3ow7Qyku
+	3Z+WF2rU5rs6fXlSiHwoOTxsKfutQEg3JzKaj2EtNhIf8snq64Zj+E5OS12UK8XPEwGAQOWF3G/
+	1Gv8Jww7AbDsugQf8JlIidB1bPp66debsJOrfsytkusuW6swnI3VmfAPA88SMyNB0TBEFIblXaI
+	eICcQ6Ym3hZw/H4Wa67msOI2crLzTSPrgWZoEBoPUUTKkLxu5uvKU5uCTCgQ+mOl+GWkg3Kjvel
+	oF9h/mejVbfEprnY2f2z9ZHUxLDgb4BGSQ+ReKAhouuVpXyBZz/oTgetFaFOEV0ZeO7P/WHohyZ
+	f8k+QzOGUhJjGLt6jINNHeFrc5QBOwmXH6x0gzNdvldUH729WujYgBz03lL6xWBjiA==
+X-Received: by 2002:a17:90b:1a8b:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3bbbb44f27emr2018216a91.18.1797945268895;
+        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
+Received: from sregs-v2-outgoing.eml ([211.178.18.119])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm10847309a91.5.2026.12.22.05.14.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
+Date: Tue, 22 Dec 2026 22:13:28 +0900
+Message-ID: <179794520856.3191.6530886464594825187@gmail.com>
+From: UYeol Jo <jouyeol8739@gmail.com>
+To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Cc: seanjc@google.com, pbonzini@redhat.com, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, amirmohammadeftekhar@gmail.com
+Subject: Re: [PATCH v2 2/2] KVM: selftests: Test the sregs round trip with
+ CS.L=1 outside long mode
+In-Reply-To: <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
+References: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
+ <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -71,136 +103,12 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
 
-Mathieu Poirier <mathieu.poirier@linaro.org> writes:
+>  - nested SVM: L1 runs a 32-bit protected-mode L2 whose CS has L=1;
 
-> From: Jean-Philippe Brucker <jean-philippe@linaro.org>
->
-> Add a new RmeGuest object, inheriting from ConfidentialGuestSupport, to
-> support the Arm Realm Management Extension (RME). It is instantiated by
-> passing on the command-line:
->
->   -M virt,confidential-guest-support=<id>
->   -object rme-guest,id=<id>
->
-> This is only the skeleton. Support will be added in following patches.
->
-> Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
-> Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
-> ---
->  docs/system/confidential-guest-support.rst |  1 +
->  qapi/qom.json                              |  1 +
->  target/arm/kvm-rme.c                       | 42 ++++++++++++++++++++++
->  target/arm/meson.build                     |  5 ++-
->  4 files changed, 48 insertions(+), 1 deletion(-)
->  create mode 100644 target/arm/kvm-rme.c
->
-> diff --git a/docs/system/confidential-guest-support.rst b/docs/system/confidential-guest-support.rst
-> index 58732d658f95..2d0b5c1b2654 100644
-> --- a/docs/system/confidential-guest-support.rst
-> +++ b/docs/system/confidential-guest-support.rst
-> @@ -44,5 +44,6 @@ Currently supported confidential guest mechanisms are:
->  * POWER Protected Execution Facility (PEF) (see :ref:`power-papr-protected-execution-facility-pef`)
->  * s390x Protected Virtualization (PV) (see :doc:`s390x/protvirt`)
->  * AWS Nitro Enclaves (see :doc:`nitro`)
-> +* Arm Realm Management Extension (RME)
->  
->  Other mechanisms may be supported in future.
-> diff --git a/qapi/qom.json b/qapi/qom.json
-> index 47fb6306a427..491fa2d98bbe 100644
-> --- a/qapi/qom.json
-> +++ b/qapi/qom.json
-> @@ -1304,6 +1304,7 @@
->      { 'name': 'pr-manager-helper',
->        'if': 'CONFIG_LINUX' },
->      'qtest',
-> +    'rme-guest',
->      'rng-builtin',
->      'rng-egd',
->      { 'name': 'rng-random',
+I noticed that l1_svm_code() sets CS.L but leaves CS.D clear. With
+EFER.LMA clear, that gives L2 16-bit default operand and address sizes.
+The in al, imm8 probe seems to work either way.
 
-Note for later: the QAPI object type is unconditional.
-
-> diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
-> new file mode 100644
-> index 000000000000..42e1d1e7b859
-> --- /dev/null
-> +++ b/target/arm/kvm-rme.c
-> @@ -0,0 +1,42 @@
-> +/*
-> + * QEMU Arm RME support
-> + *
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + *
-> + * Copyright Linaro 2026
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +
-> +#include "hw/core/boards.h"
-> +#include "hw/core/cpu.h"
-> +#include "kvm_arm.h"
-> +#include "migration/blocker.h"
-> +#include "qapi/error.h"
-> +#include "qom/object_interfaces.h"
-> +#include "system/confidential-guest-support.h"
-> +#include "system/kvm.h"
-> +#include "system/runstate.h"
-> +
-> +#define TYPE_RME_GUEST "rme-guest"
-> +OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
-> +
-> +struct RmeGuest {
-> +    ConfidentialGuestSupport parent_obj;
-> +};
-> +
-> +OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
-> +                                          CONFIDENTIAL_GUEST_SUPPORT,
-> +                                          { TYPE_USER_CREATABLE }, { })
-> +
-> +static void rme_guest_class_init(ObjectClass *oc, const void *data)
-> +{
-> +}
-> +
-> +static void rme_guest_init(Object *obj)
-> +{
-> +}
-> +
-> +static void rme_guest_finalize(Object *obj)
-> +{
-> +}
-> diff --git a/target/arm/meson.build b/target/arm/meson.build
-> index 0369f96b4cc6..9d322a7aad28 100644
-> --- a/target/arm/meson.build
-> +++ b/target/arm/meson.build
-> @@ -31,7 +31,10 @@ arm_common_user_system_ss.add(when: 'TARGET_AARCH64', if_true: files(
->  arm_common_system_ss.add(files(
->    'arm-qmp-cmds.c',
->  ))
-> -arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
-> +arm_system_ss.add(when: 'CONFIG_KVM', if_true: files(
-> +  'hyp_gdbstub.c',
-> +  'kvm.c',
-> +  'kvm-rme.c'))
-
-The QOM type exists only if arm_system_ss is linked and KVM is enabled.
-
-Because we support only target-independent conditionals in the  QAPI
-schema (since merge commit d2e9b78162e), the QAPI object type needs to
-be unconditional.  Okay.
-
-Aside: because of cases like this one, management applications should
-use QOM introspection to find out whether the a QOM type exists, not
-query-qmp-schema.
-
-When the QOM type doesn't exist, attempts to use it fail like "invalid
-object type: rme-guest".  Okay.
-
-What happens when the QOM type exists, but we're not using KVM?  At this
-point in the series, nothing, because the methods are still empty.  At
-the end of the series?
-
->  arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
->  
->  arm_user_ss.add(files('cpu.c'))
+Is there a specific reason to call out "32-bit" here, or would
+"protected mode outside long mode" be more precise?
