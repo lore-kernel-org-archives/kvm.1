@@ -1,68 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919027;
-	b=zVn5ihx5J0sbdPP/iXA8fERbso1u/aX3cM4IEEU0zCmQuwtzThE6zJYBi/0uECgSrGiB
-	 EuV4yex28IyCrbZ5Cfpa8dhTgHgMErht9l/z4O0UMLIl/jXfzFvXFw63Mj6v9Mm9edIPB
-	 vMwaUOdM8ve2V09KNz+PKJHq3wA31crhVu04WY92n1tu6c7+Xu9ZyLZC5B1y4cleguJdW
-	 GJFrv0/7pcFdbUmd5zWxa7ie+hPkjTmKnB2y9/ldgM+NIgp2NjNNQlVke97T5jTWR1Js6
-	 QYTXfzonRQ0KrKkyLBlqNhur+1k9+RMqa+yu8YR0gER3Du0KYvP2HW4jlHsANluEJVQ==
+	t=1797921118;
+	b=xWmxqdtryA1YUCIDWuwY3Y25rq+8rGvIqhQ2XdkL0WGJO+i4Yu4g15T3lqDdzLgKNgV+
+	 /NNiHHzb9x8VpZwvJlNoQhvdWnPihFUl+h4VtK2/jPXLia9UTs7uoJGfnwLi37nO8fVUW
+	 UYk0SVXzRanDJOMqVlup3HwXdZPSxn/VTstIE7trjf7ErOT+XxySlDE/BoEFf4iLugvVF
+	 vZCSLrh6qzMZz7TJz71eJsr/ZOV7lniV88uWJsq8y5DM+iDqW9bB+MiiKocgc8e+uVBYc
+	 /T8KngvYKgChRpoJ9aw6Km/36pwt/eMXQv1QHzr/V+wa/fvg+dflKrKOECiuIKIvgGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919027;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4G5ePvb5g5/UMm/8mq445XE6yoidNFLQsXxEtPtkydE=;
-	b=pmP8mDnkUen7RkWn8HgGYUBbggi7N+rl3/9NHw/rJcw1l068p0rIdXgebP2l6PTaMAsr
-	 fHntwp7ZPxNTH9C+9BHrHsToQtBcipxrDRbCmRDByjKFkokvGKvrCHI0xnXFpQCtpnTmb
-	 43BD3yBrEE9DuA6tLB5cm34OF3ZHk/75sS1k4TJSh+w1XPCIalZb5aZYs/dMkriuRhKSA
-	 n3XcXgnW6xcWmWhML61PHf5t15hVpqrK8jE69oFNdSfq3nXkjFaDb7nx+aOPmamTyKWhi
-	 bDVpYRpzjNJ3/kO9gMBaHoNWe7Tcd2AYIfP6dtZ9IzxlKwdb1720E1tdP4cQQnfiOTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921118;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ioUvqaPBhvsaCjrpW96ierVa7V9nTtkrqMM5cLcXwk4=;
+	b=foEFIhHxu5ns1rEe8yN1b01QX6Kp9k3JpN328x79LB9IXXJVXMue+xVQXW12GvdBh5ge
+	 wvbTlyewN/ljtcBFwKHPRGUJ4H8d0OCgA4/PguaaTv/CmOk7zY711yv235DnAfCLZqG/L
+	 Id2hMDKhM0rgBfAQWwMMpl6aWj29LbC6uBq9qSHnPkU4Y4Ofl7K6hpuhvNL0kvybscb/N
+	 sK519H2IW1yr9qlcx4LDSFe6FsvHOBNedyk2I766KsrZb4Jn+3SbzNw2wK8CDspIkEW7D
+	 nmisHgvEnxb6orL4pEdsMnvoPuh4gWBdRkUwe4kIr4wmBTlEQEV6ITOzPwiFmYoXPWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UhXSyqNO;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BKiTg4Sn;
+	arc=none smtp.remote-ip=95.215.58.95
+Received: from mta1.migadu.com (out-95.mta1.migadu.com [95.215.58.95])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4EA606A333;
-	Tue, 22 Dec 2026 05:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4EA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBBE606A333
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 06:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEBBE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UhXSyqNO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797919027; x=1829455027;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4G5ePvb5g5/UMm/8mq445XE6yoidNFLQsXxEtPtkydE=;
-  b=UhXSyqNOQ84Vhal8/YGJUOciZfiLTEGL1gHWjsN5G3AhWpmpSCaDzLTN
-   xI7R+wlooaTjlgKeGlF41HW61d6ylhMMNUytg0smxPApVdxmibM1mEvEz
-   MNeUGmgeKoPj6LNU3HI2n9qPRaaEspvdRy638fvEUtK7E8/RjVwlw+3m0
-   8bQ/chiBDd2uNtXCoc8NBXCZETubTxCJEvb51UKR1KLy9d0xefMXFMs6v
-   bqEFfQc1g0Qcsjg+hBgkctCDXsb1C0p9zeoiJWvpkm1zPVKDUAfIO5nST
-   DGXz408Ft+nPlOBOQnjUNXkdayq2zV29gvR26OleA1YORvkra5eSfd0Ho
-   w==;
-X-CSE-ConnectionGUID: jaHA9DALRsOiH9HDDsBtTw==
-X-CSE-MsgGUID: nlOmecsyQ1+6InTNt73nhg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6918481"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6918481"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:56:57 -0800
-X-CSE-ConnectionGUID: 7sgl7Ye3TkmtDI+jN7yVdg==
-X-CSE-MsgGUID: BbmPSqlfQEKxjxSaphPiDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18849461"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:56:53 -0800
-Message-ID: <bd457d58-8d65-4e2d-b6a5-0af5cb03dba7@linux.intel.com>
-Date: Tue, 22 Dec 2026 13:56:50 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BKiTg4Sn
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5gfds9N+Qc1JlSa/1Y5dtHCvaUqLiVsyhfeO2u98NRg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797921115; v=1; x=1798525915;
+ b=BKiTg4SniP+LuwomamiCZjMjmeV6xowq865wFLraLGJrUquzPAHy2Df7feCyu+hkbLV14C69
+ QV2updKebcdp2U54tAL59NAFMNDD1T1J1hD33Of2Ar6yTD+YHn7ckTyADHWXepa1OGHT6xddc6N
+ WOQ/Rj0QvS0qsfcDbI8Iqzk4=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c6f08272428c551e;
+	Tue, 22 Dec 2026 06:31:55 +0000
+X-Mizu-Trace-ID: c6f08272428c551e
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+To: Josef Bacik <josef@bacik.io>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	David Woodhouse <dwmw2@infradead.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] KVM: x86: Keep the master clock off if the host is a VM on kvm-clock
+Date: Tue, 22 Dec 2026 01:31:49 -0500
+Message-ID: <20261222063150.2472293-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217-b4-kvm-clock-host-v1-1-ea1d2b74fc17@bacik.io>
+References: <20261217-b4-kvm-clock-host-v1-1-ea1d2b74fc17@bacik.io>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,123 +71,66 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/22/2026 10:49 AM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->>
-> [...]
->> TDX mode also prepares the IOMMU for trusted DMA. As described in the
->> TDX Connect architecture specification [2], VT-d provides:
->>
->>    1) A trusted DMA translation root table
->>       - A second root-table address register restricted to SEAM SAI.
->>       - The TDX module programs it with the root of the trusted DMA
->>         translation tables.
->>
->>    2) A trusted invalidation queue
->>       - A second invalidation-queue address register and dedicated
->>         head/tail registers, restricted to SEAM SAI.
->>
->>    3) IOTLB / DID isolation
->>       - The TDX module owns the half of the domain ID space with the
->>         MSB set. The host is confined to the lower half.
-> 
-> No need to talk about 1) and 2) as they are not touched by any code
-> in this series. and nobody knows what SEAM SAI is.
-> 
-> let's just focus on the content necessary to help explain this series.
+On Thu, 17 Dec 2026 15:45:44 +0000, Josef Bacik wrote:
+> In a nested virtualization setup, if the outer VM (L1) runs on kvm-clock,
+> keep the master clock off.  Otherwise its KVM can get into a loop that
+> interrupts all vCPUs of all inner VMs (L2) at every timer tick.  That makes
+> the inner VMs slower, no matter which clock they use themselves.
 
-Sure. Done.
+It is worse than a slowdown: the same bug can also hang L2.  I hit that on
+v7.4 on AMD, with a 1-vCPU L2 and an L1 that runs on kvm-clock and has its
+TSC marked unstable.
 
-> 
->>
->> The intended TSM connect path initializes the I/O stack on the first
->> device connect behind an IOMMU. It then stays in TDX mode until TSM
->> teardown, avoiding repeated setup and clear operations on reconnect.
->>
->> While an IOMMU is acquired for TDX, the VT-d driver confines host domain
->> IDs to the lower half and blocks writes to its global command (GCMD)
->> and enhanced command (ECMD) interfaces. TDX guest and device flows will
->> be addressed in later series.
-> 
-> details like this can be left to the individual patches. otherwise there are
-> too many knowledge points to be digested in the cover letter. this can
-> just stay as a high level description about restricting the host accessing
-> to certain registers when the IOMMU is put in the TDX mode.
+With an unstable TSC, kvm_arch_vcpu_load() sets the L2 TSC back to
+last_guest_tsc and relies on KVM_REQ_CLOCK_UPDATE to catch it up.  It
+doesn't make that request on a normal load if use_master_clock is set.  So
+the L2 TSC stands still across HLT.  The timer interrupt arrives, but L2
+sees that its deadline hasn't passed, arms nearly the same deadline and
+halts again, over and over.
 
-Sure. Will do.
+[...]
+> That update uses the first check, so the master clock stays on, and the
+> next tick does the same again.
 
-> 
->>
->> Known limitations
->> =================
-> 
-> it'd be good to split below into real limitations (due to architecture)
-> and TODO items. Now they are mixed together.
+That loop is also what hides the hang, because each update makes a
+KVM_REQ_CLOCK_UPDATE.  But the loop can stop, since
+pvclock_gtod_update_fn() makes the requests before it clears the flag:
 
-Fair point. Will do.
+  pvclock_gtod_update_fn()              vCPU
+  ------------------------              ----
+  request KVM_REQ_MASTERCLOCK_UPDATE
+                                        pvclock_update_vm_gtod_copy()
+                                          use_master_clock = true
+                                          kvm_guest_has_master_clock = 1
+  kvm_guest_has_master_clock = 0
 
-> 
->>
->> - TDISP connect operations are not fully implemented yet. TSM registration
->> is
->>    currently disabled.
->>
->> - TDX TDISP is not supported when Dynamic PAMT is enabled.
->>
->> - DMAR hotplug of TDXCS-capable IOMMUs is not supported.
->>
->> - tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU.
->> Disabling either
->>    also disables its existing version reporting and runtime update services.
->>
->> - The VT-d syscore suspend guard does not cover hibernation-only
->>    configurations (e.g., CONFIG_SUSPEND=n, CONFIG_HIBERNATION=y).
->> Addressing
->>    this in a separate thread is planned.
->>
->> - A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a
->> kernel
->>    panic during shutdown. Refining the IOMMU shutdown path in a separate
->>    thread is planned.
->>
->> - Dropping VT-d PMU counters with inconsistent capabilities leaks their
->>    capability arrays. A separate fix patch is planned.
->>
->> - VT-d PMU overflow status may remain pending after unregistration. A
->>    separate patch clears this before the PMU is re-registered.
->>
->> - According to section 2.5 of the Intel TDX Connect Architecture Specification,
->>    certain PCIe Root Port and Root Complex registers are also locked by
->>    TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
->>
+After that, pvclock_gtod_notify() sees 0 and doesn't queue the work again,
+while the master clock is still on.  In all four hangs that I traced, the
+last update had this order.
+
+[...]
+> Make the first check reject kvm-clock again, like before that commit,
+> because kvm-clock doesn't guarantee that the TSC is stable.
+
+This fixes the hang here too.  L1 ran v7.4 with KCSAN, which makes the race
+much easier to hit, and L2 alternated between 20 ms of work and 20 ms of
+sleep:
+
+  L1 kernel            L2 hangs   run length
+  v7.4                 8 of 8     hung within 15 s
+  v7.4 + this patch    0 of 4     35 s
+
+With the patch, the master clock stayed off in all four runs.  I haven't
+seen the hang without KCSAN, but I only tried three 90 s runs.
+
+> Fixes: ef7d809987c9 ("KVM: x86: Use kernel timekeeping snapshots for getting kvmclock time since boot")
+
+Since that commit is in v7.4 and L2 can hang, could you mention the hang in
+the changelog and add this?
+
+  Cc: stable@vger.kernel.org # 7.4
 
 Thanks,
-baolu
+Qiliang
