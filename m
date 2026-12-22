@@ -1,76 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952491;
-	b=dQmPRcgSNdeX2jNW99nHrPqwqANmi9wvuevq6v7UHUntMAUGyvsBcur+iZQ6NxEgL/Ke
-	 fmHoNgOMUBCjco08yzdxxom15iaY+CVp93BHLynfM4bjbvbpsSLK7AQ8+9t6x947apxAI
-	 08SVjuZiF5YBH6Uif2Bwpqkyn4qlGRc6n24y/CaNO2FPcxvfq5yY0yI0onRnOPMLdrC6Y
-	 JJLJ4tG0F3B3eOyM8otmq/gkBPZmeCoLYzLCX0kvRr7LEcKC2ZmX4J7iUk++kAtE0SSlf
-	 /GDWPQwCZHkkeXHwhCIPxIwljH5sVwMylIMP1h3keD6jq9iT2HqxrAfOhkZ40a5CBsw==
+	t=1797958385;
+	b=IUGZLlG7KUQfptph/fcmjUBbrX/qRBZB+aPLy4Pu/Ba8FKSTWv7hb8XzDIXTgN0MIbVQ
+	 1rbFJ5FfmhqJHLlRSOV5Am/6fNtVY5d1vFQrg9tcmNhHyyeQf4LkQCq3TmdJ7p4DveQGt
+	 T4aIQhIJHkFEvWjiiAFPnbtMKKQQJM1oerBAtMv6anejFgqA18XeqI7Ib6pPMvCCBUndw
+	 weuUlY18PpMVmcTajua/2tVweAHQ2+cnqqPQnUHk9FfSeRNKDqeD+in/nKUtUa+6Ynono
+	 weqG3oZiY5nmcr0loWJEuwpyiP2ogRFW2EtWtam5nVb7CIsVWzEM4zcJmE+b+hoCYQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952491;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=Tc3c4eINn7lcGxICVe2/Kl24d3rJG2Zm0DWP7ih5HXU=;
-	b=yiwAStGYHklnoTexhtdLmekKiahdprkYdHIZRqMociCDNcTv+elhFMv09TWdX1kshzOw
-	 ZZ0x2p3cEQBaxH99sWzdfKJNBZyDbMyreu7doGXZifsWly+cincW09UvfD6A1S/gkBh2V
-	 Qj2ahvdZMffCSt5uFGbN1S2U8RCfHBEIOR+I2lWcEtPDnwPzc1VHer+IncfWx6qZPKYlY
-	 1UwsnVmjx9CNuFffdCv5FEFESB+2ilnZn1WOKTFQU4rWHjq4Ifm8zIHEDSKd9v8RFgCtr
-	 usd/lsFQqbdC7faNvoGbhPHGWC8QWMzzktRk9Qz+TcSoIt7QKf+A8W3IejOlevjtfyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958385;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0phGROefV6LEyNMVyWvSItiuLfUYJQeWdsd8hfnzgUY=;
+	b=TOEvIsnxwsrg1wi3+7U21Cwm05EkBEm/icox3tGBz2Bn8r+riE7RRPs5EvB5L8S/LFUL
+	 4W3917JmKTs/GNn42Zp99VmdAftwjmMA/Y8auq9oTDguM9ez3horW2DkPr0M7liQ/c5/X
+	 yirqWF/M/PUm2De8mAYh3F0ydquBeIuiBTk8fxSDo5LL5NWK+K0aY4ETFls09VIV68NxG
+	 6qPS2FEhLxb2xLtk0vUm2wYWbgdwt9B9xFQDU6LLZsuS76DC+MEy/dL0QqjCiPEhIz1ed
+	 Rg/rrK0RmaFY5NbrVBeowszAzHBYje+2uSVX9/+OLApFjNMKj56xRbId3rGn8yAIRiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=bCsH3G44;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WXrcwiSR;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YtpWaLL+;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD5C606A31A;
-	Tue, 22 Dec 2026 15:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD5C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A5F606A31A
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 16:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A5F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=bCsH3G44
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
-	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=Tc3c4eINn7lcGxICVe2/Kl24d3rJG2Zm0DWP7ih5HXU=; b=bCsH3G44XXdgf+dSnJWl7a83Wm
-	OslN915HrLZC7tQbo1Ap97jLzLFoSnIsg9v+KksPVbZIRvGuJ6XuctM++7OaH0jLOSZdX5pIAuqI5
-	pODja4eQAviPGT9g/+Vemjx4pntvsA1FYKb4CT5J19DkKhDF1gB4e/fbtZi9hSVr+fpMOX9m9vEgN
-	t/rS5T5TMyfl0GPuq67mRNgHLKdarQ1bWgLKmwbve3Q3Q76T6eXVrWNtBWtEgWLKafT+P1sijTraw
-	SytpILaywY5+rlBHV6GK47xDYZhaNjLJUGzPZpOR0rEI3xCKCvVjij9m//vlVbbX1Bb9nQm1tuGLO
-	HY1vf9/w==;
-Received: from mailer.gwdg.de ([134.76.10.26]:57769)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xg1Zc-008ti7-2p;
-	Tue, 22 Dec 2026 16:14:44 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xg1Zc-00000000Tbm-3Lo7;
-	Tue, 22 Dec 2026 16:14:44 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 16:14:44 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM creation fails
-Date: Tue, 22 Dec 2026 16:14:31 +0100
-Message-ID: <20261222151431.2706998-1-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WXrcwiSR;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YtpWaLL+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797958383;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0phGROefV6LEyNMVyWvSItiuLfUYJQeWdsd8hfnzgUY=;
+	b=WXrcwiSRvPUsXNWbMjTNCavQv4Gbt/3mbQ5mXbNOo+ye6R0ZeS9OSSB1JBa8COe25dtodX
+	BhLsVfjIfI4kal7Qv6XN2iG8xw4Me4Kxtwk2kGuDP9Xt0V4j7h1CeHyEocjwu1sdrvwzjP
+	gbsMDs62DIbE0lY6rGPYtOu0j8ociM8=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-341-gP5iMOeMMI2vtrssMg7M4g-1; Tue, 22 Dec 2026 16:53:00 +0000
+X-MC-Unique: gP5iMOeMMI2vtrssMg7M4g-1
+X-Mimecast-MFC-AGG-ID: gP5iMOeMMI2vtrssMg7M4g_1797958379
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4f05c6fb711so756170f8f.2
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 08:53:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797958379; x=1798563179; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0phGROefV6LEyNMVyWvSItiuLfUYJQeWdsd8hfnzgUY=;
+        b=YtpWaLL+34DCvfGlvW3zoQuekOmA3saD0iCwyVbeX1Bo8S+y5ccI4DXlHQWMXSyfyi
+         1ROfd5z9RPwtdJm2WApcCLjI5NWSzfP9mWqsTkkVk/uGpADIUL/X0hg3bLM3iGCnQquC
+         ebzCULsO24BKZc8zz5JFG0MdUYcCNlLq60onUBt0Q4zjL7BT4nFybgBwBpRXRtU/lP56
+         MDTEOrJAvBJUio5+3zz+hfBjABBeDUHui+QuUulBTGiIUbDGUeNlF0Vsg5UZHQ0s251g
+         FLCz7Nl4lenTkqVT2us2OnqEqNNGjLqYWtaed430I680lalhIsE/X3DWwlhpUpKzH594
+         ddQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797958379; x=1798563179;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0phGROefV6LEyNMVyWvSItiuLfUYJQeWdsd8hfnzgUY=;
+        b=Dpq0A5sCSsQiDvNWtMp3ZyEcF9yP8rQmYfUcTHGe1BbuFOCBwPvDSIopgp0j37nVR+
+         W6wYJsdKu6TYztrDSPqKmYqqbic54A7oi4euhg0UZQXhdLrflrgB6kKUo7pfc/4jU+kj
+         +cUJOEHJrWUm3GlQWNA912Pig8jvjCDrxpWgb3vG3/25SE9dWhnb693Ml1aDUnpTTtVx
+         pi4eaaBEy7Iw218ZmuGyzZT4IIVcQXKhlx9reZNIm+648KwTEOwVPl+30PEdpo8a/Mnm
+         DIEYfSzxCjGrbZ8lRwAkPSjIq+Jf7/g8s99lFLmTyRs9BCaJp2BdNqjl4XjX8lo9hXCe
+         aMxQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtjaCajWt+0fETa3Gejv6Jd7iy9/d7xdTaFDYGNfOcmFAijHgfCzcPht1D0wiLhssP22k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwyoc33o91JCuxu30jvjnEU7ipqXdkN1YuectNHgL/mJAISnE2
+	Ydsf2hbrvlrjvEjFKe2amjDBCf0iMddmjDYdmjc8VSLVmAMHygMRwvP3Qce+Nvp9fevbbbqTr8U
+	6XF3lJeEk29LuiPnCLVxvxUYulIe47u8rh0c+SR/FLhqKn9Cz65WVxw==
+X-Gm-Gg: AZFdTZe2z/6rEQshBH/OWxuDcNOoce2QuZB76doJi6me9lAJ6ZlsdgThvJ8lKUPUoGg
+	nu2Yd+mgOzhiqJKJe0QE2u98BHu5SflHlpHoVn/UiyzsGgzwn/AG6DmUS4CfUjx4MMT69vaHdOR
+	Nd1XIf8Yo65VUY/lQ1f1kgjymCnrhQXWDFMxyjHRSTaS01XWSDerLhZ0zNfwUMWBSgeSNn3OrgY
+	cw1yqG9/PPYawqK89xrLpD0SJfJIj1qQWgpU6WDytQn9YAcLibeweZyMrQtBTvlzYaQ1Kt0knCz
+	GPawCmHRQFnGURpzNrSj1mL4nAJtWFHrDRbqEyXy26id1Dqx1cX+ny+WW2EQMMXTm1iaVL2ZPYM
+	o2JHQlp4K8TxIo+nm1DSqH1QQeu7vAVE5De2N4OR7cHbzj6H/NmnlJGYIvc5nIprADqxsq7/7/r
+	XGtpHOj4wwe2sUfLQvJ8bTiJWhpA==
+X-Received: by 2002:a05:6000:18a7:b0:4ef:1733:990 with SMTP id ffacd0b85a97d-4f00dc01f9bmr5799338f8f.33.1797958379384;
+        Tue, 22 Dec 2026 08:52:59 -0800 (PST)
+X-Received: by 2002:a05:6000:18a7:b0:4ef:1733:990 with SMTP id ffacd0b85a97d-4f00dc01f9bmr5799297f8f.33.1797958378862;
+        Tue, 22 Dec 2026 08:52:58 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm25841533f8f.40.2026.12.22.08.52.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 08:52:58 -0800 (PST)
+Message-ID: <3b303f8b-3dec-43de-a733-19890b9ae99e@redhat.com>
+Date: Tue, 22 Dec 2026 17:52:56 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -80,69 +112,211 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-GWD-05.um.gwdg.de (10.108.142.58) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 09/21] target/arm: fix SVE finalize for named CPU
+ models
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-10-khushit.shah@nutanix.com>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-10-khushit.shah@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-sev_guest() asserts that kvm->lock is held, with a waiver for VMs that are
-being torn down, i.e. whose users_count is zero.  That waiver doesn't
-cover a VM that is torn down because its creation failed.  If
-KVM_CREATE_VM fails after kvm_arch_init_vm(), kvm_create_vm() calls
-kvm_arch_destroy_vm() without kvm->lock and before it drops users_count,
-so sev_vm_destroy() triggers a false positive with CONFIG_PROVE_LOCKING=y:
+Hi Khushit, 
 
-  WARNING: arch/x86/kvm/svm/sev.c:131 at sev_guest+0x108/0x140 [kvm_amd]
-  Call Trace:
-   sev_vm_destroy+0x96/0x950 [kvm_amd]
-   svm_vm_destroy+0x1f/0xc0 [kvm_amd]
-   kvm_arch_destroy_vm+0x188/0x230 [kvm]
-   kvm_dev_ioctl+0xf45/0x1a10 [kvm]
-   __x64_sys_ioctl+0x147/0x1e0
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> As named CPU models define their feature set explicitly, their SVE
+> vector lengths must not be derived from the host.
+> 
+> When SVE is enabled without an sve<N> setting, require the named model
+> to specify its supported vector lengths rather than inheriting them from
+> the host.
+> 
+> Also, when SVE is disabled, sync any ZFR0 SYSREG_ props to the cpu->isar
+s/sync/make sure ID_AA64ZFR0_EL1 is RAZ
 
-A signal is enough to get there: kvm_init_mmu_notifier() fails with
--EINTR if one is pending in mm_take_all_locks().  The VM doesn't have to
-be an SEV VM, and the host doesn't have to support SEV.
+> stats, for better user experience.
+for correctness> 
+> In hindsight, if user provides -cpu SYSREG_SVE=0,SYSREG_..ZFRO..=x then
+SYSREG_SVE? don't you use the legacy composite option?
 
-Use ____sev_guest() in sev_vm_destroy().  Skipping the assertion is safe
-there, as nothing else can reach the VM: either its last reference is
-gone, or it was never exposed to userspace.
+if user/named model provides ?
 
-Fixes: ba903f738249 ("KVM: SEV: Assert that kvm->lock is held when querying SEV+ support")
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
----
-Reproduced on 7.3.9 and on kvm-x86/next by sending signals to a task that
-calls KVM_CREATE_VM, 3/3 each.  With the patch, KVM_CREATE_VM still fails
-with -EINTR and there is no splat, 3/3.
+> we ignore the ZFR0 overrides as that is not a valid configuration.
+> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+> -----------
+> Note: TODO: document the behavior
+> ---
+>  target/arm/cpu-models-stubs.c | 13 ++++++++++
+>  target/arm/cpu.c              |  8 ++++++
+>  target/arm/cpu32-stubs.c      |  5 ++++
+>  target/arm/cpu64.c            | 47 +++++++++++++++++++++++++++++++++++
+>  target/arm/internals.h        |  1 +
+>  target/arm/meson.build        |  1 +
+>  6 files changed, 75 insertions(+)
+>  create mode 100644 target/arm/cpu-models-stubs.c
+> 
+> diff --git a/target/arm/cpu-models-stubs.c b/target/arm/cpu-models-stubs.c
+> new file mode 100644
+> index 0000000000..72425fcc15
+> --- /dev/null
+> +++ b/target/arm/cpu-models-stubs.c
+> @@ -0,0 +1,13 @@
+> +/*
+> + * ARM named CPU models stubs.
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "cpu-models.h"
+> +#include "kvm_arm.h"
+> +
+> +const ArmNamedCpuModel *arm_find_model(const char *name)
+> +{
+> +    return NULL;
+> +}
+> diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+> index c5bb8cdb4f..b136ecf9d7 100644
+> --- a/target/arm/cpu.c
+> +++ b/target/arm/cpu.c
+> @@ -1818,6 +1818,14 @@ void arm_cpu_finalize_features(ARMCPU *cpu, Error **errp)
+>              error_propagate(errp, local_err);
+>              return;
+>          }
+> +
+> +        if (kvm_enabled()) {
+> +            aarch64_sync_sve_sysregs(cpu, &local_err);
+> +            if (local_err != NULL) {
+> +                error_propagate(errp, local_err);
+> +                return;
+> +            }
+> +        }
+>      }
+>  
+>      if (kvm_enabled()) {
+> diff --git a/target/arm/cpu32-stubs.c b/target/arm/cpu32-stubs.c
+> index ee5abd34f9..97abe1eb60 100644
+> --- a/target/arm/cpu32-stubs.c
+> +++ b/target/arm/cpu32-stubs.c
+> @@ -49,3 +49,8 @@ void aarch64_preapply_vcpu_init_sysreg_props(ARMCPU *cpu, Error **errp)
+>  {
+>      g_assert_not_reached();
+>  }
+> +
+> +void aarch64_sync_sve_sysregs(ARMCPU *cpu, Error **errp)
+> +{
+> +    g_assert_not_reached();
+> +}
+> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
+> index ee29d94dba..56f2ba3c45 100644
+> --- a/target/arm/cpu64.c
+> +++ b/target/arm/cpu64.c
+> @@ -39,6 +39,7 @@
+>  #include "internals.h"
+>  #include "cpu-features.h"
+>  #include "cpu-idregs.h"
+> +#include "cpu-models.h"
+>  #include "trace.h"
+>  
+>  /* convert between <register>_IDX and SYS_<register> */
+> @@ -143,6 +144,19 @@ void aarch64_cpu_sve_finalize(ARMCPU *cpu, Error **errp)
+>              return;
+>          }
+>  
+> +        /*
+> +         * If SVE is enabled but no vector lengths are specified, we must not
+> +         * default to the host's supported lengths for named CPU models.
+> +         */
+> +        {
+> +            ARMCPUClass *acc = ARM_CPU_GET_CLASS(cpu);
+> +            if (acc->info && arm_find_model(acc->info->name)) {
+> +                error_setg(errp,
+> +                           "Named CPU models with SVE must set vector lengths");
+> +                return;
+> +            }
+> +        }
+> +
+>          if (kvm_enabled()) {
+>              /* Disabling a supported length disables all larger lengths. */
+>              tmp = vq_init & vq_supported;
+> @@ -822,6 +836,39 @@ void kvm_arm_set_cpreg_mig_tolerances(ARMCPU *cpu)
+>  #define IDREG_FIELD_KEY_TO_SHIFT(key) \
+>      ((uint8_t)(((uint64_t)(key)) & 0xFF))
+>  
+> +/**
+> + * When SVE is disabled, associated bits in ZFR0 fields are also cleared,
+s/are/must
 
-This was tested in a QEMU TCG guest (-cpu max), not on AMD hardware, and
-destroying an actual SEV VM isn't tested.  The patch is against
-kvm-x86/next 692aec42b449.
+> + * but named CPU models might have set values for the corresponding ZFR0
+> + * fields while enabling SVE. It is pretty inconvenient for users to disable
+it is not clear to me how you define SVE support in named vcpu model. Do you set the legacy composite option or do you set sve and sveX or both? This needs to be clarified.
+Especially do we allow a mix of settings. While reading this I understand models set ID_AA64ZFR0 fields and you allow sve setting too.
 
- arch/x86/kvm/svm/sev.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> + * each of those fields manually.
+> + * Instead, sync any ZFR0 props values we have with cpu->isar state
+> + * here if SVE is disabled.
+> + */
+> +void aarch64_sync_sve_sysregs(ARMCPU *cpu, Error **errp)
+"sync" does not really explain what the function does. It basically overwrites the ZFR0 fields with 0, correct?
 
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index f91a477fbbbbb..16850b6ef63f4 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -3004,7 +3004,12 @@ void sev_vm_destroy(struct kvm *kvm)
- 	 */
- 	sev_free_have_run_cpus(sev);
- 
--	if (!sev_guest(kvm))
-+	/*
-+	 * Checking for SEV+ outside of kvm->lock is safe, nothing else can
-+	 * reach the VM.  Don't use sev_guest(), users_count is still elevated
-+	 * if VM creation failed.
-+	 */
-+	if (!____sev_guest(kvm))
- 		return;
- 
- 	WARN_ON_ONCE(!list_empty(&sev->mirror_vms));
-
--- 
-2.34.1
-
+> +{
+> +    ARM64SysReg *reg = &arm64_id_regs[ID_AA64ZFR0_EL1_IDX];
+> +    uint64_t zfr0;
+> +
+> +    if (cpu_isar_feature(aa64_sve, cpu)) {
+> +        return;
+> +    }
+> +
+> +    zfr0 = GET_IDREG(&cpu->isar, ID_AA64ZFR0);
+what is the init value here? if sve was off it is 0, correct? Then why don't you simply explicitly set fields to RES0?> +
+> +    for (uint32_t i = 0; i < reg->fields_count; i++) {
+> +        ARM64SysRegField *field = &reg->fields[i];
+> +        uint64_t key = IDREG_FIELD_KEY(field->index, field->shift);
+> +
+> +        if (!g_hash_table_contains(cpu->sysreg_props, GUINT_TO_POINTER(key))) {
+> +            continue;
+> +        }
+> +
+> +        g_hash_table_insert(cpu->sysreg_props, GUINT_TO_POINTER(key),
+> +                            GUINT_TO_POINTER(extract64(zfr0, field->shift,
+> +                                                       field->length)));
+> +    }
+> +}
+> +
+>  static ARM64SysRegField *arm_sysreg_get_field(ARM64SysReg *reg, int bit)
+>  {
+>      for (int f = 0; f < reg->fields_count; f++) {
+> diff --git a/target/arm/internals.h b/target/arm/internals.h
+> index 6bc2e5c35b..ba16ad056f 100644
+> --- a/target/arm/internals.h
+> +++ b/target/arm/internals.h
+> @@ -1813,6 +1813,7 @@ int aarch64_gdb_get_tls_reg(CPUState *cs, GByteArray *buf, int reg);
+>  int aarch64_gdb_set_tls_reg(CPUState *cs, uint8_t *buf, int reg);
+>  void aarch64_add_idreg_properties(Object *obj);
+>  void aarch64_preapply_vcpu_init_sysreg_props(ARMCPU *cpu, Error **errp);
+> +void aarch64_sync_sve_sysregs(ARMCPU *cpu, Error **errp);
+>  void aarch64_cpu_sve_finalize(ARMCPU *cpu, Error **errp);
+>  void aarch64_cpu_sme_finalize(ARMCPU *cpu, Error **errp);
+>  void aarch64_cpu_pauth_finalize(ARMCPU *cpu, Error **errp);
+> diff --git a/target/arm/meson.build b/target/arm/meson.build
+> index dd28146c52..2a307e925f 100644
+> --- a/target/arm/meson.build
+> +++ b/target/arm/meson.build
+> @@ -38,6 +38,7 @@ arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
+>  
+>  arm_user_ss.add(files('cpu.c'))
+>  arm_stubs_ss.add(files(
+> +  'cpu-models-stubs.c',
+>    'cpu32-stubs.c',
+>    'gicv5-stubs.c',
+>    'kvm-stub.c',
+Eric
