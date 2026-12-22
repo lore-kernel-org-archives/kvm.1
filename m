@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797966736;
-	b=UPyhsL99DpTf5qh4g7hD1ENUCe1zp9Z9eZ7lbejAR2+PrQchsNGLeyeQqbYMS37ZbTQc
-	 7xtxm2GwTYemqznlQ0GmKoVwfUGglGvc/x7OfwWUUk6BTfTTIkZ9JdoJu9/hKbY3bC9+r
-	 y4jXuawlhk+lvyz+kCxXlK0ZqWnOg16BUOq3nlI6MnANqq7V4lnVQHmB5GIW86JMpXUAc
-	 UJ4TSwxYXqWiII0kRyb/bA4Lyf2WAz8dbWzTVJZN8A300/RlykgmPu6U9ei9dNAk6cQtQ
-	 rF+deRb9Qv2YFqEMQDr8y2EiJpFDaK3j6g/oT/yd5iU9yYmEP0d5TNBFORUKqz+cAQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966736;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797966911;
+	b=Jt/ZgpmENXJM255UB501stHRG+OLi4VbQnN6xzpTS3Tcal7jyXQFDYZfe5gAXJSisrd5
+	 trheMXj31tQsXQNl0H5IY1bR+pWD0VfzPrGTpOYWwRF5pK0MCvTcusY4q9+ZKtLBr1efE
+	 6GejUHJiM2oYgb25Sjpy09HBj58KCrs0zM9CifzugHFu4Im4ZYbo2rYX9uCA7cHm1C3O5
+	 oSY6gKKU60RtvbxtkF0t0BeM0JilrbBahzCL0K6ONnjesF2PlL9oAcSr2+LLjNsIIEhrt
+	 jMZanq5up12nhYAwYDLs3d+UFInMP9+Dhbb4X01JNrdoBMUI4GbDI6mfQHVrySZXEqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966911;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=A27IhC6CSAr0JkQ/Bzn1eZDixvMAfbUeVFGi9st8IjM=;
-	b=MSFFPPXovns/lpA/lwvsbNr6yWXOba70rPKTHm/PKyEpklnwXyrFuC2R2VWcXsr0cQpU
-	 TTC5Z+hEIrTL4d5zgwW3IugVDzjIVw9CxA1Xkr/rsmxdk/vEto0ySJUthdg4fFXJOHxC2
-	 Ver94dVGyW6axVSarjDvvBZTszwN9X4YdfmkpMg79OpoOKAOxV7d3TOCRUuu9pFyDSP9N
-	 8/H7s4e3sLhboDPnH11fO2Hha6j7Bg5x5LZi7jfLRWXUPalAYiKXB2GhWx0FmPz0dwWEZ
-	 TgAEKX4M9LzkJ5nKy51SGGNJBueVYEH2x2v6WnIKX40XC4+P/b5jKQGb2x3jCqdoRGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VBRq7y0ftCcev65QwpFZLzEsjxQD2oLx4Go+37u93W8=;
+	b=Jam0cVnkAsyo+A2lAOl0ta6dGR2XGQJfgOsmuI57Dvzm082Zxxu0vESTwywa1gzPap8h
+	 jjFjhpb7TH0dV1GLO8bFZnTSCepgzSAsGMQXYmEH4ande4ZQajstiRsNJ3akQ+QsVKUwS
+	 tfTszhz14f7pvOLPYRliwtL+GhJQGlUEWmNYGuiKgEIbTUOZ5wumL56odQ5kLQnGNZUfc
+	 TRnCkSMmswvWIjAvXarHhagpfr0bZfbuqTOZL++4wceldwALmcKbrzDHkbmOsVQswDN9B
+	 NWpwHcd+hK+fMcsGj37L7IPFWr2E/WpptvyfHsaDH4PrGN06yZVpo77Hsvvvf/IWNpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugXH+FqW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCitgVaF;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E82D606A338
-	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 19:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E82D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23810606A333
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 19:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23810606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugXH+FqW
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3bee35a6c17so11340981fa.0
-        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 11:12:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797966735; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pJWoDhvKLwoR3zzHuyDMg6hXz39h8Pmg9UXiJ7L0eb7f/3tTI2xPNUJ12mzAbGXySn
-         YsJyjws6ZI4jWc50Gc54vHJGnZBDLTWhUR+dXXK9ywFaLPmELrgVRfBOXW0HqQXb6MEE
-         NR2RaB+Rg3maWMo29NxkrnjVrEgDk8HUYq1jprMkO28hv36CRin2qSY568SGJrA6cbq/
-         DWfmt7moeBqBEiKuPNFV5dI4t2IXzpUaCrHlaOB6DGsgmHtEfUEcKJXo6cSOaAUdpBrK
-         dFwSNBj34Ps8kFcvgLplJI4OdTMAVmRzosd4UUib5bKrbsNOEAP5Rtllic7ew0dar3XU
-         f/hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=A27IhC6CSAr0JkQ/Bzn1eZDixvMAfbUeVFGi9st8IjM=;
-        fh=cbt4//fUrHvCBsZ6rhePD9fvR9aZPE8wiIB/T2E6Gp0=;
-        b=XSU41poY2IUctLVNl5i8chUGJ5Mum16vVo1zlU7YbvRbkXhH7s10mIdgmF1kHygXxv
-         SEV0WW1u37fktnT8Q5nF9Rs19oDfDuiYKxUY8fEqISC43NmFBADVtbk96y17wCMhTa/H
-         A80c0XIUFdu9/WXufx+c0fRS1YVCPuGlbzKsegmkNoUhlIdMO6fAUtS6ZmZw8BS8Jh0F
-         J8ZbCAPz18I2868+BtTdAaMx+x2nd5/Gpshr04vyh414oagHIjG2jvwycpe0yf1vv6NR
-         b2HfkAqW44/sOWbjzMdQdf8VxfvLh0TIluuaVSbyfvV7tPPt3g+VlyOCAjG35bXZ0+4l
-         pjUQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCitgVaF
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b7d5547177so10198987b3.0
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 11:15:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966735; x=1798571535; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A27IhC6CSAr0JkQ/Bzn1eZDixvMAfbUeVFGi9st8IjM=;
-        b=ugXH+FqWa0O0pjcFtuNXFf5Bt0XdHvn/06Mkl+dRrmalaqVZlWV7AxeE+bXSjikTmX
-         V7k7IsWtC8S68kR69z36j2hb38y5qWoI82kHZosV8uJan1IwQVZ0oRiap2vq+Cd8RU+C
-         5Fb9raAtpL2EyzjgtydUoUMf3QgErmkhlyH9BEcii49Y+uAD5AJuZN9sQWDTn2h/LI3c
-         6QyjB9N4T+U0K6JvM9zVgd5ezpYcNls/EmgDioxUONK+tzt8yNJoXXk6QvMruCm73aSO
-         2anWTRhVQor71ivOCKNcY9Kfd7ObgHPj1sIaUDYJMy+39+yEgchLpamUYUhV4GI/5QYP
-         sSYg==
+        d=gmail.com; s=20260707; t=1797966909; x=1798571709; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VBRq7y0ftCcev65QwpFZLzEsjxQD2oLx4Go+37u93W8=;
+        b=JCitgVaFcgIe22USJjv8tDFkIi3iNfUpJOFZfxUkDB5SYbZUdkYwb0XGXf1EtofSS7
+         WdxbxY3Z8TlwnXqjCHM8RWo9wy6NC2Q+ghblVgQjqg3dcYF5pHn28ZVX5910yxBpvSvC
+         +HfEeRVTOSZQ3QKT4CEc2ImfBHNTNHAT0rlI2gs1puSABH3vKs8MhW1mK45niIAldFfA
+         YvtlWExi6qyA2GfWDo6wbs3YqjoM5uX83z+Ktu6jwJ1Nnbc8V+rGNiNgmK5q8spr5JVA
+         nSR1sANgS5k/5r4aWcA2/wS2uylWeVhw1BUV/gemEOkR27g2fssdGfSiq49YPOoYDgTX
+         hpOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966735; x=1798571535;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=A27IhC6CSAr0JkQ/Bzn1eZDixvMAfbUeVFGi9st8IjM=;
-        b=I2a3dN5dgcE3/skdD4gsSwuSczHaAGZqKZiV+zxIo1m9nAZjSrTEwFQdILLTn3HZEI
-         2TRYAlTOK5sbXnoxygoOShS4T7Ynz4BSl6enzYjI76QsfRQBA6r6GRTycnRDhl0/W7B3
-         BwFSOxRLPAfrGL/BQ7cscTpR2e00wL6k/ggPkERxjt2lEC68i17+jFgey5n2a0HJzMqy
-         XeYdoSSJ8C7X0O9LAISJApfyD8fSIUOjLupDhCTL+9jEWxz75iLWnuvVfxdCojajWryd
-         DBG4oWg63alqZoP46KyzKv8bMd5r3p8mOLvK+NfPxXe/OHwX/QZlFhFfeaFdx5fmEKmU
-         m/uw==
-X-Forwarded-Encrypted: i=1; AL+hErHZkMHlzh0ovOltoiqAinetrOg1yuiQWEknylBJVZb4swjKeqKIOKUU1q9v1TXYNgrufkk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsSXYBbGw46CwYKblYaMctKhAdfcuYKNylIm13KyEFFbzKWVhW
-	czV8egJ7DcwKxLIx1pAx7nbLIyc9KCFfkD/HOT1CvOQdMFXvCtMh7QeY99Gw3RGmFrnwNZec5BB
-	KR5XO7upXXhI11wRsDDWReB38kgT64cY=
-X-Gm-Gg: AZFdTZc7QBK7T+2t8a4afQpC5Y8oSnaB3WHJwdYk1xzmHLYJdapYpA67dTZt1e3oZiI
-	zKs0nku2G60qXHf9uhHIj/h+yVCVR3Vr9BhQwxOMXdfjhu5w63Ub/EFrHaVc/yXR5WGCsdSJIbx
-	72Oqm/R98SzvONbfNl8nm25mP3kndrIfFQEITEF1atMm+Y9MwhM9pdwQqcN0E+YfeOqmNfLMimu
-	KFN1yBRL2lcnxJCGz2wSY3W+Ii9ER5NCvifA7VXhYzqasCj17p64ooig2F9dHHZ4JLvFhqXYAqU
-	70wQXt1hvUkfEne/WAtjIoRE64nagbsdT2QFdri6q+zEinQmZmnIyROEXpQjk6jjlc5lGyke5Bc
-	+hNRiBI+ccaSt+WmVuDXH13dzXrgbVngaXa1NDRGNxw8B3PcKp79CscGgRZFEgQh2TLR2VMKhxk
-	oK98wM9PPQ4ZRrewxmSmDnjCNOOgNJXZxkDeM=
-X-Received: by 2002:a05:651c:e10c:10b0:3a9:decc:71d8 with SMTP id
- 38308e7fff4ca-3c25472b784mr5154911fa.20.1797966734426; Tue, 22 Dec 2026
- 11:12:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797966909; x=1798571709;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VBRq7y0ftCcev65QwpFZLzEsjxQD2oLx4Go+37u93W8=;
+        b=DVwN1Ugc5oBeSIeM0L487mSvQwkIt9+62/QzmVreJKpVTXf8PGLoxE9u32+2CrAjIf
+         ElsW3F1dFrvrq49UixFJ61MOjA46tWQafwOWHkJQFVpd0AidFxAKyxaxfkulduUnvIdt
+         IyjTmQEd02/0bIRa1bE9IZSq1AaeRDAv4NEnqbL69+y1dnB3bIyMpzTEYFFwYg71uXIr
+         ejmDN3W4o5SwroAIN9U8Ez6b52hLPRDS+x0zAoF8Z0HIj1+T5On7mkVWvDgLmugYMKaa
+         In3Lq0CN7S1YdT/yaXXBRH2ou/unqZ7ZOz47PiKDPI+qdPvgDAuEapJUyRdT0kCM8hJt
+         CgBA==
+X-Forwarded-Encrypted: i=1; AL+hErHREnrLriMqlRw7bLKrSq5xZi7EGpABhVpG0L/t7EVILmvSc/IflDSr0RuNgvvTUh3FtGY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8iC7kWaqVZmsoPmkJ8YO6nEG6QWFYlOm9J8sfsyG+FA7Otco1
+	vMLSjAdOVvRwvzPYlwc+aYFRgeHHEYNwSIFpsaeRxdGHfCRNiZUVjz5I
+X-Gm-Gg: AZFdTZd+u6BszsfRfUUPNGANfgmwrpnV1UCYGtsbvuJvB94Wpbesd2eERTePtRlqzRY
+	lLR5OVzMHgoIQRUTL5zbPJMv5P5wOvm4Qkf679RBh9I/GEwKXitfXIM8BnfeC9u7SBdH1xCyxrU
+	bUHOp2mhh/9d6nIY5dhyz+h0kLdTt6CZU9EqHLMDuuEYLcJ215J5UBYzW4fBkGi7sgw+H02g3zF
+	8tf9+Eydl9xxBPrYcfgcOfUyoZczEQieDjCXVmZ144oITZTgvBMRmMzWICtS/h4hWKjlUxa2PD0
+	HHKXIeiYxRRJbKjXPpMQt1pFK2L0q3moi7iEnqDQu1+2W3103TX6VYPgk131CKa2LMrG6pUTbRu
+	Y/ZRHZhHqIzrevxJ/r3XNuyJz0mJHd08zTqYjtoxS05fURf0K3kdLzoDssoXz0grO6SBRVyGG3F
+	pl8bTndUY9rB9fKsyX8V9V1M1QZ5LO+J7brouMBzP2hB/Exh4OlUHTCOYyJEZbgzdMYTlQVVUS5
+	1mjagNeXqlDlwLrT2HVaCQruu/yaGSTv4586U9Pb7SOmDuKGBqT/ybkBVCak/hGyFgsbTjtokrF
+	BmfTozqD3/g1olvrvAjJ/HBG7Zvox/kKmDYwJ418L/TW/6+SUeWa3J3+R8X7hEyYvVdjfuhNWq5
+	KYUs8lg==
+X-Received: by 2002:a05:690c:c159:b0:8b5:240a:1b12 with SMTP id 00721157ae682-8b919322d98mr7237017b3.22.1797966909042;
+        Tue, 22 Dec 2026 11:15:09 -0800 (PST)
+Received: from mm-saas.. ([162.142.111.32])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd34sm50252537b3.2.2026.12.22.11.15.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 11:15:08 -0800 (PST)
+From: James Widner <jameswidner2@gmail.com>
+To: Longfang Liu <liulongfang@huawei.com>,
+	Alex Williamson <alex@shazbot.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>
+Subject: [PATCH v2 0/2] hisi_acc_vfio_pci: Two fixes in the resume write path
+Date: Tue, 22 Dec 2026 19:15:05 +0000
+Message-ID: <20261222191507.298582-1-jameswidner2@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,30 +101,65 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221030820.2624632-1-jameswidner2@gmail.com>
- <20261221030820.2624632-2-jameswidner2@gmail.com> <ff417391-c94a-8388-18dc-ad473708f99e@huawei.com>
-In-Reply-To: <ff417391-c94a-8388-18dc-ad473708f99e@huawei.com>
-From: James Widner <jameswidner2@gmail.com>
-Date: Tue, 22 Dec 2026 14:12:03 -0500
-X-Gm-Features: Aa3M54qg5GtvKYaBjutnIgXTh8i4dRyJFXTFTnHKZsRZAEroHzqJ2T1hye4oNtw
-Message-ID: <CANY+HFf=5=tURnt7Bo=ayPVdHgh+4Yh4+mSLTCLDa4OJGx7C2Q@mail.gmail.com>
-Subject: Re: [PATCH 1/2] hisi_acc_vfio_pci: Only restore migration data that
- passed the match check
-To: liulongfang <liulongfang@huawei.com>
-Cc: Alex Williamson <alex@shazbot.org>, Jason Gunthorpe <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>, 
-	Shameer Kolothum <skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Giovanni Cabiddu <giovanni.cabiddu@intel.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Longfang,
+hisi_acc_vf_resume_write() in the HiSilicon accelerator VFIO driver has
+two separate problems.
 
-Thank you for reading the patches so carefully.
+Patch 1 makes the compatibility check gate the restore. Today a rejected
+write stays in the stream and is loaded when the device leaves RESUMING,
+and after one successful check every later resuming session of the same
+open device skips the check.
 
-> In `void hisi_acc_vf_disable_fd()`,
-> a line `migf->match_done = false;` needs to be added.
+Patch 2 takes migf->lock before the write position is checked, as was
+done for the QAT driver. Today two writes to the same migration file at
+the same time can both pass the bounds check, and the second then
+writes past the end of vf_data. samples/vfio-mdev/mtty.c has the same
+order of check and lock and is not changed here.
 
-You are right, I missed that. When the file is disabled its data is
-dropped, so the result of the check should not outlive it. I've added
-that in and sent a new patch through as v2.
+The two patches do not depend on each other and apply in either order.
+Both are based on vfio next f920bde87fe6.
 
-James
+Changes in v2:
+
+  - Patch 1: clear match_done in hisi_acc_vf_disable_fd(), as Longfang
+    Liu asked in his review of v1.
+  - Patch 2: no change.
+
+Testing performed:
+
+  - kernels built from vfio next without the series and with both
+    patches, in x86_64 QEMU/KVM guests with KASAN and lockdep;
+  - the driver file of each tree in a test module with a mock VF;
+  - patch 1: a rejected stream is loaded without it, -EINVAL with it;
+  - patch 2: two writers forced to overlap; a KASAN out-of-bounds write
+    without it, -ENOMEM for the second write with it;
+  - the v2 code gives the same results as v1 in these tests. They do
+    not observe the line added in v2: the driver drops a disabled file
+    right after it is disabled;
+  - x86_64 and arm64 W=1 builds, strict checkpatch.
+
+Not run on HiSilicon hardware, a real VF or arm64. The test code and
+the logs are available on request.
+
+These findings were researched and validated with substantial
+assistance from LLM-based tools, including Codex Daybreak, DeepSeek 4.1
+Heretic, Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the
+series and take responsibility for it.
+
+v1: https://lore.kernel.org/all/20261221030820.2624632-1-jameswidner2@gmail.com/
+
+James Widner (2):
+  hisi_acc_vfio_pci: Only restore migration data that passed the match
+    check
+  hisi_acc_vfio_pci: Fix f_pos race in hisi_acc_vf_resume_write()
+
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 54 ++++++++++++-------
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.h    |  3 +-
+ 2 files changed, 38 insertions(+), 19 deletions(-)
+
+
+base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
+-- 
+2.43.0
+
