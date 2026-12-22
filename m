@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938056;
-	b=nL3vx+pQ3xNk3AzIviVF4qCeU53LfOW9YlazzBXkVVl/12Zc3cDA/xHaWmXTUAvZ7rZy
-	 Etn3ALqU8VipO9RAkIZmthPPr8ORY2toObNNqcezC94NT7IfC+Ad9ZbfXWIGcUIFXBlEH
-	 fFZEDVqy8P9YU5oNYsiO3urE+px3ZIoARsU2FSDQbkHJnT/XBY/OCMd4N7m51J7y7nfK0
-	 P6TEdLKPzBLcg2qhBlO41k5TSQeeJbvo8xlNkx8b2PhlgdZOmiPzoWDmMW8cb3eaSPtOd
-	 dA2CTaPXy7g5g2n61w0VdwhvqYR4s7dfv4xs4iLOitJojCiYMaxnPvzpSY8LhLl1v5g==
+	t=1797938423;
+	b=HEVD/TNDYX0cRU8nIG7gIBQEiaPj9xTRDpDnVQO9zzuGwDbSVH20PA9u7OYcob7m0bTE
+	 ZnBT8CExHtXsHuPDTFSDJa6XUmtLD3atLsCrc4i30b3J7WjB4AE+LBrQcooQ6ReJKDd57
+	 5h/XE4WiggR7rwWqhiB/gBWxCaMrTp1h5oqt8JEgZRQ2g2L24ku07Ip0s00iy3eQKXYWC
+	 ijj/irtR17WlzQKRVUm8vXsFclFDnU1usxyt7VB+oXQ3qgXjaSCdEUS7gzglvrENKSGMn
+	 hoEmHs4HQAUPxq6Pyz2d/AcCBeZ6B7khscyAv3mk8kA8wgLJm2N548KmsxbFIwSYA4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938423;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zhPLiYbAnhhM83439r7o7+7k7TQO9n244x6NRi7HVrs=;
-	b=GximkO8gyE/SEYnLIpWkF3QT69VlWzQ6fn6EXypzNMwjhwfQZ0ExLnlmWam9f2emcGXc
-	 g9zBcWWt/Rrh/TvmlAylume3kmiAL0AOKkQkoiVJtIYAikB93MRXatBpENjyMj0JROvuB
-	 KMbTtf8tFYKPGfoQmv2ouLcHhkms1yqbCmZcDRzkGLj6xgBKQiyMvEPS7zPfB0+cHcRT8
-	 mDzteRI63UMmNBPr/iXyEyk4ZOjcQi1HPNWoHqA3+/GtNpjeAsnk1v4/Lj3QGuvHX1bek
-	 SfIHpFvcuN9I3vJgDLv0++vCgyLAlaOfW+N5CgUgwRgxqzOPibfjLpsHfG/8rFajh2w==
+	bh=sqDYoe1O3tAwdz68ADHgZcZV6UTKvahdB/9RxpehuVM=;
+	b=ZJuFdM7LU2/oUflijgCMcWAN0rKiVf3aR3G36nTKiL+kVSw4xnAqtGabq5TIygdRaF7/
+	 K3zrEv13mPvfPhUKynbYXrGyoJFzUXCUqGfhlAc+bj+dBDRNrozvWjPfjVcCc1Ckg83+p
+	 hMQKJPZlbqbHKqY63hAwWh7jZWT0nz6q6FSIsV7lwsKTnaZSXyXdUS55ZkF+RlEJV2GRn
+	 j97FHSiTLzZf7nGbNW+CTZ+7J/ZGHK0W1AXYSJI+57HrLw25c45VWhk2bhY4Np8TN6lAB
+	 LrNxPU6uG9cf4SinhZMiIwhlQyZTzoya9PB2MSeF1VbOPC8/dKFp5PygigVUEu1sv4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H34nrkXL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgErkPb3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9040B606A31A
-	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 11:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27186606A31A
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 11:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H34nrkXL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1601F000D9;
-	Tue, 22 Dec 2026 11:14:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgErkPb3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A922B1F000DA;
+	Tue, 22 Dec 2026 11:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938056;
-	bh=zhPLiYbAnhhM83439r7o7+7k7TQO9n244x6NRi7HVrs=;
+	s=k20260515; t=1797938422;
+	bh=sqDYoe1O3tAwdz68ADHgZcZV6UTKvahdB/9RxpehuVM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H34nrkXLKwqj5zelx3dPl4HDgE8uQErQF3SuEV8A7I9AZbV/XIN0LcoUFrWk7YRui
-	 U2BWV+NuA5tYADyGAeq1rQhWazv12g6r1DK5sosdsXSs1Y8HzAnT8GRw61rXvxUdBs
-	 9lYA7gcrkmX+Znr0yaKtuSFnmlcw47s/trFDrZDWwxaJsJUXD7l/cge7p+TJFmft+A
-	 CIk/Ts75zJRZ0c8W1NjAEBGwksroIfVVfwdudNIFRvqOuKe4TP8KxLIQheIANdOPMn
-	 5qNc46WKK14c1RRRTR61UPG78gNoGBhUZ0LpE94o1g/FAryfYhZCM+R59+MOUfsQEH
-	 m8tvCAaOBXvLg==
-Message-ID: <sashiko-outbox-284182@kernel.org>
+	b=GgErkPb3dvzbdOZWSb912Y4szECACbksEmHbs9y4Apr0jDjMRV2V1K8MoHaw4Gv9i
+	 fVa/onxEFGpbQ6B5MQUQRKHD0VA81k6isPrI+rYS0jwsGln03mQJX2stfsaj8Ebku1
+	 hXayjdquwy+869QvvO97W23vorB0Sn0v6D86jC4xWrOotC9N3TPjaRE4fOx+wTgIfF
+	 RvpQ0U1uSllExR2hejKFjynKPbfRrdk2lnUTblfExQsUmBFrPfnQWOcsRe9UxLm96Q
+	 GrblF1SQKk6FUfWmVm+qi8tlM+yts/0Qwsn4jY0aar9c//pFF9HQeu4/TdE0bgnxdA
+	 eSxtvvC+z7g4w==
+Message-ID: <sashiko-outbox-284186@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: selftests: Add a test for NMIs pending across
- SMM entry
+Subject: Re: [PATCH 1/2] KVM: x86: Re-evaluate pending NMIs when entering
+ SMM
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261222110633.2410650-3-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261222110633.2410650-2-amirmohammad.eftekhar@cispa.de>
 References: <20261222110633.2410650-1-amirmohammad.eftekhar@cispa.de>
- <20261222110633.2410650-3-amirmohammad.eftekhar@cispa.de>
+ <20261222110633.2410650-2-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,48 +61,70 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:14:15 +0000
+Date: Tue, 22 Dec 2026 11:20:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: selftests: fold narrow SMM NMI case into existing
-  x86/smm_test.c
+- [Medium] KVM: x86: unconditional KVM_REQ_NMI in enter_smm() breaks
+  vcpu_block() state
 --
 
-commit 200f52840e0f4763ea1374aa8bf77ab44eec3325
+commit 9835fb484d8e2fb7608d85a6e0fcfa4a85b91615
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-KVM: selftests: Add a test for NMIs pending across SMM entry
+KVM: x86: Re-evaluate pending NMIs when entering SMM
 
-This commit adds a new x86 KVM selftest that queues two NMIs and an SMI
-before KVM_RUN and verifies that the guest receives exactly one NMI after
-the SMI handler executes RSM.
+This commit raises KVM_REQ_NMI after enter_smm() masks NMIs so that
+process_nmi() trims any excess pending NMIs to match the new blocking state.
 
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/sel=
-ftests/kvm/Makefile.kvm
-> index 6e70ee45854e6..544f27a6ff370 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -125,6 +125,7 @@ TEST_GEN_PROGS_x86 +=3D x86/save_restore_pf_stress_te=
-st
->  TEST_GEN_PROGS_x86 +=3D x86/set_boot_cpu_id
->  TEST_GEN_PROGS_x86 +=3D x86/set_sregs_test
->  TEST_GEN_PROGS_x86 +=3D x86/smaller_maxphyaddr_emulation_test
-> +TEST_GEN_PROGS_x86 +=3D x86/smm_nmi_pending_test
->  TEST_GEN_PROGS_x86 +=3D x86/smm_test
->  TEST_GEN_PROGS_x86 +=3D x86/state_test
->  TEST_GEN_PROGS_x86 +=3D x86/vmx_preemption_timer_test
+> diff --git a/arch/x86/kvm/smm.c b/arch/x86/kvm/smm.c
+> index 656a38dad7e7a..ab8da0aa347bd 100644
+> --- a/arch/x86/kvm/smm.c
+> +++ b/arch/x86/kvm/smm.c
+> @@ -310,11 +310,22 @@ void enter_smm(struct kvm_vcpu *vcpu)
+>  	if (kvm_vcpu_write_guest(vcpu, vcpu->arch.smbase + 0xfe00, &smram, size=
+of(smram)))
+>  		goto error;
+> =20
+> -	if (kvm_x86_call(get_nmi_mask)(vcpu))
+> +	if (kvm_x86_call(get_nmi_mask)(vcpu)) {
+>  		vcpu->arch.hflags |=3D HF_SMM_INSIDE_NMI_MASK;
+> -	else
+> +	} else {
+>  		kvm_x86_call(set_nmi_mask)(vcpu, true);
+> =20
+> +		/*
+> +		 * NMIs are now blocked, re-evaluate pending NMIs against the
+> +		 * new blocking state so that at most one NMI stays pending.
+> +		 * KVM allows two NMIs to be pending while NMIs are unblocked,
+> +		 * e.g. one in hardware via vNMI and one in software, and if the
+> +		 * SMI won the race, KVM would otherwise request an NMI window
+> +		 * with NMIs blocked.
+> +		 */
+> +		kvm_make_request(KVM_REQ_NMI, vcpu);
 
-[Severity: Low]
-Should this test case be folded into x86/smm_test.c instead of adding a new
-standalone test binary?
+[Severity: Medium]
+Can raising KVM_REQ_NMI unconditionally here break vcpu_block() when no NMI
+is pending?
 
-x86/smm_test.c already checks the same KVM_CAP_X86_SMM requirement and uses
-the same SMRAM_GPA and setup_smram() helper.  Since this test has no extra
-capability or hardware dependencies, adding it as a self-contained case in
-smm_test.c avoids the build and runner overhead of another executable for a
-single narrow SMM scenario.
+kvm_vcpu_has_events() returns true whenever KVM_REQ_NMI is set, assuming it
+is only raised when an NMI is actually queued.  After enter_smm() returns,
+vcpu_enter_guest() bails out via kvm_vcpu_exit_request() without clearing
+KVM_REQ_NMI.
+
+If a signal interrupts vcpu_run() before the next entry, KVM_RUN returns to
+userspace with KVM_REQ_NMI still set, and neither KVM_SET_VCPU_EVENTS nor
+KVM_SET_MP_STATE clears it.  On the next KVM_RUN, vcpu_block() sees the
+stale request and skips blocking.
+
+For KVM_MP_STATE_HALTED or KVM_MP_STATE_AP_RESET_HOLD, vcpu_block()
+spuriously transitions the vCPU back to KVM_MP_STATE_RUNNABLE.  For
+KVM_MP_STATE_INIT_RECEIVED, it returns 1 without clearing KVM_REQ_NMI or
+making the vCPU runnable, so vcpu_run() busy-loops calling vcpu_block().
+
+Would calling process_nmi(vcpu) directly in enter_smm() avoid leaving a
+stale KVM_REQ_NMI pending?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222110633.2410=
-650-1-amirmohammad.eftekhar@cispa.de?part=3D2
+650-1-amirmohammad.eftekhar@cispa.de?part=3D1
