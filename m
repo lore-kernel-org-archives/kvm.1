@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945270;
-	b=GtM93oi8n5DOMGUmIs244H4Qgy/sm67Kp2TWRurrHUvEjWfvvDp8ADV/q2zEpv5ZcxuA
-	 A9YDWJTXax51SrNxd2lOAB9QPvgU8EXAfWJfCXH6i0dbG+tWk3OHq5M3Rn6xp7RSLdulq
-	 DZkecuuergYoiNqEBzpuIgLOjTvI30w7QkGMC8RSr1WRstujw9q8O7jRaRaY8ldVmaHjH
-	 tDzZvZ+Fu88HK+eI0+42AtYQKW2D9hwSEBLfqyeGbQehMpTOqgJl3s2wLYxcMkvuAyoO4
-	 UPxS3zp9IFgvOHxIhP/eap/pqGicJCUEzA4eJoRka2jNhcptixPpOFIdiHl5R8Ti4MQ==
+	t=1797945605;
+	b=wTQL+dl/eVf9b0MRyzdJdOlVelUPo/ycyCYoaNifvRkxFSn5GWLXT5I3uPcmeypqtWlw
+	 W2zwE+2HPhNqVDKaauuIQxV9pdXqojORnCE+XRwtVoIdxKBmPMthqgz4yFlGymQvmsyuR
+	 tIDtV9yxIWjfWylayQU/ExUj7VD+86u6gvjgHiv4Ng+ms5E0JDjDVugoq4oRji1wIdDTy
+	 jSwRgLJJ/7GnLYkxGkS9YnEyTr4eimjLGcD3IppubaQRRnL89GywcOZ79Z3BU9N6lYB0H
+	 95vtDZL1LGtmo1glmZNrTezbmNkxkrKMJzwVOmOpHes89P2gQ24uIfRFENe+b2KCPFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
-	b=QkaQcb3SGhRWm+3+VqjEA26H+pXwvkccIiNA0o1jGrRRzmfn0hfvzbA4Vu9l5A+zDEpb
-	 nmbaquhUpJcLBFocnvJ78GyqHycWlPx3iqlVtHJsAJsGtL9SK7p6alH/C9RmyNZi9L1P0
-	 Y5SnHgt1Wf1mP9ubgfABP0biMKBfkQSXZWIN/fGiFyRv6PfjIaYg9IV6O0a33o3OXXM/F
-	 lAlqTBq1cFcF8TfrsYVqiGnrcetrFCqSU1mq2XcTHVz4H9p6UHp2AlkIwh9npdPQgDOH0
-	 e7lDCnScgi+Sb0g8p5RSJ5NPBpH2VOaJf5VQpiJ0Zt7b63ZrFGPuIaM1Cp4BTkD237w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945605;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0WWN+7+rrhiDgFPwgl+pOUulCRUD5QfaePhO6dPRICQ=;
+	b=lBh9BMR4ckfpGLoC8/Uu1iBfYyTNoqtXGaKpMEEzfR0zYfBelmwEa59AzSWgVT+Yac3T
+	 f3oWRXubEu9R6ZeLq3QvKzc8ixHRuGqHcPVmP3FZSc7qWacmogYP6fBnbvUpwgjuJgpqT
+	 Y6OrG4cvOV9JiZ0xnKt6AzxgEUCbJ6WuOOz5O6j8rPJsy/C6eYlMZaIBIR098+bHWc9iD
+	 fQu8xt0HdjekQKCWClUmC/aZCsf+tn8QyWnQrIpNDsS/qvXKNXvRAScp2cEzFEFTyB2CO
+	 18/fY/a42+PsDD+cHHDwS7l+qzjy4TVG1SDkkzstBNSwQKQL9MqNOE1yoHYb9fZJOlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeMq9sLy;
+	arc=none smtp.remote-ip=95.215.58.232
+Received: from mta1.migadu.com (out-232.mta1.migadu.com [95.215.58.232])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE15606A334
-	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 13:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE15606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD04606A334
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 13:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD04606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso527476b3a.0
-        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 05:14:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945269; x=1798550069; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
-        b=W5XwYleThHVNUWoUJlfw4v9o4QryJgH3fL0eb9siPkGH/I6gnT6J1/8HcaSRCe4fxf
-         5UcVsLH3V5CHkm3Y+/HJPDwxhsIw8RCjhIyVZeiMUR2wvnUzRgdW6FQU7LsbMbU/Z5vY
-         zQcCg6v43uFoVEH/cQwxkn+EgRJGRp6sf0DW4bJjopJx4p8t7gJ0CHyMAEYigW/RyD2t
-         0mcSVs1trGqxxdQr2Fsws8pmnbsLn+Vhn9VnvD2yRBoO3NHLeefBQTJ0R1HBRAaTGqqU
-         G3yrHKrGv89T5vN6y2RDpDRPwYJvKzHmuPJrqexqWBelR85+QtWPCJqoBEWSeLYSB8K4
-         iP6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945269; x=1798550069;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
-        b=N5GgqgqP8eL2kbPoGVsBGmvK1FVnJWPao1a6FWuxchZG6mBla3GhAoBTGtERdeqXQL
-         cx8BCL4/Zkw1pSeRLnoPbM3PFQHM9eB7s52X9zGMCxZ8Y5hOv6jN0XoHoYoT99SWs9Fr
-         QBcUccS+kJ37kB95um0rStw8ol6hERFaK3pG6P4uGAP2WueY2R3yRjv+NXdznBB7VJzz
-         B9oeTBYPhNfDhawheL40P/vLNXFBAyOqhxE9vE8EHmkXug3svyyqwf8698hpOcB90buA
-         75bmRhHWG4ITanaNVuDPYnih4724Dv1fctV6BE+GXXkfw77fAvoGmhDrHpvGJP1HIU33
-         4o9Q==
-X-Forwarded-Encrypted: i=1; AL+hErEfyMH0lqSOEpXb4qX4E8AQ9qqudwEbts12YnuhQyrESPYOaAtvM5ZuMP1ZG0eLGnia4tQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjN5Aq7wGIjErtzm9vqYbSZsD43746D6+a2O00eaW/rrOTVlbn
-	sAHU6KwABZzfSaoxSp8eG0jJ/vAcpYNqsTbZEEZDF+4nIlezBKqBVAcW
-X-Gm-Gg: AZFdTZdEPHhfO39hRPT17YvmoyT2LPSmIzbGICneewLr5Q+a+j5rxQtp59G+p3j6gF3
-	Rqsc73SYFf9Fqn0/T49Gvt5Kj2lGU2jhssh8zAPT+qbR9RUqthbWMrYKNa5/d+siTxZeZaz06rM
-	gHZSYVrexUj7ckLfX9qEAcAeT2IAsIS4vO4iO9/Zif9ZjRoU1CbTMGtey7fSIVfaTFQDL4PiUVp
-	6WEC82+/1T3jySVuYqyQ7ZH++VUA/ESFkJD9TwWGU87Fs30FuNu9yIarzRc2gajQDcV3ow7Qyku
-	3Z+WF2rU5rs6fXlSiHwoOTxsKfutQEg3JzKaj2EtNhIf8snq64Zj+E5OS12UK8XPEwGAQOWF3G/
-	1Gv8Jww7AbDsugQf8JlIidB1bPp66debsJOrfsytkusuW6swnI3VmfAPA88SMyNB0TBEFIblXaI
-	eICcQ6Ym3hZw/H4Wa67msOI2crLzTSPrgWZoEBoPUUTKkLxu5uvKU5uCTCgQ+mOl+GWkg3Kjvel
-	oF9h/mejVbfEprnY2f2z9ZHUxLDgb4BGSQ+ReKAhouuVpXyBZz/oTgetFaFOEV0ZeO7P/WHohyZ
-	f8k+QzOGUhJjGLt6jINNHeFrc5QBOwmXH6x0gzNdvldUH729WujYgBz03lL6xWBjiA==
-X-Received: by 2002:a17:90b:1a8b:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3bbbb44f27emr2018216a91.18.1797945268895;
-        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
-Received: from sregs-v2-outgoing.eml ([211.178.18.119])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm10847309a91.5.2026.12.22.05.14.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
-Date: Tue, 22 Dec 2026 22:13:28 +0900
-Message-ID: <179794520856.3191.6530886464594825187@gmail.com>
-From: UYeol Jo <jouyeol8739@gmail.com>
-To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Cc: seanjc@google.com, pbonzini@redhat.com, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, amirmohammadeftekhar@gmail.com
-Subject: Re: [PATCH v2 2/2] KVM: selftests: Test the sregs round trip with
- CS.L=1 outside long mode
-In-Reply-To: <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
-References: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
- <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeMq9sLy
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=no1VtvkV+Vs1uQhQ3uRaIjhloLZxLRkrof1OV5YoMDo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797945602; v=1; x=1798550402;
+ b=KeMq9sLyRhpln8sxnSEQl0/wVL+BmC1Un3geyB6eAoOdIKCxb7+6ZDr3lcZ4L5iTRzLnPNz0
+ IUvLMpY5GLC3OI+hdA8SLTozjH9NEqYPASqAVpR0rNTRCQ+nsVQfELySlS7nq+M5io4NwFmBt6H
+ ZF2E2RaEbgCYDuJOkD+zf4Hk=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f39b2a58b523b89a;
+	Tue, 22 Dec 2026 13:20:02 +0000
+X-Mizu-Trace-ID: f39b2a58b523b89a
+X-Migadu-Flow: FLOW_OUT
+From: Tao Cui <cui.tao@linux.dev>
+To: zhaotianrui@loongson.cn,
+	maobibo@loongson.cn,
+	chenhuacai@kernel.org
+Cc: kvm@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	kernel@xen0n.name,
+	cui.tao@linux.dev,
+	Tao Cui <cuitao@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
+Date: Tue, 22 Dec 2026 21:19:47 +0800
+Message-ID: <20261222131947.1014513-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,12 +69,85 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
->  - nested SVM: L1 runs a 32-bit protected-mode L2 whose CS has L=1;
+From: Tao Cui <cuitao@kylinos.cn>
 
-I noticed that l1_svm_code() sets CS.L but leaves CS.D clear. With
-EFER.LMA clear, that gives L2 16-bit default operand and address sizes.
-The in al, imm8 probe seems to work either way.
+KVM reuses the guest CSR slots for GSTAT and GINTC to save and
+restore Root.GSTAT and Root.GINTC during vCPU context switches.
 
-Is there a specific reason to call out "32-bit" here, or would
-"protected mode outside long mode" be more precise?
+Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
+default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
+CSRs marked with INVALID_GCSR, userspace can read and overwrite
+both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
+
+On the next vCPU load, KVM writes the userspace-supplied values to
+the corresponding Root CSRs.
+
+For GSTAT, this can leave the hardware GID inconsistent with the
+VPID assigned by KVM, since __kvm_check_vpid() only updates the
+GID when assigning a new VPID.  For GINTC, direct writes bypass
+the masking applied when setting ESTAT, which only updates the
+virtual interrupt pending bits in GINTC.
+
+Mark both slots with INVALID_GCSR to reject direct userspace
+access.  KVM's internal accesses to these slots do not consult the
+flag table, and guest CSR emulation only checks SW_GCSR.
+
+Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
+Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+---
+
+Tested on a Loongson 3A6000 running next-20261221.
+
+Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
+GSTAT and GINTC before the fix and fail with EINVAL afterwards.
+Access to GCFG and CRMD is unchanged.  A KVM guest also booted
+with identical serial output before and after the fix.
+
+ arch/loongarch/kvm/main.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
+index fb3dc8237499..7b7f0fca5bf4 100644
+--- a/arch/loongarch/kvm/main.c
++++ b/arch/loongarch/kvm/main.c
+@@ -39,15 +39,28 @@ static inline void set_gcsr_hw_flag(int csr)
+ 		gcsr_flag[csr] |= HW_GCSR;
+ }
+ 
++static inline void set_gcsr_invalid_flag(int csr)
++{
++	if (csr < CSR_MAX_NUMS)
++		gcsr_flag[csr] |= INVALID_GCSR;
++}
++
+ /*
+- * The default value of gcsr_flag[CSR] is 0, and we use this
+- * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
+- * gcsr is software or hardware. It will be used by get/set_gcsr,
+- * if gcsr_flag is HW we should use gcsrrd/gcsrwr to access it,
+- * else use software csr to emulate it.
++ * SW_GCSR and HW_GCSR identify guest CSRs emulated in software
++ * and implemented in hardware, respectively.  Unregistered CSR
++ * slots remain accessible through ONE_REG unless explicitly
++ * marked with INVALID_GCSR.
+  */
+ static void kvm_init_gcsr_flag(void)
+ {
++	/*
++	 * KVM uses these slots to save and restore Root.GSTAT and
++	 * Root.GINTC during vCPU context switches.  Keep them
++	 * inaccessible through ONE_REG.
++	 */
++	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
++	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
++
+ 	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
+ 	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
+ 	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
+-- 
+2.53.0
+
