@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.120.2.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929195;
-	b=a6EFaGyOOc+wRaX0sF0lK567FSepUk+L+7fnsq2ifqeJa1URblrlwxJuCvQtgUYzznS7
-	 Rl7Mxi2fnWC3A1xgg6E+xCrUOCek3t49XAteOFiETypT9ztVGCklhFakzwP+m7nwx9O3I
-	 zUtTvDKuhbEjzrnVWAoKFfqJVWqLudMyiRMEJt573Oo//XCIKQN7NubPuth03abw/jJUb
-	 gXLdVAep5nt9PxKc72v6MFlz0I23LG+Bt8XBvwTnPEnxxpZTCILCCFmNCJpUOUx6009MO
-	 UD2pCdNJrskuKoTAbuyFLU1EM3VnTEW0FyJd0ZdIkZJO8mLGhyZlHZkqu7+4on0jrSQ==
+	t=1797929203;
+	b=YZ1aWxuWPCEjR0FcugxBc43hO44VF3XzW1Dm/DZXl/cehxiAWbTgnZwLeWDGpXNKOHBP
+	 gu/YT7RutYxd62FjnGeCQsHhdTN7WFZCy0l48HQac94JFhTRKegL4LTMMaII3SmD4mjPm
+	 85yGkh62pLmZB58o3OlwJIPmUBPRLhoS8Ca4aphlftdQtTdoj3j0neZyyDDqv1pcZqHxc
+	 8INE4Rd/6mu91g3JVYV7cjau4tFZkGeepMAR+sdhfpaGrNTaY2drDFpzjE4yU7SNo2yjr
+	 Zqt/qF7YWS5xi9181iIzj+V07xkUVBKUBThDPZrtVcqQKsCVxtIa6qMH3P8Rmd5grdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929203;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/7IIBUjybuENVScR9I9Eoi6fSz2OrU9Vqw2onTldNko=;
-	b=v93QUn3t8GuPenKwJKvG5hjf8nIttG6bG0xvgauzxoail1haghYUSj9jbTRAaoGgNfVM
-	 AMEyHy+s0o4RCy0b6GjxB0VkyevLwPNoOuVPFeulUy6V8QLwsu2zbRa0hyfsNIVYoAbEk
-	 yR0f55S4R2Aep4tXa99vmGPIMZ4NwKyQhI1Bm1rldu7ilG0Wc5NYNf7W516rfgVYhHhgK
-	 UgfZgQjN2Ti4RqOnusPPdT4ZjZEwSkaAtyiuLvQ+QGX6jQ8R8OmouoC+re74aCv0W5sj1
-	 Jk78E8YxloxLEOxvGTPN/OBRfjvS2sBNRvjcDRl4kAK8cwNlK8n7yGHMS4EYX8e0wDQ==
+	bh=q369aMz9mp1EoSsi7Li3fmEZA52ye0lmzvP8VXqybtM=;
+	b=QnU+r4IdqVWi073yUQfyyUZSiJ+NoOb65H5PHyvCskU8CuCXg+/PD7fh4Q51GytECz/x
+	 Q7hzEyJQPEAu7MxPygGwUMrIpDqPJDStUn5HfxYqrHSivxG6AqJaX8L1NoVoWZbSFz3Jw
+	 mHETvy4ArbSaLJPoI/f1HbAbJ9JVUwwYKppJ+SuRMrSNfHIiCZYoQNOilF//6G/BGfiC6
+	 xmyI4PfLnvmUSBsvZV0bGmooSKQmwYTLLWt/7Xyoy9lMARgZXIJsUmDM/A8iQZOzxd+x7
+	 5GYLxZGMZgUE0Hc00dmsXpTTMfjfrk+myiCuL4d5qvBQVm1lgzsOEjxUrpWd7OoVLGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sjtu.edu.cn;
 	spf=pass smtp.mailfrom=sjtu.edu.cn;
-	dkim=pass header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=iA3DEuMD;
+	dkim=pass header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=OJ9mKLTy;
 	arc=none smtp.remote-ip=202.120.2.186
 Received: from smtp186.sjtu.edu.cn (smtp186.sjtu.edu.cn [202.120.2.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75AB4606A31A
-	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 08:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75AB4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B95606A31A
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 08:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B95606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sjtu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sjtu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=iA3DEuMD
+	dkim=pass (2048-bit key) header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=OJ9mKLTy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=sjtu.edu.cn;
-	s=default; t=1797929165;
-	bh=N1JG5jexmOVaZQKzoQjuifihU6jjLkwH7mviiCpG5zk=;
+	s=default; t=1797929166;
+	bh=JgTw9j/FBetbbrn5/ooFYK4Fzjp0cB7gMr5HSZtNkxI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iA3DEuMDUVe8M+0JRjpszIxPJTP8P9QKd5rlcTTHo34WHTtVMsDjnlNB1fo8eDHkn
-	 7QXy3OUQQxbwXVRH5ULV2HpuEcbWJHZcp+EfJRLjhpcljNc8X8rzPBOTzFtxTWPNDz
-	 //4ilde05TGeLlCE8edcUi4+GXUOQs/HUK8eMoaDDLB725a7uMBNYS8sBTHq1dnmro
-	 VGzFuceJ9JW9gO6+w710IQLjGS/ewffDUSJu4GlyoJV1PouhdF/6VJHqew+5zpBaiZ
-	 RRQ/WtucBKa3cBi9Jcac09He/pci7YrqKpmsMiM1+gOO9Ipl2I32Gdj4aE30ZBiUVN
-	 nTUHRXwrpmG5g==
+	b=OJ9mKLTytnaDbe/kRgFJUpRZrwJdGU1VHa2/a9PPrNMvgQuSM1YQDwz/rCyi+NlZK
+	 U4VKw1kYxqwLoECtXVDjx21Th1OkpM0kXiBfBLkN/In3aNPWrW0GL92+4xZ4aQZ5CX
+	 EAiqUZ/ftK1F/1mVtcjBeM6mf/CVE4sSyNdqEBfM+9CVOCr2PnhTy3xiA7E8iAt4yh
+	 6KemQmqDRw5+lvjtNplgV1oXpYjKa+xvxBNwFsF/WjEuS8xaQHOkvq6G5kQaDPJJv9
+	 APiVq1GcC+FPVk2H63QykAM8ziNXGR8Wihk4edn7LhLZkz0T/Fhq0bAAyATlOZkKnr
+	 sTQssEl4WYSSQ==
 Received: from proxy188.sjtu.edu.cn (smtp188.sjtu.edu.cn [202.120.2.188])
-	by smtp186.sjtu.edu.cn (Postfix) with ESMTPS id D5F202FF5C6;
-	Tue, 22 Dec 2026 08:46:05 +0000 (UTC)
+	by smtp186.sjtu.edu.cn (Postfix) with ESMTPS id 20F612FEE32;
+	Tue, 22 Dec 2026 08:46:06 +0000 (UTC)
 Received: from mshou-H610M-K-DDR4.. (unknown [202.120.40.100])
-	by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id C6E01143654;
-	Tue, 22 Dec 2026 16:46:04 +0800 (CST)
+	by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id 09B63143653;
+	Tue, 22 Dec 2026 16:46:05 +0800 (CST)
 From: Muliang Shou <muliang.shou@sjtu.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: kvm@vger.kernel.org,
@@ -66,9 +66,9 @@ Cc: kvm@vger.kernel.org,
 	pierrick.bouvier@oss.qualcomm.com,
 	alex.bennee@linaro.org,
 	liulingling@sjtu.edu.cn
-Subject: [RFC PATCH 2/4] kvm: support partitioned vCPU execution for GVM
-Date: Tue, 22 Dec 2026 16:45:56 +0800
-Message-ID: <20261222084558.1329887-3-muliang.shou@sjtu.edu.cn>
+Subject: [RFC PATCH 3/4] linux-headers: add GVM interrupt forwarding ABI
+Date: Tue, 22 Dec 2026 16:45:57 +0800
+Message-ID: <20261222084558.1329887-4-muliang.shou@sjtu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222084558.1329887-1-muliang.shou@sjtu.edu.cn>
 References: <20261222084558.1329887-1-muliang.shou@sjtu.edu.cn>
@@ -83,238 +83,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Restrict guest execution to locally assigned vCPUs and retain
-remote vCPUs as placeholders to preserve the guest CPU topology.
-
-Provide synchronization for remote vCPU threads during CPU pause
-and removal without requiring them to enter KVM_RUN.
+Import the KVM capability, exit definitions and APIC reinjection
+ioctls required for GVM interrupt forwarding.
 
 Signed-off-by: Muliang Shou <muliang.shou@sjtu.edu.cn>
 ---
- accel/kvm/kvm-accel-ops.c | 11 ++++++
- include/system/gvm.h      | 14 +++++++
- system/cpus.c             | 30 +++++++++++++++
- system/gvm.c              | 78 +++++++++++++++++++++++++++++++++++++++
- 4 files changed, 133 insertions(+)
+ linux-headers/linux/kvm.h | 48 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/accel/kvm/kvm-accel-ops.c b/accel/kvm/kvm-accel-ops.c
-index 47244d33f7..52ebf8ab8e 100644
---- a/accel/kvm/kvm-accel-ops.c
-+++ b/accel/kvm/kvm-accel-ops.c
-@@ -27,6 +27,9 @@
+diff --git a/linux-headers/linux/kvm.h b/linux-headers/linux/kvm.h
+index aea4ab5c69..947345fe63 100644
+--- a/linux-headers/linux/kvm.h
++++ b/linux-headers/linux/kvm.h
+@@ -187,6 +187,11 @@ struct kvm_exit_snp_req_certs {
+ #define KVM_EXIT_LOONGARCH_IOCSR  38
+ #define KVM_EXIT_MEMORY_FAULT     39
+ #define KVM_EXIT_TDX              40
++#define KVM_EXIT_DSM_APIC_BASE    47
++/* Unified forwarding ABI used by GVM-kernel shared-memory/v7.3. */
++#define KVM_EXIT_DSM_IRQ_FORWARD  44
++#define KVM_DSM_IRQ_FORWARD_XAPIC_ICR   1
++#define KVM_DSM_IRQ_FORWARD_X2APIC_ICR  2
+ #define KVM_EXIT_ARM_SEA          41
+ #define KVM_EXIT_ARM_LDST64B      42
+ #define KVM_EXIT_SNP_REQ_CERTS    43
+@@ -236,6 +241,22 @@ struct kvm_run {
+ 	__u64 psw_addr; /* psw lower half */
+ #endif
+ 	union {
++		struct {
++			__u32 vcpu_id;
++			__u32 type;
++			__u32 val;
++			__u32 val2;
++			__u32 dest_id;
++			__u32 pad;
++			__u64 data;
++		} dsm_irq_forward;
++		/* KVM_EXIT_DSM_APIC_BASE */
++		struct {
++			__u32 id;
++			__u8 host;
++			__u32 index;
++			__u64 data;
++		} x2msr_base;
+ 		/* KVM_EXIT_UNKNOWN */
+ 		struct {
+ 			__u64 hardware_exit_reason;
+@@ -979,6 +1000,7 @@ struct kvm_enable_cap {
+ #define KVM_CAP_ARM_EL2 240
+ #define KVM_CAP_ARM_EL2_E2H0 241
+ #define KVM_CAP_RISCV_MP_STATE_RESET 242
++#define KVM_CAP_X86_DSM_IRQ_FORWARD 253
+ #define KVM_CAP_ARM_CACHEABLE_PFNMAP_SUPPORTED 243
+ #define KVM_CAP_GUEST_MEMFD_FLAGS 244
+ #define KVM_CAP_ARM_SEA_TO_USER 245
+@@ -1342,6 +1364,32 @@ struct kvm_s390_keyop {
+ #define KVM_GET_DEVICE_ATTR	  _IOW(KVMIO,  0xe2, struct kvm_device_attr)
+ #define KVM_HAS_DEVICE_ATTR	  _IOW(KVMIO,  0xe3, struct kvm_device_attr)
  
- #include <linux/kvm.h>
- #include "kvm-cpus.h"
-+#ifdef CONFIG_GVM
-+#include "system/gvm.h"
-+#endif
- 
- static void *kvm_vcpu_thread_fn(void *arg)
- {
-@@ -48,6 +51,14 @@ static void *kvm_vcpu_thread_fn(void *arg)
-     qemu_guest_random_seed_thread_part2(cpu->random_seed);
- 
-     do {
-+#ifdef CONFIG_GVM
-+        if (!gvm_cpu_is_local(cpu->cpu_index)) {
-+            bql_unlock();
-+            gvm_wait_for_unplug(cpu);
-+            bql_lock();
-+            break;
-+        }
-+#endif
-         qemu_process_cpu_events(cpu);
- 
-         if (cpu_can_run(cpu)) {
-diff --git a/include/system/gvm.h b/include/system/gvm.h
-index b55292851c..a58c63296a 100644
---- a/include/system/gvm.h
-+++ b/include/system/gvm.h
-@@ -11,9 +11,23 @@
- void gvm_parse_local_cpu(const char *arg);
- void gvm_set_shm_path(const char *path);
- void gvm_configure(MachineState *ms, bool incoming, bool preconfig_requested);
-+void gvm_init_remote_cpus(void);
-+void gvm_notify_unplug(void);
-+void gvm_wait_for_unplug(CPUState *cpu);
-+void gvm_wake_remote_cpus(void);
- 
- static inline bool gvm_enabled(void)
- {
-     return current_machine && current_machine->gvm_enabled;
- }
++/* GVM APIC reinjection requires the matching kernel. */
++struct kvm_dipi_params {
++	int vcpu_id;
++	__u32 val;
++	__u32 val2;
++	__u32 dest_id;
++};
++#define KVM_DSM_IPI               _IOW(KVMIO, 0xf3, struct kvm_dipi_params)
 +
-+static inline bool gvm_cpu_is_local(int index)
-+{
-+    MachineState *ms = current_machine;
++struct kvm_x2apic_params {
++	__u32 vcpu_id;
++	__u32 pad;
++	__u64 data;
++};
++#define KVM_DSM_X2APIC            _IOW(KVMIO, 0xf4, struct kvm_x2apic_params)
 +
-+    return !gvm_enabled() ||
-+           (index >= ms->local_cpu_start_index &&
-+            index < ms->local_cpu_start_index + ms->local_cpus);
-+}
++struct kvm_apic_base_params {
++	__u32 vcpu_id;
++	__u8 host;
++	__u8 pad0[3];
++	__u32 index;
++	__u32 pad1;
++	__u64 data;
++};
++#define KVM_DSM_APIC_BASE         _IOW(KVMIO, 0xf5, struct kvm_apic_base_params)
 +
- #endif /* SYSTEM_GVM_H */
-diff --git a/system/cpus.c b/system/cpus.c
-index 985732217f..39f8039210 100644
---- a/system/cpus.c
-+++ b/system/cpus.c
-@@ -23,6 +23,9 @@
+ /*
+  * ioctls for vcpu fds
   */
- 
- #include "qemu/osdep.h"
-+#ifdef CONFIG_GVM
-+#include "system/gvm.h"
-+#endif
- #include "qemu/coroutine-tls.h"
- #include "qapi/error.h"
- #include "exec/gdbstub.h"
-@@ -374,11 +377,20 @@ void qemu_init_cpu_loop(void)
-     qemu_cond_init(&qemu_pause_cond);
-     qemu_mutex_init(&bql);
- 
-+#ifdef CONFIG_GVM
-+    gvm_init_remote_cpus();
-+#endif
-+
-     qemu_thread_get_self(&io_thread);
- }
- 
- void run_on_cpu(CPUState *cpu, run_on_cpu_func func, run_on_cpu_data data)
- {
-+#ifdef CONFIG_GVM
-+    if (!gvm_cpu_is_local(cpu->cpu_index)) {
-+        return;
-+    }
-+#endif
-     do_run_on_cpu(cpu, func, data, &bql);
- }
- 
-@@ -554,6 +566,14 @@ void cpu_thread_signal_destroyed(CPUState *cpu)
- 
- void cpu_pause(CPUState *cpu)
- {
-+#ifdef CONFIG_GVM
-+    if (!gvm_cpu_is_local(cpu->cpu_index)) {
-+        /* A remote placeholder never executes guest code in this process. */
-+        cpu->stop = false;
-+        cpu->stopped = true;
-+        return;
-+    }
-+#endif
-     if (qemu_cpu_is_self(cpu)) {
-         qemu_cpu_stop(cpu, true);
-     } else {
-@@ -628,7 +648,17 @@ void cpu_remove_sync(CPUState *cpu)
- {
-     cpu->stop = true;
-     cpu->unplug = true;
-+#ifdef CONFIG_GVM
-+    if (!gvm_enabled()) {
-+        cpu_exit(cpu);
-+    } else if (gvm_cpu_is_local(cpu->cpu_index)) {
-+        qemu_cpu_kick(cpu);
-+    } else {
-+        gvm_notify_unplug();
-+    }
-+#else
-     cpu_exit(cpu);
-+#endif
-     bql_unlock();
-     qemu_thread_join(cpu->thread);
-     bql_lock();
-diff --git a/system/gvm.c b/system/gvm.c
-index ead91a4a95..e657a6aa87 100644
---- a/system/gvm.c
-+++ b/system/gvm.c
-@@ -9,6 +9,8 @@
- #include "qemu/module.h"
- #include "qemu/option.h"
- #include "qemu/sockets.h"
-+#include "qemu/thread.h"
-+#include "hw/core/cpu.h"
- #include "system/gvm.h"
- 
- static QemuOpts *gvm_opts;
-@@ -114,3 +116,79 @@ void gvm_configure(MachineState *ms, bool incoming, bool preconfig_requested)
-     ms->qemu_nums = nodes;
-     ms->cluster_iplist = iplist;
- }
-+
-+/* Remote vCPU stop acknowledgements, protected by qemu_remote_mutex. */
-+static int wait_remote_cpu_count;
-+static unsigned int remote_cpu_wake_generation;
-+static unsigned int remote_cpu_request_generation;
-+static bool remote_cpu_request_in_progress;
-+static QemuCond qemu_remote_cpu_cond;
-+static QemuCond qemu_remote_cpu_ack_cond;
-+static QemuMutex qemu_remote_mutex;
-+
-+void gvm_init_remote_cpus(void)
-+{
-+    qemu_cond_init(&qemu_remote_cpu_cond);
-+    qemu_cond_init(&qemu_remote_cpu_ack_cond);
-+    qemu_mutex_init(&qemu_remote_mutex);
-+}
-+
-+void gvm_notify_unplug(void)
-+{
-+    qemu_mutex_lock(&qemu_remote_mutex);
-+    remote_cpu_wake_generation++;
-+    qemu_cond_broadcast(&qemu_remote_cpu_cond);
-+    qemu_mutex_unlock(&qemu_remote_mutex);
-+}
-+
-+/* Serialize remote placeholder stop acknowledgements by request generation. */
-+void gvm_wait_for_unplug(CPUState *cpu)
-+{
-+    unsigned int generation = 0;
-+
-+    qemu_mutex_lock(&qemu_remote_mutex);
-+    for (;;) {
-+        while (generation == remote_cpu_wake_generation) {
-+            qemu_cond_wait(&qemu_remote_cpu_cond, &qemu_remote_mutex);
-+        }
-+        if (cpu->unplug) {
-+            break;
-+        }
-+        generation = remote_cpu_wake_generation;
-+        cpu->stopped = true;
-+        /* Removing another placeholder does not require an ack. */
-+        if (remote_cpu_request_in_progress &&
-+            generation == remote_cpu_request_generation) {
-+            assert(wait_remote_cpu_count > 0);
-+            if (--wait_remote_cpu_count == 0) {
-+                qemu_cond_broadcast(&qemu_remote_cpu_ack_cond);
-+            }
-+        }
-+    }
-+    qemu_mutex_unlock(&qemu_remote_mutex);
-+}
-+
-+void gvm_wake_remote_cpus(void)
-+{
-+    MachineState *ms = MACHINE(qdev_get_machine());
-+
-+    if (!gvm_enabled()) {
-+        return;
-+    }
-+
-+    qemu_mutex_lock(&qemu_remote_mutex);
-+    /* Do not overwrite another caller's outstanding acknowledgement count. */
-+    while (remote_cpu_request_in_progress) {
-+        qemu_cond_wait(&qemu_remote_cpu_ack_cond, &qemu_remote_mutex);
-+    }
-+    remote_cpu_request_in_progress = true;
-+    wait_remote_cpu_count = ms->smp.cpus - ms->local_cpus;
-+    remote_cpu_request_generation = ++remote_cpu_wake_generation;
-+    qemu_cond_broadcast(&qemu_remote_cpu_cond);
-+    while (wait_remote_cpu_count > 0) {
-+        qemu_cond_wait(&qemu_remote_cpu_ack_cond, &qemu_remote_mutex);
-+    }
-+    remote_cpu_request_in_progress = false;
-+    qemu_cond_broadcast(&qemu_remote_cpu_ack_cond);
-+    qemu_mutex_unlock(&qemu_remote_mutex);
-+}
 -- 
 2.43.0
 
