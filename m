@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931160;
-	b=SvNnzSwj5no5c9ffxoIl4+DRc0Ulgfz3NxjA9/b870LANZ2BW5CUdG+twBCC0Ks/TaU/
-	 4gHc7gzv+4PPQXzjn9PlP31sW7T26sqfQBEai6Y4UL0turoQhQwuu+am4nU2uhfpNOFQl
-	 1AyUe9/0/Yj7X/FwyfkWM8LwmOPBXbxhl14lk2fmylU4uc9UM4RV2hQ+Jy+0+m2YErOmB
-	 bR/KlNaxQcX6xm5TFCJOBypr1jubWNiK4IZ9E6Yj2Mq3fCE8YfvNOkCQzeM9/osjsroD4
-	 54opGrnDML7Bv+Kg3zoGYhuOWj5X1sSittUslA4e7ZPmu6my2sO28yeYZoKghXt+KTg==
+	t=1797931813;
+	b=ol050gPyzgPYJThImbAMrHdB0Kzc+QwnFC/1FXcuaP03rbDBkdleuBsrUr2hXpJfnrve
+	 khwlgPrN9xtU9GHLouAf5rei74+f9y0rIPwH0phexg/BZojN1RhOe45tV2Un+nIstCSog
+	 HGIt5XPSmoaiqTAur9hRAlvV2fZdXEkucoFHKLJ2YgIcjUXx62wep9XRXiWrpdlTu5Y48
+	 yt9vFOskbXpUuulmLpGENgMzRu01g1xXoDlIrLThBUsMYAbI6+vh++mO0EdcZiHniDrjP
+	 mm/nVRkl4nmC+WP7Yce5wsXoBiQ49XpS0JYBTLUvq17NkdP+FpTJyC+JlLjMLN1LzWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931160;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=joQShbV+442s0IY+D58OqPY1hQctEbJ8GIg1uNDBYfs=;
-	b=p57E7ZuIJb92Meoy+lp7Qw9zA7ZA4Wy31NpkTEO8xxqySDVqrNtAxJwMxl9eYdQSce4N
-	 jftfN714HMnyyiBARYbUAg+B/DGTU0yW/9aSBBoR6ONgVLH1jqsOCkmn7jSbSlAlbLvQd
-	 Vt4LPJUV1I+DeNld7nybMBcEu6hzNeSRRXImik4O5sfJgCvtx5gGfXCAC+uZX++c+ftVl
-	 Vhy5TnpzirpQOdJ5J4fVrHdlOOl5nScvtSwrDJ1MXw6n/GuNQW4ouxVG63aR24f56pWiw
-	 sU+TZUoFaHwbpTlTAmab07qlkBCcehfc9AGzifCPZAYlnMa/jzIqXXqxlyvwfq6Y7qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931813;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=VT1Y6tEIRceoUqkQJR0G14PfTaLx/chXYmnV6hD1zkY=;
+	b=I/r0+SUJRYNoVPqORkAASFFUqz4cWaXI8IKzKbZ0fsq6nZ6t2eP0iOb7UO0Nip589E5P
+	 p+aNyQoMbZ+LDWRsR8SFf34dzqDjtpDugK4gky0nb74Xju6iCQBdqdbbkEOwtD/0pNgjG
+	 gPyqIvfssZXhXIQeJMxRXWzBEmwf+Z9nfiyTGTgFmv0E7elLWUnCvBdOI1jEKBkdhgtfh
+	 OLxx7NaLS6VtSQte5lziTAU+BaKd8fo7E6E+honYoifshPbutlh93vNGf7Mg+xcQtHTKd
+	 wDaUafrhm4eu0R94wwOhmNMIULYSOdTv0BE49xgpmRnrKVxKPVlVMdjQfG5YB6GI5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsPRiV8t;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E5fuai9m;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9958606A31A;
-	Tue, 22 Dec 2026 09:19:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9958606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB183606A334
+	for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 09:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB183606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsPRiV8t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797931160; x=1829467160;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=joQShbV+442s0IY+D58OqPY1hQctEbJ8GIg1uNDBYfs=;
-  b=bsPRiV8t0FmFrVXdDlfimyIm2+6VQptzkkpQFjuQjDW67soRvrgTxvhb
-   UgdlKhcAs+tohMqAahKStbgpbwrXbnqwqlpTPO/0JZT7roxQGoGAn9gh/
-   R5XTr3eNNcfVxGR/R/AgYoCDPST3xvF46LjLL0Q/axSGBOa4ISb/WntUy
-   lAqjqClXXK0OACDrHWF81TbX+U0PIScjj1I/L/tYszTGQ4sc+7QtbDkqK
-   hZ6Yhbxk/l9ayPk5hZ6Op58/3A3gl5xnDhYLT6IKWLj4WA0zRC4vrS7et
-   NhGLtzPXYdjLxUsRVJKA3QkI2K6jlOsqgoSdOk6BE03TdDtmV3ARSjRNw
-   g==;
-X-CSE-ConnectionGUID: Q3/CX9qBTnGnmsQXisJxVg==
-X-CSE-MsgGUID: p7DBDJUKQVOui+pb1ab1sA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6919422"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6919422"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:19:19 -0800
-X-CSE-ConnectionGUID: gqYSYba5TpKSw45c+guhmg==
-X-CSE-MsgGUID: NS0HvfAdSs6oW509oavubQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19282384"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa009.fm.intel.com with ESMTP; 22 Dec 2026 01:19:15 -0800
-Date: Tue, 22 Dec 2026 17:05:31 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"joro@8bytes.org" <joro@8bytes.org>,
-	"will@kernel.org" <will@kernel.org>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-Message-ID: <ayo9W7w2W2Yq9s0M@yilunxu-OptiPlex-7050>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
- <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
- <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E5fuai9m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=VT
+	1Y6tEIRceoUqkQJR0G14PfTaLx/chXYmnV6hD1zkY=; b=E5fuai9mY7PeGtRsMi
+	cqIQZRCq3+7i1E49MwF3WnBBg5zYC1kS1+H5mGus69aFtx+k2QxoFyYAQur5kerS
+	+riN8iHrzH8YHve/fx+ZqJlV/c0c/31GyTeASJ2JkhNKKHOYU/cLsxG1F1EO+euG
+	JlcYXJKtZUowHiMcdshxLTlsk=
+Received: from DESKTOP-B68BL5H (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXKZSdQipriZ5ENQ--.51484S2;
+	Tue, 22 Dec 2026 17:27:58 +0800 (CST)
+From: koazy <koazy_0@163.com>
+To: qemu-stable@nongnu.org
+Cc: qemu-devel@nongnu.org,
+	Zhao Liu <zhao1.liu@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Marcelo Tosatti <mtosatti@redhat.com>,
+	Yang Weijiang <weijiang.yang@intel.com>,
+	Chao Gao <chao.gao@intel.com>,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH v5 00/22] i386: Support CET for KVM
+Date: Tue, 22 Dec 2026 17:27:56 +0800
+Message-ID: <20261222092756.1453-1-koazy_0@163.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20251211060801.3600039-1-zhao1.liu@intel.com>
+References: <20251211060801.3600039-1-zhao1.liu@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,149 +67,100 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
+X-CM-TRANSID:PygvCgBXKZSdQipriZ5ENQ--.51484S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1kJFyDWr45ZFW8CryDKFg_yoWrGFykpa
+	98Cws8tw4kXFn3J348Cr48WFWru395G3y3GrykKryvqan8CFy09r9FkFWUZF48WrWvg3s0
+	vFWjkwnrGFWDZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRPKsbUUUUU=
+X-CM-SenderInfo: xnrd65jbq6il2tof0z/xtbC8B4de2sqQp5NSAAA3Q
 
-On Tue, Dec 22, 2026 at 10:07:10AM +0800, Baolu Lu wrote:
-> On 12/19/2026 1:57 AM, Xu Yilun wrote:
-> > On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
-> > > On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
-> > > > > 
-> > > > > So struct tdx_iommu_mt_param can be broken up into two registers that point
-> > > > > at
-> > > > > different page array lists.
-> > > > 
-> > > > Compared to "x pages of 4K", does "x pages of order y" have much use
-> > > > cases?
-> > > 
-> > > It was intended to address this tdx_iommu_mt_param, where the length is encoded
-> > > the page list elements. Basically it can cover the case of passing larger
-> > > physically contiguous chunks of variable length.
-> > > 
-> > > >   At least the kernel doesn't have helpers of this kind. So I doubt
-> > > > if we really need to define an ABI like that.
-> > > > 
-> > > > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
-> > > > the starter, can we just use 2 registers, instead of one register pointing
-> > > > to one container page?  something like:
-> > > > 
-> > > > 	rdx:	invalidation queue,		a page of order y
-> > > > 	r8:	invalidation queue metadata,	a page of order y
-> > > > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
-> > > 
-> > > Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
-> > > might be worth making it flexible. Or at least mark some bits reserved so we
-> > > could make it flexible in the future.
-> > 
-> > OK. I think we can extend the HPA_LIST_ENTRY. Define some
-> > now-reserved0-bits to indicate the page order, so that it is a superset
-> > of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
-> > 
-> > The IOMMU_MT is already heading this way, but it defines the bits as
-> > "number pages", not page-order:
-> > 
-> > 	HPA and size of the 1st contiguous buffer page:
-> > 	Bits 0-11: NUM_PAGES
-> > 	Bits 12-N: HPA
-> > 
-> > Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-> > make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-> > could use HPA_LIST_INFO as the argument too.
-> 
-> Agreed. That requires some small tweaks to the current HPA_LIST support:
-> moving struct tdx_hpa_list into asm/tdx.h so that users outside the TDX
-> core can build such lists, and adding tdx_hpa_list_entry() to encode an
-> entry with its page order.
-> 
-> What do you think of the following change?
+Hi all,
 
-Oh, there are some more unreleased patches to make the HPA_LIST_INFO
-public and use it for more SEAMCALL leafs, mainly for SPDM/IDE. If the
-IOMMU part requires the same structure, maybe we need some adjustment?
+I am a QEMU user and contributor. On an Intel Core Ultra 9 285H, I hit a
+guest crash that appears to be related to inconsistent CET state exposure
+in older QEMU versions. I have tested a local backport of selected changes
+from this series to v10.0.16. Before preparing formal patches, I would
+like to ask whether stable-10.0 would consider such a backport.
 
-> 
-> diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-> index 69ad796d13b3..c0b80bedd63b 100644
-> --- a/arch/x86/include/asm/tdx.h
-> +++ b/arch/x86/include/asm/tdx.h
-> @@ -163,6 +163,25 @@ struct tdx_td {
->  	int tdcx_nr_pages;
->  };
-> 
-> +#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
-> +#define TDX_HPA_LIST_ENTRY_ORDER	GENMASK_U64(4, 0)
-> +
-> +/*
-> + * TDX module in-memory ABI to specify the memory being added to the TDX
-> + * module. An array of HPAs, each element points to a naturally aligned
-> + * chunk of 2^order 4K pages, with the order in the low bits.
-> + */
-> +struct tdx_hpa_list {
-> +	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
-> +};
-> +
-> +static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
-> +
-> +static inline u64 tdx_hpa_list_entry(phys_addr_t pa, unsigned int order)
-> +{
-> +	return pa | (order & TDX_HPA_LIST_ENTRY_ORDER);
-> +}
-> +
->  #define TDX_IOMMU_MT_IQ_NR	2
->  #define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) -
-> TDX_IOMMU_MT_IQ_NR)
-> 
-> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index 293a37041373..a55709015921 100644
-> --- a/arch/x86/virt/vmx/tdx/tdx.c
-> +++ b/arch/x86/virt/vmx/tdx/tdx.c
-> @@ -1218,28 +1218,16 @@ static __init int init_tdmrs(struct tdmr_info_list
-> *tdmr_list)
->  	return 0;
->  }
-> 
-> -#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
-> -
-> -/*
-> - * TDX module in-memory ABI to specify the memory being added to the TDX
-> - * module. An array of HPAs, each element points to a 4K page.
-> - */
-> -struct tdx_hpa_list {
-> -	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
-> -};
-> -
-> -static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
-> -
->  #define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
->  #define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
->  #define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
-> 
-> -static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
-> -				   unsigned int nr_pages)
-> +static u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
-> +			    unsigned int nr_entries)
->  {
->  	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
->  	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
-> -	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
-> +	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_entries - 1);
->  }
-> 
->  static __init int tdx_ext_mem_add(struct tdx_hpa_list *hpa_list,
-> @@ -1327,7 +1315,8 @@ static __init int tdx_ext_mem_setup(void)
->  		unsigned int i;
-> 
->  		for (i = 0; i < chunk_pages; i++)
-> -			hpa_list->phys[i] = page_to_phys(chunk + i);
-> +			hpa_list->phys[i] =
-> +				tdx_hpa_list_entry(page_to_phys(chunk + i), 0);
-> 
->  		ret = tdx_ext_mem_add(hpa_list, chunk_pages);
->  		if (ret) {
-> -- 
-> 2.53.0
-> 
-> Thanks,
-> baolu
+In the field, PID 1 (systemd) in Ubuntu guests took SIGSEGV. The guest
+kernels logged page-fault error codes 0x44 and 0x46, indicating user-mode
+shadow-stack reads and writes, respectively.
+
+With -cpu host,migratable=off, stock v10.0.16 exposed SHSTK
+(CPUID.7.0:ECX[7]) and XSAVES, but did not enumerate CET_USER.
+CPUID.0xD.1:ECX[11] was clear and CPUID.0xD.11:EAX was zero.
+The extended-state table lacks CET entries, and its initialisation
+checks only XCR0, missing the CET components managed by IA32_XSS.
+
+I compared five builds on the same v10.0.16 baseline:
+
+  A  Stock QEMU runtime
+  B  A + CET state enumeration
+  C  B + CR4.CET handling
+  D  C + KVM CET register save/restore
+  E  D + CET VMState support
+
+The host ran Linux 6.19.9-1-t2-noble (microcode 0x11b). The diskless
+guest ran Linux 6.8.0-106-generic with 2 vCPUs, 384 MiB of RAM and a
+custom initramfs. In all five SHSTK boot runs on A, init[1] faulted
+with error 0x44 at the same ret instruction in __clock_nanosleep
+(IP 0x46875c). This reproducer uses a custom init, not systemd, so I
+cannot confirm that every field incident had the same cause.
+
+Results (passed/total, "-" means not tested):
+
+                                   A       B       C       D       E
+  Boots with SHSTK active        0/5     5/5     5/5     5/5     5/5
+  CET_USER enumeration          0/12   12/12   12/12   12/12   12/12
+  CPUID qtest                   FAIL   43/43   43/43   43/43   43/43
+  Migration, mostly idle           -     1/1     1/1     1/1     1/1
+  Migration, sustained load        -     0/3     0/3     0/3     3/3
+
+The 12 CPUID samples per build covered two machine types and two CPU
+configurations, repeated three times with migratable=off. I added the
+same CPUID qtest to all five builds. On A, the new XSS assertion
+failed and the CPUID test binary aborted. I have sent that test to
+qemu-devel separately.
+
+The migration tests above used two instances of the same build on
+one host, with -cpu host,migratable=off,invtsc=off. Under sustained
+load, the source reported completion in every run, but the guest
+workers' checks failed on the destination in all three runs each
+for B, C and D. E passed all three runs and one additional run after
+120 seconds of sustained load. D and E differ only in the VMState
+handling in target/i386/machine.c.
+
+One compatibility issue remains. In a separate run using the same
+source changes as E, I migrated to unpatched v10.0.16 with CET state
+active. The destination failed to restore IA32_XSS (MSR 0xda0) to
+0x800. I do not think this should be solved by silently dropping state.
+
+I have not tested heterogeneous hosts, TCG, nested virtualisation,
+snapshots, older kernels without the KVM single-register API, or the
+Ubuntu-specific pc-q35-noble machine type.
+
+I used AI assistance for the backport and testing. I have tracked the
+upstream commits and authors, including e46dcef1d0 (XSAVE support),
+b775eff300 (guest SSP save/restore) and 93608c99bd (CET VMState).
+A formal series would preserve the original authorship and reference
+the upstream commits.
+
+I have two questions:
+
+1. Would stable-10.0 consider a backport with CET state support, or
+   would you prefer a narrower fix that avoids exposing SHSTK without
+   the corresponding state?
+
+2. How would you like compatibility with older machine types and
+   unpatched migration peers handled? Would you prefer a versioned
+   compatibility switch, a migration blocker for incompatible
+   configurations, or another approach?
+
+I am happy to run further tests and submit a properly split series
+if there is interest. No patches are attached.
+
+Thanks and regards,
+koazy
+koazy_0@163.com
+
