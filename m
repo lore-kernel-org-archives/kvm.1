@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904190;
-	b=KBFaAcx0f+iU8CheaiuzeLl6wmuXV220tZzaFeQNeG9GTXO9DFTr6kmg3BZZI/SZXSKU
-	 6/W+O0wgM/VN4gy10D1FHaqJm6MoQIxYuMuBAjxhb5rJFCluZbr46/CvDd0VVEBSR1HSd
-	 MAoBIpwYd2OLzvGy1rfVyiNa13xi6wxnZThlrJ+dk2qHX6rPbiF3V7v1Y0KrF0jHvcvZJ
-	 5YlAqRzQEkxWz7acdPbGmdN7R3GXsgKe/6NgPhZdEpvROKaXZl3Y08fzMr9IAhKsWjKkK
-	 YE7SCSyrgF8yjYHA2VymRawDfSQcXL/ErWvxsJn0podbDfnGMnMbUTulW/pc9Ap/RRA==
+	t=1797904193;
+	b=N0ECYNrbgKCl33rKlEoeNOyhurdv9WY2AwH5Yk+yWMqwX6Fjf1W4TIqxgKenSl8+wExv
+	 whVuv19XSqv4jVisUUPfCMhVO01fYAXBxHjSuh/n/3CbdfMVhGi85O3zBd365/EnRjGXC
+	 WW4ogZf2V+UgmoXnTopWLHuxPcuOseCYCeOGCtqe688TY2arjf4ifyQGFAPXwNaTMVNy+
+	 K6RIb+7dTjbZrUoQbnWdhu3/U7YZDuw4o3GKNM/iPSKcNNXgyVQ5IqZGMBK7k0QWVh+nI
+	 AYhODi/ra8MXv2VuyUUSzdratBGiCACUm6LpSbNbbBNw3kBnI7lpIKzTpqSSBzgyg0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904193;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+tVDGcLiEEPE0njmLh/ANBr7gPoXOm4u82WMyWuOlw4=;
-	b=xatCrw+R6DXwv0866UqzEsq2Vrj6yj/GXhCFYXjzcuJteGRaxM4+eFgKX5xnNT+aF1le
-	 nPoYSogsKsEIagB+IRtxkdJ/JopBUeiFo0v8NIPj9u4VKgMTXLNO69dLbeidOpRsOCpUC
-	 3U4HTJibbvLsYi1uBm7VieIl6jXc+zX59xYWHT0ddMzPcCrdJy5InSMO41Vs0Ml1DKhnE
-	 ZIiAmPxW0CafA1oG+Euir/r4vW0OrTAEVGndhUyf0S7B6NNFGBPtpi10ej+9hCgQJ/VX2
-	 S4nnUfGVwnRrDMFuOkyv63Jt75tzh4OJcAhO70eJHhK48G1fB6zPezqjdNJE4GiOE1A==
+	bh=R0nygtMAm/LT5jrOJMuSjaKuLAfCWzxXABbbkfA/xu4=;
+	b=oN1tpIsAtT/96CEgqj+d0B/ttK/BsGyuCf9jeYuW75s9KrpNE6qDZ/PelVxZArSPK8+6
+	 1iKPzZAM8LS49m/q4fyqIuZYtSqZZu8MdOot41zm261uSA4eIENtMLVbHsAmAfCyYHmbg
+	 lTh38rZKufpXP6WpuEIuErzHMO4J5Kzy7ve/GlqG28YDiv5vjiBKAdJEgWUe+TZq6st4O
+	 nl81CsBr3qnoG9cKWZpQqHetmPGmYam7Qjis0C//IBe1RlahMzp+5+hS446Q7gXWzgBLJ
+	 8USdoFKxDV0XLZCWIDyundf7rAi0nva7BRIXehOB5sijR2LEYpBK1P0zaaBUkL04kNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGqwDDLp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FurP7Bwz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDEE606A68B;
-	Tue, 22 Dec 2026 01:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F1C606A681;
+	Tue, 22 Dec 2026 01:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGqwDDLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669101F000DA;
-	Tue, 22 Dec 2026 01:49:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FurP7Bwz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF71F1F000D9;
+	Tue, 22 Dec 2026 01:49:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904189;
-	bh=+tVDGcLiEEPE0njmLh/ANBr7gPoXOm4u82WMyWuOlw4=;
+	s=k20260515; t=1797904193;
+	bh=R0nygtMAm/LT5jrOJMuSjaKuLAfCWzxXABbbkfA/xu4=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=WGqwDDLp7wrANLH/LdWSb45MgNc+xR4XIDvoSK65SWjE4F5PW0Tpi2G11H4xfX8Do
-	 bjT9g3hjaXr1JP1fScPF5tXew3raA0/GiXyYgrK7BPBviQhT3Qi38QqLkZeOqUNsb9
-	 g3kDsmgyHkdtc8cnNGh3cXG6zzu8UC+dmTH83SMHyIj5FruKhTyiMgWNU/agR7F7Uj
-	 eBblOzN2FmyYAcK8TZXZq3mDS5yjcwDkHIfYF2weVRkvo46UpKwMqcXXVkHHD13sFc
-	 AUmtQJZDgnjid2zVStXWV+yLZqKovWBxgj2GGfUXr3jC59LohbEZrkNcScA0pAPqjX
-	 16+bS61bk+Z/w==
+	b=FurP7Bwz96bssb2Rk8kiXPxnrCgtjQ452qqM8gP6dRCMI4moVzDYZ2n6J9Tvdhgvm
+	 fU+DV4Pzv853HM11qcYMCCZNmkmCmPYpcYQnysI7whGg+92wFvkTLLh7/GuEofYQ1y
+	 cvK4wRRMkK0+e3en/wZcaCbk/73FbU7X+u7PeR/ANWOn0OlW1ty+Gji89U2hSRIsrM
+	 oXM+kB7XTE+N0K1v+lxma+MYQ8w+JfU6cW7yd7xnvUSKZViHmp2voIgtkFqjDTVJ1p
+	 cEu0ty387MNTqYpEZLCpQBQzXtJMQKmcRMNGsax65oyhAQ4eN+zBSqao8zIKPys2TR
+	 vpTR/7jJhWvUg==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -51,13 +51,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 15/18] iommufd: Implement ioctl to mark HWPT for
- preservation
+Subject: Re: [PATCH v9 17/18] iommufd: Add APIs to preserve/unpreserve a
+ vfio cdev
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Samiullah Khawaja <skhawaja@google.com>
 Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
  Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- David Woodhouse <dwmw2@infradead.org>, YiFei Zhu <zhuyifei@google.com>, 
+ David Woodhouse <dwmw2@infradead.org>, 
  Pranjal Shrivastava <praan@google.com>, Robin Murphy <robin.murphy@arm.com>, 
  Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
  Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
@@ -69,39 +69,36 @@ Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
  Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
  Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261214011648.1324877-16-skhawaja@google.com>
+In-Reply-To: <20261214011648.1324877-18-skhawaja@google.com>
 References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-16-skhawaja@google.com>
+ <20261214011648.1324877-18-skhawaja@google.com>
 Date: Mon, 21 Dec 2026 20:49:44 -0500
-Message-Id: <179790418427.2593083.17210689100992872994.b4-review@b4>
+Message-Id: <179790418428.2593083.1167255007949398970.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=706; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=6K3sxgs9c2WaaCjHLcivBL53FYwux0oibDHfPR5sV3k=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKdc6j7kVXoei4LxWGr9Q7IOMBj1CLlj7n+p+i
- JvevXX91QOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynXOgAKCRC7dyhM23N6
- 3vdpEACQaN0oVutNNk5JV5L1miBwLdtwu+1qFM89sgGMJ7wu+CG9GuHGtR5CIzrriUDgUjN/oZy
- Z/plx1p9gEen50NRyNs/izogsb1pUuKcfZykuudHRqmNAGUGO0P5MZ0ypEOCNSurTHZKYu1LF7E
- 10SRJ0Qma4C8tlbB/NKG2u+gNswkFmatiPWSj1I5uIagehZzNncWX8/4P9yK8T3ccM8sj58U131
- EJmwfK0MU+eP4cw/ZBOAUOqKkBs7Yl1iqGSsRgTxHTviqFH8SWevw2Ww0ioqANsMjyMf1cLjTiW
- 0XLXn+WICkYgE/ljUWK+KazyEo4rDRGdEs/Y9Lg85FZQjZpsXkpKpgf9cKecnaoQ5Me8we9E3nw
- 5c+Idp39UcJjNjwwsV+n7DS6JYX2wNJBIVqGC2NsVmiayb/bEf4cll/z9qzWkC1c7l1cm+QxuQ6
- s/0M79r85pDxVyKdLtfVxSkskWM3Osna8BjAoU9bQVFIRPaAidiEN/PLkEonSh1zXiTcThAaoJf
- SjEsKBpIT22lTCPz0AXen1j2BZc0cYhJ6fa6jxb1WDlF0pLE+J+kYBH+CmL4bIV7iT7xESvVlIJ
- 1QbqA1OLcBA0r0HHu67lMBzAAk0r6ATruNRg/qlbrwoJxOtrbV8jkbnATclya3w344tG86kAvMd
- CqlTP4wV5TZJS7g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=463; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=ViT0LkyFb6owdg++iHSwLfV2xT+NKK8Kje4n6zMF2tg=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKdc7JYf3TT449qDzQ0ueCQf7mBmLzLz46/cg1
+ /i07go2D46JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynXOwAKCRC7dyhM23N6
+ 3ulBEADD6i2olMJRX0zAhDmgJq1ZXeGxInnL86sXagyZHtZNIAL1jCm/UdpZs/8zr3gGU2kTHW8
+ 0eA6tpXeQI3ft+euOwoN2RgJ7YnrfqaPkG5xwwAqaD71UVcb4zjeDU5Nw4TMwc7RDObBmxZH81R
+ N9ivPzHJYvCfWeD3WGHSCBb++DOJaurWptuy6jJFyCnyFOQGPcfmUXmrkkvhKmEFs96g657r497
+ ATpvdNlq3MorSeL8Jg+EGCQ+FM1DcpEHQ0+E1+ZR6tRm6STrF5YU5S0DQv9dkUttJ+lppLhAA/3
+ D0jotePpE9r+x01a0OAQQHSVyl1e3C9KVuItWCqrbswMhSyslRF1CFbJHEEO3qxQf/xQ870yvYw
+ tLqG/Sxttrv4ob0HpYkF7W4UmQBRPq4ObqXPx4js4fwOh4ZD8S6k8B8AUo90dNrWZKbp6BTN7u8
+ AESORSb01HSMvD8Yjm9UelPKCVws59q27pCv4HeY1Pv35ZPorinPEJxkmtEeP9DZg2LnFpdPIuE
+ PTkdszo/3mvsYLl6i7mVS+sOfhoWYKtTJ+dOo35s/S5VP5vcQiKkpm5JCfw53JgeHQCVU1KBFmY
+ M3c9GJYWwqHNGeKmASPr2t+feiLapmCJAO+sVKV5fKawPZ6wtuw6tV6kFMAOYoEO+hFlR9+AJae
+ 2gCOuEoqADGHMhw==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 14 Dec 2026 01:16:45 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
-> Userspace provides a token to mark the HWPT for preservation. Note that
-> this token is not the LUO token that is used to preserve the iommufd.
-> Once all the required HWPT are marked for preservation, the user can
-> preserve the iommufd into LUO. The iommufd will preserve the HWPTs that
-> are marked for preservation.
+On Mon, 14 Dec 2026 01:16:47 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
+> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
+> the APIs exported by the IOMMU core to preserve/unpreserve device.
 > 
-> The marked HWPTs are tracked using a new XArray mark protected by a new
-> liveupdate mutex. This mutex will also be used during iommufd
-> preservation to protect against any race with the mark preserve ioctl.
+> The LUO token of the preserved iommufd is fetched and returned back to
+> the caller as that can be used during restore to get the restored
+> iommufd.
 > 
 > [...]
 
