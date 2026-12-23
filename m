@@ -1,108 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016592;
-	b=erzhggudCVJzD0zpS0sImpZA6GdrLJs/f20+V5n712QEUNGkK8Ns73nS1FQxfIOgg8oL
-	 cUW1Rd72nS8QX8805o/azy+nw+fMb2t7BV05HCzCX18TMvwPCQaFe3RGevIiAWE+MxfXY
-	 KpacjE5ibFOyt6sFxxJh2sCduS2RPzJidMPiY5ysjudul33JKXemw9OPDz/P6Ga7DYtGM
-	 N9tFpAMzEYZAf4XmF0TixMLf6EVICCr9uqUjJP912Wg7Vym+WZvhFcI97W8oGBmTS092+
-	 VNPAiqXYM52b65MfeAkzD7NtrOY1C61dCNKNvQLMO7FIw9nGGburlJfAdc0SPNVCdXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016592;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
-	b=PwTQWCD8cCcT6xdpf9iu076AiCC3zkMsQbKKrpi1oQneF0XbQKNmUlyzeisqbrDYmzBa
-	 ln2pvmMRDx5NuZK9SNiKxERY3SUuHqIvzZ0gxiMNck5VR61mV9FFl2LrIDqlohhnXKH1y
-	 2+DV8acn2j1V735zkN5bi+6KoBCWsdcph+oWPhV9fwT47y1z8n+dp7bjcnaDvMbBathZr
-	 +CS20UjWyhqSh2k/4VjZz9aob5dIHRBI89qUdIUaCpLVa3rhoZCqVa7Pd8CESknYxLyxb
-	 aOR0AIqjM9FgMAPLm02HdzCqjtLkG9fYKOLh2rzaZ+YspmPKkhMUgZO9MvSlHRBIECQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iTl+tCZm;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kb0Wx428;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798016728;
+	b=FPKO706THZGJsXhZ39qYprzMnjmBXkgifJGZAaSgcNu0zB/Qx40UDwVAvyebHrwqWsbG
+	 kAYnmqBojaCfAq73sCcEBxkJoAXfbKGm+CTcbTDHLGB1MU9at8eQ1km9lTaozW3Ndeo+F
+	 9Csy7EUeHqfTiyB3l/xdGmkyAdaGOUPRGgbht+N0lvasFh0nNfpsy4q4j+I/8gLsTc5Hw
+	 GitJ4oncuWR7p8fS6HOqNIu5oIWd3sO2D8p83QVhGYZ26E3lnhG2zGEl9UVruNOjmsMOI
+	 ukBzkE1b+2G4ueLinCbt4awHevVnmi1XQTiY0YAOV1LcThIwih6Z9po5Tjt6ArAd6mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016728;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=mN/VKk9gHqh7/HbUENTGOTsfP5m1DLFx274znVVZ5Ew=;
+	b=Ko4kYhnLhLL/yBT5kqNTLj//c9hTNulz271R8lkq2TejGIpnpfpMOfPY2YWYrtJr2wEq
+	 kdTXqFf0mYD/crO+jNv7QTI3Qm3IW33OcetYmgI4W8HRjP9eizIlb99mpmw6H/r+XmTqM
+	 XsBo9gEZycTqSOizHxy73UFItYhixCwjYQRJ4haWwWbxxBXi6l8xFQox/NZrXj9U5eXDo
+	 kaV+LgMFl2CioGuZjZ+QWzrttU/Lv/rSavzBMObqegZ0Aaco91QaHxznihtnJfHc/iNms
+	 7Ae7VydME+N3OUBFiDXs+DdtVBmoS2Cqp2mGbd6guh4OSsmC5w3Qv6ua97Z4cVR6rYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j4jv1ZIM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04BE606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 09:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7993C606A31A;
+	Wed, 23 Dec 2026 09:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7993C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iTl+tCZm;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kb0Wx428
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798016590;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
-	b=iTl+tCZmp/7qeuG7q/f7ZQcy5ncCZJ/Fda2q15H7lWwhZc789OTeMroeYpVR9d7tVrl9JZ
-	uplj568TBuSn1JudGGNRZEpjVan9FGaPEreB4H7HxO2Qy03iEoQVMuklNfN2GebrAI3pcq
-	W0ywpXE4fzYF6DP0BFm8MH+3MWo3BMc=
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
- [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-393-R8ESvGgnNSeKxF3HxP_oHQ-1; Wed, 23 Dec 2026 09:03:09 +0000
-X-MC-Unique: R8ESvGgnNSeKxF3HxP_oHQ-1
-X-Mimecast-MFC-AGG-ID: R8ESvGgnNSeKxF3HxP_oHQ_1798016588
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c56131d881eso151618766b.0
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 01:03:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j4jv1ZIM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798016588; x=1798621388; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
-        b=kb0Wx428pHEa8F+ogRPGZ7ey3nosyi5WfJXRUQnY2wF3ucSVrALlwx2fmDUAz8hj2h
-         bfrvKY385UV9KVnd+GG6J6TwYYBdN5rrIiVvqcE1tvn6TG8BHjCCXl31lK6pMG5Nlvwp
-         kofCeDR0ecbIClVYraPPhZrv6NeHKaKmfxAdnMfepOSO2S58MNFl04BgT4PqDW5jn9ss
-         Eb7Y4nX6ZhHIPUk6dDc4a8Oz/InHzu5jmiQauJTYyTAS71UJyLaDceohGdTyRUayfDdd
-         J9JluoVq8BYy968obWFXUy/jx3gHPExIvfFHLn5R3tDyb5CxUbLl18gCwYWLrfrdhnWq
-         eDXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798016588; x=1798621388;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hlaFCJWZx+sde1g5e/MwdM0oU31Mh1BdrG0W0DDBwY0=;
-        b=g9HfOAdyb/f7IJW2W0sxNckNLdj79MnC/ap9Q1tNSz7z+8Gc7g3jBHMciKkUPmZlLW
-         kuNEcCb98C2ngsEpX+vNOXNNpzWg2he3z7IxqYKh8X0ozqMP384hmi23366p28PMN9G8
-         ZitH7wk75rNfZd+RSfmGGUy3VbkyxOVYV2G7EzqtJBbldd+2kGSBgg3W/2cnEJLsnhJp
-         P9J8pZ56u2PoIVeFPIFV/BMNk0gEnXiyDvahZTMTgBqZUw49EeIlb7raYZ3Tsze+AU/o
-         bYLCdiBdoBqeN/33ztlVGeuMiVCl7rzIRgm/29/n2xbsWsmM3baGjU/k2NxI4MJSn+rr
-         BiNA==
-X-Forwarded-Encrypted: i=1; AL+hErHWxbOPnNKb5xkdif2+QCRoxhAiASeLvb2KDcmnX7WeqJUzfmq15SbfrjZpnt7+e3CkOgU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGz51iR/OtjQOnvtg1v4utHYU0qHWPtmAJS8RQXjXtGb5Wpq2C/
-	mILeRa9atmoE2k1CBopoMJTg87x+LJ3CdVAf173RrZ2wLMqR4en6pvXz4T6LrwDJPBhx/ozXVFy
-	+5JQOxJhEjAidaSgwfDJKmKYBLXdaVgfp3YSLsfUDaoS9KbjgnPy7FQ==
-X-Gm-Gg: AZFdTZdfH2FMupTfpjMgdr95WPMU4av0BhF5KmgwCsV5q4oBereYKTtJgCxm6bN58a2
-	Z1DSXTV+vkURcjEEAueLRVPCeS9BSIZ/us+fr4rFUaI/vTm1rnfXLL3r+NoacEYeDuuYJyxqMzU
-	sP165H6AsljsklQIDaoHp5dC5qMf7I5RsxUiMrGYvdPj6BqzeZEF28j2yCheA3KflMQgKIPD8je
-	WME8wr0q6lsPcaLd3Tco6tIa891hvbctaTZFuRU9jZQFkfbgOHWUo8cXQ2RRFYypP2ZtMOGGyiF
-	I1TPGyjpJK4GJ0k8PamWYZqV+ipDsEnTsUsY8dEJul8ttPLTzpmCbRZ+H8Qg5q9F8tC8WO5A9hE
-	sUMIQ5hZZz1cWW+Cagzb0h2RlFHIbjsKpQB6dC/RywqO52BDi6CLE3wfDuTDCMu32Yd3nFFA6Ra
-	5I86OO4RjBPnitD3OT2kKs2nkR+g==
-X-Received: by 2002:a17:907:86a5:b0:c59:a211:73 with SMTP id a640c23a62f3a-c59ea811aa7mr304961666b.20.1798016587722;
-        Wed, 23 Dec 2026 01:03:07 -0800 (PST)
-X-Received: by 2002:a17:907:86a5:b0:c59:a211:73 with SMTP id a640c23a62f3a-c59ea811aa7mr304943066b.20.1798016585832;
-        Wed, 23 Dec 2026 01:03:05 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm8007776f8f.55.2026.12.23.01.03.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 01:03:05 -0800 (PST)
-Message-ID: <2c350043-7418-480b-9efc-81ee1fecb3fd@redhat.com>
-Date: Wed, 23 Dec 2026 10:03:03 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798016727; x=1829552727;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=mN/VKk9gHqh7/HbUENTGOTsfP5m1DLFx274znVVZ5Ew=;
+  b=j4jv1ZIMWpY8atsrDnRqObQkaH8gO4EBADNwDgb0x1gidxNXtEDv1pd4
+   uRaWWHgronV79FM/hTUjzISKCWeSEe2BIScioFb882uzRWY55D+rJzUeh
+   JLrVhulv6Wye/TlWcyKaN/JFXz3Nv0BqEwkcRmJEI7uxHDoORpBzmNfZI
+   aJU93e+LpXdim1rSFJ2RHt65g6oQzi1hMoDSOxHtHeKv0MphfyFMCL3+m
+   ESU730pSVNtrCtlivTusseOLDCuqdRDabU3kj+P9nXcI/zHqM493Q/BVI
+   49JnCi80U8G9FHIJ2d5j38DUh5SFS5k0HzINQey68z3EPYm5pPEk9fgQx
+   Q==;
+X-CSE-ConnectionGUID: wTby5Zp4QRO5DjYcboeefA==
+X-CSE-MsgGUID: hm9TQ2b/SIelF93lGr9ctw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7059070"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7059070"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 01:05:27 -0800
+X-CSE-ConnectionGUID: DKBjuKj6QNiymtecYv00UQ==
+X-CSE-MsgGUID: bf8UC0yQSX+duxqAJCOS1g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19798731"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 01:05:27 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 01:05:26 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 01:05:26 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.23) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 01:05:25 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jM/QljIfUY/Stn+7N1EH/FeEuKjKJ4ZtugRcG+OcsGjJwX4ChRag79egE6Ol4ihT6foayjU7xb7qNAMc9e14OY2VhgckI1HQl2sQYrpoSfhP6759CJ7MGHBY+9k6l0rCfkcCd+2AeEs1SWhNoQ7lZoQOW5194fcr+ya8Tr5vlDzmsSQzIDomsO3MXwmvoQpoAT+2yFADt5O78Do7HKZ9uhRJmHfeC6RHTSDCofzpfm/FfTnTwUYDfQBdeo0tEIercdaKuS5wCaRXKsq40vzrfDWdRdHbPRFpTd0ioyshwONVKcYUyzrQ+lye5z3XKRBDWqCbL6FAWaJH4gAW2jeK6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mN/VKk9gHqh7/HbUENTGOTsfP5m1DLFx274znVVZ5Ew=;
+ b=QsCcQk4Um2et2pcRPyoLyFgp5aaq0937Ka322IhZruozYUjPcMFv5O24r37M+mXdRH3vfcvOdqQ8SDP2WKdjtUGavH5DYchza6dUlOC+09GFCWy5qVfTREMZQGDdDK99RJy7WKuHXtvLUjRmzxaxKcetTmbBli3r+3foodDj4vlhTnAszW3TnZyRf24FB6WmvMbEilklQbgfwLoljLdPI2hfJBNg2tlhH3VWG3x7imP4H3jWmEtqE8zsx0UT3GlFcK13t3Hzzo2glm8pOEpu855c+kDg1Ohnyg9O3KpiXXLJb2/qvKLQYC02MKmLj+ftFUMVygFnPZFqBeWkhljqOg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
+ by SJ2PR11MB7646.namprd11.prod.outlook.com (2603:10b6:a03:4c3::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 09:05:21 +0000
+Received: from IA0PR11MB8380.namprd11.prod.outlook.com
+ ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
+ ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 09:05:21 +0000
+Date: Wed, 23 Dec 2026 17:05:10 +0800
+From: Chao Gao <chao.gao@intel.com>
+To: Zihui Guo <youzih27@gmail.com>
+CC: Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+	<pbonzini@redhat.com>, Binbin Wu <binbin.wu@linux.intel.com>,
+	<kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 1/3] KVM: nVMX: Check that the guest's IA32_S_CET is
+ canonical on VM-Enter
+Message-ID: <ayuOxqqzcCo-7vtH@intel.com>
+References: <axlKAkcgzn_DZ7El@intel.com>
+ <20261209172647.2449922-1-youzih27@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209172647.2449922-1-youzih27@gmail.com>
+X-ClientProxiedBy: SG2PR06CA0239.apcprd06.prod.outlook.com
+ (2603:1096:4:c8::22) To IA0PR11MB8380.namprd11.prod.outlook.com
+ (2603:10b6:208:485::21)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,157 +134,150 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 14/21] target/arm: add grace-v1 named CPU model
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-15-khushit.shah@nutanix.com>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-15-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|SJ2PR11MB7646:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2d5875b3-0991-4322-410c-08df60d3df3a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|261026121527099003|261026140227099003|261021135927099003|261021121427099003|261028144727099003|261022105027099003|261102123227099003|261009223027099003|6133799003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: q2gEz0meb2BTK3iYOxiENsH18fuqH0EIAUq9F0HGMIF4lwjw/EeylC2kPYe3IapOjSITu12lcSCzkjbHy3yPecJosq9vlyx3IGeVDw47YRt40OfDmC+z8BbZKS0VuvIvdCqhl1fP+RyTOA/OiqEO3NGSSYuEIFe70O0mncQTDpkresymGODbeew0ET/BsODPdfaZsyz98f/6mxQEQnzILzVyBDRdoV2Jj7Dz1v4cM9MLyrTefngx2UMmU3QokRiMkNTGaW0i0hK9a0hNN3qrRfWiLcb27AjxcpRVYkpeNiIpkkwggws+kyE57Dsqxie+Vke63iv7I0nl85FoIeTJ9xLYnK2Et/B/7GeG0sW/BVg3aWV4RlVIfVjG34d+UprYonB6QsKCdgsOgMtmo5pkt15oa5WDORcXzjcSFNwE5eqTPHjze+uHHJnuPoe7ck6ab/lNqjlSqfxJHElrEtJ+nrVj9iL1NloV+56P7dtaCLktgPMO/VS7MTninmPEnod6KpMXwK8V9EjxPgOuNa+rAHkqK0SeHjxX19mmoWvoEHOR6te87VnrEN8aBSIRFoHlHZU1ML7y4Cd8WsttzUzPxku+37zKfFuTlk4+qiABAW6aTwfvwgwvPiAdPcQTrUE0PcMsBhtMGRxnOYBjyy0U4yaYp5+Tm0QcRDHxgWaHUK8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021121427099003)(261028144727099003)(261022105027099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LCzdwzSfpB+CI2rwEkmE5DZDS586q3hBogj+Cpbeq/XHobATyOsbx2gKCXCf?=
+ =?us-ascii?Q?aXEJMv2QQkWh34lKRKscZ2lbpsg9otxEAbOLMfvV9aCI85Uo6fosjXNspqFf?=
+ =?us-ascii?Q?I65qrtL7YdQsfNmgf63WmXmh++oe9GpOL+i+ooLD2u7pM8fR5Z7wAMUGSUH2?=
+ =?us-ascii?Q?UiHjb4iu5R/G01g7IRMGM3dwIca0QU6kH38ggJJgGA8GqkyF1lHmfClZ39dm?=
+ =?us-ascii?Q?WVz2csDc16DTEYt1BIPCHFlbKZDQILjJba1UU5ajxnFFDGSBMWIfp+KOu5jF?=
+ =?us-ascii?Q?6gmKKuajnK/rTsNfk4tKM17zxu5aXdWkYK84jlw6q2ZedOcBpO0iC195986v?=
+ =?us-ascii?Q?2VNjS3TxvvBIOpnic1e/5vmfehHdaJSSPlPFcdlj/2zqdzfpUkdx+TRzJx8R?=
+ =?us-ascii?Q?p4Tn4V5jlvWp8AisASh1sJh5PS5tWdRSaPLqaSAdb30VD0J/TB3DblNKpRPk?=
+ =?us-ascii?Q?q/GZwApW/XdGeTXm2Qom/MmGRe9288kKCAMRcwpB0lPOa9bwAEJxvJVTUqUv?=
+ =?us-ascii?Q?lXxQyhJ89091L0hLkDnUbm6UU/+7RR6NpdwjBdNBb7/iniFyRA6KUHoNM32C?=
+ =?us-ascii?Q?uwuzW0aXKzo/B4Qh6hDwnXoEZgxcDJT6q1TONwCFl/kviPKMoc7fmD163Lvr?=
+ =?us-ascii?Q?NsBlr/sJL0B4hJYyO4ci5wPj/y8lDWgulBhQ3BjKBmAEJhurHH9IQ0UL2it7?=
+ =?us-ascii?Q?vkpaRMuvHim3rJLAODJ0r5maH9gT5+hMQqAGC8VDaReInti1Za3ER3QqCvR5?=
+ =?us-ascii?Q?2rh7zz3YQ1x4JpSRbMbUQ5Mk/ZmrFngaUE1tnfeWaqFTZfgoFhVxNj3wYMmC?=
+ =?us-ascii?Q?wsFKoKlMuSrfqerbFXhNPNt9ojWbJXUuBiYPFc9BfBREV7xyspSqLuvYZYdo?=
+ =?us-ascii?Q?YZX62LAuUfqOBU3c+93C6tUpY3ksEPoULkXSnR27cYpck8Fd/hmAMPIPcHYS?=
+ =?us-ascii?Q?ngNLoc/lGnpNU6nb/neSCCPO+jSvA2/ZFciifuyV2qGfXKJJlEc/XPF3szN5?=
+ =?us-ascii?Q?eOUUCNQgRGJhHHzUtWiDWA9NebflsypzGth8ABWmeF2pd3gJefeYw5DQfL6A?=
+ =?us-ascii?Q?REnBze5Fi5dsyZmglzPdcfzBWx9P+8DPt5Gnlm/PkpKKKvrbPSzdeaTj3qHS?=
+ =?us-ascii?Q?xdHS+RQcYYI03UL1gHmbbWmHPGycMGMB1rYyAou/3OhBYCysh0nFXhdHVP1w?=
+ =?us-ascii?Q?9kl270EdN2Vdo2sinihUKvtz0XI6/WdfQG4qiKJr8B3xnJPnPLgVydIQFJBx?=
+ =?us-ascii?Q?ASwjV2woc24c03g56Ia4R6GWvvbBzVKDyed29gRgcHHF19UOC2id0ScZIzXI?=
+ =?us-ascii?Q?qBjq2w1jlLSKV/kXgasrPfvZsZRZ5clYHswmsbteKvFNbU2WwS33yOmb8vPa?=
+ =?us-ascii?Q?nKHpJt1is+g5W7TrEBVHbzH1JGpeNgi3hlOciepzP6bZBcqmbxgahIv9nitt?=
+ =?us-ascii?Q?71YmKxqsMF95XClgl4EnKL5Rzdcqj/L/V2eFBx1WU7t4ZxKoS0rY/tWDUfjv?=
+ =?us-ascii?Q?2r9lIpE2oZDA36fKU83WOpcjxjRJ5sa72XCyEVfHp80N2YxQAHK5TEzAcBy8?=
+ =?us-ascii?Q?MHPew7z6oAN7RL/PqvXgc2bIXxKeSxXqI1KY0zqbQXJiHn5c+2gL1zxGLPkK?=
+ =?us-ascii?Q?yJTxol1i0NJu4EZC+g8d2k1TxSofGvzdDcAEkJ9kj4DEYxWzpxRwsSFo9+Vg?=
+ =?us-ascii?Q?b2g9lPlStxWPXI+n5+iErEXtXhJK5JHwphjgjkqBEfCscaziL466lco/+dW2?=
+ =?us-ascii?Q?l2qzsslFIw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: ghx8N6unHyyCWq4BKro32HvrajvnVnYzTX76CtAMTyr3eH2OkT+ztXVWYimvqVpDoYNdyjwJeHSwcMVRfsLw1assBnCjAFshd1jY0tBlFGfzhM1yM2D3Xc6uzJAlWXmxMX8EQhRMt44TQxi8ZAU2w1y4UBtYktHPeL6sZIX6g1o9KBrO4qD9Jxu4B43bG/ZCRxcTk1sVV7aBxxkGZ9LNTYeeSQWVI7n8Gv6nitGKVz1xcOrOQKOe6R1i1t1nFlisFWxGXXJBQtjX1c7lJDX71yR6iNvSbzMrirhCn+Ke02cwFuwGQBpt1mXBoQOFRVMuwYJsU0sn63yAhuosaK4ksw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2d5875b3-0991-4322-410c-08df60d3df3a
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 09:05:21.2513
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EpoIGwHWlwUW/ADw7klQ6aowNLzF2ARhFVh/8CoM3PXXxeeoCCV6iohHiPfBFOrykamGxat6MC9VHs8VXk39zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB7646
+X-OriginatorOrg: intel.com
 
+On Wed, Dec 09, 2026 at 05:26:47PM +0000, Zihui Guo wrote:
+>On Wed, Dec 09, 2026 at 08:30:58PM +0800, Chao Gao wrote:
+>> Thanks for the patch. While looking at it, I noticed that
+>> kvm_is_valid_u_s_cet() does not check that the value is canonical.
+>> Maybe we should add the check there, which would fix this nested
+>> consistency check as well. It would be good to add some test cases to
+>> msrs_test.c too.
+>
+>Agreed. The SDM (Vol. 4, Table 2-2, IA32_U_CET) says the value cannot
+>represent a non-canonical address on processors that support Intel 64,
+>the same wording as for the SSP MSRs, which KVM already checks on
+>WRMSR. In v3 I will move the check into kvm_is_valid_u_s_cet() and add
+>non-canonical U_CET and S_CET cases to msrs_test.c. The host-state
+>change stays, since the common check then covers the host's IA32_S_CET
+>as well.
+>
+>> Also, I am not sure why kvm_is_valid_u_s_cet() has this check:
+>>
+>> 	if (!IS_ALIGNED(CET_US_LEGACY_BITMAP_BASE(data), 4))
+>>
+>> I do not see such a requirement in the SDM. I guess I need to run some
+>> tests to confirm.
+>
+>I could not find one either. The same table describes bits 63:12 only
+>as bits 63:12 of the bitmap's linear address. I have no CET hardware to
+>test it on, so I will leave that check as it is.
 
+I tested this on an Emerald Rapids machine with below kvm-unit-tests
+changes. The CPU does not require the legacy bitmap base to be
+16KB-aligned, so we can drop the alignment check from KVM.
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Add a KVM-only named CPU model for NVIDIA Grace, inheriting from
-> neoverse-v2-v1. Because there is no public Grace TRM, this model is
-> based on ID register dumps from actual Grace systems, which appear to
-> implement Neoverse V2 r0p0 with the SoC crypto opt-ins enabled.
-> 
-> The extra properties are SM3/SM4, SHA1/SHA2/SHA3/PMULL, the matching
-> SVE AES/SHA3/SM4 bits, and CTR_EL0.DIC.
-> 
-> Final ID register state requested from KVM for "grace-v1":
-> [  0] AIDR_EL1                 = 0x0000000000000000
-> [  1] CLIDR_EL1                = 0x0000000000000000
-> [  2] CTR_EL0                  = 0x00000000b444c004
-> [  3] DCZID_EL0                = 0x0000000000000004
-> [  4] GMID_EL1                 = 0x0000000000000000
-> [  5] ID_AA64AFR0_EL1          = 0x0000000000000000
-> [  6] ID_AA64AFR1_EL1          = 0x0000000000000000
-> [  7] ID_AA64DFR0_EL1          = 0x000000f010305009
-> [  8] ID_AA64DFR1_EL1          = 0x0000000000000000
-> [  9] ID_AA64DFR2_EL1          = 0x0000000000000000
-> [ 10] ID_AA64FPFR0_EL1         = 0x0000000000000000
-> [ 11] ID_AA64ISAR0_EL1         = 0x0221111110212120
-> [ 12] ID_AA64ISAR1_EL1         = 0x0011111101211052
-> [ 13] ID_AA64ISAR2_EL1         = 0x0000000000000000
-> [ 14] ID_AA64ISAR3_EL1         = 0x0000000000000000
-> [ 15] ID_AA64MMFR0_EL1         = 0x0000011100101125
-> [ 16] ID_AA64MMFR1_EL1         = 0x0000000010312122
-> [ 17] ID_AA64MMFR2_EL1         = 0x1221011110001011
-> [ 18] ID_AA64MMFR3_EL1         = 0x0000000000000000
-> [ 19] ID_AA64MMFR4_EL1         = 0x0000000000000000
-> [ 20] ID_AA64PFR0_EL1          = 0x1101000120110011
-> [ 21] ID_AA64PFR1_EL1          = 0x0000000000000021
-> [ 22] ID_AA64PFR2_EL1          = 0x0000000000000000
-> [ 23] ID_AA64SMFR0_EL1         = 0x0000000000000000
-> [ 24] ID_AA64ZFR0_EL1          = 0x0000110100110021
-> [ 25] ID_AFR0_EL1              = 0x0000000000000000
-> [ 26] ID_DFR0_EL1              = 0x0000000000000000
-> [ 27] ID_DFR1_EL1              = 0x0000000000000000
-> [ 28] ID_ISAR0_EL1             = 0x0000000000000000
-> [ 29] ID_ISAR1_EL1             = 0x0000000000000000
-> [ 30] ID_ISAR2_EL1             = 0x0000000000000000
-> [ 31] ID_ISAR3_EL1             = 0x0000000000000000
-> [ 32] ID_ISAR4_EL1             = 0x0000000000000000
-> [ 33] ID_ISAR5_EL1             = 0x0000000000000000
-> [ 34] ID_ISAR6_EL1             = 0x0000000000000000
-> [ 35] ID_MMFR0_EL1             = 0x0000000000000000
-> [ 36] ID_MMFR1_EL1             = 0x0000000000000000
-> [ 37] ID_MMFR2_EL1             = 0x0000000000000000
-> [ 38] ID_MMFR3_EL1             = 0x0000000000000000
-> [ 39] ID_MMFR4_EL1             = 0x0000000000000000
-> [ 40] ID_MMFR5_EL1             = 0x0000000000000000
-> [ 41] ID_PFR0_EL1              = 0x0000000000000000
-> [ 42] ID_PFR1_EL1              = 0x0000000000000000
-> [ 43] ID_PFR2_EL1              = 0x0000000000000000
-> [ 44] MIDR_EL1                 = 0x00000000410fd4f0
-> [ 45] MPIDR_EL1                = 0x0000000080000000
-> [ 46] MVFR0_EL1                = 0x0000000000000000
-> [ 47] MVFR1_EL1                = 0x0000000000000000
-> [ 48] MVFR2_EL1                = 0x0000000000000000
-> [ 49] REVIDR_EL1               = 0x0000000000000000
-> [ 50] SMIDR_EL1                = 0x0000000000000000
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-
-Both Graviton and Grace overrides look good to me. Just had this comment related to the usage of r0p0 as a parent.
-
-Maybe if some crypto features are usually grouped together, you may add an helper to factorize the code.
-
-Thanks
-
-Eric
-
-> ---
->  hw/arm/virt.c           |  1 +
->  target/arm/cpu-models.c | 23 +++++++++++++++++++++++
->  2 files changed, 24 insertions(+)
-> 
-> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-> index 426c9c1514..0fa58ac8d3 100644
-> --- a/hw/arm/virt.c
-> +++ b/hw/arm/virt.c
-> @@ -4157,6 +4157,7 @@ static GPtrArray *virt_get_valid_cpu_types(const MachineState *ms)
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("arm-v9.0-a-v1")));
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("neoverse-v2-v1")));
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("graviton4-v1")));
-> +        g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("grace-v1")));
->      }
->      if (target_aarch64()) {
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("cortex-a53")));
-> diff --git a/target/arm/cpu-models.c b/target/arm/cpu-models.c
-> index 6fb3fc63a6..7657d3b2c6 100644
-> --- a/target/arm/cpu-models.c
-> +++ b/target/arm/cpu-models.c
-> @@ -17,6 +17,7 @@
->   * arm-v9.0-a-v1
->   *   neoverse-v2-v1 (r0p0)
->   *     graviton4-v1
-> + *     grace-v1
->   * SPDX-License-Identifier: GPL-2.0-or-later
->   */
->  
-> @@ -252,10 +253,32 @@ static const ArmModelPropValue graviton4_v1_props[] = {
->      MODEL_PROP_END,
->  };
->  
-> +/* Based on neoverse-v2-v1, with opt-in cryptographic features. */
-> +static const ArmModelPropValue grace_v1_props[] = {
-> +    /* ID_AA64ISAR0_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SM4", NUM, 1), /* FEAT_SM4 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SM3", NUM, 1), /* FEAT_SM3 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SHA3", NUM, 1), /* FEAT_SHA3 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SHA2", NUM, 2), /* FEAT_SHA256 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_SHA1", NUM, 1), /* FEAT_SHA1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR0_EL1_AES", NUM, 2), /* FEAT_PMULL */
-> +
-> +    /* ID_AA64ZFR0_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_AES", NUM, 2), /* FEAT_SVE_PMULL128 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_SHA3", NUM, 1), /* FEAT_SVE_SHA3 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_SM4", NUM, 1), /* FEAT_SVE_SM4 */
-> +
-> +    /* CTR_EL0 */
-> +    MODEL_PROP("SYSREG_CTR_EL0_DIC", NUM, 1),
-> +
-> +    MODEL_PROP_END,
-> +};
-> +
->  static const ArmNamedCpuModel arm_cpu_models[] = {
->      {"arm-v9.0-a-v1", NULL, arm_v9_0_a_v1_props},
->      {"neoverse-v2-v1", "arm-v9.0-a-v1", neoverse_v2_v1_props},
->      {"graviton4-v1", "neoverse-v2-v1", graviton4_v1_props},
-> +    {"grace-v1", "neoverse-v2-v1", grace_v1_props},
->      {NULL, NULL, NULL}
->  };
->  
-
+diff --git a/x86/cet.c b/x86/cet.c
+index bb031b80..5326c1b1 100644
+--- a/x86/cet.c
++++ b/x86/cet.c
+@@ -289,6 +289,51 @@ static void test_ibt(void)
+ 			    exception_error_code());
+ }
+ 
++static void __test_cet_legacy_bitmap_base(u32 msr, const char *name, bool fep)
++{
++	static const u64 bases[] = {
++		0x1000, 0x2000, 0x3000, 0x4000, 0xffffffffffffd000ull,
++	};
++	u64 old = rdmsr(msr);
++	u64 val;
++	int vector;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(bases); i++) {
++		if (fep)
++			vector = wrmsr_fep_safe(msr, bases[i]);
++		else
++			vector = wrmsr_safe(msr, bases[i]);
++		val = rdmsr(msr);
++
++		report(!vector && val == bases[i],
++		       "%s: %sWRMSR legacy bitmap base 0x%lx, got %s, read back 0x%lx",
++		       name, fep ? "emulated " : "", bases[i],
++		       vector ? exception_mnemonic(vector) : "no fault", val);
++	}
++
++	wrmsr(msr, old);
++}
++
++static void test_cet_legacy_bitmap_base(void)
++{
++	if (!this_cpu_has(X86_FEATURE_IBT)) {
++		report_skip("IBT not supported, skipping legacy bitmap base tests");
++		return;
++	}
++
++	__test_cet_legacy_bitmap_base(MSR_IA32_U_CET, "U_CET", false);
++	__test_cet_legacy_bitmap_base(MSR_IA32_S_CET, "S_CET", false);
++
++	if (!is_fep_available) {
++		report_skip("FEP not available, skipping emulated legacy bitmap base tests");
++		return;
++	}
++
++	__test_cet_legacy_bitmap_base(MSR_IA32_U_CET, "U_CET", true);
++	__test_cet_legacy_bitmap_base(MSR_IA32_S_CET, "S_CET", true);
++}
++
+ int main(int ac, char **av)
+ {
+ 	if (!this_cpu_has(X86_FEATURE_SHSTK) && !this_cpu_has(X86_FEATURE_IBT)) {
+@@ -303,6 +348,7 @@ int main(int ac, char **av)
+ 
+ 	test_shstk();
+ 	test_ibt();
++	test_cet_legacy_bitmap_base();
+ 
+ 	write_cr4(read_cr4() & ~X86_CR4_CET);
+ 	wrmsr(MSR_IA32_U_CET, 0);
