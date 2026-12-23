@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000728;
-	b=R1a0Wa3iovOtL4AxKhPlYPdQnn7On/QpBAZVQxp054IS+P3lqfNitzFzuWrHjnixdx6d
-	 TgG84XC8jiv7rSdZruKHAaKBUadKVQk4Lq5e62LfdWwXmpfIr4MEJcjott8/EI8lmFa3z
-	 ylLy4OUNyjzAeEcpRdZNM1VxncGsvSihpYfWCJ9sZK/k4QJVEUd2H6/6LUVqPA6dprIks
-	 y1bZLLLlVbF4TTcDMBj9K+mzkP7Y+Q9/YgkDKeNLHZgSPihCT6KncHd3eFb9ljq7xICuO
-	 7y1TYQ+t/UtDSIhOf/EocntolJyImhA4iJeu9E2jJONEkf+8vC2CWk/gaw4+J2y/hYw==
+	t=1798000821;
+	b=UaqfgS4TruuJREgrHB/gilkQ70yr2lwYyWW0HKOZDPysiq19zpkyWQCcw+HnrOVt9e2S
+	 oYSH73kRCrhd563aBMIUZrOFdBoY+iYwCVliwkQPbw8yTo3dgXHpgtdGuBU07weQxy3sJ
+	 NTiSRghZVjv1P/Fl5gedYj7F8if08COz1GlUnr5rH/WxRAI+73fUV8hjdbqbzaefJDEaN
+	 MMxviIZUXP+g4PcCHNE4i8NchEFg46QUTgWvHK/Q8KNwE6m1un5wQHjJyoq4eDvVGIdX6
+	 YVxJH5+qGE2rexlrye9fXINWPGXtmycMQUpOL96Vb1dDiMSBQ0x8YGxJ1Yg4I6GTKVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=YzgMuDCSNMmmi2s5TC7Q0x/iFMj2dvEWPTLOP1pFnq4=;
-	b=ZZOtG7e0XUrGe+TeyQfp6ZI6MsfgZOLrmyLCGoEpvcTOHNkqfHPTEaV7zamiy+Q2gO5K
-	 rkQJplgmAijoQsM0sHBmcpcRX0Eb676NAdLWyfAuFsKdhCoe3qI7FtYne6SLAY4lP5Dr6
-	 BHN2rzXZtA53Qex6gkqUUVdpp9p6dee8HHlrR04r+iq+Lk4xxiPGHXff1M3uIHN+Z4Jdu
-	 9fxoOgoMWywEUsFiWbetxKwq/N9MfKVKbzKbh5cR944fQCHLFAINMt+cfUbJ4zeurP+oL
-	 7LfjqC5TuZmsl/zFgmygBxuY+1B9JNHqiiJElFq0P9ljvnVNp75oEhwmtQRubappGEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000821;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Pl0Xd/3mMYYMVrXVEE8ILLQd7FNLZ8Mgtb2Mmh7itWM=;
+	b=EsHXh7i1Ai09037B4PiA3Iagw8zeWFpINSfJ3X5vxNM23xW6Rl4PxCI21z2EJL0HxbtM
+	 yYNpQGqvR7zJk+VF/exoFZSKUbXtvfhwtDfWp7iW2LLoPqYLeli+iAq8ZCo1CnNCkVvcM
+	 yVyz/8ytWvrbfpS3YLZegqutXJXDWsvyEX7sax9X70tq3/2ET9CUoRFeJL1q5FnSoPSw4
+	 y1oLDLc1dzfzoR75Calr5Jtz+jlondcmOR+pxEw3KgcIUPs0l25nM1FmJ1IJXVmOKrCrN
+	 BIvmfHBUYu6JyLAJrz1Lt0wP0s3Uk7gcUaVLIB0jACZLEM3oe9UWB1QOgZmIIWCVPLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dingelish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YQAdqbE0;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glXMeIzY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FC5606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 04:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dingelish.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A05606A31A;
+	Wed, 23 Dec 2026 04:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YQAdqbE0
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso2043119c88.0
-        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 20:38:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798000726; x=1798605526; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YzgMuDCSNMmmi2s5TC7Q0x/iFMj2dvEWPTLOP1pFnq4=;
-        b=YQAdqbE0sQ0ofeddJtGN+P8eu1PL35VoYRlQDluRj/x4dPSbXW2rp8DMSueJgpOFnM
-         nZD+f0qi7ABm44boCmQVfEZu8Y5KgQW1q9+l93Nyhnubb0TBoIwY7iHD4JVUAtBUl6JO
-         ML8ojRVV0LIhNzAhwHz8oJuIzfjVO9m7gcsjt2POT9LvB+4RwidJWfl6J15SnQwhmv30
-         +drVQgOPb1Bfo4XCBafc3PVJLRfbEplBzTaUtlCwHx7AZquCp43Gy06jCL110jlYQaMg
-         79upnyXvCCMSRepGBJE5IRzP8prQtVjYM2Je679W3/0a4tXXMVoIUsP0xLxF3xoRWxJe
-         VtvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798000726; x=1798605526;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YzgMuDCSNMmmi2s5TC7Q0x/iFMj2dvEWPTLOP1pFnq4=;
-        b=b/Q2R1EgK//WrwQt15Ft/cTWG9uvCJF/3t+NQ5+K7SsW9zaunIKWqnMsiUyfZZpbhn
-         5PjvbEb4u4QJIva/Vze5LCUHtbQW7P1vQveUU8JYk698YwtHWVPZo4SUcn+LSq34g188
-         y6Z6GnO5I1r3jOEbnBihV3DO8b+jndWPXZdhlw0NsRcPF9O8DVFT2nlUqeV7NQg2UjFd
-         wp2ldgwrURo4OdG35SeQQjCC3d7eXFnUqB9qDRoWxi5YSJ3LjaZizknaateox07Pw5hg
-         7g1LmVLtehn8zq3WOxaODauRL9UfJtjmjyxxTrKaDURn+95fpimxzTA1w0iPTlv7MnuK
-         sclQ==
-X-Gm-Message-State: AB4q+uFGuJs2SFQxwPX4fJ2VlcWUDyo6fMKucfyGNI41hWQTX1cvpgaW
-	Xzmkt+XeamvZ5HoFbWawu2rFxRsHhf3mefKAdFvMjzjROOF+9/IWbCtNpd8olQy/enwS63dn1zc
-	+ShiddLcarruEg3NtgQ==
-X-Received: from dlgs14-n1.prod.google.com ([2002:a05:701a:cc4e:10b0:1c1:6eab:c81b])
- (user=dingelish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:cc8c:10b0:1c7:4301:e0a9 with SMTP id a92af1059eb24-1c9b78e4139mr3724474c88.25.1798000726212;
- Tue, 22 Dec 2026 20:38:46 -0800 (PST)
-Date: Tue, 22 Dec 2026 20:38:27 -0800
-In-Reply-To: <20261223043827.2150645-1-dingelish@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glXMeIzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C0171F000D9;
+	Wed, 23 Dec 2026 04:40:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798000821;
+	bh=Pl0Xd/3mMYYMVrXVEE8ILLQd7FNLZ8Mgtb2Mmh7itWM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=glXMeIzYEpFXUngOBZEu9vPUvfATtbtAoxIcYMKLTbEYym1uYMlomnja+2s/bERs+
+	 MiYoVLzxOxwXTdPizYn9P7i429ffkmjD900xf7P3S7tyzTuIN4W3WcO5ft0A+Ti4e1
+	 KAtIgGOSjx8esHPN7KuduLfS4Dzptz0KkrXCKzYr6WvYDK8RLjzRNrL72TCNzNADJu
+	 ZBk67xmWdlo2pChwKPINBwCGpMgqyBPcPbeW0P65qNAJydq0iZUgpL5gmKDCJXLsTd
+	 bioaTIUBHf4HvXlN3OUK+M07S03opvvg2DPH2uCZpnpt7hfngsv827aZMRNwTcd5iH
+	 97ZcdnWNTmAvA==
+Message-ID: <sashiko-outbox-285515@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 62/86] KVM: arm64: pvm: Recover missing MMIO abort
+ syndrome information
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kunkun Jiang" <jiangkunkun@huawei.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261223032939.2588-63-jiangkunkun@huawei.com>
+References: <20261223032939.2588-1-jiangkunkun@huawei.com>
+ <20261223032939.2588-63-jiangkunkun@huawei.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,88 +61,208 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223043827.2150645-1-dingelish@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223043827.2150645-5-dingelish@google.com>
-Subject: [PATCH 4/4] i386/sev: Implement usable_phys_bits() for SEV guests
-From: Yu Ding <dingelish@google.com>
-To: qemu-devel@nongnu.org
-Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sergio Lopez <slp@redhat.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Richard Henderson <richard.henderson@linaro.org>, Marcelo Tosatti <mtosatti@redhat.com>, 
-	Zhao Liu <zhao1.liu@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Michael Roth <michael.roth@amd.com>, 
-	Yu Ding <dingelish@google.com>, qemu-stable@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 04:40:20 +0000
 
-For SEV, SEV-ES and SEV-SNP guests, the C-bit position (CPUID 0x8000001F
-EBX[5:0]) is an encryption attribute in the guest page tables rather
-than an address bit, and the guest physical address width is reduced by
-reduced-phys-bits (EBX[11:6]).
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] KVM: arm64: pvm: missing page-crossing checks in
+  kvm_pvm_handle_mmio()
+- [Medium] KVM: arm64: pvm: incomplete MMIO instruction decoding in
+  kvm_pvm_handle_mmio()
+- [Medium] KVM: arm64: pvm: TOCTOU in kvm_pvm_handle_mmio() overwrites
+  ESR_ELx_WNR
+- [Medium] KVM: arm64: pvm: PC walk fault during BBM/AF clear breaks
+  MMIO recovery
+- [Low] KVM: arm64: pvm: question on preserving ISV for PVM_FSC_ALIGN
+  injection
+--
 
-On a 52-bit EPYC host with cbitpos=51, microvm currently places the
-64-bit PCIe MMIO window at [0xc000000000000, 0xfffffffffffff], and set
-bit 51 in every 64-bit BAR. The Linux SEV guest removes the C-bit from
-physical_mask in sme_enable(), so it cannot express these BAR addresses
-in its page tables, the accesses never reach the device, and modern
-virtio-pci devices fail to probe with "device uses modern interface but
-does not have VIRTIO_F_VERSION_1" (-EINVAL).
+commit a6dab4c2afaa775c625e870e2b4fa53a8b36553b
+Author: Kunkun Jiang <jiangkunkun@huawei.com>
 
-Implement usable_phys_bits() for SevCommonState, which covers both
-sev-guest (SEV and SEV-ES) and sev-snp-guest, returning MIN(phys_bits -
-reduced_phys_bits, cbitpos). sev_common_kvm_init() validates both values
-during accelerator setup, before microvm creates its PCIe host bridge.
+KVM: arm64: pvm: Recover missing MMIO abort syndrome information
 
-Fixes: 8c2d9f9a38aa ("microvm/pcie: add 64bit mmio window")
-Cc: qemu-stable@nongnu.org
-Signed-off-by: Yu Ding <dingelish@google.com>
----
- target/i386/sev.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+This commit adds kvm_pvm_handle_mmio() to decode single integer loads and
+stores when a PVM Data Abort lacks a valid syndrome, inject alignment
+faults for unaligned Device accesses, and synthesize ISS fields before
+calling io_mem_abort().
 
-diff --git a/target/i386/sev.c b/target/i386/sev.c
-index 604c2255ac..12926be94a 100644
---- a/target/i386/sev.c
-+++ b/target/i386/sev.c
-@@ -2871,13 +2871,37 @@ static void sev_common_set_debug_swap(Object *obj, bool value, Error **errp)
-     sev_set_feature(SEV_COMMON(obj), SVM_SEV_FEAT_DEBUG_SWAP, value);
- }
- 
-+static uint32_t sev_common_usable_phys_bits(X86ConfidentialGuest *cg,
-+                                            CPUState *cs)
-+{
-+    SevCommonState *sev_common = SEV_COMMON(cg);
-+    uint32_t bits = X86_CPU(cs)->phys_bits;
-+
-+    /*
-+     * The guest physical address width is reduced by reduced-phys-bits
-+     * (CPUID 0x8000001F EBX[11:6]), and the C-bit (EBX[5:0]) is an
-+     * encryption attribute rather than an address bit, so usable GPAs must
-+     * stay below it.
-+     */
-+    if (bits > sev_common->reduced_phys_bits) {
-+        bits -= sev_common->reduced_phys_bits;
-+    }
-+    if (sev_common->cbitpos) {
-+        bits = MIN(bits, sev_common->cbitpos);
-+    }
-+
-+    return bits;
-+}
-+
- static void
- sev_common_class_init(ObjectClass *oc, const void *data)
- {
-     ConfidentialGuestSupportClass *klass = CONFIDENTIAL_GUEST_SUPPORT_CLASS(oc);
-+    X86ConfidentialGuestClass *x86_klass = X86_CONFIDENTIAL_GUEST_CLASS(oc);
-     ResettableClass *rc = RESETTABLE_CLASS(oc);
- 
-     klass->kvm_init = sev_common_kvm_init;
-+    x86_klass->usable_phys_bits = sev_common_usable_phys_bits;
-     /*
-      * the exit phase makes sure sev handles reset after all legacy resets
-      * have taken place (in the hold phase) and IGVM has also properly
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+> diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exceptio=
+n.c
+> index 384838be76b55..d2e1a5d336cd2 100644
+> --- a/arch/arm64/kvm/pvm/exception.c
+> +++ b/arch/arm64/kvm/pvm/exception.c
+> @@ -77,6 +77,70 @@ int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 =
+insn)
+>  	return kvm_handle_sys_reg(vcpu);
+>  }
+> =20
+> +static void pvm_set_mmio_iss(struct kvm_vcpu *vcpu, u32 insn, bool write)
+> +{
+> +	u32 size =3D insn >> 30;
+> +	u64 iss;
+> +
+> +	iss =3D ESR_ELx_ISV | (size << ESR_ELx_SAS_SHIFT) |
+> +	      ((insn & 0x1f) << ESR_ELx_SRT_SHIFT);
+> +	if (write)
+> +		iss |=3D ESR_ELx_WNR;
+> +	if (size =3D=3D AARCH64_INSN_SIZE_64)
+> +		iss |=3D ESR_ELx_SF;
+> +	vcpu->arch.fault.esr_el2 &=3D ~(ESR_ELx_ISV | ESR_ELx_WNR |
+> +				       ESR_ELx_SAS | ESR_ELx_SSE |
+> +				       ESR_ELx_SRT_MASK | ESR_ELx_SF | ESR_ELx_AR);
+> +	vcpu->arch.fault.esr_el2 |=3D iss;
+> +}
 
+[Severity: Medium]
+Can overwriting ESR_ELx_WNR from the re-fetched guest opcode let an SMP
+guest bypass Stage-1 read-only permissions on MMIO?
+
+pvm_handle_guest_abort() checks Stage-1 read/write permissions in
+kvm_pvm_s1_access_denied() and routes KVM_MEM_READONLY write faults using
+the hardware ESR_ELx_WNR bit.  Another vCPU can modify the instruction at
+PC before kvm_pvm_read_guest_insn() reads it:
+
+CPU0                              CPU1
+LDR from RO MMIO page (WNR=3D0)
+pvm_handle_guest_abort()
+  kvm_pvm_s1_access_denied() -> ok
+                                  overwrites insn at PC with STR
+  kvm_pvm_handle_mmio()
+    kvm_pvm_read_guest_insn()
+    pvm_set_mmio_iss()            <-- sets ESR_ELx_WNR
+    io_mem_abort()                <-- MMIO write bypasses S1 RO
+
+The inverse race can turn a write fault on a KVM_MEM_READONLY memslot into
+an MMIO read.  Should kvm_pvm_handle_mmio() verify that write matches
+kvm_vcpu_dabt_iswrite(vcpu) (and retry at the same PC on mismatch) rather
+than overwriting ESR_ELx_WNR?
+
+> +
+> +int kvm_pvm_handle_mmio(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+> +			const struct kvm_s1_trans *s1)
+> +{
+> +	unsigned int len;
+> +	bool recover =3D false, write =3D false;
+> +	u32 insn =3D 0;
+> +	int ret;
+> +
+> +	if (kvm_vcpu_dabt_isvalid(vcpu)) {
+> +		len =3D kvm_vcpu_dabt_get_as(vcpu);
+> +	} else {
+
+[Severity: Low]
+This rests on an ARM architecture detail that could not be confirmed from
+the kernel source: can hardware set ESR_EL1.ISV on a stage-1 Data Abort
+taken from EL0, and if so, does the architecture require ESR_EL1.ISV and
+ISS[23:14] to be zero when reporting an Alignment fault (DFSC =3D 0x21)?
+
+If the answer is yes, taking the kvm_vcpu_dabt_isvalid(vcpu) branch and
+then injecting PVM_FSC_ALIGN via kvm_pvm_inject_s1_fault() ->
+pvm_s1_fault_esr() only masks ESR_ELx_EC_MASK | ESR_ELx_FSC, leaving
+ESR_ELx_ISV and ISS[23:14] set in guest ESR_EL1.
+
+> +		ret =3D kvm_pvm_read_guest_insn(vcpu, &insn);
+> +		if (ret =3D=3D -EAGAIN)
+> +			return 1;
+> +		if (ret)
+> +			goto out;
+
+[Severity: Medium]
+Can a concurrent PTE_AF clear or break-before-make on the PC page cause
+this to fail KVM_RUN with -ENOSYS?
+
+kvm_pvm_read_guest_insn() walks the guest Stage-1 tables via
+kvm_pvm_walk_shadow_s1() and collapses any walk fault (ret =3D=3D 1) into
+-EFAULT.  In arm64 Linux, ptep_test_and_clear_young() clears PTE_AF
+without a TLBI, and break-before-make transiently clears PTE_VALID before
+TLBI completes:
+
+CPU0                              CPU1
+LDR from MMIO page (ISV=3D0)
+                                  ptep_test_and_clear_young(pc_pte)
+                                    clears PTE_AF (no TLBI)
+kvm_pvm_handle_mmio()
+  kvm_pvm_read_guest_insn()
+    pvm_s1_walk(pc) -> 1
+  returns -EFAULT -> goto out
+  io_mem_abort() (ISV=3D0)          <-- returns -ENOSYS
+
+Because kvm_pvm_handle_mmio() only retries on -EAGAIN, it falls through to
+io_mem_abort() with ISV clear, returning -ENOSYS (terminating the guest)
+or a spurious KVM_EXIT_ARM_NISV.
+
+> +
+> +		write =3D aarch64_insn_is_str_imm(insn) ||
+> +			aarch64_insn_is_str_reg(insn);
+> +		if (write || aarch64_insn_is_ldr_imm(insn) ||
+> +		    aarch64_insn_is_ldr_reg(insn)) {
+> +			len =3D 1U << (insn >> 30);
+> +			recover =3D true;
+> +		} else if (aarch64_insn_is_load_pair(insn) ||
+> +			   aarch64_insn_is_store_pair(insn)) {
+> +			/* Check each element, but leave the pair to NISV. */
+> +			len =3D (insn & BIT(31)) ? 8 : 4;
+> +		} else {
+> +			goto out;
+> +		}
+> +	}
+
+[Severity: Medium]
+Will standard arm64 Linux guest MMIO accessors hit the else branch here
+and fail with -ENOSYS or bypass Device alignment checks?
+
+__raw_writeb/w/l/q in arch/arm64/include/asm/io.h use the "Qo" constraint,
+allowing the compiler to emit unscaled signed-immediate STUR for negative
+or unaligned small constant offsets, and __raw_readb/w/l/q patch loads to
+LDAR when ARM64_WORKAROUND_DEVICE_LOAD_ACQUIRE is active.
+
+Other valid encodings such as LDUR, STLR, signed loads (LDRSB/LDRSH/LDRSW),
+W-register offsets, pre/post-indexed single accesses, LDPSW, and LDNP/STNP
+also jump to out:, skipping both syndrome recovery and PVM_FSC_ALIGN
+injection on unaligned Device accesses.
+
+> +
+> +	/*
+> +	 * A missing shadow mapping can hide a Device alignment fault.
+> +	 * With stage 1 disabled, data accesses default to Device memory.
+> +	 */
+> +	if (!IS_ALIGNED(ipa, len) &&
+> +	    (!s1 || pvm_s1_attr_type(ctxt_sys_reg(&vcpu->arch.ctxt, MAIR_EL1),
+> +				     s1->desc) =3D=3D PVM_S1_ATTR_DEVICE))
+> +		return kvm_pvm_inject_s1_fault(vcpu, PVM_FSC_ALIGN);
+> +
+> +	if (recover)
+> +		pvm_set_mmio_iss(vcpu, insn, write);
+> +out:
+> +	return io_mem_abort(vcpu, ipa);
+> +}
+
+[Severity: High]
+Can a page-crossing unaligned access bypass Stage-1 translation, IPA bounds
+checks, or Device alignment fault injection here?
+
+pvm_handle_guest_abort() only translates and bounds-checks the single
+faulting VA/IPA from FAR_EL1.  For a Normal-mapped MMIO page (or read-only
+memslot), an unaligned LDR/STR near the end of a page (for example offset
+0xffc with len 8) skips the Device alignment check and synthesizes a full
+len-byte io_mem_abort() spanning into ipa + PAGE_SIZE without checking
+guest Stage-1 translation or permissions for va + PAGE_SIZE, and can spill
+past kvm_phys_size() or PVM_SHADOW_S1_KERNEL_BASE on the last valid page.
+
+Similarly, if an unaligned LDR/STR or LDP/STP straddles a mapped Normal
+RAM page into an unmapped MMIO page (even Device-mapped or with MMU off),
+the fault lands on the second page with page-aligned FAR_EL1 and ipa.
+IS_ALIGNED(ipa, len) is then true, bypassing PVM_FSC_ALIGN injection, and
+for single LDR/STR pvm_set_mmio_iss() issues a full len-byte MMIO access
+at the second page's base address instead of the instruction's effective
+VA.
+
+Should this check offset_in_page(ipa) + len <=3D PAGE_SIZE and verify that
+the instruction's effective starting VA matches FAR_EL1 before injecting
+or recovering MMIO?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
+-1-jiangkunkun@huawei.com?part=3D62
