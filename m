@@ -1,108 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032798;
-	b=BrwtehTUYiDSs4qz0YvwllD8V2BII9YZ5f74nth2KfEqk+KepWlnQA1kJ0kL5WMPZnEm
-	 FJ/Uip0+9wmX2lj75gMqYK3fPRPgfH4Sw/tVznq7g7ZK908NFZyNaBJyglCuj23ziUSU6
-	 rFlXRssrHqyOKIPMSzzpOTxKXItgGqfyyoJAJ/Z0aeuqJ5I6HgSkAfUqjvpohUcVX6i5H
-	 kNpjpr4+ihYyvPIqoKg8tYJGPSwngBarF2sYU8Qa63p6FJk5zRJGiW/TrJ9+2EI2hLg2J
-	 eGgaNq7w6tdpZRtvIOhrUY8Suqa7NVQGsxfxPqPRYTONEIOp5C54xNlpkSVfQ17ssaw==
+	t=1798032843;
+	b=rsU5pzUhANMTHSQVPGXo2oyGxufAcPfNNIWLLyCHR+3eo6zFliKHKJB8SzXhEuzkFgpY
+	 15Q48WyLrzHJ2bsS2KXNIfxUArn7OjE2HI3G3MvNBiwi46iXZah6ngRkmCL8GIPuAsod4
+	 efp40SPAfXIczzDnvPjvKn7OOCwX84ysAe7xocO9eiA7klvL4eQOK9GnsXRveJKsQChAq
+	 5xAexjZS2EgMZE2aL8Mt71jJCYkVFqKn0mial0qEWjwzpORND/OnA2NAi+bZhqqEGeyTd
+	 LO6dkxeTPYK2vo2hsVXJpvhffRfFcCXyx6bM8wlSfAUczzVozwOYRSvAY1JFti+mBdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032798;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032843;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rezDNvaM3c70x9jUt+UmjxMVYybRnnMFgVMi1h8Do4o=;
-	b=DVWNb5jOWEWW8rnrxbjrWD6SdOpZoIhUuHjVtYiR/FjWeKy8235pCr7EbDQY9j7askpY
-	 TctpIjeFmgGu26tQ7eJ6fFyFw2Wo1U1jgbUTMgNjvnFu6iRuuYLy9Cq5adOxhoiUR3ESs
-	 gUqgGFgC70TS3CD4C6Fqz0LJjR5lBuo9I/0e2fVTZJJE3T6XIR+RAwIybv8DtMKac6uk9
-	 lNddaGyIazJYXkwUCE42Iorc6VSop0hLqp7aPimDTA+YxoMkk78Sai5hjYwt0v1R+AeYk
-	 RJKt+xsRpYaIDk+iN2Ll309rPDacNowrUXvLKZh+5y0MDi9G22deAXK5MwahR/Ps3+A==
+	bh=LfuSIgbSQduJPjtKuCUCUoH5eMFZWmL0SsuYwnl9Apw=;
+	b=niWbwrf6+WSLomq3qfJ8eOcGZBWQy7yLJ1Gs0VO0JgVPek0x0fYPnnL/nn68us4GbYue
+	 gZfflG86YdbIeCtJFC71cWUG9+dS3dfvCpNbFE1rsw3rQlvDpKX4I5OLqD2CNOD4jgqw7
+	 xGjbxViq/MLrFaDWUUa19B0ScqHaaZOeBtb4KGkH/WYApfYpJWmBVmBXTugDctyc0SPbY
+	 jwFE+GHqAGmdpxcgxvLzj3LfBBHyBIsc8F1xbTzhhG+l4mnAVGN14L9nBq/xiP2AjIUR/
+	 9LhH9evCld9afsvcyjsveOsgC9W79ipSQeTdilAK6H48CMZFAKrkB5hcR4b/xOCdVdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S9Ktuoq2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="HWo/Yde0";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClUpMkwr;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB706606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 13:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB706606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC490606A31F
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 13:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC490606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S9Ktuoq2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HWo/Yde0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798032796;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rezDNvaM3c70x9jUt+UmjxMVYybRnnMFgVMi1h8Do4o=;
-	b=S9Ktuoq2HZt6RF7R+eGg8IBdVdsM/J3f4dUe+Y2FqvW4RXn8xgI9+nkgjnPp4y/Sy3NHZN
-	RFEFwjiLRDNTfwB+FUM1oUn4LTGVYREGuycwyrqUlH84Lagr1HOY6g4yJrXehBweYoKkRM
-	Bh8BDbcHck23NDE1QqdkycfFQoqxNLI=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-613-g-vrv2V-MBih0InAEqpCRg-1; Wed, 23 Dec 2026 13:33:14 +0000
-X-MC-Unique: g-vrv2V-MBih0InAEqpCRg-1
-X-Mimecast-MFC-AGG-ID: g-vrv2V-MBih0InAEqpCRg_1798032794
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bdb698fa3dso15065755e9.3
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 05:33:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClUpMkwr
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so838406a12.0
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 05:34:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798032793; x=1798637593; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798032842; x=1798637642; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rezDNvaM3c70x9jUt+UmjxMVYybRnnMFgVMi1h8Do4o=;
-        b=HWo/Yde0MKlrozSwlauyGxzxO4oiyoxVXXIckBiOv0IcQCt/soRl4TgSZAuC48aulk
-         Fi/uizYKKNY4HmKu0sYfAzivAErLaTgDbv0jvl+bL9i8wqdHDmwe0U+M0dWTnYnlMz65
-         f+1vVaChcjaL0QAD17iUykFu9JnsTsyQFTGY7nk7b1s4TX5beKFDGl3eGwiBV3u3tUW2
-         HD0c+43wXEjmd0Aw5/Dt8TMgNuQ90e5XL5/q4U5jWQT+DR3oN4HM7uJY/Yzs9iX2O5UQ
-         sa+X0sW6kxW95z5NCWK+INihpqGYC1SzzMeddgReMvt7irvVA24CKaI7mAcE/Z5MCAtz
-         sJig==
+        bh=LfuSIgbSQduJPjtKuCUCUoH5eMFZWmL0SsuYwnl9Apw=;
+        b=ClUpMkwrZKYgsbeSB0exwqcY3Kyu+Nrejuc8sbq8YC2KODlUqsxKUvtguRc3d5tS9Z
+         FLqNaWo13MqQjwqCZX1WcD9daQAF+zMp5syXhwddqI5HwZGCkOhZQtcrildX6CH6oqOb
+         VOYLx3A4ymDDwY2chDQ6cAv/P8e6jOVHQjtcx+QQlP0afD4GL6zstufjXwR8gtY9Axy0
+         K4+nDxAgCAtpPPiHVBTI8TlyVpVxwCrKJsZNcRUv/G/Acm9YGRrYQGH8k3NcxG/h+aKg
+         BT3RNLQbTaPAol43Bu3ymup9iVLPcC5+OIogJM0u7QZLigudAfdkiW4/AeeV0zxtbXlP
+         GCIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032793; x=1798637593;
+        d=1e100.net; s=20260707; t=1798032842; x=1798637642;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rezDNvaM3c70x9jUt+UmjxMVYybRnnMFgVMi1h8Do4o=;
-        b=ZqNh1xMfQSkZogSBGXnQm6kBo9UubWrHOYutYPDp8q/5JpRc0NAlHfc052J+CHek1M
-         Bv40vWnO0Fx02HD+UPpwyQH6NQV3ZWYm07kkLM8FlYFPwWnC7h1hMeJP2CvkKKA6wcCt
-         +rQ9H/wp3pczlfsZam9VIDr1dvJqH1euKmSIL4rM/HS83uVM7UHOonaNlwwD4IIXh4CC
-         pP4KACE5gIJi4TQBrbvz9UMhYl8Zp6stlxzYyzyvQ4DLDRmwmx/jc1BbjiRuOoVDNZVh
-         VCMhptlos99TvY3xmnloiF0XEYi/y6O19hx5XjU/mYKMP65Ps7KtKHQqNsYi5cbFDKf9
-         wNXA==
-X-Forwarded-Encrypted: i=1; AL+hErGP9RGBjnbdpQmWvcb1aJsbcx3ftzjILqY5paeooWSyFAa4zFS02shN2RtPxSedSKRiPyc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnt0Ry4ztSWJoF1jKaIy+50lBsXNdfwMdZW7Ao7KePcbT8fXD4
-	MLLCxy32zdYzta5CATGXPNgyq5N/jUnZcDK/cENcGZRXFBs0Y2fg0vI1Qu8Zx1qvHsdwQIR9rDS
-	wjlj+BvIZKaKqeeYpt0nfqhe7pP7CgyMGb7od34JjEoQhcgO/a7x8Zg==
-X-Gm-Gg: AZFdTZdej2il/ODmf+M4t8Nsdu7dfMYvx/ZlQJ9sHAi7FZnnHU2iQC3SR5kvBt3WeKT
-	szOLObFWpbC7qfcA5yoXl8Ipzc3fxYtkbD2YA1XZRlsf9XmIA8806rwh/IS3J2xwyNpfXrwH//9
-	8l5dL5Xf3glc+hh+j58XMDc8s3GTrRR5RKpUDl/noOxj0FkOe9I5Qjkoj4NB/WdWyExs5+3hYMY
-	TUiFD/B+xKjL68Bu1gwdl3XF7F7FdAFfCF6hQtRw3RIZeg1zCfqKRhPGIxSrYldAdgCFJ8buGUU
-	xeTpM4nxnr3k+3O7C7MkbRLq7B9PxtGRsdTbHQ4a8LTmSS/d60DKmCKq2BfO0YgNxB4yAHCoHLU
-	cxpg9jFg+03UoHvMq8YCHz2FpggEpU09mw4sGSmBP/2Lv7IrHeH+cYy0UuAzRitx+tsBIVi3rIF
-	fUPZa1wnLnQkLLCLqU3iMQ3NknlA==
-X-Received: by 2002:a05:600c:37cd:b0:4bd:d20f:7996 with SMTP id 5b1f17b1804b1-4bdd20f7c6cmr96352015e9.7.1798032793575;
-        Wed, 23 Dec 2026 05:33:13 -0800 (PST)
-X-Received: by 2002:a05:600c:37cd:b0:4bd:d20f:7996 with SMTP id 5b1f17b1804b1-4bdd20f7c6cmr96351465e9.7.1798032793118;
-        Wed, 23 Dec 2026 05:33:13 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm14569681f8f.54.2026.12.23.05.33.11
+        bh=LfuSIgbSQduJPjtKuCUCUoH5eMFZWmL0SsuYwnl9Apw=;
+        b=inPs8eG2TQAmIgvtueRbnra16tJ46CeNK4mnQNN+vUGk8Sc4Ga3jWb7EpR3LhB5bf0
+         4PfaYvDYmEjfzzTUkD9g2yvIp802WIRaT9lDwqtO1lMMiByp/tjrXEossp6YnMBoEwYQ
+         cD3rvi/Ufa2iq1lo/A9iqK65QgKi2SlX+9WbbbG8E6QUnWltb/WD0Ah3Z/mYRfc2qWh9
+         lH+uFT4G1Xg1okmj6N6ZAZJUHWrWqoNFW+bs1+cCDr8kO61+AOQ/KV9hqC6vhETuUUHz
+         Ah+qFR7NetBDNuTI2YpLW3NUOrRSyjyU0ZKp0+MhRC39eaqWKY3559Ze7W0vIBdApvOo
+         APnQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfoqJcGtc9bQn1lleNbb+rs5IaGadD4pfn+LilVgKkpiT4vBINS7MdZATTyMmhdhWzQvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfAxj+k671N3VGXPKY/ZT+Xy1gNSJsYMzKvq46vgn4ZWyYw4wN
+	kYMY8P7R18sq5FNOIFVhTUWZw94/0YtwNYD6JMvKlhxsn22dmBmoEgR3
+X-Gm-Gg: AZFdTZcWHhZ79b7swmZ+12SEz3hVRG5okqKLuzN8u/hBp42FB7HPSb2Q1MJ81yyIkTx
+	aRgcYVpp9nBzRhlWtVmZagOkznPpuut1I/8B9wruhE69kFSgl8qCkEbIKaceTf9pRhDk+ZrzWfe
+	4/dl3lOxpyRfF48v08dluBsir+SAyKKlULYRKzvfY5NfIxszyqWAQgQS9/oQYwAvMOtRDzKRJyj
+	wZ+lOTjTZinCLqF2Swgali4mHL/91bWQGBnSfLRA0D7rSfcrmvVHXnjzK9fL3z+Xq1F5iliVUnO
+	9zykABKa1NkOHvm7ewE09v54MHG/5ZFH/mYlU3IvFfu6zLi8eMGERQ+aRqdkkl0uoZvbIg/uw4l
+	1R0OL6pLAouL3k2FNNbEDTYnU2jzDUbinpDo3awqOmYRNFKu2UeHkNxY94czxuM0QzWETGUH009
+	KPZ4syN50lDiS+81WTZjR8bZXMZCHcM6ikX5OHQuVlvrE2Cf9Mz4hrOWfYhW6iweuICanB0c6xE
+	1z94NTWRDC3UQ88k4eiMJrWTrS5pM/P4hOy3kMFIBWAXqG5d/HMk30gT/+9KCwR3ZAWPCwZbRUb
+	+GMz2u6BzAA34vknMP/6hpIHezdMrvFlR74vI43zBzFKs4uqoVd627PnsTD4+apGVXm3Y8MGhS0
+	7KTNLyw==
+X-Received: by 2002:a17:90b:3c83:b0:3b4:184c:c216 with SMTP id 98e67ed59e1d1-3bbbb8df971mr4158486a91.53.1798032841883;
+        Wed, 23 Dec 2026 05:34:01 -0800 (PST)
+Received: from [192.168.255.10] ([43.132.141.20])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7d64c49dsm9256204a91.3.2026.12.23.05.33.59
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 05:33:12 -0800 (PST)
-Message-ID: <b6b8a2cf-eaf8-4b56-aa50-eee2eb17505c@redhat.com>
-Date: Wed, 23 Dec 2026 14:33:10 +0100
+        Wed, 23 Dec 2026 05:34:01 -0800 (PST)
+Message-ID: <61f10312-1d0e-47e8-bb50-816185659642@gmail.com>
+Date: Wed, 23 Dec 2026 21:33:58 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,180 +94,159 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 00/21] named CPU models on Arm64/KVM
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+Subject: Re: [PATCH] KVM: arm64: selftests: Don't test invalid values for NV's
+ view of ID_AA64DFR0_EL1.DoubleLock
+To: Marc Zyngier <maz@kernel.org>
+Cc: Steffen Eiden <seiden@linux.ibm.com>, Joey Gouly <joey.gouly@arm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Oliver Upton <oupton@kernel.org>,
+ Zenghui Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>,
+ kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261211131212.2774048-1-maz@kernel.org>
 Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-1-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
+From: Like Xu <like.xu.linux@gmail.com>
+In-Reply-To: <20261211131212.2774048-1-maz@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Khushit, 
+On 12/11/26 9:12 PM, Marc Zyngier wrote:
+> Since 49da9872a6a6f ("KVM: arm64: nv: Don't erroneously claim
+> FEAT_DoubleLock for NV VMs"), we accept userspace claiming that
+> FEAT_DoubleLock is implemented even if we don't support it with NV
+> (and blindly ignore the invalid value write).
+> 
+> As a result, set_id_regs fails at the very first hurdle, once more
+> proving that *nobody* runs these tests for real.
+> 
+> Nonetheless, and in anticipation of even more brokenness, let's
+> create differenciated check-lists for EL1 and EL2, and exclude
+> ID_AA64DFR0_EL1.DoubleLock from the EL2 list.
+> 
+> Similarly, ID_DFR0_EL1 is dropped from the EL2 testing, as we are
+> not in the parallel universe where AArch32 and NV actually coexist.
+> 
+> Signed-off-by: Marc Zyngier <maz@kernel.org>
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Hi All,
-> 
-> Here is v5 of the RFC for named CPU models on Arm64/KVM.
-> 
-> Based on Eric Auger's customizable host-model series:
-> v11: https://lore.kernel.org/qemu-devel/20261203171020.2594683-1-eric.auger@redhat.com/
-> 
-> Previous v4: https://lore.kernel.org/qemu-devel/20260921123249.1708067-1-khushit.shah@nutanix.com/
-> 
-> branch: https://github.com/khushit-shah-nx/qemu/tree/rfc-v5
-> 
-> Background:
-> =============================================================
-> Currently QEMU only supports -cpu host/max for KVM on Arm64. This blocks
-> live migration of VMs between hosts that differ in CPU features.
-> 
-> This RFC proposes hierarchical named models for Arm64 under KVM. A named
-> model is a strict contract of the CPU features exposed to the guest, so
-> the same model resolves to the same guest-visible ID registers on any
-> capable host. Models can be customized further by overriding individual
-> ID-register fields (e.g. SYSREG_ID_AA64ISAR0_EL1_SHA1=0).
-Looks in a pretty good shape to me. What needs to be clarified is the mix of legacy composite options and SYSREG options. It is not crystal clear what is allowed in terms of combination and sometimes, the line is blurred between both. 
+Tested-by: Like Xu <likexu@tencent.com>
 
+> ---
+>   .../testing/selftests/kvm/arm64/set_id_regs.c | 49 ++++++++++++++++---
+>   1 file changed, 43 insertions(+), 6 deletions(-)
 > 
-> On top of the models, this series adds the QMP introspection support on
-> Arm that the management layer already depends on for x86:
-> `query-cpu-definitions` lists the models a host can run and reports
-> blockers for the ones it cannot, `query-cpu-model-expansion` resolves a
-> model to its full set of properties, and the new `query-cpu-props-info`
-> reports the values the host supports for each property. The aim is feature
-> parity with x86 so existing tooling can consume Arm named models with
-> little change.
-> 
-> TL;DR examples:
-> =============================================================
->   # Boot a named model
->   qemu-system-aarch64 -cpu grace-v1 -machine virt,accel=kvm ...
-> 
->   # Named model with ID-register field override
->   qemu-system-aarch64 -cpu grace-v1,SYSREG_ID_AA64ISAR0_EL1_SHA1=0 ...
-> 
->   # -cpu host with ID-register field override
->   qemu-system-aarch64 -cpu host,SYSREG_ID_AA64ISAR0_EL1_AES=1 ...
-> 
->   # query-cpu-model-expansion
->         "model": {
->             "name": "graviton4-v1",
->             "props": {
->                 "SYSREG_ID_AA64ISAR0_EL1_AES": 2,
->                 "SYSREG_ID_AA64ISAR0_EL1_SHA1": 1,
->                 "SYSREG_ID_AA64ISAR0_EL1_SHA2": 2,
->                 "SYSREG_ID_AA64ISAR1_EL1_APA": 3,
->                 "SYSREG_ID_AA64PFR0_EL1_SVE": 1,
->                 "sve": true,
->                 "sve128": true,
->                 ...
->             }
->         }
-> 
->   # query-cpu-definitions: blockers reporting
->         {
->             "name": "graviton4-v1",
->             "typename": "graviton4-v1-arm-cpu",
->             "unavailable-features": [
->                 "SYSREG_ID_AA64ISAR0_EL1_SM3",
->                 "SYSREG_ID_AA64ISAR0_EL1_SM4"
->             ],
->             "static": false,
->             "deprecated": false
->         }
-> 
->   # new query-cpu-props-info: supported values per property
->         {
->             "name": "SYSREG_ID_AA64ISAR0_EL1_AES",
->             "supported-values": [
->                 { "min": 2, "max": 2 },
->                 { "min": 1, "max": 1 },
->                 { "min": 0, "max": 0 }
-looks unexpected 
+> diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> index 1d2cc25cb3f4c..2d153c8e251ed 100644
+> --- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> +++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> @@ -84,6 +84,17 @@ static const struct reg_ftr_bits ftr_id_aa64dfr0_el1[] = {
+>   	REG_FTR_END,
+>   };
+>   
+> +/*
+> + * The NV handling of this register accepts an invalid value for
+> + * DoubleLock, as per 49da9872a6a6fa. Don't test this field.
+> + */
+> +static const struct reg_ftr_bits ftr_id_aa64dfr0_el1_nv[] = {
+> +	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, WRPs, 0),
+> +	S_REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, PMUVer, 0),
+> +	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, DebugVer, ID_AA64DFR0_EL1_DebugVer_IMP),
+> +	REG_FTR_END,
+> +};
+> +
+>   static const struct reg_ftr_bits ftr_id_dfr0_el1[] = {
+>   	S_REG_FTR_BITS(FTR_LOWER_SAFE, ID_DFR0_EL1, PerfMon, ID_DFR0_EL1_PerfMon_PMUv3),
+>   	REG_FTR_BITS(FTR_LOWER_SAFE, ID_DFR0_EL1, CopDbg, ID_DFR0_EL1_CopDbg_Armv8),
+> @@ -232,7 +243,7 @@ static const struct reg_ftr_bits ftr_id_aa64zfr0_el1[] = {
+>   		.ftr_bits = &((table)[0]),	\
+>   	}
+>   
+> -static struct test_feature_reg test_regs[] = {
+> +static struct test_feature_reg test_regs_el1[] = {
+>   	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1),
+>   	TEST_REG(SYS_ID_DFR0_EL1, ftr_id_dfr0_el1),
+>   	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
+> @@ -248,6 +259,24 @@ static struct test_feature_reg test_regs[] = {
+>   	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
+>   };
+>   
+> +static struct test_feature_reg test_regs_el2[] = {
+> +	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1_nv),
+> +	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
+> +	TEST_REG(SYS_ID_AA64ISAR1_EL1, ftr_id_aa64isar1_el1),
+> +	TEST_REG(SYS_ID_AA64ISAR2_EL1, ftr_id_aa64isar2_el1),
+> +	TEST_REG(SYS_ID_AA64ISAR3_EL1, ftr_id_aa64isar3_el1),
+> +	TEST_REG(SYS_ID_AA64PFR0_EL1, ftr_id_aa64pfr0_el1),
+> +	TEST_REG(SYS_ID_AA64PFR1_EL1, ftr_id_aa64pfr1_el1),
+> +	TEST_REG(SYS_ID_AA64MMFR0_EL1, ftr_id_aa64mmfr0_el1),
+> +	TEST_REG(SYS_ID_AA64MMFR1_EL1, ftr_id_aa64mmfr1_el1),
+> +	TEST_REG(SYS_ID_AA64MMFR2_EL1, ftr_id_aa64mmfr2_el1),
+> +	TEST_REG(SYS_ID_AA64MMFR3_EL1, ftr_id_aa64mmfr3_el1),
+> +	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
+> +};
+> +
+> +static struct test_feature_reg *test_regs;
+> +static int nregs;
+> +
+>   #define GUEST_REG_SYNC(id) GUEST_SYNC_ARGS(0, id, read_sysreg_s(id), 0, 0);
+>   
+>   static void guest_code(void)
+> @@ -457,7 +486,7 @@ static void test_vm_ftr_id_regs(struct kvm_vcpu *vcpu, bool aarch64_only)
+>   	memset(range.reserved, 0, sizeof(range.reserved));
+>   	vm_ioctl(vcpu->vm, KVM_ARM_GET_REG_WRITABLE_MASKS, &range);
+>   
+> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
+> +	for (int i = 0; i < nregs; i++) {
+>   		const struct reg_ftr_bits *ftr_bits = test_regs[i].ftr_bits;
+>   		u32 reg_id = test_regs[i].reg;
+>   		u64 reg = KVM_ARM64_SYS_REG(reg_id);
+> @@ -649,7 +678,7 @@ static u64 reset_mutable_bits(u32 id, u64 val)
+>   {
+>   	struct test_feature_reg *reg = NULL;
+>   
+> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
+> +	for (int i = 0; i < nregs; i++) {
+>   		if (test_regs[i].reg == id) {
+>   			reg = &test_regs[i];
+>   			break;
+> @@ -791,7 +820,7 @@ static void test_reset_preserves_id_regs(struct kvm_vcpu *vcpu)
+>   	 */
+>   	aarch64_vcpu_setup(vcpu, NULL);
+>   
+> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++)
+> +	for (int i = 0; i < nregs; i++)
+>   		test_assert_id_reg_unchanged(vcpu, test_regs[i].reg);
+>   
+>   	test_assert_id_reg_unchanged(vcpu, SYS_MPIDR_EL1);
+> @@ -855,7 +884,7 @@ static void test_idreg_frozen_after_failed_run(void)
+>   	 * finalization, so that a rejection means the registers are final
+>   	 * rather than the value being invalid.
+>   	 */
+> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
+> +	for (int i = 0; i < nregs; i++) {
+>   		const struct reg_ftr_bits *ftr_bits = test_regs[i].ftr_bits;
+>   		u32 reg_id = test_regs[i].reg;
+>   		u64 reg = KVM_ARM64_SYS_REG(reg_id);
+> @@ -934,6 +963,14 @@ int main(void)
+>   	vcpu = vm_vcpu_add(vm, 0, guest_code);
+>   	kvm_arch_vm_finalize_vcpus(vm);
+>   
+> +	if (vm_supports_el2(vm)) {
+> +		test_regs = test_regs_el2;
+> +		nregs = ARRAY_SIZE(test_regs_el2);
+> +	} else {
+> +		test_regs = test_regs_el1;
+> +		nregs = ARRAY_SIZE(test_regs_el1);
+> +	}
+> +
+>   	/* Check for AARCH64 only system */
+>   	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
+>   	el0 = FIELD_GET(ID_AA64PFR0_EL1_EL0, val);
+> @@ -942,7 +979,7 @@ int main(void)
+>   	ksft_print_header();
+>   
+>   	test_cnt = 4 + MPAM_IDREG_TEST + MTE_IDREG_TEST;
+> -	for (i = 0; i < ARRAY_SIZE(test_regs); i++)
+> +	for (i = 0; i < nregs; i++)
+>   		for (j = 0; test_regs[i].ftr_bits[j].type != FTR_END; j++)
+>   			test_cnt++;
+>   
 
->             ],
->             "type": "number"
->         },
->         {
->             "name": "sve",
->             "supported-values": [ true, false ],
->             "type": "boolean"
->         }
-> 
-> Changes from v4 -> v5:
->     - Rebased on top of Eric's v11 (hashtable based SYSREG_ props)
->     - Added support for SYSREG_ props to drive vCPU init flags.
->     - Incorporated feedback of v10 review.
->     - Removed neoverse-v2-v2 model.
->     - QMP commands now respects machine options.
-> 
-> TODOs:
->     - Documentation and qtests.
-
-potentially there are also functional tests:
-
-tests/functional/x86_64/test_cpu_model_versions.py
-> 
-> Thanks,
-> Khushit
-> 
-> Khushit Shah (21):
->   target/arm: expose SYSREG_ props for REVIDR_EL1 and AIDR_EL1
->   target/arm/kvm: enable writable implementation ID registers
->   target/arm/kvm: read all ID registers from KVM
->   target/arm: expose all ID register fields as properties
->   target/arm: let SYSREG_ props drive KVM vCPU init features
->   target/arm: skip creating SYSREG_ properties for few ID registers
->   target/arm/kvm: handle writeback to DCZID_EL0
->   target/arm: introduce named CPU model infrastructure
->   target/arm: fix SVE finalize for named CPU models
->   target/arm: disable PMU support for named CPU models
->   target/arm: add arm-v9.0-a-v1 named CPU model
->   target/arm: add neoverse-v2-v1 named CPU model
->   target/arm: add graviton4-v1 named CPU model
->   target/arm: add grace-v1 named CPU model
->   target/arm: fail named CPU models on unknown non-zero feature ID regs
->   target/arm/qmp: allow named CPU models on cpu-model-expansion
->   target/arm/kvm: compute host-supported values for ID register fields
->   target/arm: report 0 as supported for ID fields gated by vCPU init
->     flags
->   qmp: add query-cpu-props-info command
->   target/arm/qmp: implement query-cpu-props-info for KVM
->   target/arm/qmp: hook blockers in query-cpu-definitions
-> 
->  hw/arm/virt.c                                 |   6 +
->  qapi/machine.json                             |  86 +++
->  .../update-aarch64-cpu-sysreg-properties.py   |   9 +
->  stubs/meson.build                             |   1 +
->  stubs/qmp-cpu-props-info.c                    |  12 +
->  target/arm/arm-qmp-cmds.c                     | 185 +++++-
->  target/arm/cpu-idregs.h.inc                   |   2 +
->  target/arm/cpu-models-stubs.c                 |  19 +
->  target/arm/cpu-models.c                       | 604 ++++++++++++++++++
->  target/arm/cpu-models.h                       |  40 ++
->  target/arm/cpu-sysregs.h                      |   2 +-
->  target/arm/cpu.c                              |  16 +
->  target/arm/cpu32-stubs.c                      |  10 +
->  target/arm/cpu64.c                            | 258 ++++++--
->  target/arm/internals.h                        |   4 +
->  target/arm/kvm-stub.c                         |  13 +
->  target/arm/kvm.c                              | 242 ++++++-
->  target/arm/kvm_arm.h                          |  41 ++
->  target/arm/meson.build                        |   2 +
->  tests/qtest/qmp-cmd-test.c                    |   1 +
->  20 files changed, 1473 insertions(+), 80 deletions(-)
->  create mode 100644 stubs/qmp-cpu-props-info.c
->  create mode 100644 target/arm/cpu-models-stubs.c
->  create mode 100644 target/arm/cpu-models.c
->  create mode 100644 target/arm/cpu-models.h
-> 
-Thanks
-
-Eric
