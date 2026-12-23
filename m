@@ -1,58 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798002001;
-	b=DYv/ak/dvtIQv8+iRgGoKNTdbaSUp14TfIEwulORuoE3f11/25WMpTiKGmROX/F5pVLs
-	 RJS4/gmRKnnmZrLy8iTTEDJ15PWQo5292MDKXTrjIjLd+orIH70IpI4/R6I2E0cvo052D
-	 nKmMAE76WusRCGr88Dc5MSFonKxVrCvRbhDQKNx6UmtJWbNskEaETi22sEu57/Dmh8HOm
-	 9bKHv21+Rq7rzpyGcZG1gjX7h0Ra9tzUzWA0yZ853GJKec16HLvPRjR42uACgau0StRRc
-	 UVpMW9xw87zEuJ7TLWuW1ndNZhwdMI+ZR2IB01b8hHB/P/Va+k9vdFhzshyPlIjHgNw==
+	t=1798002624;
+	b=qkpjcg1RLi+H5DpzVwL9uEiNbiAUzIYWhjEBdtmET6KfHXj8h8q5cXm2/BEH/c8p95GT
+	 H4sncKfhRkjkBa0rpzlrS/k6vNhi4QjR1VdwtdvkMlk5u8DMR3Ru99fjfPhngSZts1C4L
+	 51gmqo4c2cXGozwmC38bjIjqfDpXbFq8RcCLIWPD6Jn9NoWbp8NO8EVqQ51urK36BzbUt
+	 DAOMO1xdRz2xPK5+DnlAfV66eaRVg3RivHbl7gBJtCeECN/Bg1dtyAF/K4jiu21Bjon9y
+	 oq0n8WmOjQOXjIl56oTPxU7sGY7GXqWe8tO5Qrt4+lekqXqdulFHeEmxKKeJLVFXBbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798002001;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dgHiqA0okR0PyTLjKJUBZnk9tCrtygtd3hhkUOg+0m4=;
-	b=2S2XdjnGTryzqgiWovH1o1wzJRIlmNgD5noV3DM8SHGYOBqiBfrTOBOLYD/+67QCF26J
-	 NAtROGwpa/QNCvCFwJdqcACSO4rFZBCXuKSK3Dy/L0ymxvnvJh/kfaKNKF+7Ruh9hv36k
-	 kNw5zM0rkPe66uTrknM9J3g4dM6rRtXZR1YPWG8NIonXDAdju0kJoYXFlcMBooQT1+kuI
-	 orLR9i5bmt6tjwJ12VSD0O11maWpSYFzwH7+Dp+TbuytejAwQ7ij2Ai+O2w1Fge+0415C
-	 GPDATXX5SI0G34y6VR+vsehGOuE7V3Yt13hOqeCh4794qW54/VpAz5wwJGV5qk+4MCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002624;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Iht8gEtTR4bhieRXxtrn+iRvblqXtmj+bWDc031zpzs=;
+	b=lqijB33i0lnx4pk+bKzH2LkASj89m2Xmh0qIohK9yKfyPJ/WkJD7SML1LgpYkSOEgG+q
+	 4FfldUHAJhA5F2P7oHUyXlEdaQ+qV6wSfPg3zfgqcuPOR+IiHkBxw2XQT0xzwTe9TCwoj
+	 mb/8G8i6ktqRSczyVO3GNUcnaUpVHdO1fXLHpbOIa95kcSvu+hDlrKGl3V7gmaw/Qryxu
+	 X9mRvIFNZQjgNMI49C2F11bQFBCKrJAHHFQIi9/jgeLWm1TU1lkDG3gmpowxfSaCeu5Ih
+	 GX1TY34vhGYCEKWJuEDNX3/b9q/0bsACMNL58EqTdYOfSmaQgeiqZqFCSbtH65mLGXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yov69LLA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioM9iulX;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11620606A31A;
-	Wed, 23 Dec 2026 05:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F66606A333
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 05:10:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F66606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yov69LLA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25B81F000D9;
-	Wed, 23 Dec 2026 04:59:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798002000;
-	bh=dgHiqA0okR0PyTLjKJUBZnk9tCrtygtd3hhkUOg+0m4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yov69LLA0nLBYaBGJbA1JF0O1V/7B/LNX7Hdmuw9fph65hzHTxWoQkmwmeORG7nnG
-	 F+u8AvDFpZJyn8UCFH2u33+gvG6mx+CoUCG6GLxkCBjlc7rCUxJwL+Vb+tYwc4EaPR
-	 dsA5z5n9nIX0Vwo2ALUQ++MLag+V0xpofx57KR3onbMm6ljIXPFYivMKI28Jn+1LAu
-	 pcpqxl2UXVHBKiiKRp/xDDR9fsRqE6Vso2s+CLF1D40wc1IcECsoY+JHQtD/nQi766
-	 IuIHCgco7Zni2qmvQFtBTm+Xl4zvmb+0LDHxP09sw04UMzXzJ0Zaq9sbYJJK34VHlH
-	 vztqGkhpj6kIA==
-Message-ID: <sashiko-outbox-285551@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 77/86] KVM: arm64: pvm: Index shadow leaves and
- page-table dependencies
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kunkun Jiang" <jiangkunkun@huawei.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-78-jiangkunkun@huawei.com>
-References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-78-jiangkunkun@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioM9iulX
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so870149a91.0
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 21:10:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798002624; x=1798607424; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iht8gEtTR4bhieRXxtrn+iRvblqXtmj+bWDc031zpzs=;
+        b=ioM9iulXKjY8ybAyqqY4S4yjhyz/tN7Evwozgnxj3/2n53fKZr3r8lPSlyAF0a2tYj
+         XEhnlQ0jo8ystprSmF8AIEgfSsCsMO2g+WFklJAlnGyOTyatyD70FwARycNBRY3Hbntw
+         EX+xYb1hg20cKvnYDF24ktMb4HFTGmKkMj3LJBmLsA+7y2df0+AIYdGfp0Zj96LarCDU
+         b4TPY/2lrLmzra8reofM7j+h5+FV7xR5iMGwvCORPog0rk3rWpDCDyw7bAj3l50UiMMP
+         ygm/khxBaYipIZJwOLNd7E7xHFtS8XJb8o/RWXYZ2XM2+FKw/pxatuPdlBqcHzwDU6wH
+         Ki6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798002624; x=1798607424;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iht8gEtTR4bhieRXxtrn+iRvblqXtmj+bWDc031zpzs=;
+        b=bECNHypGnWNUwVHVxFDdt+ZcnMv9tKq/VKNaT6ndpqCKY0EqmprKY/R1r17cdzfy7g
+         ja4tdXt+qCevSZTntVez0zRyNmAql35HhbDrWLGqcfjf1d+UCTtTifI7WyZijQrWShej
+         6lGCW+jOQdfe4a/otFsaDh5GAQhADJ+x2O8aVKnvAZFF770thFXfn1WdHsnCwlOkNkxd
+         c4Foooo65jpavL4Rsr0S6SHR9qg3qFiccajtUsql2yAkO87YB336zZNlckAkgLT5TLhY
+         gFYldHhb45EmUGiuMuIr58Zf0nScy2/UX9+v/8gDfcC2o2AqiKRmhu4eior35rqZtF51
+         179g==
+X-Gm-Message-State: AB4q+uHodJ/lUefPlERSpnzhl7M/xutG1n3cVpNIVo0tPDC9PnRcIzDs
+	m++ZeTqJyyT3szQAaAS7RDTCtf9Zvvz+yaQZJfN6IGXfnnPvC1D0k1ZK
+X-Gm-Gg: AZFdTZd6zjc3BEJM0rga2Gz7M0k0tZdzG/aWoScf6OcUvIwpPir83cQt2Nn9v8Cl8oe
+	UxhOmk0JGXV/+hebSdJpJinfdsKUjfp/fVpH9itXdaq9pvOOc1vaSl89XrcmTL0fGf52AA/Iuvy
+	8CAEy9TkF0dCsleN25kbMohH6hh9UcQK0hPeHzfglbWqf68J5bXEcIKD4HbgZqwZvUbdUzv8ZOG
+	N1ZrRIobvLBzEog8BiPgNsOCUSd5gt7pA/iSbq1QJAw99TgiuzFzZ+Z4L9JPfETHfZNqYSxkxxi
+	FYQYQSIp3V1dioWjHWNSQ9KUu580kcCuyP4wl9eMNR+nqP5EGzV8GgGekotdNFrayb1hmrYAQMg
+	bQ2TDU5yVu+QuErbLad6ukVf3bK4bxkHoaAf+hemExyzO/pmYurFVmI7jhug6m8yZT6oKWsX+dv
+	/hGHKy5DcZiy93RWVbRarQCj4n48rN61vyQnbqQhbiRX7qAskh55RC6plIiCHbEqi1DhzjOx+HW
+	8lxOpCABXVxos7Pjf4gwdlqUy625rsGqyVpSHGsTm61EWuRfPXlvLYZbopkTnXL/jjFd01zVAh5
+	L1nkHaNLt8IDcMreCEG48qLWmC5Bczn+t7R+q+ma1i3W1eyFoAvkcF0FTxKiqLKZu0jpZGDYDzp
+	DIkcKqET7cEvoRBZhjQ==
+X-Received: by 2002:a17:90a:4805:b0:3bb:b46f:341d with SMTP id 98e67ed59e1d1-3bbbb481869mr2643135a91.39.1798002623615;
+        Tue, 22 Dec 2026 21:10:23 -0800 (PST)
+Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db76246sm11929871a91.4.2026.12.22.21.10.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 21:10:23 -0800 (PST)
+From: Peng Hao <flyingpenghao@gmail.com>
+X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
+To: maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev
+Cc: kvm@vger.kernel.org
+Subject: [PATCH] KVM: arm64: vgic-v3: Check VCBPR in VMCR, not in the guest's operand
+Date: Wed, 23 Dec 2026 13:10:19 +0800
+Message-ID: <20261223051019.72591-1-flyingpeng@tencent.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,303 +96,59 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:59:59 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Critical] KVM: arm64: pvm: relax_perms() runs on stale PFN before GFN
-  check
-- [Medium] KVM: arm64: pvm: kvm_pvm_rmap_check() runs on -EAGAIN perm
-  faults
-- [Medium] KVM: arm64: pvm: non-yielding rmap purge under lock and
-  per-leaf unmap lock
-- [Medium] KVM: arm64: pvm: false sharing between rmap locks and
-  guest-entry fields
-- [Medium] KVM: arm64: re-entrant kvm_pvm_rmap_recover() from
-  pvm_vm_mem_abort()
-- [Medium] KVM: arm64: map_lock and rmap->lock contention in
-  pvm_vm_mem_abort()
-- [Low] KVM: arm64: data races on rmap.state and invalidate_seq in PVM
-  rmap
---
+__vgic_v3_write_bpr1() is supposed to ignore the write when the guest has
+ICC_CTLR_EL1.CBPR set, because BPR1 then aliases BPR0 and is read-only.
+It tests ICH_VMCR_EL2_VCBPR in "val", the value the guest is writing to
+ICC_BPR1_EL1, rather than in "vmcr", the live ICH_VMCR_EL2:
 
-commit 4680a7ad33cccf5ecea36c6baf5ff86f67d57836
-Author: Kunkun Jiang <jiangkunkun@huawei.com>
+	u64 val = vcpu_get_reg(vcpu, rt);
+	...
+	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
+		return;
 
-KVM: arm64: pvm: Index shadow leaves and page-table dependencies
+ICC_BPR1_EL1 only defines bits [2:0], so bit 4 of the operand is RES0 and
+the test is almost always false: the write is applied even when CBPR is
+set.  A guest that does write bit 4 gets the opposite error, with the
+write silently dropped while CBPR is clear.
 
-This commit adds reverse-mapping indices for 4 KiB PVM shadow leaves keyed
-by VA, output GFN, and guest page-table walk GFNs, along with pre-allocated
-per-vCPU caches, per-root publication serialization, and full-VM recovery
-when an index becomes inconsistent.
+This went in with the conversion to the generated ICH_VMCR_EL2 layout,
+which turned
 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/k=
-vm_host.h
-> index e528651d1516a..e164ef2f98754 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
+	if (vmcr & ICH_VMCR_CBPR_MASK)
 
-[ ... ]
+into a FIELD_GET() on the wrong variable.  The sibling accessors were
+converted correctly and show the intended split: __vgic_v3_get_bpr1()
+reads VCBPR from vmcr, while __vgic_v3_write_ctlr() decodes the guest's
+value with ICC_CTLR_EL1_CBPR_MASK.
 
-> @@ -516,6 +544,8 @@ struct kvm_arch {
-> =20
->  	/* PVM state */
->  	u64 pvm_timer_offset;
-> +	struct kvm_pvm_rmap rmap;
-> +	struct kvm_pvm_mmu_rmap identity_rmap;
->  	u16 identity_shadow_asid;
->  	struct kvm_pvm_mmu **suser_mmus;
->  	size_t suser_mmus_size;
+Only the guest's own virtual CPU interface is affected: while VCBPR is
+set, __vgic_v3_get_bpr1() returns min(BPR0 + 1, 7) and never looks at
+VBPR1, and the guest can reach any VBPR1 value anyway by clearing CBPR
+first.  The 3-bit FIELD_MODIFY() keeps VBPR1 within 0..7 and
+__vgic_v3_set_active_priority() normalizes against __vgic_v3_bpr_min(),
+so the priority shifts and AP register index stay in range.
 
-[Severity: Medium]
-Can placing rmap and identity_rmap adjacent to pvm_timer_offset and
-identity_shadow_asid cause cacheline false sharing?
+Fixes: 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use generated ICH_VMCR_EL2")
+Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+---
+ arch/arm64/kvm/hyp/vgic-v3-sr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-pvm_timer_offset is read on guest timer accesses and identity_shadow_asid
-is read on MMU-off guest entries in __pvm_load_stage1(), while rmap.lock
-and the rmap trees are dirtied on every 4 KiB shadow fault across all
-vCPUs.  The same layout issue appears in struct kvm_pvm_mmu in
-arch/arm64/kvm/pvm/mmu.h, where rmap sits immediately after kern_pgd_phys
-and shadow_asid, both read on every guest entry in __pvm_load_stage1().
-Separating the hot-dirtied rmap structures onto their own cachelines would
-avoid cross-CPU coherence traffic.
+diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+index 2dfb5ff9db57..227c078c2e99 100644
+--- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
++++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+@@ -903,7 +903,7 @@ static void __vgic_v3_write_bpr1(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
+ 	u64 val = vcpu_get_reg(vcpu, rt);
+ 	u8 bpr_min = __vgic_v3_bpr_min();
+ 
+-	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
++	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, vmcr))
+ 		return;
+ 
+ 	/* Enforce BPR limiting */
+-- 
+2.43.7
 
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 64c89f51e3879..5453d3691ebc7 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -2464,6 +2474,13 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fa=
-ult_desc *s2fd)
->  			goto out_unlock;
->  	}
-> =20
-> +	ret =3D kvm_pvm_rmap_begin(s2fd->mmu, &ctx, s2fd->s1);
-> +	if (ret) {
-> +		if (ret =3D=3D -E2BIG)
-> +			reclaim =3D s2fd->mmu;
-> +		goto out_unlock;
-> +	}
-> +
->  	if (perm_fault) {
->  		ret =3D kvm_pgtable_stage2_relax_perms(pgt, addr, prot,
->  						   KVM_PGTABLE_WALK_SHARED);
-> @@ -2473,6 +2490,9 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fau=
-lt_desc *s2fd)
->  					   __pfn_to_phys(s2vi.pfn), prot,
->  					   memcache, KVM_PGTABLE_WALK_SHARED);
->  	}
-> +	if (!ret || ret =3D=3D -EAGAIN)
-> +		kvm_pvm_rmap_check(s2fd->mmu, addr, gfn);
-> +	kvm_pvm_rmap_end(s2fd->mmu);
-
-[Severity: Critical]
-Can a guest use a permission fault to make a read-only host physical page
-writable in a shared shadow page table?
-
-Suppose vCPU0 maps VA to a read-only GFN1 backed by host page P1 (such as
-the host ZERO_PAGE or a read-only memslot), then updates its guest stage-1
-PTE for VA to point to a writable GFN2 without issuing a TLBI and writes
-to VA.  Hardware raises a permission fault on the stale shadow PTE.
-pvm_vm_mem_abort() resolves gfn to GFN2, but kvm_pvm_rmap_begin() does not
-verify entry->gfn =3D=3D ctx->gfn before kvm_pgtable_stage2_relax_perms()
-clears AP2 in place on the existing shadow PTE still pointing to P1:
-
-CPU0 (vCPU0)                      CPU1 (vCPU1, shared shadow root)
-pvm_vm_mem_abort(perm_fault, GFN2)
-  kvm_pvm_rmap_begin()
-  kvm_pgtable_stage2_relax_perms()
-    clears AP2 on stale VA -> P1
-  kvm_pvm_rmap_check()
-    entry->gfn !=3D GFN2 -> UNTRUSTED
-  __kvm_tlb_flush_vmid()
-  read_unlock(&kvm->mmu_lock)
-                                  writes to VA -> overwrites host P1
-                                    <-- host read-only page corrupted
-  write_lock(&kvm->mmu_lock)
-  kvm_pvm_rmap_recover()
-
-Verifying entry->gfn =3D=3D ctx->gfn before relaxing permissions (or replac=
-ing
-the mapping via kvm_pgtable_stage2_map() on mismatch) would prevent
-exposing a writable mapping to P1.
-
-[Severity: Medium]
-Should kvm_pvm_rmap_check() be skipped when
-kvm_pgtable_stage2_relax_perms() returns -EAGAIN?
-
-If another CPU unmaps the leaf before shadow_seq is sampled (or at any
-time for MMU-off identity mappings where s2fd->s1 is NULL),
-stage2_attr_walker() sees !kvm_pte_valid(ctx->old) and returns -EAGAIN
-without creating a mapping.  Calling kvm_pvm_rmap_check() then finds no
-rmap entry, sets rmap->state to PVM_RMAP_UNTRUSTED, and triggers a full-VM
-kvm_pvm_rmap_recover() under write_lock(&kvm->mmu_lock), which can cascade
-across sibling vCPUs with in-flight permission faults.
-
-Similarly, on a translation fault where two GFNs share the same host PFN
-with unchanged attributes, stage2_pte_needs_update() returns -EAGAIN
-without updating entry->gfn, causing kvm_pvm_rmap_check() to escalate to
-full-VM recovery.
-
-> @@ -2486,6 +2506,15 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fa=
-ult_desc *s2fd)
->  	if (!ret && (prot & KVM_PGTABLE_PROT_W))
->  		mark_page_dirty_in_slot(kvm, s2fd->memslot, gfn);
-> =20
-> +	if (reclaim || READ_ONCE(kvm->arch.rmap.state) !=3D PVM_RMAP_COMPLETE) {
-> +		write_lock(&kvm->mmu_lock);
-> +		if (kvm->arch.rmap.state !=3D PVM_RMAP_COMPLETE)
-> +			kvm_pvm_rmap_recover(kvm, true);
-> +		else if (ret =3D=3D -E2BIG)
-> +			kvm_pvm_rmap_reclaim_leaf(reclaim, addr);
-> +		write_unlock(&kvm->mmu_lock);
-> +		return 0;
-> +	}
->  	return ret =3D=3D -EAGAIN ? 0 : ret;
->  }
-
-[Severity: Medium]
-Can concurrent faulting vCPUs re-enter kvm_pvm_rmap_recover() while an
-earlier recovery is still in progress?
-
-pvm_vm_mem_abort() tests kvm->arch.rmap.state !=3D PVM_RMAP_COMPLETE, which
-is true for both PVM_RMAP_UNTRUSTED and PVM_RMAP_RECOVERING.  Inside
-kvm_pvm_rmap_recover(), kvm_pvm_unmap_all(kvm, true) -> ... ->
-stage2_apply_range() calls cond_resched_rwlock_write(&kvm->mmu_lock) when
-other vCPUs queue on write_lock(&kvm->mmu_lock):
-
-CPU0                              CPU1
-write_lock(&kvm->mmu_lock)
-kvm_pvm_rmap_recover()
-  rmap.blocked++ (0 -> 1)
-  rmap.state =3D PVM_RMAP_RECOVERING
-  kvm_pvm_unmap_all(kvm, true)
-    cond_resched_rwlock_write()
-                                  write_lock(&kvm->mmu_lock)
-                                  state !=3D PVM_RMAP_COMPLETE -> true
-                                  kvm_pvm_rmap_recover()
-                                    rmap.blocked++ (1 -> 2)
-                                    ...
-                                    rmap.state =3D PVM_RMAP_COMPLETE
-                                    rmap.blocked-- (2 -> 1)
-                                      <-- COMPLETE while blocked > 0
-                                  write_unlock(&kvm->mmu_lock)
-
-Concurrent vCPUs stack redundant full-VM unmap and emptiness walks, and
-the first finisher transitions rmap.state to PVM_RMAP_COMPLETE while
-rmap.blocked is still non-zero, causing faulting vCPUs to busy-retry
--EAGAIN in kvm_pvm_rmap_begin() until all stacked recoveries finish.
-Checking state =3D=3D PVM_RMAP_UNTRUSTED before entering
-kvm_pvm_rmap_recover() would avoid re-entry.
-
-[Severity: Low]
-Are the unmarked stores to rmap.state and invalidate_seq data races
-against their lockless READ_ONCE() readers?
-
-pvm_vm_mem_abort() reads kvm->arch.rmap.state locklessly with READ_ONCE()
-after read_unlock(&kvm->mmu_lock), while kvm_pvm_rmap_check(),
-kvm_pvm_rmap_map(), kvm_pvm_rmap_unmap(), kvm_pvm_rmap_reclaim_leaf(),
-and kvm_pvm_rmap_recover() update rmap->state with plain stores.
-Likewise, kvm_pvm_rmap_reclaim_leaf() increments arch->invalidate_seq with
-a plain arch->invalidate_seq++ while pvm_handle_guest_abort() reads it
-locklessly with READ_ONCE().  Using WRITE_ONCE() for those writes would
-avoid KCSAN data-race reports.
-
-[ ... ]
-
-> diff --git a/arch/arm64/kvm/pvm/rmap.c b/arch/arm64/kvm/pvm/rmap.c
-> new file mode 100644
-> index 0000000000000..3c4288dd96a97
-> --- /dev/null
-> +++ b/arch/arm64/kvm/pvm/rmap.c
-
-[ ... ]
-
-> +void kvm_pvm_rmap_purge(struct kvm_s2_mmu *mmu)
-> +{
-> +	struct kvm_pvm_mmu_rmap *mrmap =3D kvm_pvm_mmu_rmap(mmu);
-> +	struct kvm_pvm_rmap *rmap =3D pvm_rmap_from_mmu(mmu);
-> +	struct rb_node *node;
-> +
-> +	lockdep_assert_held_write(&kvm_s2_mmu_to_kvm(mmu)->mmu_lock);
-> +	spin_lock(&rmap->lock);
-> +	while ((node =3D rb_first(&mrmap->vas)))
-> +		pvm_rmap_remove(rb_entry(node, struct pvm_rmap_entry, va_node));
-> +	spin_unlock(&rmap->lock);
-> +}
-
-[Severity: Medium]
-Can kvm_pvm_rmap_purge() hold write_lock(&kvm->mmu_lock) and
-spin_lock(&rmap->lock) without yielding across all 4 KiB entries of a
-root on teardown?
-
-On process exit, kvm_mmu_notifier_release() ->
-kvm_free_stage2_pgd(&kvm->arch.mmu) clears kvm->arch.mmu.pgt, so the
-subsequent kvm_pvm_destroy_mmu() -> kvm_pvm_unmap_all() returns early and
-leaves all shadow leaves to be torn down in pvm_free_mmu() ->
-kvm_free_stage2_pgd() -> kvm_pvm_rmap_purge() with preemption disabled
-across the entire rb_first() / pvm_rmap_remove() loop.  Detaching the
-entries under lock and freeing them outside the lock (as
-guest_s2_tracking_destroy() does in kvm_free_stage2_pgd()) would avoid
-scheduling stalls on large guests.
-
-In addition, on full-root unmaps through stage2_unmap_walker(),
-kvm_pvm_rmap_unmap() takes spin_lock(&rmap->lock) redundantly on every
-4 KiB leaf despite write_lock(&kvm->mmu_lock) already being held, and
-performs an O(log N) pvm_rmap_find_va() lookup per leaf.
-
-> +int kvm_pvm_rmap_begin(struct kvm_s2_mmu *mmu, struct kvm_pvm_rmap_ctx *=
-ctx,
-> +		       const struct kvm_s1_trans *trans)
-> +{
-> +	struct kvm *kvm =3D kvm_s2_mmu_to_kvm(mmu);
-> +	struct kvm_pvm_rmap *rmap =3D &kvm->arch.rmap;
-> +	struct kvm_pvm_mmu_rmap *mrmap =3D kvm_pvm_mmu_rmap(mmu);
-> +	struct kvm_pvm_rmap_cache *cache =3D ctx->cache;
-> +	struct pvm_rmap_entry *entry;
-> +	unsigned int j, entries =3D 0, deps =3D 0;
-> +	int ret =3D -EAGAIN;
-> +
-> +	lockdep_assert_held(&kvm->mmu_lock);
-> +	spin_lock(&mrmap->map_lock);
-> +	spin_lock(&rmap->lock);
-
-[ ... ]
-
-> +void kvm_pvm_rmap_check(struct kvm_s2_mmu *mmu, u64 addr, gfn_t gfn)
-> +{
-> +	struct kvm_pvm_mmu_rmap *mrmap =3D kvm_pvm_mmu_rmap(mmu);
-> +	struct kvm_pvm_rmap *rmap =3D pvm_rmap_from_mmu(mmu);
-> +	struct pvm_rmap_entry *entry;
-> +
-> +	lockdep_assert_held(&mrmap->map_lock);
-> +	spin_lock(&rmap->lock);
-> +	entry =3D pvm_rmap_find_va(mmu, addr & PAGE_MASK);
-> +	if (!entry || entry->gfn !=3D gfn)
-> +		rmap->state =3D PVM_RMAP_UNTRUSTED;
-> +	spin_unlock(&rmap->lock);
-> +}
-
-[Severity: Medium]
-Does holding mrmap->map_lock across the full stage-2 walk and cache
-maintenance, plus taking VM-global rmap->lock up to three times per 4 KiB
-fault, serialize concurrent PVM faults?
-
-Before this patch, pvm_vm_mem_abort() ran under read_lock(&kvm->mmu_lock)
-with KVM_PGTABLE_WALK_SHARED.  Now mrmap->map_lock is held from
-kvm_pvm_rmap_begin() to kvm_pvm_rmap_end() across table walks,
-allocations, and 4 KiB D-cache and I-cache maintenance in
-stage2_map_walker_try_leaf(), serializing all vCPUs sharing a skern_mmu
-or suser_mmu.  Even across independent per-vCPU roots, every 4 KiB
-translation fault bounces the single VM-wide rmap->lock three times: in
-kvm_pvm_rmap_begin(), kvm_pvm_rmap_map(), and a redundant third lookup in
-kvm_pvm_rmap_check() immediately after kvm_pvm_rmap_map() while
-mrmap->map_lock is still held.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D77
