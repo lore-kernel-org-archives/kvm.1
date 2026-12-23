@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032300;
-	b=LTa5JiQGpnsbYLNQSYZV5Pv+EsI1m6uHsNVM7lmxPdmubZ3YAZn7yHAazoQTrLTcKiEd
-	 ok6LP6NUkFh3nmcTyFaYf7yyPy8Vc5iBJweIuYT7DLEMUX9/v0mb3iC7aEWsT6hpO/9eo
-	 f66/JVHSUcOmY5NIyh4fcYZJ83FdyvZhUNuudcy9rp1LsVutuWgdeKlCyBX16HlU0Yc4y
-	 0RUmJYrGOZ3LIixzlz4yP0KbidmiBmxkieNJWWxciBzUNWBCbMGMrj/tyHbyOTjBobxYE
-	 nNM0/DyjggwRS0+FTF9RlAz55Ht77WZUw3iWJiUkPzDE0Iy8ELE+GfFsGEYPqW4voZw==
+	t=1798032514;
+	b=5NY1EoYv5ttGLPkIVXQnnT6+/Nfmfou9S/uelmNv8CETXRotRBuBpmHJiLWvhoZZDVqb
+	 4x8gbj6zEsZzj2Zyf4Tigfus9WyJd+34VLdZSbXtojqkNQ5SuoJPZJIPlBlErtgJcnvgM
+	 WG3IHldhKgCA32lfpLmF01x/ZrWA8dxjlhtWl+WHBmA8fibVIdVp2A3KTprYRjGwUoGiz
+	 1DxE509LgyObwDAkLW2QhCcuWy4Nbv3CpNLMvJZa/bFltvTXKnDgSd3KPx0ArVzeDXIDG
+	 9f7DQrrjBxH/g+GX4okmIMYnguSHsB7gWrRlx8V3im6H4gwzGgO17PZOmsGcidwYI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032514;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
 	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3EPLYGIGEQxGeYveoDut2IX1kxzOZCX1Qpuvpk25S8k=;
-	b=SJ+eTMwDTp4UfKbZ32JL2Mg+15gDs+DRV158x18ma1iwaGZxsYuWr1qGqd/5YuW1KPmM
-	 QdzVq4PN7Ese3qLOvjxezuy0CzmzzOchCj8HyF+G0khfjmq1Tp+NzQTVQXP2JSKt5ZtdN
-	 YOYRmUrjmgMulfU1zErvz03KQiC5l76nepEt0N4bpDSRJWyKgm6AMlhwF9wrD7uHapqRS
-	 VXrkuUGCQIEx/+Hj3ZM53JY1IhxtfjXXbiGLf6pOlM33aX01z9pF8uZ/bWfe17PK/LWmo
-	 EnXQpTZvguslCgQc3OQKrLIRCLS2/35tKWVRYzKJMOMOSoVyQpGYKEQr30EOlUFZkIg==
+	bh=E3suChIJBaglyVQ7gVKMBjywyu9VY+D2rRSJtYVifMw=;
+	b=ej/72PHcD9/XrdcXP37G7miUUjJnyGHUGwscsIWk/F1pHrezDxFUPaiTpbN9406NfpXE
+	 fYFw8Bm2AcoztmMC6pS3RSzpzzZHxgQExNWXOzCOOAIbIfnLD6hxafK3ykvJMZp25Oad6
+	 6wAbW73zeod5lKjP/gGisgfYpv7HMJ+R6FcOsCYjeUod90LhQbEhPhI3x7yfJ7xl1TMPZ
+	 DjJycNfE1jEfaYT07iObFxvNLcj6gEM6PnAvfYpKLDXDCUXTWuu6xpbECTPhDXJ8UONnd
+	 24qQPMVzpONmOF9NU7+Ol0p9Hzcq+Egb1KEL9Q+tcsfqWk/LaeYXvWDHSYbMX2wcplw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AgxLtZbd;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="d/TdMi0T";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RE4+4tlv;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AkuOWiML;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0A6606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 13:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0A6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF233606A31A
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 13:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF233606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AgxLtZbd;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=d/TdMi0T
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RE4+4tlv;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AkuOWiML
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798032298;
+	s=mimecast20190719; t=1798032512;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3EPLYGIGEQxGeYveoDut2IX1kxzOZCX1Qpuvpk25S8k=;
-	b=AgxLtZbdC+rOZEbaTLGO6HWqu4qY9CcDY+AOg8+nnwqaQBhnRwqNnQP8E1WIav8mCOb4o7
-	PYjd70KreUCPOOQ1eFsFo1wWJ0DbyU9D/Z8bDLTO4fGm9fjy3QadKsGN8qrDFpmsCxTXOh
-	QJgidRUotQtE6cMEp0cCtcD96HEPV3E=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=E3suChIJBaglyVQ7gVKMBjywyu9VY+D2rRSJtYVifMw=;
+	b=RE4+4tlvb6MAKe8Mz8zzuNIJbr7LhMLgm3WHfYfyYZeWu0DlxfI6Qm/RuRPiHCB5JBPZpL
+	h/5XfbFPdtgr8AtOTnjt5SJ54K881zEgt8iKs8ay8Bki0ay2Au73oUpsRq9hN2A2ujNF1K
+	wEWlZtvs6E8VfJDOQ0AmykAz35PPqRk=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-548-WAiJXHSQPDawPc9U9rmZCQ-1; Wed, 23 Dec 2026 13:24:56 +0000
-X-MC-Unique: WAiJXHSQPDawPc9U9rmZCQ-1
-X-Mimecast-MFC-AGG-ID: WAiJXHSQPDawPc9U9rmZCQ_1798032295
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc1c59895aso14323275e9.1
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 05:24:55 -0800 (PST)
+ us-mta-235-nqvQmErkOeStynEAOSHY8g-1; Wed, 23 Dec 2026 13:28:30 +0000
+X-MC-Unique: nqvQmErkOeStynEAOSHY8g-1
+X-Mimecast-MFC-AGG-ID: nqvQmErkOeStynEAOSHY8g_1798032509
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so17468065e9.0
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 05:28:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798032295; x=1798637095; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1798032509; x=1798637309; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3EPLYGIGEQxGeYveoDut2IX1kxzOZCX1Qpuvpk25S8k=;
-        b=d/TdMi0TZzKrgYNNFkhSuSXUB5qPLugO434miyuqHUjxcUgPVfbMldyMYsB1wYBWum
-         YYPrjpZNQ8FNYo3uzFRpN2a+2cvh115Mtay74asJJQw79h5TCpdUBTFC1lLTm62svdoi
-         Ajf+StXXKbc7EYPGsj3BO2B8j9H/hmgmxAxkxXq0w2VGhtE6gTwKAQrJhyt9RHI7IbM8
-         sX6UPCUzeIsFJJ5waLMaQMN/TqfcjsYiWy3kClLnJsjh5P7Zk80PPw+7+CVju/8ikGTX
-         g0Fwb3Zh9miJI84s77dLUUN83j+7Od8BZ/kxpNpuVuvQIKwMPecFpiC9nHH39x/pZH/f
-         J1sQ==
+        bh=E3suChIJBaglyVQ7gVKMBjywyu9VY+D2rRSJtYVifMw=;
+        b=AkuOWiMLFpLvGG1k27SQJOytZMcqY+49FFNEnGsFQs8Lpu33zTycfSwmSU0kODYAPi
+         uVZFv/SZobXIJlSdAIuc7PSkjO2ot0SmHETiv4/wciQbiI9F5T8LrwX+M0zVA7+Np6pq
+         g4/C2YSm8m1YEv7KY8SNgxTwbZAoO/bFo5wv2tw+OtD57PmDi72vm123ewwPu/c0/SX3
+         YretYXNkVthMQqxHy7jgA4JR6gZN7iDxzVs0Wk4Y4j4jcg7qTwnt2i6P07MnTbUb1BQm
+         Tzw7LTASF7al6r9xSa9//CrAgoIzYunlxnP56vB8CFhEmpW/kx4AhFFK7k3Qk1y0d2oE
+         6l8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032295; x=1798637095;
+        d=1e100.net; s=20260707; t=1798032509; x=1798637309;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3EPLYGIGEQxGeYveoDut2IX1kxzOZCX1Qpuvpk25S8k=;
-        b=pTXrZJOqrwb8DkZtN4zW78gQPXwsyOP36zro+hVyp4m0w4cs04LiwlxJJCAylqZb4q
-         G8FFokmZQxVzbismIlHBeVmJyNUeP1t4UMm88J26uMrEQ2F29wUyG9nXtDZzSkttX3+w
-         yx9bueYfLI2GCs+0IQDpec5bAec29r1NrP3MZQab1XCoQJKCcfC62XhBSax3hUz2foF2
-         GPYHplPSvPJaGXtZSX/viRwYpaVXV/u7O40pFvuikelYe8lxcmW1k6TC8Ln5zea4X/4j
-         GEjCODBeXizaV3vEkR6+sBZ2WD/1WiLDGSUyeIH1IMyXsS4vT7SUax4br6wvr4l4i8Tp
-         CkWg==
-X-Forwarded-Encrypted: i=1; AL+hErGLDmDOxqBKd5L4Y4a8OA/t682D9pDJKyoDJvNIYGhu8pWDs3hyb2WqzOSURUSF5mrrJA8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3jWiskyOABA23DgxppRCGXxbTo3obAFyopnS1C6C0RyYbsrKi
-	lCCsLcNaznsKY6TOIS36TgGPwkxrIE9v6tl/ZOfqwOV5yI/WMzF1purbJctK/Kys2SUZql8ziFZ
-	XE5hgokasVUV3EMl5IlXF1fFV4Vmfi8GO47rbZYqjcFYBpJD/uqX5+A==
-X-Gm-Gg: AZFdTZdjNfIEIU7vFXEJlTlSy6f0FjQbuXXdGjpCpTQIKWUa4eXD9gUi5dQ9j2Sqind
-	b6LMKvOUpeX/wkSOtdEtgrXFnnu9erNLS/NMzz2lKgKtjgWmI8mbR5lqhdrNHkDu4kqzNm/+9r/
-	TGfSgBByMwgPTaLnSo7CsxS2J3zdWzgHc/E5uLFEMLoXA6BOkxaGe71Hq8Q2rscyZ1VBDbmCZak
-	aFrcuNNK7ythUh/v9SfN52K8mMUfR2xq1nTJXiWzJstMAQcn0LrU6esGQBX3zZNE7l2TV337K10
-	Nii3V5PMrbaMRSVHR3chiDg+VMTRk04gLfh9TshbfsU+uL2Uvahumck4XA+kKwNKP+lfqdWznOp
-	EMkBRrKIWKnnZL6uPrL6u+R3w7MbIR+VhDizR/msG5hJxNfgvNm09xC4p0rEfN410y9Za1mD3T6
-	DUFDG+hyHkuHKig/r0GvLWg0JruQ==
-X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr101876095e9.7.1798032294826;
-        Wed, 23 Dec 2026 05:24:54 -0800 (PST)
-X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr101875725e9.7.1798032294416;
-        Wed, 23 Dec 2026 05:24:54 -0800 (PST)
+        bh=E3suChIJBaglyVQ7gVKMBjywyu9VY+D2rRSJtYVifMw=;
+        b=1j/kPzEUlQ56JAnyY/yU4YqINfKd/infn+780QGDq+4hSYocy93FPFia4RNGHZIJlR
+         gffiKR4Xhpf64xQhGHYj5p1oE7Ol16PsesoLVYMCUubxslTZAcgtCYbKN2io6lL8n66c
+         tOqDEMeZeSil/28V2oLfmDbFDsXCXb34SttNmal/v2DeBSIYc6Yt45VTlQojSItRVfCK
+         9yomNdqVg91wkB/+fSAYnU4Iciaj15EiUNO/QXumjgZ8bBKUU91/KbQhRFL0h0+7YSyU
+         EZtvjqP0fdfV56cHiWgENLNLrA4Asba4dkIfLAY+CezzLXLxX7ZsXXzj7vKdDTudTIYn
+         ogKw==
+X-Forwarded-Encrypted: i=1; AL+hErG/yPMUWgAfxLgCcumXedxZ3oZMFqxpMmn2qyLN2yOCkNgZK8WcPUYERLcfBM3cuQQYmak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkL4v2EWuR0/5ugnzOsCZW1lSvHqkqESJRcVlKTMBexvqPY7PA
+	FNmiikAq7dY3NCGIWxKXAGdC8CKbjHf813berEOKZPRT8ZQGLSuIWyGN1ABW9Yq6floJTvTjnNU
+	cxsYGsbVhqKE/jdGRSZgM/TEgCjv1oKo3qDzBOHTJiUrKepqNEL9ftA==
+X-Gm-Gg: AZFdTZfVG/357NYfnxti/00wPhxTeaNXBQr362kr4O9I2cXn9kREBqrgonv0WSdxgy1
+	wh80IIwNgHf4dBc23dcMmTUe5Vb/toFVEcuDejjzZNeiyZcUYgBpTAA+qT4GNMMvsn2ZodIjIPg
+	qhaaakgbaWMCv5HhgjRNn6wMnrvLJGGg7LaE0A7OjALggFdBcSlsU7THmIc7s6oSKSnwzPlQUrJ
+	yMOozo/64G9UXP4bReM0+me6P0f9qRc5GCIR4O1Ss3MA1ir2nEUU/vVmUcpClMAR5OY0Y21yDFJ
+	HnEhp4lXsWm2YRno/Y73/1HkiLSVwZjE38+tuosZxSERapGU1Km8xtq6b4NJvsby92ygwsOmcnA
+	Z8RthRUL7Eetfm/gBKoXwV8d6z6bgiWwhLHq5WL3/PpwPR3f3jdc9gbqDjXAOLehHpTAM/B5Mes
+	+efFo30CFvV/rN5qgMQncvR9NCGQ==
+X-Received: by 2002:a05:600c:4746:b0:4bd:cc5a:d91 with SMTP id 5b1f17b1804b1-4bdcf8ce812mr109018285e9.24.1798032509492;
+        Wed, 23 Dec 2026 05:28:29 -0800 (PST)
+X-Received: by 2002:a05:600c:4746:b0:4bd:cc5a:d91 with SMTP id 5b1f17b1804b1-4bdcf8ce812mr109017795e9.24.1798032509052;
+        Wed, 23 Dec 2026 05:28:29 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm30969341f8f.23.2026.12.23.05.24.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm23595846f8f.27.2026.12.23.05.28.27
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 05:24:53 -0800 (PST)
-Message-ID: <5647aca6-0775-48d7-a19a-896793583dcb@redhat.com>
-Date: Wed, 23 Dec 2026 14:24:52 +0100
+        Wed, 23 Dec 2026 05:28:28 -0800 (PST)
+Message-ID: <97ad58a5-a32e-4fc1-9443-ad3602fe5b2c@redhat.com>
+Date: Wed, 23 Dec 2026 14:28:27 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -130,7 +130,7 @@ In-Reply-To: <20261208153936.1773531-22-khushit.shah@nutanix.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Khushit,
+
 
 On 12/8/26 4:39 PM, Khushit Shah wrote:
 > Report blockers for named CPU models in query-cpu-definitions.
@@ -157,7 +157,9 @@ On 12/8/26 4:39 PM, Khushit Shah wrote:
 >             "name": "graviton4-v1",
 >             "typename": "graviton4-v1-arm-cpu",
 >             "unavailable-features": [
-this is not necessarily features. I would rather use blockers or incompatible-idregs
+hum sorry this is part of the legacy and you cannot change the name. At least document that an ID reg incompatibility does not necessarily match with a feature.
+
+Eric
 
 >                 "SYSREG_ID_AA64ISAR0_EL1_RNDR",
 >                 "SYSREG_ID_AA64MMFR1_EL1_ECBHB"
@@ -215,9 +217,6 @@ this is not necessarily features. I would rather use blockers or incompatible-id
 > +         * ID regs synced to the check function so we only need
 > +         * to create it once.
 > +         */
-
-The sequence below is now repeated several times. See qmp_query_cpu_props_info in 20/21. Might be worth introducing an helper
-
 > +        oc_host = cpu_class_by_name(TYPE_ARM_CPU, "host");
 > +        if (!oc_host) {
 > +            goto finish;
@@ -236,8 +235,6 @@ The sequence below is now repeated several times. See qmp_query_cpu_props_info i
 > +        if (fd < 0) {
 > +            goto finish;
 > +        }
-end of seq
-
 > +
 > +        arm_cpu_class_check_missing_features(ARM_CPU_CLASS(oc), host_obj,
 > +                                             &info->unavailable_features);
@@ -267,8 +264,6 @@ end of seq
 >  }
 > +
 > +void arm_cpu_class_check_missing_features(ARMCPUClass *acc,
-same here, not necessarily features
-
 > +                                          Object *host_obj,
 > +                                          strList **blockers)
 > +{
@@ -302,8 +297,6 @@ same here, not necessarily features
 > +
 > +        /* check sveNNNN properties */
 > +        if (g_str_has_prefix(prop->name, "sve") &&
-what if sve is off. In that case we do not need to care
-
 > +            !g_str_equal(prop->name, "sve") &&
 > +            g_ascii_isdigit(prop->name[3])) {
 > +            bool model_on = object_property_get_bool(obj, prop->name,
@@ -421,6 +414,4 @@ what if sve is off. In that case we do not need to care
 >  /**
 >   * kvm_arm_steal_time_finalize:
 >   * @cpu: ARMCPU for which to finalize kvm-steal-time
-Thanks
 
-Eric
