@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022693;
-	b=ICNbor9VTCCdEFa2nTbR8ql+swwmmdhbQmL6wo9bcArKE6kaKrFCHb2NXRc/NNwZXs0p
-	 vsUpxIJjv+0guil/u+//mBk0TGP00nE7xnoGk9RZGlRLr+pIFu3jjPwJtlyPdxGf/srD2
-	 QSy7xSB6i/FNWbRGJkIn2zXSDpJrOzDbPQSuRRg0A6s8+tvnsBn9Wl1GK1i7ovuufVlsz
-	 BJWNqTwE5Hb9ac3Qv6nkbhN7cvM7VTl8bQIG3L7Ypv67Rw4rPasHpIcEtT205oZj9cFMa
-	 hSy2PRNw243C+jHvhe7IZg6TbDmXs2NR60ygLBhENYN6NbMuwNEDORkVIe0mIcElZtA==
+	t=1798022948;
+	b=NjdesDY89daK1k1Pk/vZoJcjKrHnIPGWzGMVAaU0xLetn2Z717mZ3gKNyc4ICiqn9BWI
+	 d0o1gLZFQqt5X8SU9ZE6ljmUwlKlIo9JczFuhDfcrzWX89iTMDcxsRTQVNZBWiehfAo34
+	 8xxzNiLlzQlEOA8EdKpgJie05zjHYEwI5xtuA+OwTyeueYu6wbA9KWUX7UoGO1cPpMedn
+	 tWH9X93t3NV8MMHNB1U0PihN/vQNfoZsQcCZkyeYIzrwrVC1ENr+dIfx+cE9laV/jX5F2
+	 Jg8ITa+GuPSIZbiSRUnqprBF6T9VlmgZQNJMnduNPsG6d9O/WrptdAl0m+X9HJQEYYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6WXRtnw8Rbz1tHcSQuPcuGjkUvlTu+a0Xt3s2X17kl8=;
-	b=r+38vgRTKkKDazLOj786jb49R9oEp5WhKfkQuTrhWLe2jckKYiA9xkgeragEKJJo8eWK
-	 jAbtFXozvMsVQep/U7ky1JBtt54DMt0RLLJv1j38nO+F9wC19pAfyU1pYYJ9GB0cpthBp
-	 30V9F73Km2Gz820Fd+D4STolQrFrFfx5ZLGZopbAtRbt0G2/QFXLCIUQV2/lBeZ6Xub8H
-	 3YjgXQGulQgH+zVX0lEICV4G2K/eavlRrFfZgBGKymg577QJsLRudyIVSWCVqVqMnQhc0
-	 75zgZuPrqhkBvWAJQU99ZUuFkpMbA+akQwG6v65qRghU+xcXTG3IfNFzGkJQfTrFEzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022948;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
+	b=HOlo8VObV3GIk7jR9VioWaxJUOQ9bTO4KMofH+M/BgfldaKQ4Gtmrw4veO2fknFDVEJk
+	 EtMRZO19XLVH1Rtsh5GH9WXanXEvcu4MPUOhEea51lwYwbg171mSJDuRgINGVByBh1KTr
+	 +LG2bO+vPhE1B4aA7HhTsZrBBloXtDgT/Hu8eyNcT79gll61hI44+M4vyrDWrKV8M5Wsi
+	 ybD6Quzzz5PhVMjF9VfH1qNUdSfnzDfyLsZ+RB4trtM6UdexNgNtHoE5c7+QvgdlVT0fX
+	 7H/5qypdoM1IoTQEP6fGdvY84epIccnl73l8iULfhT/AArR76E1JcZQx4R6FTTx3i5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w0pHIW8F;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE45C606A333
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 10:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE45C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B16E606A333;
+	Wed, 23 Dec 2026 10:49:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B16E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w0pHIW8F
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso12255925ad.1
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 02:44:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798022692; x=1798627492; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6WXRtnw8Rbz1tHcSQuPcuGjkUvlTu+a0Xt3s2X17kl8=;
-        b=w0pHIW8FlctXHDqXUvXvlgC2rQabfZAp+tn1k2kS3VAPhayIExaGxOMqWWQUdgmLOi
-         EBKJ7kbFD2Gj4fcudGkZMQmtNZFTyX5BhXDQ4rq4V26ilLXE3dVt+q7xy2iCWRmcHqkY
-         8mj6omIE6e15PV3fC8un98how2B7tMQPEC8K8jVatpkweqHR2SnDj3woi5dO8DPDVw5B
-         kKMuytuXs6V3Wj6ZYVypSX/dtN29OHXLSFARnCV+5kHINAMgapj/Y8RodW4t3M+Sj4ON
-         I2hW3H+Yhaf4eNF6aGrRbUfBZi11gAqi4kwobdMgocqdVicT6UFY46wM6MFGNhaB8cDm
-         FwFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798022692; x=1798627492;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6WXRtnw8Rbz1tHcSQuPcuGjkUvlTu+a0Xt3s2X17kl8=;
-        b=E7j1rADcMlgzdneIn8H7iYnkQ/0RrqvskHcf3D4FoYJ+5LVgBUOTAz2l7uee6jvaat
-         qWWDlgwvofCUkk9seUbiABQNjrx8gjlXuNc7Qw5nEeVNb1C7SOyOvla4YLJiK63OtN/u
-         D0FyRpc+nTtqiQoYhu9F35mY6E/O7k8RkpMyMAtqxVV1S1+oBHamA+wBxtKW1xx2bR9s
-         +LYiH7Kmp6nBWAAsndLkcJzzP8eIIhKX+8pmTRGLSZMIUguYhzsVTlcakk+iI2RWpkqw
-         ouStGkUq7eLW9lNyXwbv+hxL2H2pxgB112Y4rKaG9hUcM8oqTJQcJ9cTAZggmbxYhX9G
-         /XOg==
-X-Forwarded-Encrypted: i=1; AL+hErHdSQh7xw3XehMIBmYZfMzWyzN1EFY/+/DF5/zIzuz6kk+N9KPCv8bv9r8/7GcsYloSPs8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0rmS6dmAdIH+oJzTkzOmqNWtNwNwF9V3MJuwZJoST3dPSc4hN
-	UhaG51Cch993sOvOTa3qC2UD7JCGNAOxkJRT0Ao/3RqQmB8bOtxIlnDx
-X-Gm-Gg: AZFdTZdn4iG4qnwftAbflLNwcucrDDxlVVs0Sn7+s4T5q4Y9sagg1YAFOVCsjk8jE7W
-	ZvXElx/bNTbeeNfMh7rrdKoP39jhAeKjnVN9JYrVFwsckWQRyTnwYWkdMQV5KEkV4LKSfb1kHiD
-	06STbQfLq1XAmaqVKv4qMD4bO1RoKmVFdReYLQhbR4WxzYWChZDOQ0J8QgDzP8RlJo6RHumlnLN
-	czpmkgsj+iChK4kkvZrKnf7cd6/VqEK9W7OjnL+56AHAuc9qbjiLHcwMzrB2DqkVLIzzcIuM8z4
-	xLJpvhEbyEWGacC2Fp684V6YBK9E/WaQ/qyB435LmaaqbbK7LpEy4V4rjuopkH1rpScDtl6SvPC
-	oeq08RdEPEDHmq1S+aJoB8LwGgcmoXAjbA7jgn3j4aLuGPMgBo9S2dygiPT9bi/DFs4n68mqNZ1
-	a88QwJdxctGVP9y30+bcTd7n8dz0dYtqaxHgNzhejCGIW98HgPm4M7Ab3Ij0evsTTuupxIRh39q
-	lJZFvZBEY1+FQv2Z3AdktLlhR3ZFL6jNzjjiE/ovMFqhmlSpdwspFVL/BIyZoOh//MQxd+J5VOr
-	KeiVSV/p3g9GmntQJGOOh5QAF3iEhn47c0U+YFumYV67kUnL2GtlZkUOqSIQeU12G7s=
-X-Received: by 2002:a17:903:9cc:b0:2f7:5605:4f10 with SMTP id d9443c01a7336-2f772373befmr50218795ad.57.1798022692016;
-        Wed, 23 Dec 2026 02:44:52 -0800 (PST)
-Received: from LIKEXU-MC4 ([43.132.141.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm36740135ad.18.2026.12.23.02.44.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 02:44:51 -0800 (PST)
-From: Like Xu <like.xu.linux@gmail.com>
-X-Google-Original-From: Like Xu <likexu@tencent.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org
-Subject: [PATCH 2/2] KVM: arm64: selftests: Accept NV DoubleLock compatibility writes
-Date: Wed, 23 Dec 2026 18:44:42 +0800
-Message-ID: <20261223104442.76038-3-likexu@tencent.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223104442.76038-1-likexu@tencent.com>
-References: <20261223104442.76038-1-likexu@tencent.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798022948; x=1829558948;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
+  b=D+YvG3dIyzjc6Qhcxnz1oly+kFG2wF58DCkieDt+osIxfPmfL4iby+so
+   w5TjHYr5z97Dibp2x5vAa0hxeJGLuvdy0mNwA5G1E5rgt7gOJ9wl2o8W1
+   GsAiSACX6kbWGad+nX0NMCPqdEIchIRy2KrLIJrlXP5+Kw4+X8KytJEXI
+   p6ankZXVPsqn5MOliUUGpRRulcUHS1lczopSOQZAQRGoV6y+yIAbRi/G1
+   dz6aLfbWE2TqJ4pJ17YTWoWYwEjomO9eyCeMl/nDJbAahw3D3b2PiWAXP
+   ZoKea9aXvnHZ7Os9RPenei1IbJNerf3FsGU2brYr16WkZeDBauY5umBEE
+   A==;
+X-CSE-ConnectionGUID: bV1ZLDUXSaSe7438+sKn0A==
+X-CSE-MsgGUID: pMtogGRPS5uOqIjVOacuDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7074966"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7074966"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:49:08 -0800
+X-CSE-ConnectionGUID: bMa+vLP7TmKUZaIbacCRwA==
+X-CSE-MsgGUID: /AQHANkfSCGLnFOFYBp43A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19967769"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:48:58 -0800
+Message-ID: <9b413359-7c52-4810-83f8-11631cc87cf7@intel.com>
+Date: Wed, 23 Dec 2026 18:48:55 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,57 +72,67 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 04/51] x86/tsc: Restrict recalibrate_cpu_khz() export
+ to p4-clockmod and powernow-k7
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-5-seanjc@google.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-5-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Like Xu <likexu@tencent.com>
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> Export recalibrate_cpu_khz() only for its two users, p4-clockmod.ko and
+> powernow-k7.ko, to help document that recalibration is relevant only to
+> ancient CPUs.
+> 
+> For all intents and purposes, no functional change intended.
+> 
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
 
-On hosts without FEAT_DoubleLock, KVM intentionally accepts a legacy
-DoubleLock=IMP write on NV vCPUs for migration compatibility while
-keeping the field NI. In set_id_regs, test_reg_set_fail() attempts to
-write IMP when DoubleLock is NI and fails because KVM_SET_ONE_REG
-returns 0 instead of -EINVAL.
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 
-Validate that the compatibility write succeeds without modifying
-ID_AA64DFR0_EL1, then write a genuinely invalid value (1) and keep
-verifying that KVM rejects it with -EINVAL.
-
-Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
-Signed-off-by: Like Xu <likexu@tencent.com>
----
- .../testing/selftests/kvm/arm64/set_id_regs.c | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-index 1d2cc25cb3f4c..b81523b98797a 100644
---- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
-+++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-@@ -425,6 +425,26 @@ static void test_reg_set_fail(struct kvm_vcpu *vcpu, u64 reg,
- 	val |= ftr;
- 
- 	r = __vcpu_set_reg(vcpu, reg, val);
-+
-+	/*
-+	 * KVM accepts the incorrect DoubleLock=IMP value exposed by older NV
-+	 * implementations for migration compatibility, but keeps the field NI.
-+	 * Verify that compatibility write, then test a truly invalid value.
-+	 */
-+	if (vcpu_has_el2(vcpu) &&
-+	    reg == KVM_ARM64_SYS_REG(SYS_ID_AA64DFR0_EL1) &&
-+	    mask == ID_AA64DFR0_EL1_DoubleLock_MASK &&
-+	    FIELD_GET(ID_AA64DFR0_EL1_DoubleLock, old_val) ==
-+		ID_AA64DFR0_EL1_DoubleLock_NI &&
-+	    FIELD_GET(ID_AA64DFR0_EL1_DoubleLock, val) ==
-+		ID_AA64DFR0_EL1_DoubleLock_IMP) {
-+		TEST_ASSERT_EQ(r, 0);
-+		TEST_ASSERT_EQ(vcpu_get_reg(vcpu, reg), old_val);
-+
-+		val = (old_val & ~mask) | (1ULL << shift);
-+		r = __vcpu_set_reg(vcpu, reg, val);
-+	}
-+
- 	TEST_ASSERT(r < 0 && errno == EINVAL,
- 		    "Unexpected KVM_SET_ONE_REG error: r=%d, errno=%d", r, errno);
- 
--- 
-2.43.7
+> ---
+>  arch/x86/kernel/tsc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
+> index bc4348585194..09bf10f322ba 100644
+> --- a/arch/x86/kernel/tsc.c
+> +++ b/arch/x86/kernel/tsc.c
+> @@ -943,7 +943,7 @@ void recalibrate_cpu_khz(void)
+>  						    cpu_khz_old, cpu_khz);
+>  #endif
+>  }
+> -EXPORT_SYMBOL_GPL(recalibrate_cpu_khz);
+> +EXPORT_SYMBOL_FOR_MODULES(recalibrate_cpu_khz, "p4-clockmod,powernow-k7");
+>  
+>  
+>  static unsigned long long cyc2ns_suspend;
 
