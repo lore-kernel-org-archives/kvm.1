@@ -1,68 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014291;
-	b=p25AepPQEHJmYyLGbbEo2Zirp9lZUWImc0BLf/Avi7klrvWq+5/OkvNl0WoSKcAg0oL+
-	 akoTTpVNueAyirx6JaygQ0yOTy6IrOdogk9rOrDabmbon+tzp6NO/tilwu2bAki36Nlma
-	 LWYQ3UdFhjbrg+AQu/mXw+S3O7WDuq+yamOcrhUSAtOvL0YWWbaf6S9PM5AQSJeara37n
-	 LA202usMTX9nlaDHq4+vEBYMP9R3vkPXOVAgPy47Qfbdrp7kVHp2WJcUjHTZRyxeLw31S
-	 zI29oa+uRH2fh/Wg64rZgnxMvhT8Hs2HwWiVOYoTxDRq2A59r/TiBVeL0RaEt4Yl12g==
+	t=1798014484;
+	b=F/dfrR+wWLecU3Z544Wln6S12bi6EMyyk7o1dr0xaf5oxWSpgovAo0BAiIxBpmrG97wU
+	 WeJbjmV8b/R55I0Dfq0i1+QNyLDTfOlGx08YMCA82QQJBgC46bQNVYvBUlppR/tS9Z5zr
+	 A3t/4w1IjMKhhfSNB+CAopIaU+KTe1CLt4tQ8UAN2OQ2+ZAlBkEQ0LTbZrLfNqgEgwxq2
+	 Us4oD4omoGE3SzP4gdr4+UukWZk5sw86tZ/w0P0SFiJrW4XyGfh6uqg62i+ffsJuwdCdn
+	 foNCOZQAYS3AOqaswuMN4AtPFZgNDtfey6MMcwkNSA0nH5cTF7bCuHHbfODBBY1VYxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014291;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HCPny6S86Zp88/YvFWzHyKzUgkHdOq1/lKC/OHEZyAo=;
-	b=yZtk/u1p2ZpXjlyykLPsbvvSWCbC9SvHJPca+91sy58qkLG0JJtXumAlugW010MJaeEA
-	 k7Idvv7+lR0eUsWrn3B0IMb7ekvYQzgwSAUgLYVeYQM9bq2aPbXEucF2toSNGPXhjn3qL
-	 Rq0S0pT0wJkHdl5mhNizBRmRy4wljLu1RYdMb8ldJeLDSZgaXuGIMPiQF3KPxwufu8VDP
-	 BqNPWgY1WvkW63Pr+wj8V+zzv3dAoG6+icEsaluVIy5x0vW94nnUwsupMYJhZk6zLGChz
-	 9UAc1QsdMhTUmk2ZG5Mdej01I78hE3yG60W2Mwwpt1IPHk7UuC+6VwNZ6ImHobO02Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014484;
+	h=DMARC-Filter:DKIM-Signature:Cc:Subject:Content-Type:Message-Id:
+	 Mime-Version:Content-Transfer-Encoding:To:From:Date:X-Lms-Return-Path:
+	 X-Original-From:X-Mailer;
+	bh=CvZwY7XOkr+yFehZRLG2QR2EpiyStOa18Y1plnaORAs=;
+	b=cqQ1tamPaYMxB2F9j0TEhXaeSL4fRdJUKRckNvnaA7yRWVqJNOJkBFUKJ4mnqR8S2YLd
+	 7c5Oz/sCyGORSzBknwAGz4wQWjrN6LLz+c1Mpcgx8hiZ9via7xENfsMBZO9NL6IlAMj5n
+	 2RhcloYZSwwMWpxe4ifXubVU14iEmhPuUsAnR68kPb+InRUgFxTrPoxkgjI+tJuLpK+D/
+	 pfojzeiqN4hQqS9C1RMefjjVOkMHrZchqPsA3KFApgHjEmw7pPJtz5RyOsDu+oKxQ0JMw
+	 V6MIhv/Dw79LABwliaxuw1/K/+Q5NCn06fojIlfRiThBFt1h9utZQRI4jBI/7Pl4new==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T25TczG3;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b8jsfcFe;
+	arc=none smtp.remote-ip=209.127.231.115
+Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D85606A337;
-	Wed, 23 Dec 2026 08:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D85606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA43A606A333
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 08:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA43A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T25TczG3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798014291; x=1829550291;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=HCPny6S86Zp88/YvFWzHyKzUgkHdOq1/lKC/OHEZyAo=;
-  b=T25TczG3f0kM82tlRQLD/xhUNj1XSxoCT1O7aW+yj7xedXh4PPn+ugsR
-   hTuiTqr2h6CJILbUMfPuatRsmi42OO8RYpmkeeo7geyXRnKUVPnF66rzJ
-   yB1kEdUoZFhyUGuV5BJ2ryXJoL9X4uuNex1th3l8mlqsZQIaKFhZVsniW
-   maRa0d635St0DyyBMjtr+Qvb95SwvleltAeMv92AtUGWgqVG1Djt3yShI
-   nCRkJxmABV6GwGARCR2jPL4w+0mcnZPeYT9dirL4VLR7Q+gGFH9LHchM6
-   UcxYLyxVJoiaYUo6zO1REAp7nkNKFkh/amph8FGEepUeZktwEDU8myBVv
-   A==;
-X-CSE-ConnectionGUID: 1OHGV5N/TjKTFBnNHzz79A==
-X-CSE-MsgGUID: JuwCsI8wSYyd4qbGd0TYdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7100501"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7100501"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:24:50 -0800
-X-CSE-ConnectionGUID: wehZ2ASrSz2acUUh/P37yg==
-X-CSE-MsgGUID: 6dlpHB5HRxSpZBPQ8BD1ug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19331847"
-Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:24:39 -0800
-Message-ID: <f57379ca-4d7b-4725-a74a-6d0e46fa86f2@intel.com>
-Date: Wed, 23 Dec 2026 16:24:37 +0800
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b8jsfcFe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798014478; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=CvZwY7XOkr+yFehZRLG2QR2EpiyStOa18Y1plnaORAs=;
+ b=b8jsfcFeCaLhNs5JyQoIp5kyGCZWywpNUdhngZEY5tw/CCqTokfpaOGZoxRpsjCCUGnqKx
+ hYCoi4pwWQPf6hJRpR6iZKSUt/zA3fBVHMmR6Rn9Kp4bTCgtu+3R7kcHiyMIukk0WRJOfy
+ r6XH9hiWAtxk/WS/J9Qhc49q5Ptold3TbBUo7iUXkUyi0SUTy2qZ57dsLnHRIzJIZZIL2d
+ MkkWkfMWyh7eM2qWGh49nop+q5UqRxfdhH8eTTjAK9TixOj3uxspmwgyrc1isQLntb8QOQ
+ Jz3YN9MAAW/hhlt3VuG2Ykv2Fquq6/ONgoIHB/AZzTrDPGnmaVAweiTEf/gKOQ==
+Cc: <linux-kernel@vger.kernel.org>, <pbonzini@redhat.com>, 
+	<seanjc@google.com>
+Subject: [PATCH] KVM: nVMX: Reset stale GUEST_ACTIVITY_STATE on nested VM-Enter
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <20261223082702.515766-1-liwenbo.liwenbo@bytedance.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -71,49 +56,68 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
- APIC timer frequency APIs
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-3-seanjc@google.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
 Content-Transfer-Encoding: 7bit
+To: <kvm@vger.kernel.org>
+From: "Wenbo Li" <liwenbo.liwenbo@bytedance.com>
+Date: Wed, 23 Dec 2026 16:27:02 +0800
+X-Lms-Return-Path: <lba+26b2b860c+6b03a7+vger.kernel.org+liwenbo.liwenbo@bytedance.com>
+X-Original-From: Wenbo Li <liwenbo.liwenbo@bytedance.com>
+X-Mailer: git-send-email 2.49.0
 
-On 8/7/2026 7:35 AM, Sean Christopherson wrote:
-> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
-> built without support for a local APIC, and drop #ifdefs in callers that
-> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Sean Christopherson <seanjc@google.com>
+vmcs02 is allocated per L1 vCPU and reused for every L2 vCPU that runs on
+that vCPU; when L1 switches between L2 VMCSes with VMPTRLD, vmcs02 is not
+context-switched.  prepare_vmcs02() does not write vmcs02's
+GUEST_ACTIVITY_STATE, so whatever hardware saved on the last VM-Exit stays
+in the field.
 
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+When L2 executes HLT with HLT exiting enabled, hardware takes a VM-Exit and
+saves GUEST_ACTIVITY_STATE=HLT in vmcs02 (SDM 27.3.4).  If L1 then switches
+to another L2 vCPU before the next hardware VM-Entry overwrites the field,
+and the new vmcs12 has activity state ACTIVE with a CPL3 guest (SS.DPL != 0,
+e.g. an L2 vCPU whose last VM-Exit happened in user mode), hardware rejects
+the VM-Entry because SDM 26.3.1.5 requires that the activity state not be
+HLT when SS.DPL != 0.  KVM reports this to L1 as KVM_EXIT_FAIL_ENTRY with
+0x80000021 (EXIT_REASON_INVALID_STATE, qualification 0).
+
+sync_vmcs02_to_vmcs12() intentionally derives vmcs12's activity state from
+mp_state, since VM-Entry into HLT is emulated in software and hardware vmcs02
+is not authoritative for that path; keep that.  But prepare_vmcs02() must
+not let hardware's stale HLT leak into an entry that requests ACTIVE.
+Reload GUEST_ACTIVITY_STATE=ACTIVE when vmcs12 requests the active state,
+and leave it untouched for HLT/WAIT_SIPI so those states continue to be
+handled as requested.
+
+Observed on an Intel nested setup with L1 running multiple L2 vCPUs: the
+failing entry had vmcs12 guest_activity_state=0, SS selector 0x2b with
+access-rights 0xc0f3 (DPL=3), while vmcs02 guest_activity_state was 1 and
+the previous L2 exit on that L1 vCPU was HLT.  Hot upgrade / migration of
+L1 makes the L2 vCPU context switches denser and reproduces it more easily,
+but the underlying race is reachable during normal nested execution as well.
+
+Fixes: 6dfacadd5858 ("KVM: nVMX: Add support for activity state HLT")
+Signed-off-by: Wenbo Li <liwenbo.liwenbo@bytedance.com>
+---
+ arch/x86/kvm/vmx/nested.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -2905,6 +2905,18 @@ static int prepare_vmcs02(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
+ 
+ 	kvm_rsp_write(vcpu, vmcs12->guest_rsp);
+ 	kvm_rip_write(vcpu, vmcs12->guest_rip);
++
++	/*
++	 * vmcs02 is shared by all L2 vCPUs running on this L1 vCPU, and
++	 * hardware leaves the pre-exit activity state (e.g. HLT after a HLT
++	 * VM-Exit) in GUEST_ACTIVITY_STATE.  KVM emulates VM-Entry into HLT
++	 * in software, so clear a stale HLT when the new vmcs12 enters the
++	 * active state; otherwise hardware rejects the VM-Entry if SS.DPL!=0.
++	 */
++	if (vmcs12->guest_activity_state == GUEST_ACTIVITY_ACTIVE)
++		vmcs_write32(GUEST_ACTIVITY_STATE, GUEST_ACTIVITY_ACTIVE);
+ 
+ 	/*
+ 	 * It was observed that genuine Hyper-V running in L1 doesn't reset
