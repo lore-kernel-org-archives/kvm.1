@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996656;
-	b=WsMTkodjTQBg1sOd2EpQD7J1aTWVlQKNKmIH33Cgzvm/4CGj3DO4At1qkyr9d3slD4ko
-	 K9Ji1jotowQv/PvO565s5nfyhuGob4gXxTny0t6HZoU6MdXSasiMM9Nn0C4XbJw2SD++U
-	 Hnq06pMnzFP2pYHGtSqcPgByvZLfkdf21MroLXzz1ve86vjBEgMuIhNoY8wW0P4iGmNRP
-	 5irbYLJ9WcWflpOKScsB+otlkzqUneSv7zUHkS6yqNgPLmbmLGUFXqjBa8Hj5oo8b5NP4
-	 MpgBy8LLFK6sFfyhCYMd6P/DEwbPLTWrRNyNF/pflEe1UdmVLusvuOccqqBZpQMH2kQ==
+	t=1797996657;
+	b=QXMsn0BpuJJ3HT+cKNnvy+aQoMbL66bq/nFIxFeQM571fP79TI6ouHpoOlFMXWbLE89n
+	 Ig7LZtTGQm9wMowTBhF0TbsVlD3f0KRDo5LJ82wtg8nHdcuyNtU3rgKKp8qEwl3Vl0RLV
+	 /vtJfBORPLMYmGUz8ZwmYlFA7AWEtIUl5YwNcGxVeq7iW5brkvQtDVEGiTCKNRLAlt9e/
+	 FsKyGw2U4QbARCMimr+2ZrXja2uL0aRIklSORVyaxVuPu1GGKUzK7BL/Rvbqd9kRvJBIP
+	 iU9q4IvGbebl0QU9cs8itqsvyHHzF6w2AYNW5bZfT9Zt2G+BRHQAHVmtz6fN6ci6qgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996657;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=4Nuk5GiiCH4RwCSGAciJCly2TR3djpufHZXKJzi/kd8=;
-	b=JoRvEmBBkIOyvYAnYPCNoeJi2h7P0y1S5acA10fT2oiDizRcbrAq6fQQZjaY4n7Jnret
-	 v62waoQZypcj2DvKLY7JX2Ut/GhSrq+zntifwx8vq/WU/Sm0KwOSWqba2fm5HRNZbak7s
-	 AN0B0tCnNHiuuJqL2VeBzvDCSnQkvgSDW+a8GovnICpa/UBXToFWsgEQbfCTpEzoO33LN
-	 qSdLLfxweQC556/MDhKxIuXjYF8UN4BFWoy8bVp8RZz5kzLmJ5exEWozicBduL7QxvRY6
-	 0Zs6IceST0riDM67bu5yuwDkqtDoB1E0H8sl/++FFJISYhmQFoOufPT6OAYvDeCwn6w==
+	bh=9y/oKsypETG/iQPz/8rO7+PJzX3Jv3tEHIKj1D28MEE=;
+	b=iqFxGXXFvSVYeNH2CjLxyWh5zfTladl81bh4+fiW8RfEJj0scz0yQATv48GqrL/G6JRN
+	 PBfQEO9veU+Eyq+6R+iyCJQe3X24aHmPF/KPMGlxh8ZRwzpyI1CgclRnesiWjovDpkbq3
+	 0/gTHMN3SIrjCECgDqVC0THro/Zq7BdyqedPtvFvdgnJzqPvePh5S1vII4vEuRhQ0XbEk
+	 1bTbI4+viyo5kghtIE768DW+2fBxv08M1lr4WwFWdaJrppkZ3KvPuXLLznbUoiYG04Ot8
+	 7XHxK414EaowgBpwzM4oE88ePyG5/T3khCjtzQNP+9bi8yHJqngqM5NtiyFUa1xF/KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FQiymMzh;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aec+V+OG;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEC7606A333
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEC7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B7B606A33B
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B7B606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FQiymMzh
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aec+V+OG
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=4Nuk5GiiCH4RwCSGAciJCly2TR3djpufHZXKJzi/kd8=;
-	b=FQiymMzhUeML02WspnU1TEggJHIBO4Zs2B+vGDbVGSaY0E/u1eYX6ktB2KctV95+90tDuXtKl
-	HfgOPf2Yoi50KtepYd64xNb7qhHNjdgy4/lGLaXzTpH27wp2wU6pGZvjDtd4wRmdgvtWywyqB2Z
-	Hz3IYsZIBm28+0n7QGfFn3I=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXv0NzNz12LDM;
-	Wed, 23 Dec 2026 11:29:19 +0800 (CST)
+	bh=9y/oKsypETG/iQPz/8rO7+PJzX3Jv3tEHIKj1D28MEE=;
+	b=aec+V+OG4HJc4MoWXWG9kUVQz/iAyQ6cyQodVSul6vUlkHGbvD2GZ9G9EvzmI5/aV75Jk2wuX
+	iGhS2DziIt1LZyP7+5wIDUYcI1dLSoptq5CG24UO9w741xeTtcXNf2ydjYY/KsGZEh5zXAonT7L
+	w0FFJ8H06OyQQ5yCsG9BEKw=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXn2zQczRhRy;
+	Wed, 23 Dec 2026 11:29:13 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id A4E8340561;
-	Wed, 23 Dec 2026 11:30:52 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 7788640575;
+	Wed, 23 Dec 2026 11:30:50 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:50 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:48 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 22/86] KVM: arm64: pvm: Handle system register traps and SYS instructions
-Date: Wed, 23 Dec 2026 11:28:30 +0800
-Message-ID: <20261223032939.2588-23-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 21/86] KVM: arm64: pvm: Deliver pending virtual SErrors at guest entry
+Date: Wed, 23 Dec 2026 11:28:29 +0800
+Message-ID: <20261223032939.2588-22-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,213 +82,131 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-kvm_handle_sys_reg() expects a SYS64 syndrome. At physical EL0, a
-guest kernel MRS, MSR or SYS can trap as UNKNOWN, leaving KVM without
-the register encoding.
+An EL1 host cannot rely on hardware to deliver a virtual SError. Commit
+any pending PC adjustment or synchronous exception first. Exception
+entry sets PSTATE.A, which masks virtual SErrors (Arm ARM, R_WTXBY and
+R_MMYBS).
 
-Reconstruct the SYS64 syndrome from the instruction, including the
-direction and Rt (DDI0487M.c D24.2.45). This lets PVM reuse KVM's trap
-triage and descriptor lookup.
-
-Some accessors assume EL2 is available. Dispatch only to an explicit
-.pvm_access callback in perform_access(). Inject UNDEF if it is
-missing or if guest EL0 attempts an access with Op1 other than 3
-(DDI0487M.c C5.1.1). Advance the PC only on success.
-
-The decoder can also see a read of a write-only register or a write to
-a read-only register. Inject UNDEF directly for both, leaving
-bad_trap() to warn about unexpected traps.
+Keep HCR_EL2.VSE set while the guest masks SErrors. Once unmasked, queue
+the SError before flushing the virtual interrupt controller and clear
+VSE to model exception entry (Arm ARM, R_SYZRH). Share the software
+injection path with nested KVM to select the target exception level and
+populate the syndrome.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/esr.h         |  9 +++++++++
- arch/arm64/include/asm/insn.h        |  1 +
- arch/arm64/include/asm/kvm_emulate.h |  6 ++++++
- arch/arm64/kvm/handle_exit.c         |  4 ++++
- arch/arm64/kvm/pvm/exception.c       | 20 ++++++++++++++++++++
- arch/arm64/kvm/pvm/pvm.h             |  2 ++
- arch/arm64/kvm/sys_regs.c            | 28 ++++++++++++++++++++++++++++
- arch/arm64/kvm/sys_regs.h            |  5 +++++
- 8 files changed, 75 insertions(+)
+ arch/arm64/include/asm/kvm_emulate.h |  1 +
+ arch/arm64/kvm/arm.c                 |  4 ++++
+ arch/arm64/kvm/inject_fault.c        | 15 +++++++++------
+ arch/arm64/kvm/pvm/exception.c       | 13 +++++++++++++
+ arch/arm64/kvm/pvm/pvm.h             |  1 +
+ 5 files changed, 28 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/include/asm/esr.h b/arch/arm64/include/asm/esr.h
-index a584f88dbaf9..cb59698bc04f 100644
---- a/arch/arm64/include/asm/esr.h
-+++ b/arch/arm64/include/asm/esr.h
-@@ -242,6 +242,15 @@
- 					 ((crn) << ESR_ELx_SYS64_ISS_CRN_SHIFT) | \
- 					 ((crm) << ESR_ELx_SYS64_ISS_CRM_SHIFT))
- 
-+#ifndef __ASSEMBLY__
-+static inline u64 sysreg_to_esr_sys64_iss(u32 reg)
-+{
-+	return ESR_ELx_SYS64_ISS_SYS_VAL(sys_reg_Op0(reg), sys_reg_Op1(reg),
-+					 sys_reg_Op2(reg), sys_reg_CRn(reg),
-+					 sys_reg_CRm(reg));
-+}
-+#endif
-+
- #define ESR_ELx_SYS64_ISS_SYS_OP_MASK	(ESR_ELx_SYS64_ISS_SYS_MASK | \
- 					 ESR_ELx_SYS64_ISS_DIR_MASK)
- #define ESR_ELx_SYS64_ISS_RT(esr) \
-diff --git a/arch/arm64/include/asm/insn.h b/arch/arm64/include/asm/insn.h
-index 1ce75a442638..1bfcf0edb939 100644
---- a/arch/arm64/include/asm/insn.h
-+++ b/arch/arm64/include/asm/insn.h
-@@ -443,6 +443,7 @@ __AARCH64_INSN_FUNCS(eret_auth,	0xFFFFFBFF, 0xD69F0BFF)
- __AARCH64_INSN_FUNCS(mrs,	0xFFF00000, 0xD5300000)
- __AARCH64_INSN_FUNCS(msr_imm,	0xFFF8F01F, 0xD500401F)
- __AARCH64_INSN_FUNCS(msr_reg,	0xFFF00000, 0xD5100000)
-+__AARCH64_INSN_FUNCS(sys,	0xFFF80000, 0xD5080000)
- __AARCH64_INSN_FUNCS(dmb,	0xFFFFF0FF, 0xD50330BF)
- __AARCH64_INSN_FUNCS(dsb_base,	0xFFFFF0FF, 0xD503309F)
- __AARCH64_INSN_FUNCS(dsb_nxs,	0xFFFFF3FF, 0xD503323F)
 diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index c1c83bcfb8b1..ded6bd7ce40b 100644
+index fd2c62a39132..c1c83bcfb8b1 100644
 --- a/arch/arm64/include/asm/kvm_emulate.h
 +++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -443,6 +443,12 @@ static inline bool vcpu_mode_priv(const struct kvm_vcpu *vcpu)
- 	return mode != PSR_MODE_EL0t;
+@@ -47,6 +47,7 @@ void kvm_skip_instr32(struct kvm_vcpu *vcpu);
+ #if ARM64_S390_COMMON == 1
+ void kvm_inject_undefined(struct kvm_vcpu *vcpu);
+ void kvm_inject_sync(struct kvm_vcpu *vcpu, u64 esr);
++void kvm_inject_serror_sw(struct kvm_vcpu *vcpu, u64 esr);
+ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr);
+ int kvm_inject_sea(struct kvm_vcpu *vcpu, bool iabt, u64 addr);
+ int kvm_inject_dabt_excl_atomic(struct kvm_vcpu *vcpu, u64 addr);
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 26195955048d..1824bd4571f7 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -54,6 +54,7 @@
+ 
+ #include "vgic/vgic.h"
+ #include "sys_regs.h"
++#include "pvm/pvm.h"
+ 
+ static enum kvm_mode kvm_mode = KVM_MODE_DEFAULT;
+ 
+@@ -1498,6 +1499,9 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 		}
+ 
+ 		/* From here onwards, we are commited to entering the guest */
++		if (is_pvm_mode() && unlikely(*vcpu_hcr(vcpu) & HCR_EL2_VSE))
++			kvm_pvm_inject_serror(vcpu);
++
+ 		kvm_vgic_flush_hwstate(vcpu);
+ 
+ 		kvm_pmu_update_vcpu_events(vcpu);
+diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
+index aa2011cc0d5a..d038496ded78 100644
+--- a/arch/arm64/kvm/inject_fault.c
++++ b/arch/arm64/kvm/inject_fault.c
+@@ -357,6 +357,14 @@ static bool kvm_serror_undeliverable_at_el2(struct kvm_vcpu *vcpu)
+ 	return !(vcpu_el2_tge_is_set(vcpu) || vcpu_el2_amo_is_set(vcpu));
  }
  
-+/* Both guest modes run at physical EL0. Use the virtual PSTATE. */
-+static __always_inline bool pvm_vcpu_in_user_ctxt(const struct kvm_vcpu *vcpu)
++/* Software injection must supply the exception class and instruction length. */
++void kvm_inject_serror_sw(struct kvm_vcpu *vcpu, u64 esr)
 +{
-+	return is_pvm_mode() && !vcpu_mode_priv(vcpu);
++	pend_serror_exception(vcpu);
++	esr |= FIELD_PREP(ESR_ELx_EC_MASK, ESR_ELx_EC_SERROR) | ESR_ELx_IL;
++	vcpu_write_sys_reg(vcpu, esr, exception_esr_elx(vcpu));
 +}
 +
- /* Resolve the guest's FP/SIMD permission for its current virtual EL. */
- static __always_inline bool pvm_vcpu_fp_enabled(const struct kvm_vcpu *vcpu)
+ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
  {
-diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
-index 6b8635140440..6a61a76e73fd 100644
---- a/arch/arm64/kvm/handle_exit.c
-+++ b/arch/arm64/kvm/handle_exit.c
-@@ -273,6 +273,10 @@ static int kvm_handle_unknown(struct kvm_vcpu *vcpu)
+ 	lockdep_assert_held(&vcpu->mutex);
+@@ -375,14 +383,9 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
+ 	 * nested context with vSErrors enabled, the hardware vSError context
+ 	 * (i.e. HCR_EL2.VSE, VSESR_EL2, VDISR_EL2) is delegated to the guest
+ 	 * hypervisor. Otherwise, HCR_EL2.VSE delivers it once it is unmasked.
+-	 *
+-	 * As we're emulating the SError injection we need to explicitly populate
+-	 * ESR_ELx.EC because hardware will not do it on our behalf.
+ 	 */
+ 	if (vcpu_has_nv(vcpu) && !serror_is_masked(vcpu)) {
+-		pend_serror_exception(vcpu);
+-		esr |= FIELD_PREP(ESR_ELx_EC_MASK, ESR_ELx_EC_SERROR) | ESR_ELx_IL;
+-		vcpu_write_sys_reg(vcpu, esr, exception_esr_elx(vcpu));
++		kvm_inject_serror_sw(vcpu, esr);
  		return 1;
  	}
  
-+	if (aarch64_insn_is_mrs(insn) || aarch64_insn_is_msr_reg(insn) ||
-+	    aarch64_insn_is_msr_imm(insn) || aarch64_insn_is_sys(insn))
-+		return kvm_pvm_emulate_sysreg(vcpu, insn);
-+
- 	return kvm_handle_unknown_ec(vcpu);
- }
- 
 diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exception.c
-index 08c90ff126de..1065d195b38a 100644
+index 17b7fc677dcf..08c90ff126de 100644
 --- a/arch/arm64/kvm/pvm/exception.c
 +++ b/arch/arm64/kvm/pvm/exception.c
-@@ -7,10 +7,30 @@
+@@ -6,6 +6,7 @@
+ 
  #include <linux/kvm_host.h>
  
- #include <asm/kvm_asm.h>
-+#include <asm/insn.h>
++#include <asm/kvm_asm.h>
  #include <asm/kvm_emulate.h>
  
  #include <pvm/pvm.h>
- 
-+/* The caller classifies MRS/MSR/SYS; supply the missing SYS64 syndrome. */
-+int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 insn)
+@@ -29,3 +30,15 @@ void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu)
+ 	*vcpu_pc(vcpu) = pvm_eret_pc(&vcpu->arch.ctxt);
+ 	*vcpu_cpsr(vcpu) = spsr;
+ }
++
++/* PVM has no hardware to deliver a pending HCR_EL2.VSE on entry. */
++void kvm_pvm_inject_serror(struct kvm_vcpu *vcpu)
 +{
-+	u32 sysreg, rt;
-+	u64 esr;
++	/* Retire the previous instruction or take its synchronous exception. */
++	__kvm_adjust_pc(vcpu);
++	if (*vcpu_cpsr(vcpu) & PSR_A_BIT)
++		return;
 +
-+	sysreg = (u32)aarch64_insn_decode_immediate(AARCH64_INSN_IMM_16,
-+						    insn) << 5;
-+	rt = aarch64_insn_decode_register(AARCH64_INSN_REGTYPE_RT, insn);
-+	esr = ESR_ELx_IL | (ESR_ELx_EC_SYS64 << ESR_ELx_EC_SHIFT) |
-+	      sysreg_to_esr_sys64_iss(sysreg) |
-+	      (rt << ESR_ELx_SYS64_ISS_RT_SHIFT) |
-+	      (aarch64_insn_is_mrs(insn) ? ESR_ELx_SYS64_ISS_DIR_READ :
-+					ESR_ELx_SYS64_ISS_DIR_WRITE);
-+	vcpu->arch.fault.esr_el2 = esr;
-+
-+	return kvm_handle_sys_reg(vcpu);
++	kvm_inject_serror_sw(vcpu, vcpu_get_vsesr(vcpu));
++	clear_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu));
 +}
-+
- void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu)
- {
- 	u64 spsr = ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
 diff --git a/arch/arm64/kvm/pvm/pvm.h b/arch/arm64/kvm/pvm/pvm.h
-index 6067c3416b8e..2a38df3343dc 100644
+index 343b84633182..6067c3416b8e 100644
 --- a/arch/arm64/kvm/pvm/pvm.h
 +++ b/arch/arm64/kvm/pvm/pvm.h
-@@ -8,6 +8,8 @@
- 
+@@ -9,5 +9,6 @@
  #include <linux/kvm_host.h>
  
-+int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 insn);
-+
  void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu);
- void kvm_pvm_inject_serror(struct kvm_vcpu *vcpu);
++void kvm_pvm_inject_serror(struct kvm_vcpu *vcpu);
  
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index c7d91138a6d4..35ab7bf4a9c9 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -70,6 +70,9 @@ static bool read_from_write_only(struct kvm_vcpu *vcpu,
- 				 struct sys_reg_params *params,
- 				 const struct sys_reg_desc *r)
- {
-+	if (is_pvm_mode())
-+		return undef_access(vcpu, params, r);
-+
- 	return bad_trap(vcpu, params, r,
- 			"sys_reg read to write-only register");
- }
-@@ -78,6 +81,9 @@ static bool write_to_read_only(struct kvm_vcpu *vcpu,
- 			       struct sys_reg_params *params,
- 			       const struct sys_reg_desc *r)
- {
-+	if (is_pvm_mode())
-+		return undef_access(vcpu, params, r);
-+
- 	return bad_trap(vcpu, params, r,
- 			"sys_reg write to read-only register");
- }
-@@ -4871,6 +4877,28 @@ static void perform_access(struct kvm_vcpu *vcpu,
- 		return;
- 	}
- 
-+	/*
-+	 * Only system registers with Op1 == 3 are architecturally accessible
-+	 * from EL0.  Refuse any other access from a PVM guest's userspace, as
-+	 * the hardware would, rather than emulate it with kernel privilege.
-+	 */
-+	if (pvm_vcpu_in_user_ctxt(vcpu) && params->Op1 != 3) {
-+		kvm_inject_undefined(vcpu);
-+		return;
-+	}
-+
-+	if (is_pvm_mode()) {
-+		if (!r->pvm_access) {
-+			print_sys_reg_msg(params, "%s", "Unsupported PVM sys_reg access");
-+			kvm_inject_undefined(vcpu);
-+			return;
-+		}
-+
-+		if (likely(r->pvm_access(vcpu, params, r)))
-+			kvm_incr_pc(vcpu);
-+		return;
-+	}
-+
- 	/*
- 	 * Not having an accessor means that we have configured a trap
- 	 * that we don't know how to handle. This certainly qualifies
-diff --git a/arch/arm64/kvm/sys_regs.h b/arch/arm64/kvm/sys_regs.h
-index a3cccad2766f..532b5e12e2ae 100644
---- a/arch/arm64/kvm/sys_regs.h
-+++ b/arch/arm64/kvm/sys_regs.h
-@@ -102,6 +102,11 @@ struct sys_reg_desc {
- 	/* Return mask of REG_* runtime visibility overrides */
- 	unsigned int (*visibility)(const struct kvm_vcpu *vcpu,
- 				   const struct sys_reg_desc *rd);
-+
-+	/* PVM-specific trapped access, if non-NULL. */
-+	bool (*pvm_access)(struct kvm_vcpu *vcpu,
-+			   struct sys_reg_params *params,
-+			   const struct sys_reg_desc *r);
- };
- 
- #define REG_HIDDEN		(1 << 0) /* hidden from userspace and guest */
+ #endif /* __ARM64_KVM_PVM_H */
