@@ -1,87 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987821;
-	b=SF18BrzLO/tKjjmM+LLkISpMn/AV+6d7SUsqzxZ88D47brv4RHDOaAnDRCUHNRTNwxbB
-	 ielDy66p6b6JXD/FGhH2qnkF/NFBwdWXTLHzb8Z2vDA9PGYSwHdXDZs5TL7Mxc+OEThTG
-	 0WMu4WT2q76yQ786Xjdaro/MPOotIQkPBrxLP9wTKFXeB6myJc536Vs5uMFIdQHHbpU2A
-	 WjquiUnzh9KBOc9gTTaxD3dEb+Qc/kvJDdeJO92ZGJYYKX7wkHfsHhbbzd3yUkOZm9thK
-	 FSI7swnRqGenSKe8yfS7ka/i6X+yEgi1xyDBU4qo6ZJyo3FRmQLhjEidrXiELH+EJlg==
+	t=1797992312;
+	b=iTqogHgtHqOIjH1V9gpWWj9IMCx8KAsYjQwHJe2LJ5LcsbmWqPmsM/3UTR5QISydAmyY
+	 rHaZlQYFr4s75PBC1x610wzBbxcFk/TILu1zTGSPKR0rctJTQZCpsPeT5YFhYBT5T/I82
+	 DFlIKVPZf2YWHXrryDjCcWOMaIW7NQXyiSO/rFzBEjDx7w0m+Brvl4+XW4oC1Oe+BBgok
+	 fgKnPXiLvtkfiMFSHGxJtw9L9CeHLufXf+87fxkjyZbsLPJzFX0Gh1HXYzzz0zKVgID+7
+	 pRtAElm9XdDYr3k8ts/yep235jAX2Cs6noBhNc7LPcwZHBbXvCBRKbB8KwVWNO17yZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987821;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
-	b=apRLkPLfJ3SKhhvZByuKsYc+8Pt1deVBbhpgay9GW+RY37uc9WtuiV9EezKgG0wXN3sl
-	 p7pepTs7WKoDf/E7R8mn+OUVcersTGyF2AfpGLIbkC0cYQnEls6QHhBUol+m9hwkM6iVD
-	 8zwJN2BH9Y/K4QPBPUEwvnNjgv5Mlk3oWLTFprB746fl89eiVBcvoBuZYn0CBRhVfPog2
-	 0G16bCu9UgaZUkb/jkYkRm5dTao73njpdP2xUIU1Uay/5uH4vVAM7DKUaltiL+sFW6Xej
-	 VxPZgjSV5px3TRuOlGUOqjWbVtv0fs9jEtZaz+1kTv2sJkycuA/Y5/tDMu/G9ncWODw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992312;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=6iu39mtTVb3I5YypIycvJJBBjZgPmGeEotSBItaRRfI=;
+	b=jOgd2B50uflhb//aswbjwD+3ORmlJ+4oV6+zK6xZJtjcJ2QDdAhnRwTl/uSfak/SAwD6
+	 8xPzTlJiUIEDKIeAV/Wqn01xXO1IaZVXUD5xu1TgieSlk/9pwZfCJr88zlWeWWyRjpEcz
+	 nAFP5IUzFy7Rb5iMGV33BE9CQiCaqaHzOiIk7RtHOr34xEZyC/ba4gBedRDRpIliFjJ4o
+	 O7ktNe/H3NbiYMy2GEJeCkB4josXZ/+sfGyxYMH4DBcpPi8BNMtQrXm0PsWxsECTZDhBn
+	 L3SkIiNe6d9Q1fJHQwEo9Lh4Miu6/0iDRya7r3L5EiBt7OPZwucie5OGm20/fg5Babg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB4A606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 01:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab58f2d41so3123988eec.0
-        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 17:03:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797987820; x=1798592620; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
-        b=voO27zwSCVvXhkBPg2pZi3uJJ+U5jBU7hcUaUrW+jqmyqHTB5cpOwFTj6QBd4ZvBfl
-         g/6GW2MpzD1UA1qmHciWV/kRFTbmf8doO6PuoZCzEHFhPML5+JT0aTR54j5Ebx82N24t
-         4GFc571YMTyp6heeNY9QlfqAt9VbLjsZ9YfB7kSzuFKXOltHHSNFenQnn09NsQUhv4QQ
-         Yw6Mi5ISCso+i/qxtZYjHvEvhTQrojCHbB5Vtb++nXTFpk29H4nLs01X5fumpcu0qkR0
-         5zkRgpV98Xv4wxL8qNRISX9BBr4wpPRW4K+VncPZyJPe1rOoDYUmtHnSaaAioIEAImq7
-         1J7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797987820; x=1798592620;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
-        b=dwKo385nTsLyzZNDuaEXIAvjqIYxdIqV5nNEM/5R297EWnJ2sAiRue8rmj0uDhtrak
-         6P6eEw3mqBndAVcj1gqXGCLQlGKpWS6uohppLqkklHekgv0Wm6iBjz2cC6LMA+Vaoq+l
-         tNyDdiWTX2fEX+co7IucQJM2aSN3m6v8i0YjUTukIUuPcNaP8zuX5RJ9tdUP/ZilwcgZ
-         TgIWS437EKc5HwWEJQpHxcUCcfYaEEveUUEBjF09UOR6MRtMbxCwQcQ4d997eoKNBsZT
-         IYT1FTNdVZfPE/A8CdaXm531hR3W1DSjgZEslY2s7snxogMZrOJSFSF/N3FEHBiSCaG3
-         mNnQ==
-X-Forwarded-Encrypted: i=1; AL+hErE8m2LYhAL++FNlU/3mKVGmM+DlIFEZTxuR5xzFsYONun1IRIPEhVoef7yrbx8o1x0kIVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwhrKPJsY+oo7dEqAa7mB1S/LdYennvfvCP3x+ljR64GyEdauL
-	dPioj1Lz9O1v12f+CuqBGO0rG87QHjSZyc4i6PwHg17YaTGyMNQUoidI
-X-Gm-Gg: AZFdTZc9OOF6OCmMEpB2D79VPOGYb+T6i0bbZnmm4z/0wnGcIgu0LJwdW8W7SspDvXv
-	Idd3isNQ2Xt4FuNFG7ys9nhi5TJ4dlX0cvzJu6sheCSwx8ftw4YFSkcSZwSIAXjVofCKQ43z4Ta
-	arFFrXFOZE502mZL6CcVHer8DJNQaep51EOa3vfOlIUTzO7YAIt35fk5CYc8fM56jRcvv+/sD5E
-	cqOgaYZIr5qVSWqOU5TKy03cM3vD9L2b+B0EJtcZ1qyzLawOZxtKv+53vpebaafOaR3553gGiu7
-	vgxqeahUC0/SOxMOFZYjznsxg8qf2MLCcsXTyCDI4ylcHbX1m5an5h0oF4Kwgogu30XHZyURuHh
-	pM+Qh+AQ9pwkVX3B6NtGP7EWEfXvMaP3/t4A+2ZHJnun/aP8nxJdCgSn6YeKAOA/pos9tUT8m3n
-	YwAlXhRv+fAu1AlPmNSicGr8kRXxuBbSuFSQYZg/ygKnFa/HPd8ukcF0zvEMbgRAREJ0TVOD1ng
-	AsnF1/yMnBLX0JSXaRaMnadZQCF01lqRsq7ZKgqjGh50+zf7KETNfdw/inCJAifHjzsMa0oCYbS
-	92MZrymvxFhn2s4EvdSZFAOy05e5E+mv0rk75qSkAkShNqHQznMvucRLh29Oty3bfoGwDUlyiId
-	Kz1710HsVJhQm57RvpmHCqY9b
-X-Received: by 2002:a05:7301:3f16:b0:387:cb1:2214 with SMTP id 5a478bee46e88-38b2790d954mr4979333eec.22.1797987820121;
-        Tue, 22 Dec 2026 17:03:40 -0800 (PST)
-Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm37058729eec.17.2026.12.22.17.03.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 17:03:39 -0800 (PST)
-Message-ID: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
-Date: Tue, 22 Dec 2026 17:03:38 -0800
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C264606A681
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 02:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C264606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8CxyLV0Lytr+G0rAA--.11922S3;
+	Wed, 23 Dec 2026 10:18:29 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxNs1yLytrw5BAAA--.47799S2;
+	Wed, 23 Dec 2026 10:18:28 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Remove lock parameter from
+ kvm_flush_range()
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+References: <20261222114329.2019762-1-maobibo@loongson.cn>
+ <sashiko-outbox-284226@kernel.org>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <7e264935-e179-fcf0-e96e-ba15779d8b19@loongson.cn>
+Date: Wed, 23 Dec 2026 10:19:35 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -91,81 +54,89 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Florian Fainelli <f.fainelli@gmail.com>
-Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
-To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>,
- "Maciej W. Rozycki" <macro@orcam.me.uk>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Kevin Cernekee
- <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>,
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>,
- David Daney <ddaney@caviumnetworks.com>, Atsushi Nemoto
- <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>,
- Kevin Brodsky <kevin.brodsky@arm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, stable+noautosel@kernel.org
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+In-Reply-To: <sashiko-outbox-284226@kernel.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxNs1yLytrw5BAAA--.47799S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxGw18tr4rKFy8Cw4Dtr4rXrc_yoW5Jw13pF
+	W3ua9xJr4kArWv9wsrK3WxuFyfWw4kWFyUJwn8KrZYyrZ8X3Z8GFW7JrySkFWkXrn3Ga1j
+	vFW3Xryrua4YvFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
+	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAF
+	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxk0xIA0c2IEe2xFo4
+	CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
+	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MI
+	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
+	14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
+	W8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07UWHqcU
+	UUUU=
 
-Hi Théo,
 
-On 12/18/26 12:42, Théo Lebrun wrote:
-> Hello all,
+
+On 2026/12/22 下午7:54, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] LoongArch: KVM: missing Fixes tag for
+>    kvm_arch_flush_shadow_all() lock fix
+> - [Low] LoongArch: KVM: inaccurate commit message and missing Fixes tag
+> --
 > 
-> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
-> They have clocked a few hours~days each, running part time with runtime
-> checks (to detect bugs) and part time without (to measure latency).
+> commit 04a5b62b630d196ca79344901a972c5dff096c62
+> Author: Bibo Mao <maobibo@loongson.cn>
 > 
-> Cyclictest worst latency numbers are good, going from 12ms to 115µs
-> worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
-> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>> LoongArch: KVM: Remove lock parameter from kvm_flush_range()
+>>
+>> kvm_flush_range() currently takes a parameter indicating whether it
+>> should acquire mmu_lock. This was needed because some callers already
+>> hold mmu_lock. However, with the kvm_arch_flush_shadow_all() API,
+>> the shadow-flush path is invoked when the VM is destroyed, so any
+>> savings from skipping mmu_lock are negligible.
 > 
->     # cyclictest -m -S -p90 -i200 -h400 -q -D600
+> [Severity: Low]
+> Is this description of the callers and locking accurate?
 > 
-> Please note that a good chunk of this series is not strictly required
-> for *my usecase*. The goal was to make a read-through arch/mips/ and
-> fix glaring issues. Hopefully others can test and report back; I can
-> give pointers to anyone unfamiliar if needed.
+> kvm_flush_range() is static and only called by kvm_arch_flush_shadow_all()
+> and kvm_arch_flush_shadow_memslot(), neither of which holds kvm->mmu_lock
+> (if either did, unconditionally taking kvm->mmu_lock here would
+> self-deadlock).
 > 
-> Below is a list of patches. A star means it is code I can run on my
-> targets. The rest is all theoretical (because platform-specific code).
+> kvm_arch_flush_shadow_all() is also not limited to an exclusive VM-destroy
+> path.  It is called from kvm_mmu_notifier_release(), which runs before the
+> notifier is unlinked in both mn_hlist_release() and
+> mmu_notifier_unregister().
+> 
+> Because of that, it can race with a concurrent ->release call, other MMU
+> notifier callbacks, or active vCPU page faults.  The commit message should
+> describe the concurrency fix rather than framing this as a cleanup.
+I am not familiar with MM subsystem. From AI prompt, there is
+a race condition between mmu_notifier_unregister() and 
+__mmu_notifier_release(). Assume two tasks, one calling 
+mmu_notifier_unregister() as a result of a filp_close() ->flush() 
+callout (task A), and the other calling mmu_notifier_release() from an 
+mmput() (task B).
 
-I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte 
-(SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a 
-number of fixes that had to be done to be able to enable PREEMPT_RT, I 
-could submit the platform specific ones. You probably need to take this 
-on your patch series since they are not platform specific:
+Will add fix tag and modify commit message.
 
-MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
-MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
+Regards
+Bibo Mao
+> 
+>> Drop the lock parameter and always take mmu_lock inside
+>> kvm_flush_range() for simplicity.
+>>
+>> Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+> 
+> [Severity: Low]
+> Because acquiring kvm->mmu_lock in kvm_arch_flush_shadow_all() fixes a
+> race on kvm->arch.pgd that can cause use-after-free or double free of
+> page-table pages queued on ctx.list, should this include:
+> 
+>    Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
+> 
 
-https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
-
-Thanks for doing this work!
--- 
-Florian
