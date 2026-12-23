@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000697;
-	b=38U0DIFtoAw8vSu3fD/BWsyUYdOHpDFW734qWFY59IhV9pV2Gsvwt9D29nOJSbAK6tX4
-	 NfUO7YllNbkCw8eVIUMO3jAigl9hljBLt8r73DH9lG8oMVhx6HnjFiwPkLe4/JrvWdEic
-	 87QFZLuN8AOYTXqst7uP3ZC65J8+tz+T6WKdR58gTL9Hai+qRV+8ZynYuYFhhe9+GnK3a
-	 BOJa2iK8mqcEH7J95XpGOdwjl+55bcwH71IjjCbT385ug8wox87Hh+cEHLfqyR6CpJZTR
-	 ZZafwcLdZsTDrbVHvxZRXJiffzeDzJM8VnafPG7gztaXNTdq0sbO2SW6SXKM5ZCvlqg==
+	t=1798000713;
+	b=3cGlelxqtRzU3LZufEF+3EQpO5puBrKdRVDx+iZLZPuhDDNZrDLtn6dm79fW7SBCXIa4
+	 QODs6AD9DQUG1Fm5eB39qtURreL4AacrL6en3ADinsrI4rdCvu9mkLHMVZP6VRPsONPMl
+	 uBRa8Hq/cy72v6ZTfbTmf38TPNa84zDHwQspdEzgxGEMhFTaA2F1BsqjO6oKdYT927/Fu
+	 aArSsidedP/yNMYC/pW3Of5UKLi3RH9B0yP0MHSemz0mgiEJ1F59Won5ZEZ6bsAW5a1bZ
+	 Hoiu9gA8sBPuyyGAg2gYW+Rv+1YMz2Q58u7+a5gfwQTNNjdcdB9nXh44eKgqDJb3jQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000697;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wI0WnzlGVsoN/uPbnZXOgADqPcySryx+FefldyPGBeQ=;
-	b=nOXTzFdtQ7U9hwRFhZo7Q5Wka9Wg/yRJ2ES0YA9sqF/FafqTn7WYT6nfjNcJmXeTvHsJ
-	 l9gQwzgyMbw6SXAAw3jC3Ykxk0O4uXemfXoatMhxO92TeeHoezvmADotSGZnRZ9Y9/h1v
-	 Xn1wzkyC5n2v17TLHlsHLTxfMkLcjIszoRCu4kvJWxYR72VbkRkBdd8HEzqOJlkLpr8YJ
-	 l2vUmfF9/hfMab3+S4/v+fHZHWz1ujWldAqXbA8ahnpJRUe7EF8ftJ+6VMCjuA6x5ndHK
-	 wXRmcWx5KYAAmrpYv4BsBIbNpxyYseDPjUTLfwn8pCerWAEF7hF4gbs5GtWVNP2hqfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=fMOtdvkVFB6kyS2FtQVfDWS2ac9oAVVBIKPKhcp4K4M=;
+	b=P6dAZzmxU7n4XjsjT22JLAy9jSuR2iNV6iOeysbtUdvgOl+qagICF6vNztqHP3zz2tkQ
+	 NJJj+k11AKyGQFGkKJuwUAYUy+1270rZaOK5F/1SE/N5n3lF6IaEIOSb+WJbD6AgH/V+c
+	 lLEN5llgBmzW42CVrhdpY4mbWaOAr4p1ABc94JVx1atA41Afikbr4VLmHtT96DA4r50gx
+	 wZlX2yjsHU3QuIuXHbB51kpuDbXc3BlPS/19ED6h5YGNyzx/YVOgy7+IkWEmw/qIlog6Z
+	 J8TIAM9nRoB46DO8E+SkncsP38rcMUwarL7kl910aR5acH2ddfcjfGsJ+Tz6BkHKA9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrSJ+O9Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dingelish.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="BqV/JvVt";
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2487A606A31A;
-	Wed, 23 Dec 2026 04:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD869606A31A
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 04:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD869606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dingelish.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrSJ+O9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FEB1F000D9;
-	Wed, 23 Dec 2026 04:38:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000696;
-	bh=wI0WnzlGVsoN/uPbnZXOgADqPcySryx+FefldyPGBeQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GrSJ+O9YoIEoYvbxLxww5EPEPl3rlinxwFQQUXuZ4XvUxFqu3vKAq6i5xwEMKHttx
-	 ygeLq4UVL7H8govyW9/Up2kssrvapvtIRZQuqV543rp3Rqvm8EAjskyiIw1QT08L6X
-	 Mk+ejyYlIIxO84W6qU4dcwzVCFl9XhCHo82tQCQ7tA45/D0yf5Ru4imc7AlSH+aECr
-	 m7Eqf9YKJgf/Oa+KufCwZK6hCBVoazmdlCn7bFynPtkzMrZY492y2eNV+mycjkj+pe
-	 sXAGcxHn26PeKDu+NffW+7MfTqXlf1LT4BFS1Ov24/QNZTpuFAZBvDNut48P7WkfEp
-	 /5BhSz+wwYy/A==
-Message-ID: <sashiko-outbox-285512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 50/86] KVM: arm64: pvm: Manage shadow roots for
- guest kernel mappings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kunkun Jiang" <jiangkunkun@huawei.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261223032939.2588-51-jiangkunkun@huawei.com>
-References: <20261223032939.2588-1-jiangkunkun@huawei.com>
- <20261223032939.2588-51-jiangkunkun@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BqV/JvVt
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1383723dfddso2042951c88.0
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 20:38:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798000712; x=1798605512; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fMOtdvkVFB6kyS2FtQVfDWS2ac9oAVVBIKPKhcp4K4M=;
+        b=BqV/JvVtSS1XYtvpLY38CsDAYfmbXiADwkBEVM7z0S/Q9o0kX4qYuS1njm9ud/pFT9
+         6Jj4P9sb1PBg9iw903kc7W00p+JTSp6mPMP2NpMwTkFBhPyBBftFR4Wm5nBPh9i3OMw9
+         v66yBtZ6SyTvjEqY8ey0OWrMfXdiehyKjx/dIiU33TxqTQoQgRL71DeytTWNVSBDjRa+
+         tC+o3W+p4jxNBnW2C3bnomZwYytxta5fyOEqpvqfxsvWwysBe0c8r6bmiiFbpLrTKxkh
+         GwyZt0tOMnkcNwAThs/TV7j4JoOUcDXrXFVmrvKwO6fEpvPiF9XkQoijuu1lzU/wDxBS
+         PUCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798000712; x=1798605512;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fMOtdvkVFB6kyS2FtQVfDWS2ac9oAVVBIKPKhcp4K4M=;
+        b=QhmuLel5hxOu5n6qJmY7rG9NYYHNVDwFUA0FhfSEPusO3+61HRsdDqKzrl76ijAnKA
+         +bl7YyAQLnyG55JRj2uV3RD7Wsw5+0iC/tGY+Ge8eaBnO3+dT3z/VFC77omHhZTZmdPp
+         iy10j7UIjh2rT9IVSkOf/xIwdmfwn0t/7+Nwv6HMFT2WZyO+cb6DQo+5U68f78Du4+tF
+         91gF464AEiz/AiNnY699HZE1O2kwGciehHfbUOVDJVnj8amnmKlu5eCnQz9Cm3V6JMMB
+         4pzQ6MakBBn2mFzvKFwbmHLuAA2ER1DAG12lG2SSkesrSRmTXxtnTZ3ocGg8mq20T/+1
+         ZKag==
+X-Gm-Message-State: AB4q+uHO6LbImV45MuMivqkSHcUiGJ9Ue0FXvASEoeMyb0AN9oRVBWty
+	JG9HStQZ7jXscjeX2+V34A+i5jp5Jog5fwUhjW0kBjHdGxATBG643ceIChdQMtZGD/qcXko6TVh
+	rX8UGJjJJH/Ir+r+b0Q==
+X-Received: from dybse15.prod.google.com ([2002:a05:7301:490f:b0:38a:b2af:d47])
+ (user=dingelish job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:dc11:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38b181e7552mr6269363eec.3.1798000711724;
+ Tue, 22 Dec 2026 20:38:31 -0800 (PST)
+Date: Tue, 22 Dec 2026 20:38:23 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,182 +74,136 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:38:13 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223043827.2150645-1-dingelish@google.com>
+Subject: [PATCH 0/4] hw/i386/microvm: Keep PCIe MMIO64 below TDX/SEV attribute bits
+From: Yu Ding <dingelish@google.com>
+To: qemu-devel@nongnu.org
+Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sergio Lopez <slp@redhat.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Richard Henderson <richard.henderson@linaro.org>, Marcelo Tosatti <mtosatti@redhat.com>, 
+	Zhao Liu <zhao1.liu@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, Michael Roth <michael.roth@amd.com>, 
+	Yu Ding <dingelish@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] KVM: arm64: pvm: redundant TLB shootdown storm in
-  pvm_unmap_mmu()
-- [Medium] KVM: arm64: pvm: O(vcpus) skern scan and cacheline bounce on
-  user switches
-- [Medium] KVM: arm64: pvm: missing dsb(ishst) after populating PGD in
-  pvm_copy_host_pgd()
-- [Medium] KVM: arm64: pvm: kasan_free_pud() frees host PUDs borrowed by
-  kern_pgd
---
+This series fixes 64-bit PCIe MMIO window placement in microvm for Intel
+TDX and AMD SEV/SEV-ES/SEV-SNP-based confidential virtual machines, as
+well as guests with guest_phys_bits < phys_bits.
 
-commit bb1b317622a7b0da2ff0d1eddb17feb1aa8320f1
-Author: Kunkun Jiang <jiangkunkun@huawei.com>
+Currently, microvm enables host-phys-bits=on and places GPEX's 64-bit
+MMIO window in the top quarter of [0, 1 << phys_bits). For example, in a
+TDX guest with GPAW-52, it is [0xc000000000000, 0xfffffffffffff]. That
+placement breaks 64-bit BARs in two cases:
 
-KVM: arm64: pvm: Manage shadow roots for guest kernel mappings
+1. guest_phys_bits < phys_bits (hosts limited to 4-level EPT/NPT, or
+   -cpu ...,guest-phys-bits=48): the window lies above the highest GPA
+   that KVM can map.
 
-This commit allocates and manages per-VM pools of shadow TTBR1 kernel roots
-for PVM guests by copying the host PGD with EL0 access denied and leaving t=
-he
-final entry for the guest kernel subtree. It also pre-populates the host PUD
-tables and prevents memory hot-remove from freeing them while PVM is active.
+2. Confidential guests, where the topmost physical address bit is an
+   "attribute" rather than an address bit (bit 51 on 52-bit hosts, bit
+   47 on 48-bit hosts):
+   - Intel TDX (GPAW-52 / GPAW-48): bit 51 (or 47) is the shared bit.
+     KVM's tdx_emulate_mmio() clears it before forwarding the access to
+     QEMU (e.g., 0xc000000000000 -> 0x4000000000000), so the access
+     lands in unmapped space.
+   - AMD SEV, SEV-ES and SEV-SNP (cbitpos=51 / 47): the C-bit is
+     removed from physical_mask by the Linux guest in sme_enable(), so
+     it cannot map the BARs at all.
+   In both cases modern virtio-pci devices fail to probe with "device
+   uses modern interface but does not have VIRTIO_F_VERSION_1"
+   (-EINVAL). As a result, both virtio-net-pci and vhost-vsock-pci are
+   unusable in microvm,pcie=on confidential guests.
 
-> diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-> index 85fd9614e0e66..252baae3eb2e2 100644
-> --- a/arch/arm64/kvm/pvm/mmu.c
-> +++ b/arch/arm64/kvm/pvm/mmu.c
+Project Oak users have had this issue since 2024
+(https://github.com/project-oak/oak/issues/5044). They rely on my stupid
+workaround in system/physmem.c. This series addresses it with a few
+minor changes:
 
-[ ... ]
+- Patch 1 makes microvm prefer cpu->guest_phys_bits over cpu->phys_bits.
+- Patch 2 adds an optional usable_phys_bits() callback to
+  X86ConfidentialGuestClass and clamps the microvm window to it.
+- Patch 3 implements it for TDX: 51 for GPAW-52, 47 for GPAW-48.
+- Patch 4 implements it for SEV/SEV-ES/SEV-SNP (SevCommonState):
+  MIN(phys_bits - reduced_phys_bits, cbitpos).
 
-> +/* Keep host mappings usable by EL1 but inaccessible to the EL0 guest. */
-> +static int pvm_copy_host_pgd(pgd_t *pgd)
-> +{
-> +	unsigned int i;
-> +
-> +	memcpy(pgd, init_mm.pgd, PAGE_SIZE);
-> +	for (i =3D 0; i < PTRS_PER_PGD - 1; i++) {
-> +		pgdval_t entry =3D pgd_val(pgd[i]);
-> +
-> +		if (!(entry & PTE_VALID))
-> +			continue;
-> +		/* With a 4K host granule and 48-bit VA, level 0 is a table. */
-> +		if ((entry & P4D_TYPE_MASK) !=3D P4D_TYPE_TABLE)
-> +			return -EOPNOTSUPP;
-> +		/* APTable[0] denies EL0 data; UXNTable denies EL0 execution. */
-> +		pgd[i] =3D __pgd(entry | BIT_ULL(61) | P4D_TABLE_UXN);
-> +	}
-> +	pgd[PTRS_PER_PGD - 1] =3D __pgd(0);
-> +	return 0;
-> +}
+On pc/q35, the 64-bit PCI hole starts above RAM and BARs are allocated
+by firmware, so we only change microvm here. Regular guests with
+guest_phys_bits == phys_bits (or 0, the default under TCG) are not
+affected, so the microvm ACPI tables in tests/data/acpi are unchanged.
+microvm does not support cross-version migration, so no compat property
+is needed.
 
-[Severity: Medium]
-Does pvm_copy_host_pgd() need a dsb(ishst) before returning?
+Patches 3 and 4 depend on patch 2. For stable backports, the series
+needs QEMU 9.1 or later, which introduced guest-phys-bits,
+X86ConfidentialGuest and sev-common. For 9.1 to 10.0, which do not
+support Intel TDX, patch 3 should be dropped.
 
-Neither kvm_pvm_init_mmu() nor pvm_alloc_mmu() emits a dsb(ishst) before
-publishing kern_pgd_phys.  Without ordering these plain stores against the
-hardware table walker (compare init_clear_pgtable() in arch/arm64/mm/mmu.c
-and __kvm_pgtable_stage2_init()), a CPU installing kern_pgd_phys into
-TTBR1_EL1 can observe stale zeroed or unrestricted host PGD entries, causing
-a host EL1 fault or bypassing EL0 isolation on the first walk.
+Testing
+-------
 
-[ ... ]
+Guest: Linux 6.12 kernel and stage1 (initramfs) from the Project Oak
+containers stack (https://github.com/project-oak/oak), booted with Oak's
+stage0 firmware on microvm,acpi=on,pcie=on with virtio-net-pci (and
+vhost-vsock-pci for the full Oak runs).
 
-> +static void pvm_unmap_mmu(struct kvm_pvm_mmu *mmu, bool may_block)
-> +{
-> +	/* A copied host root borrows only this context's guest subtree. */
-> +	if (mmu->kern_pgd) {
-> +		kvm_pvm_set_kern_pgd(mmu, 0);
-> +		kvm_call_hyp(__kvm_tlb_flush_vmid, &mmu->mmu);
-> +		kvm_stage2_unmap_range(&mmu->mmu, PVM_SHADOW_S1_KERNEL_BASE,
-> +				   BIT_ULL(PVM_GKERNEL_VA_BITS), may_block);
-> +	} else {
-> +		kvm_stage2_unmap_range(&mmu->mmu, 0,
-> +				   BIT_ULL(mmu->mmu.pgt->ia_bits), may_block);
-> +	}
-> +}
+Intel Xeon Silver 4509Y (phys_bits=52), Linux 7.3.7 host, TDX module
+1.5.06:
+  - TDX GPAW-52 (-cpu host): window moved from
+    [0xc000000000000, 0xfffffffffffff] to
+    [0x6000000000000, 0x7ffffffffffff]; virtio-net-pci and
+    vhost-vsock-pci probe, and the full Oak container workload boots
+    including TDX quote generation.
+  - TDX GPAW-48 (-cpu host,guest-phys-bits=48): td_info.gpa_width=0x30,
+    window at [0x600000000000, 0x7fffffffffff]; same result.
+  - Non-confidential KVM: -cpu host unchanged at
+    [0xc000000000000, 0xfffffffffffff]; -cpu host,guest-phys-bits=48
+    gives [0xc00000000000, 0xffffffffffff].
 
-[Severity: Medium]
-Does calling kvm_stage2_unmap_range() after detaching kern_pgd trigger a
-redundant broadcast TLB shootdown storm?
+AMD EPYC 9124 (phys_bits=52, cbitpos=51), Linux 6.16.3 host,
+-cpu EPYC-Genoa:
+  - Before the series (096b0687e6), SEV (sev-guest, policy=0x1) and
+    SEV-SNP guests both get the window at
+    [0xc000000000000, 0xfffffffffffff]; virtio-net-pci BAR 4 is
+    assigned at 0xc000000000000 and the probe fails with -EINVAL.
+  - With the series and reduced-phys-bits=1, the window moves to
+    [0x6000000000000, 0x7ffffffffffff]; with reduced-phys-bits=6, to
+    [0x300000000000, 0x3fffffffffff]. In all four combinations (SEV
+    and SEV-SNP, each with both values) virtio-net-pci probes and eth0
+    comes up.
 
-kvm_pvm_set_kern_pgd(mmu, 0) and kvm_call_hyp(__kvm_tlb_flush_vmid, ...)
-already disconnect the guest kernel subtree and globally flush the TLB.
-kvm_stage2_unmap_range() then walks the 512 GiB window in 1 GiB chunks and
-repeats broadcast TLB invalidations across all host CPUs on every chunk or
-freed PTE.  In kvm_pvm_unmap_all(), this repeats for up to 2 * online_vcpus
-contexts while holding write_lock(&kvm->mmu_lock), stalling all vCPUs and
-degrading host TLB performance.
+AMD EPYC 7601 (phys_bits=48, cbitpos=47), Linux 7.3.8 host, SEV
+firmware 0.17.49, -cpu host:
+  - Before the series (096b0687e6), SEV (policy=0x1) and SEV-ES
+    (policy=0x5) guests with cbitpos=47,reduced-phys-bits=1 both get
+    the window at [0xc00000000000, 0xffffffffffff]; virtio-net-pci
+    BAR 4 is assigned at 0xc00000000000 and the probe fails with
+    -EINVAL.
+  - With the series and reduced-phys-bits=1, the window moves to
+    [0x600000000000, 0x7fffffffffff]; with reduced-phys-bits=5, to
+    [0x60000000000, 0x7ffffffffff]. In all four combinations (SEV and
+    SEV-ES, each with both values) virtio-net-pci probes and eth0
+    comes up.
 
-Unmapping the already-detached subtree with a TLBI-free walk would avoid
-these redundant shootdowns.
+Build and automated tests:
+  - Each patch builds on its own (KVM-enabled x86_64-softmmu); a
+    --disable-kvm build is also clean.
+  - qtest bios-tables-test /x86_64/acpi/microvm* (7/7, including
+    pcie) and qom-test /x86_64/qom/microvm pass.
 
-[ ... ]
+Yu Ding (4):
+  hw/i386/microvm: Use guest_phys_bits for PCIe MMIO64 when non-zero
+  i386/cgs: Add usable_phys_bits() and use it in microvm
+  i386/tdx: Implement usable_phys_bits() for TDX guests
+  i386/sev: Implement usable_phys_bits() for SEV guests
 
-> +	/* Prefer an existing private root to faulting on its nG leaves again. =
-*/
-> +	for (i =3D 0; i < pool_size; i++) {
-> +		struct kvm_pvm_mmu *candidate =3D pool[i];
-> +
-> +		if (candidate->used &&
-> +		    pvm_key_matches(candidate, kernel, tcr, sctlr, mair,
-> +				    ttbr0, ttbr1, asid)) {
-> +			if (candidate->global_only) {
-> +				if (request =3D=3D PVM_KERNEL)
-> +					shared =3D candidate;
-> +				continue;
-> +			}
-> +			candidate->active++;
-> +			return candidate;
-> +		}
-> +	}
-> +	if (shared) {
-> +		shared->active++;
-> +		return shared;
-> +	}
+ hw/i386/microvm.c                | 19 ++++++++++++++++++-
+ target/i386/confidential-guest.h | 23 +++++++++++++++++++++++
+ target/i386/kvm/tdx.c            | 12 ++++++++++++
+ target/i386/sev.c                | 24 ++++++++++++++++++++++++
+ 4 files changed, 77 insertions(+), 1 deletion(-)
 
-[Severity: Medium]
-Can guest user process switches cause an O(vcpus) scan under
-write_lock(&kvm->mmu_lock) and bounce the shared skern_mmu cacheline across
-all vCPUs?
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-On a TTBR0_EL1 or ASID switch, pvm_cached_contexts_match() misses on
-suser_mmu and kvm_pvm_vcpu_select_mmu() unconditionally calls
-pvm_get_mmu(vcpu, PVM_KERNEL, may_block).  When matching a shared
-global_only kernel root, the loop above does not break, scanning all
-2 * online_vcpus scattered heap allocations even when no private roots
-exist.
-
-kvm_pvm_vcpu_select_mmu() then increments shared->active in pvm_get_mmu()
-and immediately decrements it via pvm_put_mmu(vcpu->arch.skern_mmu) even
-when the kernel context did not change.  Because active shares a cacheline
-in struct kvm_pvm_mmu with the read-mostly key fields checked on every VM
-entry in pvm_cached_contexts_match(), every user switch on one vCPU dirties
-that cacheline for all other vCPUs.
-
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index 19459a4a870a2..fb4a5d5bf02e4 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
-> @@ -1755,7 +1756,8 @@ static void free_empty_pud_table(p4d_t *p4dp, unsig=
-ned long addr,
->  		free_empty_pmd_table(pudp, addr, next, floor, ceiling);
->  	} while (addr =3D next, addr < end);
-> =20
-> -	if (!pgtable_l4_enabled())
-> +	/* PVM shadow TTBR1 roots borrow the host's top-level PUD tables. */
-> +	if (!pgtable_l4_enabled() || is_pvm_mode())
->  		return;
-> =20
->  	if (!pgtable_range_aligned(start, end, floor, ceiling, P4D_MASK))
-
-[Severity: Medium]
-Can kasan_free_pud() still free host PUD tables borrowed by PVM kern_pgd
-roots?
-
-With CONFIG_KASAN_GENERIC or CONFIG_KASAN_SW_TAGS, pvm_populate_host_pgd()
-pre-populates empty PUD pages in KASAN shadow PGD slots, and
-pvm_copy_host_pgd() copies their descriptors into kern_pgd.  When
-ZONE_DEVICE memory is unmapped via pageunmap_range() (or hot-removed via
-mhp_deinit_memmap_on_memory()), kasan_remove_zero_shadow() ->
-kasan_remove_p4d_table() -> kasan_free_pud() frees an empty PUD via
-pud_free(&init_mm, pud_start) and clears the P4D entry without checking
-is_pvm_mode().  Live PVM kern_pgd roots are left pointing to a freed PUD
-page, causing a hardware TTBR1 page-table use-after-free once that page is
-reallocated.
-
-Separately, pvm_copy_host_pgd() copies init_mm.pgd with plain memcpy()
-without get_online_mems() or READ_ONCE(), allowing it to race with
-concurrent KASAN shadow teardown or population.  For a PGDIR_SIZE-aligned
-shadow range, zero_p4d_populate() also overwrites *p4d with
-kasan_early_shadow_pud without checking p4d_none(*p4d), leaking the
-pre-populated PUD page and diverging from existing kern_pgd copies.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032939.2588=
--1-jiangkunkun@huawei.com?part=3D50
