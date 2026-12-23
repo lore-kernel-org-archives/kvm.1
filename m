@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996632;
-	b=ycwZXxL0XVgR+0rg/VZeJ7/e9PXC+ke9XljSx9xD4uCwDlRgOLuXIqbNMruId2MAgoCc
-	 GB85nQEMHvY8XHx6zgnMT7MI5p4jegTQ64pJQlYGfIwIJZ9rsnixdHzjp3cRDtYW0lLcn
-	 h/fs7I3UEA5h28ZdTrDmsgCM/OlbnquaTTeWahXOKqsCtXLgFMqzrvkn2ez4i3CQSj8lf
-	 KzknwOco0YXXiRDfqQtNnntmsUM9IquHxRMIcG85ro6AK5+yyWgVrU7cT10oQabUnBCF4
-	 fwhTGx+nv4KS559oDWTh22kFYrqWq9bca+8yWjpjLr6+qXamYVEOIeT5jpbfLolYCWA==
+	t=1797996635;
+	b=Du791BvzlaobStjZH8ofljI4+R1Cbx/JJSkZVhBXNL3ZG/LFRpkjh2a5PWNPKe9CczdG
+	 NvYZZbweHuGIrF0aWrG8P30PzNscxLPWd+RmSuI2XVfrzDyuGTWdqGX6UfKgsrP+pHrQm
+	 +roVTgiEStScm35/nOZJtUnmP0P/sjwQNAcD3LdWJ9UBcSC5S0t+xhfIsPXsPdnllxdf5
+	 nUUcd6/9kL9QdVqNXihcqZhEh0dN3sNQ1MThvmUH12PoCx1IZbxrpTInnleCEZdO8aJqE
+	 kd04CCQ98toQ3q3nSapJosQTjWreWd7R71BeEg0wEPKlj5w0fdjktMa5kDiDQdlcAMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996635;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=UNMSHSLTKqPrq1j2gwIGJht/yReqNz6wXGVn5MsGzWc=;
-	b=PYhekt/uVuUOFGzvrvCLGC8UYN/glgui3dK1BR5MKrAVcQzF9jYTmmz8GBVJbQXomjUt
-	 p/txIg/OHp+B+wDvnMCZ/5olkYDmG3qcTJX90Rm8pzgEvkdXt6kJkIrMDXBqapcK6doxf
-	 310fkMzdV9NfnK18od5oVlOJPtlSmB481ZDFgEmtIMffIMXUgA44KpEWuR8FbPEX9UWSx
-	 dbICsXQAxEbiGt4QEkL+Dm1quo7BedB2U5/HNOQAHgILWxAwYBt4qs5TbzcRReRPsyG8N
-	 P8g44FCF448yhP+HqBD2Jp7catM1SPqGFAX8fCeR34JsaPpNHoRGSMdTvDibq1lqxKA==
+	bh=/qxuc+OQpW5kG4wyLYuUyAmwr5oKaVbxFLLpnYZIPpQ=;
+	b=WvBgmhgiuD9Nhn96UJYHWyJ9DYh+RvtPjUn/kAGNrmvB1m2t6ZKWW0MJPoQCvmOdfbFn
+	 QCAsqshdVPDbyFlt7WcOQd0q9XkH02mPd3Kvz/05QK3HFyBpOl63Psr2xjPQ5PoFu2KEW
+	 fqh8QrwHstsX/fjjcko7k7lNWGfME1s2lhdcdB8UB8Hc1LkSrGvHcdigGU/JSdunodr1P
+	 MqVw4SZJ3YblMNkBokDvTwkP3qV0rFKqLedz6wYAP/Vu+Wd8e8uer9rh/S+5ZobZhtTXT
+	 eeheiyaR7PWncV3G520zDiqREnyWmSLvRqeXQIg3j06lxevr1TL999Fe5PcBnoS1w1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gegT0HIX;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Yn5pianP;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B397606A683
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B397606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893F9606A333
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 893F9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gegT0HIX
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Yn5pianP
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=UNMSHSLTKqPrq1j2gwIGJht/yReqNz6wXGVn5MsGzWc=;
-	b=gegT0HIX+qIytC/D0D6ORQPKdiLWfMZy28pLbfaA/vDMGvX18n4sZ4wEEgZYqRCBoUBhl4ctv
-	+fEmhyJ/zrVfiJZe4vdrEyKRr7VVnZtYlpADC5S6GCLfAaIW8J41uXHyhqgv4A3voGWeH/1AM+m
-	SnXjhf7CZ001AHz8/vs3Xu4=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXJ05nnz1prM0;
-	Wed, 23 Dec 2026 11:28:48 +0800 (CST)
+	bh=/qxuc+OQpW5kG4wyLYuUyAmwr5oKaVbxFLLpnYZIPpQ=;
+	b=Yn5pianPIF0pJCMHlwsz+kF2hnBA9UPUV4/IsG8+aNvdBU/Y7IYnld9RswSxkVUyyQ5eUbYJJ
+	92sU19Ci6p/qgfePMCCtrXgcQBWYuzkbZhNJAe5uAi5T604ono19xpAm5WSnOgvq4VHwX6dcDF9
+	i6V+JkhATn0M3ZMDj27tdyY=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXK3GdDzRhRy;
+	Wed, 23 Dec 2026 11:28:49 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5BD764057F;
-	Wed, 23 Dec 2026 11:30:24 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 858254057D;
+	Wed, 23 Dec 2026 11:30:26 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:22 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:24 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 09/86] KVM: arm64: pvm: Keep guest DAIF masks in the vCPU context
-Date: Wed, 23 Dec 2026 11:28:17 +0800
-Message-ID: <20261223032939.2588-10-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 10/86] KVM: arm64: pvm: Add vCPU load and put operations for EL1 hosts
+Date: Wed, 23 Dec 2026 11:28:18 +0800
+Message-ID: <20261223032939.2588-11-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,35 +82,138 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-Copying the guest's DAIF into SPSR_EL1 would let the guest mask host
-interrupts. At physical EL0, PSTATE.I and PSTATE.A can mask physical
-IRQs and SErrors targeted at EL1 (Arm ARM, R_XBYXL).
+VHE can load the guest's EL1 registers as soon as the vCPU is
+scheduled in. A PVM host still needs those registers for its own use.
 
-Keep the guest's DAIF alongside the virtual mode in the vCPU and clear
-DAIF in the hardware return state. Merge the saved masks back on exit
-and when skipping an emulated instruction.
+Switch just TPIDR_EL0 and TPIDRRO_EL0, which the guest can read
+directly. Leave SYSREGS_ON_CPU clear so that KVM accesses the guest's
+EL1 registers in the vCPU context.
+
+Track the running vCPU in the PVM load and put callbacks and reuse the
+existing timer and FP state handling.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_emulate.h | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/arm64/include/asm/kvm_host.h |  4 ++++
+ arch/arm64/kvm/arm.c              | 21 +++++++++++++++++++++
+ arch/arm64/kvm/hyp/vhe/switch.c   | 25 +++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index 4d9b4924b516..55cde989e3c0 100644
---- a/arch/arm64/include/asm/kvm_emulate.h
-+++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -169,8 +169,12 @@ static __always_inline __u32 *vcpu_fpcr(struct kvm_vcpu *vcpu)
- 	return &vcpu->arch.ctxt.fp_regs.fpcr;
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 97332ffcb130..b20bcc18ddb9 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -403,6 +403,7 @@ enum fgt_group_id {
+ enum kvm_arm_vm_flavor {
+ 	VM_NVHE,
+ 	VM_VHE,
++	VM_PVM,
+ 	/* VMs running on a hyp that doesn't trust */
+ 	MARKER(__VM_DISTRUSTING_HYP),
+ 	VM_PKVM,		/* Normal guests on pKVM */
+@@ -1561,6 +1562,9 @@ static inline void kvm_tracing_set_el1_configuration(u64 trfcr_while_in_guest) {
+ void kvm_vcpu_load_vhe(struct kvm_vcpu *vcpu);
+ void kvm_vcpu_put_vhe(struct kvm_vcpu *vcpu);
+ 
++void kvm_vcpu_load_pvm(struct kvm_vcpu *vcpu);
++void kvm_vcpu_put_pvm(struct kvm_vcpu *vcpu);
++
+ int __init kvm_set_ipa_limit(void);
+ u32 kvm_get_pa_bits(struct kvm *kvm);
+ 
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 39714c16e9f9..fb215004416f 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -774,6 +774,14 @@ static void vhe_vcpu_load(struct kvm_vcpu *vcpu)
+ 	vcpu_set_pauth_traps(vcpu);
  }
  
--/* Keep the virtual mode in memory, never in the EL0 target. */
--#define PVM_PSTATE_VIRT_MASK	(PSR_MODE_MASK | PSR_MODE32_BIT)
-+/*
-+ * Both guest modes run at EL0, where DAIF can mask exceptions targeted
-+ * at the host's EL1. Keep the virtual mode and DAIF in the vCPU context
-+ * and return to EL0t with DAIF cleared.
-+ */
-+#define PVM_PSTATE_VIRT_MASK	(PSR_MODE_MASK | PSR_MODE32_BIT | DAIF_MASK)
++static void pvm_vcpu_load(struct kvm_vcpu *vcpu)
++{
++	kvm_timer_vcpu_load(vcpu);
++	kvm_vcpu_load_pvm(vcpu);
++	kvm_arch_vcpu_load_fp(vcpu);
++	vcpu_load_pvtime(vcpu);
++}
++
+ static void nvhe_vcpu_load(struct kvm_vcpu *vcpu)
+ {
+ 	vcpu_prepare_mmu(vcpu);
+@@ -834,6 +842,13 @@ static void vhe_vcpu_put(struct kvm_vcpu *vcpu)
+ 	vcpu_put_mmu(vcpu);
+ }
  
- /* A branch can set BTYPE on the host even though PVM hides FEAT_BTI. */
- static __always_inline u64 pvm_sanitize_pstate(u64 pstate)
++static void pvm_vcpu_put(struct kvm_vcpu *vcpu)
++{
++	kvm_arch_vcpu_put_fp(vcpu);
++	kvm_vcpu_put_pvm(vcpu);
++	kvm_timer_vcpu_put(vcpu);
++}
++
+ static void nvhe_vcpu_put(struct kvm_vcpu *vcpu)
+ {
+ 	kvm_vcpu_put_debug(vcpu);
+@@ -2294,6 +2309,11 @@ static const struct kvm_vcpu_ops vhe_vcpu_ops = {
+ 	.vcpu_put = vhe_vcpu_put,
+ };
+ 
++static const struct kvm_vcpu_ops pvm_vcpu_ops = {
++	.vcpu_load = pvm_vcpu_load,
++	.vcpu_put = pvm_vcpu_put,
++};
++
+ static const struct kvm_vcpu_ops nvhe_vcpu_ops = {
+ 	.vcpu_load = nvhe_vcpu_load,
+ 	.vcpu_put = nvhe_vcpu_put,
+@@ -2310,6 +2330,7 @@ static const struct kvm_vcpu_ops pkvm_vcpu_ops = {
+ static const struct kvm_vcpu_ops *arm64_vcpu_ops[] = {
+ 	KVM_VCPU_OPS(VM_NVHE, nvhe_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_VHE, vhe_vcpu_ops),
++	KVM_VCPU_OPS(VM_PVM, pvm_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_PKVM, pkvm_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_PROTECTED_PKVM, pkvm_vcpu_ops),
+ };
+diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
+index 8d6c4e509cc5..6ce1f2261546 100644
+--- a/arch/arm64/kvm/hyp/vhe/switch.c
++++ b/arch/arm64/kvm/hyp/vhe/switch.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <hyp/switch.h>
++#include <hyp/sysreg-sr.h>
+ 
+ #include <linux/arm-smccc.h>
+ #include <linux/kvm_host.h>
+@@ -249,6 +250,30 @@ void kvm_vcpu_put_vhe(struct kvm_vcpu *vcpu)
+ 	host_data_ptr(host_ctxt)->__hyp_running_vcpu = NULL;
+ }
+ 
++/*
++ * The host runs at EL1, so only switch the EL0 thread IDs here.
++ * Leave SYSREGS_ON_CPU clear to keep guest EL1 accesses in memory.
++ */
++void kvm_vcpu_load_pvm(struct kvm_vcpu *vcpu)
++{
++	struct kvm_cpu_context *host_ctxt = host_data_ptr(host_ctxt);
++
++	host_ctxt->__hyp_running_vcpu = vcpu;
++
++	__sysreg_save_user_state(host_ctxt);
++	__sysreg_restore_user_state(&vcpu->arch.ctxt);
++}
++
++void kvm_vcpu_put_pvm(struct kvm_vcpu *vcpu)
++{
++	struct kvm_cpu_context *host_ctxt = host_data_ptr(host_ctxt);
++
++	__sysreg_save_user_state(&vcpu->arch.ctxt);
++	__sysreg_restore_user_state(host_ctxt);
++
++	host_ctxt->__hyp_running_vcpu = NULL;
++}
++
+ static u64 compute_emulated_cntx_ctl_el0(struct kvm_vcpu *vcpu,
+ 					 enum vcpu_sysreg reg)
+ {
