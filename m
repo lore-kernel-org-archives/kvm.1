@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000723;
-	b=ayhRO5MdONesRDUu61tvQEv/70aGa44j9P176I1YCY5+U5PRmlButdZIXQVXMEpLteaS
-	 a70w9T+TzllzhCEQapqQ/68hDTuwqN7TY8XhFxdiVd+PRHB0YpbW1mdDYf6q95H/GwPV+
-	 zx2h8anfnrgUoQhCMyVlHT21RDxos+9/+ugxEFmSE0sjDZwt+el7ljnFCaN9NR45tOZpK
-	 64GKBa8oCTKuwHaO1MgIaT3/+cpOySuA6rTdsgWkQ0UCpmKB+B/twCez3F369NgwyYuC+
-	 3sHSWk2DJXAXz6JLax9FBhfb+5L/S+6ZE75sY77Hap8605KVnEa3WgRl9wqzi3905AA==
+	t=1798000728;
+	b=R1a0Wa3iovOtL4AxKhPlYPdQnn7On/QpBAZVQxp054IS+P3lqfNitzFzuWrHjnixdx6d
+	 TgG84XC8jiv7rSdZruKHAaKBUadKVQk4Lq5e62LfdWwXmpfIr4MEJcjott8/EI8lmFa3z
+	 ylLy4OUNyjzAeEcpRdZNM1VxncGsvSihpYfWCJ9sZK/k4QJVEUd2H6/6LUVqPA6dprIks
+	 y1bZLLLlVbF4TTcDMBj9K+mzkP7Y+Q9/YgkDKeNLHZgSPihCT6KncHd3eFb9ljq7xICuO
+	 7y1TYQ+t/UtDSIhOf/EocntolJyImhA4iJeu9E2jJONEkf+8vC2CWk/gaw4+J2y/hYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=vXXO+7lfOPaspbfOCaifs63lUB3/Wxk3iBskGZ/TlMw=;
-	b=F3UuPJNrKn9TvvR6AjyuXDof9WtV3bLEfhNkzbXLPS+1pMn0LI+oXfmh75WFJ9ZFiKdR
-	 tTeSKq+t1vWbEOy6x3TvRvkASfWgmY4yncpYTDBveacjN2W1Dwh7vnz5zV7opEL5+elJV
-	 liDVuOo++KG8ZtLoCbA64DdV1SJPjXjE7TU8h75lTgAvEucJ/HXGSwDFnpihr/caRx+I/
-	 dKOBmG0uLldxKS4uNHl6Q9jBXoYRUf/K3RX2HxkQ9XucLejYqpr7tUTusNTH+Hil3q5vy
-	 m6gRnyDDOfY1DyC+vDby84NFMnAkXVhmCxX+0dsUfGK7trWg3STxC1iYy3RnLCcDsmg==
+	bh=YzgMuDCSNMmmi2s5TC7Q0x/iFMj2dvEWPTLOP1pFnq4=;
+	b=ZZOtG7e0XUrGe+TeyQfp6ZI6MsfgZOLrmyLCGoEpvcTOHNkqfHPTEaV7zamiy+Q2gO5K
+	 rkQJplgmAijoQsM0sHBmcpcRX0Eb676NAdLWyfAuFsKdhCoe3qI7FtYne6SLAY4lP5Dr6
+	 BHN2rzXZtA53Qex6gkqUUVdpp9p6dee8HHlrR04r+iq+Lk4xxiPGHXff1M3uIHN+Z4Jdu
+	 9fxoOgoMWywEUsFiWbetxKwq/N9MfKVKbzKbh5cR944fQCHLFAINMt+cfUbJ4zeurP+oL
+	 7LfjqC5TuZmsl/zFgmygBxuY+1B9JNHqiiJElFq0P9ljvnVNp75oEhwmtQRubappGEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dingelish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pksh5OMu;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YQAdqbE0;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55676606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 04:38:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55676606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FC5606A31A
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 04:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FC5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dingelish.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pksh5OMu
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-866639b2dbcso991384a34.3
-        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 20:38:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YQAdqbE0
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso2043119c88.0
+        for <kvm@vger.kernel.org>; Tue, 22 Dec 2026 20:38:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798000722; x=1798605522; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798000726; x=1798605526; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vXXO+7lfOPaspbfOCaifs63lUB3/Wxk3iBskGZ/TlMw=;
-        b=Pksh5OMuKSxEtZMgVMl11O061T2Oixy5vCJUr35jtAv5ucn4l7vTAfd51hhX9puPqe
-         JbWVm9/WnabPOGsU7OOlWO3nFuPJTVO9ennNoYKZhCt25TOTCSXSgHlub6CDqftLpVCK
-         4j3eu7kNPy6M81RgPMvtqXlRw9p4o9Y7ZQCVP8P6v2e3AsbQT4ZWYBAVrlS+zhTxnY/S
-         0cXhcSt56PeaJ+0GOr0ZMz147C/LNyIft4rpei6H43U5gCeUEPs2hWM+jb5SU8Jop0XK
-         57Odibz4uEEgWTxmzs7r9Yx3gRAp8JuNI8hGnzzk6u92C0P9rx9alAZlN8nIWloadDNZ
-         JJuQ==
+        bh=YzgMuDCSNMmmi2s5TC7Q0x/iFMj2dvEWPTLOP1pFnq4=;
+        b=YQAdqbE0sQ0ofeddJtGN+P8eu1PL35VoYRlQDluRj/x4dPSbXW2rp8DMSueJgpOFnM
+         nZD+f0qi7ABm44boCmQVfEZu8Y5KgQW1q9+l93Nyhnubb0TBoIwY7iHD4JVUAtBUl6JO
+         ML8ojRVV0LIhNzAhwHz8oJuIzfjVO9m7gcsjt2POT9LvB+4RwidJWfl6J15SnQwhmv30
+         +drVQgOPb1Bfo4XCBafc3PVJLRfbEplBzTaUtlCwHx7AZquCp43Gy06jCL110jlYQaMg
+         79upnyXvCCMSRepGBJE5IRzP8prQtVjYM2Je679W3/0a4tXXMVoIUsP0xLxF3xoRWxJe
+         VtvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798000722; x=1798605522;
+        d=1e100.net; s=20260707; t=1798000726; x=1798605526;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vXXO+7lfOPaspbfOCaifs63lUB3/Wxk3iBskGZ/TlMw=;
-        b=wEr6Aay7Z+WSZDMs2DUMFGSovV8V0lf7LIX291154D4U88Gt2M4ZX8aliqRwFxWMZK
-         HlfrwSrIqschHt7GnPduVvIaMxiY5hWYAazGdXhnYwkMd03E+4b1vnAx0w8bBiYFmxTd
-         885vFSc6t+b6NvuEinGyBR1Cs3vFphVRgORYy5FhMyasJOo3ag07n2th5vB5i448krHg
-         OEAMqgrABNondE9cBwJ6EjP0MbWv/rHxU7IgvLTVHPaUU46O+dmJupX0A2vYJ5+0/kTN
-         2KrILUKj4UnHdWj8w07nE2un1XBx6LEvM8+odcNP38DaNAPKYWLVPzQrV7MF+VCWNLf5
-         BfOw==
-X-Gm-Message-State: AB4q+uHPV9sfSRZK/MJL3Y30V6fxYoifoggY3Ivo9s8mvotgOKLgDzyV
-	UxArdNkrRtiQPpO6F30IlPp21tLGsh8+9CwHS8s47en16ECGMl5Xh2q7j+kebvCb1Sf20qWvGMs
-	Wj/xmK9ufVeQBHKjSJw==
-X-Received: from otpv11.prod.google.com ([2002:a05:6830:140b:b0:866:5c11:7f7f])
+        bh=YzgMuDCSNMmmi2s5TC7Q0x/iFMj2dvEWPTLOP1pFnq4=;
+        b=b/Q2R1EgK//WrwQt15Ft/cTWG9uvCJF/3t+NQ5+K7SsW9zaunIKWqnMsiUyfZZpbhn
+         5PjvbEb4u4QJIva/Vze5LCUHtbQW7P1vQveUU8JYk698YwtHWVPZo4SUcn+LSq34g188
+         y6Z6GnO5I1r3jOEbnBihV3DO8b+jndWPXZdhlw0NsRcPF9O8DVFT2nlUqeV7NQg2UjFd
+         wp2ldgwrURo4OdG35SeQQjCC3d7eXFnUqB9qDRoWxi5YSJ3LjaZizknaateox07Pw5hg
+         7g1LmVLtehn8zq3WOxaODauRL9UfJtjmjyxxTrKaDURn+95fpimxzTA1w0iPTlv7MnuK
+         sclQ==
+X-Gm-Message-State: AB4q+uFGuJs2SFQxwPX4fJ2VlcWUDyo6fMKucfyGNI41hWQTX1cvpgaW
+	Xzmkt+XeamvZ5HoFbWawu2rFxRsHhf3mefKAdFvMjzjROOF+9/IWbCtNpd8olQy/enwS63dn1zc
+	+ShiddLcarruEg3NtgQ==
+X-Received: from dlgs14-n1.prod.google.com ([2002:a05:701a:cc4e:10b0:1c1:6eab:c81b])
  (user=dingelish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6830:6414:b0:862:a48e:24d7 with SMTP id 46e09a7af769-8668408ee70mr3646269a34.23.1798000722032;
- Tue, 22 Dec 2026 20:38:42 -0800 (PST)
-Date: Tue, 22 Dec 2026 20:38:26 -0800
+ 2002:a05:701a:cc8c:10b0:1c7:4301:e0a9 with SMTP id a92af1059eb24-1c9b78e4139mr3724474c88.25.1798000726212;
+ Tue, 22 Dec 2026 20:38:46 -0800 (PST)
+Date: Tue, 22 Dec 2026 20:38:27 -0800
 In-Reply-To: <20261223043827.2150645-1-dingelish@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261223043827.2150645-1-dingelish@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223043827.2150645-4-dingelish@google.com>
-Subject: [PATCH 3/4] i386/tdx: Implement usable_phys_bits() for TDX guests
+Message-ID: <20261223043827.2150645-5-dingelish@google.com>
+Subject: [PATCH 4/4] i386/sev: Implement usable_phys_bits() for SEV guests
 From: Yu Ding <dingelish@google.com>
 To: qemu-devel@nongnu.org
 Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sergio Lopez <slp@redhat.com>, 
@@ -91,63 +91,73 @@ Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sergio Lopez <slp@
 	Yu Ding <dingelish@google.com>, qemu-stable@nongnu.org
 Content-Type: text/plain; charset="UTF-8"
 
-KVM configures a TDX Trust Domain's guest physical address width (GPAW)
-from CPUID 0x80000008 EAX[23:16], i.e. cpu->guest_phys_bits, and
-currently only accepts 48 or 52. The topmost GPA bit, bit 47 for GPAW-48
-and bit 51 for GPAW-52, is the "shared" bit, so only the bits below it
-address private memory or MMIO.
+For SEV, SEV-ES and SEV-SNP guests, the C-bit position (CPUID 0x8000001F
+EBX[5:0]) is an encryption attribute in the guest page tables rather
+than an address bit, and the guest physical address width is reduced by
+reduced-phys-bits (EBX[11:6]).
 
-With GPAW-52, microvm currently places the 64-bit PCIe MMIO window at
-[0xc000000000000, 0xfffffffffffff], so bit 51 is set in every 64-bit
-BAR. When the guest accesses such a BAR, KVM's tdx_emulate_mmio()
-clears the shared bit before forwarding the access to userspace
-(0xc000000000000 -> 0x4000000000000). The access lands in unmapped
-space, reads return zero, and modern virtio-pci devices fail to
-probe with "device uses modern interface but does not have
-VIRTIO_F_VERSION_1" (-EINVAL).
+On a 52-bit EPYC host with cbitpos=51, microvm currently places the
+64-bit PCIe MMIO window at [0xc000000000000, 0xfffffffffffff], and set
+bit 51 in every 64-bit BAR. The Linux SEV guest removes the C-bit from
+physical_mask in sme_enable(), so it cannot express these BAR addresses
+in its page tables, the accesses never reach the device, and modern
+virtio-pci devices fail to probe with "device uses modern interface but
+does not have VIRTIO_F_VERSION_1" (-EINVAL).
 
-Implement usable_phys_bits() for TdxGuest, returning 51 for GPAW-52
-and 47 for GPAW-48, so that microvm places the window below the shared
-bit: [0x6000000000000, 0x7ffffffffffff] for GPAW-52 and
-[0x600000000000, 0x7fffffffffff] for GPAW-48.
+Implement usable_phys_bits() for SevCommonState, which covers both
+sev-guest (SEV and SEV-ES) and sev-snp-guest, returning MIN(phys_bits -
+reduced_phys_bits, cbitpos). sev_common_kvm_init() validates both values
+during accelerator setup, before microvm creates its PCIe host bridge.
 
-Fixes: 756e12e79177 ("i386: Introduce tdx-guest object")
+Fixes: 8c2d9f9a38aa ("microvm/pcie: add 64bit mmio window")
 Cc: qemu-stable@nongnu.org
 Signed-off-by: Yu Ding <dingelish@google.com>
 ---
- target/i386/kvm/tdx.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ target/i386/sev.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/target/i386/kvm/tdx.c b/target/i386/kvm/tdx.c
-index 52bb2ec6ce..9f46d690c6 100644
---- a/target/i386/kvm/tdx.c
-+++ b/target/i386/kvm/tdx.c
-@@ -966,6 +966,17 @@ static int tdx_check_features(X86ConfidentialGuest *cg, CPUState *cs)
-     return 0;
+diff --git a/target/i386/sev.c b/target/i386/sev.c
+index 604c2255ac..12926be94a 100644
+--- a/target/i386/sev.c
++++ b/target/i386/sev.c
+@@ -2871,13 +2871,37 @@ static void sev_common_set_debug_swap(Object *obj, bool value, Error **errp)
+     sev_set_feature(SEV_COMMON(obj), SVM_SEV_FEAT_DEBUG_SWAP, value);
  }
  
-+static uint32_t tdx_usable_phys_bits(X86ConfidentialGuest *cg, CPUState *cs)
++static uint32_t sev_common_usable_phys_bits(X86ConfidentialGuest *cg,
++                                            CPUState *cs)
 +{
++    SevCommonState *sev_common = SEV_COMMON(cg);
++    uint32_t bits = X86_CPU(cs)->phys_bits;
++
 +    /*
-+     * KVM configures the TD guest physical address width (GPAW) from
-+     * CPUID 0x80000008 EAX[23:16], i.e. guest_phys_bits, and only accepts
-+     * 48 or 52.  The topmost GPA bit (bit 47 or bit 51) is the shared bit,
-+     * so only the bits below it can address private memory or MMIO.
++     * The guest physical address width is reduced by reduced-phys-bits
++     * (CPUID 0x8000001F EBX[11:6]), and the C-bit (EBX[5:0]) is an
++     * encryption attribute rather than an address bit, so usable GPAs must
++     * stay below it.
 +     */
-+    return X86_CPU(cs)->guest_phys_bits == 52 ? 51 : 47;
++    if (bits > sev_common->reduced_phys_bits) {
++        bits -= sev_common->reduced_phys_bits;
++    }
++    if (sev_common->cbitpos) {
++        bits = MIN(bits, sev_common->cbitpos);
++    }
++
++    return bits;
 +}
 +
- static int tdx_validate_attributes(TdxGuest *tdx, Error **errp)
+ static void
+ sev_common_class_init(ObjectClass *oc, const void *data)
  {
-     if ((tdx->attributes & ~tdx_caps->supported_attrs)) {
-@@ -1626,6 +1637,7 @@ static void tdx_guest_class_init(ObjectClass *oc, const void *data)
-     x86_klass->cpu_instance_init = tdx_cpu_instance_init;
-     x86_klass->adjust_cpuid_features = tdx_adjust_cpuid_features;
-     x86_klass->check_features = tdx_check_features;
-+    x86_klass->usable_phys_bits = tdx_usable_phys_bits;
+     ConfidentialGuestSupportClass *klass = CONFIDENTIAL_GUEST_SUPPORT_CLASS(oc);
++    X86ConfidentialGuestClass *x86_klass = X86_CONFIDENTIAL_GUEST_CLASS(oc);
+     ResettableClass *rc = RESETTABLE_CLASS(oc);
  
+     klass->kvm_init = sev_common_kvm_init;
++    x86_klass->usable_phys_bits = sev_common_usable_phys_bits;
      /*
       * the exit phase makes sure sev handles reset after all legacy resets
+      * have taken place (in the hold phase) and IGVM has also properly
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
