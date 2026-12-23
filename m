@@ -1,114 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.166
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798014250;
-	b=5ahqIfpzhdFdcK0nKSukMcdQFuC6mJZKsabHuiOjvZrC92UCcbXxlBEiRFOT63KePnyF
-	 hQZe41pIi1ENRvCTsYVxa4ZutLQxybE1LsqCpZpd1KZrG1VV4M0GHD7pIaN1DZY/Rt8D8
-	 onyZ33e4VLWo+r7T8OWaFa7EZ9PUidFn79Y7cWXDOM1eD/q6Vmmz8QGEcP4aQ2hnKqXej
-	 6G8aGX7OpO8HYjUV1jcYeFQdOmDNq16H/c7ZAUgDJmAn7rDcA7uJF73Z3MUPzLpQd3IgK
-	 gUDGQs66Mmb0kGsly3bMqKZ9Jmco0U9BRx5wOhclpGowFP5JeHvKUy5ZcGoh9ge3SOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014250;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Date:From:To:Cc:Message-ID:In-Reply-To:References:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Priority:
-	 Importance:X-Mailer:X-Originating-Port:X-Originating-Client;
-	bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
-	b=E2uXnArUJ0l7DY72c07oNRKQ9igrsxCi/nhzxCvu84jkeHf0xuG/Zx+EBdY4T6c0UUZX
-	 sUjscXj2tiara4fHUZg4dlHYucYGXWYWKy5qAHvi+5WFIvnNRYvwWIX/5COdNv6Dx4EnM
-	 dIXUfsyTWr+uq/yI0eEizIJEZ/0zqQUsJmwu7d6IzTZy5cQa3ZqXKoWjDxOX1OJUzOPfV
-	 blFZoOTe8HQ0usFluswuZOQJa52BiEizuVrwe0V8BPTUUtHbuhN252XTKTrBSNGGHQnWo
-	 +6e4M+NRUU4gPc4Wc8kjxG8VmSWS2oHadOlre1Xdj4sDZrLMbkCtdkZJSjgbSzuCuSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=silasmueller.de;
-	spf=none smtp.mailfrom=silasmueller.de;
-	dkim=pass header.d=silasmueller.de header.i=@silasmueller.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=npHQORYu;
-	dkim=pass header.d=silasmueller.de header.i=@silasmueller.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=cBHu3lsz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.166
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798014291;
+	b=p25AepPQEHJmYyLGbbEo2Zirp9lZUWImc0BLf/Avi7klrvWq+5/OkvNl0WoSKcAg0oL+
+	 akoTTpVNueAyirx6JaygQ0yOTy6IrOdogk9rOrDabmbon+tzp6NO/tilwu2bAki36Nlma
+	 LWYQ3UdFhjbrg+AQu/mXw+S3O7WDuq+yamOcrhUSAtOvL0YWWbaf6S9PM5AQSJeara37n
+	 LA202usMTX9nlaDHq4+vEBYMP9R3vkPXOVAgPy47Qfbdrp7kVHp2WJcUjHTZRyxeLw31S
+	 zI29oa+uRH2fh/Wg64rZgnxMvhT8Hs2HwWiVOYoTxDRq2A59r/TiBVeL0RaEt4Yl12g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014291;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HCPny6S86Zp88/YvFWzHyKzUgkHdOq1/lKC/OHEZyAo=;
+	b=yZtk/u1p2ZpXjlyykLPsbvvSWCbC9SvHJPca+91sy58qkLG0JJtXumAlugW010MJaeEA
+	 k7Idvv7+lR0eUsWrn3B0IMb7ekvYQzgwSAUgLYVeYQM9bq2aPbXEucF2toSNGPXhjn3qL
+	 Rq0S0pT0wJkHdl5mhNizBRmRy4wljLu1RYdMb8ldJeLDSZgaXuGIMPiQF3KPxwufu8VDP
+	 BqNPWgY1WvkW63Pr+wj8V+zzv3dAoG6+icEsaluVIy5x0vW94nnUwsupMYJhZk6zLGChz
+	 9UAc1QsdMhTUmk2ZG5Mdej01I78hE3yG60W2Mwwpt1IPHk7UuC+6VwNZ6ImHobO02Vg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T25TczG3;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C15606A33E;
-	Wed, 23 Dec 2026 08:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C15606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=silasmueller.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=silasmueller.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D85606A337;
+	Wed, 23 Dec 2026 08:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D85606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=silasmueller.de header.i=@silasmueller.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=npHQORYu;
-	dkim=pass header.d=silasmueller.de header.i=@silasmueller.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=cBHu3lsz
-ARC-Seal: i=1; a=rsa-sha256; t=1798014227; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=bwjZH2aDDFnvT0JoKIWJb3fpWRDdczvCkoH14LKciFvOXZVCWt8hFLdWKeH8JpxBnB
-    Ieb68rGPljbsGZuDolPDJ7f3qalcICacnCC6jAdRYD306kpJgKjJlmo4G4asxRMUGG8K
-    +Ulr2sa3t8Bh7NKpNLNuPkMcFS1d7q63o8iDG53gdeihK/Ahoi+TKz1yAyw63yWg2/cY
-    fruahqVlY6HBXpChFCJJ4aNTGvQuoE1OwDQz3EzZT38dplaHtceoVCKdaxb2V5bc24y3
-    pJ6T+4Te3PTfzqWnXuAlHExmkGcp4qZ1DCjp3E1EiSz/NUBG/kd9BpgZ0TubmkHGdDcX
-    hQsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798014227;
-    s=strato-dkim-0002; d=strato.com;
-    h=Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date:Cc:Date:
-    From:Subject:Sender;
-    bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
-    b=LYBX30EBzYrswG/MdPbH0h+HeAj+lRbnue/6Ql2tk9qZK53Nzq8pF4dtrvI6odqTYP
-    vB7sU0MffSngh1QGc3frutmwtZkSaiRA4f5vvZBxtP1F7qJKsfjrwawF4L6kucOWHQY1
-    GLaMCncN/gcM+gmi4CTaTivJJSh4lioA7A3Jfx5pAnAQIsTRRoSpJEDy1RlPvtxj4qPO
-    r5yld5KTB43GnNPw+zYRD/VOChTvML+i8tQ40WEWQlImBL2D+EYw0zU8c02GqMC6OxBm
-    TH9ncPCa7HkQnt6DP1uWRDsbJHuZeg7aiHJg+XWGvHx38+xYMY1po1+n78YEofr4bWmj
-    WyKg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798014227;
-    s=strato-dkim-0002; d=silasmueller.de;
-    h=Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date:Cc:Date:
-    From:Subject:Sender;
-    bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
-    b=npHQORYue464EgoIL+Jv2Ki6dvAT58Z2TtJPPFOHgyCvYUhPBWccKDQM2GK0AG6Ggs
-    7L0lmTcEekdzscfBxOq1HgWdurIg3bHm/6M0YhjAdLgsT+wfBJ4mPD9XRVx62Z2m9/d3
-    bxps4tliBe4KiLUN1WkgZ93Mlrz25nd0WegB+sWRpp1wt4QjyhxRugjQTCMyNl5GDJYh
-    nHKz1rm8OUiJWTWQ3DDwSfy8l7IpxSjbqUqlxTYOKl+MHNHYCf5xlb4efokcEzlf+OwS
-    /r8M6laoNL6Et6B2th31opZK2dolsjc1M+L/TygX5wIsCELk/ABak0bvpwcHj0QyFYrj
-    gxYw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798014227;
-    s=strato-dkim-0003; d=silasmueller.de;
-    h=Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date:Cc:Date:
-    From:Subject:Sender;
-    bh=rlNZanl/iKWOo3FNILkLSkw83hzsEkgGGzMonZd3gCo=;
-    b=cBHu3lszWeNxMLb7B/CrmSr14l38A7DK8aZUsXgOWUWQjjlD8AJuYNdrbzeBvKtYhb
-    ffB9R8lsfx8Jv4yjE4CQ==
-X-RZG-AUTH: ":K2UQfVWqW+xBL7FsIGMkiIfpnrOk5YR9njkZ1CfI9YgF9JSN8527q1LYilyENBJlTxuwxeq1"
-Received: from open-xchange-core-mw-gw-9.open-xchange-core-mw-hazelcast-headless.open-xchange.svc.cluster.local
-    by smtp-ox.front (RZmta 55.6.9 AUTH)
-    with ESMTPSA id Id65162BN8Nl622
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256 bits))
-	(Client did not present a certificate);
-    Wed, 23 Dec 2026 09:23:47 +0100 (CET)
-Date: Wed, 23 Dec 2026 09:23:47 +0100 (CET)
-From: =?UTF-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>
-To: Arthur Rasmusson <arthur@vgpu.io>, Danilo Krummrich <dakr@kernel.org>
-Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>,
-	"kevin.tian@intel.com" <kevin.tian@intel.com>,
-	"kwankhede@nvidia.com" <kwankhede@nvidia.com>,
-	"acourbot@nvidia.com" <acourbot@nvidia.com>,
-	"airlied@redhat.com" <airlied@redhat.com>,
-	"simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
-	"aliceryhl@google.com" <aliceryhl@google.com>,
-	"lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
-	"bhelgaas@google.com" <bhelgaas@google.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Message-ID: <1725902202.211188.1798014227305@webmail.strato.de>
-In-Reply-To: <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
- <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
- <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA
- GPUs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T25TczG3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798014291; x=1829550291;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=HCPny6S86Zp88/YvFWzHyKzUgkHdOq1/lKC/OHEZyAo=;
+  b=T25TczG3f0kM82tlRQLD/xhUNj1XSxoCT1O7aW+yj7xedXh4PPn+ugsR
+   hTuiTqr2h6CJILbUMfPuatRsmi42OO8RYpmkeeo7geyXRnKUVPnF66rzJ
+   yB1kEdUoZFhyUGuV5BJ2ryXJoL9X4uuNex1th3l8mlqsZQIaKFhZVsniW
+   maRa0d635St0DyyBMjtr+Qvb95SwvleltAeMv92AtUGWgqVG1Djt3yShI
+   nCRkJxmABV6GwGARCR2jPL4w+0mcnZPeYT9dirL4VLR7Q+gGFH9LHchM6
+   UcxYLyxVJoiaYUo6zO1REAp7nkNKFkh/amph8FGEepUeZktwEDU8myBVv
+   A==;
+X-CSE-ConnectionGUID: 1OHGV5N/TjKTFBnNHzz79A==
+X-CSE-MsgGUID: JuwCsI8wSYyd4qbGd0TYdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7100501"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7100501"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:24:50 -0800
+X-CSE-ConnectionGUID: wehZ2ASrSz2acUUh/P37yg==
+X-CSE-MsgGUID: 6dlpHB5HRxSpZBPQ8BD1ug==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19331847"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:24:39 -0800
+Message-ID: <f57379ca-4d7b-4725-a74a-6d0e46fa86f2@intel.com>
+Date: Wed, 23 Dec 2026 16:24:37 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -118,53 +72,48 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
+ APIC timer frequency APIs
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-3-seanjc@google.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.46.154
-X-Originating-Port: 48890
-X-Originating-Client: open-xchange-appsuite
 
-Hi Arthur, Hi Danilo,
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
+> built without support for a local APIC, and drop #ifdefs in callers that
+> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
 
-@Arthur I briefly reviewed your work, and agree that there must be a
-way to virtualize GPUs when the hardware is capable to do so, no matter
-the fact that there is no support in the product description.
-
-The approach to emulate the GSP for a full guest without driver
-modification is also the right path in my opinion. But I am not sure if
-such a thing should happen in kernelspace.
-
-I implemented this approach using vfio-user-rs as a userspace device
-that emulates PCI and GSP to utilize the GPU in guest environments. This
-works with nvidia-open, nouveau and Windows guests. For nova and
-nvdriver I just tested if the driver initializes, which it does.
-Research prototype Leandro VFIO: https://github.com/silasmue/Caraxes
-[AI coded prototype]
-
-Most of this does not need kernel code. For example a short CUDA launch
-takes about 9us in the guest and 7us on bare-metal which is totally
-acceptable. If the kernel gets extended to support such use cases I
-think it should be a small interface that provides what userspace cannot
-do very well:
-
- - fixed VRAM and time-slices for processes (mostly VMs)
- - GPU pagetable updates that are checked by the kernel, not safe in
-   userspace with CAP_SYS_ADMIN
- - GPU page faults delivered to the process that owns the channel, this
-   may give us real UVM in VMs which vGPU only supports 1:1 (one GPU or
-   MIG instance per VM)
- - GPU interrupts passed directly to the VM
-
-For full SR-IOV capable devices this may not be necessary because the VF
-can handle most of that. If it works only partly, the VF could sit
-behind this interface and give vfio-user a point to interact with the
-card directly, comparable to KVM.
-
-I will create a PoC for the nvidia-open driver at some point, if this
-works it could be a suitable approach for nova as well.
-
-Best regards,
-
-Silas
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
