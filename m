@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064548;
-	b=zxwZ4PdROoeiFBx4kLx7yISe/l+iWjtZhWoYj71IRazZug4Fx2d8zehjzejJaa9id6wL
-	 ZyYfv7RFYUIdKnCOu0cI70W/MeDFzw6kxdhaiGuNgSskXv5GijaEe1ywJZ7El/VFQY7w+
-	 Gfc92qgN4kC3LQ3CjBYvamJPwvHmckd/IJc2ZMellBfIcf7gFinx8sJt/J9ACR0M6C2FD
-	 hgsrL2EtjyPQN4ysBNvBwBCuZe2lD5G4HvCOK+c6Ye8xLFaMwSfPbor5J5+XPsiDmDO+J
-	 7W+PiKTCnCNliA2kW/6Sp25iUhx5oPkn9dYaDPKhlB+yBA75tgCkW23Fs7EtHMFxftw==
+	t=1798064620;
+	b=WYcCYZfgH/3Ojjl8A2s+siAdHIOx7yMmxJxp17YEKxY1LeKM+uNknC0DrHQQNPf8GyiC
+	 +YIuofNirg0lyzDALhrmmGoM3OqxnIAnZteAMAZ3ICHYIYDwsmfisE0nGTI7TGPPCaSy7
+	 /TDYYpOkYhhuLoR2HBUSFYWjNJevL+y5l0dTYpr8mzTYBpxhGuL34/MTOd9CIC1SyOWT4
+	 wT+9Ci2NSYHt3Fd1YAgi6vH84R6AmHvF3k3rCzO4pEuXMTnMj8F89MozpAd7SQU9HMkrc
+	 6eshvL1/fI7ZAA8vM3nZwCvBMcILum8gLHZJ5nGWObxdnEjxm3RX2rIHqMx26h3zWPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064620;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
 	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version;
-	bh=Q2jQzlNNzz30NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=;
-	b=DXgvk1JsCUuD43mFw9BuApalVASE2DNiiB5dZHSaegP0cEVSP4tyHRTivrqDF6/2jee+
-	 erTCciylsrMlyTpo7gcB1TwxIysExWHeDBrtBDBELIuknjFtSD9EtYfpXdGwilKuQyOt2
-	 ZCEDMHFQiYvEsy7/wXhhXk0Dsv2Bm+3YkS1tmgbLJzVmDqdq6az5ifnozN9gY/I2kHbvD
-	 YHkKYc/4taNSIuJF1gZpUxZaf6jdMk+bJ/nSK9Kgv/ejg/2V9ak04HeRWKWDIu3CdgSBD
-	 zUnDwlaDBLeyg/af1FHqlKAK3Q79E6Ri5iZ+2eQAuJfKJLICFSt4EJSaJaADmeXAazA==
+	bh=cMGEhnCE3F4G1UoIGkzdNyuQIONmtpqDe602ZKwKYx4=;
+	b=iMf3wGGZP8LQx3yrTYqgxUDgi8ZEu729QCckleG4tdAwlVyUWhCjoYoxjs5QvGflj3JR
+	 NvfQ6khFhyTxGPBvtsBGi1W7NDBj1/jqPQwIpLyVInSMPBy/4Dja+33lA/goiKpx1EmbG
+	 nrl7kktU5foVJ2NWe9xzfLYC2VCIwl950Nrjl5eDXfQfBm4Knz/q+DYkmLec/hecL7eTW
+	 Rdz/XbURKVpiyTDjzJx4z8rWsw1hZw85K6m0o4Kr86WGWzO2ml6JvGt8MtuKomK2ELZ9T
+	 CBwi7iljq33quR3yjQ9pSI4fgKwQG1lU76Y06SreeWCfSLxGrN+Kcf6Jn9ctG5yiCbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Ob8EDn2y;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A10F606A31A;
-	Wed, 23 Dec 2026 22:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A10F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14C9606A31A;
+	Wed, 23 Dec 2026 22:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14C9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNM9G1752539;
-	Wed, 23 Dec 2026 14:19:59 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Ob8EDn2y
+Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNLIu1704159;
+	Wed, 23 Dec 2026 14:22:56 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Q2jQzlNNzz3
-	0NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=; b=Qg3mcnJhXXUGzR4uZ7hu7gG1aHR
-	B7dX8JoAbvzgD12wBz0FAklmGC1v3O9Ek/9/CPmDVclEFo62y5usoohxTYT7Aiyq
-	TOQYXHF2xB5IJtZ9UHiQMUmO9aIrUnrGmUBEK+HBfTmlnD2JAgldelJ6wP5Bnqaf
-	kUQczRMEkLfPnt8T5n/5FE5yvC7Ln7HjKg4kCggKr4ogxb5XJDzw3mgomukUsh8h
-	EeOsxb7rLrK25JcelzUNEsndh6lpZSRmpoFk2QdIu4HRH2UW1ITT7F1UFAro6KSB
-	gHAtWQf4XEbivzrS9Amd9edtmEbZk+YGwP4tN/DYGeMvn3I5To57gs3hZTg==
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=cMGEhnCE3F4
+	G1UoIGkzdNyuQIONmtpqDe602ZKwKYx4=; b=Ob8EDn2ydqOJkroZ/TXVRyD/aWH
+	GohNHix+aNzJiJLcinicQ8MJw/TVfp6z0dQ6nYCFGKP+HFaCn2g4YJjwMqnToq3p
+	RLroRqp3hBA7iwIoaNfkcduLBjdvxEhhuuwrLYm+m0IHmhyDiFFC7sx5AI7m3KXP
+	7438TMV9UhBEVbOSQy7YMdUTqlACUslBePjQxLbeHlrZUQGGZ6cCqlCc/pk+ZM3I
+	PgBXOKojwpuYL3Lyx14BOgOEd01cQ4jbWWlhyr6N+8vuB+rVyCa7nfaDarX2jhkC
+	cTB/JuKfn456KYps9Bz+9eVxLXUJlsVVsIWrNAjEMwyZErkdAikaI6qKBSA==
 Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jr0sh6f3y-4
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jqxchyfq9-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 23 Dec 2026 14:19:59 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::3696) by mail.thefacebook.com
+	Wed, 23 Dec 2026 14:22:55 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::2ddd) by mail.thefacebook.com
  (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
- 2026 22:19:47 +0000
-Date: Wed, 23 Dec 2026 14:19:46 -0800
+ 2026 22:22:55 +0000
+Date: Wed, 23 Dec 2026 14:22:54 -0800
 From: Bobby Eshleman <bobbyeshleman@meta.com>
 To: Michal Luczaj <mhal@rbox.co>
 CC: Stefano Garzarella <sgarzare@redhat.com>,
@@ -88,13 +88,14 @@ CC: Stefano Garzarella <sgarzare@redhat.com>,
         <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
         <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <ayxJAmcVYg3itwEs@devvm29614.prn0.facebook.com>
+        <sargun@sargun.me>, <jlinbox@meta.com>, <sgarzare@osdev.it>
+Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <ayxJvjf+rZASs7yG@devvm29614.prn0.facebook.com>
 References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
- <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
+ <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+ <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
+ <4f00e533-1cb4-4197-905b-f4a6c486ccb0@rbox.co>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,69 +107,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfX+IQ8+COvFRES
- tAVlvr0598cs9VG2mhLyg8tUZiuj6OaDcOYpgMbAQWOinKk2J0o9VTpg1hg6AHHyrGA/EQZ+Kyj
- TU3oG+rLl9rwjpC3lKYI4drAnaF2sC/eMqM+uv9WK99UkEHVtjV/iUeBum898Ys9fnV0yJpZbUs
- 4+H0HE26HlZsGWtOt3iPHmoqTIcAn8jlP82fitLOT6WoH8nQ31oDcb/mLERTUfdtZr8tvBCMo7K
- 02HOzzAtIrzo0Tcp7VGr0j1KU+n0DUNHK+9yz6qLP99KIHqsMdlTv3tOnYKSBmukik6TSGuRsIu
- zZ/0zJPqzw/14jXQOqtxLzNhfaCDiMwpqQwk8ej69idvhUVqVpmHcqcNR5D8DyjlGuijtNzDzpo
- ZM3r0p4xoVqNsA9INMAgV2WemEabbSOkNbgXUlaog+UQyzyFma6CidYkCL3HnaoZ197/NKx+rSN
- V6tJDQVkChis1i3LOFQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfXzsV90VR5Vs5x
- XQ2ADNckUCtFtu2HZfWPhvW6e9OxfHipb4JogADSj3In5nGIvwfBham2CJokFfB4wBPtHyJDrT8
- R80XRvoZcjj+sefnGB2l7ZsM8HXFYms=
-X-Authority-Analysis: v=2.4 cv=fcI4WEQF c=1 sm=1 tr=0 ts=6b2c490f cx=c_pps
+In-Reply-To: <4f00e533-1cb4-4197-905b-f4a6c486ccb0@rbox.co>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfX/sZaCoIwKG2J
+ yjzUtHxBwjKYXi44WECRPki/L2u6fO3UTuY5IjZRWe0nGYwUaBsIcEZ4WwZbSl+HKNehlUqu7s/
+ 2EEwXyAYwPj1auYHcBsVJDXUDmxtz9U=
+X-Proofpoint-ORIG-GUID: uMmYZKiMBWdxoajQpDkS_4ggnOpGqhFP
+X-Authority-Analysis: v=2.4 cv=IOOXmQvG c=1 sm=1 tr=0 ts=6b2c49bf cx=c_pps
  a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=Wf_MI_uXo9WJ8zO1AckA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
-X-Proofpoint-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=CRcUp9I-XJ7Idn2XxGYA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: uMmYZKiMBWdxoajQpDkS_4ggnOpGqhFP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfX//GLcg3FMuAg
+ U+dN+JVvrPC1yVE5WUQCaRCEKr6MPIXuZ6PB3WfpyMMIEXmr/difCrbfmGzTo4lLPNu13tAgVmD
+ 6q+Ncf5CQ6wxwfZIs0TwKNfK+N2tBJwV+hQ3ZGhF/EM+h0lNrGxtJY2wa3asl2ymAI949v/vrVu
+ W/HWNRzLCnNrSLJJokj1uYFG3qosTIEzWfTEdQZNnOaFiVw6MF4Xn3ZMdBYLm6Hvj+/NvIeEqKy
+ mTy3pz33Nrtr4z3DY0fn8HO2i6IbqKcFceloLGrfqrK9pVcMz6P0/JyrW+IU3e17TXFKqIzXMO8
+ 3hYytyXICfmU4D3uLu/Hm61uqijVP76hEOMDxVhMcOydbCpwi8qEqBFz1M1fbtrnVLITLyLTVy+
+ VmV/JuyFMuZ5Ep1qyJ1mEUuSrwljcoqgMS4ZJUXSzHCAM0QIjZZEdy1taJpgM9UTiyfVkX+SLjD
+ Ky6BI1Gorg/5AXmqL1g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
 
-On Mon, 21 Dec 2026 01:19:37 +0100, Michal Luczaj wrote:
-> On 12/15/26 04:20, Bobby Eshleman wrote:
+On Mon, 21 Dec 2026 01:19:32 +0100, Michal Luczaj wrote:
+> On 12/18/26 23:40, Bobby Eshleman wrote:
+> > On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
+> >>> ...
+> >>> Connections that can no longer reach the device after a move are reset,
+> >>> so that a namespace which has lost access cannot keep using a socket it
+> >>> opened while it still had access. They are reset the same way as when
+> >>> the device is removed, so to the old namespace a move looks like an
+> >>> unplug. The assignment holds a reference on the namespace, so deleting
+> >>> that namespace does not move the device; only another assignment does.
 >
-> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> > +				struct genl_info *info)
-> > +{
-> > ...
-> > +	ret = -ENODEV;
-> > +	if (!transport_g2h) {
-> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EOPNOTSUPP;
-> > +	if (!vsock_net_assignable(transport_g2h)) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded guest-to-host transport does not support namespace assignment");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded host-to-guest transport cannot check the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EADDRINUSE;
-> > +	if (transport_h2g &&
-> > +	    transport_h2g->has_remote_cid(net,
-> > +					  transport_g2h->get_local_cid())) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "a guest in the target namespace already uses the device's CID");
-> > +		goto unlock;
-> > +	}
->
-> I know this is stylistic, but I have to ask: is it worth pre-assigning ret
-> to -ERR before the actual check like that?
+> Only another assignment... or unregistering the G2H transport, right? I
+> think net.rst says so.
 
-Nah thats a good point. Assigning within the block is definitely more
-standard. I'll change this in the next rev.
+Right, I'll update this in v10.
+
+>
+> >> [...]
+> >>
+> >> @Stefano, @Michal: do you want to give this version a look or do you
+> >> want me to send out v10 with the Sashiko changes?
+> >> ...
+>
+> Did my best, but ended up with just some nits in #4 and #5.
+>
+> So for the series
+> Reviewed-by: Michal Luczaj <mhal@rbox.co>
+
+Thanks! Collected for v10, along with the two nits.
+
+>
+> I did not run the tests, there's some conflict with
+> https://lore.kernel.org/all/20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com/
+
+For sure, I'll respin one or the other depending on which lands first.
+
+Thanks again!
 
 Best,
 Bobby
