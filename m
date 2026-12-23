@@ -1,82 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056642;
-	b=0pJaiEdad5NOoAjiWmXHDkDkQi2PfmJUlgWOFe5mbreP+JZNeuM5TZn5oerReaHFv08o
-	 zqwyoQeK2Oknze+U+IzbA9ZpcyXpgP6x5MN2d8XsF34ui/Ey8HHEzWD9XwX4uwcYsyE1x
-	 0QcofFQUbjcVhggkuWiQgvsiunRhS8kHhEnS4u+UsR/NQlG40ZzHPPaUF+9e9QZBDfC7k
-	 HZjez6YR5aISdybSuJCEmNJFzNwebsA7mEUWQGv2taE7D585mlOjF0zD6UmrqRFzyqGSL
-	 1kW5WI1wdH59C3rSoMvNKJWnkIamM6/IqFt4w3cWpA0HcMcpEwgW2dFMuqANcFNLmzA==
+	t=1798061116;
+	b=5kKXbCOUo6fDMcJKcBZYlWoc8HJk8NsVI9mm9wl5PIRSS8BS+sIBuLxmx154q34Hy4pU
+	 gwIFQkOhH/J6l+izms+MNMd9hMFyzvC9kIC240TdST3I2JB1hls6z5qrUz+iAzti+b2hd
+	 QGSkkIwDit1DESV24UPicIDVZ/UwfEzGnSiu9gxo+zLqYuy8AQTaRC8LVkyjjHFmt3Pr2
+	 Z8tXlO6NaVU+JY4XzxILo8Z/yBs+IGzaayaDgDbLIuqWIGePDwoi6ueuFJtCw+33CinCd
+	 TrFr01Ka7Uqj23xa1QDfRc3MqiO+fWcQY/9SrepX/udBe/m1+XsWoSNZwyRPEiZgXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056642;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=n6CYrNI4IJ+BJ9wH4ClY1JfYyCpg5UmAqHcZ1/thYdw=;
-	b=B3i7dgLnSnyq2nUmVBDiGD0kKaTIzVQBhRSTs1dZjXdCxYTs1sWaewCYYsFV7/nZUTVI
-	 5NFoQRbU8I7V8QlyAS/mtHgi0Uyur+isGrgU67LD9Fxz+6KDf66JQsnU8iUifiHfI/d9I
-	 dtOCq24f2q85Nr0E7qCxdN1vJlOM4f6QGpMtJORat3eYJdzrl0Jsl+cJUkuXcKHP54JWa
-	 NT1qBbarqHh9w7j+mHgz3/XD2GiEABmQtgmOl3pivySRt5RidPHJkwPbB7i4/2tANGgqR
-	 zMqoTHZhcQhnEi2tjuLG81z0zJag7txxI7oBte0y9ZWKFLjzaa6/L1eGzBdkeS+xkVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798061116;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=pCgU5VAqTiPv3tUIXZ+H+VrkVOHt8gXRjkUkdvgUQ+U=;
+	b=QEOoSKe0Wjuh0hoNLHy4Amxb8CIA/kwvN4+i7jDrCh4FVtNZ8U2l13fZKvFaVZxlBqXl
+	 O1l2Xzi+2bNEDaWo+aGY5DPlVUjsJIbN9glYmCNxitABbLIcKRXVj4OPEDFYFYM3q5NoQ
+	 zgd6OcyNIMtO2y0Wv0sfi7n13vqtnFaPEuhQkEfMGXVSaZlsR7L5zomDVS7+wIsB1SnfO
+	 /dfTcea6DkX1G9+xJ+e2jncPQWwiMnZnmyFTKaWRuFMrseHcphku8pQ5l0MXfGMVcTwaU
+	 +RqBLgqrY0t/r/5K+eDF5q32RadHViJBlmrqyh+YOHTkrlZ02WDHUe9asj4TEf5KQsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbsE2UPi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OQ8+O/AZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60286606A31A;
-	Wed, 23 Dec 2026 20:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCE7606A31A;
+	Wed, 23 Dec 2026 21:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbsE2UPi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95011F000D9;
-	Wed, 23 Dec 2026 20:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ8+O/AZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C211F000D9;
+	Wed, 23 Dec 2026 21:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798056642;
-	bh=n6CYrNI4IJ+BJ9wH4ClY1JfYyCpg5UmAqHcZ1/thYdw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CbsE2UPifBRz4LUOePVdLd2REE+Q3vjQ3VsjA9YoI6weEu8I23yY0SFohYc46IgUE
-	 NW2t0eqeUIoRi6lTRKuQy0PcEX8e/pIHfk5IpPt03bW0a3QVn4u2TG/f8T+ioNlDs8
-	 pFzTbwTEFq8p0F26RJDCaYHN8Vki1gD0XGN0P4USosPfzR5FzH6KqsuH8YxAyBknl+
-	 uKXPO+oiMrhKkcI8w/n6BrQSRDdjHI0hrPB0/1naIfM9T06LqW/zdtCa+wrdVI/OHV
-	 ghWRhjED6ACJiG92UACdUuq8kN4bx6EYpY+mMgGS87+Z0JNS0hTSOtNpBi85tEnmUJ
-	 cDUbgHixZqKxw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgSfX-0000000F0sm-31mL;
-	Wed, 23 Dec 2026 20:10:39 +0000
-Date: Wed, 23 Dec 2026 20:12:34 +0000
-Message-ID: <87sdznn4ct.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kunkun Jiang <jiangkunkun@huawei.com>, Oliver Upton <oupton@kernel.org>
-Cc: 	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Will Deacon <will@kernel.org>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	xiexiaodong16@huawei.com,
-	chenlijun42@huawei.com,
-	liangjiechao@huawei.com,
-	huyuyi1@huawei.com,
-	lutong14@huawei.com,
-	yangqinxiong@huawei.com,
-	wanghaibin.wang@huawei.com,
-	wangyanan55@huawei.com
-Subject: Re: [RFC PATCH 00/86] KVM: arm64: Run guests at EL0 when EL2 is unavailable (PVM)
-In-Reply-To: <aywkoI1J3m1yS_4A@kernel.org>
-References: <20261223032939.2588-1-jiangkunkun@huawei.com>
-	<aywkoI1J3m1yS_4A@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798061116;
+	bh=pCgU5VAqTiPv3tUIXZ+H+VrkVOHt8gXRjkUkdvgUQ+U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OQ8+O/AZrcwlzqQTaWcnha6wQnXyQsizQ5HJXZhyqUdknDzJrpG93wrwxbzn5LPuu
+	 HePdcRhDH3vVQh1pCX2jYLwUCOVS9I40qTBSuWxkzPLh4DgVgJsRR1nA2VVg+Co2UC
+	 hJVNFsXwUBaygYXVMrkp8BTDwBFDIoc9Al9Vs7Ng50T3nUm7QYFrAIoInCYExf7/dj
+	 aiAfA0yLYe4voIS9mHiO9WrH4sv3GquavtNFEqZLErBUPMj+Lhu1cb8U0Ho6RpuukE
+	 rcB3JFlD9xzK2dbsRzyViiohZYLDNx/l9PFIwbdN/BVF535h+qCWLUsxzTWowKNNzy
+	 7y9yTa6r3UDNw==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 05F9F3C1C290; Wed, 23 Dec 2026 21:25:14 +0000 (GMT)
+Date: Wed, 23 Dec 2026 21:25:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org,
+	vishal.l.verma@intel.com, dave.jiang@intel.com,
+	alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
+	jasowangio@gmail.com, eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com, baohua@kernel.org,
+	xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
+	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 10/10] spi: Fix driver matching for devices created via
+ new_device
+Message-ID: <ae7bf2fb-393b-4f87-8aa9-ce8ef20d4414@sirena.org.uk>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-11-dakr@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,87 +74,35 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: jiangkunkun@huawei.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, pbonzini@redhat.com, seanjc@google.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, xiexiaodong16@huawei.com, chenlijun42@huawei.com, liangjiechao@huawei.com, huyuyi1@huawei.com, lutong14@huawei.com, yangqinxiong@huawei.com, wanghaibin.wang@huawei.com, wangyanan55@huawei.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7+3q7n6qoHbFIFD9"
+Content-Disposition: inline
+In-Reply-To: <20261220231616.2142382-11-dakr@kernel.org>
+X-Cookie: Phasers locked on target, Captain.
 
-On Wed, 23 Dec 2026 19:44:32 +0000,
-Oliver Upton <oupton@kernel.org> wrote:
-> 
-> Hi,
-> 
-> On Wed, Dec 23, 2026 at 11:28:08AM +0800, Kunkun Jiang wrote:
-> > Hi all,
-> > 
-> > Running KVM-based sandboxes inside an arm64 cloud VM (L1) normally
-> > requires access to virtual EL2. The underlying CPU may lack support
-> > for nested virtualization, or the cloud provider may not expose
-> > virtual EL2 to L1.
-> > 
-> > This RFC introduces PVM (Pagetable-based Virtual Machine), a new
-> > KVM/arm64 mode that allows a VMM in L1 to run an AArch64 guest
-> > (L2) through /dev/kvm without virtual EL2 or changes to the
-> > underlying hypervisor (L0). The name PVM is borrowed from the
-> > x86 proposal [1].
->
-> I really wish you stated intentions on list prior to sinking time into a
-> full blown implementation if your goal is upstreaming. The x86 PVM
-> implementation hasn't gone anywhere and I'm not sure why the expectation
-> is for it to be any different on another architecture.
 
-Christoffer looked in this in 2010, and quickly realised this was a
-huge waste of time. Honestly, this stuff, despite being quite the
-engineering feat, is plain nonsense, and makes everything look like a
-Cortex-A9. Surely that's the future of the ARM architecture...
+--7+3q7n6qoHbFIFD9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-I'm actually quite sad looking at the patches. People have gone
-through a lot of effort to build something that so much at odds with
-the path of the architecture it almost looks like the VAX idea of
-virtualisation. Yeah, that bad.
+On Mon, Dec 21, 2026 at 12:15:54AM +0100, Danilo Krummrich wrote:
+> Commit e0db3f62dbe6 ("spi: add new_device/delete_device sysfs interface")
+> set both modalias and driver_override to the supplied driver name. This
+> lets drivers like spidev bind even though their SPI ID table omits their
+> own name.
 
-Imagine what could have been done if that effort had been spent on
-improving the /current/ code...
+Reviewed-by: Mark Brown <broonie@kernel.org>
 
-> 
-> > PVM aims to protect L1 and other L2 VMs from a compromised sandbox.
-> > Within a sandbox, the L2 kernel and its userspace form a single
-> > trust domain. Mutually untrusted workloads require separate VMs.
-> 
-> Does this actually accomplish the stated goal in the end? The usual
-> argument against nested holds here IMO: doing PV requires a bunch of
-> emulation and shadow paging, both of which are prime candidates for
-> hypervisor escape bugs. Seriously, look at the track record for the past
-> year.
+--7+3q7n6qoHbFIFD9
+Content-Type: application/pgp-signature; name="signature.asc"
 
-It is even worse when you look at the future plans: PV context switch.
-Kill me now.
+-----BEGIN PGP SIGNATURE-----
 
-> >   1. PVM allows cloud tenants to isolate sandboxes in separate KVM
-> >      guests within a single cloud VM. It requires neither virtual EL2
-> >      nor changes to the underlying hypervisor. Would the KVM/arm64
-> >      community be open to supporting PVM upstream?
-> >
-> 
-> Ultimately this is a problem best solved in the L0. That can either be a
-> fine-grained implementation of the architecture (i.e. nested virt) or
-> some coarse-grained PV interface exposed to the L1.
-> 
-> I don't see a lot of appetite for this upstream. You're a paying customer
-> for your cloud infrastructure and can ask your provider to do the right
-> thing instead. We are barely treading water on maintaining the *current*
-> pile of crap that actually sees a bit of usage.
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayw8OQAKCRAv73Ows9A4
+iY+OAQCC2vm2qBN03+3rm6gCKTRuFxoUPDiL5VpGxdBLKDr34wEA6Z/z/95WlB9D
+1UJU9WrakMMF3OEBkgjDGGN7wWA2KAs=
+=jVtL
+-----END PGP SIGNATURE-----
 
-+1. Even the so-called plane horror is better than this.
-
-On the bright side of things, we're so backlogged that I can foresee
-the reviewing of this stuff by the year 2035. And if the people behind
-this are really so enamoured with it, they can deploy it on their own
-systems and have good fun. I have a large bag of pop-corn...
-
-	M.
-
--- 
-Jazz isn't dead. It just smells funny.
+--7+3q7n6qoHbFIFD9--
