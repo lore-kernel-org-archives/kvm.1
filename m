@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996659;
-	b=mefAOcibvEdqVbYIx0tl6sKHOzgqraLYIyt+qVrv0QAKeNdAFPtdJdFctcVDyu/LBRI+
-	 /BvGCPE9x8kMgKoseprxLjtj3q+1vvrfYbD/q0Z/pA498bJrPQFLBNYekvvv2t+SR+kdg
-	 fPtZ468q4F/CEBio5/270U9g7QhFH3txv+00fm0iDRYTyWvBcwLmR+JmTzPdjelr4LNCm
-	 pVUi3IaRC/2kjxs/UmGALqgOhM+pHhcGo9Yi0k8HfAbAmFau/MAiHRJ3VUYwA+3WwE4qC
-	 ZhhTCNI845ixc3lw+bGDcHH17MG6sQay6bbmPj7zhzaHeJDbfXuegv8P56uJbZp4hTg==
+	t=1797996655;
+	b=HXNAtpbPg1swJQ64lHvX4aBuRnNChvkclM1HBIUJkj53PMpB0E5VWtLpaUitCqV2gAW9
+	 bDBV4RS+JLIJAsRKehAGwxu+D9+cE8bZrUHd1IdDGW25+QzAh900v+VnNUwUuiva2TFjf
+	 J8gevOby/Qk0Ec8LNwP61U9Yv/w7SJz6fYMdelg03R3Wh+OZwPmxm06hf0OsS4YLAsCQ3
+	 3Lz5iomwHC5DZsnicwBhpOIJOHRu2BrXKstl/v/RWJQ5KWlSJj+vG28fkxqZFFvEX4Fwa
+	 /OpBWi5M6Av/faXrnkSeYhsqmDuE0YYvOcHDdPMLfQR4mtF5xUYfGUWMDQGucq4Rf9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996655;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=v1sgBCdAAXuV+cE7oqyPeLU2AH/31h1+Y4IWv0BT6qA=;
-	b=Id+1u6CXLFPBJHtClUbFqjKJPL+Vk7DfLoN5CHvg0DGnTpgPgxhnJhywtWFE7vbQUt/E
-	 oBUkzElUlMc00PvbAjjRLoutmlMDI6Pexx3Sm4zyASlXsooSI4VnF1l77BbKFYLoT2JDL
-	 CgkbzWEaa8sfnNDX0mI/bo7FLayQLexBqq/JLXvKpvxVpoe4znAkKK7bNAA2ixjr4ebu5
-	 n0CO88/WfUWNOS5McE/KGWasMH5BbMksl66LDCMZyfnReYRDk9CPIb+ths1XAVgxfOE8w
-	 5wn6BdFIADiCkPdilSq9Y6Ag5C7iXw4D7q+oK0YXVB2+SLSgSeGwYPBeDZFIH2kL8xQ==
+	bh=A7pR9tbLtLA1mA4jKI6QcoQfs9xpLI+WWPwqz68eZiA=;
+	b=oAdmANEYlAOkGunLeqOm6lDzU50Q+OadYZiz6aKTYpfFe5MDuCU0iPThTblwyPZz5eIf
+	 c+ZMjkNF+I5ML2OBimY4/cQzNynOI+RREa3xMQzcwHb1GF0e/hI3rIIUq2acd3lfdYWrr
+	 a5ds2k2E1diNA5hSGHls/B9svrCawtOU5S0/YwBcm8etdCHU0KlZtb/uqy+cQOuXTp8Si
+	 fVvxXfHBhUOeKEhOohfvwhy1xZ7t3JzC1tULeP0dw0zx8mngsdNTYGF8pRw6kRCCZ9BHc
+	 kGHxRK75PnR4W2Va5epnbmVYWJeda/pOSrvZPrHrVOjE8ZKa+CfvyQTGq+oWcvCqmGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RrmaNwOY;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zD5bVliI;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD987606A697
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD987606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3FC606A337
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE3FC606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RrmaNwOY
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zD5bVliI
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=v1sgBCdAAXuV+cE7oqyPeLU2AH/31h1+Y4IWv0BT6qA=;
-	b=RrmaNwOYe39E3f6oNqTPyjlKdQIbPoA7X01XevZwMgzNxvTrXEzl2I5Nf0BhWgPM4AV/xBm1v
-	SAWTwkFZX60UkR8xhRifV2Xn6XFxLSsxW7Sgvcls4KT4cOe3rA5G6BZkj4SgQWWqhdDHLmPrmX0
-	SDmNOhohNxc7uIEMNDI6gcM=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXX2FYfzcZyR;
-	Wed, 23 Dec 2026 11:29:00 +0800 (CST)
+	bh=A7pR9tbLtLA1mA4jKI6QcoQfs9xpLI+WWPwqz68eZiA=;
+	b=zD5bVliIny8I4A2Yvrp1HnIEKVRI+XGhT0zakuzR7Y6Ip91VzeWNx8gCYIq9zgGLECzNVpM87
+	bookzS2EgXLLJzsD+1YmXdH0969agtdU4i1Z3fBBZw96Pv7ZQnXFYSmQ5fBE+R0JLFAp0XTruR+
+	tOhsZkOBHDXSut+ZnTF4oUc=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXl4mgcz1K99M;
+	Wed, 23 Dec 2026 11:29:11 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0B0144057F;
-	Wed, 23 Dec 2026 11:30:57 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 2B6BC40580;
+	Wed, 23 Dec 2026 11:30:48 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:54 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:46 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 24/86] KVM: arm64: pvm: Emulate CurrentEL, SPSel and SP_EL0
-Date: Wed, 23 Dec 2026 11:28:32 +0800
-Message-ID: <20261223032939.2588-25-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 20/86] KVM: arm64: pvm: Emulate ERET
+Date: Wed, 23 Dec 2026 11:28:28 +0800
+Message-ID: <20261223032939.2588-21-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,176 +82,296 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-The guest kernel executes at physical EL0 but expects to see EL1 and to
-use its own kernel stack. Return EL1 for CurrentEL and keep SP_EL0 in
-the vCPU register context.
+ERET is undefined at physical EL0. Decode it on an UNKNOWN exit and
+check the return mode in the guest's SPSR_EL1 before setting up the
+physical return to EL0t.
 
-PVM supports EL1h as the only guest kernel mode. Report SPSel as one and
-inject UNDEF for attempts to select SP_EL0, whether the write uses a
-register or an immediate.
+Restore PC and PSTATE from ELR_EL1 and SPSR_EL1 for returns to EL0t
+and EL1h. EL1t is a legal return mode, but PVM requires the guest
+kernel to use SP_EL1. Inject UNDEF at the ERET in that case.
 
-MSR SPSel, #imm sets PSTATE.SP from bit 0 of the immediate (DDI0487M.c
-C6.2.288). Ignore CRm[3:1] when looking up the instruction so that all
-encodings with the same CRm[0] select the same stack pointer.
+For an illegal return, reuse nested KVM's PSTATE handling to set
+PSTATE.IL. Restore the saved flags and masks while retaining the
+current exception level, stack selection and execution state.
+
+A legal return can also restore PSTATE.IL. A PC alignment fault takes
+priority over an illegal execution state exception. The relative
+priority of the latter and an instruction abort is
+implementation-defined (Arm ARM, R_ZFGJP). Let the CPU resolve this at
+the return address and reflect the resulting exception to the guest.
+
+Apply the guest's instruction TBI setting to the return PC even when the
+guest MMU is off and the identity mapping uses a different TCR. PVM
+hides FEAT_PAuth, so bit 55 of the return address selects TBI0 or TBI1
+without a TBID override (DDI0487M.c J1.4.3.272).
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_emulate.h |  5 ++
- arch/arm64/include/asm/sysreg.h      |  6 +++
- arch/arm64/kvm/pvm/exception.c       |  5 ++
- arch/arm64/kvm/sys_regs.c            | 72 ++++++++++++++++++++++++++++
- 4 files changed, 88 insertions(+)
+ arch/arm64/include/asm/kvm_emulate.h | 37 +++++++++++++++++
+ arch/arm64/kvm/Makefile              |  2 +-
+ arch/arm64/kvm/emulate-nested.c      | 62 ++++++++++++++--------------
+ arch/arm64/kvm/handle_exit.c         | 18 +++++---
+ arch/arm64/kvm/pvm/exception.c       | 31 ++++++++++++++
+ arch/arm64/kvm/pvm/pvm.h             | 13 ++++++
+ 6 files changed, 126 insertions(+), 37 deletions(-)
+ create mode 100644 arch/arm64/kvm/pvm/exception.c
+ create mode 100644 arch/arm64/kvm/pvm/pvm.h
 
 diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index ded6bd7ce40b..549b035b9c78 100644
+index b7fa3172f89c..fd2c62a39132 100644
 --- a/arch/arm64/include/asm/kvm_emulate.h
 +++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -250,6 +250,11 @@ static __always_inline void kvm_write_guest_pstate(u64 pstate)
- 	write_sysreg_el2(pstate, SYS_SPSR);
+@@ -78,6 +78,7 @@ void kvm_vcpu_wfi(struct kvm_vcpu *vcpu);
+ 
+ #endif /* ARM64_S390_COMMON == 1 */
+ 
++u64 kvm_illegal_eret_pstate(struct kvm_vcpu *vcpu, u64 spsr);
+ void kvm_emulate_nested_eret(struct kvm_vcpu *vcpu);
+ int kvm_inject_nested_sync(struct kvm_vcpu *vcpu, u64 esr_el2);
+ int kvm_inject_nested_irq(struct kvm_vcpu *vcpu);
+@@ -169,6 +170,42 @@ static __always_inline __u32 *vcpu_fpcr(struct kvm_vcpu *vcpu)
+ 	return &vcpu->arch.ctxt.fp_regs.fpcr;
  }
  
-+static __always_inline unsigned long *vcpu_sp(const struct kvm_vcpu *vcpu)
++/*
++ * The physical ERET always targets EL0t. Check the virtual return mode
++ * before projecting it onto EL0t. EL1t is valid but unsupported by PVM.
++ * SPSR.IL can be set even on a legal return.
++ */
++enum pvm_eret_target {
++	PVM_ERET_LEGAL,
++	PVM_ERET_ILLEGAL,
++	PVM_ERET_EL1T,
++};
++
++static __always_inline enum pvm_eret_target pvm_eret_target(u64 spsr)
 +{
-+	return (unsigned long *)&vcpu->arch.ctxt.regs.sp;
-+}
-+
- static __always_inline bool vcpu_mode_is_32bit(const struct kvm_vcpu *vcpu)
- {
- 	return !!(*vcpu_cpsr(vcpu) & PSR_MODE32_BIT);
-diff --git a/arch/arm64/include/asm/sysreg.h b/arch/arm64/include/asm/sysreg.h
-index e3b60ee03023..143b65e176b9 100644
---- a/arch/arm64/include/asm/sysreg.h
-+++ b/arch/arm64/include/asm/sysreg.h
-@@ -180,6 +180,12 @@
- #define SYS_SVCR_SMSTART_SM_EL0		sys_reg(0, 3, 4, 3, 3)
- #define SYS_SVCR_SMSTOP_SMZA_EL0	sys_reg(0, 3, 4, 6, 3)
- 
-+#define SYS_SPSel_EL0			sys_reg(0, 0, 4, 0, 5)
-+#define SYS_SPSel_EL1			sys_reg(0, 0, 4, 1, 5)
-+#define SYS_SP_EL0			sys_reg(3, 0, 4, 1, 0)
-+#define SYS_SPSel			sys_reg(3, 0, 4, 2, 0)
-+#define SYS_CurrentEL			sys_reg(3, 0, 4, 2, 2)
-+
- #define SYS_DBGBVRn_EL1(n)		sys_reg(2, 0, 0, n, 4)
- #define SYS_DBGBCRn_EL1(n)		sys_reg(2, 0, 0, n, 5)
- #define SYS_DBGWVRn_EL1(n)		sys_reg(2, 0, 0, n, 6)
-diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exception.c
-index 1065d195b38a..7a5877e4eee4 100644
---- a/arch/arm64/kvm/pvm/exception.c
-+++ b/arch/arm64/kvm/pvm/exception.c
-@@ -20,6 +20,11 @@ int kvm_pvm_emulate_sysreg(struct kvm_vcpu *vcpu, u32 insn)
- 
- 	sysreg = (u32)aarch64_insn_decode_immediate(AARCH64_INSN_IMM_16,
- 						    insn) << 5;
-+
-+	/* MSR (immediate) to SPSel uses only CRm[0]. */
-+	if ((sysreg & ~(CRm_mask << CRm_shift)) == SYS_SPSel_EL0)
-+		sysreg &= ~(GENMASK(3, 1) << CRm_shift);
-+
- 	rt = aarch64_insn_decode_register(AARCH64_INSN_REGTYPE_RT, insn);
- 	esr = ESR_ELx_IL | (ESR_ELx_EC_SYS64 << ESR_ELx_EC_SHIFT) |
- 	      sysreg_to_esr_sys64_iss(sysreg) |
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 24c946149e9d..5b64f3cc0874 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2880,6 +2880,55 @@ static bool access_sp_el1(struct kvm_vcpu *vcpu,
- 	return true;
- }
- 
-+static bool access_currentel(struct kvm_vcpu *vcpu,
-+			     struct sys_reg_params *p,
-+			     const struct sys_reg_desc *r)
-+{
-+	if (p->is_write)
-+		return write_to_read_only(vcpu, p, r);
-+
-+	p->regval = CurrentEL_EL1;
-+	return true;
-+}
-+
-+static bool access_spsel(struct kvm_vcpu *vcpu,
-+			 struct sys_reg_params *p,
-+			 const struct sys_reg_desc *r)
-+{
-+	u64 spsel;
-+
-+	/* The guest kernel always runs in EL1h, see below. */
-+	if (!p->is_write) {
-+		p->regval = 1;
-+		return true;
-+	}
-+
-+	switch (reg_to_encoding(r)) {
-+	case SYS_SPSel_EL0:
-+		spsel = 0;
-+		break;
-+	case SYS_SPSel_EL1:
-+		spsel = 1;
-+		break;
++	switch (spsr & (PSR_MODE_MASK | PSR_MODE32_BIT)) {
++	case PSR_MODE_EL0t:
++	case PSR_MODE_EL1h:
++		return PVM_ERET_LEGAL;
++	case PSR_MODE_EL1t:
++		return PVM_ERET_EL1T;
 +	default:
-+		spsel = p->regval & 1;
-+		break;
++		return PVM_ERET_ILLEGAL;
 +	}
-+
-+	/*
-+	 * PVM does not support EL1t: the guest kernel always runs on its
-+	 * SP_EL1, and the only other mode PVM tracks, EL0t, would mark the
-+	 * kernel as its own userspace.  Refuse SPSel = 0 instead of disguising
-+	 * EL1t as EL0t; SPSel = 1 leaves the guest in EL1h.
-+	 */
-+	if (!spsel) {
-+		kvm_inject_undefined(vcpu);
-+		return false;
-+	}
-+
-+	return true;
 +}
 +
- static bool access_elr(struct kvm_vcpu *vcpu,
- 		       struct sys_reg_params *p,
- 		       const struct sys_reg_desc *r)
-@@ -3185,6 +3234,18 @@ static bool access_ras(struct kvm_vcpu *vcpu,
- 	return trap_raz_wi(vcpu, p, r);
- }
- 
-+static bool access_sp_el0(struct kvm_vcpu *vcpu,
-+			  struct sys_reg_params *p,
-+			  const struct sys_reg_desc *r)
++/* ERET applies instruction TBI to the new PC even with the MMU off. */
++static __always_inline u64 pvm_eret_pc(struct kvm_cpu_context *ctxt)
 +{
-+	if (p->is_write)
-+		*vcpu_sp(vcpu) = p->regval;
-+	else
-+		p->regval = *vcpu_sp(vcpu);
++	u64 elr = ctxt_sys_reg(ctxt, ELR_EL1);
++	u64 tbi = (elr & BIT(55)) ? TCR_TBI1 : TCR_TBI0;
 +
-+	return true;
++	if (ctxt_sys_reg(ctxt, TCR_EL1) & tbi)
++		return sign_extend64(elr, 55);
++
++	return elr;
 +}
 +
  /*
-  * For historical (ahem ABI) reasons, KVM treated MIDR_EL1, REVIDR_EL1, and
-  * AIDR_EL1 as "invariant" registers, meaning userspace cannot change them.
-@@ -3529,6 +3590,13 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	{ SYS_DESC(SYS_ELR_EL1), access_elr,
- 	  .pvm_access = access_elr },
+  * Both guest modes run at EL0, where DAIF can mask exceptions targeted
+  * at the host's EL1. Keep the virtual mode and DAIF in the vCPU context
+diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
+index eedee13f4bcb..403d7fd6500d 100644
+--- a/arch/arm64/kvm/Makefile
++++ b/arch/arm64/kvm/Makefile
+@@ -27,7 +27,7 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
+ 	 vgic/vgic-v5.o vgic/vgic-v5-tables.o vgic/vgic-irs-v5.o \
+ 	 vgic-sys-reg-v5.o
  
-+	{ SYS_DESC(SYS_SP_EL0), undef_access,
-+	  .pvm_access = access_sp_el0 },
-+	{ SYS_DESC(SYS_SPSel), undef_access,
-+	  .pvm_access = access_spsel },
-+	{ SYS_DESC(SYS_CurrentEL), undef_access,
-+	  .pvm_access = access_currentel },
+-kvm-y += pvm/pvm.o
++kvm-y += pvm/pvm.o pvm/exception.o
+ 
+ kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
+ kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
+diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nested.c
+index 2bec81668361..a6525678d43d 100644
+--- a/arch/arm64/kvm/emulate-nested.c
++++ b/arch/arm64/kvm/emulate-nested.c
+@@ -2735,6 +2735,36 @@ bool forward_debug_exception(struct kvm_vcpu *vcpu)
+ 	return forward_mdcr_traps(vcpu, MDCR_EL2_TDE);
+ }
+ 
++/*
++ * An illegal exception return restores the flags and masks from the SPSR
++ * but preserves PSTATE.{EL,SP,nRW} and, with FEAT_GCS, EXLOCK (R_VWJHB).
++ * Set IL so execution at the return address faults.
++ */
++u64 kvm_illegal_eret_pstate(struct kvm_vcpu *vcpu, u64 spsr)
++{
++	u64 mask;
 +
- 	{ SYS_DESC(SYS_ICC_PMR_EL1), undef_access },
++	mask = PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT |
++	       PSR_N_BIT | PSR_Z_BIT | PSR_C_BIT | PSR_V_BIT;
++
++	if (kvm_has_feat(vcpu->kvm, ID_AA64MMFR1_EL1, PAN, IMP))
++		mask |= PSR_PAN_BIT;
++	if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, NMI, IMP))
++		mask |= ALLINT_ALLINT;
++	/* FEAT_SPE_EXC and FEAT_TRBE_EXC also gate PSTATE.PM one day... */
++	if (kvm_has_feat(vcpu->kvm, ID_AA64DFR1_EL1, EBEP, IMP))
++		mask |= BIT_ULL(32);	/* SPSR_ELx.PM */
++
++	spsr &= mask;
++
++	mask = PSR_MODE_MASK | PSR_MODE32_BIT;
++	if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, GCS, IMP))
++		mask |= BIT_ULL(34);	/* PSTATE.EXLOCK */
++
++	spsr |= *vcpu_cpsr(vcpu) & mask;
++	return spsr | PSR_IL_BIT;
++}
++
+ static u64 kvm_check_illegal_exception_return(struct kvm_vcpu *vcpu, u64 spsr)
+ {
+ 	u64 mode = spsr & PSR_MODE_MASK;
+@@ -2750,36 +2780,8 @@ static u64 kvm_check_illegal_exception_return(struct kvm_vcpu *vcpu, u64 spsr)
+ 	    mode == 0b00001         || (mode & BIT(1))       ||
+ 	    (spsr & PSR_MODE32_BIT) ||
+ 	    (vcpu_el2_tge_is_set(vcpu) && (mode == PSR_MODE_EL1t ||
+-					   mode == PSR_MODE_EL1h))) {
+-		u64 mask;
+-
+-		/*
+-		 * On an illegal exception return, the flags and masks are
+-		 * taken from the SPSR while PSTATE.{EL,SP,nRW} and, if
+-		 * FEAT_GCS, PSTATE.EXLOCK are unchanged (R_VWJHB). Set IL
+-		 * so the HW generates an Illegal State Exception right
+-		 * after ERET.
+-		 */
+-		mask = PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT |
+-		       PSR_N_BIT | PSR_Z_BIT | PSR_C_BIT | PSR_V_BIT;
+-
+-		if (kvm_has_feat(vcpu->kvm, ID_AA64MMFR1_EL1, PAN, IMP))
+-			mask |= PSR_PAN_BIT;
+-		if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, NMI, IMP))
+-			mask |= ALLINT_ALLINT;
+-		/* FEAT_SPE_EXC and FEAT_TRBE_EXC also gate PSTATE.PM one day... */
+-		if (kvm_has_feat(vcpu->kvm, ID_AA64DFR1_EL1, EBEP, IMP))
+-			mask |= BIT_ULL(32);	/* SPSR_ELx.PM */
+-
+-		spsr &= mask;
+-
+-		mask = PSR_MODE_MASK | PSR_MODE32_BIT;
+-		if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, GCS, IMP))
+-			mask |= BIT_ULL(34);	/* PSTATE.EXLOCK */
+-
+-		spsr |= *vcpu_cpsr(vcpu) & mask;
+-		spsr |= PSR_IL_BIT;
+-	}
++					   mode == PSR_MODE_EL1h)))
++		return kvm_illegal_eret_pstate(vcpu, spsr);
  
- 	{ SYS_DESC(SYS_AFSR0_EL1), access_vm_reg, reset_unknown, AFSR0_EL1 },
-@@ -4343,6 +4411,10 @@ static bool handle_tlbi_el1(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 	return spsr;
+ }
+diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
+index 232335bdecc0..6b8635140440 100644
+--- a/arch/arm64/kvm/handle_exit.c
++++ b/arch/arm64/kvm/handle_exit.c
+@@ -24,6 +24,7 @@
+ #include <asm/traps.h>
+ 
+ #include <kvm/arm_hypercalls.h>
++#include <pvm/pvm.h>
+ 
+ #define CREATE_TRACE_POINTS
+ #include "trace_handle_exit.h"
+@@ -267,6 +268,11 @@ static int kvm_handle_unknown(struct kvm_vcpu *vcpu)
+ 		return handle_hvc(vcpu);
  	}
  
- static struct sys_reg_desc sys_insn_descs[] = {
-+	{ SYS_DESC(SYS_SPSel_EL0), undef_access,
-+	  .pvm_access = access_spsel },
-+	{ SYS_DESC(SYS_SPSel_EL1), undef_access,
-+	  .pvm_access = access_spsel },
- 	{ SYS_DESC(SYS_DC_ISW), access_dcsw },
- 	{ SYS_DESC(SYS_DC_IGSW), access_dcgsw },
- 	{ SYS_DESC(SYS_DC_IGDSW), access_dcgsw },
++	if (aarch64_insn_is_eret(insn)) {
++		kvm_pvm_emulate_eret(vcpu);
++		return 1;
++	}
++
+ 	return kvm_handle_unknown_ec(vcpu);
+ }
+ 
+@@ -425,11 +431,10 @@ static int handle_other(struct kvm_vcpu *vcpu)
+ }
+ 
+ /*
+- * A PVM guest runs at physical EL0, so its alignment faults trap to the host
+- * instead of reaching the guest kernel's vector.  Reflect them, along with the
+- * faulting PC that the hypervisor recorded for a PC alignment fault.
++ * PVM takes PC and SP alignment faults and illegal execution state
++ * exceptions from physical EL0. Only the PC alignment fault sets FAR.
+  */
+-static int handle_align_fault(struct kvm_vcpu *vcpu)
++static int handle_pvm_sync(struct kvm_vcpu *vcpu)
+ {
+ 	if (!is_pvm_mode())
+ 		return kvm_handle_unknown_ec(vcpu);
+@@ -459,11 +464,12 @@ static exit_handle_fn arm_exit_handlers[] = {
+ 	[ESR_ELx_EC_SVC64]	= handle_svc,
+ 	[ESR_ELx_EC_SYS64]	= kvm_handle_sys_reg,
+ 	[ESR_ELx_EC_SVE]	= handle_sve,
++	[ESR_ELx_EC_ILL]		= handle_pvm_sync,
+ 	[ESR_ELx_EC_ERET]	= kvm_handle_eret,
+ 	[ESR_ELx_EC_IABT_LOW]	= kvm_handle_guest_abort,
+-	[ESR_ELx_EC_PC_ALIGN]	= handle_align_fault,
++	[ESR_ELx_EC_PC_ALIGN]	= handle_pvm_sync,
+ 	[ESR_ELx_EC_DABT_LOW]	= kvm_handle_guest_abort,
+-	[ESR_ELx_EC_SP_ALIGN]	= handle_align_fault,
++	[ESR_ELx_EC_SP_ALIGN]	= handle_pvm_sync,
+ 	[ESR_ELx_EC_DABT_CUR]	= kvm_handle_vncr_abort,
+ 	[ESR_ELx_EC_SOFTSTP_LOW]= kvm_handle_guest_debug,
+ 	[ESR_ELx_EC_WATCHPT_LOW]= kvm_handle_guest_debug,
+diff --git a/arch/arm64/kvm/pvm/exception.c b/arch/arm64/kvm/pvm/exception.c
+new file mode 100644
+index 000000000000..17b7fc677dcf
+--- /dev/null
++++ b/arch/arm64/kvm/pvm/exception.c
+@@ -0,0 +1,31 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
++ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
++ */
++
++#include <linux/kvm_host.h>
++
++#include <asm/kvm_emulate.h>
++
++#include <pvm/pvm.h>
++
++void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu)
++{
++	u64 spsr = ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
++
++	switch (pvm_eret_target(spsr)) {
++	case PVM_ERET_LEGAL:
++		break;
++	case PVM_ERET_ILLEGAL:
++		spsr = kvm_illegal_eret_pstate(vcpu, spsr);
++		break;
++	case PVM_ERET_EL1T:
++		kvm_inject_undefined(vcpu);
++		return;
++	}
++
++	/* Let the CPU resolve PSTATE.IL and faults at the return PC. */
++	*vcpu_pc(vcpu) = pvm_eret_pc(&vcpu->arch.ctxt);
++	*vcpu_cpsr(vcpu) = spsr;
++}
+diff --git a/arch/arm64/kvm/pvm/pvm.h b/arch/arm64/kvm/pvm/pvm.h
+new file mode 100644
+index 000000000000..343b84633182
+--- /dev/null
++++ b/arch/arm64/kvm/pvm/pvm.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
++ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
++ */
++#ifndef __ARM64_KVM_PVM_H
++#define __ARM64_KVM_PVM_H
++
++#include <linux/kvm_host.h>
++
++void kvm_pvm_emulate_eret(struct kvm_vcpu *vcpu);
++
++#endif /* __ARM64_KVM_PVM_H */
