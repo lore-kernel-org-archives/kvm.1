@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996761;
-	b=0NPSo5Z42iLQreYz8QEknmInwKW3SXLtdPuk6rSKOdYBtsEOUq3W904qy8I1iThs1CNw
-	 0h/rvfiKMyzYDe2UfZBOjnzPzWBpIVtkaowUSPZD5Cnu57FJIp73IBUCf9qQP0e57rXZ6
-	 Wh8eVQjr5KgLxHBbCaS8/FV7lM7mobluaKS+E++MCIEsXmBBPJCO6oG7rW39TT3Yctjd+
-	 fD7B2e3D0K4yYMt8RT0wCat4VSX2HIWTuRcfxesSnp7Z3nbqS2McBbMPsUSlVPdLKtzrC
-	 gVsjAhbK0yPwAezW23MmzNaq8yQVZqaJbM7WqGu26CkJ9MGxQvtX+QVA6P7zTiJu0cw==
+	t=1797996772;
+	b=M7pRPVxFdYe/vHlEb68S9AYCeTu9GFELotpsHTjvKJYs/ZpRw6VNzBX6UwmP3Z8KLQIC
+	 NVxinXwkrihTMU5yvxYYgdpGiXuEmmsHshsR/ihrBL2M9d/dkm+/eQmNIkuPGoEWwgcTM
+	 B017QjlRw3tRTlSDacC4vt0osUeUA94sFQfdIErlO8GdYYa0jphOxwAqmMm/+mons2/nj
+	 Oik4TAm8R2jUjtVm/WU120B0LV+q3VjXYdNm2QUm7dQxCCp4QXO7yNI4C3bLRVRnorYMR
+	 FR1GqRQ3vgz6NNOKDAiaxmKizFDZSEpPobL23+eOlF4ewh4s4MpL7tivPUPAfkqq0/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996772;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=JHGLNUf2V1mcxgrUosUuZbSrT/4flEtqwF+QrhGT0FU=;
-	b=Ft9MagsxhcSLp9kiYoeXSJJXGhQ8t7xN+n/Eup0jRr501+Cm0krz6PalJu4pz782qs3X
-	 P3RH2sUTjNmsrXf33IlCCMoXJYVDLfop8DUCviQZVmSzzC3p9zrv2wvnj5t4BEoFjQjtX
-	 YvahYrPQ15ZLgr1ab6JWdUcKQiSwD3HfM8m4b911jQ7rOO1hRMsDMr4kS1Xqy+ytEDgSj
-	 hzwNOU2f1KxWFfvaoXfUrvD8XtyJyd8FHI4CgCdu7qzpLKNirjMr0LjBa6tLV5xAZVeVX
-	 8z62y3oIBy9x9oikAMyVsf5vaDuhgtViyzux2+zT7G8QsHECi1DeNBoRrBW9joOkAOg==
+	bh=kfohQ58VLr3kXMCs2yZmhSCBm0D3XERyTGRh25WQL6k=;
+	b=rPtNNGAsyb57tYKcCOZ4hAxjD1Vot9K7Fb1CQ3vr71uIklHTOGBGgFAXTbR9HxzUm0GY
+	 3bldY9TAou7ijcbzDB2pkb4xMkFucNLLzg51BeZDzijnkOuW70O3YjJAmVEfnD1OWyYuM
+	 GtSKMfKaGeexMQQVhPi71YEeZU8IFCIq6FcXhHhqluMa6noo9kZUBzQQyMtxUcNkjGaYJ
+	 wL1+jYDSFRHevuCTDOYoqULBeWu4vD/YugJVJqrmlAUIrsFkKMjtbDxX9y4Lfowp0y5SG
+	 m2ljNxo2eWF8tBbtUspY1SdrLchBGsh4fg6GbI8bjob5t5ZlnNFESTPUexFL0KOMyqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nwQx3Nsl;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2fJucsdD;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FBA606F295
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FBA606F295
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C1860A380E
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:32:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C1860A380E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nwQx3Nsl
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2fJucsdD
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=JHGLNUf2V1mcxgrUosUuZbSrT/4flEtqwF+QrhGT0FU=;
-	b=nwQx3NslfnWHqH90MSLzjrnIZIufbviQ1r/+/jQHT4yaAq6eJjxqM8dF+XzucxWspaTJNSJEg
-	hm6nXhzgmkH5JC51oropB+oeJHtdsUikkhcIvMOmNp0/bLFHYOItTRqgfLLr2CEnyY+QSzap0O8
-	dqh7juJIqW1oohjQluiy7jU=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZs0jQyzKmSx;
-	Wed, 23 Dec 2026 11:31:01 +0800 (CST)
+	bh=kfohQ58VLr3kXMCs2yZmhSCBm0D3XERyTGRh25WQL6k=;
+	b=2fJucsdDnPLDib1fxJM/cknu4OsfHpwtjAwwM6/EvOfGV98Fmo55UGlEaxuC8uGhf8dskXm7l
+	+Ptpl4xIlEpn8KiGan7YC+DzSLUaYbJ71aijcVa+ThNhd/wbUEsKRPjscokGg3J+iGdFm+D2gnn
+	5/gby3YP4kfZp+oF7oyhQI4=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jvHb81Fjpz12LDM;
+	Wed, 23 Dec 2026 11:31:16 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 041484058F;
-	Wed, 23 Dec 2026 11:32:39 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id BFA2D4057D;
+	Wed, 23 Dec 2026 11:32:49 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:36 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:47 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 71/86] KVM: arm64: pvm: Deliver guest SVCs in the vCPU run loop
-Date: Wed, 23 Dec 2026 11:29:19 +0800
-Message-ID: <20261223032939.2588-72-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 76/86] KVM: arm64: pvm: Reduce full TLB flushes around TTBR switches
+Date: Wed, 23 Dec 2026 11:29:24 +0800
+Message-ID: <20261223032939.2588-77-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,207 +82,52 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-On an SVC, ELR_EL1 already points past the instruction (Arm ARM,
-R_DKWPP and R_DQXFW). Queuing the exception in fixup_guest_exit()
-would resume the guest there and skip the system call. Only the outer
-host path calls __kvm_adjust_pc() to deliver pending exceptions.
+Guest entry and exit each flush the entire local TLB twice. The
+private ASIDs keep shadow translations out of the host's address
+space, but global host translations survive an ASID switch (Arm ARM,
+R_QGKGF). A cached host translation could bypass the EL0 restrictions
+on the host subtrees in the shadow TTBR1.
 
-For PVM guests, deliver the SVC in the run loop. The vCPU's saved PC
-is stale, so copy the return address from ELR_EL1. Save it with the
-synchronized guest PSTATE and syndrome in the virtual EL1 registers.
+Reduce the four flushes to one on entry. Synchronize the empty TTBR0
+and shadow TTBR1 together, then switch TCR_EL1. Flush the local TLB to
+discard global host translations before loading the guest TTBR0.
 
-Use the common AArch64 helpers to select the vector and entry PSTATE.
-Write the handler PC and PSTATE to both the vCPU context and the
-hardware return registers so the next ERET enters the guest handler.
-
-An SVC from userspace switches the guest to EL1 while it still runs at
-physical EL0. Adjust FP/SIMD access for the new mode. Refresh E0PD on
-each entry so the guest kernel can reach its mappings. Recompute SA0,
-UCI and DZE on entry as well, leaving the common SCTLR_EL1 setup
-outside the loop.
+On exit, restore TCR_EL1 with TTBR0 empty. Restore TTBR1 before
+repopulating TTBR0 so that the host ASID is selected when its user
+mappings become visible.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/hyp/include/hyp/switch.h | 57 +++++++++++++++++++++++++
- arch/arm64/kvm/hyp/vhe/switch.c         | 49 +++++++++++++++------
- 2 files changed, 92 insertions(+), 14 deletions(-)
+ arch/arm64/kvm/hyp/vhe/switch.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
-index d6983ce60a79..e97bb2396751 100644
---- a/arch/arm64/kvm/hyp/include/hyp/switch.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
-@@ -1223,6 +1223,29 @@ static bool kvm_pvm_try_fast_sysreg(struct kvm_vcpu *vcpu, u32 insn)
- 	return true;
- }
- 
-+/* A fast return changes only the EL0 FP/SIMD enable in CPACR_EL1. */
-+static inline void kvm_pvm_sync_fpen(struct kvm_vcpu *vcpu)
-+{
-+	sysreg_clear_set(cpacr_el1, CPACR_EL1_FPEN_EL0EN,
-+			 pvm_vcpu_fp_enabled(vcpu) ? CPACR_EL1_FPEN_EL0EN : 0);
-+}
-+
-+/*
-+ * The fixup loop resumes the guest without restoring its system registers.
-+ * Update the live return state as well as the virtual PC and PSTATE, then
-+ * adjust FP/SIMD access for the new virtual mode.
-+ */
-+static inline void kvm_pvm_hyp_set_pc_pstate(struct kvm_vcpu *vcpu,
-+					     u64 pc, u64 pstate)
-+{
-+	*vcpu_pc(vcpu) = pc;
-+	*vcpu_cpsr(vcpu) = pstate;
-+
-+	write_sysreg_el2(pc, SYS_ELR);
-+	kvm_write_guest_pstate(pstate);
-+	kvm_pvm_sync_fpen(vcpu);
-+}
-+
- static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
- 					  u64 *exit_code)
- {
-@@ -1255,4 +1278,38 @@ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
- 	return false;
- }
- 
-+/*
-+ * An SVC from a PVM guest, typically from its userspace, is the inverse of the
-+ * emulated ERET: it moves the guest to virtual EL1 and delivers a synchronous
-+ * exception to the guest kernel.  Together with ERET it accounts for most
-+ * guest exits under load, so deliver it in the hypervisor as well.
-+ *
-+ * Deliver the exception here because __kvm_adjust_pc() runs outside the
-+ * fixup_guest_exit() loop. Use the hardware return address, which already
-+ * points past the SVC, because the vCPU context PC has not been updated.
-+ * synchronize_vcpu_pstate() has already saved the trapped PSTATE.
-+ */
-+static inline bool kvm_hyp_handle_svc(struct kvm_vcpu *vcpu, u64 *exit_code)
-+{
-+	struct kvm_cpu_context *ctxt = &vcpu->arch.ctxt;
-+	u64 old, mode;
-+
-+	if (!is_pvm_mode())
-+		return false;
-+
-+	old = *vcpu_cpsr(vcpu);
-+	mode = old & (PSR_MODE_MASK | PSR_MODE32_BIT);
-+
-+	ctxt_sys_reg(ctxt, ELR_EL1) = read_sysreg_el2(SYS_ELR);
-+	ctxt_sys_reg(ctxt, SPSR_EL1) = old;
-+	ctxt_sys_reg(ctxt, ESR_EL1) = kvm_vcpu_get_esr(vcpu);
-+
-+	kvm_pvm_hyp_set_pc_pstate(vcpu,
-+		ctxt_sys_reg(ctxt, VBAR_EL1) + except_type_sync +
-+		kvm_exception64_offset(mode, PSR_MODE_EL1h),
-+		kvm_exception64_pstate(vcpu, old, ctxt_sys_reg(ctxt, SCTLR_EL1),
-+				       PSR_MODE_EL1h));
-+	return true;
-+}
-+
- #endif /* __ARM64_KVM_HYP_SWITCH_H__ */
 diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index b706d93c2c27..bfbe82360ed4 100644
+index 3129c8ee4bd8..8183b20368af 100644
 --- a/arch/arm64/kvm/hyp/vhe/switch.c
 +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -681,6 +681,7 @@ static bool kvm_hyp_handle_impdef(struct kvm_vcpu *vcpu, u64 *exit_code)
- static const exit_handler_fn hyp_exit_handlers[] = {
- 	[0 ... ESR_ELx_EC_MAX]		= NULL,
- 	[ESR_ELx_EC_UNKNOWN]		= kvm_hyp_handle_unknown,
-+	[ESR_ELx_EC_SVC64]		= kvm_hyp_handle_svc,
- 	[ESR_ELx_EC_PC_ALIGN]		= kvm_hyp_handle_pc_align,
- 	[ESR_ELx_EC_CP15_32]		= kvm_hyp_handle_cp15_32,
- 	[ESR_ELx_EC_SYS64]		= kvm_hyp_handle_sysreg_vhe,
-@@ -784,35 +785,53 @@ static __always_inline void __pvm_load_stage1(struct kvm_vcpu *vcpu,
+@@ -775,8 +775,7 @@ static __always_inline void __pvm_load_stage1(struct kvm_vcpu *vcpu,
+ 		ttbr0 = empty_ttbr0;
+ 
+ 	/* Keep TTBR0 empty until the table layout is synchronized. */
+-	cpu_set_reserved_ttbr0();
+-	local_flush_tlb_all();
++	cpu_set_reserved_ttbr0_nosync();
+ 	write_sysreg_el2(ttbr1 | FIELD_PREP(TTBRx_EL1_ASID, asid), SYS_TTBR1);
+ 	isb();
+ 	write_sysreg_el2(tcr, SYS_TCR);
+@@ -841,13 +840,10 @@ static __always_inline void __pvm_load_el0_controls(struct kvm_vcpu *vcpu,
+ static __always_inline void __pvm_restore_stage1(struct kvm_cpu_context *ctxt)
+ {
+ 	cpu_set_reserved_ttbr0();
+-	local_flush_tlb_all();
+-	write_sysreg_el2(ctxt_sys_reg(ctxt, TTBR1_EL1), SYS_TTBR1);
+-	isb();
+ 	write_sysreg_el2(ctxt_sys_reg(ctxt, TCR_EL1), SYS_TCR);
+ 	isb();
+-	/* Remove guest restrictions before restoring the host TTBR0. */
+-	local_flush_tlb_all();
++	/* TCR.A1 selects the host ASID before its user mappings are installed. */
++	write_sysreg_el2(ctxt_sys_reg(ctxt, TTBR1_EL1), SYS_TTBR1);
+ 	write_sysreg_el2(ctxt_sys_reg(ctxt, TTBR0_EL1), SYS_TTBR0);
  	isb();
  }
- 
--/*
-- * Both guest modes run at EL0, so use SA0 to enforce the SP alignment
-- * check for the current virtual EL without changing the host's SA.
-- */
--static __always_inline void __pvm_load_sctlr(struct kvm_vcpu *vcpu,
--					     struct kvm_cpu_context *host_ctxt)
-+static u64 __pvm_prepare_sctlr(struct kvm_vcpu *vcpu,
-+			       struct kvm_cpu_context *host_ctxt)
- {
- 	u64 host = ctxt_sys_reg(host_ctxt, SCTLR_EL1);
- 	u64 guest = ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1);
--	u64 mask = SCTLR_EL1_SA0 | SCTLR_EL1_UCI | SCTLR_EL1_DZE;
- 	u64 sctlr;
- 
- 	if (!kvm_has_feat(vcpu->kvm, ID_AA64MMFR2_EL1, AT, IMP))
- 		guest &= ~SCTLR_EL1_nAA;
- 
- 	sctlr = (host & ~PVM_SCTLR_GUEST_MASK) | (guest & PVM_SCTLR_GUEST_MASK);
--	sctlr = (sctlr | PVM_SCTLR_SET) & ~PVM_SCTLR_CLEAR;
-+	return (sctlr | PVM_SCTLR_SET) & ~PVM_SCTLR_CLEAR;
-+}
-+
-+/*
-+ * Hyp fixups can change the virtual EL without leaving the run loop.
-+ * Both guest modes run at EL0, so use SA0 to enforce the SP alignment
-+ * check for the current virtual EL without changing the host's SA.
-+ * E0PD only affects EL0 accesses and needs no TLB maintenance. The
-+ * guest-entry ERET synchronizes the update.
-+ */
-+static __always_inline void __pvm_load_el0_controls(struct kvm_vcpu *vcpu,
-+						    u64 sctlr)
-+{
-+	u64 guest_tcr = kvm_pvm_vcpu_mmu_enabled(vcpu) ?
-+		ctxt_sys_reg(&vcpu->arch.ctxt, TCR_EL1) : 0;
-+	u64 tcr = read_sysreg_el2(SYS_TCR);
-+	u64 val = tcr & ~(TCR_E0PD0 | TCR_E0PD1);
-+	u64 guest_sctlr = ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1);
-+	u64 mask = SCTLR_EL1_SA0 | SCTLR_EL1_UCI | SCTLR_EL1_DZE;
- 
- 	sctlr &= ~mask;
- 	if (vcpu_mode_priv(vcpu)) {
--		if (guest & SCTLR_ELx_SA)
-+		if (guest_sctlr & SCTLR_ELx_SA)
- 			sctlr |= SCTLR_EL1_SA0;
- 
- 		/* Allow guest EL1 to maintain caches by VA and issue DC ZVA. */
- 		sctlr |= SCTLR_EL1_UCI | SCTLR_EL1_DZE;
- 	} else {
--		sctlr |= guest & mask;
-+		sctlr |= guest_sctlr & mask;
-+		val |= guest_tcr & TCR_E0PD0;
-+		val |= TCR_E0PD1;
- 	}
- 
-+	if (val != tcr)
-+		write_sysreg_el2(val, SYS_TCR);
-+
- 	write_sysreg_el2(sctlr, SYS_SCTLR);
- 	isb();
- }
-@@ -880,7 +899,7 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
- {
- 	struct kvm_cpu_context *host_ctxt;
- 	struct kvm_cpu_context *guest_ctxt;
--	u64 exit_code;
-+	u64 exit_code, run_sctlr = 0;
- 
- 	host_ctxt = host_data_ptr(host_ctxt);
- 	guest_ctxt = &vcpu->arch.ctxt;
-@@ -908,15 +927,17 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
- 		/* A pending exception may have changed the virtual mode. */
- 		__pvm_load_cpacr(vcpu, ctxt_sys_reg(host_ctxt, CPACR_EL1));
- 		__pvm_load_stage1(vcpu, host_ctxt);
--		__pvm_load_sctlr(vcpu, host_ctxt);
-+		run_sctlr = __pvm_prepare_sctlr(vcpu, host_ctxt);
- 	}
- 
- 	do {
- 		/* Jump in the fire! */
--		if (is_pvm_mode())
-+		if (is_pvm_mode()) {
-+			__pvm_load_el0_controls(vcpu, run_sctlr);
- 			exit_code = __pvm_guest_enter(vcpu);
--		else
-+		} else {
- 			exit_code = __guest_enter(vcpu);
-+		}
- 
- 		/* And we're baaack! */
- 	} while (fixup_guest_exit(vcpu, &exit_code));
