@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052984;
-	b=afLTmtPL0wJsV7SId3/8KN6iCd+3Gk1wAx/ETezO7XwKzOE/RndLyLKwJc9f1c8KGmz9
-	 gIaP/0owHvirya9NZZTBJn+LdBt9+8jC+WQF0TdVbZLUknoiBN9YfJgtKvrDzr5Tdq0Lb
-	 oEjqEkuQ5PnqrwicC0Dsq/Hk3W0HRVDluH3A5LiRwwxHE1O20/2Os7we1VCYIGOowghHp
-	 nrgLWmLjm598VvZ1LNhVE5PZfViwPwFVIiA+8Mu/uMDqAp2W7jHCdBKwYtiHaY9ESPnxn
-	 b7Y/W9zSJdJFgatScIcyoWCa0sZyKrMaNJb5YDgjrL1Jw9jHXMi0Awb4HeX7mImhYgA==
+	t=1798053548;
+	b=GIf4J/VFXZQhI8bjRNBsfguIczJnZSyuvsflP0ZtYyByI5QCf5zQRr28DQqkRbf9TwgG
+	 Q2IvjAMjr0XezxAKjZv8mkhgnb7zeLoccZBSE3HK4MEUVEXs5FELaY1L8/csdeDmMenNS
+	 /GppwLghfrRFzhM8p/XBxlW4j/9d6wWExpidoKizfLmnzSEn92h6DS9A/+tGczZbjUZet
+	 efAr+NrIAn1F6e2PLlDdAZ6kuOHxvZSu0JrCb6YZOg1RHYbIw8/U6p3xhRNJw39KCDMyh
+	 yd3LnOWcyHfcxDxx19kzTXbvGWMjXq4Hk2t9OHhT7O6VFyXbf1s4blYZ55zyIubK6Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052984;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7jnJPUN3SFn1axZuPKPg9W+XDD6aP8PAYmfIMA1xuIg=;
-	b=RJ5lDr7fgKCRI5hDMRLixFBP6ButKTZm89QO9/NvieyCd7f1yun8uaAYBlaEI/v6Fc1X
-	 jS/yhjIIHrUcKtFcNn0Fot5xElYqgCWJRlCtAPuIGidJF9DZ+bLFCxHUw+p2ntOxiNpvG
-	 YkS3aV6JEQG/jIsP0QwuV27daB7FoE9IGRxxnUdqcHCa7A9zAToeNShePvog3S9y2Yz5w
-	 FMrNGw9w5qZSthQ5EhY1hay04JMZkt5VGKHhuWukNTbTASxHvnDuMIeQFxMnMB/oQ8nkV
-	 ZW7+qnKQWRA5JfuNEDNnVVHxyaX7xVoH2tCrjbuw6k/xgZcYz7K38yaMUdH4v9n4VRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053548;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=tohVEaZn8w3a82TgycOKYzFqNo3Hv2sc8QozUo6DHWo=;
+	b=D4UjEpQn+ZLqAPo2RDdBLOf30x9kJIYZSULkTv9OhfOtUxPaSXw0kF017EYHT5v0MoUM
+	 rrZziLb5//6shT22wDD4X9JQ9lDwXSk+Wj403yQ3bySysQojETwpnahQ5pv9k/8hOQ/zw
+	 Enh41PJBY1matzWRG/IvlPAaEOytvE5VysspETpd0lCBdZ/67YdDTFj2+So2Df+XX15ur
+	 yAdNgn7jgzFkR8SzFVPxWMUKJVEuW3D/ROKBIAD/d9RdF/NiMjZoxQJGtKppT8PQAKOJq
+	 JJvzuaGbLZ6CoD20oFNufZN9iiUM3T2HZOUUmZvWjSmBBEsy2a3AnEbSGdF9y3yBaYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmnaBrfj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R5hqCeMf;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13B6606A31F
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 19:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDFC606A31A
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 19:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDFC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmnaBrfj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 987731F000DB
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 19:09:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798052984;
-	bh=7jnJPUN3SFn1axZuPKPg9W+XDD6aP8PAYmfIMA1xuIg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WmnaBrfjPL66jnnLHcBIpO4g240vEUfIHrocfd9SrSmXrSVt6L08OAH0YFJtPsq0A
-	 OxwN8PoYWB+ujmkQ28onLPN7bb3HMXTWTGIUsL/uD50+9R95wFxav+VK00s1hRG0Lu
-	 Je+sxvNTEWdDCIPNdRLsc94gUFOkRclffJOZqDDCk2P4BQHT4BVK/X2i07hQo/dUnV
-	 DRUKColZs6AydXw+vL8rzyLFiYWy+cK8Uy8z6eSJtkBJUNqEdQq57krZxRsX21oqJc
-	 cm9w/4Fcwl1DKdhQ/tGlIxWmaX5awgmGCqRakocAFlhwDdMkgoWJK7Ahy1ZifUXDgJ
-	 /feMZ12cdqS0g==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55ca0025c1so352796266b.0
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 11:09:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG3FY1F39rc9xaw1eoh1rFFIdD6LsEyAEgstCa0l0riwDnrqDeZRVGd6hj0VwCxKAr0QIE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGyWwE0D9pqrEpRF/5FFawF65AfNBtJa4N49pPdLINUjNWJHdo
-	yg1Qw6ZN7EUzVOAEgxhQx02d0X+Xk1A5N5ZOuVJVdqY1+6vdr5Xg3OPRuHUqZuEAayXuAPKKxD8
-	Y65BPPg53SKSlhkuz7Yc02bo2fx8dRmQ=
-X-Received: by 2002:a17:907:94cd:b0:c55:699d:1b19 with SMTP id
- a640c23a62f3a-c59ea80529emr548894666b.21.1798052983575; Wed, 23 Dec 2026
- 11:09:43 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R5hqCeMf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798053546;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tohVEaZn8w3a82TgycOKYzFqNo3Hv2sc8QozUo6DHWo=;
+	b=R5hqCeMf84KwfdFHd1LI5fp7Ga5sntuz0MI+TiS0N1K15NXp8fIjVwieRfrFUHI8Y5VRhe
+	8HLb6SkryA9PeKicc4H3xQJUpLmJaO9aILw+GKFvSDux9nC7yVzVltBEPQ6eDApcOQQOD0
+	3+Xl/tQE/qbmZ72TvwwTLcNYf8gH6xI=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-312-lZw866_8MU6XC197II7X9Q-1; Wed,
+ 23 Dec 2026 19:19:02 +0000
+X-MC-Unique: lZw866_8MU6XC197II7X9Q-1
+X-Mimecast-MFC-AGG-ID: lZw866_8MU6XC197II7X9Q_1798053540
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BFEE81956089;
+	Wed, 23 Dec 2026 19:19:00 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6EF9A18004F8;
+	Wed, 23 Dec 2026 19:18:59 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: Sashiko Bot <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] x86/kvm: Preserve async #PF flags on kernel faults with IRQs disabled
+Date: Wed, 23 Dec 2026 20:18:58 +0100
+Message-ID: <20261223191858.578468-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,137 +75,57 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6b2bdda6.17e21be8.380889.04d1.GAE@google.com> <ayvi1se3RJa6sm3_@seanjc-mac.roam.internal>
-In-Reply-To: <ayvi1se3RJa6sm3_@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 23 Dec 2026 11:09:30 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNG5Q4Kih18izR5h0zM0+C64umyQKUU-VGy_ifKtsXoXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oXg9cCegSIxgUbA4sdAg2f0v3VnChwF90OKaHXmiXZouTALvvWHHroN9o
-Message-ID: <CAO9r8zNG5Q4Kih18izR5h0zM0+C64umyQKUU-VGy_ifKtsXoXQ@mail.gmail.com>
-Subject: Re: [syzbot] [kvm-x86?] WARNING in kvm_requeue_exception
-To: Sean Christopherson <seanjc@google.com>
-Cc: syzbot <syzbot+cc90293880defa8c5eec@syzkaller.appspotmail.com>, bp@alien8.de, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mingo@redhat.com, pbonzini@redhat.com, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Wed, Dec 23, 2026 at 7:03=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 23, 2026, syzbot wrote:
-> > Hello,
-> >
-> > syzbot found the following issue on:
-> >
-> > HEAD commit:    64d0b2eb8742 Merge branch 'wait-tail-only'
-> > git tree:       upstream
-> > console+strace: https://syzkaller.appspot.com/x/log.txt?x=3D14009983580=
-000
-> > kernel config:  https://syzkaller.appspot.com/x/.config?x=3D745ec80abea=
-45127
-> > dashboard link: https://syzkaller.appspot.com/bug?extid=3Dcc90293880def=
-a8c5eec
-> > compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.=
-1.8
-> > syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=3D120099835=
-80000
-> > C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D145e1773580=
-000
-> >
-> > Downloadable assets:
-> > disk image: https://storage.googleapis.com/syzbot-assets/76ed17387ef5/d=
-isk-64d0b2eb.raw.xz
-> > vmlinux: https://storage.googleapis.com/syzbot-assets/1cb98baf26aa/vmli=
-nux-64d0b2eb.xz
-> > kernel image: https://storage.googleapis.com/syzbot-assets/ed70458a0862=
-/bzImage-64d0b2eb.xz
-> >
-> > The issue was bisected by AI to:
-> >
-> > commit 1b30e7551767cb95b3e49bb169c72bbd76b56e05
-> > Author: Yosry Ahmed <yosry@kernel.org>
-> > Date:   Tue Mar 3 00:34:02 2026 +0000
-> >
-> >     KVM: nSVM: Triple fault if mapping VMCB12 fails on nested #VMEXIT
-> >
-> > reasoning:      https://syzkaller.appspot.com/ai_job?id=3D56ebdc3b-0fef=
--47fc-964d-c4a28c3486b0
-> >
-> > AI-generated root cause summary:
-> > kvm_requeue_exception() triggers WARN_ON_ONCE(kvm_is_exception_pending(=
-vcpu))
-> > because cancel_injection (svm_cancel_injection -> svm_complete_interrup=
-ts)
-> > clears exception.pending, exception.injected, and exception_vmexit.pend=
-ing via
-> > kvm_clear_exception_queue(), but does not clear KVM_REQ_TRIPLE_FAULT, w=
-hich
-> > kvm_is_exception_pending() also checks. During nested VM-Exit on SVM,
-> > nested_svm_vmexit() can request KVM_REQ_TRIPLE_FAULT (if
-> > nested_svm_vmexit_update_vmcb12() or nested_svm_load_cr3() fails) and s=
-till
-> > queue a pending #DB when vmcb01->save.rflags has X86_EFLAGS_TF set
->
-> Nice.  That explains why nVMX doesn't hit this.  Needs a comment, but I t=
-hink
-> this is what we want:
+When KVM runs as L1, the host can deliver an async #PF as a VM-Exit.
+VMX traces the exit before reading and clearing the per-CPU async #PF
+flags.  If perf collects a user call chain at the kvm_exit tracepoint,
+reading the VMM's stack can fault while the flags are still set.
 
-Admittedly I didn't spend a lot of time analyzing this, but this feels
-like fixing the symptom. I think there might be other ways to end up
-with L1 events and a raised KVM_REQ_TRIPLE_FAULT. My LLM tells me
-there are, but the scenarios are too complex for me to digest right
-now (nested_vmx_abort() raising KVM_REQ_TRIPLE_FAULT and
-kvm_check_and_inject_events() still handling an SMI/NMI?). Those won't
-trip the WARN but it is still corrupting state after a shutdown is in
-progress?
+The fault occurs in kernel mode outside NMI context.  Even though perf
+disables page faults, exc_page_fault() checks for an async #PF before
+applying the exception table fixup.  As a result, __kvm_handle_async_pf()
+panics instead of letting perf abort the stack walk.
 
-Why not prevent injecting events if there is a pending triple fault,
-which is probably the right thing to do from an architectural
-perspective?
+Both the #PF entry path and the VM-Exit path keep interrupts disabled
+until they consume the flags.  Extend the NMI check to leave the flags
+alone if the faulting kernel code had interrupts disabled.  This also
+covers SVM when it reads the flags in handle_exit_irqoff().
 
-Something like:
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
+Fixes: dcf068da7eb2 ("KVM: VMX: Introduce generic fastpath handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/x86/kernel/kvm.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index d99ba2cb239ea..dee44e5ec58b7 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -7654,6 +7654,16 @@ static int kvm_check_and_inject_events(struct
-kvm_vcpu *vcpu,
-        else
-                r =3D 0;
+diff --git a/arch/x86/kernel/kvm.c b/arch/x86/kernel/kvm.c
+index ad0b6a4ad097..53a71c9f15a7 100644
+--- a/arch/x86/kernel/kvm.c
++++ b/arch/x86/kernel/kvm.c
+@@ -244,15 +244,13 @@ noinstr bool __kvm_handle_async_pf(struct pt_regs *regs, u32 token)
+ 	/*
+ 	 * The guest does not enable KVM_ASYNC_PF_SEND_ALWAYS, so the host
+ 	 * delivers async #PF only to user mode (or as a #PF VM-exit, which KVM
+-	 * reads itself). A #PF from kernel mode can still arrive between that
+-	 * delivery and the read of the reason flags, inside an NMI that
+-	 * interrupted it, for instance perf reading user memory for a call
+-	 * chain. Such a fault is not async, so leave the async PF flags
+-	 * untouched for the outer handler.  Outside NMI context, on the other
+-	 * hand, async PF flags on a kernel-mode fault mean the host is broken.
++	 * reads itself). Both paths keep interrupts disabled until they read
++	 * the reason flags. In the meantime, perf can fault while reading a
++	 * user call chain, either in an NMI or at the kvm_exit tracepoint.
++	 * Leave the flags intact for the interrupted handler in either case.
+ 	 */
+ 	if (!user_mode(regs)) {
+-		if (likely(in_nmi()))
++		if (likely(in_nmi() || regs_irqs_disabled(regs)))
+ 			return false;
+ 		state = irqentry_enter(regs);
+ 		instrumentation_begin();
+-- 
+2.56.1
 
-+       /*
-+        * Bail if a triple fault is pending, e.g. due to a failed nested
-+        * VM-Exit.  vcpu_enter_guest() will abort VM-Entry anyway, and
-+        * injecting events can corrupt vCPU state (e.g. enter SMM or deliv=
-er
-+        * exception payloads that cancel_injection won't undo) and trigger=
- a
-+        * WARN in kvm_requeue_exception() when canceling injection.
-+        */
-+       if (kvm_test_request(KVM_REQ_TRIPLE_FAULT, vcpu))
-+               return 0;
-+
-        /*
-         * Re-inject exceptions and events *especially* if immediate entry+=
-exit
-         * to/from L2 is needed, as any event that has already been injecte=
-d
-
->
-> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-> index 81d768ec8241..d5470919919d 100644
-> --- a/arch/x86/kvm/svm/nested.c
-> +++ b/arch/x86/kvm/svm/nested.c
-> @@ -1459,7 +1459,8 @@ void nested_svm_vmexit(struct vcpu_svm *svm)
->          * right now so that it an be accounted for before we execute
->          * L1's next instruction.
->          */
-> -       if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF))
-> +       if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF) &&
-> +           !kvm_test_request(KVM_REQ_TRIPLE_FAULT, vcpu))
->                 kvm_queue_exception(&(svm->vcpu), DB_VECTOR);
->
->         /*
