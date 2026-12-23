@@ -1,53 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056474;
-	b=lmZuYFFf8FIeJdWv3u177SvtyWBwYwAA8sQqku7n4hMWi5cmxmlT5lvNzEG9nizHlMI2
-	 1Q1DvxRvzStN8tky9RMG3vfBULnsNjJYVq9GgVGm9VF3xp5+QeVJtRF1nX3v8nVuOVvxR
-	 6kpd6buWb5s9Akiz/5GEHTQMfw4rh2CeIqtrTJ8gquZI4tZ5GbEaS3JG4yIRaaxPHEEMP
-	 CxoscplhGwBlzzhPHDBg52t4HVNWWO7c9urLHh1J4ksDuvRKPK9dBhB2ly2EjEgH87zMC
-	 FilAo1+4vzzB1ou+c+ZHRecCnfjYVkwpQ6H2JTJTbNno4xmSr2OEIratsfZuFlv6CIQ==
+	t=1798056642;
+	b=0pJaiEdad5NOoAjiWmXHDkDkQi2PfmJUlgWOFe5mbreP+JZNeuM5TZn5oerReaHFv08o
+	 zqwyoQeK2Oknze+U+IzbA9ZpcyXpgP6x5MN2d8XsF34ui/Ey8HHEzWD9XwX4uwcYsyE1x
+	 0QcofFQUbjcVhggkuWiQgvsiunRhS8kHhEnS4u+UsR/NQlG40ZzHPPaUF+9e9QZBDfC7k
+	 HZjez6YR5aISdybSuJCEmNJFzNwebsA7mEUWQGv2taE7D585mlOjF0zD6UmrqRFzyqGSL
+	 1kW5WI1wdH59C3rSoMvNKJWnkIamM6/IqFt4w3cWpA0HcMcpEwgW2dFMuqANcFNLmzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056474;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=66Z8ikq4HBdZqB9PB9F0nwLXTM3C+biOUVV9EXl2yZU=;
-	b=Do9F60Q0gglqbjSZkjEQCrElYx5d2oVMpGyb1PaPkeOBzri3xu+ZneHU80PUbMXpz9CC
-	 CfLXdten8j2ZMNTWsrQtEG/UXO+znL8PwEy+qn9oahJeO4YRxfwWtt6Dmnee7jXYZUvQL
-	 I2vGfJ+IPqmdjOmUgGqKWKKaJwtY+xkhfwZZvOm4rHTXSSL1j7HMII/TACCmTBLqfPDnp
-	 HdWac7o1f+gR38RY1ZOWHJxYI6BrmPuFnWzbHUZ6LMtzIR8XfybYlpFCKnTbxfwzBvfs6
-	 xXD4kVYPeO8VnvJ5fgzzSZdVGG0DADbL9KNkBfC1LIt8DLXPiZBqqXrjE7IqkyZs8lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056642;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=n6CYrNI4IJ+BJ9wH4ClY1JfYyCpg5UmAqHcZ1/thYdw=;
+	b=B3i7dgLnSnyq2nUmVBDiGD0kKaTIzVQBhRSTs1dZjXdCxYTs1sWaewCYYsFV7/nZUTVI
+	 5NFoQRbU8I7V8QlyAS/mtHgi0Uyur+isGrgU67LD9Fxz+6KDf66JQsnU8iUifiHfI/d9I
+	 dtOCq24f2q85Nr0E7qCxdN1vJlOM4f6QGpMtJORat3eYJdzrl0Jsl+cJUkuXcKHP54JWa
+	 NT1qBbarqHh9w7j+mHgz3/XD2GiEABmQtgmOl3pivySRt5RidPHJkwPbB7i4/2tANGgqR
+	 zMqoTHZhcQhnEi2tjuLG81z0zJag7txxI7oBte0y9ZWKFLjzaa6/L1eGzBdkeS+xkVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfrC25n0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbsE2UPi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC15606A31A;
-	Wed, 23 Dec 2026 20:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60286606A31A;
+	Wed, 23 Dec 2026 20:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfrC25n0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3101F000D9;
-	Wed, 23 Dec 2026 20:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbsE2UPi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95011F000D9;
+	Wed, 23 Dec 2026 20:10:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798056474;
-	bh=66Z8ikq4HBdZqB9PB9F0nwLXTM3C+biOUVV9EXl2yZU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QfrC25n0WCsUDpzGyvJ+aYycrQ1iX15zIbZZHXzBge17BmYvgL+oe9oTiuFzs70QT
-	 Q+jVhcYRKE9QiQNUlvzL51Tu3heMjimIoearlMDwq2yiG/m0iDmewcj7u4e4nzDgNK
-	 qZPgiyZkqCrzz9tDY7+w7WMoS+VPDZzaF3YMs12TC0j4OUITXzLqwdsIwmK2xJJ8nh
-	 Pknbvf5e46pw+RPU3d7SYGJLHZ3MvT0pS+LFr+i3G8BaC243CmphbZdhKwa5vApb4n
-	 vCg79vC7vmF0QPDFtK5iHDqmMNEL76Fr1Y32VpMgi4NBZpVXAhZHpPxcBf9hz4FLTH
-	 zJ/jh0J0DM2+g==
-Date: Wed, 23 Dec 2026 12:07:52 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH] KVM: selftests: Finalize vCPUs in the pre-fault dirty
- ring testcase
-Message-ID: <aywqGH4rttEAyj3v@kernel.org>
-References: <20261218004144.10618-1-seanjc@google.com>
+	s=k20260515; t=1798056642;
+	bh=n6CYrNI4IJ+BJ9wH4ClY1JfYyCpg5UmAqHcZ1/thYdw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CbsE2UPifBRz4LUOePVdLd2REE+Q3vjQ3VsjA9YoI6weEu8I23yY0SFohYc46IgUE
+	 NW2t0eqeUIoRi6lTRKuQy0PcEX8e/pIHfk5IpPt03bW0a3QVn4u2TG/f8T+ioNlDs8
+	 pFzTbwTEFq8p0F26RJDCaYHN8Vki1gD0XGN0P4USosPfzR5FzH6KqsuH8YxAyBknl+
+	 uKXPO+oiMrhKkcI8w/n6BrQSRDdjHI0hrPB0/1naIfM9T06LqW/zdtCa+wrdVI/OHV
+	 ghWRhjED6ACJiG92UACdUuq8kN4bx6EYpY+mMgGS87+Z0JNS0hTSOtNpBi85tEnmUJ
+	 cDUbgHixZqKxw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgSfX-0000000F0sm-31mL;
+	Wed, 23 Dec 2026 20:10:39 +0000
+Date: Wed, 23 Dec 2026 20:12:34 +0000
+Message-ID: <87sdznn4ct.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Kunkun Jiang <jiangkunkun@huawei.com>, Oliver Upton <oupton@kernel.org>
+Cc: 	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Will Deacon <will@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	xiexiaodong16@huawei.com,
+	chenlijun42@huawei.com,
+	liangjiechao@huawei.com,
+	huyuyi1@huawei.com,
+	lutong14@huawei.com,
+	yangqinxiong@huawei.com,
+	wanghaibin.wang@huawei.com,
+	wangyanan55@huawei.com
+Subject: Re: [RFC PATCH 00/86] KVM: arm64: Run guests at EL0 when EL2 is unavailable (PVM)
+In-Reply-To: <aywkoI1J3m1yS_4A@kernel.org>
+References: <20261223032939.2588-1-jiangkunkun@huawei.com>
+	<aywkoI1J3m1yS_4A@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -56,65 +85,87 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218004144.10618-1-seanjc@google.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: jiangkunkun@huawei.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, pbonzini@redhat.com, seanjc@google.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, xiexiaodong16@huawei.com, chenlijun42@huawei.com, liangjiechao@huawei.com, huyuyi1@huawei.com, lutong14@huawei.com, yangqinxiong@huawei.com, wanghaibin.wang@huawei.com, wangyanan55@huawei.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, Dec 17, 2026 at 04:41:44PM -0800, Sean Christopherson wrote:
-> Finalize vCPUs in the pre-fault memory test's dirty ring testcase to fix
-> a collision with an in-flight bug fix on arm64[*] (and for good hygiene).
-> Once KVM arm64 requires vCPUs to be initialized when pre-faulting, trying
-> to pre-fault will fail with -EBUSY if the test doesn't init the VM's vGIC.
+On Wed, 23 Dec 2026 19:44:32 +0000,
+Oliver Upton <oupton@kernel.org> wrote:
 > 
->   ==== Test Assertion Failure ====
->     pre_fault_memory_test.c:334: !ret
->     pid=23429 tid=23429 errno=16 - Device or resource busy
->        1	0x400977: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 20)
->        2	 (inlined by) main at pre_fault_memory_test.c:424
->        3	0x416987: __libc_start_call_main at libc-start.o:0
->        4	0x416dfb: __libc_start_main at ??:0
->        5	0x400faf: _start at ??:0
->     KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy)
+> Hi,
 > 
-> Link: https://lore.kernel.org/all/20261207142851.3709151-3-justin.he@arm.com [*]
-> Fixes: 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring")
-> Reported-by: Mark Brown <broonie@kernel.org>
-> Closes: https://lore.kernel.org/all/05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk
-> Cc: Oliver Upton <oupton@kernel.org>
-> Signed-off-by: Sean Christopherson <seanjc@google.com>
+> On Wed, Dec 23, 2026 at 11:28:08AM +0800, Kunkun Jiang wrote:
+> > Hi all,
+> > 
+> > Running KVM-based sandboxes inside an arm64 cloud VM (L1) normally
+> > requires access to virtual EL2. The underlying CPU may lack support
+> > for nested virtualization, or the cloud provider may not expose
+> > virtual EL2 to L1.
+> > 
+> > This RFC introduces PVM (Pagetable-based Virtual Machine), a new
+> > KVM/arm64 mode that allows a VMM in L1 to run an AArch64 guest
+> > (L2) through /dev/kvm without virtual EL2 or changes to the
+> > underlying hypervisor (L0). The name PVM is borrowed from the
+> > x86 proposal [1].
+>
+> I really wish you stated intentions on list prior to sinking time into a
+> full blown implementation if your goal is upstreaming. The x86 PVM
+> implementation hasn't gone anywhere and I'm not sure why the expectation
+> is for it to be any different on another architecture.
 
-FWIW
+Christoffer looked in this in 2010, and quickly realised this was a
+huge waste of time. Honestly, this stuff, despite being quite the
+engineering feat, is plain nonsense, and makes everything look like a
+Cortex-A9. Surely that's the future of the ARM architecture...
 
-Reviewed-by: Oliver Upton <oupton@kernel.org>
+I'm actually quite sad looking at the patches. People have gone
+through a lot of effort to build something that so much at odds with
+the path of the architecture it almost looks like the VAX idea of
+virtualisation. Yeah, that bad.
 
-Thanks,
-Oliver
+Imagine what could have been done if that effort had been spent on
+improving the /current/ code...
 
-> ---
 > 
-> I'm going to chuck this on top of kvm-x86/next as soon as the lore link is
-> viable so that linux-next stops failing, but I'll ask Paolo to grab it
-> directly for the "official" commit.
+> > PVM aims to protect L1 and other L2 VMs from a compromised sandbox.
+> > Within a sandbox, the L2 kernel and its userspace form a single
+> > trust domain. Mutually untrusted workloads require separate VMs.
 > 
->  tools/testing/selftests/kvm/pre_fault_memory_test.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Does this actually accomplish the stated goal in the end? The usual
+> argument against nested holds here IMO: doing PV requires a bunch of
+> emulation and shadow paging, both of which are prime candidates for
+> hypervisor escape bugs. Seriously, look at the track record for the past
+> year.
+
+It is even worse when you look at the future plans: PV context switch.
+Kill me now.
+
+> >   1. PVM allows cloud tenants to isolate sandboxes in separate KVM
+> >      guests within a single cloud VM. It requires neither virtual EL2
+> >      nor changes to the underlying hypervisor. Would the KVM/arm64
+> >      community be open to supporting PVM upstream?
+> >
 > 
-> diff --git a/tools/testing/selftests/kvm/pre_fault_memory_test.c b/tools/testing/selftests/kvm/pre_fault_memory_test.c
-> index 9588781fc540..1f4a7eedc916 100644
-> --- a/tools/testing/selftests/kvm/pre_fault_memory_test.c
-> +++ b/tools/testing/selftests/kvm/pre_fault_memory_test.c
-> @@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
->  	vm = vm_create(1);
->  	vm_enable_dirty_ring(vm, TEST_RING_SIZE);
->  	vcpu = vm_vcpu_add(vm, 0, NULL);
-> +	kvm_arch_vm_finalize_vcpus(vm);
-> +
->  	gfns = vcpu_map_dirty_ring(vcpu);
->  
->  	/* A ring entry is a host page. */
+> Ultimately this is a problem best solved in the L0. That can either be a
+> fine-grained implementation of the architecture (i.e. nested virt) or
+> some coarse-grained PV interface exposed to the L1.
 > 
-> base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
-> -- 
-> 2.98.0.rc1.299.g237ac43ce3-goog
-> 
+> I don't see a lot of appetite for this upstream. You're a paying customer
+> for your cloud infrastructure and can ask your provider to do the right
+> thing instead. We are barely treading water on maintaining the *current*
+> pile of crap that actually sees a bit of usage.
+
++1. Even the so-called plane horror is better than this.
+
+On the bright side of things, we're so backlogged that I can foresee
+the reviewing of this stuff by the year 2035. And if the people behind
+this are really so enamoured with it, they can deploy it on their own
+systems and have good fun. I have a large bag of pop-corn...
+
+	M.
+
+-- 
+Jazz isn't dead. It just smells funny.
