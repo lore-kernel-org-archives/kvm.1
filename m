@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996785;
-	b=30jwROtEr3QmpvlBVdYfCM7OasUXQ0yy5IkLnHJzgkZZKeS/AyM7fEqht+EHv3aeDhCt
-	 yDCcFZ+yPXG5CydH31jf7GE3Hjd7MqjWVGZMWx4oPF6t/A1kY3rhWmpmyK3vs4y7hJADv
-	 V8ANhRp90EsmFwNb5ewMEPYShQQnA81Chzu49ZCjopH5R96RpnUwBFR/8U4b+/PIrbw/m
-	 3YrNjTqDNLygVjhukt5ZNXGcz4vySzcVbv+IqlCyrv9U3PSA1TDN0kfr8hGi3YO5zYZlY
-	 9Ah3Lr5o0v97RLFpmlOptuKqMU/BybMcLYaAUUCWIPGEq3U+RPITJTHQPj4r/T5GLUw==
+	t=1797996787;
+	b=pmSWblQcRVWMSM/wF4Em8lMguMgtlY6hG3i5jm2dCWBmv+9hxEaCQR0i1srBB0SJlc5q
+	 iLzUcVNE1CxgpuXpMQrqFKaYKN0DYrFdeayjxdpEvjf0jowpedQ9TW33FycgZpRbxXnuT
+	 eMMeiejzzZ1LLxxtuLq3vHqy1tXvLWctxTp/+M2+wxskXp8jdexgI/UBbbngZFg4kyLi8
+	 tZQKxUMSNcjQGcZ4yQV28P7c+KEOClEuFg2iUVgGLaKOV46f9qU9HxXYH84aiXdUid6mU
+	 JPv56h5EAwIAStuG1R2bx7rjvw7KNfK9z00/k9blsLdjvepk//8DstB8puwtmN0v7yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996787;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=S0X2HNrQRNkA/Nb5LuKwXq2LpiLBIxw/ApZql1YcHbA=;
-	b=WLrKezjU1SLzk/vovHK/Z+PxRdctLrpAP+hzphtqFhtkPznDv68GvFuj/aKPxDWwn+1u
-	 ebgk2Y36fXR4VrneoZ5RRQ97m1xbKYJdM4LVF9VuAPpf+7YygnWqcN7OcWWRoJzSzde28
-	 4yHByAD3ttJTbz8xU0kqPMjk1EcHGSgzh9bsbsi+/rkHntWCA37PewT5fh/8NFzq3zFnZ
-	 2bBhVMXmzPYydfov1TPqjIxPVYxpxckAfctlTD7ZBWsRZaHEHZRqJp9uWZTSE285QAIjN
-	 3NNViVbnyEPNB0zItY+xu21uKH8YQcjP7dLGRqLYOKKE7wNYwPisj7L4NkjhDyAmYBw==
+	bh=YMnTsiDwgFW8/mN1Kfwv58PYoKRLgP8b6dhjBNOLAz8=;
+	b=xzIILvPaLAzso2X4uuZ7oOdfWnlnBBzkTxI0Un/Wg4EbvwBc4CchegGFpK/8v1sBGdiY
+	 /lFk6YjOPd5P7OrnV9l/97Jn27cpspk2R5v0M81BD/XuXu0xLLm/PcazzdtUaUi8rrR1y
+	 FI1J+94a1sejHlaaFKBvgL7L4I6p38MBm3tTljmAkQN1n4RMp0fr5nkQQ391mP+CIhz6W
+	 d2LGVWjXPJ2d0Vbj9lHrI5qen3gSIUXHXhQJwtFxdaUOT/ewJoOhNJu7dwGS2JkhZTLKN
+	 k6eaEXLvHatELMJCAOYwxJjHg/CNr68zgPfkV981oH6vrxbI7Bm9DqTKiC5KDKnJi6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=cSqaVsnm;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="DQ/GP9VU";
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2E6606ADE8
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E2E6606ADE8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC31C606ADF1
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:33:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC31C606ADF1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=cSqaVsnm
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=DQ/GP9VU
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=S0X2HNrQRNkA/Nb5LuKwXq2LpiLBIxw/ApZql1YcHbA=;
-	b=cSqaVsnmjV+WsQ942P0yL85M7zTH4lqBBhxvvNwXAtGZ4Cj68BnyUyf7+0E89jJ+95sBCZAm1
-	jk2hDPaXRmaDwVykSHglzuElHCOnksEsaFP4e9t0ipe96hACYld6AqVaDhhf6ZBxoQyppM0QzhQ
-	sWBsqDZOxW5MdX7Rh5TyaE0=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jvHbT1q5vz1T4H4;
-	Wed, 23 Dec 2026 11:31:33 +0800 (CST)
+	bh=YMnTsiDwgFW8/mN1Kfwv58PYoKRLgP8b6dhjBNOLAz8=;
+	b=DQ/GP9VUIUKQ/+h/zLOadTu2I/CBfYPvs+eW7uq54CWktEcrwJd3h5VmILvkafvbKjshPMnJz
+	DduuGVNTOUzny6hFBmlsg7cgtioxhMqclpM3HE8M3DrduH2YVek34UOQUpGySzmJGn1uSO/fU9e
+	gOv/sF04LYnzyCsmcNVSngA=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jvHb50vGyzpSvt;
+	Wed, 23 Dec 2026 11:31:13 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id B95C340538;
-	Wed, 23 Dec 2026 11:33:02 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id E0973202E6;
+	Wed, 23 Dec 2026 11:33:04 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:33:00 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:33:02 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 82/86] KVM: arm64: pvm: Skip ASID walks of proven global-only kernel shadows
-Date: Wed, 23 Dec 2026 11:29:30 +0800
-Message-ID: <20261223032939.2588-83-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 83/86] KVM: arm64: pvm: Batch TLB maintenance when removing ASID mappings
+Date: Wed, 23 Dec 2026 11:29:31 +0800
+Message-ID: <20261223032939.2588-84-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,146 +82,194 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-An ASID invalidation has nothing to remove from a kernel shadow that
-contains only global guest mappings. Skip the walk while the root's
-may_have_non_global flag is clear.
+A guest ASID invalidation repeats the TLBI barriers for every leaf
+removed from a matching user shadow root. All those leaves share
+one hardware ASID.
 
-Set the flag before publishing a potentially non-global mapping and
-keep it set across unmap and context reuse. A failed update can then
-cause an unnecessary walk, but cannot cause a required walk to be
-skipped.
+Clear their PTEs in batches and hold the page-table references until a
+single ASID flush completes for the batch. Drain the batch before
+reusing its storage or reclaiming a child table. Fall back to
+per-entry invalidation if scratch allocation fails.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/hyp/pgtable.c | 10 +++++++++-
- arch/arm64/kvm/mmu.c         |  3 +++
- arch/arm64/kvm/pvm/mmu.c     | 12 ++++++++++--
- arch/arm64/kvm/pvm/mmu.h     |  2 ++
- arch/arm64/kvm/pvm/tlbi.c    |  8 ++++++++
- arch/arm64/kvm/pvm/tlbi.h    |  1 +
- 6 files changed, 33 insertions(+), 3 deletions(-)
+ arch/arm64/include/asm/kvm_pgtable.h |  9 ++++++--
+ arch/arm64/kvm/hyp/pgtable.c         | 34 +++++++++++++++++++++++++++-
+ arch/arm64/kvm/pvm/mmu.c             | 18 +++++++++++----
+ 3 files changed, 53 insertions(+), 8 deletions(-)
 
+diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
+index d2476b320391..f4d983d134af 100644
+--- a/arch/arm64/include/asm/kvm_pgtable.h
++++ b/arch/arm64/include/asm/kvm_pgtable.h
+@@ -725,17 +725,22 @@ int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size);
+  * @addr:	Folded shadow virtual address at which to start unmapping.
+  * @size:	Size of the range, with the same rounding as stage2_unmap().
+  * @keep_mask:	PVM_GLOBAL and/or PVM_NONGLOBAL proof bits to preserve.
++ * @batch:	Optional scratch array of KVM_PVM_UNMAP_BATCH_SIZE contexts.
+  *
+  * Only valid 4KiB shadow leaves carrying a bit in @keep_mask are preserved.
+  * Unknown leaves are removed; a zero mask removes all leaves. Cleared entries
+  * use the ordinary unmap path, including TLB maintenance and page references.
+- * The caller must serialize against page-table updates, as for stage2_unmap().
++ * With @batch, removed leaves are invalidated in bounded batches before their
++ * backing memory is cleaned. The scratch array must remain live for the walk.
++ * A NULL @batch retains per-entry invalidation. The caller must serialize
++ * against page-table updates, as for stage2_unmap().
+  *
+  * Return: 0 on success, negative error code on failure. Non-PVM mode, a host
+  * granule other than 4KiB, or unsupported @keep_mask bits return -EINVAL.
+  */
+ int kvm_pvm_unmap_shadow_selected(struct kvm_pgtable *pgt, u64 addr,
+-				  u64 size, kvm_pte_t keep_mask);
++				  u64 size, kvm_pte_t keep_mask,
++				  struct kvm_pgtable_visit_ctx *batch);
+ 
+ /**
+  * kvm_pgtable_stage2_wrprotect() - Write-protect guest stage-2 address range
 diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index c5b05d39175e..ca529e583f13 100644
+index ca529e583f13..ad9aa951cdf1 100644
 --- a/arch/arm64/kvm/hyp/pgtable.c
 +++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -1089,7 +1089,9 @@ static int stage2_map_walker_try_leaf(const struct kvm_pgtable_visit_ctx *ctx,
- 		if (kvm_pte_valid(ctx->old) && ((ctx->old ^ new) & meta) &&
- 		    !((ctx->old ^ new) & ~(meta | perms))) {
- 			/* Drop proof without changing permissions or translation. */
--			stage2_try_set_pte(ctx, (ctx->old & ~meta) | (new & meta));
-+			new = (ctx->old & ~meta) | (new & meta);
-+			kvm_pvm_note_shadow_leaf(data->mmu, new);
-+			stage2_try_set_pte(ctx, new);
- 			return -EAGAIN;
- 		}
- 	}
-@@ -1476,6 +1478,7 @@ int kvm_pvm_unmap_shadow_selected(struct kvm_pgtable *pgt, u64 addr,
- }
+@@ -1436,8 +1436,24 @@ int kvm_pvm_unmap_shadow_pages(struct kvm_pvm_unmap_page *pages,
+ struct stage2_unmap_selected_data {
+ 	struct kvm_pgtable *pgt;
+ 	kvm_pte_t keep_mask;
++	struct kvm_pgtable_visit_ctx *batch;
++	unsigned int nr;
+ };
  
- struct stage2_attr_data {
-+	struct kvm_s2_mmu		*mmu;
- 	kvm_pte_t			attr_set;
- 	kvm_pte_t			attr_clr;
- 	kvm_pte_t			pte;
-@@ -1497,6 +1500,10 @@ static int stage2_attr_walker(const struct kvm_pgtable_visit_ctx *ctx,
- 	pte &= ~data->attr_clr;
- 	pte |= data->attr_set;
- 
-+	if (is_pvm_mode() &&
-+	    (data->attr_clr & KVM_PGTABLE_PROT_PVM_GLOBAL_MASK))
-+		kvm_pvm_note_shadow_leaf(data->mmu, pte);
-+
- 	/*
- 	 * We may race with the CPU trying to set the access flag here,
- 	 * but worst-case the access flag update gets lost and will be
-@@ -1527,6 +1534,7 @@ static int stage2_update_leaf_attrs(struct kvm_pgtable *pgt, u64 addr,
- 	int ret;
- 	kvm_pte_t attr_mask = KVM_PTE_LEAF_ATTR_LO | KVM_PTE_LEAF_ATTR_HI;
- 	struct stage2_attr_data data = {
-+		.mmu		= pgt->mmu,
- 		.attr_set	= attr_set & attr_mask,
- 		.attr_clr	= attr_clr & attr_mask,
- 	};
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index fbfc3e10cddd..e0d4b257184f 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -2479,6 +2479,9 @@ static int pvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		if (s2fd->s1->level != 3 || (s2fd->s1->desc & PTE_CONT))
- 			WRITE_ONCE(container_of(s2fd->mmu, struct kvm_pvm_mmu, mmu)->tlbi_broad,
- 				   true);
-+		if (kvm_pvm_is_kernel_va(addr) && !(prot & KVM_PGTABLE_PROT_PVM_GLOBAL))
-+			WRITE_ONCE(container_of(s2fd->mmu, struct kvm_pvm_mmu,
-+						mmu)->may_have_non_global, true);
- 	}
- 
- 	ret = kvm_pvm_rmap_begin(s2fd->mmu, &ctx, s2fd->s1);
-diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-index 887e1c1ad74f..487bd2685861 100644
---- a/arch/arm64/kvm/pvm/mmu.c
-+++ b/arch/arm64/kvm/pvm/mmu.c
-@@ -879,9 +879,17 @@ void kvm_pvm_unmap_shadow_asid(struct kvm *kvm, u16 asid)
- 			pvm_unmap_selected(user, 0, BIT_ULL(user->mmu.pgt->ia_bits),
- 					   KVM_PGTABLE_PROT_PVM_GLOBAL);
- 	}
--	/* Scan all kernel roots conservatively and preserve proven globals. */
-+	/*
-+	 * Scan all kernel roots conservatively. Skip roots whose mappings
-+	 * are all proven global.
-+	 */
- 	for (i = 0; i < arch->skern_mmus_size; i++) {
--		pvm_unmap_selected(arch->skern_mmus[i], PVM_SHADOW_S1_KERNEL_BASE,
-+		struct kvm_pvm_mmu *kernel = arch->skern_mmus[i];
-+
-+		if (!kernel->may_have_non_global)
-+			continue;
-+
-+		pvm_unmap_selected(kernel, PVM_SHADOW_S1_KERNEL_BASE,
- 				   BIT_ULL(PVM_GKERNEL_VA_BITS),
- 				   KVM_PGTABLE_PROT_PVM_GLOBAL);
- 	}
-diff --git a/arch/arm64/kvm/pvm/mmu.h b/arch/arm64/kvm/pvm/mmu.h
-index 097f088e0bb6..2a6df69a2713 100644
---- a/arch/arm64/kvm/pvm/mmu.h
-+++ b/arch/arm64/kvm/pvm/mmu.h
-@@ -88,6 +88,8 @@ struct kvm_pvm_mmu {
- 	 * object lifetime; neither unmapping nor context reuse clears the flag.
- 	 */
- 	bool tlbi_broad;
-+	/* Sticky until destruction: a leaf may be non-global or lack GLOBAL proof. */
-+	bool may_have_non_global;
- 	unsigned int active;
- 	u64 ttbr0;
- 	u64 ttbr1;
-diff --git a/arch/arm64/kvm/pvm/tlbi.c b/arch/arm64/kvm/pvm/tlbi.c
-index addd5b1d955f..e778f29172c7 100644
---- a/arch/arm64/kvm/pvm/tlbi.c
-+++ b/arch/arm64/kvm/pvm/tlbi.c
-@@ -68,6 +68,14 @@ static bool pvm_mmu_is_kernel(struct kvm_s2_mmu *mmu)
- 	       container_of(mmu, struct kvm_pvm_mmu, mmu)->kern_pgd;
- }
- 
-+/* Record missing GLOBAL proof before publishing a kernel leaf update. */
-+void kvm_pvm_note_shadow_leaf(struct kvm_s2_mmu *mmu, u64 pte)
++static void stage2_unmap_drain(struct stage2_unmap_selected_data *data)
 +{
-+	if (pvm_mmu_is_kernel(mmu) && !(pte & KVM_PGTABLE_PROT_PVM_GLOBAL))
-+		WRITE_ONCE(container_of(mmu, struct kvm_pvm_mmu, mmu)->may_have_non_global,
-+			   true);
++	unsigned int i;
++
++	if (!data->nr)
++		return;
++
++	/* Complete invalidation before cleaning memory or dropping references. */
++	kvm_call_hyp(__kvm_tlb_flush_vmid, data->pgt->mmu);
++	for (i = 0; i < data->nr; i++)
++		stage2_unmap_one(&data->batch[i], KVM_PGTABLE_WALK_LEAF, true);
++	data->nr = 0;
 +}
 +
- static unsigned int pvm_batch_key(const struct kvm_pvm_unmap_page *page)
+ static int stage2_unmap_selected_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ 					enum kvm_pgtable_walk_flags visit)
  {
- 	struct kvm_s2_mmu *mmu = page->pgt->mmu;
-diff --git a/arch/arm64/kvm/pvm/tlbi.h b/arch/arm64/kvm/pvm/tlbi.h
-index 2986961a974b..3be6cd2c68e0 100644
---- a/arch/arm64/kvm/pvm/tlbi.h
-+++ b/arch/arm64/kvm/pvm/tlbi.h
-@@ -14,6 +14,7 @@ struct kvm_vcpu;
- struct kvm_s2_mmu;
- struct kvm_pvm_unmap_page;
+@@ -1451,15 +1467,30 @@ static int stage2_unmap_selected_walker(const struct kvm_pgtable_visit_ctx *ctx,
  
-+void kvm_pvm_note_shadow_leaf(struct kvm_s2_mmu *mmu, u64 pte);
- void kvm_pvm_flush_tlb_asid(u16 asid);
- void kvm_pvm_flush_shadow_tlb_batch(struct kvm_pvm_unmap_page *pages,
- 				    unsigned int nr);
+ 	/* Preserve the ordinary walker and its rmap/borrowed-parent hooks. */
+ 	unmap_ctx.arg = data->pgt;
++	if (data->batch) {
++		if (kvm_pte_valid(ctx->old) &&
++		    ctx->level == KVM_PGTABLE_LAST_LEVEL) {
++			data->batch[data->nr++] = unmap_ctx;
++			kvm_clear_pte(ctx->ptep);
++			if (data->nr == KVM_PVM_UNMAP_BATCH_SIZE)
++				stage2_unmap_drain(data);
++			return 0;
++		}
++
++		/* Drop leaf references before checking or freeing a child table. */
++		stage2_unmap_drain(data);
++	}
+ 	return stage2_unmap_walker(&unmap_ctx, visit);
+ }
+ 
+ int kvm_pvm_unmap_shadow_selected(struct kvm_pgtable *pgt, u64 addr,
+-				  u64 size, kvm_pte_t keep_mask)
++				  u64 size, kvm_pte_t keep_mask,
++				  struct kvm_pgtable_visit_ctx *batch)
+ {
+ 	struct stage2_unmap_selected_data data = {
+ 		.pgt = pgt,
+ 		.keep_mask = keep_mask,
++		.batch = batch,
+ 	};
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb = stage2_unmap_selected_walker,
+@@ -1473,6 +1504,7 @@ int kvm_pvm_unmap_shadow_selected(struct kvm_pgtable *pgt, u64 addr,
+ 		return -EINVAL;
+ 
+ 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
++	stage2_unmap_drain(&data);
+ 
+ 	return ret;
+ }
+diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
+index 487bd2685861..1e617834f919 100644
+--- a/arch/arm64/kvm/pvm/mmu.c
++++ b/arch/arm64/kvm/pvm/mmu.c
+@@ -10,6 +10,7 @@
+ #include <linux/mm.h>
+ #include <linux/memory_hotplug.h>
+ #include <linux/module.h>
++#include <linux/slab.h>
+ #include <linux/sysfs.h>
+ 
+ #include <asm/kvm_mmu.h>
+@@ -844,7 +845,8 @@ static bool pvm_asid_matches(struct kvm_pvm_mmu *mmu, u16 asid)
+ }
+ 
+ static void pvm_unmap_selected(struct kvm_pvm_mmu *mmu, u64 addr, u64 size,
+-			       enum kvm_pgtable_prot keep)
++			       enum kvm_pgtable_prot keep,
++			       struct kvm_pgtable_visit_ctx *batch)
+ {
+ 	u64 limit;
+ 	int ret;
+@@ -859,7 +861,8 @@ static void pvm_unmap_selected(struct kvm_pvm_mmu *mmu, u64 addr, u64 size,
+ 	if (addr >= limit)
+ 		return;
+ 	size = min(size, limit - addr);
+-	ret = kvm_pvm_unmap_shadow_selected(mmu->mmu.pgt, addr, size, keep);
++	ret = kvm_pvm_unmap_shadow_selected(mmu->mmu.pgt, addr, size, keep,
++					    batch);
+ 	if (ret)
+ 		pvm_unmap_mmu(mmu, false);
+ }
+@@ -867,9 +870,13 @@ static void pvm_unmap_selected(struct kvm_pvm_mmu *mmu, u64 addr, u64 size,
+ void kvm_pvm_unmap_shadow_asid(struct kvm *kvm, u16 asid)
+ {
+ 	struct kvm_arch *arch = &kvm->arch;
++	struct kvm_pgtable_visit_ctx *batch;
+ 	size_t i;
+ 
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
++	/* Optional scratch space: allocation failure keeps per-entry TLBI. */
++	batch = kmalloc_array(KVM_PVM_UNMAP_BATCH_SIZE, sizeof(*batch),
++			      GFP_NOWAIT);
+ 	arch->invalidating++;
+ 	arch->invalidate_seq++;
+ 	for (i = 0; i < arch->suser_mmus_size; i++) {
+@@ -877,7 +884,7 @@ void kvm_pvm_unmap_shadow_asid(struct kvm *kvm, u16 asid)
+ 
+ 		if (pvm_asid_matches(user, asid) && user->mmu.pgt)
+ 			pvm_unmap_selected(user, 0, BIT_ULL(user->mmu.pgt->ia_bits),
+-					   KVM_PGTABLE_PROT_PVM_GLOBAL);
++					   KVM_PGTABLE_PROT_PVM_GLOBAL, batch);
+ 	}
+ 	/*
+ 	 * Scan all kernel roots conservatively. Skip roots whose mappings
+@@ -891,10 +898,11 @@ void kvm_pvm_unmap_shadow_asid(struct kvm *kvm, u16 asid)
+ 
+ 		pvm_unmap_selected(kernel, PVM_SHADOW_S1_KERNEL_BASE,
+ 				   BIT_ULL(PVM_GKERNEL_VA_BITS),
+-				   KVM_PGTABLE_PROT_PVM_GLOBAL);
++				   KVM_PGTABLE_PROT_PVM_GLOBAL, NULL);
+ 	}
+ 	arch->invalidate_seq++;
+ 	arch->invalidating--;
++	kfree(batch);
+ }
+ 
+ void kvm_pvm_unmap_shadow_va(struct kvm *kvm, u64 addr, u16 asid)
+@@ -914,7 +922,7 @@ void kvm_pvm_unmap_shadow_va(struct kvm *kvm, u64 addr, u16 asid)
+ 		enum kvm_pgtable_prot keep = pvm_asid_matches(user, asid) ? 0 :
+ 						 KVM_PGTABLE_PROT_PVM_NONGLOBAL;
+ 
+-		pvm_unmap_selected(user, addr, PAGE_SIZE, keep);
++		pvm_unmap_selected(user, addr, PAGE_SIZE, keep, NULL);
+ 	}
+ 	arch->invalidate_seq++;
+ 	arch->invalidating--;
