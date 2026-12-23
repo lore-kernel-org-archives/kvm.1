@@ -1,108 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023863;
-	b=AmcyljRX/AJZgUrkngcUoaeSnsXgyvZkp8aVA8vIDQIQFzNlz+i0PU0ou+WImN82m83w
-	 +GCvTFb73tqNYVC/2XQQvSiRsqHQsEJ71elj8wmUTWE3tMw9iCpuHyh6OMMhMwVuWS3Zb
-	 a+cB7nbZIWauHhTeorEYS/zcgPWp37fL9ORQOPfoZ+S07GBmD66KUxrfEAxubkGE89/Hl
-	 7G1QWsI37gt0CHQPRv+HZnUtgEKRidHqLlvhmik8H+/stobmV/UJ6X6OPIucwgkv2RrkH
-	 bDyMtwcChPo+HbMhCoe9Md1DI3QXT6ueIRfnBU2KmZHmrRiouIPkOmT1knztzH/hsAA==
+	t=1798023883;
+	b=FSSNHQKVf3gKibNzLECS5cTUyeUK7ueY/7xf4xDY7CRDwraCemQ3pa1RBkGZd4FmHvMO
+	 Mp35I9Ys2W2L89du5te7IsYC+qCBPm8GqlauFZBHFJIB8d499mwqZdApzuxEV9NFCtlJx
+	 xI0evkyj9MDhXFwbWRfFx6SIOLDFXteDV1yPvD1KyC3OSlRVzmr7PZMD8/Ie60RM52C4m
+	 CMZvwp5jHFLbLGErX93HDTe19Oceko67bBZo0MR+UVaXnVcBksj2fGBUJSZtvBQ1tEgnR
+	 v7CcBMo7FBUpny7/yEah9h9Xzi+ANp92Ns6ah/fvoocg1EOpbUWgX2mny0lhI0w+mBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023863;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZoGkDT+89dXpkwbVvMvSM8H2vMIYKlNOyECr9P0tDGQ=;
-	b=sPwAQW5YF4jJjbcM6p1PwrCnBPRkL89vP9clsA7xGECeyEabn4lHeBJFqxwHpQmyINEl
-	 I1pmu5UvdCR1DF/2VR/TlNMKb2Q3Ao/IdQVy4XqsqZ4af0S5DHACOgaEVL/pBgCHtyIfO
-	 Wnu8LC3uZjBrDWmJvaA1Jho+UBF4xLK8yKsip7O8HO9B5+6o26rCaiu1f3mOSjVgF7nz9
-	 fjfIMrfPKvR8NszFL5Hk2wbJnO8ZjJVFYygVxrxiHUuBUNjQ0eOndfAmsl64IK38Nudd/
-	 gxrspyHAD06HYQb7hKAkP3wgnyjVrBrROx7gShB/H/9wkabeWMp430IMhDyHKJ36G5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023883;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=S8osarkBuIdcKslydwQA0EK1rKSvvAGoWDnNesbEsOg=;
+	b=fKr8IZuxTsi1t/3S/z7Ygq8Vf0CY4rN9usp91zpBVgdFnIyqhlIfkNkA7nrEjxJ7ajUv
+	 oO0fq5VW8N2qNlOe+TiO54TL1au1PQJ0s20pO0AHPG4xUL3MuhJS21C5eQLAF9HXvI2aM
+	 +sRZA9Lh+hWrCDhiESge5dDPgAYu1mQg0Uf7jqtXiyK42KbND4Ib83/4FIMxJsKuiTSWo
+	 WR/XVrIIVmAMHU3LM+k6CW2NdX+sTaS+wuESGZupr+mxJxh0L6T3dzwXKWyC3bJ5XKAGm
+	 +mhN0M6uMpfYPeMmbAi0ti0GYQHFZOw1jTJB5e0G7oBqcfaG3dfoXEPiuIGn1M8AY8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cF7rYrWI;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bsNQZypx;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xnpomgy0;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790AC606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 11:04:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790AC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E91606A31A
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 11:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E91606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cF7rYrWI;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bsNQZypx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798023861;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZoGkDT+89dXpkwbVvMvSM8H2vMIYKlNOyECr9P0tDGQ=;
-	b=cF7rYrWIIw+gzYxPvOZz+ruFRqfYuDA2a2JM2qI0UFJ6AGCoAO6BIpX1SQTq6/vyqBVEAo
-	vlugPuqTpYE6IL0SUEXUqIwacC3ODNJZACixeLdgbkqvhTA7sgVQCHmaaLcZT9F892pEy4
-	A6a3/RPwLb7b/Ipvj5uyCqRvUAdKBYw=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-556-3BeSzCdkPVCSnD3VHsR9TA-1; Wed, 23 Dec 2026 11:04:19 +0000
-X-MC-Unique: 3BeSzCdkPVCSnD3VHsR9TA-1
-X-Mimecast-MFC-AGG-ID: 3BeSzCdkPVCSnD3VHsR9TA_1798023858
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4effafc7e82so1286458f8f.0
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:04:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xnpomgy0
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bb70a29d57so1309124a91.0
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:04:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798023858; x=1798628658; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZoGkDT+89dXpkwbVvMvSM8H2vMIYKlNOyECr9P0tDGQ=;
-        b=bsNQZypxZTTPK1BSTcufSm4yX9KMcWINbqZ62M8rEsZrEA/4jLsMVJZTVMBiKC0U7v
-         QP7kvMAXAgO0xikLSKqcElyLdg0Kf8wmvWgtI/TWtc8giybtkF/5dIACal2Zu8BkAeSM
-         Acm7Y8EM++037llDD3ICYYo6iNP2IkSm/V1zhP57zpMyD5G+e3R93vS8xbY7KP55vwQh
-         bzFNwQEairT0CASWvNmyN9CZzQ/l4q7ilEhgc+OejL55seXGlq3krRdejEbEgWTBOFS/
-         4GQfzPdR3hffm+l0usI9r1/YJWDu2/pxYPBVe56mkqgsDEUGO4sUFFDYwHCKRahTo+tD
-         /Y9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798023858; x=1798628658;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798023883; x=1798628683; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZoGkDT+89dXpkwbVvMvSM8H2vMIYKlNOyECr9P0tDGQ=;
-        b=MDMwkUfqPiRBRMCXpRFhle0s2TTcKzplu8CDm+IZCWGcwH6cibhkzFt+tOwWGFI3Mp
-         Xh/VxngDp9F3d034aA9yAnvcd8KyS77mxtsgRR6fSnDUMEBHhcnPGKibLg/vuugdgw42
-         JuyL92HdmxEJPqlZAsNetSrccAPtJFi01tj30F01cCsmOx+H5dPoapD9PbCz1c5iURRE
-         3VYc1Y3LDj4W1rbSoNhZjTM6g/IbTMj8UcnJmUzxxAIQ6ri7bX0bh2w7uifW76weA23P
-         WAjwJkWPiMQJwJAsUGpKikyNUrx6QmyLR2DqFPmTnPr1AtNPrrhmcxgZ9KpZ2mHPAHNn
-         mFUQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3aaJAOz2aMGR5kfaeXNCf5FM5v8JU5qPu0Y6gclJ7pAq74M86Dmw8RPEXiykAMtR4xN4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHktU4Fc8YAamBc8n9RJn4GDWXpvVIEwATIoMpOMvYGo3v2N0G1
-	IaRnpbnxLfFRdL0obVSGdItnJm6TZe/FGu64iFDxxVan9C1sSNd1uBBGV7NFMelQsotNLYCQvZ8
-	t4e1Uz06wkEq5eq9u3NvwLdyKhyMqHAwZRm1fknBSlQX/saHWJCJxNw==
-X-Gm-Gg: AZFdTZc1CLhnaRKAtiQcmflWN0/AbdZZSNuijbsuLEDtV1qzAgbUQBp4doX8e2lqzAm
-	mb8jZfU1GSTKtlbtXpuesbLtXeAJvAeT5LzRTT7yYp7d+2SxiPnFoLC8O0/ng3eX5UefT3djXu2
-	hSh9RCdX2s/jbYGWBSTEtL6m0bGi8eFyd7IL79UhE+WfKv57mID0DgwdK08jkFwI6K+hmq3sdNr
-	YHwC4mZzg+SCknEpISTciYF+XuOjTHoGU5wxl3E9CmJTZU4VOgn3NPXHwjO3uMNujFbQhexG43J
-	CFXj2CwWpkDd5tWuiz9U+gEIMaV2zRXAfnogxaFAD2geJY+5yI6vl00hrDZy1Bw50Q+NhNTpTsd
-	blAdDuPhKlYIQaZA8kZ7E33EkZP2Wp4i2i5dZkF4pgmew+ketdF4HzrCQ5UiY9mkm2T8bwBB275
-	pbnmzfZffK6cw7jvVTf+eUPalWoA==
-X-Received: by 2002:a05:6000:420a:b0:4f1:4b0c:a2d8 with SMTP id ffacd0b85a97d-4f14b0ca57emr773310f8f.24.1798023858005;
-        Wed, 23 Dec 2026 03:04:18 -0800 (PST)
-X-Received: by 2002:a05:6000:420a:b0:4f1:4b0c:a2d8 with SMTP id ffacd0b85a97d-4f14b0ca57emr773265f8f.24.1798023857604;
-        Wed, 23 Dec 2026 03:04:17 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm26266011f8f.19.2026.12.23.03.04.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 03:04:17 -0800 (PST)
-Message-ID: <3b971b41-f633-4e5d-a60f-7d4a214877a0@redhat.com>
-Date: Wed, 23 Dec 2026 12:04:15 +0100
+        bh=S8osarkBuIdcKslydwQA0EK1rKSvvAGoWDnNesbEsOg=;
+        b=Xnpomgy0q5iJv6Xlht4O66KKUIv7XB7lFIgC5wo/2gNrn4xMIS07yWbREAu7a1n1LE
+         yg5qpCLIPm1Zr5dApPst69N1DSrW9aOiYcMG5/InK63Gx/91asukU7s2+1wrU2Qo3P9R
+         xyDdC0lEg2q7B9Ba8uvSeH+e7rmS20K+r7Zx2jASaaV+z0rqnHxCoBt2GwEXDGev7Jzk
+         AYIBHOJjJbYoF4eq2W1wnc1aB63iG0LoJqAYFc2KLHRYq1DGK/ziYXeNTXus2178HxxW
+         zjY6d3WVOvS72qMNmlm/hZt5nWeDhb97v8f9NC9GcmxHd3czxoKXrFNWQMaorPggFfsA
+         2hmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798023883; x=1798628683;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S8osarkBuIdcKslydwQA0EK1rKSvvAGoWDnNesbEsOg=;
+        b=UYar/isC8yIl3s5NI2aHtM/iIbdrqCvKDWK1K3sX/IZpu68xgrsbDKXwSnMP7cHAa+
+         kQK3M/NzmIJUpx+LTG5Gu+XAz+6abB94VzoMlM1GG/wEd82MDgKNMbIXG8qNJhu3Hu+e
+         8ZoFQ0mARM6GkpyO1DRNvJWvqBTgfBH7Iju1eDoivrCCgLPT5cFQNBkAsOnO9DgF+7vt
+         G+81Fg28ziB8jL7EJnLf44g87NlsVlXGx/NTy8rYPsc2Ip+5L5GqPx+pDAkoOgrIOKMm
+         uoUJkvL0tHDwFI6T52VTS4e3gb9c91e72Dyq3yhYtGSJWOs2Uo10L3WFf5MOzjk14Gp7
+         BJ4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHzvpRjVe/Oo6f4O8Hk6WMTMkmaTp60EVXJnfR8LbALaFoYvksYoJDj7VwnD0YKRfgKeWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOX6TIITTyfmw+8bm/VWSQzi9hk9M1cANEX8LOE+YUb/c+8Hty
+	zu95HtJ6zviWHQr34MzaHCjVmIhdObPwJocYnIhBry42UTVUoArj27mo
+X-Gm-Gg: AZFdTZf8CiCOWLwNOGUNFnqVbNAk4HGm234xljXnWyUFFCDN4R2BPw7rvxuwHFAJMFV
+	Iqv1nzKa+2Swpm0sP97stbsey5frN7OTp+mhoJ0aigfnCcAOPP7tsUWCfmiwxeOqGJ2KPnZqGkD
+	8gOco+lklOAfl91VmcXI5c6kWre42X4spUy7Bl1wR3q6D4xDsYT72tYjqOFjvz5iAT6RB0GToX0
+	SH6DAuRt9NhseeSS9M1i9xpiGl46yfxbYpuGMnQtepI+jrZc6m9JhoLO6v8/87exXUqd9hsNYTN
+	hXSSJoB5gkZD1dNeG2bBcFPqCSkki0ARrpul7CZOO8npABvU0nS4woaK8S3IPTcX6/GsxBlg4vg
+	zSqCvxIc4GQOs9ohrY/Bntw2y/+lIodu2hIgwEm0pCZHGTpKp59eLVKnKKKQzDcPaqw+7OQXcpW
+	KZc97wCbjc4FDxb1+pp/+/WCRKcbQJWChej4MfEIOwChNvT+0pF9aWm3TmBTwUDeP4c2pPG28rU
+	GPfq402NH6lLLdBX71HqdAvTJws+NglGy66tlxrdozt25gb7Ly/xbP2Sq1B6/iyBFWtU+ECHWQT
+	yOfGun9UOa6GijqvmvxfLXhEO7ptzFPScDmcKfpwX6NGEK2AAmLGkhmmIFMRw8N20KhWAE3VlRC
+	ZpuOtRLYOMk89u6Cwiiw3zIwRO1uYOHicT4Y9ajENtJY7RlpTSQ==
+X-Received: by 2002:a17:90a:c10f:b0:3bb:f26d:4b56 with SMTP id 98e67ed59e1d1-3bbf26d4c06mr788078a91.13.1798023882679;
+        Wed, 23 Dec 2026 03:04:42 -0800 (PST)
+Received: from zihui.lxd ([137.132.212.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm23013789a91.3.2026.12.23.03.04.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:04:41 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/4] KVM: selftests: Test non-canonical values of IA32_S_CET and IA32_U_CET
+Date: Wed, 23 Dec 2026 11:04:37 +0000
+Message-ID: <20261223110437.2170318-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayuZOp9fQuaMTl97@intel.com>
+References: <ayuZOp9fQuaMTl97@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,98 +101,27 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 18/21] target/arm: report 0 as supported for ID
- fields gated by vCPU init flags
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-19-khushit.shah@nutanix.com>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-19-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On Wed, Dec 23, 2026 at 05:49:46PM +0800, Chao Gao wrote:
+> With the alignment check dropped from kvm_is_valid_u_s_cet(), only bits 11:0
+> should be cleared.
+>
+> And there is no need to mention 4/5-level paging. How about:
 
+Thanks for testing this on hardware. In v4 I will add a patch that
+drops the alignment check, and use your cet_noncanonical_val and
+comment.
 
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Features like SVE and PAuth and SVE are configured with vCPU init flags
-> and hence the writable masks for those fields are 0.
-> 
-> The supported-values list only shows the enabled host value (e.g., 5).
-> This falsely flags a model as blocked, even though the features can be
-> masked by omitting those flags during vCPU initialization. For these
-> fields, even if KVM reports them as non-writable, we explicitly append
-> "0" to the list of supported values if the host value is non-zero.
-> 
-> We can only do this for SVE and PAuth as those are CPU-properties and
-> MTE and EL2 while being enabled with flags, should not show support as
-> those are machine controlled.
-> 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> 
-> ----------------
-> Changes from v4 -> v5:
-> - add PerfMon to kvm_arm_field_off_via_vcpu_flags
-> ---
->  target/arm/kvm.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> index fe7104f295..cad4a58826 100644
-> --- a/target/arm/kvm.c
-> +++ b/target/arm/kvm.c
-> @@ -1338,6 +1338,28 @@ static void ranges_add(GArray *ranges, uint64_t min, uint64_t max)
->      g_array_append_val(ranges, r);
->  }
->  
-> +/*
-> + * Some fields are reported as non-writable by KVM but can still be
-> + * disabled by not requesting the corresponding vCPU init feature flag
-> + * (SVE, pauth). The supported values are derived from a scratch vCPU
-> + * whose init flags may differ from the real vCPU, so for these fields
-> + * '0' is a supported value in addition to the host value.
-> + *
-> + * Intentionally excludes EL2 and MTE as those are gated by machine
-> + * properties (virtualization=, mte=).
-> + */
-> +static bool kvm_arm_field_off_via_vcpu_flags(const ARM64SysRegField *field)
-> +{
-> +    return field_matches(field, ID_AA64PFR0_EL1_IDX, "SVE")   ||
-> +           field_matches(field, ID_AA64ISAR1_EL1_IDX, "APA")  ||
-> +           field_matches(field, ID_AA64ISAR1_EL1_IDX, "API")  ||
-> +           field_matches(field, ID_AA64ISAR1_EL1_IDX, "GPA")  ||
-> +           field_matches(field, ID_AA64ISAR1_EL1_IDX, "GPI")  ||
-> +           field_matches(field, ID_AA64ISAR2_EL1_IDX, "APA3") ||
-> +           field_matches(field, ID_AA64ISAR2_EL1_IDX, "GPA3") ||
-> +           field_matches(field, ID_DFR0_EL1_IDX, "PerfMon");
-I don't really understand that patch. If the field is not writable (per the writable mask), any value different from the host one will be rejected by the host. So exposing a different value on top of the host one looks wrong to me. This is the composite legacy option that can take another value but not the SYSREG prop value, right?
+> I would not special-case the CET MSRs in host_test_msr(). The __msrs[] table
+> already has a reserved value for most MSRs. Can the host write rsvd_val for
+> every MSR?
 
-Eric
+From reading the code, KVM rejects a non-zero rsvd_val from the host
+for all MSRs in the table except two. For MISC_ENABLE, the read-only
+bits are not checked on host-initiated writes. For TSC_AUX on AMD, bits
+63:32 are dropped, as for the guest's write. I will add
+host_test_reserved_val() in v4 and handle these two there.
 
-> +}
-> +
->  GArray *kvm_arm_field_get_supported_values(const ARM64SysRegField *field,
->                                             uint64_t host_val)
->  {
-> @@ -1349,6 +1371,13 @@ GArray *kvm_arm_field_get_supported_values(const ARM64SysRegField *field,
->      /* A non-writable field can only ever hold the host value. */
->      if (!writable) {
->          ranges_add(ranges, host_val, host_val);
-> +        /*
-> +         * ...unless it is one of the fields that can still be turned off
-> +         * via vCPU init flags, in which case "off" (0) is also supported.
-> +         */
-> +        if (host_val != 0 && kvm_arm_field_off_via_vcpu_flags(field)) {
-> +            ranges_add(ranges, 0, 0);
-> +        }
->          goto done;
->      }
->  
-
+Thanks,
+Zihui
