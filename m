@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037492;
-	b=ogsgM1nwDUaM2YLdYM7faNmlvwagtwuGTXhWAS9pSb4wHuTOMf8OhUJGXip0BaTc2pb5
-	 EcLA7cXXFJ/AUVgA1LqLuE94dXjwki3MaMqIpSheh7w3PtZjr2soH+Dwmq2zhO8DVmHI+
-	 udBhlowuh6TyJBCV9nxA9AW/r3oMo2KBTncdYcPoNa05gX/MKxJwMOZyQYoYCHqLPe4RL
-	 ZNw5IiZacx69pVyb0tbLQQeW0p9xv6JVZgXjploHrKK0r3i+oLRzSypmTstIvYVDOWvUY
-	 wZvuuI6eBEM7y3SVhd66EZklnhxnK/UcIFw6YpbRaCQSm3n17MveyU2xnQUt5FWnVBw==
+	t=1798038233;
+	b=fB4m/puMFTioGpcBbkczO00/HzxSSlJXqRPnhqegF3OvAkaJo9jZKjt1C9dFmtVkPbIx
+	 kBEZthu+vjbSdGbmJlPmEltjs1iVXiuyDafzaj4K1wPFNsI6ANpEKdmcx/9NHhXFcjseS
+	 CBJCGELOkFPUUpYTjIsNThbTXKni6LEe/lYSyWJ1Ujg8RDy6FEmbQM8NOXLS89zr4MluU
+	 0qQ/quueZQu54/92Qq/0T4EI5qxXYtkHTCJvxR11X1JlvL9WaSVfH50ruwW4lLwOdieIJ
+	 wngLA7MuuYSF6sAkD3rLmfUM1Jl/XMd+/MkmnQTvoD3AQd5to13KnSw52kUpe1vxOWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=p0b8sF/z+aBljN/0/mZjoM/CguiCdPjHcnMWZOq3cYU=;
-	b=ngH+8tFZgQn7JzzGnSBUaGVzMTTIVhypc/RCOxZhEbyuI+/3pT51eHeCU9VFuam1RTYg
-	 pZdwWao/bOu8jeAGg103trvwNn5HECPy5cj9Wptm+H7QjRI2MrOmX1CQ6RjCBLBUOCuB+
-	 5KBlmwdYafXIJH/t5FGks2pg5hA7WdWmhLnjwIrhAv7WXLhAGSEqkz36k1pCGNZU9SDqf
-	 C3MS3j7xirtRIla6ek1g0cCR7ODaubP5srqwqyDqfqq/h3YTt2f3/BoO2uIt9KjtNOcHv
-	 9NH8h3UxGmPl/xAcoiA8HjWlZpFpezb/4MVu4mZQ7lVYLpoiF3UW4EQU/YD28KeCRrg==
+	bh=Mmi9EZDfDlllG/ZDIMJaSVkeeusTcQrVkG3trt12b+4=;
+	b=sv+9jzayt1yEbsqMh8B6vZUOfrNdsXTIneGMqvmTGscr0vO9aEUFwoAtxCr+zH5/MI8r
+	 2i6uwmMV9cv/cvqou0iOmghzG/+DNC+CUEpkTiTM1hh11iVxPY/lsMkfgjfEYSZ9jm4cq
+	 EKxSAhiQsa9kvJZTP/rxV6KUU9pYWb8xKHtz3ntN5amQeKj0l4AR9fm2z46Qu1H7vsLoQ
+	 zbCbAQmRDoge04KG9Y36okbrsXg/l7mremimPK1L5DZsm6KrCj8YyG91DDjAgwRV1aAIy
+	 2eOBRaKpl9cFavxHxLYOoC4C13U21qd7PGsM9RO2bkbdoCDbObTwtAjhBTTGVPwC2Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EQR9zQx6;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eH0dNFpF;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5911D606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 14:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5911D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBBD606A31F
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 15:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBBD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EQR9zQx6
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb45b4ed6bso2206978a12.3
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 06:51:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eH0dNFpF
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17334f36fso17936155ad.3
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 07:03:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798037492; x=1798642292; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798038232; x=1798643032; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p0b8sF/z+aBljN/0/mZjoM/CguiCdPjHcnMWZOq3cYU=;
-        b=EQR9zQx6onrvFd8glgBgyCVad4eg2fHr0HdKPiIVJiOxFPzJl3XkHCR+Bjchnk99jz
-         apggrJKc+rNllj4Fp/HS2aj63w7eZjsd7ryMhccjXhVnMK8TPlTZvqZORpoNAZ83aExa
-         z0UrX1I0sad0PRnAyaXa4ZoJ0V17T9QS1m6xf/Ddn9BNYEvtV/Yijnn3DvUC2isW2LcR
-         ZHUBIIP/Qbcg7IMQOaNQUkeN1ihDrtmxHx1HqBJZwMAlNubuIBx6/SiEjnaKKa9NAQm1
-         8cp1P3ZAVZyZO2gstsHs0fwJ9QaMkDaTytWlQBLy5Tng4Ig6Tsfn2INlmldgn0ebaki4
-         nxBQ==
+        bh=Mmi9EZDfDlllG/ZDIMJaSVkeeusTcQrVkG3trt12b+4=;
+        b=eH0dNFpFH/kgH4QP1QyjNcLoQGRaRDabTK13NMYOk1t61rSKttgwUPT+xDjP5oKUkN
+         LDl3efXdVJbtigR3+AcGv7d+E+Fd8q8+Kw21HSX4UFlRPCSnIyyJTi/Pl+c54BDEpx+B
+         sJQs5bhxPOzgGJ3vRxmC+IuzZ9qTuM8+e+vJ/TYbFNwzEd+vxOa5WIkYMZJbjSqRrCX0
+         3505KFxwjS8PXjduMjNVg4VMvaPIpffkg9sdV+hxWhFzj2k+NuswWcJHI8UMwv8iyPuM
+         tZQ105UdUVX9kGD5SNlPbjHX7/+EhQIdYiVeVIpS+PSOsp4kStc39PtBSmRiu4MfrcT5
+         e7gQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798037492; x=1798642292;
+        d=1e100.net; s=20260707; t=1798038232; x=1798643032;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p0b8sF/z+aBljN/0/mZjoM/CguiCdPjHcnMWZOq3cYU=;
-        b=vWMXIxmwBGZTZjswTn6ZcNJ+m3UgV8977b0rtN8Y4GonJpb4BTVHDsbiYcqWcwFLoZ
-         5KAG7O52nKw7c1A/RQrNs0reD7LoNa1MUr+4BN8d9UL8M1TQv37vl2vz0b5EDMvhj1dZ
-         r568Iz2mGT09qdmd2Lp3Q+JzXkoySiD7hgOf1b+NO4Wc8AqNsACMZ+PXhImVyE3Xr4nN
-         21HWqL1syUsWiCUix2pKZJgWv2MXE9onES4Ww0nWCHWKo0DyjiIlJVKqsWrbMSWuAwMu
-         Y60oBcujKd29ua/OWVI7ZAQ48tR9S1VShAfZsTfEhUJMlPmDhYNUocP+0VoBBDqp8Opx
-         GoGw==
-X-Forwarded-Encrypted: i=1; AL+hErEONCBOnKNwgsZHzOXr5owEdBag8PQJEQCNdWDChNjpoIglD2hSZ6rIllMY6X+7hW/KzgU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmwLUKK6OQtfkB9Sj8DsOdIHM9Kez40dabrPlfoBFiPyqteUfz
-	U6w37XeVA8fLlZoikiezuqkFhQ1DIOJM8nsdly/PmpN8KfGKPsBb9FPwGXnvdcRxRRfiAz/Xm9a
-	4caA7kw==
-X-Received: from pgvo7.prod.google.com ([2002:a65:6147:0:b0:ce1:67b4:e6bd])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:45a4:b0:42d:2b03:e7e6
- with SMTP id adf61e73a8af0-430dadded6amr5546120637.8.1798037491397; Wed, 23
- Dec 2026 06:51:31 -0800 (PST)
-Date: Wed, 23 Dec 2026 06:51:30 -0800
-In-Reply-To: <20261223143206.390740-1-holyting07@gmail.com>
+        bh=Mmi9EZDfDlllG/ZDIMJaSVkeeusTcQrVkG3trt12b+4=;
+        b=tZGpHEsVxR1R55vYfWTk3LqWk2XPKmS2rwwb0wkao2euUf5F13VyanRLQkgF5sXqt0
+         85CXQi3jaOzJ7Qhe1cltn5U/w8rT8nH6SuQWAFw2JWtI98eUkxIOG9fgUk6c68urFqyx
+         xJvLMhf3H9YuQXP6PyT17ttgsKJd8wnmG8JaS71AX/Lsxms6LDIjYGCLHHTzn5pwWfxm
+         9NEYc+zKRYOqXi4VQujo5ahGmsKeaeOMYq5RiaS7uOm5aVXVNGPysU82wRTGXeMiZ9Mu
+         cYr8SNhZ0yfTdIExhXkIoyKRGRlmO9mynnCbKvIhxPln/Ht1Nt9xn5Oli5Sq4wVp1GUd
+         sYmQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7AxkDBSlAjhUsLpsT++uyOHp3WJOaUeIZLzrZODCjgQqZTIft/0XdF93erbwuYk/w4r8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGF9/L3jfGMnZMq2lfqiS2AM4419j+L+zg4UpYpcdPQjrTpp8LT
+	8ecdw9KN4Z9QnSyr81XYqzA77/EtwNJuHdHxv2td14yBeRESAeIi6nsPjcQg/iuILwXynTDA6LX
+	U7WsQGA==
+X-Received: from pgww13-n2.prod.google.com ([2002:a05:6a02:2c8d:20b0:ce3:cbb8:cb85])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1a88:b0:3b4:1cd1:c1c5
+ with SMTP id 98e67ed59e1d1-3bbbb6beed4mr4602962a91.29.1798038231568; Wed, 23
+ Dec 2026 07:03:51 -0800 (PST)
+Date: Wed, 23 Dec 2026 07:03:50 -0800
+In-Reply-To: <6b2bdda6.17e21be8.380889.04d1.GAE@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,104 +78,70 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261223143206.390740-1-holyting07@gmail.com>
-Message-ID: <ayvf8hQYztBIo4Hn@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: x86: Read YMM registers only after checking that AVX
- is usable
+References: <6b2bdda6.17e21be8.380889.04d1.GAE@google.com>
+Message-ID: <ayvi1se3RJa6sm3_@seanjc-mac.roam.internal>
+Subject: Re: [syzbot] [kvm-x86?] WARNING in kvm_requeue_exception
 From: Sean Christopherson <seanjc@google.com>
-To: Kyungjae Lee <holyting07@gmail.com>
-Cc: pbonzini@redhat.com, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, kbusch@kernel.org, x86@kernel.org, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+To: syzbot <syzbot+cc90293880defa8c5eec@syzkaller.appspotmail.com>
+Cc: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, mingo@redhat.com, 
+	pbonzini@redhat.com, syzkaller-bugs@googlegroups.com, tglx@kernel.org, 
+	x86@kernel.org, yosry@kernel.org
 Content-Type: text/plain; charset="us-ascii"
 
-On Wed, Dec 23, 2026, Kyungjae Lee wrote:
-> Fetch YMM operands in x86_emulate_insn(), after the CR0, CR4.OSXSAVE and
-> XCR0 checks, instead of in __decode_register_operand().
+On Wed, Dec 23, 2026, syzbot wrote:
+> Hello,
 > 
-> KVM reads YMM registers with VMOVDQA, which takes a #UD if AVX isn't
-> enabled on the host.  The guest can set XCR0.YMM only if the host supports
-> it, i.e. the XCR0 check in x86_emulate_insn() also protects the host, but
-> KVM reads the registers while decoding, before that check.  As a result,
-> decoding a VEX.256 instruction on a host without AVX takes a #UD in the
-> host kernel.  And because kvm_fpu_get() disables softirqs on non-RT
-> kernels, the oops panics the host even with panic_on_oops=0:
+> syzbot found the following issue on:
 > 
->   Oops: invalid opcode: 0000 [#1] SMP
->   RIP: 0010:__decode_register_operand+0x2ef/0x350 [kvm]
->   Kernel panic - not syncing: Fatal exception in interrupt
+> HEAD commit:    64d0b2eb8742 Merge branch 'wait-tail-only'
+> git tree:       upstream
+> console+strace: https://syzkaller.appspot.com/x/log.txt?x=14009983580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=745ec80abea45127
+> dashboard link: https://syzkaller.appspot.com/bug?extid=cc90293880defa8c5eec
+> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12009983580000
+> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=145e1773580000
 > 
-> This affects CPUs that don't support AVX, and CPUs where the kernel
-> disables AVX, e.g. with gather_data_sampling=force on a CPU that doesn't
-> have the updated microcode.
+> Downloadable assets:
+> disk image: https://storage.googleapis.com/syzbot-assets/76ed17387ef5/disk-64d0b2eb.raw.xz
+> vmlinux: https://storage.googleapis.com/syzbot-assets/1cb98baf26aa/vmlinux-64d0b2eb.xz
+> kernel image: https://storage.googleapis.com/syzbot-assets/ed70458a0862/bzImage-64d0b2eb.xz
 > 
-> Follow the approach used for MMX operands, which are also fetched only
-> once it's known to be safe.  XMM operands aren't affected, KVM reads them
-> with MOVDQA.
+> The issue was bisected by AI to:
+> 
+> commit 1b30e7551767cb95b3e49bb169c72bbd76b56e05
+> Author: Yosry Ahmed <yosry@kernel.org>
+> Date:   Tue Mar 3 00:34:02 2026 +0000
+> 
+>     KVM: nSVM: Triple fault if mapping VMCB12 fails on nested #VMEXIT
+> 
+> reasoning:      https://syzkaller.appspot.com/ai_job?id=56ebdc3b-0fef-47fc-964d-c4a28c3486b0
+> 
+> AI-generated root cause summary:
+> kvm_requeue_exception() triggers WARN_ON_ONCE(kvm_is_exception_pending(vcpu))
+> because cancel_injection (svm_cancel_injection -> svm_complete_interrupts)
+> clears exception.pending, exception.injected, and exception_vmexit.pending via
+> kvm_clear_exception_queue(), but does not clear KVM_REQ_TRIPLE_FAULT, which
+> kvm_is_exception_pending() also checks. During nested VM-Exit on SVM,
+> nested_svm_vmexit() can request KVM_REQ_TRIPLE_FAULT (if
+> nested_svm_vmexit_update_vmcb12() or nested_svm_load_cr3() fails) and still
+> queue a pending #DB when vmcb01->save.rflags has X86_EFLAGS_TF set
 
-Paolo, is this the fix you had in mind?  Or were you envisioning something more
-comprehensive?
+Nice.  That explains why nVMX doesn't hit this.  Needs a comment, but I think
+this is what we want:
 
-> Fixes: 4cb21be4c3b0 ("KVM: x86: Add AVX support to the emulator's register fetch and writeback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
-> ---
-> Tested in VMs: without usable AVX the host panics without the patch and
-> survives with it (kvm_intel, and kvm_amd under QEMU TCG).  On a CPU with AVX,
-> the kvm-unit-tests xsave test passes and KVM selftests show no new failures.
-> 
-> I used an AI assistant to find the bug and to write the fix and the changelog.
-> I'll send a reproducer to the maintainers privately.
-> 
->  arch/x86/kvm/emulate.c | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-> index e071b1de1dac..2b07f30b9450 100644
-> --- a/arch/x86/kvm/emulate.c
-> +++ b/arch/x86/kvm/emulate.c
-> @@ -1086,7 +1086,6 @@ static void __decode_register_operand(struct x86_emulate_ctxt *ctxt,
->  		op->type = OP_YMM;
->  		op->bytes = 32;
->  		op->addr.xmm = reg;
-> -		kvm_read_avx_reg(reg, &op->vec_val2);
->  		return;
->  	}
->  	if (ctxt->d & (Avx|Sse)) {
-> @@ -5271,6 +5270,12 @@ static void fetch_possible_mmx_operand(struct operand *op)
->  		kvm_read_mmx_reg(op->addr.mm, &op->mm_val);
->  }
->  
-> +static void fetch_possible_avx_operand(struct operand *op)
-> +{
-> +	if (op->type == OP_YMM)
-> +		kvm_read_avx_reg(op->addr.xmm, &op->vec_val2);
-> +}
-> +
->  void init_decode_cache(struct x86_emulate_ctxt *ctxt)
->  {
->  	/* Clear fields that are set conditionally but read without a guard. */
-> @@ -5340,6 +5345,17 @@ int x86_emulate_insn(struct x86_emulate_ctxt *ctxt, bool check_intercepts)
->  			goto done;
->  		}
->  
-> +		if (ctxt->d & Avx) {
-> +			/*
-> +			 * The host has AVX enabled if the guest does, i.e. it is
-> +			 * safe to access YMM registers only after checking XCR0.
-> +			 */
-> +			fetch_possible_avx_operand(&ctxt->src);
-> +			fetch_possible_avx_operand(&ctxt->src2);
-> +			if (!(ctxt->d & Mov))
-> +				fetch_possible_avx_operand(&ctxt->dst);
-> +		}
-> +
->  		if (ctxt->d & Mmx) {
->  			rc = flush_pending_x87_faults(ctxt);
->  			if (rc != X86EMUL_CONTINUE)
-> 
-> base-commit: 692aec42b44998269c8c70b6160b127308bc9114
-> -- 
-> 2.43.0
-> 
-> 
+diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+index 81d768ec8241..d5470919919d 100644
+--- a/arch/x86/kvm/svm/nested.c
++++ b/arch/x86/kvm/svm/nested.c
+@@ -1459,7 +1459,8 @@ void nested_svm_vmexit(struct vcpu_svm *svm)
+ 	 * right now so that it an be accounted for before we execute
+ 	 * L1's next instruction.
+ 	 */
+-	if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF))
++	if (unlikely(vmcb01->save.rflags & X86_EFLAGS_TF) &&
++	    !kvm_test_request(KVM_REQ_TRIPLE_FAULT, vcpu))
+ 		kvm_queue_exception(&(svm->vcpu), DB_VECTOR);
+
+ 	/*
