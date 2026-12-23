@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032843;
-	b=rsU5pzUhANMTHSQVPGXo2oyGxufAcPfNNIWLLyCHR+3eo6zFliKHKJB8SzXhEuzkFgpY
-	 15Q48WyLrzHJ2bsS2KXNIfxUArn7OjE2HI3G3MvNBiwi46iXZah6ngRkmCL8GIPuAsod4
-	 efp40SPAfXIczzDnvPjvKn7OOCwX84ysAe7xocO9eiA7klvL4eQOK9GnsXRveJKsQChAq
-	 5xAexjZS2EgMZE2aL8Mt71jJCYkVFqKn0mial0qEWjwzpORND/OnA2NAi+bZhqqEGeyTd
-	 LO6dkxeTPYK2vo2hsVXJpvhffRfFcCXyx6bM8wlSfAUczzVozwOYRSvAY1JFti+mBdQ==
+	t=1798034471;
+	b=2hwbeaikaP1Fn5T3QuuTPVJLGUGDXuYDvbZe0sw3xDTqQaqUoAZ004hXCBbckPgNU88v
+	 koG4qXvfKHVO4Vxg+Xft5+OnankvIV5W/98LxxMLUgPTJPc86JeHRHoQn2V4Xw5zY4czc
+	 +vBB6grZFueUeNkWfgiq4u23uM1zMShiJj27+MlUcnJcHWmeMpCVqqqxzZujBkHVBGigY
+	 nqY9fC+qhy77aX6vDpHERW544JYXPwpo7jbaDiATCHsoNYea7oTBmQqSRqKWqY5BQw8lD
+	 fmhObSh52Hbgp3Y1qMI1ExNSFUSozEpl5ioieS5Zl3DaZoLNrQV+wpGxtbyvEqmWLeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LfuSIgbSQduJPjtKuCUCUoH5eMFZWmL0SsuYwnl9Apw=;
-	b=niWbwrf6+WSLomq3qfJ8eOcGZBWQy7yLJ1Gs0VO0JgVPek0x0fYPnnL/nn68us4GbYue
-	 gZfflG86YdbIeCtJFC71cWUG9+dS3dfvCpNbFE1rsw3rQlvDpKX4I5OLqD2CNOD4jgqw7
-	 xGjbxViq/MLrFaDWUUa19B0ScqHaaZOeBtb4KGkH/WYApfYpJWmBVmBXTugDctyc0SPbY
-	 jwFE+GHqAGmdpxcgxvLzj3LfBBHyBIsc8F1xbTzhhG+l4mnAVGN14L9nBq/xiP2AjIUR/
-	 9LhH9evCld9afsvcyjsveOsgC9W79ipSQeTdilAK6H48CMZFAKrkB5hcR4b/xOCdVdw==
+	bh=kGpASZa8RAhpFO5Rh4R4huRNNYUQfG/DPaTInYZRpkg=;
+	b=WsGXptRDbqueKyZ4kgKdBRaeUSCjEw5Xaby8eRiXFN7VbTr44Zo1SF6u+g4jx8qqs8yO
+	 LVEoYeNvd567HytpU80hbbE1GXhKGDeWQ1k349Kdrfcw6BfuRBAuE7RGYXiYF0BLLDa5F
+	 A0Nsi/wI7Xad3i2n/SO3FdHhXdN0nHVj0ytn/QhcEyQAtohbgn7XOtQh8dY8K414YYv5H
+	 r6PYnU6RRe2E/DxeZkOJOY1lF3Vt0xAyh6jeDnGhRKO+N1gN9NKZvT3hddRWovhf8qMFW
+	 9hUfjQ+alux2WWNlBR8jrDxdCsibGtswkx55d2h1L8NYfXbYRou1z0qPy237V6docmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClUpMkwr;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h00ZXC3r;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC490606A31F
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 13:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC490606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D14606A31A
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 14:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D14606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClUpMkwr
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so838406a12.0
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 05:34:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h00ZXC3r
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so997917b3a.3
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 06:01:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798032842; x=1798637642; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798034470; x=1798639270; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LfuSIgbSQduJPjtKuCUCUoH5eMFZWmL0SsuYwnl9Apw=;
-        b=ClUpMkwrZKYgsbeSB0exwqcY3Kyu+Nrejuc8sbq8YC2KODlUqsxKUvtguRc3d5tS9Z
-         FLqNaWo13MqQjwqCZX1WcD9daQAF+zMp5syXhwddqI5HwZGCkOhZQtcrildX6CH6oqOb
-         VOYLx3A4ymDDwY2chDQ6cAv/P8e6jOVHQjtcx+QQlP0afD4GL6zstufjXwR8gtY9Axy0
-         K4+nDxAgCAtpPPiHVBTI8TlyVpVxwCrKJsZNcRUv/G/Acm9YGRrYQGH8k3NcxG/h+aKg
-         BT3RNLQbTaPAol43Bu3ymup9iVLPcC5+OIogJM0u7QZLigudAfdkiW4/AeeV0zxtbXlP
-         GCIw==
+        bh=kGpASZa8RAhpFO5Rh4R4huRNNYUQfG/DPaTInYZRpkg=;
+        b=h00ZXC3r8WfZ8HrgF58N8TWVNDxR8/V591mNBdTJQAUooNHiQHmzTaVEcoDYZGkrTk
+         8SnUa5esoVBFbE9KSuBfMN5K45+V4DEVk7zlg4bk88hFMT+IaXgs2W6UWjgpYj/VlZra
+         0hIxq9grKi+Gz8oA5lBurPruJ7xIEzCHwpO4Xe5b3L7zpBTM9TEfBfW7BM9JuJOde0Lv
+         lnK2+xumJ7Ap1yaF39vfSBXPcgeBr+WHcFTKp0HDkB9nglzjYggJf3EraCaC/znYrB74
+         7nN7h9BToh4LNJ9eQ6zUkOCaZqsKN7w/+pKWXfaN3bHp4YNC8Vdk6pDJ44HBAz6DXBBA
+         8sIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032842; x=1798637642;
+        d=1e100.net; s=20260707; t=1798034470; x=1798639270;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LfuSIgbSQduJPjtKuCUCUoH5eMFZWmL0SsuYwnl9Apw=;
-        b=inPs8eG2TQAmIgvtueRbnra16tJ46CeNK4mnQNN+vUGk8Sc4Ga3jWb7EpR3LhB5bf0
-         4PfaYvDYmEjfzzTUkD9g2yvIp802WIRaT9lDwqtO1lMMiByp/tjrXEossp6YnMBoEwYQ
-         cD3rvi/Ufa2iq1lo/A9iqK65QgKi2SlX+9WbbbG8E6QUnWltb/WD0Ah3Z/mYRfc2qWh9
-         lH+uFT4G1Xg1okmj6N6ZAZJUHWrWqoNFW+bs1+cCDr8kO61+AOQ/KV9hqC6vhETuUUHz
-         Ah+qFR7NetBDNuTI2YpLW3NUOrRSyjyU0ZKp0+MhRC39eaqWKY3559Ze7W0vIBdApvOo
-         APnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGfoqJcGtc9bQn1lleNbb+rs5IaGadD4pfn+LilVgKkpiT4vBINS7MdZATTyMmhdhWzQvM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfAxj+k671N3VGXPKY/ZT+Xy1gNSJsYMzKvq46vgn4ZWyYw4wN
-	kYMY8P7R18sq5FNOIFVhTUWZw94/0YtwNYD6JMvKlhxsn22dmBmoEgR3
-X-Gm-Gg: AZFdTZcWHhZ79b7swmZ+12SEz3hVRG5okqKLuzN8u/hBp42FB7HPSb2Q1MJ81yyIkTx
-	aRgcYVpp9nBzRhlWtVmZagOkznPpuut1I/8B9wruhE69kFSgl8qCkEbIKaceTf9pRhDk+ZrzWfe
-	4/dl3lOxpyRfF48v08dluBsir+SAyKKlULYRKzvfY5NfIxszyqWAQgQS9/oQYwAvMOtRDzKRJyj
-	wZ+lOTjTZinCLqF2Swgali4mHL/91bWQGBnSfLRA0D7rSfcrmvVHXnjzK9fL3z+Xq1F5iliVUnO
-	9zykABKa1NkOHvm7ewE09v54MHG/5ZFH/mYlU3IvFfu6zLi8eMGERQ+aRqdkkl0uoZvbIg/uw4l
-	1R0OL6pLAouL3k2FNNbEDTYnU2jzDUbinpDo3awqOmYRNFKu2UeHkNxY94czxuM0QzWETGUH009
-	KPZ4syN50lDiS+81WTZjR8bZXMZCHcM6ikX5OHQuVlvrE2Cf9Mz4hrOWfYhW6iweuICanB0c6xE
-	1z94NTWRDC3UQ88k4eiMJrWTrS5pM/P4hOy3kMFIBWAXqG5d/HMk30gT/+9KCwR3ZAWPCwZbRUb
-	+GMz2u6BzAA34vknMP/6hpIHezdMrvFlR74vI43zBzFKs4uqoVd627PnsTD4+apGVXm3Y8MGhS0
-	7KTNLyw==
-X-Received: by 2002:a17:90b:3c83:b0:3b4:184c:c216 with SMTP id 98e67ed59e1d1-3bbbb8df971mr4158486a91.53.1798032841883;
-        Wed, 23 Dec 2026 05:34:01 -0800 (PST)
+        bh=kGpASZa8RAhpFO5Rh4R4huRNNYUQfG/DPaTInYZRpkg=;
+        b=D31qItuH3dqZAD17CgY3G+2fE9CKg83IgVa9owIMAE+pVqUU3oArX5zp2RmsPJam81
+         IQEhhZ3LRreoH+5/ih9CZ5Yf45h4l+sn7RLgl2/Tu6COjBh5+M+/x1+rRln+fpDfZPN/
+         Y3V0R08D/a5UiIzI5C4zmaZ7I4MzVupUDbBLrbAtCdojNqbJWVtC6CjHs4MwVlzSHNAq
+         CcJEq/QOE+K3ArFktjKYo3++jXMa39EhacDsU8rrKtRfBQtmstRiQy/dIHhOolFZ6bd3
+         5KxF1jv5SScKWGB8RLb9phVk6GbASsUWd1xM/O5wL+HJ4cRdPv88P16UO9y+hJASRGr8
+         4thg==
+X-Forwarded-Encrypted: i=1; AL+hErFV4Rd2IAn81iXCQIYgwIvGlDLvn3+t13uktDE6nmJM0/vax9QKjS39Zxkh7iRtaMgMEhM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNP5X3SWTf7ug2SUDg3q0QF5fCNboJFAO3AiPHffCuR5bOm0up
+	SQxsty5w0/WIbhGfOxYsA8fWsMH3VOo/bxDuBt09YokvTxebr8msc3Oz
+X-Gm-Gg: AZFdTZeY1YE56zM+fuM5g4c3I9YoPcEPJWY0G6Y84Kkt6xTSdfT3xFreOTk3KhVR87e
+	jrbuCIhrvYQIS+hOk6Do3utDRXtYxhr4upGZsuyz/Xr+cUPJLh5d3N4XXOAOKTv7vCL4FBXtyWh
+	mhemt38lowVbrYVrh/oI4e3hO7lSsa2hBB/P0G9Q3HRPKGIZkM2C3uLms8VkdVPQqF9vfODVNqJ
+	VVzNXToHTxKkzewNn3efmF7TVNZQNRtm7IcECxbb5rqwnd+EKQXFEbxN+b1RA3YbfZbA609z4c1
+	X+sK5wfefh4hPuLfyNyjvOuJ4gGOG7Y/togj3hTVeq1waITLLoxg/PZiTZU762DxphK4569P6QT
+	TYXtcnIhN4Ky37JrQDI3bEWnHnYYtcIYilK2cmgZh7YAh2KGSoLhdtytzEbTwk5msleljY3rC2M
+	Jp23j9DebdSJjkrt7PXNgwsIOeVcN8Rg2qjFAeaVWP+odA82hWzxsn0d13JCPTwcwc8t39k9muE
+	jlzrwnh0uTWdn+xdpMTc5vEwV7i2tG5GsdHUKHMwqbhHibgQmy1FBPqz20KYALLoEWjElB2WU+f
+	eYlLBS0NqgEnFgl76B21MgujX5vmUM23b1pq+rf+DNaHgs77J84Gd0VVL+zJLGPl7fDrhe4InV8
+	2DUCMs2g=
+X-Received: by 2002:a05:6a00:99e:b0:8e2:75e1:47a0 with SMTP id d2e1a72fcca58-8f274d899e4mr4334837b3a.40.1798034469603;
+        Wed, 23 Dec 2026 06:01:09 -0800 (PST)
 Received: from [192.168.255.10] ([43.132.141.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7d64c49dsm9256204a91.3.2026.12.23.05.33.59
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b372sm10971292b3a.13.2026.12.23.06.01.07
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 05:34:01 -0800 (PST)
-Message-ID: <61f10312-1d0e-47e8-bb50-816185659642@gmail.com>
-Date: Wed, 23 Dec 2026 21:33:58 +0800
+        Wed, 23 Dec 2026 06:01:09 -0800 (PST)
+Message-ID: <3b299b0c-ead4-4ed2-9794-b8fb15de6f1c@gmail.com>
+Date: Wed, 23 Dec 2026 22:01:05 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,159 +94,50 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] KVM: arm64: selftests: Don't test invalid values for NV's
- view of ID_AA64DFR0_EL1.DoubleLock
+Subject: Re: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
 To: Marc Zyngier <maz@kernel.org>
-Cc: Steffen Eiden <seiden@linux.ibm.com>, Joey Gouly <joey.gouly@arm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Oliver Upton <oupton@kernel.org>,
- Zenghui Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>,
- kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261211131212.2774048-1-maz@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+References: <20261223104442.76038-1-likexu@tencent.com>
+ <20261223104442.76038-2-likexu@tencent.com> <86zetw2pq6.wl-maz@kernel.org>
 Content-Language: en-US
 From: Like Xu <like.xu.linux@gmail.com>
-In-Reply-To: <20261211131212.2774048-1-maz@kernel.org>
+In-Reply-To: <86zetw2pq6.wl-maz@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/11/26 9:12 PM, Marc Zyngier wrote:
-> Since 49da9872a6a6f ("KVM: arm64: nv: Don't erroneously claim
-> FEAT_DoubleLock for NV VMs"), we accept userspace claiming that
-> FEAT_DoubleLock is implemented even if we don't support it with NV
-> (and blindly ignore the invalid value write).
+On 12/23/26 7:36 PM, Marc Zyngier wrote:
+> On Wed, 23 Dec 2026 10:44:41 +0000,
+> Like Xu <like.xu.linux@gmail.com> wrote:
+>>
+>> From: Like Xu <likexu@tencent.com>
+>>
+>> NV guests are AArch64-only at all exception levels, so KVM advertises
+>> ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
+>> at EL0. However, AArch32 ID register visibility and reset paths still
+>> follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
+>> and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
 > 
-> As a result, set_id_regs fails at the very first hurdle, once more
-> proving that *nobody* runs these tests for real.
-> 
-> Nonetheless, and in anticipation of even more brokenness, let's
-> create differenciated check-lists for EL1 and EL2, and exclude
-> ID_AA64DFR0_EL1.DoubleLock from the EL2 list.
-> 
-> Similarly, ID_DFR0_EL1 is dropped from the EL2 testing, as we are
-> not in the parallel universe where AArch32 and NV actually coexist.
-> 
-> Signed-off-by: Marc Zyngier <maz@kernel.org>
+> And you know why the test is failing? That's because the test is
+> *wrong*. If you cared to look at the spec, you would have found that
+> when AArch32 is not implemented, all the AArch32 ID registers are
+> UNKNOWN.
 
-Tested-by: Like Xu <likexu@tencent.com>
+UNKNOWN is not a bad thing for hardware implementers.
 
-> ---
->   .../testing/selftests/kvm/arm64/set_id_regs.c | 49 ++++++++++++++++---
->   1 file changed, 43 insertions(+), 6 deletions(-)
+While people who follow the so-called KVM ISA can also create a logical 
+loop.
+As long as there is a clear and consistent definition here, it is 
+acceptable.
+
+https://lore.kernel.org/all/20220913094441.3957645-8-oliver.upton@linux.dev/
+
 > 
-> diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-> index 1d2cc25cb3f4c..2d153c8e251ed 100644
-> --- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
-> +++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-> @@ -84,6 +84,17 @@ static const struct reg_ftr_bits ftr_id_aa64dfr0_el1[] = {
->   	REG_FTR_END,
->   };
->   
-> +/*
-> + * The NV handling of this register accepts an invalid value for
-> + * DoubleLock, as per 49da9872a6a6fa. Don't test this field.
-> + */
-> +static const struct reg_ftr_bits ftr_id_aa64dfr0_el1_nv[] = {
-> +	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, WRPs, 0),
-> +	S_REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, PMUVer, 0),
-> +	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, DebugVer, ID_AA64DFR0_EL1_DebugVer_IMP),
-> +	REG_FTR_END,
-> +};
-> +
->   static const struct reg_ftr_bits ftr_id_dfr0_el1[] = {
->   	S_REG_FTR_BITS(FTR_LOWER_SAFE, ID_DFR0_EL1, PerfMon, ID_DFR0_EL1_PerfMon_PMUv3),
->   	REG_FTR_BITS(FTR_LOWER_SAFE, ID_DFR0_EL1, CopDbg, ID_DFR0_EL1_CopDbg_Armv8),
-> @@ -232,7 +243,7 @@ static const struct reg_ftr_bits ftr_id_aa64zfr0_el1[] = {
->   		.ftr_bits = &((table)[0]),	\
->   	}
->   
-> -static struct test_feature_reg test_regs[] = {
-> +static struct test_feature_reg test_regs_el1[] = {
->   	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1),
->   	TEST_REG(SYS_ID_DFR0_EL1, ftr_id_dfr0_el1),
->   	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
-> @@ -248,6 +259,24 @@ static struct test_feature_reg test_regs[] = {
->   	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
->   };
->   
-> +static struct test_feature_reg test_regs_el2[] = {
-> +	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1_nv),
-> +	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
-> +	TEST_REG(SYS_ID_AA64ISAR1_EL1, ftr_id_aa64isar1_el1),
-> +	TEST_REG(SYS_ID_AA64ISAR2_EL1, ftr_id_aa64isar2_el1),
-> +	TEST_REG(SYS_ID_AA64ISAR3_EL1, ftr_id_aa64isar3_el1),
-> +	TEST_REG(SYS_ID_AA64PFR0_EL1, ftr_id_aa64pfr0_el1),
-> +	TEST_REG(SYS_ID_AA64PFR1_EL1, ftr_id_aa64pfr1_el1),
-> +	TEST_REG(SYS_ID_AA64MMFR0_EL1, ftr_id_aa64mmfr0_el1),
-> +	TEST_REG(SYS_ID_AA64MMFR1_EL1, ftr_id_aa64mmfr1_el1),
-> +	TEST_REG(SYS_ID_AA64MMFR2_EL1, ftr_id_aa64mmfr2_el1),
-> +	TEST_REG(SYS_ID_AA64MMFR3_EL1, ftr_id_aa64mmfr3_el1),
-> +	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
-> +};
-> +
-> +static struct test_feature_reg *test_regs;
-> +static int nregs;
-> +
->   #define GUEST_REG_SYNC(id) GUEST_SYNC_ARGS(0, id, read_sysreg_s(id), 0, 0);
->   
->   static void guest_code(void)
-> @@ -457,7 +486,7 @@ static void test_vm_ftr_id_regs(struct kvm_vcpu *vcpu, bool aarch64_only)
->   	memset(range.reserved, 0, sizeof(range.reserved));
->   	vm_ioctl(vcpu->vm, KVM_ARM_GET_REG_WRITABLE_MASKS, &range);
->   
-> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
-> +	for (int i = 0; i < nregs; i++) {
->   		const struct reg_ftr_bits *ftr_bits = test_regs[i].ftr_bits;
->   		u32 reg_id = test_regs[i].reg;
->   		u64 reg = KVM_ARM64_SYS_REG(reg_id);
-> @@ -649,7 +678,7 @@ static u64 reset_mutable_bits(u32 id, u64 val)
->   {
->   	struct test_feature_reg *reg = NULL;
->   
-> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
-> +	for (int i = 0; i < nregs; i++) {
->   		if (test_regs[i].reg == id) {
->   			reg = &test_regs[i];
->   			break;
-> @@ -791,7 +820,7 @@ static void test_reset_preserves_id_regs(struct kvm_vcpu *vcpu)
->   	 */
->   	aarch64_vcpu_setup(vcpu, NULL);
->   
-> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++)
-> +	for (int i = 0; i < nregs; i++)
->   		test_assert_id_reg_unchanged(vcpu, test_regs[i].reg);
->   
->   	test_assert_id_reg_unchanged(vcpu, SYS_MPIDR_EL1);
-> @@ -855,7 +884,7 @@ static void test_idreg_frozen_after_failed_run(void)
->   	 * finalization, so that a rejection means the registers are final
->   	 * rather than the value being invalid.
->   	 */
-> -	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
-> +	for (int i = 0; i < nregs; i++) {
->   		const struct reg_ftr_bits *ftr_bits = test_regs[i].ftr_bits;
->   		u32 reg_id = test_regs[i].reg;
->   		u64 reg = KVM_ARM64_SYS_REG(reg_id);
-> @@ -934,6 +963,14 @@ int main(void)
->   	vcpu = vm_vcpu_add(vm, 0, guest_code);
->   	kvm_arch_vm_finalize_vcpus(vm);
->   
-> +	if (vm_supports_el2(vm)) {
-> +		test_regs = test_regs_el2;
-> +		nregs = ARRAY_SIZE(test_regs_el2);
-> +	} else {
-> +		test_regs = test_regs_el1;
-> +		nregs = ARRAY_SIZE(test_regs_el1);
-> +	}
-> +
->   	/* Check for AARCH64 only system */
->   	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
->   	el0 = FIELD_GET(ID_AA64PFR0_EL1_EL0, val);
-> @@ -942,7 +979,7 @@ int main(void)
->   	ksft_print_header();
->   
->   	test_cnt = 4 + MPAM_IDREG_TEST + MTE_IDREG_TEST;
-> -	for (i = 0; i < ARRAY_SIZE(test_regs); i++)
-> +	for (i = 0; i < nregs; i++)
->   		for (j = 0; test_regs[i].ftr_bits[j].type != FTR_END; j++)
->   			test_cnt++;
->   
+> Therefore, *any* value is absolutely correct, and there is nothing to
+> fix. Apart from deleting the test.
+> 
+> 	M.
+> 
 
