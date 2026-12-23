@@ -1,97 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023883;
-	b=FSSNHQKVf3gKibNzLECS5cTUyeUK7ueY/7xf4xDY7CRDwraCemQ3pa1RBkGZd4FmHvMO
-	 Mp35I9Ys2W2L89du5te7IsYC+qCBPm8GqlauFZBHFJIB8d499mwqZdApzuxEV9NFCtlJx
-	 xI0evkyj9MDhXFwbWRfFx6SIOLDFXteDV1yPvD1KyC3OSlRVzmr7PZMD8/Ie60RM52C4m
-	 CMZvwp5jHFLbLGErX93HDTe19Oceko67bBZo0MR+UVaXnVcBksj2fGBUJSZtvBQ1tEgnR
-	 v7CcBMo7FBUpny7/yEah9h9Xzi+ANp92Ns6ah/fvoocg1EOpbUWgX2mny0lhI0w+mBQ==
+	t=1798025796;
+	b=So+apBvg6Kr+mrhiq9x1aVuPDXgythqdxK6EvX6UbI4G+B6SxDUcZkWt8dy/CTHoayWL
+	 pCs5+b1Z4op07kFPxVF9T73tCj5YacZOzm/L+/w52ANKfFp43vVxsHGqRV/ZM62mvT/9i
+	 461dn+9HeK24SuFvcOwOOsdwDWFHT1NhIELF32MWFM2dwqQdL7Z3BOQ1J2EdoyMtWyKTw
+	 jCNeMi2hcOxj3TQukGFZjm/dtXNLdgXRqMdm2JUMvTz9lEVZNs1c4lTB7erOUd0KrZslK
+	 QjBjc10UoaW2NhvIqvEpaRrBhDH9ku37V7AM9zowgP7XYAfwGJp/zhFKnceomLz75Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=S8osarkBuIdcKslydwQA0EK1rKSvvAGoWDnNesbEsOg=;
-	b=fKr8IZuxTsi1t/3S/z7Ygq8Vf0CY4rN9usp91zpBVgdFnIyqhlIfkNkA7nrEjxJ7ajUv
-	 oO0fq5VW8N2qNlOe+TiO54TL1au1PQJ0s20pO0AHPG4xUL3MuhJS21C5eQLAF9HXvI2aM
-	 +sRZA9Lh+hWrCDhiESge5dDPgAYu1mQg0Uf7jqtXiyK42KbND4Ib83/4FIMxJsKuiTSWo
-	 WR/XVrIIVmAMHU3LM+k6CW2NdX+sTaS+wuESGZupr+mxJxh0L6T3dzwXKWyC3bJ5XKAGm
-	 +mhN0M6uMpfYPeMmbAi0ti0GYQHFZOw1jTJB5e0G7oBqcfaG3dfoXEPiuIGn1M8AY8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025796;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=TzHeFHHXtSDYQJj3k1aJtQkX1kI2T0VDxp4CA2KLWa4=;
+	b=3lZyZudvajnJHti5XGgGZPB7n3BqTZSUkKCRZdc/2bwG9luZdgeRTloKUHkvq4Wf7BVD
+	 wBaqt8FDxJSCKK2ikZIaJxm0mdB2+SSedOL83UssIO9sYygQhrSDFlNzbwzeLVkQGClBs
+	 q4piBm+C5xIJamVs48mOwzIsuDdzQIW1bFQMfT0HyXjKCK10fyLs2GSQr2KivhUAhJXg7
+	 2n8pN6S7SwbhjBr8lxU8GRbIkACn6YJL3fVcD2WSIPLhkBPIfPakeu1HEi/o05X32PtvY
+	 BfLX2zsQy0r8LZLyM8OtPMQsEy2s+wjZHgrRzQD79DOuQZy5iAkjBZ4mNKgIz8m2RfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xnpomgy0;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQemCg06;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E91606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 11:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E91606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE05606A31A;
+	Wed, 23 Dec 2026 11:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xnpomgy0
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bb70a29d57so1309124a91.0
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:04:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798023883; x=1798628683; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S8osarkBuIdcKslydwQA0EK1rKSvvAGoWDnNesbEsOg=;
-        b=Xnpomgy0q5iJv6Xlht4O66KKUIv7XB7lFIgC5wo/2gNrn4xMIS07yWbREAu7a1n1LE
-         yg5qpCLIPm1Zr5dApPst69N1DSrW9aOiYcMG5/InK63Gx/91asukU7s2+1wrU2Qo3P9R
-         xyDdC0lEg2q7B9Ba8uvSeH+e7rmS20K+r7Zx2jASaaV+z0rqnHxCoBt2GwEXDGev7Jzk
-         AYIBHOJjJbYoF4eq2W1wnc1aB63iG0LoJqAYFc2KLHRYq1DGK/ziYXeNTXus2178HxxW
-         zjY6d3WVOvS72qMNmlm/hZt5nWeDhb97v8f9NC9GcmxHd3czxoKXrFNWQMaorPggFfsA
-         2hmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798023883; x=1798628683;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S8osarkBuIdcKslydwQA0EK1rKSvvAGoWDnNesbEsOg=;
-        b=UYar/isC8yIl3s5NI2aHtM/iIbdrqCvKDWK1K3sX/IZpu68xgrsbDKXwSnMP7cHAa+
-         kQK3M/NzmIJUpx+LTG5Gu+XAz+6abB94VzoMlM1GG/wEd82MDgKNMbIXG8qNJhu3Hu+e
-         8ZoFQ0mARM6GkpyO1DRNvJWvqBTgfBH7Iju1eDoivrCCgLPT5cFQNBkAsOnO9DgF+7vt
-         G+81Fg28ziB8jL7EJnLf44g87NlsVlXGx/NTy8rYPsc2Ip+5L5GqPx+pDAkoOgrIOKMm
-         uoUJkvL0tHDwFI6T52VTS4e3gb9c91e72Dyq3yhYtGSJWOs2Uo10L3WFf5MOzjk14Gp7
-         BJ4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHzvpRjVe/Oo6f4O8Hk6WMTMkmaTp60EVXJnfR8LbALaFoYvksYoJDj7VwnD0YKRfgKeWU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOX6TIITTyfmw+8bm/VWSQzi9hk9M1cANEX8LOE+YUb/c+8Hty
-	zu95HtJ6zviWHQr34MzaHCjVmIhdObPwJocYnIhBry42UTVUoArj27mo
-X-Gm-Gg: AZFdTZf8CiCOWLwNOGUNFnqVbNAk4HGm234xljXnWyUFFCDN4R2BPw7rvxuwHFAJMFV
-	Iqv1nzKa+2Swpm0sP97stbsey5frN7OTp+mhoJ0aigfnCcAOPP7tsUWCfmiwxeOqGJ2KPnZqGkD
-	8gOco+lklOAfl91VmcXI5c6kWre42X4spUy7Bl1wR3q6D4xDsYT72tYjqOFjvz5iAT6RB0GToX0
-	SH6DAuRt9NhseeSS9M1i9xpiGl46yfxbYpuGMnQtepI+jrZc6m9JhoLO6v8/87exXUqd9hsNYTN
-	hXSSJoB5gkZD1dNeG2bBcFPqCSkki0ARrpul7CZOO8npABvU0nS4woaK8S3IPTcX6/GsxBlg4vg
-	zSqCvxIc4GQOs9ohrY/Bntw2y/+lIodu2hIgwEm0pCZHGTpKp59eLVKnKKKQzDcPaqw+7OQXcpW
-	KZc97wCbjc4FDxb1+pp/+/WCRKcbQJWChej4MfEIOwChNvT+0pF9aWm3TmBTwUDeP4c2pPG28rU
-	GPfq402NH6lLLdBX71HqdAvTJws+NglGy66tlxrdozt25gb7Ly/xbP2Sq1B6/iyBFWtU+ECHWQT
-	yOfGun9UOa6GijqvmvxfLXhEO7ptzFPScDmcKfpwX6NGEK2AAmLGkhmmIFMRw8N20KhWAE3VlRC
-	ZpuOtRLYOMk89u6Cwiiw3zIwRO1uYOHicT4Y9ajENtJY7RlpTSQ==
-X-Received: by 2002:a17:90a:c10f:b0:3bb:f26d:4b56 with SMTP id 98e67ed59e1d1-3bbf26d4c06mr788078a91.13.1798023882679;
-        Wed, 23 Dec 2026 03:04:42 -0800 (PST)
-Received: from zihui.lxd ([137.132.212.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm23013789a91.3.2026.12.23.03.04.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:04:41 -0800 (PST)
-From: Zihui Guo <youzih27@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] KVM: selftests: Test non-canonical values of IA32_S_CET and IA32_U_CET
-Date: Wed, 23 Dec 2026 11:04:37 +0000
-Message-ID: <20261223110437.2170318-1-youzih27@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayuZOp9fQuaMTl97@intel.com>
-References: <ayuZOp9fQuaMTl97@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQemCg06
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFFA1F000DD;
+	Wed, 23 Dec 2026 11:36:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025795;
+	bh=TzHeFHHXtSDYQJj3k1aJtQkX1kI2T0VDxp4CA2KLWa4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lQemCg06nUZKIUeDfxGFQXvu7Gc/9JiV1n0240re1O50hXC90A8ur4dJmjT/W6faz
+	 XDsuN17Min3l1q0fhdiEW0p+YI37izHmxUtwChglt9tRIPzS+7yjl2CjhdaRCT/64Q
+	 5AinVA3eLMZ9h6eWAPxjpO2BtKFALnQCGtqHa6qmBQbDY86+ILuhwuUhivpLR/wqZX
+	 /rgP5rQQQth8ESIpbAcjos77ArhFrZY9wz2yEPegzjsfjQHW/hLqyNstBinFfEzzBg
+	 XKmsI9YmB0Fse2QOIcBcnt4DOsgKw07PKO08whQuyKaenroYwFMhNc2KDJMobxaCYa
+	 m7Cg/2Wj1fdRQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgKe1-0000000Et8J-1qG2;
+	Wed, 23 Dec 2026 11:36:33 +0000
+Date: Wed, 23 Dec 2026 11:36:33 +0000
+Message-ID: <86zetw2pq6.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Like Xu <like.xu.linux@gmail.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
+In-Reply-To: <20261223104442.76038-2-likexu@tencent.com>
+References: <20261223104442.76038-1-likexu@tencent.com>
+	<20261223104442.76038-2-likexu@tencent.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -100,28 +74,33 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: like.xu.linux@gmail.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, Dec 23, 2026 at 05:49:46PM +0800, Chao Gao wrote:
-> With the alignment check dropped from kvm_is_valid_u_s_cet(), only bits 11:0
-> should be cleared.
->
-> And there is no need to mention 4/5-level paging. How about:
+On Wed, 23 Dec 2026 10:44:41 +0000,
+Like Xu <like.xu.linux@gmail.com> wrote:
+> 
+> From: Like Xu <likexu@tencent.com>
+> 
+> NV guests are AArch64-only at all exception levels, so KVM advertises
+> ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
+> at EL0. However, AArch32 ID register visibility and reset paths still
+> follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
+> and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
 
-Thanks for testing this on hardware. In v4 I will add a patch that
-drops the alignment check, and use your cet_noncanonical_val and
-comment.
+And you know why the test is failing? That's because the test is
+*wrong*. If you cared to look at the spec, you would have found that
+when AArch32 is not implemented, all the AArch32 ID registers are
+UNKNOWN.
 
-> I would not special-case the CET MSRs in host_test_msr(). The __msrs[] table
-> already has a reserved value for most MSRs. Can the host write rsvd_val for
-> every MSR?
+Therefore, *any* value is absolutely correct, and there is nothing to
+fix. Apart from deleting the test.
 
-From reading the code, KVM rejects a non-zero rsvd_val from the host
-for all MSRs in the table except two. For MISC_ENABLE, the read-only
-bits are not checked on host-initiated writes. For TSC_AUX on AMD, bits
-63:32 are dropped, as for the guest's write. I will add
-host_test_reserved_val() in v4 and handle these two there.
+	M.
 
-Thanks,
-Zihui
+-- 
+Without deviation from the norm, progress is not possible.
