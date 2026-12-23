@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064081;
-	b=xj3DE28io0MM4ftOinUW3sbsSlQsQiEWSLBeIphkIc/NUNGrBOaiflr38Ic4V41/S64x
-	 bdiOcWXcl2hf2wwyF5MJcQ2CYkB6kQMjuheFcsh3kzgDb3r/ZssmGjWREbBUcNgrND2f6
-	 Nrdxp87iVgOldwnA5WLxFibkYm0Az6hXgMuPOLaL0QhFyju9WrfeFVaj/5l9lvBx/zHqM
-	 YSPwJjCHs5hKEsXrBFYrbu1Q/1v/4J0xfN7wdwi/bHPsMo/wvjKfMNFvnsbiT9vYRg7bw
-	 ow/BecPZHs8ByN+Cesp1cX7My3zx/6PdpPP7iKcSdHhVrwZ8WajFwdudLJ8Sl1UHekg==
+	t=1798064548;
+	b=zxwZ4PdROoeiFBx4kLx7yISe/l+iWjtZhWoYj71IRazZug4Fx2d8zehjzejJaa9id6wL
+	 ZyYfv7RFYUIdKnCOu0cI70W/MeDFzw6kxdhaiGuNgSskXv5GijaEe1ywJZ7El/VFQY7w+
+	 Gfc92qgN4kC3LQ3CjBYvamJPwvHmckd/IJc2ZMellBfIcf7gFinx8sJt/J9ACR0M6C2FD
+	 hgsrL2EtjyPQN4ysBNvBwBCuZe2lD5G4HvCOK+c6Ye8xLFaMwSfPbor5J5+XPsiDmDO+J
+	 7W+PiKTCnCNliA2kW/6Sp25iUhx5oPkn9dYaDPKhlB+yBA75tgCkW23Fs7EtHMFxftw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064081;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s+PLzxLPlydNawZr/Izv44c3ea8jYOfNHXS3hzjIOJ0=;
-	b=XLNOFnhIDQmalCtCSrCqOV7r/lp3cAXPDNa0fA0q893GLKL+7S2cIX98h5G+LebMN3T4
-	 q25uSxp4Oj/6P7OdQmkT1q0aBskkieyt8rjrBF1fpF/q/2gX7iqCcfEgJoepMSvA+/lGi
-	 pzY8r+Md46jH8P1091V7I5urmc4st5kMDNkshbJC4oYHD9NVBknkJXrK8Hbd/3CVhJvOQ
-	 bKLUgg1LpCTzBvsMNl/QnFDbC+WKJ/sMt3jlw488S5IH3SqYV0cW7Y1vaYxeUWoN8RSSL
-	 hNvS9k58yFWaWYtqCr51Axfzv22tcAzsSkdxOQ73JUcM0cJhSoHqGjhohMunr272DDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064548;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=Q2jQzlNNzz30NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=;
+	b=DXgvk1JsCUuD43mFw9BuApalVASE2DNiiB5dZHSaegP0cEVSP4tyHRTivrqDF6/2jee+
+	 erTCciylsrMlyTpo7gcB1TwxIysExWHeDBrtBDBELIuknjFtSD9EtYfpXdGwilKuQyOt2
+	 ZCEDMHFQiYvEsy7/wXhhXk0Dsv2Bm+3YkS1tmgbLJzVmDqdq6az5ifnozN9gY/I2kHbvD
+	 YHkKYc/4taNSIuJF1gZpUxZaf6jdMk+bJ/nSK9Kgv/ejg/2V9ak04HeRWKWDIu3CdgSBD
+	 zUnDwlaDBLeyg/af1FHqlKAK3Q79E6Ri5iZ+2eQAuJfKJLICFSt4EJSaJaADmeXAazA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFmsm60;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9B2606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 22:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A10F606A31A;
+	Wed, 23 Dec 2026 22:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A10F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFmsm60
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EA481F000D9;
-	Wed, 23 Dec 2026 22:14:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798064081;
-	bh=s+PLzxLPlydNawZr/Izv44c3ea8jYOfNHXS3hzjIOJ0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=kHFmsm60UJuE1ZlYej0ihPL8nbTGQU06oL+UBg+RuyOEGZTqKn/ic+Lyzz/fX4zCn
-	 L5FPMCzZ7+nC647i15C9OC/0BimWVB2aTN9cfyYDqmYlTt4pzXBFdTNo/ZSzD+mib6
-	 YSNuD7A2kb5cGPqYVJZfEbCLJTsxPI0vLKX2baH2pWnZ1p8BpjUH5ODl8T/Wci9J8A
-	 /Di/dtEq44KjhqQsBgIlEd8y4vF/HQAeYqkCNPrj6kkmh0fxHEsSJ9BDsMslAb30qH
-	 k8+xAvS3NP10wjFYB+1hcehMwwvnasJmVZNH7bLjCpwtThk1m2s7Leg4b9OncCXuC0
-	 AbEbp9nvTSEtw==
-Message-ID: <sashiko-outbox-286616@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/4] KVM: VMX: Report event vectoring error on EPT
- misconfig
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolai Dokutovich" <ndokutovich@gmail.com>, kvm@vger.kernel.org
-In-Reply-To: <20261223220056.58-2-ndokutovich@gmail.com>
-References: <20261223220056.58-1-ndokutovich@gmail.com>
- <20261223220056.58-2-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNM9G1752539;
+	Wed, 23 Dec 2026 14:19:59 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Q2jQzlNNzz3
+	0NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=; b=Qg3mcnJhXXUGzR4uZ7hu7gG1aHR
+	B7dX8JoAbvzgD12wBz0FAklmGC1v3O9Ek/9/CPmDVclEFo62y5usoohxTYT7Aiyq
+	TOQYXHF2xB5IJtZ9UHiQMUmO9aIrUnrGmUBEK+HBfTmlnD2JAgldelJ6wP5Bnqaf
+	kUQczRMEkLfPnt8T5n/5FE5yvC7Ln7HjKg4kCggKr4ogxb5XJDzw3mgomukUsh8h
+	EeOsxb7rLrK25JcelzUNEsndh6lpZSRmpoFk2QdIu4HRH2UW1ITT7F1UFAro6KSB
+	gHAtWQf4XEbivzrS9Amd9edtmEbZk+YGwP4tN/DYGeMvn3I5To57gs3hZTg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jr0sh6f3y-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 23 Dec 2026 14:19:59 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::3696) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
+ 2026 22:19:47 +0000
+Date: Wed, 23 Dec 2026 14:19:46 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <ayxJAmcVYg3itwEs@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+ <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,74 +104,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 22:14:41 +0000
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfX+IQ8+COvFRES
+ tAVlvr0598cs9VG2mhLyg8tUZiuj6OaDcOYpgMbAQWOinKk2J0o9VTpg1hg6AHHyrGA/EQZ+Kyj
+ TU3oG+rLl9rwjpC3lKYI4drAnaF2sC/eMqM+uv9WK99UkEHVtjV/iUeBum898Ys9fnV0yJpZbUs
+ 4+H0HE26HlZsGWtOt3iPHmoqTIcAn8jlP82fitLOT6WoH8nQ31oDcb/mLERTUfdtZr8tvBCMo7K
+ 02HOzzAtIrzo0Tcp7VGr0j1KU+n0DUNHK+9yz6qLP99KIHqsMdlTv3tOnYKSBmukik6TSGuRsIu
+ zZ/0zJPqzw/14jXQOqtxLzNhfaCDiMwpqQwk8ej69idvhUVqVpmHcqcNR5D8DyjlGuijtNzDzpo
+ ZM3r0p4xoVqNsA9INMAgV2WemEabbSOkNbgXUlaog+UQyzyFma6CidYkCL3HnaoZ197/NKx+rSN
+ V6tJDQVkChis1i3LOFQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfXzsV90VR5Vs5x
+ XQ2ADNckUCtFtu2HZfWPhvW6e9OxfHipb4JogADSj3In5nGIvwfBham2CJokFfB4wBPtHyJDrT8
+ R80XRvoZcjj+sefnGB2l7ZsM8HXFYms=
+X-Authority-Analysis: v=2.4 cv=fcI4WEQF c=1 sm=1 tr=0 ts=6b2c490f cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=Wf_MI_uXo9WJ8zO1AckA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+X-Proofpoint-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: VMX: handle_ept_misconfig() aborts recoverable vectoring
-  EPT misconfigs
---
+On Mon, 21 Dec 2026 01:19:37 +0100, Michal Luczaj wrote:
+> On 12/15/26 04:20, Bobby Eshleman wrote:
+>
+> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> > +				struct genl_info *info)
+> > +{
+> > ...
+> > +	ret = -ENODEV;
+> > +	if (!transport_g2h) {
+> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EOPNOTSUPP;
+> > +	if (!vsock_net_assignable(transport_g2h)) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded guest-to-host transport does not support namespace assignment");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded host-to-guest transport cannot check the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EADDRINUSE;
+> > +	if (transport_h2g &&
+> > +	    transport_h2g->has_remote_cid(net,
+> > +					  transport_g2h->get_local_cid())) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "a guest in the target namespace already uses the device's CID");
+> > +		goto unlock;
+> > +	}
+>
+> I know this is stylistic, but I have to ask: is it worth pre-assigning ret
+> to -ERR before the actual check like that?
 
-commit 2c1ebafdfbf3eb21bc19aeb464517755a12d4e97
-Author: Nikolai Dokutovich <ndokutovich@gmail.com>
+Nah thats a good point. Assigning within the block is definitely more
+standard. I'll change this in the next rev.
 
-KVM: VMX: Report event vectoring error on EPT misconfig
-
-This commit updates handle_ept_misconfig() to call
-kvm_prepare_event_vectoring_exit() and return 0 when
-vmx_check_emulate_instruction() returns X86EMUL_UNHANDLEABLE_VECTORING,
-while keeping the return 1 behavior for other non-zero results.
-
-> diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-> index af52568b551b9..edf3239d2dc79 100644
-> --- a/arch/x86/kvm/vmx/vmx.c
-> +++ b/arch/x86/kvm/vmx/vmx.c
-> @@ -6008,16 +6008,21 @@ static int handle_ept_violation(struct kvm_vcpu *=
-vcpu)
-> =20
->  static int handle_ept_misconfig(struct kvm_vcpu *vcpu)
->  {
-> -	gpa_t gpa;
-> +	gpa_t gpa =3D vmcs_read64(GUEST_PHYSICAL_ADDRESS);
-> +	int r;
-> =20
-> -	if (vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0))
-> +	r =3D vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0);
-> +	if (r =3D=3D X86EMUL_UNHANDLEABLE_VECTORING) {
-> +		kvm_prepare_event_vectoring_exit(vcpu, gpa);
-> +		return 0;
-> +	} else if (r) {
->  		return 1;
-> +	}
-> =20
->  	/*
->  	 * A nested guest cannot optimize MMIO vmexits, because we have an
->  	 * nGPA here instead of the required GPA.
->  	 */
-> -	gpa =3D vmcs_read64(GUEST_PHYSICAL_ADDRESS);
->  	if (!is_guest_mode(vcpu) &&
->  	    !kvm_io_bus_write(vcpu, KVM_FAST_MMIO_BUS, gpa, 0, NULL)) {
->  		trace_kvm_fast_mmio(gpa);
-
-[Severity: Medium]
-Can exiting directly with KVM_INTERNAL_ERROR_DELIVERY_EV here abort a
-healthy guest on a recoverable EPT misconfig?
-
-EXIT_REASON_EPT_MISCONFIG does not guarantee MMIO emulation is needed.
-A stale MMIO SPTE from a lazy memslot update or an SPTE concurrently
-zapped by another vCPU is resolved in kvm_mmu_page_fault() without
-emulation, but exiting early now aborts the guest during event vectoring.
-
-For a nested L2 guest (is_guest_mode(vcpu)), a stale EPT02 MMIO SPTE
-during event vectoring also terminates L1 to L0 userspace with L2's nGPA
-instead of reflecting the fault to L1.  Non-MMIO reserved-bit SPTEs also
-bypass handle_mmio_page_fault()'s WARN_ON_ONCE(reserved) and -EINVAL.
-
-Since kvm_mmu_page_fault() -> x86_emulate_instruction() already handles
-X86EMUL_UNHANDLEABLE_VECTORING once RET_PF_EMULATE is confirmed, could
-handle_ept_misconfig() just skip the KVM_FAST_MMIO_BUS fast path while
-vectoring and let kvm_mmu_page_fault() handle the fault?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223220056.58-1=
--ndokutovich@gmail.com?part=3D1
+Best,
+Bobby
