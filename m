@@ -1,108 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015857;
-	b=vG/ccXCmAO9G9v1DiAGBfWlXMGwjXX+JE4v0UFx4eW2wndFtm1sV7UdyElN+2gi+ZCop
-	 08mWAoxqUPa+F6dEzGkd0UVMrelstfEn6pxkSelqGdG/os1tVFIKrqXvDToVv/Jj3OBiH
-	 C9YzgoL6RnSADzpoDObUzBcxUoShSx8h9XsK3j385fnxNnAvPAQV3L3GaIsByrrfMF+yS
-	 YR44Y0zz96V7bZn9XyPvqUEYNmyYVf9BWiC7Q97n9qUWQGX1CcuIkAVh9eFLWoisl0nGM
-	 UOmb5H/rQkFAAMycI3B6/DVMJFzF5Rsky2Bo90+GP/4DCeQ75amC4ThrvzpyfPqUP7g==
+	t=1798016453;
+	b=RI58mj5ZezjPygx6MbPeKuFlsX9YFIHiV6K2hyugc3Mwn+N7y/6ErccWeftvY9+C4ybC
+	 67LPi2128arQ5nj3Q1FfaOcZVtQYF8Y/dsJRwu0jyIbekH0dy27Y/KYEdsFKCi/nc9EQ0
+	 2l6Aoz8FP9C+lvspSm5PerMkwu89s+6dMReYnqkR7xWr2pd2l0Mb6LO94/RqaLv+LZuhm
+	 bWyl3ehjXVByGQts1x1K+F4wYZO3GrhFNt9BTA9Qm/uV187QMjGrP3+ujrTXCFDldJM0j
+	 pFDl+acRWO83sgQMZxh6BcNkPsa0Mn3Fr6MEjbE7tpMwAurGVmmXI3BvXhnVSaKoyew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015857;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wFQvLbrFzfaPazNBJ0fbnzUJBrsJVmSRnwC3oFJuFMw=;
-	b=bxcLq9R2nGi3UYdzThDP+nfRtzHjYvRr6O8Nrwu/0TRmavM1wieyzGQg0dreKKxcL6FG
-	 pbKXwdlVS4Zt+5Etv6JFpmNj32J7yM5D87lKaC5kZWzzQ85nFuFGMwiNt8O0/1dV5I+dK
-	 +4MDeQsuKSZmKJULpMxVd9fscXRysvoVz3m8E5xH3IuPl4mk5mV1/CiLacJpDbf+ENy6P
-	 EfgiLQHN53b7P3tJW5nlNXfNP+1Ars30Q4XN0ndDermGg9QE9wGWBbelxbsAQx4xg7ZM/
-	 ZVftATTmRDVDBrqEI8piEVbJ2rFSBHQjlEP4/NW3OMx+GRtcP1EADiOVCKBL2AySbYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016453;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=ShDaq4xMkniRiASRx6AIjrSq3fJeQdUr/UeNf/rszsk=;
+	b=AkdbjIUuNAcN+WMsZRQUOtE0Xt8v7w82PwzlAmDuqNDnifjrneiKo2BWI7ksn94NxHR6
+	 vmwzENaRO9QFYoAJXDBmzgNktFOFEY5vW96IfBD8eVWmYb733M0MZoy7n6YGNF6GaU92E
+	 /fGBkBrtSueLP7P7tHwEVtLBBMKCq6sLUv09RJVuT6UFhPjLZzB68srgNIHRq+EkwQ+SC
+	 tGLfP2v+e2s5A0PJ/ySVBTUOStlGoTyMSeDTAtK68axGRqSU1l+y6ZJHsidkNNsmuULsV
+	 vCTpbLvsKPFtn2/EqZuHS6rckjmIr3hg8HjZlwrlEnT5jmo/c4XPjttespZ7e3UUEBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IenOAqMh;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Ye8apmEW;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F395D606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 08:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F395D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IenOAqMh;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Ye8apmEW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798015855;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wFQvLbrFzfaPazNBJ0fbnzUJBrsJVmSRnwC3oFJuFMw=;
-	b=IenOAqMhni2T/eheYDEmUXDyayBs3KHzxndu9XL2s4auclpCrq1qnxAUPTpTt8HE+WJxCR
-	XVDfVz24LmWDboGXsM+5a4t1brs5fn6Hw3bhRF99okLGrqFxwnXzAvI1bPqVIbbT4SqgwJ
-	IjlLJkm6d2DpPDiqLAF6+YYW3wcZZlo=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-484-EYkOXwHfM56xQctqsNyVnQ-1; Wed, 23 Dec 2026 08:50:53 +0000
-X-MC-Unique: EYkOXwHfM56xQctqsNyVnQ-1
-X-Mimecast-MFC-AGG-ID: EYkOXwHfM56xQctqsNyVnQ_1798015852
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4eb608d72e0so988330f8f.2
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 00:50:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798015852; x=1798620652; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wFQvLbrFzfaPazNBJ0fbnzUJBrsJVmSRnwC3oFJuFMw=;
-        b=Ye8apmEWjkdNwZ+NkpAFHPFiiLW4lcVg0u7AocfEOIkoBfJ1FA//arFYREN3AihVIU
-         9ZpoQWzgi+tdRv6K5VKaObzdgTALDSppDVT7canhw/a5V+eGCiGvK4brPzzWx8PVxqRB
-         e/H/RUy6YogareLDlVVsHkrks3lYmTgG5Muvl9cB3DLsZoGS379Be8gCOyfgg8OctiZ+
-         6shjfjT7SktKeuDx54CmzjRikvvjbEckxojQv2QP+rVoZXYrg9n2v1DtJvL900Uc6gNJ
-         3kHGpdW02oWPsJTmPjRWnmj3Zg2CMlsYbZsLnHYKQfx266aXZ8YR6G45K3cZ5ZIpU0L6
-         c+Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798015852; x=1798620652;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wFQvLbrFzfaPazNBJ0fbnzUJBrsJVmSRnwC3oFJuFMw=;
-        b=cjE2aalKgyWjwhtKYPc7sseno3UmjUtCCsyUDmC6Q0XaqxNDl5cN1MjPB0/CcD9shS
-         woXb0hPBiO8E3sJYScBEbmB4xiz2EhsXP8JKbmyXC24PL3AtS1V5BuBRpy7Ui/rg3NQz
-         Gv5hmOI+n/M48X+c8Zplls6GvT/5y6s/kmOquZiMjPpDI4tDcue2n48qsTBV6Vu8kFEj
-         JNTH5mdsM97Im7NXVvk5y/mDS8TiPxT80oEvo6bpvAZaejMUuC93VueJ0c4IlwaV6SbM
-         9EkjqNrprGOOIUx2Cl2bGaEfUL3v0ch1S5nzjj0a5DjFa/Aq8Rcg2pU1tcKSq/cnNez9
-         vYKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQsCcvG1H6wfjjCYT/KIl4ADNE3cYXxeKCYfBmS/ssByzf0A7drxyFSvoAIdjFCq7PUhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWxjFR5F99x3FGS+vloEXlmCN1p9RG4NpHhiuQvvihAsDbPZf/
-	Q6ftfcTzBZcd+1Q9BCkAOp587GLOaniT/gw4eJaA6PlyHdVrKvNOe1RSj7O7LxRy7Lu3xetA30f
-	lND+EMfp5vYSYKNZPYfL7hkZ5T413oUcAJAUrzgClTnz4SdIaIX+1xA==
-X-Gm-Gg: AZFdTZe3hGswx/I1YGAccE3BR6Ij9LR9UOPAaPIfh0nX11/NCUsVjs8eg/xzEiM0ikh
-	va162Oo3xYzt/RyQ3vU5JrOHLgABRH6/cWU5Z/2thGq7I1GdgyFg++krWX+K8yh2JivsMp4PQRq
-	APoCrUwqAVJt3ng+WqSNYX78EzQ+vBLKxSapbzMeqc/4wCvUIoYjBiYLPFCNMH7jbSbaR2pf5Ce
-	j/pomnh/ZzFEADfHFv+oeTr02VQ+vIULbVT3bU/JtjxXU7+wC2vYiLR0YzxaRV/wMzE6cK7SC2c
-	dZ9nLZZh4xaUBswPVoBvPJBxaTtxuroSgQOMRUZKXBX5aopJ1YJVJpTZXQKB3d4J7GQpoUOITqQ
-	gCCDnuGMqt0Fuo4xa1gXIESYCUxchtEqjHcFUWTOZ7Lw73KWNpriDKxJ0jV8096zcCjdRZZhSlS
-	gd4HMUXxUVRTFTI2thULxyHnirlw==
-X-Received: by 2002:a05:6000:2c05:b0:4ec:f2d8:3bf2 with SMTP id ffacd0b85a97d-4f00dbfa44dmr9084411f8f.55.1798015852323;
-        Wed, 23 Dec 2026 00:50:52 -0800 (PST)
-X-Received: by 2002:a05:6000:2c05:b0:4ec:f2d8:3bf2 with SMTP id ffacd0b85a97d-4f00dbfa44dmr9084359f8f.55.1798015851908;
-        Wed, 23 Dec 2026 00:50:51 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm2904842f8f.11.2026.12.23.00.50.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 00:50:51 -0800 (PST)
-Message-ID: <2d71ee46-9853-4904-8173-acdca172ab96@redhat.com>
-Date: Wed, 23 Dec 2026 09:50:49 +0100
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4008D606A333;
+	Wed, 23 Dec 2026 09:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4008D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8AxYdHAjStr2IUrAA--.12465S3;
+	Wed, 23 Dec 2026 17:00:48 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxtMy8jStra7JAAA--.35378S2;
+	Wed, 23 Dec 2026 17:00:47 +0800 (CST)
+Subject: Re: [PATCH v2] LoongArch: KVM: Reject ONE_REG access to GSTAT and
+ GINTC
+To: Tao Cui <cui.tao@linux.dev>, zhaotianrui@loongson.cn,
+ chenhuacai@kernel.org
+Cc: kvm@vger.kernel.org, loongarch@lists.linux.dev, kernel@xen0n.name,
+ Tao Cui <cuitao@kylinos.cn>, stable@vger.kernel.org
+References: <20261222131947.1014513-1-cui.tao@linux.dev>
+ <20261223082126.1083046-1-cui.tao@linux.dev>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <d65e108c-342a-7f58-de49-48990e1697b3@loongson.cn>
+Date: Wed, 23 Dec 2026 17:01:54 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,259 +56,108 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 12/21] target/arm: add neoverse-v2-v1 named CPU
- model
-To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
- qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
-Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
- pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-13-khushit.shah@nutanix.com>
+In-Reply-To: <20261223082126.1083046-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <20261208153936.1773531-13-khushit.shah@nutanix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxtMy8jStra7JAAA--.35378S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWry8GF45Ar1fWr43Cr17Jwc_yoW5Cr1xpr
+	ZrArW3Ar4UKr18J3ZYg3WSgF4rWrW8GFs5ArsxtFWUC3W5Jrs8CFWxKwnrWFy5J3yfJF4I
+	9FsY93s7uF4DAacCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUB2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	XVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxk0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU4s2-UUUUU
 
-Hi Khushit,
-
-On 12/8/26 4:39 PM, Khushit Shah wrote:
-> Add a KVM-only named CPU model for Neoverse V2 (TRM 102375, r0p0),
-I would really prefer we name it -r0p0 instead of -v1
-x86 named models also have heterogeneous naming conventions 
-
-Also you need to document somewhere how we are supposed to handle defintion errors in a model (version increment?)
-
-By the way I have the impression the TRM for r0p0 cannot be downloaded anymore from 
-https://support.arm.com/documentation/102375/0002
-r0p1 (superseded) and r0p2 can but I don't find r0p0
 
 
-Should we start with r0p1 instead which seems to be the 1st public release?
-> inheriting from arm-v9.0-a-v1. The property list is the subset of the
-> TRM that KVM can virtualize for a non-nested guest.
+On 2026/12/23 下午4:21, Tao Cui wrote:
+> From: Tao Cui <cuitao@kylinos.cn>
 > 
-> EL2, EL3, and SEL2 are left unimplemented. AMU, MPAM, SPE, TRF, and	
-> similar features are omitted because KVM does not virtualize them. SoC
-> crypto opt-ins
-weird nl
-
-What is the situation with EL2. How do you enable EL2 support (through legacy composite option?). EL2 is supported by KVM.
-
-Some deviations between TRM and the model are not documented I think
-Field				TRM		Model
-ID_AA64PFR0_EL1.CSV2		2		1
-MMFR0.TGran4_2			2		1
-MMFR0.TGran64_2			2		1
-MMFR0.TGran16_2			2		1
-PFR1.MTE			1		0
-MFR2.{NV,CCIDX} 		2		0
-
-Thanks
-
-Eric
-
-
-> are left unimplemented. PMU stays disabled for named models.
+> KVM reuses the guest CSR slots for GSTAT and GINTC to save and
+> restore Root.GSTAT and Root.GINTC during vCPU context switches.
 > 
-> Some fields that a non-EL2 guest does not use (VH, EVT, S2FWB, E2H0) are
-> still pinned to the TRM value because KVM does not allow userspace to
-> lower them.
+> Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
+> default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
+> CSRs marked with INVALID_GCSR, userspace can read and overwrite
+> both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
 > 
-> Final ID register state requested from KVM for "neoverse-v2-v1":
-> [  0] AIDR_EL1                 = 0x0000000000000000
-> [  1] CLIDR_EL1                = 0x0000000000000000
-> [  2] CTR_EL0                  = 0x000000009444c004
-> [  3] DCZID_EL0                = 0x0000000000000004
-> [  4] GMID_EL1                 = 0x0000000000000000
-> [  5] ID_AA64AFR0_EL1          = 0x0000000000000000
-> [  6] ID_AA64AFR1_EL1          = 0x0000000000000000
-> [  7] ID_AA64DFR0_EL1          = 0x000000f010305009
-> [  8] ID_AA64DFR1_EL1          = 0x0000000000000000
-> [  9] ID_AA64DFR2_EL1          = 0x0000000000000000
-> [ 10] ID_AA64FPFR0_EL1         = 0x0000000000000000
-> [ 11] ID_AA64ISAR0_EL1         = 0x0221100010210000
-> [ 12] ID_AA64ISAR1_EL1         = 0x0011111101211052
-> [ 13] ID_AA64ISAR2_EL1         = 0x0000000000000000
-> [ 14] ID_AA64ISAR3_EL1         = 0x0000000000000000
-> [ 15] ID_AA64MMFR0_EL1         = 0x0000011100101125
-> [ 16] ID_AA64MMFR1_EL1         = 0x0000000010312122
-> [ 17] ID_AA64MMFR2_EL1         = 0x1221011110001011
-> [ 18] ID_AA64MMFR3_EL1         = 0x0000000000000000
-> [ 19] ID_AA64MMFR4_EL1         = 0x0000000000000000
-> [ 20] ID_AA64PFR0_EL1          = 0x1101000120110011
-> [ 21] ID_AA64PFR1_EL1          = 0x0000000000000021
-> [ 22] ID_AA64PFR2_EL1          = 0x0000000000000000
-> [ 23] ID_AA64SMFR0_EL1         = 0x0000000000000000
-> [ 24] ID_AA64ZFR0_EL1          = 0x0000100000110001
-> [ 25] ID_AFR0_EL1              = 0x0000000000000000
-> [ 26] ID_DFR0_EL1              = 0x0000000000000000
-> [ 27] ID_DFR1_EL1              = 0x0000000000000000
-> [ 28] ID_ISAR0_EL1             = 0x0000000000000000
-> [ 29] ID_ISAR1_EL1             = 0x0000000000000000
-> [ 30] ID_ISAR2_EL1             = 0x0000000000000000
-> [ 31] ID_ISAR3_EL1             = 0x0000000000000000
-> [ 32] ID_ISAR4_EL1             = 0x0000000000000000
-> [ 33] ID_ISAR5_EL1             = 0x0000000000000000
-> [ 34] ID_ISAR6_EL1             = 0x0000000000000000
-> [ 35] ID_MMFR0_EL1             = 0x0000000000000000
-> [ 36] ID_MMFR1_EL1             = 0x0000000000000000
-> [ 37] ID_MMFR2_EL1             = 0x0000000000000000
-> [ 38] ID_MMFR3_EL1             = 0x0000000000000000
-> [ 39] ID_MMFR4_EL1             = 0x0000000000000000
-> [ 40] ID_MMFR5_EL1             = 0x0000000000000000
-> [ 41] ID_PFR0_EL1              = 0x0000000000000000
-> [ 42] ID_PFR1_EL1              = 0x0000000000000000
-> [ 43] ID_PFR2_EL1              = 0x0000000000000000
-> [ 44] MIDR_EL1                 = 0x00000000410fd4f0
-> [ 45] MPIDR_EL1                = 0x0000000080000000
-> [ 46] MVFR0_EL1                = 0x0000000000000000
-> [ 47] MVFR1_EL1                = 0x0000000000000000
-> [ 48] MVFR2_EL1                = 0x0000000000000000
-> [ 49] REVIDR_EL1               = 0x0000000000000000
-> [ 50] SMIDR_EL1                = 0x0000000000000000
+> On the next vCPU load, KVM writes the userspace-supplied values to
+> the corresponding Root CSRs.
 > 
-> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> ------------
-> Changes from v4 -> v5:
-> - Moved MIDR_EL1.Architecture to arm-v9.0-a-v1
-> - add SYSREG_ID_AA64MMFR0_EL1_TGran4 to neoverse-v2-v1
+> For GSTAT, this can leave the hardware GID inconsistent with the
+> VPID assigned by KVM, since __kvm_check_vpid() only updates the
+> GID when assigning a new VPID.  For GINTC, direct writes bypass
+> the masking applied when setting ESTAT, which only updates the
+> virtual interrupt pending bits in GINTC.
+> 
+> Mark both slots with INVALID_GCSR to reject direct userspace
+> access.  KVM's internal accesses to these slots do not consult the
+> flag table, and guest CSR emulation only checks SW_GCSR.
+> 
+> Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
+> Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 > ---
->  hw/arm/virt.c           |  1 +
->  target/arm/cpu-models.c | 97 +++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 98 insertions(+)
 > 
-> diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-> index a36c1561c9..05b6d49543 100644
-> --- a/hw/arm/virt.c
-> +++ b/hw/arm/virt.c
-> @@ -4155,6 +4155,7 @@ static GPtrArray *virt_get_valid_cpu_types(const MachineState *ms)
->      }
->      if (kvm_enabled() && target_aarch64()) {
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("arm-v9.0-a-v1")));
-> +        g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("neoverse-v2-v1")));
->      }
->      if (target_aarch64()) {
->          g_ptr_array_add(vct, g_strdup(ARM_CPU_TYPE_NAME("cortex-a53")));
-> diff --git a/target/arm/cpu-models.c b/target/arm/cpu-models.c
-> index 7095913534..13c973eef3 100644
-> --- a/target/arm/cpu-models.c
-> +++ b/target/arm/cpu-models.c
-> @@ -13,6 +13,9 @@
->   * Assumptions:
->   *     - All named CPU model properties are idempotent.
->   *
-> + * Current Hierarchy:
-> + * arm-v9.0-a-v1
-> + *   neoverse-v2-v1 (r0p0)
->   * SPDX-License-Identifier: GPL-2.0-or-later
->   */
->  
-> @@ -129,8 +132,102 @@ static const ArmModelPropValue arm_v9_0_a_v1_props[] = {
->      MODEL_PROP_END,
->  };
->  
-> +/* Neoverse V2 CPU model (TRM 102375, r0p0), inherits from arm-v9.0-a-v1. */
-> +static const ArmModelPropValue neoverse_v2_v1_props[] = {
-> +    /* MIDR_EL1 */
-> +    MODEL_PROP("SYSREG_MIDR_EL1_Implementer", NUM, 0x41), /* ARM */
-> +    MODEL_PROP("SYSREG_MIDR_EL1_Variant", NUM, 0x0), /* r0p0*/
-> +    MODEL_PROP("SYSREG_MIDR_EL1_Revision", NUM, 0x0), /* r0p0 */
-> +    MODEL_PROP("SYSREG_MIDR_EL1_PartNum", NUM, 0xD4F), /* Neoverse V2 */
+> Changes in v2:
+> - Leave the existing comment above kvm_init_gcsr_flag() unchanged
+>    to ease stable backports (Bibo Mao).
+> 
+> Tested on a Loongson 3A6000 running next-20261221.
+> 
+> Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
+> GSTAT and GINTC before the fix and fail with EINVAL afterwards.
+> Access to GCFG and CRMD is unchanged.  A KVM guest also booted
+> with identical serial output before and after the fix.
+> 
+>   arch/loongarch/kvm/main.c | 14 ++++++++++++++
+>   1 file changed, 14 insertions(+)
+> 
+> diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
+> index fb3dc8237499..ab3710a63939 100644
+> --- a/arch/loongarch/kvm/main.c
+> +++ b/arch/loongarch/kvm/main.c
+> @@ -39,6 +39,12 @@ static inline void set_gcsr_hw_flag(int csr)
+>   		gcsr_flag[csr] |= HW_GCSR;
+>   }
+>   
+> +static inline void set_gcsr_invalid_flag(int csr)
+> +{
+> +	if (csr < CSR_MAX_NUMS)
+> +		gcsr_flag[csr] |= INVALID_GCSR;
+> +}
 > +
-> +    /* ID_AA64PFR0_EL1 */
-> +    /* Neoverse V2 implements CSV2.2 but CSV2 is capped to 1.0 by KVM */
-> +    /* AMU and MPAM are not supported by KVM */
-> +    /* SEL2 is left not implemented for non-virtualized VM */
-> +    /* EL2 and EL3 are not implemented for non-virtualized VM */
-> +    MODEL_PROP("SYSREG_ID_AA64PFR0_EL1_SVE", NUM, 1), /* FEAT_SVE */
-> +    MODEL_PROP("sve128", BOOL, true),
-> +    MODEL_PROP("SYSREG_ID_AA64PFR0_EL1_RAS", NUM, 2), /* override; FEAT_RASv1p1 */
+>   /*
+>    * The default value of gcsr_flag[CSR] is 0, and we use this
+>    * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
+> @@ -48,6 +54,14 @@ static inline void set_gcsr_hw_flag(int csr)
+>    */
+>   static void kvm_init_gcsr_flag(void)
+>   {
+> +	/*
+> +	 * KVM uses these slots to save and restore Root.GSTAT and
+> +	 * Root.GINTC during vCPU context switches.  Keep them
+> +	 * inaccessible through ONE_REG.
+> +	 */
+> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
+> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
 > +
-> +    /* ID_AA64PFR1_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64PFR1_EL1_SSBS", NUM, 2), /* FEAT_SSBS2 */
-> +
-> +    /* ID_AA64ZFR0_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_I8MM", NUM, 1), /* FEAT_I8MM */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_BF16", NUM, 1), /* FEAT_BF16 */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_BitPerm", NUM, 1), /* FEAT_SVE_BitPerm */
-> +    MODEL_PROP("SYSREG_ID_AA64ZFR0_EL1_SVEver", NUM, 1), /* FEAT_SVE2 */
-> +    /* Other ID_AA64ZFR0_EL1 fields are SoC opt-ins */
-> +
-> +    /* ID_AA64DFR0_EL1 */
-> +    /* KVM does not virtualize FEAT_TRBE, FEAT_TRF, or FEAT_SPE. */
-> +    MODEL_PROP("SYSREG_ID_AA64DFR0_EL1_CTX_CMPs", NUM, 1), /* 2 context-aware BPs */
-> +    MODEL_PROP("SYSREG_ID_AA64DFR0_EL1_WRPs", NUM, 3), /* 4 watchpoints */
-> +    MODEL_PROP("SYSREG_ID_AA64DFR0_EL1_BRPs", NUM, 5), /* 6 breakpoints */
-> +
-> +    /* ID_AA64ISAR0_EL1 */
-> +    /* Many fields are SoC opt-ins; no mandatory overrides from Armv9.0-a-v1 */
-> +
-> +    /* ID_AA64ISAR1_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR1_EL1_I8MM", NUM, 1), /* FEAT_I8MM */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR1_EL1_DGH", NUM, 1), /* FEAT_DGH */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR1_EL1_BF16", NUM, 1), /* FEAT_BF16 */
-> +    /* FEAT_PAuth2, QARMA5 is implemented */
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR1_EL1_GPA", NUM, 1),
-> +    MODEL_PROP("SYSREG_ID_AA64ISAR1_EL1_APA", NUM, 5),
-> +
-> +    /* ID_AA64MMFR0_EL1 */
-> +    /* Keep stage-2 translations unimplemented for non-virtualized guests */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_TGran4", NUM, 0), /* supported */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_TGran64", NUM, 0), /* supported */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_TGran16", NUM, 1), /* supported */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_SNSMem", NUM, 1), /* supported */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_BigEnd", NUM, 1), /* supported */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_ASIDBits", NUM, 2), /* 16 bits ASID */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR0_EL1_PARange", NUM, 5), /* 48 bits PA Range */
-> +
-> +    /* ID_AA64MMFR1_EL1 */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR1_EL1_XNX", NUM, 1), /* FEAT_XNX */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR1_EL1_PAN", NUM, 3), /* override; FEAT_PAN3 */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR1_EL1_VMIDBits", NUM, 2), /* 16 bits */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR1_EL1_HAFDBS", NUM, 2), /* FEAT_HAFDBS */
-> +    /*
-> +     * VHE is not needed for non-virtualized guests, but KVM does not
-> +     * support writing to it.
-> +     */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR1_EL1_VH", NUM, 1),
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR1_EL1_HPDS", NUM, 2), /* override; FEAT_HPDS */
-> +
-> +    /* ID_AA64MMFR2_EL1 */
-> +    /*
-> +     * FEAT_EVT, FEAT_S2FWB not needed for non-virtualized guests, but KVM
-> +     * does not support writing to them.
-> +     */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR2_EL1_EVT", NUM, 2),
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR2_EL1_BBM", NUM, 2), /* FEAT_BBM2 */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR2_EL1_FWB", NUM, 1), /* FEAT_S2FWB */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR2_EL1_ST", NUM, 1), /* FEAT_TTST */
-> +    MODEL_PROP("SYSREG_ID_AA64MMFR2_EL1_IESB", NUM, 1), /* FEAT_IESB */
-> +    /* FEAT_CCIDX not virtualized by KVM */
-> +    /* FEAT_NV not presented for non-virtualized guests */
-> +
-> +    /* CTR_EL0 */
-> +    MODEL_PROP("SYSREG_CTR_EL0_IDC", NUM, 1),
-> +    MODEL_PROP("SYSREG_CTR_EL0_CWG", NUM, 4), /* Cache-writeback granule */
-> +    MODEL_PROP("SYSREG_CTR_EL0_ERG", NUM, 4),
-> +    MODEL_PROP("SYSREG_CTR_EL0_DminLine", NUM, 4), /* 64 bytes */
-> +    MODEL_PROP("SYSREG_CTR_EL0_IminLine", NUM, 4), /* 64 bytes */
-> +    MODEL_PROP("SYSREG_CTR_EL0_L1Ip", NUM, 3), /* PIPT */
-> +
-> +    /* DCZID_EL0 */
-> +    MODEL_PROP("SYSREG_DCZID_EL0_BS", NUM, 4), /* 64 bytes */
-> +
-> +    MODEL_PROP_END
-> +};
-> +
->  static const ArmNamedCpuModel arm_cpu_models[] = {
->      {"arm-v9.0-a-v1", NULL, arm_v9_0_a_v1_props},
-> +    {"neoverse-v2-v1", "arm-v9.0-a-v1", neoverse_v2_v1_props},
->      {NULL, NULL, NULL}
->  };
->  
+>   	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
+>   	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
+>   	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
+> 
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
