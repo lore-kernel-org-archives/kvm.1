@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996770;
-	b=lY42japA7pHW+7BzmvKIPsN4eKCT8gKCk5SpmPq3ejvqmzQL4pftx4PniZDnjatayQPo
-	 uHjF5g55FIji1SkE0WSsjlwu3qjwkL64PxH9xHNDBy+++Lih30wV6ctQAHT1fzoKhzBDj
-	 085T9+qzdUxFAsW7oCq4ftKrXiVTqW39tbNeMLutQOA9JLSVNJvxlHaJBnTtbD2MV8CO6
-	 IS17aLM4ESsBYm6DL3mAtpAgVhGSvVhHMCrCtHBAn01AP4xBqdzszrY/HA3eyJDnHd8gZ
-	 5c6X2O5IFFGD1vQuRTmWZqwqOvU0/FujzrNGp5k0NEmnZUc34QgMmOJr2cF+nHLOK0Q==
+	t=1797996761;
+	b=0NPSo5Z42iLQreYz8QEknmInwKW3SXLtdPuk6rSKOdYBtsEOUq3W904qy8I1iThs1CNw
+	 0h/rvfiKMyzYDe2UfZBOjnzPzWBpIVtkaowUSPZD5Cnu57FJIp73IBUCf9qQP0e57rXZ6
+	 Wh8eVQjr5KgLxHBbCaS8/FV7lM7mobluaKS+E++MCIEsXmBBPJCO6oG7rW39TT3Yctjd+
+	 fD7B2e3D0K4yYMt8RT0wCat4VSX2HIWTuRcfxesSnp7Z3nbqS2McBbMPsUSlVPdLKtzrC
+	 gVsjAhbK0yPwAezW23MmzNaq8yQVZqaJbM7WqGu26CkJ9MGxQvtX+QVA6P7zTiJu0cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996761;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=WYJfj+ikMSzswedMQx3TlSVDDmCX1GGQrBcFKe2F9mo=;
-	b=avboEpnAYCMsPYc7EeE4wMA/R+cBoS/CEPVTW13TsN/HfnGA4L+gX0BraevwrskE/7D/
-	 U/c0VU7f2e/kZqQYesblLTElW6E/GBzrRRcM2WgWrs4ssS64WhccVIuRhO9GMtfVEueWF
-	 7bHqu+1i+GiZ7ISCIKGaj5MrNzfgzDB5BIZtx3x0VqA32bN8izMv3sUmy3DzUSplWOzr7
-	 GPEyHXPy2UP2sjsoLwv1LDKG9MDpwBXwXOF1BiujAQi7Y8JPrzVyxFEvqJfAi7KwRpDTh
-	 Q5tRsquWlYc26TWbNg+5XpF4fZKfNGPwOy/ji2d9m6KoibL9TQ+EWR9cRTm8NgwbE9g==
+	bh=JHGLNUf2V1mcxgrUosUuZbSrT/4flEtqwF+QrhGT0FU=;
+	b=Ft9MagsxhcSLp9kiYoeXSJJXGhQ8t7xN+n/Eup0jRr501+Cm0krz6PalJu4pz782qs3X
+	 P3RH2sUTjNmsrXf33IlCCMoXJYVDLfop8DUCviQZVmSzzC3p9zrv2wvnj5t4BEoFjQjtX
+	 YvahYrPQ15ZLgr1ab6JWdUcKQiSwD3HfM8m4b911jQ7rOO1hRMsDMr4kS1Xqy+ytEDgSj
+	 hzwNOU2f1KxWFfvaoXfUrvD8XtyJyd8FHI4CgCdu7qzpLKNirjMr0LjBa6tLV5xAZVeVX
+	 8z62y3oIBy9x9oikAMyVsf5vaDuhgtViyzux2+zT7G8QsHECi1DeNBoRrBW9joOkAOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=x8y3xL4Y;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nwQx3Nsl;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F5560A262F
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:32:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F5560A262F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FBA606F295
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FBA606F295
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=x8y3xL4Y
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nwQx3Nsl
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=WYJfj+ikMSzswedMQx3TlSVDDmCX1GGQrBcFKe2F9mo=;
-	b=x8y3xL4YV+/WmOBgYeb1iUCpApkyliNXAtvwcsXWoQBq5CWuhnoDPt6XYaUH39my9k++NfhmY
-	rxj7l8qdc5Fz8GjvVB6m3ENKdGBlN1uRGfXEEWVC+jERQezBWE4+sSl5wszkrog6ALDl7SjtX8l
-	VFoEXL+v3RKxUnilL7z/X+8=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jvHb23k2rzRhSB;
-	Wed, 23 Dec 2026 11:31:10 +0800 (CST)
+	bh=JHGLNUf2V1mcxgrUosUuZbSrT/4flEtqwF+QrhGT0FU=;
+	b=nwQx3NslfnWHqH90MSLzjrnIZIufbviQ1r/+/jQHT4yaAq6eJjxqM8dF+XzucxWspaTJNSJEg
+	hm6nXhzgmkH5JC51oropB+oeJHtdsUikkhcIvMOmNp0/bLFHYOItTRqgfLLr2CEnyY+QSzap0O8
+	dqh7juJIqW1oohjQluiy7jU=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZs0jQyzKmSx;
+	Wed, 23 Dec 2026 11:31:01 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9684C4057A;
-	Wed, 23 Dec 2026 11:32:47 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 041484058F;
+	Wed, 23 Dec 2026 11:32:39 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:45 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:36 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 75/86] KVM: arm64: pvm: Scope shadow TLB invalidation to the affected contexts
-Date: Wed, 23 Dec 2026 11:29:23 +0800
-Message-ID: <20261223032939.2588-76-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 71/86] KVM: arm64: pvm: Deliver guest SVCs in the vCPU run loop
+Date: Wed, 23 Dec 2026 11:29:19 +0800
+Message-ID: <20261223032939.2588-72-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,258 +82,207 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-A user or identity shadow has a private hardware ASID, so a leaf can
-be invalidated by VA and ASID with VAE1IS. A shared kernel leaf can be
-cached under several ASIDs. Use VAAE1IS to invalidate it across all
-ASIDs (DDI0487M.c C5.5.60 and C5.5.54).
+On an SVC, ELR_EL1 already points past the instruction (Arm ARM,
+R_DKWPP and R_DQXFW). Queuing the exception in fixup_guest_exit()
+would resume the guest there and skip the system call. Only the outer
+host path calls __kvm_adjust_pc() to deliver pending exceptions.
 
-When retiring a subtree, cover intermediate translations as well as
-leaves. Use RVAE1IS (DDI0487M.c C5.5.36) for private level 1 and 2
-subtrees when available and fall back to a context flush otherwise.
+For PVM guests, deliver the SVC in the run loop. The vCPU's saved PC
+is stale, so copy the return address from ELR_EL1. Save it with the
+synchronized guest PSTATE and syndrome in the virtual EL1 registers.
 
-Complete broadcast invalidations before releasing page-table
-references. A leaf permission grant can use local invalidation because
-a remote CPU can at worst fault on the old, stricter permissions.
+Use the common AArch64 helpers to select the vector and entry PSTATE.
+Write the handler PC and PSTATE to both the vCPU context and the
+hardware return registers so the next ERET enters the guest handler.
+
+An SVC from userspace switches the guest to EL1 while it still runs at
+physical EL0. Adjust FP/SIMD access for the new mode. Refresh E0PD on
+each entry so the guest kernel can reach its mappings. Recompute SA0,
+UCI and DZE on entry as well, leaving the common SCTLR_EL1 setup
+outside the loop.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/hyp/pgtable.c |   8 ++-
- arch/arm64/kvm/hyp/vhe/tlb.c |  20 ++++---
- arch/arm64/kvm/pvm/mmu.c     |   1 +
- arch/arm64/kvm/pvm/tlbi.c    | 101 +++++++++++++++++++++++++++++++++++
- arch/arm64/kvm/pvm/tlbi.h    |   5 ++
- 5 files changed, 126 insertions(+), 9 deletions(-)
+ arch/arm64/kvm/hyp/include/hyp/switch.h | 57 +++++++++++++++++++++++++
+ arch/arm64/kvm/hyp/vhe/switch.c         | 49 +++++++++++++++------
+ 2 files changed, 92 insertions(+), 14 deletions(-)
 
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index e520fd8f237e..1dce1b8d2253 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -15,6 +15,7 @@
- #include <asm/memory.h>
- #include <asm/stage2_pgtable.h>
- 
-+#include "../pvm/tlbi.h"
- 
- struct kvm_pgtable_walk_data {
- 	struct kvm_pgtable_walker	*walker;
-@@ -977,8 +978,11 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 		kvm_clear_pte(ctx->ptep);
- 
- 		if (kvm_pte_table(ctx->old, ctx->level)) {
--			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
--				     TLBI_TTL_UNKNOWN);
-+			if (is_pvm_mode())
-+				kvm_pvm_flush_shadow_tlb_ipa(mmu, ctx->addr, ctx->level);
-+			else
-+				kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
-+					     TLBI_TTL_UNKNOWN);
- 		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     ctx->level);
-diff --git a/arch/arm64/kvm/hyp/vhe/tlb.c b/arch/arm64/kvm/hyp/vhe/tlb.c
-index d6ecc65fb54a..1728fd4aa6b6 100644
---- a/arch/arm64/kvm/hyp/vhe/tlb.c
-+++ b/arch/arm64/kvm/hyp/vhe/tlb.c
-@@ -11,6 +11,8 @@
- #include <asm/tlbflush.h>
- #include <asm/virt.h>
- 
-+#include "../../pvm/tlbi.h"
-+
- struct tlb_inv_context {
- 	struct kvm_s2_mmu	*mmu;
- 	unsigned long		flags;
-@@ -104,7 +106,7 @@ void __kvm_tlb_flush_vmid_ipa(struct kvm_s2_mmu *mmu,
- 	struct tlb_inv_context cxt;
- 
- 	if (is_pvm_mode()) {
--		pvm_tlb_flush_all();
-+		kvm_pvm_flush_shadow_tlb_ipa(mmu, ipa, level);
- 		return;
- 	}
- 
-@@ -140,10 +142,7 @@ void __kvm_tlb_flush_vmid_ipa_nsh(struct kvm_s2_mmu *mmu,
- 	struct tlb_inv_context cxt;
- 
- 	if (is_pvm_mode()) {
--		dsb(nshst);
--		__tlbi(vmalle1);
--		dsb(nsh);
--		isb();
-+		kvm_pvm_flush_shadow_tlb_ipa_nsh(mmu, ipa, level);
- 		return;
- 	}
- 
-@@ -180,7 +179,11 @@ void __kvm_tlb_flush_vmid_range(struct kvm_s2_mmu *mmu,
- 	unsigned long stride;
- 
- 	if (is_pvm_mode()) {
--		pvm_tlb_flush_all();
-+		/* A main-MMU range is a GFN request, not a single shadow VA. */
-+		if (mmu == &mmu->arch->mmu)
-+			pvm_tlb_flush_all();
-+		else
-+			kvm_pvm_flush_shadow_tlb(mmu);
- 		return;
- 	}
- 
-@@ -212,7 +215,10 @@ void __kvm_tlb_flush_vmid(struct kvm_s2_mmu *mmu)
- 	struct tlb_inv_context cxt;
- 
- 	if (is_pvm_mode()) {
--		pvm_tlb_flush_all();
-+		if (mmu == &mmu->arch->mmu)
-+			pvm_tlb_flush_all();
-+		else
-+			kvm_pvm_flush_shadow_tlb(mmu);
- 		return;
- 	}
- 
-diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-index ccbcbae84766..07ba6627ff8b 100644
---- a/arch/arm64/kvm/pvm/mmu.c
-+++ b/arch/arm64/kvm/pvm/mmu.c
-@@ -424,6 +424,7 @@ static void pvm_unmap_mmu(struct kvm_pvm_mmu *mmu, bool may_block)
- 		kvm_stage2_unmap_range(&mmu->mmu, 0,
- 				   BIT_ULL(mmu->mmu.pgt->ia_bits), may_block);
- 	}
-+	kvm_pvm_flush_shadow_tlb(&mmu->mmu);
+diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
+index d6983ce60a79..e97bb2396751 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/switch.h
++++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
+@@ -1223,6 +1223,29 @@ static bool kvm_pvm_try_fast_sysreg(struct kvm_vcpu *vcpu, u32 insn)
+ 	return true;
  }
  
- static bool pvm_key_matches(struct kvm_pvm_mmu *mmu, bool kernel, u64 tcr,
-diff --git a/arch/arm64/kvm/pvm/tlbi.c b/arch/arm64/kvm/pvm/tlbi.c
-index 64db0f0940c4..ad2dbf1435fd 100644
---- a/arch/arm64/kvm/pvm/tlbi.c
-+++ b/arch/arm64/kvm/pvm/tlbi.c
-@@ -21,6 +21,17 @@ static u64 pvm_tlbi_operand(u64 addr, u16 asid)
- 	return ((addr >> 12) & GENMASK_ULL(43, 0)) | ((u64)asid << 48);
- }
- 
-+/* Private ASIDs do not use the host KPTI user-ASID pairing. */
-+static void pvm_vae1is(u64 arg)
++/* A fast return changes only the EL0 FP/SIMD enable in CPACR_EL1. */
++static inline void kvm_pvm_sync_fpen(struct kvm_vcpu *vcpu)
 +{
-+	__tlbi(vae1is, arg);
++	sysreg_clear_set(cpacr_el1, CPACR_EL1_FPEN_EL0EN,
++			 pvm_vcpu_fp_enabled(vcpu) ? CPACR_EL1_FPEN_EL0EN : 0);
 +}
 +
-+static void pvm_rvae1is(u64 arg)
-+{
-+	__tlbi(rvae1is, arg);
-+}
-+
- void kvm_pvm_flush_tlb_asid(u16 asid)
- {
- 	dsb(ishst);
-@@ -28,6 +39,96 @@ void kvm_pvm_flush_tlb_asid(u16 asid)
- 	__tlbi_sync_s1ish_kernel();
- }
- 
-+static u16 pvm_mmu_asid(struct kvm_s2_mmu *mmu)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	if (mmu == &kvm->arch.mmu)
-+		return kvm->arch.identity_shadow_asid;
-+	return container_of(mmu, struct kvm_pvm_mmu, mmu)->shadow_asid;
-+}
-+
-+static bool pvm_mmu_is_kernel(struct kvm_s2_mmu *mmu)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	return mmu != &kvm->arch.mmu &&
-+	       container_of(mmu, struct kvm_pvm_mmu, mmu)->kern_pgd;
-+}
-+
-+void kvm_pvm_flush_shadow_tlb(struct kvm_s2_mmu *mmu)
-+{
-+	if (pvm_mmu_is_kernel(mmu)) {
-+		dsb(ishst);
-+		__tlbi(vmalle1is);
-+		__tlbi_sync_s1ish_kernel();
-+		isb();
-+	} else {
-+		kvm_pvm_flush_tlb_asid(pvm_mmu_asid(mmu));
-+	}
-+}
-+
-+/**
-+ * kvm_pvm_flush_shadow_tlb_ipa() - Invalidate a shadow mapping or subtree
-+ * @mmu: Shadow translation context owning the mapping.
-+ * @addr: Address within the shadow mapping being invalidated.
-+ * @level: Level of the removed shadow page-table descriptor.
-+ *
-+ * For a table descriptor, use @level to determine the subtree's address
-+ * range, not as a hardware TTL hint. Range invalidation must cover all
-+ * translation levels, including cached intermediate walks. Fall back to
-+ * context invalidation when range maintenance is unavailable or unsuitable.
-+ * Complete the broadcast invalidation before returning so the caller can
-+ * release the affected page-table references.
++/*
++ * The fixup loop resumes the guest without restoring its system registers.
++ * Update the live return state as well as the virtual PC and PSTATE, then
++ * adjust FP/SIMD access for the new virtual mode.
 + */
-+void kvm_pvm_flush_shadow_tlb_ipa(struct kvm_s2_mmu *mmu, u64 addr, int level)
++static inline void kvm_pvm_hyp_set_pc_pstate(struct kvm_vcpu *vcpu,
++					     u64 pc, u64 pstate)
 +{
-+	if (level != KVM_PGTABLE_LAST_LEVEL) {
-+		if (!pvm_mmu_is_kernel(mmu) && (level == 1 || level == 2) &&
-+		    system_supports_tlb_range()) {
-+			u64 size = kvm_granule_size(level);
-+			u64 start = ALIGN_DOWN(addr, size);
++	*vcpu_pc(vcpu) = pc;
++	*vcpu_cpsr(vcpu) = pstate;
 +
-+			dsb(ishst);
-+			/* Invalidate intermediate walks as well as the retired leaves. */
-+			__flush_tlb_range_op(pvm_vae1is, pvm_rvae1is, start, size >> PAGE_SHIFT,
-+					     PAGE_SIZE, pvm_mmu_asid(mmu), TLBI_TTL_UNKNOWN, false);
-+			__tlbi_sync_s1ish_kernel();
-+			return;
-+		}
-+		kvm_pvm_flush_shadow_tlb(mmu);
-+		return;
-+	}
-+	dsb(ishst);
-+	if (pvm_mmu_is_kernel(mmu)) {
-+		/* The software walker uses a folded TTBR1 address. */
-+		addr = sign_extend64(addr, PVM_SHADOW_S1_VA_BITS - 1);
-+		__tlbi(vaae1is, pvm_tlbi_operand(addr, 0));
-+	} else {
-+		__tlbi(vae1is, pvm_tlbi_operand(addr, pvm_mmu_asid(mmu)));
-+	}
-+	__tlbi_sync_s1ish_kernel();
++	write_sysreg_el2(pc, SYS_ELR);
++	kvm_write_guest_pstate(pstate);
++	kvm_pvm_sync_fpen(vcpu);
 +}
 +
-+void kvm_pvm_flush_shadow_tlb_ipa_nsh(struct kvm_s2_mmu *mmu, u64 addr, int level)
-+{
-+	/* Permission grants may leave other CPUs to fault on their old permissions. */
-+	if (level != KVM_PGTABLE_LAST_LEVEL) {
-+		kvm_pvm_flush_shadow_tlb_ipa(mmu, addr, level);
-+		return;
-+	}
-+
-+	dsb(nshst);
-+	if (pvm_mmu_is_kernel(mmu)) {
-+		addr = sign_extend64(addr, PVM_SHADOW_S1_VA_BITS - 1);
-+		__tlbi(vaae1, pvm_tlbi_operand(addr, 0));
-+	} else {
-+		__tlbi(vae1, pvm_tlbi_operand(addr, pvm_mmu_asid(mmu)));
-+	}
-+	dsb(nsh);
-+	isb();
-+}
-+
- int kvm_pvm_emulate_tlbi(struct kvm_vcpu *vcpu, u32 insn)
+ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
+ 					  u64 *exit_code)
  {
- 	u32 crm = sys_reg_CRm(insn);
-diff --git a/arch/arm64/kvm/pvm/tlbi.h b/arch/arm64/kvm/pvm/tlbi.h
-index 0c4bb3c04167..258b4ea31018 100644
---- a/arch/arm64/kvm/pvm/tlbi.h
-+++ b/arch/arm64/kvm/pvm/tlbi.h
-@@ -11,7 +11,12 @@
+@@ -1255,4 +1278,38 @@ static inline bool kvm_hyp_handle_unknown(struct kvm_vcpu *vcpu,
+ 	return false;
+ }
  
- struct kvm_vcpu;
- 
-+struct kvm_s2_mmu;
++/*
++ * An SVC from a PVM guest, typically from its userspace, is the inverse of the
++ * emulated ERET: it moves the guest to virtual EL1 and delivers a synchronous
++ * exception to the guest kernel.  Together with ERET it accounts for most
++ * guest exits under load, so deliver it in the hypervisor as well.
++ *
++ * Deliver the exception here because __kvm_adjust_pc() runs outside the
++ * fixup_guest_exit() loop. Use the hardware return address, which already
++ * points past the SVC, because the vCPU context PC has not been updated.
++ * synchronize_vcpu_pstate() has already saved the trapped PSTATE.
++ */
++static inline bool kvm_hyp_handle_svc(struct kvm_vcpu *vcpu, u64 *exit_code)
++{
++	struct kvm_cpu_context *ctxt = &vcpu->arch.ctxt;
++	u64 old, mode;
 +
- void kvm_pvm_flush_tlb_asid(u16 asid);
-+void kvm_pvm_flush_shadow_tlb(struct kvm_s2_mmu *mmu);
-+void kvm_pvm_flush_shadow_tlb_ipa(struct kvm_s2_mmu *mmu, u64 addr, int level);
-+void kvm_pvm_flush_shadow_tlb_ipa_nsh(struct kvm_s2_mmu *mmu, u64 addr, int level);
++	if (!is_pvm_mode())
++		return false;
++
++	old = *vcpu_cpsr(vcpu);
++	mode = old & (PSR_MODE_MASK | PSR_MODE32_BIT);
++
++	ctxt_sys_reg(ctxt, ELR_EL1) = read_sysreg_el2(SYS_ELR);
++	ctxt_sys_reg(ctxt, SPSR_EL1) = old;
++	ctxt_sys_reg(ctxt, ESR_EL1) = kvm_vcpu_get_esr(vcpu);
++
++	kvm_pvm_hyp_set_pc_pstate(vcpu,
++		ctxt_sys_reg(ctxt, VBAR_EL1) + except_type_sync +
++		kvm_exception64_offset(mode, PSR_MODE_EL1h),
++		kvm_exception64_pstate(vcpu, old, ctxt_sys_reg(ctxt, SCTLR_EL1),
++				       PSR_MODE_EL1h));
++	return true;
++}
++
+ #endif /* __ARM64_KVM_HYP_SWITCH_H__ */
+diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
+index b706d93c2c27..bfbe82360ed4 100644
+--- a/arch/arm64/kvm/hyp/vhe/switch.c
++++ b/arch/arm64/kvm/hyp/vhe/switch.c
+@@ -681,6 +681,7 @@ static bool kvm_hyp_handle_impdef(struct kvm_vcpu *vcpu, u64 *exit_code)
+ static const exit_handler_fn hyp_exit_handlers[] = {
+ 	[0 ... ESR_ELx_EC_MAX]		= NULL,
+ 	[ESR_ELx_EC_UNKNOWN]		= kvm_hyp_handle_unknown,
++	[ESR_ELx_EC_SVC64]		= kvm_hyp_handle_svc,
+ 	[ESR_ELx_EC_PC_ALIGN]		= kvm_hyp_handle_pc_align,
+ 	[ESR_ELx_EC_CP15_32]		= kvm_hyp_handle_cp15_32,
+ 	[ESR_ELx_EC_SYS64]		= kvm_hyp_handle_sysreg_vhe,
+@@ -784,35 +785,53 @@ static __always_inline void __pvm_load_stage1(struct kvm_vcpu *vcpu,
+ 	isb();
+ }
  
- /*
-  * Validate base EL1 operations and perform conservative full invalidation.
+-/*
+- * Both guest modes run at EL0, so use SA0 to enforce the SP alignment
+- * check for the current virtual EL without changing the host's SA.
+- */
+-static __always_inline void __pvm_load_sctlr(struct kvm_vcpu *vcpu,
+-					     struct kvm_cpu_context *host_ctxt)
++static u64 __pvm_prepare_sctlr(struct kvm_vcpu *vcpu,
++			       struct kvm_cpu_context *host_ctxt)
+ {
+ 	u64 host = ctxt_sys_reg(host_ctxt, SCTLR_EL1);
+ 	u64 guest = ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1);
+-	u64 mask = SCTLR_EL1_SA0 | SCTLR_EL1_UCI | SCTLR_EL1_DZE;
+ 	u64 sctlr;
+ 
+ 	if (!kvm_has_feat(vcpu->kvm, ID_AA64MMFR2_EL1, AT, IMP))
+ 		guest &= ~SCTLR_EL1_nAA;
+ 
+ 	sctlr = (host & ~PVM_SCTLR_GUEST_MASK) | (guest & PVM_SCTLR_GUEST_MASK);
+-	sctlr = (sctlr | PVM_SCTLR_SET) & ~PVM_SCTLR_CLEAR;
++	return (sctlr | PVM_SCTLR_SET) & ~PVM_SCTLR_CLEAR;
++}
++
++/*
++ * Hyp fixups can change the virtual EL without leaving the run loop.
++ * Both guest modes run at EL0, so use SA0 to enforce the SP alignment
++ * check for the current virtual EL without changing the host's SA.
++ * E0PD only affects EL0 accesses and needs no TLB maintenance. The
++ * guest-entry ERET synchronizes the update.
++ */
++static __always_inline void __pvm_load_el0_controls(struct kvm_vcpu *vcpu,
++						    u64 sctlr)
++{
++	u64 guest_tcr = kvm_pvm_vcpu_mmu_enabled(vcpu) ?
++		ctxt_sys_reg(&vcpu->arch.ctxt, TCR_EL1) : 0;
++	u64 tcr = read_sysreg_el2(SYS_TCR);
++	u64 val = tcr & ~(TCR_E0PD0 | TCR_E0PD1);
++	u64 guest_sctlr = ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1);
++	u64 mask = SCTLR_EL1_SA0 | SCTLR_EL1_UCI | SCTLR_EL1_DZE;
+ 
+ 	sctlr &= ~mask;
+ 	if (vcpu_mode_priv(vcpu)) {
+-		if (guest & SCTLR_ELx_SA)
++		if (guest_sctlr & SCTLR_ELx_SA)
+ 			sctlr |= SCTLR_EL1_SA0;
+ 
+ 		/* Allow guest EL1 to maintain caches by VA and issue DC ZVA. */
+ 		sctlr |= SCTLR_EL1_UCI | SCTLR_EL1_DZE;
+ 	} else {
+-		sctlr |= guest & mask;
++		sctlr |= guest_sctlr & mask;
++		val |= guest_tcr & TCR_E0PD0;
++		val |= TCR_E0PD1;
+ 	}
+ 
++	if (val != tcr)
++		write_sysreg_el2(val, SYS_TCR);
++
+ 	write_sysreg_el2(sctlr, SYS_SCTLR);
+ 	isb();
+ }
+@@ -880,7 +899,7 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm_cpu_context *host_ctxt;
+ 	struct kvm_cpu_context *guest_ctxt;
+-	u64 exit_code;
++	u64 exit_code, run_sctlr = 0;
+ 
+ 	host_ctxt = host_data_ptr(host_ctxt);
+ 	guest_ctxt = &vcpu->arch.ctxt;
+@@ -908,15 +927,17 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ 		/* A pending exception may have changed the virtual mode. */
+ 		__pvm_load_cpacr(vcpu, ctxt_sys_reg(host_ctxt, CPACR_EL1));
+ 		__pvm_load_stage1(vcpu, host_ctxt);
+-		__pvm_load_sctlr(vcpu, host_ctxt);
++		run_sctlr = __pvm_prepare_sctlr(vcpu, host_ctxt);
+ 	}
+ 
+ 	do {
+ 		/* Jump in the fire! */
+-		if (is_pvm_mode())
++		if (is_pvm_mode()) {
++			__pvm_load_el0_controls(vcpu, run_sctlr);
+ 			exit_code = __pvm_guest_enter(vcpu);
+-		else
++		} else {
+ 			exit_code = __guest_enter(vcpu);
++		}
+ 
+ 		/* And we're baaack! */
+ 	} while (fixup_guest_exit(vcpu, &exit_code));
