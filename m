@@ -1,71 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027377;
-	b=NnJS2KIhGCKkeDYsaBMT55TfHa8sjRAbTg05UuNBL1nuNM9+q2QnGlg7IkBafUL/AtPR
-	 mKLVMxq2Bi8jfi8zzbPBqhGdK0bzCJyZdnr50Zq3zHf2KE5l2fPyzX/SAN+BH3i+pqS+W
-	 UX1/EWFGm/GKVBLP/V4cjJ0qmuw3c9I/qVOjawRZ8sE9dehp4LrBD9sBc256lKDjeR0zB
-	 69n2glL2K3hMg/MM8+D0W/kOd9jqbzNfmh74DusCuxjCozPiAul6/ImQ1f2RlvLHViztC
-	 qA2pnGzH2IAFWg7eDAVcM3hXzisO2Jm0E2AZx5+jjl7vXrwfYMB/EMz+q9lUDws1KKg==
+	t=1798029516;
+	b=iWOdLWmIPpUf3c+B5pYITqAt0yD/EzhEaO3TbRYcAfQVqeZotOL8l0th/y/0s9mxTC+3
+	 ozdiBedgG6N46B7MqE1GTty3n4FEqOC1OsBvDBM2GO3GgoUqnltNbWfMUbqCZs5jUuApa
+	 xTQ9aQH4IMJVIEKDCV4s+TkSZrsyTJNKSzdglRe4mjfF8mtLLQijgB1b/0PhNGXUJ4j7B
+	 PZxmB+ZzfWr8HpKErBd6d3PrNwA9zZN5+SJQwm7icygPv+1WKQtsJWz2Mswp7FrADQ6OY
+	 M03Z9qCvhCmmmINgjq4VM82/2gnVmCuItLsZfP1UxW7VKJ00awD3LSOKa0hwcUlvN+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027377;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=Uro2vGTCIc/mrt6TYag5txLk8luOUeuIqwJZVl89zxY=;
-	b=vrUECSh6K4gRa0KCkDiOWK3uroD8dQVm5Ir6KoLTEjkLhcQkenq6mV03dxJo71F8frmy
-	 Uog2nGaVYH3D14NuMdqSHE9CUQwSZGVs8UPifDDTispHY5FiiLWExt4V5eUJj1Gwa3CvJ
-	 avt9KnGV2OhTalGUpJpjSYvYKN0iPQN0kfXa8zygA+9sDgnA4amsKGcm60WBfa3djAALt
-	 2C6tn2k/MIrbeuhMEUQbfSm2aHXUx15or6eI2FNa3DYaCwOForp8iEinEfhtHvgVRRvCA
-	 2cZ8J4MG9mQ0agiT6/tvW6U43sNvxGHaQZXwVCek3t8JpdEBjt6C5JDD1kWCzzmnlUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029516;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
+	b=RE9Oku6Cv+OjJmOl9LZXq37kGt0sjYoi4sfOOXQ1+rF50P6Efpw5DgZx2u5alM8k9T8f
+	 0ZYDXoW92wynliWxmCXz2ejWGSweekcLmMZqsC5E52QwcG6Cikg6tzRQ7HpRzz5KPE8y/
+	 BZGH6P6MwUVGJT6bQ/PV2um1KaSKdoid8WARTB/O8zHdzm4raMLsNk/chf/vHOeel5JTv
+	 sG7Gj+CXAMv3dnununHbHXbwql8Rg+uzPBlDQ8Ao68WKaxikuUHIsRFRQnuFWEAj5WAPR
+	 YO59NrgY1T5hnpYIbNSiwlKRE3TfuHixTa8pDDJYUmQlfQsDFdZlKJ6XnZUprLrAbpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG5x85Rp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9B7606A31A;
-	Wed, 23 Dec 2026 12:02:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30069606A31A;
+	Wed, 23 Dec 2026 12:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG5x85Rp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFF51F000D9;
-	Wed, 23 Dec 2026 12:02:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79821F000D9;
+	Wed, 23 Dec 2026 12:38:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027377;
-	bh=Uro2vGTCIc/mrt6TYag5txLk8luOUeuIqwJZVl89zxY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lG5x85RpGjoEIh9OMH46cKIg7QiAc86MXp45vTJAQt0d0ojfvPFkhLJLle56V+rUc
-	 7LHwd2ueSAevAGnS0621xswfk09xJ7nQqqRqKyP44ziUf5eRNzIkIooUopRn3nIbhM
-	 47E+4OI5y5a+Yi1q9JBJ1rCI8qOKWX8AHyXy6Xl70OUKbY5Q32tFlcFmaqMGFYpFC1
-	 oPCNhLxSFE5zg3eGc2gsqTW0exf2ckIRpl0OHm8FGypVp2+eihCXoUMwpi7zNXj5WN
-	 QT69ygGsav8q5dfB1xj4zKnUNbZb8DNmMjyym8GPiQLHJPO84eGyfBiDB5i5yjNE+g
-	 l+djbDS3C6vSw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgL3W-0000000Etbe-3YeE;
-	Wed, 23 Dec 2026 12:02:54 +0000
-Date: Wed, 23 Dec 2026 12:02:54 +0000
-Message-ID: <86wlp02oi9.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Peng Hao <flyingpenghao@gmail.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	kvm@vger.kernel.org,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
-	kvmarm <kvmarm@lists.linux.dev>
-Subject: Re: [PATCH] KVM: arm64: vgic-v3: Check VCBPR in VMCR, not in the guest's operand
-In-Reply-To: <20261223051019.72591-1-flyingpeng@tencent.com>
-References: <20261223051019.72591-1-flyingpeng@tencent.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798029515;
+	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
+	h=From:To:Cc:Subject:Date;
+	b=aPGUL4qCKvu9IRC7QU0CLQlYRYNHHJ5DOlooxSYezqr2obuvalkSO+7IEMeXy4R9R
+	 +4T+8E6gOKjYzqYj8otXjutMCmJkam0oEZ70tYaWRsgBzDRHIO3MZas3EggeG4V+O1
+	 U8WMTyLo6gnriLnEsasGEVxJQaVp5VIFFv6ybkCTY55HNH0i+EKqxXkFxc2AwY7ILt
+	 AK9fZmjKgCIZaD6joCaGo9h2y3Y3rLze+oymvVf+hp5OVT12DQ4UV94Qdn56ch5P+s
+	 1U3fgkW8BNZY4pidB20o3qn5tIqFxTMOodTD0eVuYYl6ecPy/zHIJc2d5Uju6SNGUd
+	 kFbfNx98yL2Aw==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-mips@vger.kernel.org
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: MIPS/VZ: Refuse to run a guest whose FPU cannot be hidden
+Date: Wed, 23 Dec 2026 13:38:30 +0100
+Message-ID: <20261223123830.13763-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,94 +58,50 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: flyingpenghao@gmail.com, oupton@kernel.org, fuad.tabba@linux.dev, kvm@vger.kernel.org, Sascha.Bischoff@arm.com, suzuki.poulose@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, zenghui.yu@linux.dev, kvmarm@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Please Cc the relevant people and mailing lists. get_maintainers will
-tell you that. Including the author of the problematic commit is also
-a rather good idea. I've fixed this for you now.
+On the Octeon III CN7020, guest Config1.FP still reads as set after KVM
+clears it, so the guest sees an FPU. Unless the VMM enabled
+KVM_CAP_MIPS_FPU, the GSFC handler strips Status.CU1, the guest takes
+Coprocessor Unusable on its first FPU access and hangs.
 
-On Wed, 23 Dec 2026 05:10:19 +0000,
-Peng Hao <flyingpenghao@gmail.com> wrote:
-> 
-> __vgic_v3_write_bpr1() is supposed to ignore the write when the guest has
-> ICC_CTLR_EL1.CBPR set, because BPR1 then aliases BPR0 and is read-only.
-> It tests ICH_VMCR_EL2_VCBPR in "val", the value the guest is writing to
-> ICC_BPR1_EL1, rather than in "vmcr", the live ICH_VMCR_EL2:
-> 
-> 	u64 val = vcpu_get_reg(vcpu, rt);
-> 	...
-> 	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
-> 		return;
-> 
-> ICC_BPR1_EL1 only defines bits [2:0], so bit 4 of the operand is RES0 and
-> the test is almost always false: the write is applied even when CBPR is
-> set.  A guest that does write bit 4 gets the opposite error, with the
-> write silently dropped while CBPR is clear.
-> 
-> This went in with the conversion to the generated ICH_VMCR_EL2 layout,
-> which turned
-> 
-> 	if (vmcr & ICH_VMCR_CBPR_MASK)
-> 
-> into a FIELD_GET() on the wrong variable.  The sibling accessors were
-> converted correctly and show the intended split: __vgic_v3_get_bpr1()
-> reads VCBPR from vmcr, while __vgic_v3_write_ctlr() decodes the guest's
-> value with ICC_CTLR_EL1_CBPR_MASK.
-> 
-> Only the guest's own virtual CPU interface is affected: while VCBPR is
-> set, __vgic_v3_get_bpr1() returns min(BPR0 + 1, 7) and never looks at
-> VBPR1, and the guest can reach any VBPR1 value anyway by clearing CBPR
-> first.  The 3-bit FIELD_MODIFY() keeps VBPR1 within 0..7 and
-> __vgic_v3_set_active_priority() normalizes against __vgic_v3_bpr_min(),
-> so the priority shifts and AP register index stay in range.
+Fail KVM_RUN with -EINVAL and a message in that case. The check reads
+guest Config1.FP back from hardware, so it only fires on cores that keep
+the bit set.
 
-Please trim this. 90% of the above is totally irrelevant (and most
-probably not written by you), and can be adequately explained with:
-
-<quote>
-	4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use
-	generated ICH_VMCR_EL2") rewrote __vgic_v3_write_bpr1() and in
-	the process introduced a bug by extracting the CPBR bit from
-	the wrong variable. Just fix it.
-</quote>
-
-> 
-> Fixes: 4a03431b742b ("KVM: arm64: gic-v3: Switch vGIC-v3 to use generated ICH_VMCR_EL2")
-> Signed-off-by: Peng Hao <flyingpeng@tencent.com>
-
+Fixes: c992a4f6a9b0 ("KVM: MIPS: Implement VZ support")
 Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ arch/mips/kvm/vz.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-I also note that your sending email and the SoB tag are
-different. Please fix this.
+diff --git a/arch/mips/kvm/vz.c b/arch/mips/kvm/vz.c
+index ccab4d76b126..d9532e432b1f 100644
+--- a/arch/mips/kvm/vz.c
++++ b/arch/mips/kvm/vz.c
+@@ -3252,6 +3252,18 @@ static int kvm_vz_vcpu_run(struct kvm_vcpu *vcpu)
+ 	int cpu = smp_processor_id();
+ 	int r;
+ 
++	/*
++	 * Some cores, such as the Octeon III CN7020, keep guest Config1.FP set
++	 * when root clears it, so the guest sees an FPU. Without
++	 * KVM_CAP_MIPS_FPU, Status.CU1 writes are dropped and the guest hangs
++	 * on its first FPU access.
++	 */
++	if (cpu_guest_has_conf1 && !vcpu->arch.fpu_enabled &&
++	    (read_gc0_config1() & MIPS_CONF1_FP)) {
++		pr_err_ratelimited("kvm: guest FPU cannot be hidden, enable KVM_CAP_MIPS_FPU\n");
++		return -EINVAL;
++	}
++
+ 	kvm_vz_acquire_htimer(vcpu);
+ 	/* Check if we have any exceptions/interrupts pending */
+ 	kvm_mips_deliver_interrupts(vcpu, read_gc0_cause());
 
-> ---
->  arch/arm64/kvm/hyp/vgic-v3-sr.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> index 2dfb5ff9db57..227c078c2e99 100644
-> --- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> +++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> @@ -903,7 +903,7 @@ static void __vgic_v3_write_bpr1(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
->  	u64 val = vcpu_get_reg(vcpu, rt);
->  	u8 bpr_min = __vgic_v3_bpr_min();
->  
-> -	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, val))
-> +	if (FIELD_GET(ICH_VMCR_EL2_VCBPR, vmcr))
->  		return;
->  
->  	/* Enforce BPR limiting */
-
-With all the above fixed:
-
-Reviewed-by: Marc Zyngier <maz@kernel.org>
-
-	M.
-
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-Without deviation from the norm, progress is not possible.
+2.47.3
+
