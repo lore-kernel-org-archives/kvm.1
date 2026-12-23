@@ -1,114 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798062987;
-	b=sSg8OE8LNJRoULqy3CyjYUaKgAoBHIqfhMh880RICB/km38/UE935RWcuEDr/xMGDoSX
-	 nJeUWGJ2w0p2xf3T3la0Vb4NsFWFOQcFQJm5yzU8qTyEQZmPEKDKjZuPKdMC19tmwe4jL
-	 H1HgNVfRCqHc4YwD2Yin7qGSP6WwcDSPLgRfJYsBJ7ANwQlkN4FANg7Y0YW/QEdYMM6cW
-	 UfklIttZvUlBZdvweXOKYi5kk58IdHHYZCyZ6apqhThnpqpFP1Ohe6bWKALHtZfCFY8Aj
-	 Vu231h86BQvejJkhxJjKdpuAT4o/fOHUMDapfzFKekskf6I+FshmL+jMcTa1eiLxSSg==
+	t=1798063264;
+	b=T9AlVvvo7i8cOntZBiNh5xYiJsHrn/IIzXmBf6aMQ13eL9Cqn4axNxfCwB5CkuX89Ndl
+	 KtfwP7G/aUsr50VEFj/bKHtuFg41uqhRsLMfvfplKsNBvGvQT75J/Zn7spo3eOk66bEVG
+	 0d7mGvGWoGramNZJ2IizjhJEtP/eWjEH0A89avyQ0F2hp2ltcURoSDV2JL19Hhzew64Bj
+	 cijFkzxBvHR66AmsZ1QFVpdHMHbaXl+FkC0s+OCueDhXCe117mkToSTcolcJBtVBCZOqd
+	 CEMQTdkAVTs2P1+/SJvpmi6Il5JfEzdqvJV+7GkOobseITvAOUUSRci3bkVImB9nkpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798062987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063264;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
-	b=yofYwvJGUhVGLP3nW+nCPkKJDBsZJjKaafTRp1UZJA2CQw47/Cd9VXRnIB3F4HiV491y
-	 iriXmOZoLNV959uFAJwVmjDaTgNyFOw7dbJD29LyOZ2a1oddgmPZtILSEqsDlBbqR7KhA
-	 FV2qXOZIHxiieiWQs1cnEb01ixIz4XvbEJGKuFpIDANDk7zGL22XsP230+qVeHYExWOdq
-	 5QKFdSye2DbYSyhXSOHKsOlU86dF6a4RTYnjnOKi2XKmaBcQvozd2kSWNltdfu5C9QKev
-	 OtV0IFCkzzvnGR+LT4If2/Y89EsUbNOGfyYoMvkkupcB79Wt3zAwJdriy4pxqCZHbNw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+VfacZOLtANIuGRM2vEV687KNXCdRJL8labWPMyoVBs=;
+	b=ZcDuBxwlbOILsoh9QDuY/5lkxFOkyudH0C8EgH6+M3gCsuz+uYYmxO0Ulehii96CJyMF
+	 RA7/qB+OPmVcIcLmnZpb7UuzRvyFWeifRCkCi9GxshGxiXhK1xHkhyhcskFqG/1ntQn84
+	 38tteUoEIBs5wyb8BQbEVIQmz+Vf+p5QS6QsJLqgKlwXt2U+2EKgO31A7UKkHliOkCOOJ
+	 XacCxfHa42VJrMdzdqwmINd3qxHOe5RmpiTDgq3xyaDuBZloZgZQ4bvYJJwAzghapPAzV
+	 t3BYImCCxjAf/ajRFbHE8k7Xu9WXoEVyoYBLg1ALpYEu3JgivsQR4LRmL8M2XcWikEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q/g23oaG";
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tMawFHPe;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7608606A334
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 21:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7608606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE9B606A68D
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 22:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FE9B606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/g23oaG
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55e6cf94434so24420031cf.3
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 13:56:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tMawFHPe
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56074c14164so23079141cf.0
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 14:01:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798062986; x=1798667786; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
-        b=q/g23oaGFgJkQFNEBjTHV1DB34vpRAds/DjP3sj4u5AIIhFZX/qNWY5rS/vgkCzfE7
-         ZxyXcdFB+7SFdet+xDfgPE6UkKoeQ9z0MG0IephepRxEpFvRcZnCfmDu3phPOyjedCvh
-         w/jTRglW3kyQUuuebl1zCl8FoDimHWkKUK13HGHr2vzWRV0veMQjZUcxkBnXyZi1azeU
-         7VOKpC0QOw9jeNU36JN/p4hyi/nLO+qWjqRZUqS6zxsCMUe0jwOGarp5RYZX3/AuVGq6
-         gWivuPmAE/GzGBvZwDDcX95ZPQ6ONmOthTTZ1VSjGSJeispOlZ27wz8QDmceVbnxEUIC
-         IS/g==
+        d=gmail.com; s=20260707; t=1798063262; x=1798668062; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+VfacZOLtANIuGRM2vEV687KNXCdRJL8labWPMyoVBs=;
+        b=tMawFHPeoe277Fmfa8rgNfYgWENGvtbEbbJuflWDq78qaGb/7zxn65EVAkU9+xA8bp
+         2WP69S8vMA7vw/y3WTRgKf+rrBvn4oZzZHD7iRjZ5ybvFUga6SLLNREf+7OytR9bedpU
+         ydGQ5hIhTSMFbKb4M93mySiOsG31E9VGLZH8fwGD5blWLnKs9JES2ExAsOfJLmBbOywW
+         Jnct1pnKaLyrwBJuc1ryCkkPDPSemxT9njjUN1DQHQemxb/Klt0JIwDoFyZeTLSiUZR4
+         Z94CAV0HPaHzWSEiH7SdEi45dVgVrMju1Bi5hSsLFeS0RnwpFPi1IvYGDAFc0TXo1rqs
+         f9yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798062986; x=1798667786;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
-        b=I/4xxnfBLEp2/L0xVn0TnV7mT9Rd3lhDNXls8KwQ19gScPTgBiG+DBSdFPfcXh6kIx
-         XJ/GSlfqlBp2ZqdFXSTAtd7Wrtlxglr3lSLgvQPxzNRG3r1VyB6aZQ/fwsbikUteTiG3
-         VqJec+38DsFM0W9byvSJ2HULLfivYFi0C4ULxH0hiMDRZ0YbILJusdR5v96jA9CD6zzi
-         CGmDXIJ7kRwV6+L8EofVVoTlgbnjXxXpsYt1YxQSHzcd3nBuknZ4uXYiTda2ixjuWsU7
-         FGnYEBwH6H1tVgeiDH2/4rZsQBnKO7kVYM6nvstnFHYodwvnwJcml7QtKVlM4AfqeAT4
-         Y7nw==
-X-Forwarded-Encrypted: i=1; AL+hErE7v8Qm4YsleAA6sLayJv1EGbdUPCuyfroCB2Pkeg57GKKoapLjC2NUG6qwLFlnACoiK6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUqZAxlQ//IXG32yT5kSNmkonTUFWBHwtx+HlL7Ft+CTjJkcix
-	eXPrb0HwVB4zlHaO1RqSE44lWj5P3JWBXxKuabMVPAKDO/l+5cuqCtQI
-X-Gm-Gg: AZFdTZcEbiLCegVEPmhh7h6KfZfrUXAOO/3axKUl9FyhbN8VDElfrOCA7HBWkVJMPMA
-	F1yQjCa11UeXpmoj3kGudvagu8zXJgfWgrgvrqw1nQJnLlw4HCTzwfd8IK+GJ45heTy2NGjamY3
-	+HExc1W0Lb21Aazmo7jR9mCE621q1ltwJZHLu76qKn/2+iSD9NLlF/ljEsjnJT25VXEZ5Q/qO7W
-	6mr/Dh2HhIWgokxPFTwf+fZ92vRT64hARU9ysTCb1vwl9RqUjKQv+qmZLIN+9ClYHr9jCNBuGyf
-	WaQcfjvhjbN5mka6TByyltrm85+cuOmXrL6CA6UzRI/dSLI419B7E6Phwczv/ysT0eFeenq4EYd
-	foX9p9wEhEnLCg5p0H2jau0fwGMI/SRIet9q4MWr9FldJ2uqn3N0GzdygjVaQi7u4eChLsXbE3+
-	eqAvb9NeqFXUYY8HpY1S3jRn/lxX858BoEzMkTaZPkOdG+kDXAMM+E53a3BYkYrtZ5OjSEbpkSe
-	ERVPdpIdl/ll3Bi7c4pzR1dbcCUxePsPvKeXD9VsoE/IYYMr4s/4zASqT6boXqqp9PaSp8Ux7Be
-	jRGGm9c4eOvqK97Xd+U1OFMPOlppArPlxcFYibLt3i+W+b47
-X-Received: by 2002:a05:622a:1794:b0:560:856a:6bd6 with SMTP id d75a77b69052e-5608f4d7fc3mr109157391cf.46.1798062985730;
-        Wed, 23 Dec 2026 13:56:25 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:46::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm127942411cf.2.2026.12.23.13.56.25
+        d=1e100.net; s=20260707; t=1798063262; x=1798668062;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+VfacZOLtANIuGRM2vEV687KNXCdRJL8labWPMyoVBs=;
+        b=MpYJhsYUH9fLTn7cJ6v5Q4yRdIoILx1DVyO8GWjukHijgTUNBaRbKdeJABhKEZdK6Q
+         FHjUrTMsUWWinCNRIQZjw3zH+vizNNMBizhEDgzhkieUt7XAH6vA4nS/uRUHi+nobfkY
+         LDRg9j4cfKigjFx/D8H2ZsSRd6IPBjTut42pyw69fvQ/CTHAytxFg5tkK3iSuML/2/3q
+         jqV+RDhN0qgwXKKCLpqPKsmlfCf251y5IvIGRt/zqAlwLkAyx44ZMJkA9MjC0aaBYdT8
+         Dq2Rvlp8KyIg8S0yezotM5Yr31Qw+cGJal0opVciq6JIvlVQT8mjrRcgfTBR0YAdBRA+
+         swpw==
+X-Forwarded-Encrypted: i=1; AL+hErEHlS1GJjR6wKIIxNRzeCm98HqCx4R5kzKK7NtXhI3uFF4fJ0CR81LdXkQyehCbzawDvSw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoiVrBJ5sfw1A448nXJalP1v1JDDfzktPzjlERrRe5CrH3IGWO
+	IZntY23ZAD3ijEHPLNYhSPcndgkSd297PTwwkwNJWRA/DHakO16qf0bC
+X-Gm-Gg: AZFdTZeWiaMHfpUY0jN2bwXGXFQjIJqRYjfVjnDfMk9Rjfms2zMLOw/3bX0OcpfsWnv
+	DqSPelXJTod3l7gKVxpDcq3h01N0k08kixHiRSw5t7LcNFCI0gW5k0PmeidjhqpCGPtXnZc4AAF
+	uU5hMYgbS5q5laUulfZPtua0SoFjBcHfn3EyqGXfkmtzFxigO9tFPtOzoXOi6aWDuf7rjLXKPMV
+	/AHouCi73eZHnzCQKIPxrV8/uKAKCpFoMQxCqU1/N24FsHU99T2OQT4Taj0NBopCew4ezQb4YTH
+	nq8gUIJkdXHVh38d/lcZ6waPZBRz4ddIIO+HycH6z3jLM7bzE1r8bzUKRSzFoLAI7+Iw2dObZUR
+	v9n6x9+mM7h/07YLz0B5WqnyYQMvxrnf1REj4TWnKtvKa4WnqWw5h1fXMKtBCh9EQ7l2K/p+LvO
+	T3xYjTfuglJ35GEIxrPSuyBBA3ACRLkleJFKclxxHT5s/oHpLtwGEy8yQgbC2lNACEK5I9B5Fav
+	5hFkopA3HI9U2F8XqQCzJJFVz4Z4Nv7eKFT40gT/L0dEACcskEfQhM4PqdS3waXhc5nF/T5CoyP
+	LjOhe+bm32cPE5U3d5sTIkth7dAbs7UTeOANqHgHdGf57hB2WkN0PseG7Zr7HXeF0EtWXgPSN7L
+	MuxT+mo/i0RDuuThVECwNKHTXFw==
+X-Received: by 2002:a05:622a:1ba7:b0:55e:8a0f:8fbe with SMTP id d75a77b69052e-5608f472fcbmr127256431cf.41.1798063262505;
+        Wed, 23 Dec 2026 14:01:02 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63ccb4sm128665921cf.6.2026.12.23.14.01.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 13:56:25 -0800 (PST)
-Date: Wed, 23 Dec 2026 13:56:24 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: Stefano Garzarella <sgarzare@osdev.it>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	George Zhang <georgezhang@vmware.com>,
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>,
-	Willem de Bruijn <willemb@google.com>,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	sargun@sargun.me, jlinbox@meta.com
-Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <ayxDiGC89y9PwsTo@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
- <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
- <ayjsifAxj3psIYX8@sgarzare-osdev>
+        Wed, 23 Dec 2026 14:01:01 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: pbonzini@redhat.com,
+	seanjc@google.com,
+	kvm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	deepakrajko14@gmail.com,
+	regressions@lists.linux.dev,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH v4 1/4] KVM: VMX: Report event vectoring error on EPT misconfig
+Date: Thu, 24 Dec 2026 01:00:53 +0300
+Message-ID: <20261223220056.58-2-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223220056.58-1-ndokutovich@gmail.com>
+References: <20261223220056.58-1-ndokutovich@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -118,77 +103,62 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayjsifAxj3psIYX8@sgarzare-osdev>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 10:13:47AM +0100, Stefano Garzarella wrote:
-> On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
-> > On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
-> > > On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
-> > > > vsock network namespaces let a host put each VM in a namespace of its
-> > > > own. A guest has no equivalent yet. It has a single G2H device that
-> > > > cannot be assigned to a network namespace.
-> > > >
-> > > > This series lets a guest move that device into a network namespace. A
-> > > > new generic netlink family, "vsock", supports the command
-> > > > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> > > > by fd or PID, or else to the namespace the request was sent from. The
-> > > > namespace's existing ns_mode then decides who may use it: a "global"
-> > > > namespace shares the device with every other global namespace, and a
-> > > > "local" namespace keeps the host connection to itself. The device starts
-> > > > out in the initial namespace, so until the command is issued global
-> > > > namespaces see no change, and local namespaces still cannot use it.
-> > > > There is no explicit unassign as assigning the device back to the
-> > > > initial namespace is equivalent.
-> > > >
-> > > > The command requires CAP_NET_ADMIN in the initial user namespace, so
-> > > > that an unprivileged user namespace cannot claim the device.
-> > > >
-> > > > Connections that can no longer reach the device after a move are reset,
-> > > > so that a namespace which has lost access cannot keep using a socket it
-> > > > opened while it still had access. They are reset the same way as when
-> > > > the device is removed, so to the old namespace a move looks like an
-> > > > unplug. The assignment holds a reference on the namespace, so deleting
-> > > > that namespace does not move the device; only another assignment does.
-> > > >
-> > > > Because a move looks like an unplug, swept sockets share two known
-> > > > issues with unplug and replug: connect() can fail with ECONNRESET and
-> > > > leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> > > > still be sent once the device is reachable again. These will be
-> > > > addressed in a separate series.
-> > > >
-> > > > A socket swept while connect() sleeps hits the same connect() vs reset
-> > > > race as on unplug, which is fixed separately in net. This series builds
-> > > > and applies without it:
-> > > > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> > > >
-> > > > Transports opt in through a new netns_assign_allow flag. Only
-> > > > virtio-vsock sets it here, because it is the only guest transport
-> > > > that I am able to test against.
-> > > >
-> > > > Based off of Stefano's original series:
-> > > > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> > > >
-> > > > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > > > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > > > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > > > ---
-> > > 
-> > > [...]
-> > > 
-> > > @Stefano, @Michal: do you want to give this version a look or do you
-> > > want me to send out v10 with the Sashiko changes?
-> 
-> Really up to you. I'm off this week, but I'll try to provide some feedbacks
-> if I can. That said, it's top priority for me next week to review this or
-> v10.
+handle_ept_misconfig() treats any non-zero return from
+vmx_check_emulate_instruction() as handled and returns 1, causing KVM to
+re-enter the guest without clearing the pending event.  This regressed in
+commit 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in
+check_emulate_instruction()"), which made vmx_check_emulate_instruction()
+return X86EMUL_UNHANDLEABLE_VECTORING when emulation is requested while
+the CPU is delivering an event and the emulation type includes
+EMULTYPE_PF, and removed the EPT misconfig special case from
+__vmx_handle_exit().  If an EPT misconfig occurs on an IDT access while
+vectoring an exception, KVM re-enters the guest with the event still
+pending, immediately takes the same EPT misconfig exit, and loops in
+KVM_RUN without returning to userspace.
 
-Sounds like a plan. Looks like it'll be this one since I missed the
-window.
+Handle X86EMUL_UNHANDLEABLE_VECTORING in handle_ept_misconfig(): report
+the event vectoring error with kvm_prepare_event_vectoring_exit() using
+the fault GPA and return 0.  Keep returning 1 for other non-zero results.
 
-I'll be off next week, so talk to you after the new year!
+Fixes: 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in check_emulate_instruction()")
+Reported-by: weibeu <deepakrajko14@gmail.com>
+Closes: https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ arch/x86/kvm/vmx/vmx.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Happy holidays!
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index af52568b551b..edf3239d2dc7 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -6008,16 +6008,21 @@ static int handle_ept_violation(struct kvm_vcpu *vcpu)
+ 
+ static int handle_ept_misconfig(struct kvm_vcpu *vcpu)
+ {
+-	gpa_t gpa;
++	gpa_t gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
++	int r;
+ 
+-	if (vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0))
++	r = vmx_check_emulate_instruction(vcpu, EMULTYPE_PF, NULL, 0);
++	if (r == X86EMUL_UNHANDLEABLE_VECTORING) {
++		kvm_prepare_event_vectoring_exit(vcpu, gpa);
++		return 0;
++	} else if (r) {
+ 		return 1;
++	}
+ 
+ 	/*
+ 	 * A nested guest cannot optimize MMIO vmexits, because we have an
+ 	 * nGPA here instead of the required GPA.
+ 	 */
+-	gpa = vmcs_read64(GUEST_PHYSICAL_ADDRESS);
+ 	if (!is_guest_mode(vcpu) &&
+ 	    !kvm_io_bus_write(vcpu, KVM_FAST_MMIO_BUS, gpa, 0, NULL)) {
+ 		trace_kvm_fast_mmio(gpa);
+-- 
+2.43.0
 
--Bobby
