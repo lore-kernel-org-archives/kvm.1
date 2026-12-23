@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022948;
-	b=NjdesDY89daK1k1Pk/vZoJcjKrHnIPGWzGMVAaU0xLetn2Z717mZ3gKNyc4ICiqn9BWI
-	 d0o1gLZFQqt5X8SU9ZE6ljmUwlKlIo9JczFuhDfcrzWX89iTMDcxsRTQVNZBWiehfAo34
-	 8xxzNiLlzQlEOA8EdKpgJie05zjHYEwI5xtuA+OwTyeueYu6wbA9KWUX7UoGO1cPpMedn
-	 tWH9X93t3NV8MMHNB1U0PihN/vQNfoZsQcCZkyeYIzrwrVC1ENr+dIfx+cE9laV/jX5F2
-	 Jg8ITa+GuPSIZbiSRUnqprBF6T9VlmgZQNJMnduNPsG6d9O/WrptdAl0m+X9HJQEYYg==
+	t=1798023309;
+	b=NBudpg8lPLz1CgAqhTYMdw55zCmLFa4XFE3xLkUKijJG5b/DzG8hA+N5WjFBtiUjDOTq
+	 vid/C8ifzDOtM0aL8Cp8ROLOMBa3Of53CIadoRVvrC6V7bC6cUQfop/BBlMWtNWSbB24W
+	 TUhTy6y11sGHgM59CExzHN6ZwzTulHVhDcnlub3qL3ukyf0fYrajNxA+GhdvPB2mRiVMb
+	 RYiQ/eI8xwvW20/0cQzpUD0lfzL8F339jRJDt0GARdCO6iS35RLI0y7RAofJteVV5dkJt
+	 jzQ01dPM/bUpeofuDtzTa6jokAAQoW5TLEc0vDaWgFZteQpX+2WqDKEaR0/lxYng81w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022948;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
-	b=HOlo8VObV3GIk7jR9VioWaxJUOQ9bTO4KMofH+M/BgfldaKQ4Gtmrw4veO2fknFDVEJk
-	 EtMRZO19XLVH1Rtsh5GH9WXanXEvcu4MPUOhEea51lwYwbg171mSJDuRgINGVByBh1KTr
-	 +LG2bO+vPhE1B4aA7HhTsZrBBloXtDgT/Hu8eyNcT79gll61hI44+M4vyrDWrKV8M5Wsi
-	 ybD6Quzzz5PhVMjF9VfH1qNUdSfnzDfyLsZ+RB4trtM6UdexNgNtHoE5c7+QvgdlVT0fX
-	 7H/5qypdoM1IoTQEP6fGdvY84epIccnl73l8iULfhT/AArR76E1JcZQx4R6FTTx3i5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023309;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fiExh0lDZdtx34A59fE4b/gfhOdQWfOfLqlEDB0KF30=;
+	b=FiIzzNqFyaYN6iQmLsswahTUTCNs0YNe4BruwjJBsrKb7ynJVM+QeTdocH7iLIy0jWX3
+	 WIQ70Tf0ZvC1nSlU9OYaZqiq7t/xRvfubq7w0iFPI7Bz0O1rEIwapAmsW4GLHuMIn8n9j
+	 9vvz5KTTTEMYn1i5VpjAt/2/9CalK91RmMmQnucOrMgeI0umAKh3ivwmquwcwHdOpFzZb
+	 cAnCr69kz0++/OigAq7YfIEdZ32WN/dga/ibnkyQwdbsI9OvQcpC0mQHt8v3Svc/5UQHp
+	 M724E9uFIMZ5lrc7bUG0b06ZK612izIb/rqCoW6QUU6mRVS2Pf+44x8G/v8ihrOnO5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=few4+5zi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B16E606A333;
-	Wed, 23 Dec 2026 10:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B16E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0929606A31A;
+	Wed, 23 Dec 2026 10:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798022948; x=1829558948;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
-  b=D+YvG3dIyzjc6Qhcxnz1oly+kFG2wF58DCkieDt+osIxfPmfL4iby+so
-   w5TjHYr5z97Dibp2x5vAa0hxeJGLuvdy0mNwA5G1E5rgt7gOJ9wl2o8W1
-   GsAiSACX6kbWGad+nX0NMCPqdEIchIRy2KrLIJrlXP5+Kw4+X8KytJEXI
-   p6ankZXVPsqn5MOliUUGpRRulcUHS1lczopSOQZAQRGoV6y+yIAbRi/G1
-   dz6aLfbWE2TqJ4pJ17YTWoWYwEjomO9eyCeMl/nDJbAahw3D3b2PiWAXP
-   ZoKea9aXvnHZ7Os9RPenei1IbJNerf3FsGU2brYr16WkZeDBauY5umBEE
-   A==;
-X-CSE-ConnectionGUID: bV1ZLDUXSaSe7438+sKn0A==
-X-CSE-MsgGUID: pMtogGRPS5uOqIjVOacuDA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7074966"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7074966"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:49:08 -0800
-X-CSE-ConnectionGUID: bMa+vLP7TmKUZaIbacCRwA==
-X-CSE-MsgGUID: /AQHANkfSCGLnFOFYBp43A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19967769"
-Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:48:58 -0800
-Message-ID: <9b413359-7c52-4810-83f8-11631cc87cf7@intel.com>
-Date: Wed, 23 Dec 2026 18:48:55 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=few4+5zi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E392E1F000D9;
+	Wed, 23 Dec 2026 10:55:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798023309;
+	bh=fiExh0lDZdtx34A59fE4b/gfhOdQWfOfLqlEDB0KF30=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=few4+5zi1wnfmfaw6kTL+Qyow9gBrmoW3qnYh3+mZSk5KyBq4OACHVhBQ0KVhSZ9V
+	 EEMbiiYlm9pSPitiMBzXAVoAbtH8tnAjNT5Rs2Rynz80GJA1VFKqqwJ4mkUnLAESQP
+	 upRuHjeuYcXd5MjTb9v8NlDL2rgrpjjJGRZgXLtanoB7/zR7quES4Z3D+OKNNUa4KV
+	 x6KhLSJgs1BYh1j2uCpORC8jVwTcL6J0+6agY0pAyvFktOH3JxzudCy9tFtqnOjvMn
+	 PUTej9WJHn7cvKSmIoMDGPh5kNWT3ZGosu9hceojMykzZlofDvNfbwZusQU3f2w1fU
+	 Vc+5cCVQhIqVQ==
+Message-ID: <sashiko-outbox-285941@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Like Xu" <like.xu.linux@gmail.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261223104442.76038-2-likexu@tencent.com>
+References: <20261223104442.76038-1-likexu@tencent.com>
+ <20261223104442.76038-2-likexu@tencent.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,67 +61,44 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 04/51] x86/tsc: Restrict recalibrate_cpu_khz() export
- to p4-clockmod and powernow-k7
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-5-seanjc@google.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20260806233609.212337-5-seanjc@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 10:55:08 +0000
 
-On 8/7/2026 7:35 AM, Sean Christopherson wrote:
-> Export recalibrate_cpu_khz() only for its two users, p4-clockmod.ko and
-> powernow-k7.ko, to help document that recalibration is relevant only to
-> ancient CPUs.
-> 
-> For all intents and purposes, no functional change intended.
-> 
-> Signed-off-by: Sean Christopherson <seanjc@google.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: missing Fixes trailers on AArch32 ID register
+  bug-fix commit
+--
 
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+commit e58ffd8d8fbfd6b93479bc820756d1bf6914dacb
+Author: Like Xu <likexu@tencent.com>
 
-> ---
->  arch/x86/kernel/tsc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
-> index bc4348585194..09bf10f322ba 100644
-> --- a/arch/x86/kernel/tsc.c
-> +++ b/arch/x86/kernel/tsc.c
-> @@ -943,7 +943,7 @@ void recalibrate_cpu_khz(void)
->  						    cpu_khz_old, cpu_khz);
->  #endif
->  }
-> -EXPORT_SYMBOL_GPL(recalibrate_cpu_khz);
-> +EXPORT_SYMBOL_FOR_MODULES(recalibrate_cpu_khz, "p4-clockmod,powernow-k7");
->  
->  
->  static unsigned long long cyc2ns_suspend;
+> KVM: arm64: Hide AArch32 ID regs for NV guests
+>
+> NV guests are AArch64-only at all exception levels, so KVM advertises
+> ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
+> at EL0. However, AArch32 ID register visibility and reset paths still
+> follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
+> and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
+>
+> Treat AArch32 ID registers as RAZ/WI for NV vCPUs in
+> aa32_id_visibility(), honor sysreg_visible_as_raz() in
+> read_sanitised_id_dfr0_el1(), and gate ID_PFR1_EL1.GIC finalization on
+> the VM's ID_AA64PFR0_EL1.EL0 feature instead of host capability.
+>
+> Signed-off-by: Like Xu <likexu@tencent.com>
 
+[Severity: Low]
+This fixes pre-existing bugs where NV guests on 32-bit-EL0-capable hosts
+expose non-zero AArch32 ID registers.  Should this include Fixes: tags for
+the three affected paths?
+
+  Fixes: e891432cf717 ("KVM: arm64: nv: Advertise the lack of AArch32 EL0 s=
+upport")
+  Fixes: c118cead07a7 ("KVM: arm64: Use generic sanitisation for ID_(AA64)D=
+FR0_EL1")
+  Fixes: f4626281c6bb ("KVM: arm64: Don't advertises GICv3 in ID_PFR1_EL1 i=
+f AArch32 isn't supported")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223104442.7603=
+8-1-likexu@tencent.com?part=3D1
