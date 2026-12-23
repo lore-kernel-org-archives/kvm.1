@@ -1,68 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992640;
-	b=UWPE9TEfEGR4mj3pm4fLxbHD/NA+CZAIkW6FZu+0HtZnKbzn+R9uNob5XSxfPTwNnCe7
-	 9BxPGdXoCHY9H//0GeaT32zw+CvsMl721YYh78ahSSlcjrgrImL7xEQY5VDoNbBSd612H
-	 4NqlQo9A8o+W4Pz2PQpUM/M+wfgVFBHvzb42/uHe9jNYTFE+6YwgNbmtFfbqYtVbI8S1W
-	 EoP5sqiMbMJMwGZnCCJI+7Pm4tIVcqM/sVa4N3vIIWPGCSUv9vpK+LrqGM4nTjqQp+CHO
-	 vVl+1LrD4kJwUsjPV0UYxcTLpkiY/aCX27AFQEhxCw57KmD2G1U0iXZ/dK3Ypiz1PWA==
+	t=1797992740;
+	b=DSnVDUzJkmwYfGNYEdP08b1qrG25BX1C/IfREBNvhOvXdp9gtWQGF23JzrQfdnuz2tEx
+	 Hlu3V3/3ay7eGhqLsnOLe6It9JgIlUMI/eoOU4bQFY2JpzOAwGj5n+v1qs6hkpyPfLfBa
+	 r7Eg4H1gw1hR/wbRoWyje/g1QVPeMSBitmbpKd8lJm1WbIyfCR/HDirWA6YnJ+BjIS3Q+
+	 rvHH5XnRTd5/Ws8BHRA6i+Gad1M5rVqqLKfkvs3MZ9sa94Q0veYlcJyoqa4wejO0cFw1H
+	 i1O0hkbUX+ndX2PWI+2W7vxM5J3gTD8L+JC3/fabEF+NbpRRVqn02MT+DGmgNryhYmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992640;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Cao/pXJSjemLQJlm7Bjj/lxKKeQI07lKNo389admets=;
-	b=R27C0cfg9V7NUXAlxpdpzrGjxSVrk8OAI6jMr2UN2sQcpArDSDkW4/x1OnwCCTNTMJTp
-	 c64FDmpkR/pCRTygRtaCi+L6BL6LzZPuE5q/dme+06FqRBnFNJgk7SdIfsGBYv0k+SxQU
-	 NcwlTSVc/t+AA3KMQrsGuqMMlGR51Ui4WPRFpffK/oDGszYsHX7/DhZZy6KODfHOlONuK
-	 LemkY0y2jyQ8FGd+I3Tegt5Z30wfz5Ka/u2BeKkDrjmwqAE+WHZ8Y1CmSS9JvJGzYaYpi
-	 8EwF+zZL1LdwMkrUSpQs0aMOG6OVFLrbHFMaRZlvSjh9by1bxcOFvSw5DrvRmDu8sUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992740;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=+zpmHJb0NpkgrFB4yaDQal/XNZzKfhoKUBN4qCVkVfI=;
+	b=qiGbD9tQNQe4ev8L5TCO7DEWkm71zzyw+P+9Ix3nMQsa2v9W7b5kS2jEGzDlZxlzjBLN
+	 W2m7hbMpFPTW/j2YFAlRR8ihmBHisq+8eQ8emkQT9js1gIgqP9ZswKnk4B0rEFn5BIX/b
+	 nxm5W5zSR5DS3n4zJDRwHSUZUeyriq+eqrgC9nMRFvEOC00Orff0+V4K6a9LdUK8s7P5h
+	 mX4wVsn2fMogkkbfqzVJ4kEszQgPe3L9qm77YpNkVIRqT3nktTneEZ1Y35s8KYZJOvTVU
+	 LiauX9dpSfNtUCNePNyLYTV55/jn5C/3agf36tXtWzk8wCbwE0xHkyb2VvYDvh25nUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cro6NJXb;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6293606A31A;
-	Wed, 23 Dec 2026 02:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6293606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cro6NJXb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797992640; x=1829528640;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Cao/pXJSjemLQJlm7Bjj/lxKKeQI07lKNo389admets=;
-  b=cro6NJXbO64xkgPl3bMKAt8nJbemGYLx/lG+UAbFtQwkslpo7ZI0jyPS
-   wrIth2xYczDCIMOwXa0jUQib7/jwiW0L2+EobjIY9+uIaVZquV5boiuU2
-   S2gvYjZDcLmRYCL3yru+M4Hiq74qIoENAfhDbIaCgoJGmJOt+R+zNyQwj
-   Wa4OAPmFzr4t28wvCXoNMyUQCB3WJfNhjSuJ/nfJloOn3qoUY/OfdSVij
-   XMkTS+BP8Z1+rWUw0jAH/aJblqqH2yWtgpJTJPrBKXRIcRMW8edyHJKuD
-   No4fi3NkkvNEYzl5EG/YdsXQqAUMqyX/9t93tK4fr87V1wwsK4oFcPYZY
-   w==;
-X-CSE-ConnectionGUID: +Dx7icNKRZujKQOMJPR/7g==
-X-CSE-MsgGUID: 6Vh7TZpaRAmGnQlHLmUZSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7009208"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7009208"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:23:59 -0800
-X-CSE-ConnectionGUID: HRE40rcST+O/McQHHkDeTA==
-X-CSE-MsgGUID: E1R1ZWqgRaak6HOphd0e7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="18948475"
-Received: from jma5-mobl1.ccr.corp.intel.com (HELO [10.124.240.62]) ([10.124.240.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:23:53 -0800
-Message-ID: <07dee1be-5b97-47ed-b053-332e9e22328b@linux.intel.com>
-Date: Wed, 23 Dec 2026 10:23:48 +0800
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9227F606A31A;
+	Wed, 23 Dec 2026 02:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9227F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8Axj9EgMStrpW4rAA--.12199S3;
+	Wed, 23 Dec 2026 10:25:36 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJDxBc0fMStrc5FAAA--.33909S2;
+	Wed, 23 Dec 2026 10:25:36 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
+To: Tao Cui <cui.tao@linux.dev>, zhaotianrui@loongson.cn,
+ chenhuacai@kernel.org
+Cc: kvm@vger.kernel.org, loongarch@lists.linux.dev, kernel@xen0n.name,
+ Tao Cui <cuitao@kylinos.cn>, stable@vger.kernel.org
+References: <20261222131947.1014513-1-cui.tao@linux.dev>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <6e6ea163-1e19-a5ff-18ef-5e6b9fcaab4d@loongson.cn>
+Date: Wed, 23 Dec 2026 10:26:45 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,189 +54,117 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Xu Yilun <yilun.xu@linux.intel.com>, Baolu Lu <baolu.lu@linux.intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Hansen, Dave"
- <dave.hansen@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "robin.murphy@arm.com" <robin.murphy@arm.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "mingo@redhat.com" <mingo@redhat.com>, "kas@kernel.org" <kas@kernel.org>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
- "will@kernel.org" <will@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "Gao, Chao" <chao.gao@intel.com>,
- "bp@alien8.de" <bp@alien8.de>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
- "x86@kernel.org" <x86@kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
- <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
- <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
- <ayo9W7w2W2Yq9s0M@yilunxu-OptiPlex-7050>
+In-Reply-To: <20261222131947.1014513-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-From: Binbin Wu <binbin.wu@linux.intel.com>
-In-Reply-To: <ayo9W7w2W2Yq9s0M@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxBc0fMStrc5FAAA--.33909S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWry8GF45Ar1fWr43Cr17Jwc_yoW5tr4kpr
+	W7AryfCr4UKr1xW3Zag3WSgF4rXrW8trs5Ar43t3y8Ca15Jrn5AFWxKwnxWFy5JrWfJF4x
+	Crsa93s3uF4qyFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUB0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4j6r4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
+	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_
+	Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CYjI0SjxkI62AI1cAE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwV
+	AFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv2
+	0xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4
+	v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AK
+	xVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUc0eHDUUUU
 
-On 12/22/2026 5:05 PM, Xu Yilun wrote:
-> On Tue, Dec 22, 2026 at 10:07:10AM +0800, Baolu Lu wrote:
->> On 12/19/2026 1:57 AM, Xu Yilun wrote:
->>> On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
->>>> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
->>>>>>
->>>>>> So struct tdx_iommu_mt_param can be broken up into two registers that point
->>>>>> at
->>>>>> different page array lists.
->>>>>
->>>>> Compared to "x pages of 4K", does "x pages of order y" have much use
->>>>> cases?
->>>>
->>>> It was intended to address this tdx_iommu_mt_param, where the length is encoded
->>>> the page list elements. Basically it can cover the case of passing larger
->>>> physically contiguous chunks of variable length.
->>>>
->>>>>    At least the kernel doesn't have helpers of this kind. So I doubt
->>>>> if we really need to define an ABI like that.
->>>>>
->>>>> TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
->>>>> the starter, can we just use 2 registers, instead of one register pointing
->>>>> to one container page?  something like:
->>>>>
->>>>> 	rdx:	invalidation queue,		a page of order y
->>>>> 	r8:	invalidation queue metadata,	a page of order y
->>>>> 	r9:	other IOMMU metadata,		HPA_LIST_INFO
->>>>
->>>> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
->>>> might be worth making it flexible. Or at least mark some bits reserved so we
->>>> could make it flexible in the future.
->>>
->>> OK. I think we can extend the HPA_LIST_ENTRY. Define some
->>> now-reserved0-bits to indicate the page order, so that it is a superset
->>> of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
->>>
->>> The IOMMU_MT is already heading this way, but it defines the bits as
->>> "number pages", not page-order:
->>>
->>> 	HPA and size of the 1st contiguous buffer page:
->>> 	Bits 0-11: NUM_PAGES
->>> 	Bits 12-N: HPA
->>>
->>> Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
->>> make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
->>> could use HPA_LIST_INFO as the argument too.
->>
->> Agreed. That requires some small tweaks to the current HPA_LIST support:
->> moving struct tdx_hpa_list into asm/tdx.h so that users outside the TDX
->> core can build such lists, and adding tdx_hpa_list_entry() to encode an
->> entry with its page order.
->>
->> What do you think of the following change?
+
+
+On 2026/12/22 下午9:19, Tao Cui wrote:
+> From: Tao Cui <cuitao@kylinos.cn>
 > 
-> Oh, there are some more unreleased patches to make the HPA_LIST_INFO
-> public and use it for more SEAMCALL leafs, mainly for SPDM/IDE. If the
-> IOMMU part requires the same structure, maybe we need some adjustment?
+> KVM reuses the guest CSR slots for GSTAT and GINTC to save and
+> restore Root.GSTAT and Root.GINTC during vCPU context switches.
 > 
+> Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
+> default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
+> CSRs marked with INVALID_GCSR, userspace can read and overwrite
+> both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
+> 
+> On the next vCPU load, KVM writes the userspace-supplied values to
+> the corresponding Root CSRs.
+> 
+> For GSTAT, this can leave the hardware GID inconsistent with the
+> VPID assigned by KVM, since __kvm_check_vpid() only updates the
+> GID when assigning a new VPID.  For GINTC, direct writes bypass
+> the masking applied when setting ESTAT, which only updates the
+> virtual interrupt pending bits in GINTC.
+> 
+> Mark both slots with INVALID_GCSR to reject direct userspace
+> access.  KVM's internal accesses to these slots do not consult the
+> flag table, and guest CSR emulation only checks SW_GCSR.
+> 
+> Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
+> Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+> ---
+> 
+> Tested on a Loongson 3A6000 running next-20261221.
+> 
+> Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
+> GSTAT and GINTC before the fix and fail with EINVAL afterwards.
+> Access to GCFG and CRMD is unchanged.  A KVM guest also booted
+> with identical serial output before and after the fix.
+> 
+>   arch/loongarch/kvm/main.c | 23 ++++++++++++++++++-----
+>   1 file changed, 18 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
+> index fb3dc8237499..7b7f0fca5bf4 100644
+> --- a/arch/loongarch/kvm/main.c
+> +++ b/arch/loongarch/kvm/main.c
+> @@ -39,15 +39,28 @@ static inline void set_gcsr_hw_flag(int csr)
+>   		gcsr_flag[csr] |= HW_GCSR;
+>   }
+>   
+> +static inline void set_gcsr_invalid_flag(int csr)
+> +{
+> +	if (csr < CSR_MAX_NUMS)
+> +		gcsr_flag[csr] |= INVALID_GCSR;
+> +}
+> +
+>   /*
+> - * The default value of gcsr_flag[CSR] is 0, and we use this
+> - * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
+> - * gcsr is software or hardware. It will be used by get/set_gcsr,
+> - * if gcsr_flag is HW we should use gcsrrd/gcsrwr to access it,
+> - * else use software csr to emulate it.
+> + * SW_GCSR and HW_GCSR identify guest CSRs emulated in software
+> + * and implemented in hardware, respectively.  Unregistered CSR
+> + * slots remain accessible through ONE_REG unless explicitly
+> + * marked with INVALID_GCSR.
+>    */
+Hi Tao,
 
-Agree. If the iommu setup also reuses HPA_LIST_INFO (new proposal), then
-the structure/helpers prepared for SPDM/IDE should be done earlier based 
-on the order of these patch series.
+yes, this is a problem.
+can we remove modification with comments to backport to stable kernel 
+smoothly? The modification with comments can be added in later patch.
 
->>
->> diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
->> index 69ad796d13b3..c0b80bedd63b 100644
->> --- a/arch/x86/include/asm/tdx.h
->> +++ b/arch/x86/include/asm/tdx.h
->> @@ -163,6 +163,25 @@ struct tdx_td {
->>   	int tdcx_nr_pages;
->>   };
->>
->> +#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
-
-I prefer to use TDX_HPA_LIST_MAX_NR_ENTRIES, which is less confusing.
-
->> +#define TDX_HPA_LIST_ENTRY_ORDER	GENMASK_U64(4, 0)
->> +
->> +/*
->> + * TDX module in-memory ABI to specify the memory being added to the TDX
->> + * module. An array of HPAs, each element points to a naturally aligned
->> + * chunk of 2^order 4K pages, with the order in the low bits.
->> + */
->> +struct tdx_hpa_list {
->> +	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
->> +};
->> +
->> +static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
->> +
->> +static inline u64 tdx_hpa_list_entry(phys_addr_t pa, unsigned int order)
->> +{
->> +	return pa | (order & TDX_HPA_LIST_ENTRY_ORDER);
->> +}
->> +
->>   #define TDX_IOMMU_MT_IQ_NR	2
->>   #define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) -
->> TDX_IOMMU_MT_IQ_NR)
->>
->> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
->> index 293a37041373..a55709015921 100644
->> --- a/arch/x86/virt/vmx/tdx/tdx.c
->> +++ b/arch/x86/virt/vmx/tdx/tdx.c
->> @@ -1218,28 +1218,16 @@ static __init int init_tdmrs(struct tdmr_info_list
->> *tdmr_list)
->>   	return 0;
->>   }
->>
->> -#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
->> -
->> -/*
->> - * TDX module in-memory ABI to specify the memory being added to the TDX
->> - * module. An array of HPAs, each element points to a 4K page.
->> - */
->> -struct tdx_hpa_list {
->> -	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
->> -};
->> -
->> -static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
->> -
->>   #define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
->>   #define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
->>   #define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
->>
->> -static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
->> -				   unsigned int nr_pages)
->> +static u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
->> +			    unsigned int nr_entries)
->>   {
->>   	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
->>   	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
->> -	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
->> +	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_entries - 1);
->>   }
->>
->>   static __init int tdx_ext_mem_add(struct tdx_hpa_list *hpa_list,
->> @@ -1327,7 +1315,8 @@ static __init int tdx_ext_mem_setup(void)
->>   		unsigned int i;
->>
->>   		for (i = 0; i < chunk_pages; i++)
->> -			hpa_list->phys[i] = page_to_phys(chunk + i);
->> +			hpa_list->phys[i] =
->> +				tdx_hpa_list_entry(page_to_phys(chunk + i), 0);
->>
->>   		ret = tdx_ext_mem_add(hpa_list, chunk_pages);
->>   		if (ret) {
->> -- 
->> 2.53.0
->>
->> Thanks,
->> baolu
+Regards
+Bibo Mao
+>   static void kvm_init_gcsr_flag(void)
+>   {
+> +	/*
+> +	 * KVM uses these slots to save and restore Root.GSTAT and
+> +	 * Root.GINTC during vCPU context switches.  Keep them
+> +	 * inaccessible through ONE_REG.
+> +	 */
+> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
+> +	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
+> +
+>   	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
+>   	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
+>   	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
+> 
 
