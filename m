@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996664;
-	b=wdPRK7q9ofXqA2oLPkEqYo2YEQOAktG17EaiQYrzaO+k+6TU0yfFYL5GAeePF70RIdfl
-	 Yb0xCMjdSIZV8m6F1GmshU8Ess2fqF1P4Ge6qhQRbVPtTzMvustds0a70qzIwJV++VWx6
-	 UlNaSoojmSzD+a/tNiVOv8YkUfR4nShFieyyQyg9l0/09nYjVDws9Zooyl9t/NT/3QvDU
-	 ugeHYv2sr22DpOCD/MlOiid6GGcyh7cqk+GJ3z0ZjbKHAhC2jgLZZqFtp6UdVVzdPdDPS
-	 Stf02zGP0oqDSQo5VcIL+PCj/bwkotnTycmkFTsqlzdW/YRC1aePDABXBsZverAt7qw==
+	t=1797996667;
+	b=tb+YQXWnvo8g+jt10L6lkdPnz2IvMtQNxm4fUCSJfeI+dvDJIv7BR4OlcYGmXPOJEoBO
+	 dND6s63c6QLXNiijeiqfdFUhWC/mvnnxJF1SvoO8qbxqaga29IWDedODIG1uWoEV9wcy+
+	 hDD/CJFdv+BRx/DJKpL4hGwLxg1sz34TMuf0usVLA0b5oQdou+lWnPOPdTe1afPaIgSv1
+	 I9fdJeu4VtpgYJ6foN+uLRLwxb1OybbWXIP9uW8Bq9TZB5falK27E7qr4Zl4JKuCuXn4N
+	 IrvQ4/KjRcJ+dHBcEvgY03OCArWhZL/7HlAUJ/+XYbAj1bGubBpAVSjg/1WfaAvwkIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996667;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=OmLhk44bClY5NFK535S5ngAhBBL2hJMOjxC5BbHAhXI=;
-	b=zepwo3sOX4pfQZNfR+oL0XmzpAT07IJuuRQRu39V6ehIsvR69fyYOCkg4Cdw0JkRbpYS
-	 8JZ5+g19YvHl+LjRXS0kZJOBrmBIFBk8+fdObdOhHlEylQihYOvHWh4Yi4IO6GTAVsaqE
-	 +n4L1mHv+SHTHzsV2Ly830Ms/vMHXDvqNlW/Gr2BCcNdll31rirgWQPCgp1jsLYrVoUYv
-	 X012Vhp8bhQMoN3BH2oSR1Hya1EVoaWSIvDbUWrbpnGMc3IBkd0Akw5yI5v1BAKW/4T40
-	 OFBBRa8PMebXxljw5X+aOe0OJDiCo8PPfUA9s0esy4ypfp6rgzoKga8KZWxzGvE/3cw==
+	bh=hqOHv/P0FHiCZAJQztdCjU2cgx0iyj+79swf4PrNejk=;
+	b=5q9yODR1YxghF+gWbuVqHl1R0YJoIHaRre7o3JlyNi6dWvSBNSUpJFgBWsTNRLPaei/y
+	 vcsiFC4rfV9d4RII/LM6EguxMyuAIttCV1cg2eYTHYJD2KFzjV0cm096Nt6cZfE8Yc/m0
+	 xSUmvW+h3paklQJ+x6/amUr5iRryYRqmtq+rNnUGqq3lMG7jDoj2U/050VXcZ6nAYUVsL
+	 FezU94/UxwZPEUoT/ekW7Q4I59WMmcoD76WbAkvUP5coqSLUm20Kyk3Gr2Q1bWYD5ON23
+	 sMDTizOsHbix+/Hciu7LmSKjhFPEkVtjiNHGa8JrPgM0YzH6dbGMQ926QDr2PDVGTsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="JoSus/xi";
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LfQGlLRC;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F643606A337
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F643606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9877F606A680
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:31:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9877F606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoSus/xi
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LfQGlLRC
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=OmLhk44bClY5NFK535S5ngAhBBL2hJMOjxC5BbHAhXI=;
-	b=JoSus/xij4pG47lxDmUt2JplfEnAQJn2yYQipPKvih7ldHJ0S2wMuBOXgIcgB5jFjwaWltlL/
-	DKsyxnngI09tgFElk/nYA0TrM/IL5LS8PHeGYX94kmA0nSEQM9mjwGT4rDQH6R2H4zchBxost/R
-	G5xecEWdU0ch1OvpiKyUrBg=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY05w5tz1prM0;
-	Wed, 23 Dec 2026 11:29:24 +0800 (CST)
+	bh=hqOHv/P0FHiCZAJQztdCjU2cgx0iyj+79swf4PrNejk=;
+	b=LfQGlLRCIod3Igi8mqTkFO5zafbHpBpAKI/1mliZYmekjBenVcrXyimPG8FoRyE4QQKYe26z/
+	AOzxR2GkIPLnxuLta2KgqimEcPuHx/1RajZ0Rg9HdRaLcWxC1z1n3wJoHiedWVmLZPhbRrDoh5C
+	sEf8QcIe+5rkV1UHCWHXK3o=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY1401qzKmZQ;
+	Wed, 23 Dec 2026 11:29:25 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2810D4057B;
-	Wed, 23 Dec 2026 11:31:01 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 763A440561;
+	Wed, 23 Dec 2026 11:31:03 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:59 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:31:01 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 26/86] KVM: arm64: pvm: Emulate EL1 translation registers
-Date: Wed, 23 Dec 2026 11:28:34 +0800
-Message-ID: <20261223032939.2588-27-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 27/86] KVM: arm64: pvm: Emulate SCTLR_EL1
+Date: Wed, 23 Dec 2026 11:28:35 +0800
+Message-ID: <20261223032939.2588-28-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -84,90 +84,68 @@ X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
 
 From: Xiaodong Xie <xiexiaodong16@huawei.com>
 
-The guest's TTBRs point to its own page tables while the hardware
-TTBRs point to the shadow tables. Emulate TTBR0_EL1, TTBR1_EL1,
-TCR_EL1 and MAIR_EL1 from the vCPU context used by the shadow MMU.
+The shadow walker expects little-endian descriptors and both guest
+modes run little-endian. SCTLR_EL1.A must stay clear as its alignment
+checks would also apply to the host exit path (DDI0487M.c D24.2.174).
 
-The shadow walker uses non-LPA2 descriptors and applies hierarchical
-permissions. Clear TCR_EL1.DS, HPD0 and HPD1 on both guest writes and
-userspace restore. PVM hides FEAT_HPDS, making HPD0 and HPD1 RES0
-(DDI0487M.c D24.2.193).
-
-Hide TCR2_EL1 from userspace as the shadow MMU has no guest TCR2_EL1
-state to apply or restore.
+Clear EE, E0E and A on guest writes and treat the controls for BTI,
+MTE, LS64, MOPS, SPECRES and FPMR as RES0. Reject a userspace restore
+with any of these bits set, as PVM cannot honour that state.
 
 Signed-off-by: Xiaodong Xie <xiexiaodong16@huawei.com>
 Co-developed-by: Kunkun Jiang <jiangkunkun@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/sys_regs.c | 36 +++++++++++++++++++++++++++++++-----
- 1 file changed, 31 insertions(+), 5 deletions(-)
+ arch/arm64/kvm/sys_regs.c | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index aaa8ba000056..a2467bc59760 100644
+index a2467bc59760..d69d7491f579 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -539,6 +539,28 @@ static bool access_rw(struct kvm_vcpu *vcpu,
- 	return true;
+@@ -635,6 +635,35 @@ static void get_access_mask(const struct sys_reg_desc *r, u64 *mask, u64 *shift)
+ 	}
  }
  
-+static int set_tcr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
-+		   u64 val)
++/* PVM requires little-endian guests with A clear and hides these features. */
++#define PVM_SCTLR_UNSUPPORTED	(SCTLR_ELx_A | SCTLR_ELx_EE | SCTLR_EL1_E0E | \
++				 SCTLR_EL1_BT0 | SCTLR_EL1_BT1 | \
++				 SCTLR_EL1_ATA | SCTLR_EL1_ATA0 | \
++				 SCTLR_EL1_TCF_MASK | SCTLR_EL1_TCF0_MASK | \
++				 SCTLR_EL1_EnALS | SCTLR_EL1_EnASR | \
++				 SCTLR_EL1_EnAS0 | SCTLR_EL1_MSCEn | \
++				 SCTLR_EL1_EnRCTX | SCTLR_EL1_EnFPM)
++
++static bool pvm_access_sctlr(struct kvm_vcpu *vcpu,
++			     struct sys_reg_params *p,
++			     const struct sys_reg_desc *r)
 +{
-+	/* PVM uses non-LPA2 descriptors and applies hierarchical permissions. */
-+	if (is_pvm_mode())
-+		val &= ~(TCR_EL1_DS | TCR_EL1_HPD0 | TCR_EL1_HPD1);
++	if (p->is_write)
++		p->regval &= ~PVM_SCTLR_UNSUPPORTED;
++
++	return access_rw(vcpu, p, r);
++}
++
++static int set_sctlr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
++		     u64 val)
++{
++	if (is_pvm_mode() && (val & PVM_SCTLR_UNSUPPORTED))
++		return -EINVAL;
 +
 +	__vcpu_assign_sys_reg(vcpu, r->reg, val);
 +	return 0;
 +}
 +
-+static bool pvm_access_tcr(struct kvm_vcpu *vcpu,
-+			  struct sys_reg_params *p,
-+			  const struct sys_reg_desc *r)
-+{
-+	if (!p->is_write)
-+		return access_rw(vcpu, p, r);
-+
-+	set_tcr(vcpu, r, p->regval);
-+	return true;
-+}
-+
- static int set_vbar(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
- 		    u64 val)
- {
-@@ -3112,7 +3134,7 @@ static unsigned int s1poe_el2_visibility(const struct kvm_vcpu *vcpu,
- static unsigned int tcr2_visibility(const struct kvm_vcpu *vcpu,
- 				    const struct sys_reg_desc *rd)
- {
--	if (kvm_has_tcr2(vcpu->kvm))
-+	if (!is_pvm_mode() && kvm_has_tcr2(vcpu->kvm))
- 		return 0;
+ /*
+  * Generic accessor for VM registers. Only called as long as HCR_EL2_TVM
+  * is set. If the guest enables the MMU, we stop trapping the VM
+@@ -3582,7 +3611,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	ID_UNALLOCATED(7,6),
+ 	ID_UNALLOCATED(7,7),
  
- 	return REG_HIDDEN;
-@@ -3573,9 +3595,12 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	{ SYS_DESC(SYS_TRFCR_EL1), undef_access },
- 	{ SYS_DESC(SYS_SMPRI_EL1), undef_access },
- 	{ SYS_DESC(SYS_SMCR_EL1), undef_access },
--	{ SYS_DESC(SYS_TTBR0_EL1), access_vm_reg, reset_unknown, TTBR0_EL1 },
--	{ SYS_DESC(SYS_TTBR1_EL1), access_vm_reg, reset_unknown, TTBR1_EL1 },
--	{ SYS_DESC(SYS_TCR_EL1), access_vm_reg, reset_val, TCR_EL1, 0 },
-+	{ SYS_DESC(SYS_TTBR0_EL1), access_vm_reg, reset_unknown, TTBR0_EL1,
-+	  .pvm_access = access_rw },
-+	{ SYS_DESC(SYS_TTBR1_EL1), access_vm_reg, reset_unknown, TTBR1_EL1,
-+	  .pvm_access = access_rw },
-+	{ SYS_DESC(SYS_TCR_EL1), access_vm_reg, reset_val, TCR_EL1, 0,
-+	  .set_user = set_tcr, .pvm_access = pvm_access_tcr },
- 	{ SYS_DESC(SYS_TCR2_EL1), access_vm_reg, reset_val, TCR2_EL1, 0,
- 	  .visibility = tcr2_visibility },
- 
-@@ -3648,7 +3673,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	{ PMU_SYS_REG(PMMIR_EL1), .access = access_pmmir, .reset = NULL,
- 	  .get_user = get_pmmir, .set_user = set_pmmir },
- 
--	{ SYS_DESC(SYS_MAIR_EL1), access_vm_reg, reset_unknown, MAIR_EL1 },
-+	{ SYS_DESC(SYS_MAIR_EL1), access_vm_reg, reset_unknown, MAIR_EL1,
-+	  .pvm_access = access_rw },
- 	{ SYS_DESC(SYS_PIRE0_EL1), NULL, reset_unknown, PIRE0_EL1,
- 	  .visibility = s1pie_visibility },
- 	{ SYS_DESC(SYS_PIR_EL1), NULL, reset_unknown, PIR_EL1,
+-	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078 },
++	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078,
++	  .set_user = set_sctlr, .pvm_access = pvm_access_sctlr },
+ 	{ SYS_DESC(SYS_ACTLR_EL1), access_actlr, reset_actlr, ACTLR_EL1 },
+ 	{ SYS_DESC(SYS_CPACR_EL1), NULL, reset_val, CPACR_EL1, 0 },
+ 	{ SYS_DESC(SYS_SCTLR2_EL1), access_vm_reg, reset_val, SCTLR2_EL1, 0,
