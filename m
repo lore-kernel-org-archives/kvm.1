@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014097;
-	b=TTNOfp4eLjaBa1zKQ/d/d3D0fQvcTqZ/GzXVNx9cTLicGIsfpkevLOiTg8Nflu5qVg61
-	 6Mu9hAcTHPOyE0B0o4LzniVGBBAyV9k/obpoYFQ4fzZvZzfGE5UMQDADijYG0KIe6/eDC
-	 A1TpbA6wUIPQtdAl9wzzgxw5ZeIlSf5l2BLEwcXaYl3AFsufY74kdG/O2yTFYw3fv9NFJ
-	 f5O+Aw+s7o3uaA7rwklnq5x1hGxVn2RKY3sB0u5kG7rmZmp+wK6AMr0o2CLypfAmIK4kY
-	 VyDMG3km6mPHwPBgVPaMPzQtoXhwoE7f8yrVgVbFwa9beDBS34gHan4boTUCY9WKxsQ==
+	t=1798014110;
+	b=Fhw2YWbmeX/+VDHtgiQxY3PPQmmXPtrjiAWUMoXh4jdjZex2u3IBcaFdY9VgA2CfLRkq
+	 BqwuekIEpiwai1fC2QSwf3uJUzJPImFrXZEiNnm+vL8FXCj+YvhpEeEYDdzP6SoCZEz3F
+	 RvTsAPIh7AsL3mcvizjE/KyatF1+Bs+ZiYy/I1lsWtz9ZJBQMfwcPYvvMtHzY93Pq0uJL
+	 F0E5292/E06mv1fqnFE/UfjQRtNU973K+Ai25B/VTXcThjUmmyUBNMUQ5RGxtyxAwtGuV
+	 +XV7A6KF3Iu/T5BDxI1Q0LM6W6WalpbsNYmlO8jm7BrefDLi4NespEbp5cmASiITrVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014097;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wFT3O5SZtKauO+WPMz0idpbMD6Zb6wm2bkGMy7MdAKc=;
-	b=JDJkaad9fqepnvQ3JHIVILQrwTwJVzz0UekIr0sozfP6OQgr2J/JbKiUoG522jYzArs0
-	 kfPZKtYsvGHiNfu6NVEY1htTE1HIuXppNeO+G3GBbqEWpw5OByL/owqbzAf00N5wPh0MV
-	 mWzfz85erJSpjJIJPYArtdBLqeax752pFUaIZHXGwlv6+GTNRSsJU40NmaxgNsBWMIQc/
-	 1B7XQpjEk11O4eB7dpvz85IwZDTfrPKd9BQFP8m6U4NNRIFzCbgtLLzZ5oS9bUKv8nV1j
-	 emf2Vj2/P/wBHDSozzlg6nRQwI3a3usct7fj5PnY++DvDHuoTEJ5geTVx+CROFex9vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014110;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZzFnVUz90jKcb2QTTrDTunUyRZ3vGVw9fq8bxOMgkLI=;
+	b=n/8CnhAXtSVsWmtnDzijAminFMGep5UDu2grRvQF+jz9rUkWALn4OMvDnOtAzSUrEtAm
+	 zunn6D5GN57SMO9aUSdiB64h0b6kBxIyLz7G64AmA+++Pt6+c/yGXEOKDdXJwRylbC3X+
+	 Lx7ZigpZBYdyIvhnvWEUoXkJtJO8chNFxMCp3+YrGe/AS1E9pmX5siyyTTxfz/NdSY1qQ
+	 OCaHTehpXBwgv+D/0GyqHOaq313d2bg1YimIXB2Whdx91tIfBWhTyynlQrfhLhJpqZ5Lp
+	 BO6uJeov0QE7ClvfEf8cE7YbYELQVulqRV1dx3nv0kzX+oZEvPbSC7h4aZFlHVz89Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rv52Q4sX;
-	arc=none smtp.remote-ip=95.215.58.17
-Received: from mta1.migadu.com (out-17.mta1.migadu.com [95.215.58.17])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVU2iSeq;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60232606A31A
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 08:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60232606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A80606A31A;
+	Wed, 23 Dec 2026 08:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A80606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rv52Q4sX
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=R45nAKN2kl9GZGCkcmSk5oO5zmVkm1XRnPsb5STtEH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798014094; v=1; x=1798618894;
- b=rv52Q4sXmagJZamuknhevMI2qkvdlkCH5fp52OziNIcCentmTV3+rmWgvg2fBlIo9gWBNQb9
- 2i4yAjAFj2W+C0an1OGvGACzy3EDiTEy2qtWoYDwF1fgeDtoAo9UKKO6aWnQuKKi4KRw1fjPxNm
- E2ajR40jsDW2G4AKo/e5FdQg=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4a57ed75d2a715e6;
-	Wed, 23 Dec 2026 08:21:34 +0000
-X-Mizu-Trace-ID: 4a57ed75d2a715e6
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: zhaotianrui@loongson.cn,
-	maobibo@loongson.cn,
-	chenhuacai@kernel.org
-Cc: kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	kernel@xen0n.name,
-	cui.tao@linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] LoongArch: KVM: Reject ONE_REG access to GSTAT and GINTC
-Date: Wed, 23 Dec 2026 16:21:26 +0800
-Message-ID: <20261223082126.1083046-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222131947.1014513-1-cui.tao@linux.dev>
-References: <20261222131947.1014513-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVU2iSeq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798014109; x=1829550109;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ZzFnVUz90jKcb2QTTrDTunUyRZ3vGVw9fq8bxOMgkLI=;
+  b=WVU2iSeqjHg4fpKUUiXNjGCOBaK9HJmsrLptGftjKOtetRgMjTq3g9rE
+   ZQpXr/1M97erJ8NofPD/GMfqzkcEYvbQK0lNzIkcaXmNwvgPjtAUeYBJg
+   zKUG7F3gmyg8mcVu/z3BOXB7wR0fpSiPmCx4pAwi/xMeedmaYQhM2b6J2
+   3cgnNSKHEqNkRGCiusb+WydaLVrMH20a0BQ3/OMQNzoXcld89z3ub7K7x
+   jktpKmpULZC4oI9MeyPfN4RRfZtANb6VabUWffLPUCLAqtzYB/Swf3uMH
+   nz7+jpE1pRKEF0KQSq4TCl3JewndpVmHetxauPUXfKg2r42em5KbxLx46
+   A==;
+X-CSE-ConnectionGUID: FCXPBSUES6CdocUKHAdlfw==
+X-CSE-MsgGUID: F4jogBDpTnG18/pw92pknw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7100307"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7100307"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:21:47 -0800
+X-CSE-ConnectionGUID: SwlT04kpQbmHV/INoPtCpA==
+X-CSE-MsgGUID: W4gSPF79S8G0rZwRyA1jiQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19330448"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:21:38 -0800
+Message-ID: <ec5fa10b-21e1-4a04-a28f-998a2aa9aec8@intel.com>
+Date: Wed, 23 Dec 2026 16:21:35 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,83 +72,205 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
+ timer frequency in hz and khz
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-2-seanjc@google.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Tao Cui <cuitao@kylinos.cn>
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> Add and use APIs to set the local APIC timer period (given a frequency)
+> instead of open coding the subtle HZ math in all external callers, and
+> make lapic_timer_period local to apic.c.  Provide APIs to specify the
+> frequency in both hertz and kilohertz so that Hyper-V and VMware code
+> aren't forced to lose precision.
+> 
+> Opportunistically take the frequency as a u64 to harden against the
+> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
+> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
+> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
+> silently overflow the 32-bit unsigned integer used by most callers.
+> 
+> Print out who set the period to maintain equivalent Hyper-V and VMware
+> functionality, and in general to make it easier to triage/debug issues.
+> 
+> Cc: Michael Kelley <mhklinux@outlook.com>
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
 
-KVM reuses the guest CSR slots for GSTAT and GINTC to save and
-restore Root.GSTAT and Root.GINTC during vCPU context switches.
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 
-Neither CSR is registered in kvm_init_gcsr_flag(), so their flags
-default to zero.  Since _kvm_getcsr() and _kvm_setcsr() only reject
-CSRs marked with INVALID_GCSR, userspace can read and overwrite
-both slots through KVM_GET_ONE_REG and KVM_SET_ONE_REG.
-
-On the next vCPU load, KVM writes the userspace-supplied values to
-the corresponding Root CSRs.
-
-For GSTAT, this can leave the hardware GID inconsistent with the
-VPID assigned by KVM, since __kvm_check_vpid() only updates the
-GID when assigning a new VPID.  For GINTC, direct writes bypass
-the masking applied when setting ESTAT, which only updates the
-virtual interrupt pending bits in GINTC.
-
-Mark both slots with INVALID_GCSR to reject direct userspace
-access.  KVM's internal accesses to these slots do not consult the
-flag table, and guest CSR emulation only checks SW_GCSR.
-
-Fixes: 1f4c39b9892e ("LoongArch: KVM: Implement vcpu load and vcpu put operations")
-Fixes: aac656857e9f ("LoongArch: KVM: Move host CSR_GSTAT save and restore in context switch")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
-
-Changes in v2:
-- Leave the existing comment above kvm_init_gcsr_flag() unchanged
-  to ease stable backports (Bibo Mao).
-
-Tested on a Loongson 3A6000 running next-20261221.
-
-Verified that KVM_GET_ONE_REG and KVM_SET_ONE_REG succeed for
-GSTAT and GINTC before the fix and fail with EINVAL afterwards.
-Access to GCFG and CRMD is unchanged.  A KVM guest also booted
-with identical serial output before and after the fix.
-
- arch/loongarch/kvm/main.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/arch/loongarch/kvm/main.c b/arch/loongarch/kvm/main.c
-index fb3dc8237499..ab3710a63939 100644
---- a/arch/loongarch/kvm/main.c
-+++ b/arch/loongarch/kvm/main.c
-@@ -39,6 +39,12 @@ static inline void set_gcsr_hw_flag(int csr)
- 		gcsr_flag[csr] |= HW_GCSR;
- }
- 
-+static inline void set_gcsr_invalid_flag(int csr)
-+{
-+	if (csr < CSR_MAX_NUMS)
-+		gcsr_flag[csr] |= INVALID_GCSR;
-+}
-+
- /*
-  * The default value of gcsr_flag[CSR] is 0, and we use this
-  * function to set the flag to 1 (SW_GCSR) or 2 (HW_GCSR) if the
-@@ -48,6 +54,14 @@ static inline void set_gcsr_hw_flag(int csr)
-  */
- static void kvm_init_gcsr_flag(void)
- {
-+	/*
-+	 * KVM uses these slots to save and restore Root.GSTAT and
-+	 * Root.GINTC during vCPU context switches.  Keep them
-+	 * inaccessible through ONE_REG.
-+	 */
-+	set_gcsr_invalid_flag(LOONGARCH_CSR_GSTAT);
-+	set_gcsr_invalid_flag(LOONGARCH_CSR_GINTC);
-+
- 	set_gcsr_hw_flag(LOONGARCH_CSR_CRMD);
- 	set_gcsr_hw_flag(LOONGARCH_CSR_PRMD);
- 	set_gcsr_hw_flag(LOONGARCH_CSR_EUEN);
--- 
-2.53.0
+> ---
+>  arch/x86/include/asm/apic.h    |  3 ++-
+>  arch/x86/kernel/apic/apic.c    | 19 ++++++++++++++++++-
+>  arch/x86/kernel/cpu/mshyperv.c |  5 +----
+>  arch/x86/kernel/cpu/vmware.c   |  4 +---
+>  arch/x86/kernel/jailhouse.c    |  2 +-
+>  arch/x86/kernel/tsc.c          |  2 +-
+>  arch/x86/kernel/tsc_msr.c      |  2 +-
+>  7 files changed, 25 insertions(+), 12 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/apic.h b/arch/x86/include/asm/apic.h
+> index 9cd493d467d4..6946220a6008 100644
+> --- a/arch/x86/include/asm/apic.h
+> +++ b/arch/x86/include/asm/apic.h
+> @@ -63,7 +63,6 @@ extern int apic_verbosity;
+>  extern int local_apic_timer_c2_ok;
+>  
+>  extern bool apic_is_disabled;
+> -extern unsigned int lapic_timer_period;
+>  
+>  extern enum apic_intr_mode_id apic_intr_mode;
+>  enum apic_intr_mode_id {
+> @@ -138,6 +137,8 @@ void register_lapic_address(unsigned long address);
+>  extern void setup_boot_APIC_clock(void);
+>  extern void setup_secondary_APIC_clock(void);
+>  extern void lapic_update_tsc_freq(void);
+> +extern void apic_set_timer_frequency_hz(u64 freq_hz, const char *source);
+> +extern void apic_set_timer_frequency_khz(u64 freq_khz, const char *source);
+>  
+>  #ifdef CONFIG_X86_64
+>  static inline bool apic_force_enable(unsigned long addr)
+> diff --git a/arch/x86/kernel/apic/apic.c b/arch/x86/kernel/apic/apic.c
+> index 90025451ace2..9239dca91c41 100644
+> --- a/arch/x86/kernel/apic/apic.c
+> +++ b/arch/x86/kernel/apic/apic.c
+> @@ -37,6 +37,7 @@
+>  #include <linux/smp.h>
+>  #include <linux/mm.h>
+>  #include <linux/kvm_types.h>
+> +#include <linux/units.h>
+>  
+>  #include <xen/xen.h>
+>  
+> @@ -176,7 +177,7 @@ static struct resource lapic_resource = {
+>  };
+>  
+>  /* Measured in ticks per HZ. */
+> -unsigned int lapic_timer_period = 0;
+> +static unsigned int lapic_timer_period;
+>  
+>  static void apic_pm_activate(void);
+>  
+> @@ -796,6 +797,22 @@ bool __init apic_needs_pit(void)
+>  	return lapic_timer_period == 0;
+>  }
+>  
+> +void apic_set_timer_frequency_hz(u64 freq_hz, const char *source)
+> +{
+> +	u32 f_remainder;
+> +	u64 f_khz = div_u64_rem(freq_hz, HZ_PER_KHZ, &f_remainder);
+> +
+> +	lapic_timer_period = div_u64(freq_hz, HZ);
+> +
+> +	pr_info("Local APIC Timer Frequency set to %llu.%03u KHz (from '%s').\n",
+> +		f_khz, f_remainder, source);
+> +}
+> +
+> +void apic_set_timer_frequency_khz(u64 freq_khz, const char *source)
+> +{
+> +	apic_set_timer_frequency_hz(freq_khz * HZ_PER_KHZ, source);
+> +}
+> +
+>  static int __init calibrate_APIC_clock(void)
+>  {
+>  	struct clock_event_device *levt = this_cpu_ptr(&lapic_events);
+> diff --git a/arch/x86/kernel/cpu/mshyperv.c b/arch/x86/kernel/cpu/mshyperv.c
+> index 185d4f677ec0..cadc7f872b4f 100644
+> --- a/arch/x86/kernel/cpu/mshyperv.c
+> +++ b/arch/x86/kernel/cpu/mshyperv.c
+> @@ -646,10 +646,7 @@ static void __init ms_hyperv_init_platform(void)
+>  		u64	hv_lapic_frequency;
+>  
+>  		rdmsrq(HV_X64_MSR_APIC_FREQUENCY, hv_lapic_frequency);
+> -		hv_lapic_frequency = div_u64(hv_lapic_frequency, HZ);
+> -		lapic_timer_period = hv_lapic_frequency;
+> -		pr_info("Hyper-V: LAPIC Timer Frequency: %#x\n",
+> -			lapic_timer_period);
+> +		apic_set_timer_frequency_hz(hv_lapic_frequency, "Hyper-V hypervisor");
+>  	}
+>  
+>  	register_nmi_handler(NMI_UNKNOWN, hv_nmi_unknown, NMI_FLAG_FIRST,
+> diff --git a/arch/x86/kernel/cpu/vmware.c b/arch/x86/kernel/cpu/vmware.c
+> index 34b73573b108..22842bf5b59e 100644
+> --- a/arch/x86/kernel/cpu/vmware.c
+> +++ b/arch/x86/kernel/cpu/vmware.c
+> @@ -424,9 +424,7 @@ static void __init vmware_platform_setup(void)
+>  
+>  #ifdef CONFIG_X86_LOCAL_APIC
+>  		/* Skip lapic calibration since we know the bus frequency. */
+> -		lapic_timer_period = ecx / HZ;
+> -		pr_info("Host bus clock speed read from hypervisor : %u Hz\n",
+> -			ecx);
+> +		apic_set_timer_frequency_hz(ecx, "VMware hypervisor");
+>  #endif
+>  	} else {
+>  		pr_warn("Failed to get TSC freq from the hypervisor\n");
+> diff --git a/arch/x86/kernel/jailhouse.c b/arch/x86/kernel/jailhouse.c
+> index f58ce9220e0f..615a1f25c83a 100644
+> --- a/arch/x86/kernel/jailhouse.c
+> +++ b/arch/x86/kernel/jailhouse.c
+> @@ -65,7 +65,7 @@ static void jailhouse_get_wallclock(struct timespec64 *now)
+>  
+>  static void __init jailhouse_timer_init(void)
+>  {
+> -	lapic_timer_period = setup_data.v1.apic_khz * (1000 / HZ);
+> +	apic_set_timer_frequency_khz(setup_data.v1.apic_khz, "Jailhouse hypervisor");
+>  }
+>  
+>  static unsigned long jailhouse_get_tsc(void)
+> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
+> index 723347e2cf7f..63e26805f8dd 100644
+> --- a/arch/x86/kernel/tsc.c
+> +++ b/arch/x86/kernel/tsc.c
+> @@ -717,7 +717,7 @@ unsigned long native_calibrate_tsc(void)
+>  	 * lapic_timer_period here to avoid having to calibrate the APIC
+>  	 * timer later.
+>  	 */
+> -	lapic_timer_period = crystal_khz * 1000 / HZ;
+> +	apic_set_timer_frequency_khz(crystal_khz, "CPUID 0x15/0x16");
+>  #endif
+>  
+>  	return crystal_khz * ebx_numerator / eax_denominator;
+> diff --git a/arch/x86/kernel/tsc_msr.c b/arch/x86/kernel/tsc_msr.c
+> index d74743c8d2a4..4bd5f2ae656b 100644
+> --- a/arch/x86/kernel/tsc_msr.c
+> +++ b/arch/x86/kernel/tsc_msr.c
+> @@ -212,7 +212,7 @@ unsigned long cpu_khz_from_msr(void)
+>  		pr_err("Error MSR_FSB_FREQ index %d is unknown\n", index);
+>  
+>  #ifdef CONFIG_X86_LOCAL_APIC
+> -	lapic_timer_period = (freq * 1000) / HZ;
+> +	apic_set_timer_frequency_khz(freq, "MSR_FSB_FREQ");
+>  #endif
+>  
+>  	/*
 
