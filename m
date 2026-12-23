@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022690;
-	b=29z976OLlZURI8VUp2w1Y8LYvmqnHkqQvu5qRgM2GLMSPT1m8NPzmnhJykElX0wuySNJ
-	 0CMfT0HLVxlTCU4GBp433QXLxptqDlZWORnP606ZjqdBHfMs3/ibJiHXoK8F91fpK3J7s
-	 ygG+VGoOEIpXUXOQOuKpbCQVziRvj1iFseRc7MmMTnBsUFKMhS2RsTPalJhdrXOTf8EhF
-	 z0zKNlUsM40EQ+qNVKu/sj4vyNK0zdfMFgSgheIG438L3SufGM7yM7Phw2gDjYwCoiXKg
-	 i7gWg13tI5yC54O3r1NB+p5m3abrmeIOMg/7oZz4go1CoqHmPB111TPOg3xmo7h6Rbw==
+	t=1798022693;
+	b=ICNbor9VTCCdEFa2nTbR8ql+swwmmdhbQmL6wo9bcArKE6kaKrFCHb2NXRc/NNwZXs0p
+	 vsUpxIJjv+0guil/u+//mBk0TGP00nE7xnoGk9RZGlRLr+pIFu3jjPwJtlyPdxGf/srD2
+	 QSy7xSB6i/FNWbRGJkIn2zXSDpJrOzDbPQSuRRg0A6s8+tvnsBn9Wl1GK1i7ovuufVlsz
+	 BJWNqTwE5Hb9ac3Qv6nkbhN7cvM7VTl8bQIG3L7Ypv67Rw4rPasHpIcEtT205oZj9cFMa
+	 hSy2PRNw243C+jHvhe7IZg6TbDmXs2NR60ygLBhENYN6NbMuwNEDORkVIe0mIcElZtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8utZqSPFX7nlLgmKAv6tBfrqUJ7VrHEgyyuz4SQga1U=;
-	b=ATHa5IYh6LNNUqjb6bLSSN4VxIMLCqbz9JkrhP/Shg2C30Ny7OKxRWkPid2CEihrOGkb
-	 hKCUjIZHC+p01ArEQYazmGCOqyfrH6qn/c/ra30Evjb1ZerC4V/qu8/zIh7QV8PUkMMu7
-	 5uFj9as5EIf4HYIShCzZKu/31qdoMCui9E0WaAQRhLVe6H6VXm7g9Xi02qVC9sz+MmSgI
-	 UNr0AQxA9GRgN+/5B+u1quO5nyOhpryClfES9mDnBcuj9IrgeOTyfd/HYEL8QDug94QM/
-	 RESKW5XXQFiJwqdCuTJhmXWHZTQkQip8g55zj3dCzqB40ry90OtTWPE3khROMJeikoA==
+	bh=6WXRtnw8Rbz1tHcSQuPcuGjkUvlTu+a0Xt3s2X17kl8=;
+	b=r+38vgRTKkKDazLOj786jb49R9oEp5WhKfkQuTrhWLe2jckKYiA9xkgeragEKJJo8eWK
+	 jAbtFXozvMsVQep/U7ky1JBtt54DMt0RLLJv1j38nO+F9wC19pAfyU1pYYJ9GB0cpthBp
+	 30V9F73Km2Gz820Fd+D4STolQrFrFfx5ZLGZopbAtRbt0G2/QFXLCIUQV2/lBeZ6Xub8H
+	 3YjgXQGulQgH+zVX0lEICV4G2K/eavlRrFfZgBGKymg577QJsLRudyIVSWCVqVqMnQhc0
+	 75zgZuPrqhkBvWAJQU99ZUuFkpMbA+akQwG6v65qRghU+xcXTG3IfNFzGkJQfTrFEzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cDIMJ6/B";
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w0pHIW8F;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F620606A333
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 10:44:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F620606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE45C606A333
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 10:44:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE45C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDIMJ6/B
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7607efdb3so14884635ad.3
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 02:44:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w0pHIW8F
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso12255925ad.1
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 02:44:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798022689; x=1798627489; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798022692; x=1798627492; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8utZqSPFX7nlLgmKAv6tBfrqUJ7VrHEgyyuz4SQga1U=;
-        b=cDIMJ6/BTaVxIfQ+3k/rNmL5T4G1+EOmKXDfFEitapcKzBydFgFDUNZ5NpvrxlIUgC
-         h0B9/szBFkw26OZCOYW1E+CZmdTq7x2eX8m0PO6tAF/Yxze1A1MRva3Xwu2KzKeMVAzX
-         /Ccs9kt9tTYrCJVAVJ2Gf9K7QE9h8NRYtm54tENtAHjmQBfyi2RYduaoSEzKl0R0ziG7
-         lXOMbBRf+tvitm7NCiaCOOEGh9cWf6Eh9+EDfPo7qJGO3dejlLgEnwzgHIEm+QhviJ1I
-         Yfdh0nqIN3bgY05VW/kDb+QsuxrFA4lKOawrAHWYEUpSUakqOOG8GT+fNznIZPQlTA/x
-         6G5g==
+        bh=6WXRtnw8Rbz1tHcSQuPcuGjkUvlTu+a0Xt3s2X17kl8=;
+        b=w0pHIW8FlctXHDqXUvXvlgC2rQabfZAp+tn1k2kS3VAPhayIExaGxOMqWWQUdgmLOi
+         EBKJ7kbFD2Gj4fcudGkZMQmtNZFTyX5BhXDQ4rq4V26ilLXE3dVt+q7xy2iCWRmcHqkY
+         8mj6omIE6e15PV3fC8un98how2B7tMQPEC8K8jVatpkweqHR2SnDj3woi5dO8DPDVw5B
+         kKMuytuXs6V3Wj6ZYVypSX/dtN29OHXLSFARnCV+5kHINAMgapj/Y8RodW4t3M+Sj4ON
+         I2hW3H+Yhaf4eNF6aGrRbUfBZi11gAqi4kwobdMgocqdVicT6UFY46wM6MFGNhaB8cDm
+         FwFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798022689; x=1798627489;
+        d=1e100.net; s=20260707; t=1798022692; x=1798627492;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8utZqSPFX7nlLgmKAv6tBfrqUJ7VrHEgyyuz4SQga1U=;
-        b=qrPb3UDhw4Oa33ilf29RS1m1ZEaYPIUG/cvO4j3X8VgPPnpeVrEjh0nhCHPGcSyR0Y
-         Ewll0BcE/wC21lqZkVi5KlT2BUKNftUMAphn5sjArWiuo0ye4nHmP1E44DQoDwjpCH0X
-         DBJj1NkIpRwkpVfPt6wb/ZUvRyHaoE8TS19cSZ0TS0JIM8/dfsDyvWI/wwoco688Q0lg
-         7bpbOE93jWqEL+vWAzGbPnZYFFaDxd8jb9e8S7PDALb26jvbUyE5tWRurEPB9t14aBjS
-         Tq37eS5Uy3IRO9EZ2xIVHTIVU8XozcIJyhmU0JEpnpTspaYB6HgfNwzaXDmsID6LXlj8
-         Ij8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGIJ26fngojBYL/co5DehOYHB99gW/dRnckozONe+8QpScTU+qAZ7tob8+7A15Gz94UpSM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZhbELl/WSPXRmZImLZ+7aXVNQV/2UxK7vvoxskcASRGyg8Cv3
-	F0vnFUoXGCqDAumuC9Dhj77e9urytvkIPMOjLYQUqtB/yLI4Fyf7OInp
-X-Gm-Gg: AZFdTZf4z/CevM0b8RFfbtqUwaN0XTKoEgKqjlodvYjfR3Oz6aZ32P5HqcXAtJAjTsj
-	CzOJOSDowfh8g8NUFjCvysEBxyaAiixIpCz1bYmcLQHB0kokX2NwMuFl+eejtWaubZdANaWHhfW
-	G/7RHobvZlfbrs8Eo4paIirJ5D0IXt7MjBJzlIRJP+5WuNkk4ikX+TS1p14U8K6Uc2cNEu9+N0U
-	fUriLB44VgCm6cMFI494wXpXM1y+QAPk46UW5kh5Hcv5Mmz2eB5o+TwSLgt2aSdsQYT5LdcZEsL
-	b0YyJLL+hNo8J5x8KqsCotRPpRsGTBLyAihGsvjQFhuIQNUyyYnmpECyCwFp1FKDHmKjFr/7yZZ
-	w8D1K+F1Gv6IbzjqHpz91CfXLDS1CgpDU2GdpqYP9bIofYyEFXNLXIis3S53ts1L7IjjwcMqu5D
-	gwG6cy0rPPzE2/mXkY23sPWfbWdwpa64lEFIxpqMXBrhi3XGC6vbGP19VdSma+I2S0VDdxSFHjB
-	OZGeBT6rci8xSFz8NbyCnL7TW9eICjlTtLS8IIUeJ9ypkivCFkYC2wC1ff9b0i4/QoFMlaYGVj1
-	8kiMFcHjfBf7RP301xSGym0UhMIXESGIp0RQ9aqQEwlkuGKVuPm2LxTwPd767LJM5bsEkdzVxSD
-	jYXK+tfIBDorRMA==
-X-Received: by 2002:a17:903:32c8:b0:2f7:66ef:ed6c with SMTP id d9443c01a7336-2f7722fccafmr46246115ad.12.1798022689558;
-        Wed, 23 Dec 2026 02:44:49 -0800 (PST)
+        bh=6WXRtnw8Rbz1tHcSQuPcuGjkUvlTu+a0Xt3s2X17kl8=;
+        b=E7j1rADcMlgzdneIn8H7iYnkQ/0RrqvskHcf3D4FoYJ+5LVgBUOTAz2l7uee6jvaat
+         qWWDlgwvofCUkk9seUbiABQNjrx8gjlXuNc7Qw5nEeVNb1C7SOyOvla4YLJiK63OtN/u
+         D0FyRpc+nTtqiQoYhu9F35mY6E/O7k8RkpMyMAtqxVV1S1+oBHamA+wBxtKW1xx2bR9s
+         +LYiH7Kmp6nBWAAsndLkcJzzP8eIIhKX+8pmTRGLSZMIUguYhzsVTlcakk+iI2RWpkqw
+         ouStGkUq7eLW9lNyXwbv+hxL2H2pxgB112Y4rKaG9hUcM8oqTJQcJ9cTAZggmbxYhX9G
+         /XOg==
+X-Forwarded-Encrypted: i=1; AL+hErHdSQh7xw3XehMIBmYZfMzWyzN1EFY/+/DF5/zIzuz6kk+N9KPCv8bv9r8/7GcsYloSPs8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0rmS6dmAdIH+oJzTkzOmqNWtNwNwF9V3MJuwZJoST3dPSc4hN
+	UhaG51Cch993sOvOTa3qC2UD7JCGNAOxkJRT0Ao/3RqQmB8bOtxIlnDx
+X-Gm-Gg: AZFdTZdn4iG4qnwftAbflLNwcucrDDxlVVs0Sn7+s4T5q4Y9sagg1YAFOVCsjk8jE7W
+	ZvXElx/bNTbeeNfMh7rrdKoP39jhAeKjnVN9JYrVFwsckWQRyTnwYWkdMQV5KEkV4LKSfb1kHiD
+	06STbQfLq1XAmaqVKv4qMD4bO1RoKmVFdReYLQhbR4WxzYWChZDOQ0J8QgDzP8RlJo6RHumlnLN
+	czpmkgsj+iChK4kkvZrKnf7cd6/VqEK9W7OjnL+56AHAuc9qbjiLHcwMzrB2DqkVLIzzcIuM8z4
+	xLJpvhEbyEWGacC2Fp684V6YBK9E/WaQ/qyB435LmaaqbbK7LpEy4V4rjuopkH1rpScDtl6SvPC
+	oeq08RdEPEDHmq1S+aJoB8LwGgcmoXAjbA7jgn3j4aLuGPMgBo9S2dygiPT9bi/DFs4n68mqNZ1
+	a88QwJdxctGVP9y30+bcTd7n8dz0dYtqaxHgNzhejCGIW98HgPm4M7Ab3Ij0evsTTuupxIRh39q
+	lJZFvZBEY1+FQv2Z3AdktLlhR3ZFL6jNzjjiE/ovMFqhmlSpdwspFVL/BIyZoOh//MQxd+J5VOr
+	KeiVSV/p3g9GmntQJGOOh5QAF3iEhn47c0U+YFumYV67kUnL2GtlZkUOqSIQeU12G7s=
+X-Received: by 2002:a17:903:9cc:b0:2f7:5605:4f10 with SMTP id d9443c01a7336-2f772373befmr50218795ad.57.1798022692016;
+        Wed, 23 Dec 2026 02:44:52 -0800 (PST)
 Received: from LIKEXU-MC4 ([43.132.141.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm36740135ad.18.2026.12.23.02.44.47
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm36740135ad.18.2026.12.23.02.44.49
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 02:44:49 -0800 (PST)
+        Wed, 23 Dec 2026 02:44:51 -0800 (PST)
 From: Like Xu <like.xu.linux@gmail.com>
 X-Google-Original-From: Like Xu <likexu@tencent.com>
 To: Marc Zyngier <maz@kernel.org>,
@@ -90,9 +89,9 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org
-Subject: [PATCH 1/2] KVM: arm64: Hide AArch32 ID regs for NV guests
-Date: Wed, 23 Dec 2026 18:44:41 +0800
-Message-ID: <20261223104442.76038-2-likexu@tencent.com>
+Subject: [PATCH 2/2] KVM: arm64: selftests: Accept NV DoubleLock compatibility writes
+Date: Wed, 23 Dec 2026 18:44:42 +0800
+Message-ID: <20261223104442.76038-3-likexu@tencent.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261223104442.76038-1-likexu@tencent.com>
 References: <20261223104442.76038-1-likexu@tencent.com>
@@ -109,67 +108,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Like Xu <likexu@tencent.com>
 
-NV guests are AArch64-only at all exception levels, so KVM advertises
-ID_AA64PFR0_EL1.EL0 as AArch64-only even when the host supports AArch32
-at EL0. However, AArch32 ID register visibility and reset paths still
-follow host 32-bit EL0 support, leaving AArch32 ID registers non-zero
-and failing the aarch32_id_regs selftest on 32-bit-EL0-capable hosts.
+On hosts without FEAT_DoubleLock, KVM intentionally accepts a legacy
+DoubleLock=IMP write on NV vCPUs for migration compatibility while
+keeping the field NI. In set_id_regs, test_reg_set_fail() attempts to
+write IMP when DoubleLock is NI and fails because KVM_SET_ONE_REG
+returns 0 instead of -EINVAL.
 
-Treat AArch32 ID registers as RAZ/WI for NV vCPUs in
-aa32_id_visibility(), honor sysreg_visible_as_raz() in
-read_sanitised_id_dfr0_el1(), and gate ID_PFR1_EL1.GIC finalization on
-the VM's ID_AA64PFR0_EL1.EL0 feature instead of host capability.
+Validate that the compatibility write succeeds without modifying
+ID_AA64DFR0_EL1, then write a genuinely invalid value (1) and keep
+verifying that KVM rejects it with -EINVAL.
 
+Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
 Signed-off-by: Like Xu <likexu@tencent.com>
 ---
- arch/arm64/kvm/sys_regs.c       | 12 +++++++++---
- arch/arm64/kvm/vgic/vgic-init.c |  2 +-
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ .../testing/selftests/kvm/arm64/set_id_regs.c | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 20a3c02a9b360..01f4f48cab963 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2068,9 +2068,10 @@ static unsigned int aa32_id_visibility(const struct kvm_vcpu *vcpu,
- 	/*
- 	 * AArch32 ID registers are UNKNOWN if AArch32 isn't implemented at any
- 	 * EL. Promote to RAZ/WI in order to guarantee consistency between
--	 * systems.
-+	 * systems. NV guests are AArch64-only even when the host supports
-+	 * AArch32 at EL0.
- 	 */
--	if (!kvm_supports_32bit_el0())
-+	if (!kvm_supports_32bit_el0() || vcpu_has_nv(vcpu))
- 		return REG_RAZ | REG_USER_WI;
+diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+index 1d2cc25cb3f4c..b81523b98797a 100644
+--- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
++++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+@@ -425,6 +425,26 @@ static void test_reg_set_fail(struct kvm_vcpu *vcpu, u64 reg,
+ 	val |= ftr;
  
- 	return id_visibility(vcpu, r);
-@@ -2291,7 +2292,12 @@ static u64 read_sanitised_id_dfr0_el1(struct kvm_vcpu *vcpu,
- 				      const struct sys_reg_desc *rd)
- {
- 	u8 perfmon;
--	u64 val = read_sanitised_ftr_reg(SYS_ID_DFR0_EL1);
-+	u64 val;
+ 	r = __vcpu_set_reg(vcpu, reg, val);
 +
-+	if (sysreg_visible_as_raz(vcpu, rd))
-+		return 0;
++	/*
++	 * KVM accepts the incorrect DoubleLock=IMP value exposed by older NV
++	 * implementations for migration compatibility, but keeps the field NI.
++	 * Verify that compatibility write, then test a truly invalid value.
++	 */
++	if (vcpu_has_el2(vcpu) &&
++	    reg == KVM_ARM64_SYS_REG(SYS_ID_AA64DFR0_EL1) &&
++	    mask == ID_AA64DFR0_EL1_DoubleLock_MASK &&
++	    FIELD_GET(ID_AA64DFR0_EL1_DoubleLock, old_val) ==
++		ID_AA64DFR0_EL1_DoubleLock_NI &&
++	    FIELD_GET(ID_AA64DFR0_EL1_DoubleLock, val) ==
++		ID_AA64DFR0_EL1_DoubleLock_IMP) {
++		TEST_ASSERT_EQ(r, 0);
++		TEST_ASSERT_EQ(vcpu_get_reg(vcpu, reg), old_val);
 +
-+	val = read_sanitised_ftr_reg(SYS_ID_DFR0_EL1);
++		val = (old_val & ~mask) | (1ULL << shift);
++		r = __vcpu_set_reg(vcpu, reg, val);
++	}
++
+ 	TEST_ASSERT(r < 0 && errno == EINVAL,
+ 		    "Unexpected KVM_SET_ONE_REG error: r=%d, errno=%d", r, errno);
  
- 	val &= ~ID_DFR0_EL1_PerfMon_MASK;
- 	if (kvm_vcpu_has_pmu(vcpu)) {
-diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
-index 7050e274b7420..9700141564208 100644
---- a/arch/arm64/kvm/vgic/vgic-init.c
-+++ b/arch/arm64/kvm/vgic/vgic-init.c
-@@ -791,7 +791,7 @@ void kvm_vgic_finalize_idregs(struct kvm *kvm)
- 		break;
- 	case KVM_DEV_TYPE_ARM_VGIC_V3:
- 		aa64pfr0 |= SYS_FIELD_PREP_ENUM(ID_AA64PFR0_EL1, GIC, IMP);
--		if (kvm_supports_32bit_el0())
-+		if (kvm_has_feat(kvm, ID_AA64PFR0_EL1, EL0, AARCH32))
- 			pfr1 |= SYS_FIELD_PREP_ENUM(ID_PFR1_EL1, GIC, GICv3);
- 		break;
- 	case KVM_DEV_TYPE_ARM_VGIC_V5:
 -- 
 2.43.7
 
