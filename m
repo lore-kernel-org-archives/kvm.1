@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996648;
-	b=cFol8UgRvAbcB9xA3T7iGwwt/fdr8OfV4Wsgqi86eyyKZINW8hzjRcywN4pTIQ2gG+QC
-	 Lv5g8nzKaOlqe3CHU8OzJW8CmRj9BhJsZZW6Bjs1KW2gOKkNuJ/eyk+LGJk0g7xKI+cg8
-	 tlofKsYgTFCrA4J9hwbFQm5zn9wiXB1WppIOLG3FvzcEGh4mGC/57wfWjY+3a6D8xD5OF
-	 aomD5OiIKcEzO4i91w1jtdnegIC/LewPm8tP63bOTQQnqLIekHLw/lzB2R49kYdXvjj8K
-	 kC6+hdqjeUmCZ8fTjPGIyfcxQk4LgAUcOmQeA9bscZUECucQvTowVKqaY/0i0/sc89Q==
+	t=1797996651;
+	b=JrYjv/a8bvVm4th2X4yxbtCtGPII8azPVd955glG9xVr7SzEGtACrSBQGHkTl330rrWZ
+	 RR9Z1k7DYFUvI6eCYA3tBAGjOGZkER4dBxCNkXRQlasCCx6ViqSa+KzF3supGJdEnhvmh
+	 hBMIBz5faQwMxDzROop8qm7uO95a4+w0UdBnpda6HLeVhuYxEq6kZQVtN8EwrQrDy63oH
+	 8/ZI1UxMFMIA+IXrxp7uhS0rkLHII+paLUV4aIT+WH34U4UxzBt52jkJoosyTHaXQfSMJ
+	 X4ghIkfhbvfVv5DkFWPZGJRXRaZgD0d+P4uapN2/tDS48nUE9jWvNZcX47zB4pg7CEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996651;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=tA5njrAuMm+05WAUdAbUPhFNxWk4+WqFrtPOPNSpUIs=;
-	b=kHXzwAFwdiYd03w0vbuaJhyK/9Juk2hQlFVXlpWG5XR6hAN53BcK7r4VCVY5QtBbHhEA
-	 TOLJliJPLz48BR6/crKcAz+dyth9kvPKIA/G1VupCxxmGWyR0b5kZ2K7qalAJUJ5G/5FF
-	 hBPLij3bL6o6BI0+ph9V3mX0zfweu6M0LD9ngBieDYd0oeb4BYyo5xXwxOY4bjs7I13WE
-	 so6HMLmGukTTQBBXyAH1usSUULIVD69inzbcbOmJAbJtCTqef97jlby5dG1SXBt7EsN8B
-	 THSK8k3UHZgyVGCWoHMGLeN1VAE48tNf+UJL0Gto08cqZ/Pud+1WPCjLUWNcZugwZ/w==
+	bh=nJFAr58P7TxpwRr5JwR9aK33o7xThyM1sayHM7i0gtg=;
+	b=czPG8E+K7f+8rBQXjGyZ59Y2wp8kRbPKzrYIZPFVa3JjUhib+CjbgFvRVZlQ+hhyX0Oa
+	 lmyeAiwWmpIf3qO8iNXDSlcuxlhtMwBZhCdF2+pPsp3ZH5+uuxYh6Lb1AjwDAuQn+gVVX
+	 E9ZP9CJxqXuOTZ69tHEfck+UDYz7mN+nqi01X3NBGXMhbvFCPXar0xemBTEwgklq5QaYh
+	 gN2oRSS7e/eitK9EaS9DQxXEDAkxZk3dalBMeS89mV3q2X0TNl2DfKTnav7KsZLP6rvkm
+	 2ULgghqFmDVgWMB9rMi4FVjTjcAXvv7ohT65IlfTPKuk5EQ2HMscvtl2mLkoZWniSHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rZWL+Pjs;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IuaOiGF5;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BDD606A333
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BDD606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36E9606A33C
+	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 03:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F36E9606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rZWL+Pjs
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IuaOiGF5
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=tA5njrAuMm+05WAUdAbUPhFNxWk4+WqFrtPOPNSpUIs=;
-	b=rZWL+PjsHM7z22EnqZuHBDx1Z0VrpEcN4V8TfsDK+DGCN3YF8Oe1WCPbkj28+h2dtMBiKUKqh
-	DAv+MYmN4pVVWqqNVyASgh+s2S7Si3zb7cXbCdyfposWE2lr1cQNY7wH6R7jCQHvguy06MMiRfV
-	KTDEHUlVPiNosg3sQk1dKGU=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXr4Ht1z1T4H4;
-	Wed, 23 Dec 2026 11:29:16 +0800 (CST)
+	bh=nJFAr58P7TxpwRr5JwR9aK33o7xThyM1sayHM7i0gtg=;
+	b=IuaOiGF5EZkcr+Tp7fr7MsN+QYQq3bHvNhW1vSMIkoOYphkuJNULQ2x3La4FdWMvhpbHNQGWJ
+	GT73L7q1A/jy+n4we0q8qLGS8rLrMviyp3/ho/cuHv6FGtevZ4iWoXqaY7SKljYh1Kn538eTYmK
+	N2bidGVoqiQwW4nDEngs1Ac=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXd6WZbznTV6;
+	Wed, 23 Dec 2026 11:29:05 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 1B0DE40575;
-	Wed, 23 Dec 2026 11:30:46 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id B60F64057C;
+	Wed, 23 Dec 2026 11:30:41 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:43 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:39 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -62,9 +62,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 19/86] KVM: arm64: pvm: Emulate guest HVC instructions
-Date: Wed, 23 Dec 2026 11:28:27 +0800
-Message-ID: <20261223032939.2588-20-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 17/86] KVM: arm64: pvm: Reflect SVC, BRK and PC/SP alignment faults to EL1
+Date: Wed, 23 Dec 2026 11:28:25 +0800
+Message-ID: <20261223032939.2588-18-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -82,77 +82,142 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 
-An HVC taken to EL2 records the immediate in ESR_EL2 and leaves the
-return PC at the next instruction (Arm ARM, R_DKWPP and DDI0487M.c
-D24.2.45). At physical EL0, HVC is UNDEFINED and the PC still points
-at the HVC (Arm ARM, R_ZVTPR and R_LBLBR).
+SVC, BRK and PC/SP alignment faults reach the host's EL1 vectors from
+both guest modes. Queue a synchronous exception for guest EL1 with the
+original syndrome and return address.
 
-Inject UNDEF for guest userspace. For a guest kernel HVC, reconstruct
-the HVC64 syndrome from the instruction and request a PC increment
-before calling handle_hvc().
+BRK leaves the PC on the breakpoint (DDI0487M.c D2.7.3.2), whereas SVC
+advances it past the instruction (Arm ARM, R_DKWPP). If a pending
+physical SError defers the SVC, rewind the PC so the guest retries it.
 
-Return -EFAULT if the instruction fetch failed, as the UNKNOWN
-syndrome alone cannot identify the instruction.
+A PC alignment fault reports the full misaligned PC in both ELR and
+FAR (Arm ARM, R_MVTQT). Save FAR in hyp before a host fault can
+overwrite it and copy it to the guest's FAR_EL1.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/handle_exit.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ arch/arm64/kvm/handle_exit.c            | 29 +++++++++++++++++++++++++
+ arch/arm64/kvm/hyp/include/hyp/switch.h | 27 +++++++++++++++++------
+ arch/arm64/kvm/hyp/vhe/switch.c         |  1 +
+ 3 files changed, 50 insertions(+), 7 deletions(-)
 
 diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
-index e842fd02ff15..232335bdecc0 100644
+index 58f23cbe9a1d..e842fd02ff15 100644
 --- a/arch/arm64/kvm/handle_exit.c
 +++ b/arch/arm64/kvm/handle_exit.c
-@@ -13,6 +13,7 @@
- #include <linux/ubsan.h>
+@@ -203,6 +203,11 @@ static int kvm_handle_guest_debug(struct kvm_vcpu *vcpu)
+ 	struct kvm_run *run = vcpu->run;
+ 	u64 esr = kvm_vcpu_get_esr(vcpu);
  
- #include <asm/esr.h>
-+#include <asm/insn.h>
- #include <asm/exception.h>
- #include <asm/kvm_asm.h>
- #include <asm/kvm_emulate.h>
-@@ -239,6 +240,36 @@ static int kvm_handle_unknown_ec(struct kvm_vcpu *vcpu)
- 	return 1;
- }
- 
-+static int kvm_handle_unknown(struct kvm_vcpu *vcpu)
-+{
-+	u32 insn;
-+
-+	if (!is_pvm_mode())
-+		return kvm_handle_unknown_ec(vcpu);
-+
-+	if (!vcpu_mode_priv(vcpu)) {
-+		kvm_inject_undefined(vcpu);
++	if (is_pvm_mode() && ESR_ELx_EC(esr) == ESR_ELx_EC_BRK64) {
++		kvm_inject_sync(vcpu, esr);
 +		return 1;
 +	}
 +
-+	if (!vcpu->arch.trapped_insn_valid)
-+		return -EFAULT;
-+
-+	insn = vcpu->arch.trapped_insn;
-+	vcpu->arch.trapped_insn_valid = false;
-+
-+	if (aarch64_insn_is_hvc(insn)) {
-+		vcpu->arch.fault.esr_el2 = ESR_ELx_IL |
-+			(ESR_ELx_EC_HVC64 << ESR_ELx_EC_SHIFT) |
-+			aarch64_insn_decode_immediate(AARCH64_INSN_IMM_16, insn);
-+		/* HVC at EL0 leaves the return PC on the instruction. */
-+		kvm_incr_pc(vcpu);
-+		return handle_hvc(vcpu);
+ 	if (!vcpu->guest_debug && forward_debug_exception(vcpu))
+ 		return 1;
+ 
+@@ -305,6 +310,11 @@ static int kvm_handle_eret(struct kvm_vcpu *vcpu)
+ 
+ static int handle_svc(struct kvm_vcpu *vcpu)
+ {
++	if (is_pvm_mode()) {
++		kvm_inject_sync(vcpu, kvm_vcpu_get_esr(vcpu));
++		return 1;
 +	}
 +
-+	return kvm_handle_unknown_ec(vcpu);
+ 	/*
+ 	 * So far, SVC traps only for NV via HFGITR_EL2. A SVC from a
+ 	 * 32bit guest would be caught by vpcu_mode_is_bad_32bit(), so
+@@ -383,6 +393,23 @@ static int handle_other(struct kvm_vcpu *vcpu)
+ 	return 1;
+ }
+ 
++/*
++ * A PVM guest runs at physical EL0, so its alignment faults trap to the host
++ * instead of reaching the guest kernel's vector.  Reflect them, along with the
++ * faulting PC that the hypervisor recorded for a PC alignment fault.
++ */
++static int handle_align_fault(struct kvm_vcpu *vcpu)
++{
++	if (!is_pvm_mode())
++		return kvm_handle_unknown_ec(vcpu);
++
++	if (kvm_vcpu_trap_get_class(vcpu) == ESR_ELx_EC_PC_ALIGN)
++		__vcpu_assign_sys_reg(vcpu, FAR_EL1, kvm_vcpu_get_hfar(vcpu));
++
++	kvm_inject_sync(vcpu, kvm_vcpu_get_esr(vcpu));
++	return 1;
 +}
 +
- /*
-  * Guest access to SVE registers should be routed to this handler only
-  * when the system doesn't support SVE.
-@@ -412,6 +443,7 @@ static int handle_align_fault(struct kvm_vcpu *vcpu)
- 
  static exit_handle_fn arm_exit_handlers[] = {
  	[0 ... ESR_ELx_EC_MAX]	= kvm_handle_unknown_ec,
-+	[ESR_ELx_EC_UNKNOWN]	= kvm_handle_unknown,
  	[ESR_ELx_EC_WFx]	= kvm_handle_wfx,
- 	[ESR_ELx_EC_CP15_32]	= kvm_handle_cp15_32,
- 	[ESR_ELx_EC_CP15_64]	= kvm_handle_cp15_64,
+@@ -402,7 +429,9 @@ static exit_handle_fn arm_exit_handlers[] = {
+ 	[ESR_ELx_EC_SVE]	= handle_sve,
+ 	[ESR_ELx_EC_ERET]	= kvm_handle_eret,
+ 	[ESR_ELx_EC_IABT_LOW]	= kvm_handle_guest_abort,
++	[ESR_ELx_EC_PC_ALIGN]	= handle_align_fault,
+ 	[ESR_ELx_EC_DABT_LOW]	= kvm_handle_guest_abort,
++	[ESR_ELx_EC_SP_ALIGN]	= handle_align_fault,
+ 	[ESR_ELx_EC_DABT_CUR]	= kvm_handle_vncr_abort,
+ 	[ESR_ELx_EC_SOFTSTP_LOW]= kvm_handle_guest_debug,
+ 	[ESR_ELx_EC_WATCHPT_LOW]= kvm_handle_guest_debug,
+diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
+index 1177cba49909..2db3c27e294b 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/switch.h
++++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
+@@ -851,6 +851,20 @@ static inline bool kvm_hyp_handle_memory_fault(struct kvm_vcpu *vcpu,
+ #define kvm_hyp_handle_iabt_low		kvm_hyp_handle_memory_fault
+ #define kvm_hyp_handle_watchpt_low	kvm_hyp_handle_memory_fault
+ 
++/*
++ * A PC alignment fault of a PVM guest reports the faulting PC in FAR, which
++ * the host may overwrite with faults of its own before handle_exit() reflects
++ * the exception, so record it here.
++ */
++static inline bool kvm_hyp_handle_pc_align(struct kvm_vcpu *vcpu,
++					   u64 *exit_code)
++{
++	if (is_pvm_mode())
++		vcpu->arch.fault.far_el2 = read_sysreg_el2(SYS_FAR);
++
++	return false;
++}
++
+ static inline bool kvm_hyp_handle_dabt_low(struct kvm_vcpu *vcpu, u64 *exit_code)
+ {
+ 	if (kvm_hyp_handle_memory_fault(vcpu, exit_code))
+@@ -931,14 +945,13 @@ static inline bool __fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code,
+ 		u8 esr_ec = kvm_vcpu_trap_get_class(vcpu);
+ 
+ 		/*
+-		 * HVC already have an adjusted PC, which we need to
+-		 * correct in order to return to after having injected
+-		 * the SError.
+-		 *
+-		 * SMC, on the other hand, is *trapped*, meaning its
+-		 * preferred return address is the SMC itself.
++		 * HVC and a guest SVC taken at EL1 in PVM leave the PC
++		 * past the instruction. Rewind it for replay after SError.
++		 * A trapped SMC already points at the instruction itself.
+ 		 */
+-		if (esr_ec == ESR_ELx_EC_HVC32 || esr_ec == ESR_ELx_EC_HVC64)
++		if (esr_ec == ESR_ELx_EC_HVC32 || esr_ec == ESR_ELx_EC_HVC64 ||
++		    (is_pvm_mode() && esr_ec == ESR_ELx_EC_SVC64 &&
++		     ARM_EXCEPTION_IS_TRAP(*exit_code)))
+ 			write_sysreg_el2(read_sysreg_el2(SYS_ELR) - 4, SYS_ELR);
+ 	}
+ 
+diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
+index c60c52eac314..d5dd0fc05a7f 100644
+--- a/arch/arm64/kvm/hyp/vhe/switch.c
++++ b/arch/arm64/kvm/hyp/vhe/switch.c
+@@ -638,6 +638,7 @@ static bool kvm_hyp_handle_impdef(struct kvm_vcpu *vcpu, u64 *exit_code)
+ 
+ static const exit_handler_fn hyp_exit_handlers[] = {
+ 	[0 ... ESR_ELx_EC_MAX]		= NULL,
++	[ESR_ELx_EC_PC_ALIGN]		= kvm_hyp_handle_pc_align,
+ 	[ESR_ELx_EC_CP15_32]		= kvm_hyp_handle_cp15_32,
+ 	[ESR_ELx_EC_SYS64]		= kvm_hyp_handle_sysreg_vhe,
+ 	[ESR_ELx_EC_SVE]		= kvm_hyp_handle_fpsimd,
