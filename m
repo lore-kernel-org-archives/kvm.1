@@ -1,104 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018791;
-	b=Ya5B0e10ljTs39YYCYmck0Ch7OvNeZrs2oFfF4Kc9K/kuqDKL8p+kj6iEHLb8b0FhfkX
-	 UU5OWDQhFpAGXiWbF2sLaXWYij6Tx4HBVBJ45eclyUq86Bl11eMZnma2LMdcj5hmqbBPH
-	 mUHjuCJRTFKh7BMFDq1e4KWsAYz9gEO1bO3wgDNc43Quec5Mh934b7Nh8KY/Q8mNloG2Q
-	 8EF6LiPfwVILlf8Gl8e9BOoA/JG2W6rZta5lrXiAEoffO30UXJhvSXMP+4nOLzWUkbR+5
-	 FdYnsdCqH2dTNbTznSxKIjJnCVrzNqzBlbLtoS2IhEVeHbmFOjbSGwfX4d17DaZC5Bg==
+	t=1798018833;
+	b=UajdAXXXewx0EswzMHyHPwctJhLcQkXzFuQ4xdeIZWJGrowFlOLwt9AtfH3ANyG16O7g
+	 /zD4nsN1VsE3OZQKM/c5plmB3FKXx2nsSabLm1eiISnvF13hSuazgth3oEvExz0AruA+h
+	 Q5deV82McBrtx0S3/8CbVw3XzGP2c1Ynzn0uWyqogdym3I4MR2lDp3wem5OHfCPFuht3E
+	 cjQLC7qK79U7l8PbKAeQ2hVYOH+0HZv2Snp9J+PW3ULFwQ3ik40RZMBH6OppM2O270rYW
+	 M/5tZkYnWi584vpbMxScVQi6iVGHN6jldEoZ9BHdA8T3ZyskEcJO7wGWkmU+GEQibPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018791;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4FfDAmVv4r1BLIqOjKfGme2VeZ7jNqmVQdp8nSKUdmE=;
-	b=0kxky521HEYgXCo8U8qH2rsfc2VH95Naf+Al7klsmyHvrmylrobBr3ayvQ9O8XtqnoQ9
-	 RSIXFtHo9Oz2yvLvPmHUXCmoi30lvVdOcstqoweOgWHJw2y9Lnpv2WnJ9DTYhnFM3P/Rx
-	 HpVfS+rCwdmVdaETaL+7KPedbDeu2gODZvuguiC8Ozxo77HI75vZ4BdEBo0BbVc1LEe9r
-	 +uA+XM4/ejW7q+wXnqiiwM0Kx9rCbvCtQ2dn2kDi3uytsohjCndWm5ZpT56FFQB37jHLC
-	 Vx26k1EBwryD9enhG6ugHVBFwlOIXHEKkrE4aQOb4WhEVjmqF5HNFObwgI9qnASG2FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018833;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Lqw/vAf4UhavjQerkAEULrXqpQ0le/dBn4OzhpZfzaQ=;
+	b=HF+f4cyQhsDfatd8kJR11n26y1UgBvK0GUSq9KtMHgwck3wZSTZNbH7jQlIErcOgqVPW
+	 AxJgysEG7xUhCkBGlviC00bcY1FZRrTrPTeKjB/zrhLRL8iaLkIGCWkKuk8sylhR0JBpE
+	 zgJjv0S43kXuvMX5+YRHqdZXryu4hf4il2Ih1qNivCdbFimhe4J37V+wRuEiiHdQPC+DO
+	 R66e3OHx2vLQq43Dc88K5fvtiH/3Y/BqtLwYi3grgjbvImABjSePXjo8WZ/zv/PPNyOlc
+	 EaN/Oi6lxaa//oNJQP4XE7kAWTVgM5iL3aqJOi/pb2RdDlW8RzFJFlN5uDGIeZOQ+PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=b5vaerxj;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c3jlhW9V;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57897606A333
-	for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 09:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57897606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD946606A333;
+	Wed, 23 Dec 2026 09:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD946606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=b5vaerxj
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so3246286eec.0
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 01:39:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c3jlhW9V
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798018789; x=1798623589; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4FfDAmVv4r1BLIqOjKfGme2VeZ7jNqmVQdp8nSKUdmE=;
-        b=b5vaerxjDuws/LZ30GGXugaxabMgkKc0W3fa2LFx+xtqlOzPJwalV9+3rJyKdxys6I
-         XCnNDxHpUTOs6opczNZ1ldlmdIDw/x+6DrdRzsDtY2Tkm6CiM1b5sqLndN302EsEFtLo
-         8SxQznlTf7bs/eRK3lQ/SNn2UorN4kyNysL0xIn952FCzqIqLHAspOIfFJvgMo1i25HM
-         cJsAjUTKnfKcN/QvCyxEj8+5I78rrLJAr1YmRiLBIVIRPvC4sqc6CbqajVvBD5waQGHB
-         Wur88kkg6oK3EYVVCJJlSrsCGubftuJvo+9F2+spoYztGvgXZSrB9svMxs2dypmZrEtf
-         Iq/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018789; x=1798623589;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4FfDAmVv4r1BLIqOjKfGme2VeZ7jNqmVQdp8nSKUdmE=;
-        b=KYbJVltMP5782gXqqe/eJhC7h3J9Q5G7GtSPSntfWmG4RtSGI3TIolPdrc0S4eaFpZ
-         D2LlQG3b24W1VSmwZS4hCOOM+EV4dQUGvFvOx6dpWikth0g274Bf1WT8Bp6NGT2/Suk4
-         7+gENcLi2RQMuK99qjFHpZ3epA+pADgmey3OOFNYYgsz321Z7zZafwk8Uapou6x/fvv/
-         ou1GDbRkdSTiP0/STGfzHwBTwJyDoO7/1H0DucqLmKtlIhwUsrKlG0Hm+M8UV0+L/8WY
-         tkWzY7BpMrtxca8zODk9wfiMwKbvINV2hmGE1u2yJEiFnFR40QH+8BgeQRf7PzIVtXC2
-         Vyvg==
-X-Forwarded-Encrypted: i=1; AL+hErHBL8y+5LEod7PityeeznxJDkXIbzcgJU+5/Nn3dr9YgyPLe28FvBWeOVEihUqcMMHnKzg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvw0OnbEL9l5RHbub/cpkfos5gdIpnKdwkq3Uenc8ARvcHyotj
-	/35xQVylQCsZi/6D38uTqYqcFgC8PK/hNhIoz8dEco16mbk85VAEHkG3H61DaOCg6gY=
-X-Gm-Gg: AZFdTZff8S7t1QuTqH78oDR1zkoClz1eQD7pdFOoFGQyDbgxjYs7W3cLquVKgWnS6E/
-	PVND953Q6JB3B68fp/2GlSncrSgxnsJKhOslv4VALNuv2yR1G2XOU2I/8Vqh7AhAslYBx5G12yR
-	XXfxDy4nkhgD86t7WaEHZa9g0PNH4Y9BMduGz7KA5p1mLUl3HBT+Qd+U5+czncqxO4Z9QJiif8P
-	M5v07xHiKLRapzm5Ip55c9mmCLyEoRoeQFTy1MWU14uaUkXfOCMSw+Ur/OW67A7Y7o/sR1DH3FN
-	rvroXCl5CYA28QM3Y1DXI/n1gCF5lWxvhkHplqi8IZamsFa1Tae05U8gZ29R4gL1QGRi3vYLzPV
-	k9wVpWmbHOrom17OXsYINY7ZGUfDsSPUOTCFiBshJ7ddFCVyBtiaumXdl+qxgDWmcMNBQrozfG0
-	BhCfdhNaDD+IocAIWeB/geb387w6/u6rT/3Xhqyj2+eYNN+BcArzHVNT/WiQ6EKm+Ccqnuqx2Sc
-	XXl8JWmDmq2JV8PIj/TxjD4CD7dN8LmRpb2YrZLK7Y/0ac09/k8HwCLRU/GYEF+8f8caBiAGRt1
-	y1jCq6Pg9kKjMoZks6pgGg6/8T5ZNScBuIlbcp5w/FWFUhYRvd9kc6YHWTx8IZyWT/37qu7tWze
-	TwA/Z605TFNxqkI5y/MgNuD2zjg==
-X-Received: by 2002:a05:7300:7256:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-38b2787c522mr5262789eec.7.1798018789295;
-        Wed, 23 Dec 2026 01:39:49 -0800 (PST)
-Received: from FJ7FR2JRQ3.ramaxel.com ([186.240.245.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm43172540eec.26.2026.12.23.01.39.44
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 01:39:48 -0800 (PST)
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-To: clement.leger@linux.dev
-Cc: linux-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	anup@brainfault.org,
-	alex@ghiti.fr,
-	atish.patra@linux.dev,
-	himanshu.chauhan@oss.qualcomm.com
-Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
-Date: Wed, 23 Dec 2026 17:39:15 +0800
-Message-ID: <20261223093939.46798-2-zhangzhanpeng.jasper@bytedance.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
-References: <20261220140727.1258131-8-clement.leger@linux.dev>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798018833; x=1829554833;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Lqw/vAf4UhavjQerkAEULrXqpQ0le/dBn4OzhpZfzaQ=;
+  b=c3jlhW9ViAJK1N+pY2kg9orIikJ0WZdZb61U9ZXmm6zfCNRUhMx8qAOe
+   La2TbCTEThw29X5ObunPh1kAO+hdOZqmjB90eQUhdmaYh4HTVqIeCoUTD
+   ixNeH4ulRrhPF+L15vutJUM1pcgJuqVHxXXl+Mo9fPNGN/h8u4beIcXCE
+   JJUVmuImI8IMU2ZFmuW3F1rOjKFrTTBUKEbvQbHZKdPutRhOMrxQoO4RK
+   JdVMeuAP3cNlFwzQu18wXtpWI2t01nJQYyHsGfvL38+c45DjHZmZfsvl1
+   3gIzHmVWYF/6fr9fzeeAAqHFPrQpVFRZfUnpdRUQmMIiiDJ54/JLsbmlh
+   A==;
+X-CSE-ConnectionGUID: 0YigwAFvTcCEViBLCVprhA==
+X-CSE-MsgGUID: HG1XVdZFQoCC4YYYEZVbjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7135046"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7135046"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 01:40:30 -0800
+X-CSE-ConnectionGUID: STROlphOSiK5Gtvi8phKjQ==
+X-CSE-MsgGUID: gfd6yFTLS9et+I+v4NkiIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19576477"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa007.fm.intel.com with ESMTP; 23 Dec 2026 01:40:25 -0800
+Date: Wed, 23 Dec 2026 17:26:34 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"robin.murphy@arm.com" <robin.murphy@arm.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>,
+	"will@kernel.org" <will@kernel.org>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+Message-ID: <ayuTyichM05fhZkq@yilunxu-OptiPlex-7050>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+ <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+ <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
+ <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
+ <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+ <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -108,23 +103,101 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
 
-Hi Clément,
+On Sat, Dec 19, 2026 at 01:57:02AM +0800, Xu Yilun wrote:
+> On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
+> > On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
+> > > > 
+> > > > So struct tdx_iommu_mt_param can be broken up into two registers that point
+> > > > at
+> > > > different page array lists.
+> > > 
+> > > Compared to "x pages of 4K", does "x pages of order y" have much use
+> > > cases?
+> > 
+> > It was intended to address this tdx_iommu_mt_param, where the length is encoded
+> > the page list elements. Basically it can cover the case of passing larger
+> > physically contiguous chunks of variable length.
+> > 
+> > >  At least the kernel doesn't have helpers of this kind. So I doubt
+> > > if we really need to define an ABI like that.
+> > > 
+> > > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
+> > > the starter, can we just use 2 registers, instead of one register pointing
+> > > to one container page?  something like:
+> > > 
+> > > 	rdx:	invalidation queue,		a page of order y
+> > > 	r8:	invalidation queue metadata,	a page of order y
+> > > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
+> > 
+> > Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
+> > might be worth making it flexible. Or at least mark some bits reserved so we
+> > could make it flexible in the future.
+> 
+> OK. I think we can extend the HPA_LIST_ENTRY. Define some
+> now-reserved0-bits to indicate the page order, so that it is a superset
+> of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
+> 
+> The IOMMU_MT is already heading this way, but it defines the bits as
+> "number pages", not page-order:
+> 
+> 	HPA and size of the 1st contiguous buffer page:
+> 	Bits 0-11: NUM_PAGES
+> 	Bits 12-N: HPA
+> 
+> Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
+> make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
+> could use HPA_LIST_INFO as the argument too.
+> 
 
-Did you test this with PMU overflows delivered via SSE on the host
-as well, or with the host using the regular PMU interrupt?
+I'm also thinking of extending the HPA_LIST_INFO structure to include
+the order field, to indicate that all pages in the list are of that
+order. Making a list of contiguous chunks of variable orders, such as,
 
-When a host PMU SSE interrupts a guest, rvpmu_ovf_handler() updates
-the counter and period but skips perf_event_overflow(). That also
-skips kvm_riscv_pmu_overflow() for a KVM-owned event, so neither
-the guest SSE injection nor the IRQ fallback here gets a chance
-to run for that overflow.
+  HPA_LIST_INFO -> HPA_LIST_ENTRYs
+		    entry0: order-2
+		    entry1: order-3
+		    entry2: order-1
+		    ...
 
-How about handling KVM-owned events separately while keeping the
-guest sample filter for host perf events? I can help with the host
-PMU side and test both delivery modes with you.
+requires complex inputs and setup flow. Without much use cases, it is
+over engineering. Defining the order argument in HPA_LIST_INFO prevents
+people from creating such over-carefully packed ABIs.
 
-Thanks,
-Zhanpeng
+But the existing HPA_LIST_INFO is running out of bits, according to
+SPEC:
+
+  HPA_LIST_INFO
+  Bits 2:0	FORMAT: Reserved 0
+  Bits 11:3	First entry
+  Bits 51:12	HPA to a list of HPA_LIST_ENTRYs
+  Bits 54:52	Reserved 0
+  Bits 63:55	Last entry
+
+We have only 2 (or only 1?) separate 3-bits fields to use. Not good
+enough to hold the order.
+
+So seems the only chance is still to extend the HPA_LIST_ENTRY:
+For example, an order-2 page list has to be:
+
+  HPA_LIST_INFO -> HPA_LIST_ENTRYs
+		    entry0: order-2
+		    entry1: order-2
+		    entry2: order-2
+		    ...
+
+Try not to create ABIs that contain various ordered pages.
+
+Again the IOMMU_MT could be:
+
+	rdx:	invalidation queue memory	order-y HPA_LIST_INFO (2 order-y entries)
+	r8:	other IOMMU metadata,		order-0 HPA_LIST_INFO
+
+or
+	rdx:	invalidation queue,		a page of order y (a HPA_LIST_ENTRY struct)
+	r8:	invalidation queue metadata,	a page of order y (a HPA_LIST_ENTRY struct)
+	r9:	other IOMMU metadata,		order-0 HPA_LIST_INFO
