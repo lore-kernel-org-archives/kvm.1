@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075257;
-	b=QLv8+3hCoD4plU45d0QVHuvcrDDBsTCizo2zYiavc1sodTIkaW88TSe0Ee0J3+59q66U
-	 fo1jZ3juuhiv037tvFkbV/PLjB7bqP36Mn8MjkR8Mw4jd2eJQ+Dwi3ojiv4SdXU9cD1eu
-	 15++zgOrMTdJAhoQNYVNpC44PtZLouBoH+p4KMx80y3OQ2zVZXpUhhq+qQ4HgRR7yfFHR
-	 Or77wE1t8SrH+tDE9orAtlR0ecwNibuQXmrcw/fJpOlCFS73aMH03A3yVshf1/Rm2CUQK
-	 DfWT9WaTZ8TIe31ffsYSF0JDNNED8t8an+tezaSwziKIY9QmW2P5hLx9yIgCfdUL9+A==
+	t=1798075637;
+	b=RMmLT9Jh9+yO8gP/fXHh1AzFw/Pmij/27f+WHef4kqtL3146L3RMTK+RNvMiT+OmuVHq
+	 Yxfr2vu9ZhVI4zrhuT7PrRdKpukz2a4b5lyTBwMRZUOvbsitpA67ibzoLZgoZyB67Y0Fx
+	 sgK9xyixJ2LQWVa9B9nPn11ZL9kjEGbX2Owr5UgX5uHdniOE0LtD51l/jvWlZFf2X5GSh
+	 XZ66VZSmEn90j3V/tBrb71KM2gjMe43dpqvTTL1fZaGkCufiqnGezrk40yvSF7RxTTn5Y
+	 rMwSCYIA/b4epDvfuOriEBErZBnp2FX3VKdxZxXwJ3FTKgxGicHc7F5egPrDN4q2tPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075257;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=c4cP+DzkAszDp9kDFZtDCYjWF6os7kpf7BWGAiaMw5A=;
-	b=ldkfQ6orrshqYqY0d14BzDgt0SiZ54yjCGxD1Zf50tc7dmnFmvvsE434UgQgw9CahC90
-	 bpM7Q+zdgpo7iHKycTS+M2tNgXT2isibkZ707X2tQ1f8+WSe5bAptxRAGZtZl3auCV2j8
-	 lT0Z7yI4Dg9RiZBYoNXFweXBT0ULVrpnK7vLwjwSgsDck4mosH0J+zHOeFelRJVi0RME+
-	 L4YCATwXV3/hqVF+B1LWSadhiniI2GOAGqAXGrKpx/AxRtMNI5NSzmXacZxy5uv7NttaA
-	 89VdX3NHy+5P+ieNb912srBJ0HR6HLM6ljQ54UyWZksiZfoav7U9lq3sODIXNSkVi1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075637;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jU6RqliMcVp+E1qG7h9uy1mvoDisU7YlWuldvGUkeCM=;
+	b=uX8MO7Ygo/ZpEiB/+4jx6f5rNHwdoR9x2yO3V/dtLNbHlN/sOok520NYXphsNHGZNTCC
+	 geI+pM62OhRj/IR+tbfq+2hvo0/2Ms2BWM4cop+TS4ci7asDSjSH8jOriivEWEhJM6XtN
+	 L6u2SQn4fHO5ZVaASX+sySsSnIpsYoUkuIhP2sTciOgtDuQF+FxhVYf/d+j8aFuNwJ54B
+	 TiPZ7XVyE+m4cEYVCsmmspBYZGy6VaE9D8B/ypolnt+LOJqPAQr5vAIsJTETfhSa9Vle3
+	 Th/kJSxu9PNfXPmydg0bog/AfN7TS/nSkO5QoGoubOG4/U4bYsqF0prF+yOQ/4PiiLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--afranji.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="P/0KGpGv";
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gB2EpZpm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C50606A31F
-	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 01:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C50606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--afranji.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9ED3606A31A
+	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 01:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P/0KGpGv
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so3355059eec.1
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 17:20:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798075256; x=1798680056; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c4cP+DzkAszDp9kDFZtDCYjWF6os7kpf7BWGAiaMw5A=;
-        b=P/0KGpGvpOh/QBVWnGV8i8C+EhHBZzYeAjiS/W3OXSU0xM0DZ9n4yrUFZ5WQ3wqZoB
-         fFXb58e9rNZXlRUgmsxz4CM769fwGDITajrbplTEViKlG2z1+oWGZ4bIXkJig2UcAb1i
-         7QgH/99XPGrWBk0Rk5haRifM5qGXEejYDJnfiJFIrV1DACxMd2FmgyoDUjc/r++hljKh
-         6dFn8t3zmEM4tmtdCZ/ZIAXA64YaXhGuICoY7HCgE7HqQa8iYRoGcPLrZC4EbN1aRik7
-         4x9n8cEnwvumvt27JeutJyiVLvrhjjTJLHGjY2nBSXhLjo5gGZv55OdC90Os83BHCvLO
-         4xzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075256; x=1798680056;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c4cP+DzkAszDp9kDFZtDCYjWF6os7kpf7BWGAiaMw5A=;
-        b=2BLMb8FK8LT9KvV8tQNtRDl6a+JohMoc8PU+Ssq+mtRumPq61BuaspY+NoDh+bR2YQ
-         nAAWNVJ9NTr1+dLpCm3NHfdSzLfMRzX+C7Nc24fpEc7h5JDFLUFRC3JVQL3qiHZ24tO4
-         tpw5Fj4NyGq5dTAgQsAof276onhGouMK28FO3kZ5IEItyYtktdyrn/NU5G82QkIGfxsi
-         PkuqPPz5yi8JiekRq4IRve1zr1oOcDHO5Jb+Ew/nrsrfJfx84Nuupft1rtm1PKvcIymY
-         Zah/jbGbWDIN/+pF4f0p0bZ1Dm/kVCHa+nde5zh8GS4B1DDuFi5ZHdpVN2c5uklf6YvD
-         6d4g==
-X-Forwarded-Encrypted: i=1; AL+hErFvc+Z45cCDH2Bh2OOb9iCBR78F8hAVkegz3M28zYE0lC+fPBk0JQyhDJLQcR2lUB+fA/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhvbKaG1pOFPZQuyMqxtb4LnyXcibKb3MeGyEVgfx007Mnfou/
-	IgUIXurJE65o+h0mwpSJagQqw698l6+YeET8XwQly3WABVVidZcPUsiWgYY9AVw2Of1DJYAkKFl
-	75npQy5MA4A==
-X-Received: from dlgj8-n1.prod.google.com ([2002:a05:7023:e48:10b0:1a4:c892:b166])
- (user=afranji job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cbdd:20b0:1b7:7637:2511
- with SMTP id a92af1059eb24-1c9b731b75cmr6482978c88.13.1798075255302; Wed, 23
- Dec 2026 17:20:55 -0800 (PST)
-Date: Thu, 24 Dec 2026 01:20:35 +0000
-In-Reply-To: <asncgdZbLRuPAEhu@yzhao56-desk.sh.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gB2EpZpm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540021F000D9;
+	Thu, 24 Dec 2026 01:27:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798075637;
+	bh=jU6RqliMcVp+E1qG7h9uy1mvoDisU7YlWuldvGUkeCM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gB2EpZpmnDoFn9DQwyd75dll0h3Uxo0wcAsrekZsa61kc/lXuo2HTZMhtnzL96yyE
+	 prq3Y/7gkwjt5r3Iv2XoocMi6dLc9KEfkiQwq0oYsv4IbyFYy/nb2g/CwhbXwFOjZw
+	 FlWKONABNohaIuNCFIHqjS1iktOgDf4SpERUqClbgZk9eCxr6n3uDA8ta7g+Lj0VUF
+	 BiqGchllzNCD0/6jNSBwYB0E8fg6sj8efvA4ugPFKMRVoEoJWw0tRfuYdLtGe9H6/l
+	 JpnNzY4JOtAVwrBkGzvnlcx7dFAO9Z4aX9i9oLlwLiqkhN+/vGRqybbUXY3INLwe/i
+	 R8CWISLf+KK+w==
+Message-ID: <sashiko-outbox-286705@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] LoongArch: KVM: Move page table walker out of
+ lock in kvm_arch_flush_shadow_all()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bibo Mao" <maobibo@loongson.cn>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261224011801.2691478-5-maobibo@loongson.cn>
+References: <20261224011801.2691478-1-maobibo@loongson.cn>
+ <20261224011801.2691478-5-maobibo@loongson.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,47 +60,113 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20260928090729.15468-1-yan.y.zhao@intel.com> <20260928091021.15583-1-yan.y.zhao@intel.com>
- <90ecae2e769c85d5c32a2d31f004dd007f4f6774.camel@intel.com> <asncgdZbLRuPAEhu@yzhao56-desk.sh.intel.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261224012035.1925124-1-afranji@google.com>
-Subject: Re: [PATCH v4 07/17] KVM: TDX: Add core support for
- splitting/demoting 2MB S-EPT mappings to 4KB
-From: Ryan Afranji <afranji@google.com>
-To: yan.y.zhao@intel.com
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, pbonzini@redhat.com, dave.hansen@intel.com, 
-	seanjc@google.com, kvm@vger.kernel.org, fan.du@intel.com, 
-	xiaoyao.li@intel.com, kai.huang@intel.com, thomas.lendacky@amd.com, 
-	tabba@google.com, vbabka@suse.cz, david@kernel.org, kas@kernel.org, 
-	michael.roth@amd.com, binbin.wu@linux.intel.com, linux-kernel@vger.kernel.org, 
-	chao.p.peng@intel.com, ackerleytng@google.com, nik.borisov@suse.com, 
-	francescolavra.fl@gmail.com, sagis@google.com, vannapurve@google.com, 
-	farrah.chen@intel.com, chao.gao@intel.com, jun.miao@intel.com, 
-	jgross@suse.com, pgonda@google.com, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Thu, 24 Dec 2026 01:27:16 +0000
 
-On Sat, Oct 10, 2026, Yan Zhao wrote:
-> What about:
-> "Something severe went wrong. The VM is going to die.
->  No need to unblock, which could potentially fail as well."
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] kvm/loongarch: uninitialized ctx.list walk in
+  kvm_arch_flush_shadow_all()
+- [Critical] kvm/loongarch: NULL pgd dereference in MMU notifier
+  callbacks
+--
 
-The mirror page table is updated before DEMOTE is called:
-tdp_mmu_set_spte() updates the mirror page table and only then calls
-handle_changed_spte(), which invokes set_external_spte() ->
-tdx_sept_split_leaf_spte().  So the mirror page table is written on the
-expectation that DEMOTE will be called and succeed.
+commit bf4514b740e89c94f98c32eacc20c92b75ab314f
+Author: Bibo Mao <maobibo@loongson.cn>
 
-If DEMOTE fails, the mirror page table does not appear to be restored.
-It then describes 4KB mappings while the TDX module's S-EPT still has
-the 2MB mapping.
+LoongArch: KVM: Move page table walker out of lock in kvm_arch_flush_shadow=
+_all()
 
-With the mirror page table and the module's S-EPT mismatched, teardown
-of the VM will fail to clean up: KVM zaps and reclaims based on the
-mirror page table, which no longer matches what the module has.
+This commit clears kvm->arch.pgd under kvm->mmu_lock in
+kvm_arch_flush_shadow_all(), walks and frees the page table tree outside
+the lock, and guards the pgd free in kvm_arch_destroy_vm().
 
-Is this expected, or should the mirror page table be restored when
-DEMOTE fails?
+> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+> index 2eab21071859c..0850ad61c27c1 100644
+> --- a/arch/loongarch/kvm/mmu.c
+> +++ b/arch/loongarch/kvm/mmu.c
+> @@ -491,18 +491,26 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+> =20
+>  void kvm_arch_flush_shadow_all(struct kvm *kvm)
+>  {
+> +	kvm_pte_t *pgd;
+>  	kvm_ptw_ctx ctx;
+>  	struct list_head *pos, *temp;
+> =20
+> -	ctx.ops =3D kvm_flush_pte;
+> -	ctx.flag =3D _KVM_FLUSH_PGTABLE;
+> -	kvm_ptw_prepare(kvm, &ctx);
+> -	INIT_LIST_HEAD(&ctx.list);
+> -
+>  	spin_lock(&kvm->mmu_lock);
+> -	kvm_ptw_top(kvm->arch.pgd, 0, kvm->arch.gpa_size, &ctx);
+> +	pgd =3D kvm->arch.pgd;
+> +	if (pgd)
+> +		kvm->arch.pgd =3D NULL;
+>  	spin_unlock(&kvm->mmu_lock);
 
-Thanks,
-Ryan
+[Severity: Critical]
+Can setting kvm->arch.pgd to NULL here cause a NULL pointer dereference in
+concurrent MMU notifier callbacks?
+
+Contrary to the commit message, kvm_mmu_notifier_release() is also called
+from kvm_destroy_vm() -> mmu_notifier_unregister() while mm_users is still
+non-zero.  Both mmu_notifier_unregister() and mn_hlist_release() invoke
+ops->release() before unhashing the notifier and running synchronize_srcu(),
+while memslots remain active.
+
+CPU0                                  CPU1
+kvm_destroy_vm()
+  mmu_notifier_unregister()
+    kvm_mmu_notifier_release()
+      kvm_arch_flush_shadow_all()
+        spin_lock(&kvm->mmu_lock)
+        kvm->arch.pgd =3D NULL
+        spin_unlock(&kvm->mmu_lock)
+        kvm_ptw_top(pgd, ...)
+                                      munmap()
+                                        ...
+                                        kvm_handle_hva_range()
+                                          spin_lock(&kvm->mmu_lock)
+                                          kvm_unmap_gfn_range()
+                                            kvm_ptw_top(NULL, ...)
+                                              <-- NULL pointer dereference
+
+kvm_unmap_gfn_range(), kvm_age_gfn(), and kvm_test_age_gfn() (via
+kvm_populate_gpa()) all pass kvm->arch.pgd directly without checking for
+NULL, crashing the host kernel.  Checking for a NULL pgd under mmu_lock in
+those paths (or in kvm_ptw_top() and kvm_populate_gpa()) would avoid this.
+
+> =20
+> +	if (pgd) {
+> +		ctx.ops =3D kvm_flush_pte;
+> +		ctx.flag =3D _KVM_FLUSH_PGTABLE;
+> +		kvm_ptw_prepare(kvm, &ctx);
+> +		INIT_LIST_HEAD(&ctx.list);
+> +		kvm_ptw_top(pgd, 0, kvm->arch.gpa_size, &ctx);
+> +
+> +		free_page((unsigned long)pgd);
+> +	}
+> +
+>  	/*
+>  	 * free pte table page after mmu_lock
+>  	 * the pte table page is linked together with ctx.list
+
+[Severity: Critical]
+Can list_for_each_safe(pos, temp, &ctx.list) below walk an uninitialized
+ctx.list when pgd is NULL?
+
+Both mmu_notifier_unregister() and mn_hlist_release() call ops->release()
+before unhashing subscription->hlist.  When process exit races with another
+process closing the last VM fd, both paths can enter
+kvm_arch_flush_shadow_all() concurrently.
+
+The second caller sees pgd =3D=3D NULL, skips INIT_LIST_HEAD(&ctx.list) ins=
+ide
+if (pgd), and passes uninitialized stack pointers to list_del() and
+free_page(), causing a kernel oops or memory corruption.  Moving the
+list_for_each_safe() loop inside if (pgd) (or returning early) avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224011801.2691=
+478-1-maobibo@loongson.cn?part=3D4
