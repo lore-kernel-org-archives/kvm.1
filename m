@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108694;
-	b=ZkOQBLw30VRuzaWFhhODYfs8ECzRI+OgapjwuA2WTR12pnpk8IZDv+YjjxtTYqgaT1e1
-	 QedNTdjjPn6OuN90AcPXowjgrQu3b4wMkt5psQquw52S8B3WKKEwLs6YHUv/5uyoeomra
-	 b+58ijgcCdZbnfWD6UEkkrIg2GcoCVtBaaaWtw1CrR9QCP4CW4kWhNnjFWT+OWUZ8MmZ1
-	 t/cUB9CSVr1ETnYTgVPCvFSUY7a3oKMIlNDbeyUVm8Rd0GSqst4vPQQqSyWjLVD3hSBRd
-	 auL8rU46/eu7IdPeBxA9fFm60KIDvbFKr0TuyhngOQ/A/ApefJfXRt6aI1QXdwWOlZA==
+	t=1798109159;
+	b=nl8tdGrfsMVJZhPb9NXmGvmXO/MFbUUNPFTp7T7LfEVfXpcw8ETkVMwbHLCj//hNByuf
+	 VotS3fvBA1q6bXF4TmwSF6Hyut3dv40EPBUIEmZBSvn2ljVx1AEbiW9HBwysHxO7Fr8Fv
+	 V77Aj9P+JcbyjDaZ5OPZD7+XOiDwzf4+Q1MJifGA0/wdc/viSxve8LqUF10mt7QYdk8x7
+	 aOfD3TO94YyZ2VthI0xbrCcgK3hAs1+jqPyJ30Iit6OCxpaNuh39U8XjUH3kV+UNq1Gjs
+	 j8vdaaKI1zE7LMRneNE4hceNK1k/NxVx0xU93p9Ei5RrsJKoyX5aLnparWA2i0xw7sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108694;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=hT/pJoVxvzJLPDWWG3PxfM9mrd0Uwbgig/yCGZMjgdE=;
-	b=d7lRAriTGWkcrTjZr8vU7IdCkB7b92SE1pAKG5A1f9ZfW77iRoF68BHB2dL8xOuPW+nH
-	 Wi6yoycVKaimJHHouNfh0QQzNMjvyUSH5Usnm3zPs72yip6FDH8c19BwRCAxnrkLfqkLg
-	 BbyYJ/aN+sjxK32zs1B8C0IaLa1ko5EhdeGHFMnaAY36rXVWV7261pIDUawmcKx17SW1W
-	 Qb5D8u2U6Q0ck0o7pU6GyaR0M/z6W5f4atFjdZ0U8i6JxtioG7IGTgsKQc+lKaV08zaD3
-	 SewU4kKSPD2+RjHK7vkOWmgrvt4RWUVj4OC5DOVSDSdDTcq+13b/YnHlJPrylgutJyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109159;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aA0qrCy8RXLeBk7jymJmuKdnXavjrrKD6BRC7G/veV8=;
+	b=VRROYojWhSTdALWcWT9kWdFxEPXzjaibYKlKfPoC5qLgl2W5P1McYsvXvbl2mfdSQGcQ
+	 VhJQVMT4OInfhvt2JiiXAQ4i6Xava1Itni/NGaJzCFjkjnPiz7MDJN0kpFnJGECbL0kkN
+	 niJhExK8uLB3zlf0Y/E0dPdW2L2w5djw2PbFucoigsFHE5/rjjo+uE5VDRnOUyDFC0gaZ
+	 zT5nXjUUzg4Hd18WBYn63LXcIAS1VeeQV2TuELxh0fNovL6K4wpW9vL9vb6Jo7YzFci8a
+	 vVcORslzHLsbojc+5xguVGtOdckm+qhm2Su7DVsRUQX7wYyF0cKBOeiNBZsuqqXhrYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FND/gWuA";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rezCQ6vH;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16563606A31A;
-	Thu, 24 Dec 2026 10:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA10606A320
+	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 10:45:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA10606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FND/gWuA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 676691F000D9;
-	Thu, 24 Dec 2026 10:38:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798108693;
-	bh=hT/pJoVxvzJLPDWWG3PxfM9mrd0Uwbgig/yCGZMjgdE=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FND/gWuAa03Ghsgz/wxOA+hX9Dbd21Oges3NG46ifOwjWr6GPNCda9BUmnnYE0w3d
-	 jPEvJkBTs/SWranmEa6/M5cWYxJMy02fO16nvvRO7r3MZYb8WpaC109tTngtNT30aN
-	 rE2Yg4rGdAMMvoNu5W8BueTXLe8eu60dIk35yx93u03agbF/rULM318TnXAsVWhclE
-	 euAqwhfjNJk/A6cgyTEXqXFYi6WmXP3K99+2Yj75+LK9PTfsUoWXQVLVwNTL4pfY2N
-	 mcBbMKTBm3fnXQzdjnmY0hXEGcMpLWHgxVe4C9GoBVzwvTeUwsxv1gF/aiDfZa6lkB
-	 vYgowCDNIH1NA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev,
-	Jiri Pirko <jiri@nvidia.com>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-In-Reply-To: <cb42aae9-86e5-4b51-9e3f-1dd65dc94f1a@amd.com>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com>
- <yq5amrpv437f.fsf@kernel.org>
- <cb42aae9-86e5-4b51-9e3f-1dd65dc94f1a@amd.com>
-Date: Thu, 24 Dec 2026 16:08:04 +0530
-Message-ID: <yq5a5wwj3qwj.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rezCQ6vH
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b7839816d1so1734759c88.1
+        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 02:45:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798109157; x=1798713957; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aA0qrCy8RXLeBk7jymJmuKdnXavjrrKD6BRC7G/veV8=;
+        b=rezCQ6vH3oAWoEaR4+wRPqvhwo0vRLCz+MQqblq/t5ARmcoXm8PHgD9JT682vicc1m
+         6bawQ9/HkqJs7v6MazlL+sQFMRIpQztvP12WTN3bcBwwsJOqP3rsJSt4YDPRP+COvabA
+         BLHjjZCQOlYIAsjqREYdC4uKwZjTJdmJ0zFccDALTr6x5bYeHOgGxsYhBZNOR4GCZI8o
+         7Se0VodON8XNgQCwJbBd6J91pKiHYbfhPyfVixl9A6MywO3l2M/7oqaYTOVCVVe4oLz8
+         D588Be1ObiMj1j3od4WrY+CzhubWP7w5mnWpBMtfmjCJFiDgoYBJLTKhHMmjPQq5INo8
+         RT/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798109157; x=1798713957;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aA0qrCy8RXLeBk7jymJmuKdnXavjrrKD6BRC7G/veV8=;
+        b=UKK8HHbA/tBUBOZsu0pn6Fz8JUqCFS2kIZaP98m5oygMDfUyoe8tPWeRlB5F9ZtN33
+         Oy7OoUmNh95t0pDki+9qoYIc7lmjZDLfiGQvSJ9C+GBWJI3NW3ypDtmwTpdQUnruXRDo
+         xSTzSZE46SwPbA6mROgHOC75+Le7Li5Y9/Su38CD4lJEFYbrHQlnc5lXzpQt9PwSNZF0
+         AJWjSXn0W4sjQVuC7NHLcFg4id+q9mMgfOf0quRCyX2rooTXsU3pCANAgPtkkZY93rH0
+         hM+BTjxCBjzkRLdEdsMU266QS5xdJp1v/oMNH7Q633CSKjjIOyME/TsmjTrHjubDCC26
+         FWNQ==
+X-Forwarded-Encrypted: i=1; AL+hErHANpIdyp8zXewo/M5NOetWJXsj/xQ6LigB1bFjsrE7MZZ1pLY8lqnfDcs/xjYCNQRyrRk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhhxcol6q8btGjqIu8CKvN+BYG7iFLxSybFA36IZOY6uRpVQgB
+	UHx0o0ZMAy3IGxvJZvvz+yDcMn5zCmE5R2rn9K7wrVK5ofS8qWYVyW9F
+X-Gm-Gg: AZFdTZeDDOqB24vZsq0PnglAqcXaL1nfuMc1uoJwqcA4F2MmNhmhXVF4BbQZ37GzWfM
+	iNpq/qei/jdlmQasAmSDUivJwtX+DFjnLE9kUgbKnhiVSxdfRAllPnr+VdR1orawq5cNtuYUGhg
+	KP69ETqF+R5m31WhF8+TgdFDuhz/6UpIT+1X1kjRxqc2MAnoD6XoIE44+lHm1HQlnmU1ydTnu5I
+	/jBurtneBXsH4KZtOg1tv54pPDzqTl+P/olS/eOtaRp3w3Sus5wC0I4UiKTKXWoMdpCM4cjVbwy
+	nAOrNR/Oq1YGMXteQc4g8VuxJIt9qjgTmRcF3kod5y3iKayVuueRypKar5ODpo6LQW7N6XoCXFH
+	7ZWgArKWr4mslp+EjtfaaWSfDZaJOpWj7QQ0vi5dX+NvCK/TenLzjgAps4V0/7uKbWP68IX8TAl
+	zGqlY7Jg+kP/M1Qt8CrSNXnXNxCW7TMg9dowoVH9Q2f5mTJFl2N9/aldkblSyYMhJYrX7inI/oV
+	4mwwpFWIuTo2w+G8Z35bdKERrj72RPAzK/VefIsUnB5FwKEJdYGhIxrZ/48Ml0AP7XJ5RYlzfwB
+	ck+2/1/CYP9secTvvFUA8fbhK02lqLVJAVT7dwRv5HXH1BJfxR+muzRcICHdp3eVdPDXCiqvUNk
+	wEhBf3rizjckglqmFV2ZnsNKiV8cnrgnNVsjnaFA5
+X-Received: by 2002:a05:7300:1150:20b0:38d:1c2:d950 with SMTP id 5a478bee46e88-38d01c2dacamr6956714eec.31.1798109157072;
+        Thu, 24 Dec 2026 02:45:57 -0800 (PST)
+Received: from Soun.skbroadband ([211.176.214.155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm5366578eec.20.2026.12.24.02.45.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:45:56 -0800 (PST)
+From: Kyungjae Lee <holyting07@gmail.com>
+To: vkuznets@redhat.com,
+	seanjc@google.com,
+	pbonzini@redhat.com
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	dwmw2@infradead.org,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: x86: Don't write SynIC messages into SMRAM
+Date: Thu, 24 Dec 2026 19:45:41 +0900
+Message-ID: <20261224104541.2811846-1-holyting07@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,81 +104,105 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+Access the SynIC message page through the default address space instead of
+the vCPU's current address space when delivering a message.
 
-> On 24/12/26 17:12, Aneesh Kumar K.V wrote:
->> Alexey Kardashevskiy <aik@amd.com> writes:
->> 
->>> On 24/11/26 02:27, Jason Gunthorpe wrote:
->>>> On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
->>>>> A confidential guest needs to lock a PCI device before collecting and
->>>>> verifying evidence about it. Userspace also needs a way to unlock the
->>>>> device after use or when verification fails.
->>>>>
->>>>> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
->>>>> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
->>>>> lock callback. Unlock calls the matching driver's unlock callback
->>>>
->>>> I thought we agreed not to do this in sysfs as we worked through the
->>>> SPDM stuff?
->>>
->>> About this one. I am looking for a place to report the current TDI state, in both host and guest.
->>>
->>> sysfs? We are moving away from that.
->>>
->>> ctlv? What would the ctlv call look like? Unlike evidence-get, I want
->>> that to trigger a request to the device to know the actual status.
->>>
->> 
->> 
->> Below is the SPDM state changes with my series on the host and guest.
->> After each operation, I query the state using:
->
->> 
->> ./ctlvctl/ctlvctl --spec-dir=./ctlvctl/specs --output-json exec attestation/attestation0 spdm-get
->> 
->
->
-> It is not the live device state from GET_DEVICE_INTERFACE_STATE, it is
-> what ctlv managed to do but a malicious HV could tell the PSP to
-> bind/unbind/whatever, bypassing ctlv. Say, how to make spdm-get notice
-> the device is in the ERROR state right now? Thanks,
->
+KVM processes synthetic timers before entering the guest, regardless of
+whether the vCPU is in SMM.  If a timer expires while the vCPU is in SMM,
+the message goes through the SMM address space.  The message page belongs
+to the OS and KVM doesn't check its address against SMRAM, so the message
+can end up in SMRAM, which the OS can't access.
 
-We can map the device state to spdm-state. The spdm-get command
-invokes the CCA-specific attestation callback, which could query the
-device state and return the corresponding spdm-state value.
+Everything else that KVM updates asynchronously on behalf of the OS, e.g.
+steal time, kvmclock and async #PF, already uses the default address space.
 
-I have something like:
+An AI assistant was used to find the bug and to write the fix.
 
-int ctlv_attestation_spdm_spdm_get_action(struct ctlv *ctlv,
-		struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
-		struct ctlv_cursor *reply)
-{
-	struct attestation_spdm *spdm = spdm_from_ctlv(ctlv);
-	unsigned int state = spdm->state;
-	int ret;
+Fixes: 1f4b34f825e8 ("kvm/x86: Hyper-V SynIC timers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+---
+Tested in VMs with kvm_intel, and with kvm_amd under QEMU TCG: a timer that
+expires in SMM no longer changes SMRAM, and the OS gets its message.  KVM
+selftests and the Hyper-V kvm-unit-tests show no new failures.
 
-	lockdep_assert_held(&spdm->att.lock);
+This touches the same lines as "KVM: x86: hyperv: Deliver higher-plane SynIC
+messages through overlays" [1], which keeps the vCPU accessors for plane 0.
 
-	if (spdm->has_device_session_id && spdm->state != SPDM_FAILED &&
-	    spdm->ops->get_state) {
-		ret = spdm->ops->get_state(spdm, &state);
-		if (ret)
-			return ret;
+I'll send a reproducer to the maintainers privately.
 
-		if (spdm_session_invalidated(state)) {
-			attestation_spdm_data_clear(&spdm->data);
-			spdm->has_device_session_id = false;
-		}
+[1] https://lore.kernel.org/kvm/20261113183448.84094-18-dwmw2@infradead.org
 
-		spdm->state = state;
-	}
+ arch/x86/kvm/hyperv.c | 32 ++++++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-	return spdm_connection_put(spdm, reply,
-				   CTLV_ATTESTATION_SPDM_T_SPDM_GET_SPDM);
-}
+diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
+index eaa44b68dcc5..b4e7d497db32 100644
+--- a/arch/x86/kvm/hyperv.c
++++ b/arch/x86/kvm/hyperv.c
+@@ -774,7 +774,7 @@ static int stimer_get_count(struct kvm_vcpu_hv_stimer *stimer, u64 *pcount)
+ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
+ 			     struct hv_message *src_msg, bool no_retry)
+ {
+-	struct kvm_vcpu *vcpu = hv_synic_to_vcpu(synic);
++	struct kvm *kvm = hv_synic_to_vcpu(synic)->kvm;
+ 	int msg_off = offsetof(struct hv_message_page, sint_message[sint]);
+ 	gfn_t msg_page_gfn;
+ 	struct hv_message_header hv_hdr;
+@@ -790,11 +790,15 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
+ 	 * .msg_pending before checking .message_type.  However, this function
+ 	 * is only called in vcpu context so the entire update is atomic from
+ 	 * guest POV and thus the exact order here doesn't matter.
++	 *
++	 * The message page belongs to the OS.  Don't use the vCPU's current
++	 * address space, the timer may expire while the vCPU is in SMM and
++	 * the message must not end up in SMRAM.
+ 	 */
+-	r = kvm_vcpu_read_guest_page(vcpu, msg_page_gfn, &hv_hdr.message_type,
+-				     msg_off + offsetof(struct hv_message,
+-							header.message_type),
+-				     sizeof(hv_hdr.message_type));
++	r = kvm_read_guest_page(kvm, msg_page_gfn, &hv_hdr.message_type,
++				msg_off + offsetof(struct hv_message,
++						   header.message_type),
++				sizeof(hv_hdr.message_type));
+ 	if (r < 0)
+ 		return r;
+ 
+@@ -805,20 +809,20 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
+ 		hv_hdr.message_flags.asu8 = 0;
+ 		hv_hdr.message_flags.msg_pending = 1;
+ 
+-		r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn,
+-					      &hv_hdr.message_flags,
+-					      msg_off +
+-					      offsetof(struct hv_message,
+-						       header.message_flags),
+-					      sizeof(hv_hdr.message_flags));
++		r = kvm_write_guest_page(kvm, msg_page_gfn,
++					 &hv_hdr.message_flags,
++					 msg_off +
++					 offsetof(struct hv_message,
++						  header.message_flags),
++					 sizeof(hv_hdr.message_flags));
+ 		if (r < 0)
+ 			return r;
+ 		return -EAGAIN;
+ 	}
+ 
+-	r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn, src_msg, msg_off,
+-				      sizeof(src_msg->header) +
+-				      src_msg->header.payload_size);
++	r = kvm_write_guest_page(kvm, msg_page_gfn, src_msg, msg_off,
++				 sizeof(src_msg->header) +
++				 src_msg->header.payload_size);
+ 	if (r < 0)
+ 		return r;
+ 
 
--aneesh
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+-- 
+2.43.0
+
