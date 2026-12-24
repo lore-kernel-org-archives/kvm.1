@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075759;
-	b=4K/UPwTWA2y80RMWgF5Kd093j5hTJAo1v63UC9x4sLrT9/t/G/t3q0bPk8sPQTsdJlN9
-	 5H9wluvoyDRRCUQvjovPwF2DmbBRUP+OZW8BOMkIsulvE1zXXhDrHomdUPphY1tjLPELu
-	 ZJbCmHg4HjjYNkETdJpwlwvk/D0V8k/s86TwUVA7WyzRy3UAqOxphR+ltdQ9GeTz3sFkw
-	 upIEe5THf0zJt9NZwyMxe8ohIYp1pokvSX9O9g0nEQwlo8KRdOUBi3ZYXfQh2dEJhYaRs
-	 y8j1nROO+Crat8ji/8LFsSXg4UNP4qd2R4jD5S2fMx5XuM395UrZI3KMi4Jx+qsfKQw==
+	t=1798076460;
+	b=rrmnD4Ia0RMIeEVJm+1qs4NnDjFSqAFYhwATKFnNUYPV7l0EnAv8509p4vedCCpmQYFP
+	 NmHH4L6OPma25JGi4XSavM03WzXTD7VqtLtGn6jgmux/rd7vv5zWki5mb3ak7e4rJU2Pd
+	 qCMde4UFcTWRDp2aCTBgsHHtk0hG+Xj3sh96WNwhVZdm1MVyXl5zn38GeSSCQyi85mXlB
+	 j75nFI3BTG7mQhV+8hJ5QH8R9u6va0izyit/NtYono2CuBmUwiejIxuNsEcqZ4b3b6WN7
+	 GignEFQHlLZ1UJH7jb1jbqUnLWNZ+SLf9K227VIHmQxUzhMj3Sh+5tbaaPjH/C7ku9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075759;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=i650E13tmAmbBS2bRLmDG8K2g6ADPwWVUsRk5/z+RlA=;
-	b=5W84CI46kxdUfJetXcGCBoUg8A9zJMPB+gMhpHOy0C/0ENU+iJI4VxqZ41/Ez2SIkGmX
-	 wglba+05jICRJdgLLb35azK40Gltz144shTfrH9RpAaFeK6hOK/fqj6DWyLDjq5fwaHW/
-	 uSu9fzzbdRw8VruEgJ8BNyiJ1A8qnqQ1jMyfkB6VrKiCfSUkCCnjtdTocEgWRWFVpz/Pk
-	 5sO0Z60sZzQx76l+EdBaBYrUszSXOHmqFy/pHuDw7CTwSWJY1pOAKjC3/Fyv4Sxmes+JP
-	 ldZdAa4MWaRXCHudIRk9ZMnhfG0f2N1S93MTe1+566uWCpAp63+IVu9GSIqHwldrTew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798076460;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xbl5Z7lFthFjCliFnp15DWNpF+qCD4f3DmXVTlyAfyU=;
+	b=qwhTUVJcHy01ueGFqUiMEdMDqhLkwXSPghh0HOT/crS+p2+U5RtAWjMOAX5tdPs5ZIR/
+	 e7tT49DPedm5SgdFsVRCp5k/6tMpsVa0N1T+ZQgR4zKYl6lkmOaLaF3rEnNsvlKfCr91Z
+	 czlOqw9Knkrc9O7OVQjOXnzP9iLNnMyVZzvSPwvalsxwf7HMQmrptIup0ao2fB3wzuW1Y
+	 DIeJcYXIOmumOfE9cVvpRmu36pVzIjArcVMih3tlf5kiQ3M4netFpkP8VEGEnwduqU8h1
+	 jJnhw19NrAycoh0uben8ZcepWiGonIgs3buH36ngcfH/2RUcTqHv5P1kA1eZ93IwLWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kt2M5+cc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DB3606A31A
-	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 01:29:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kt2M5+cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D821F000D9;
-	Thu, 24 Dec 2026 01:29:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798075759;
-	bh=i650E13tmAmbBS2bRLmDG8K2g6ADPwWVUsRk5/z+RlA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kt2M5+ccCxIGwPDC6AfYnnLE5oAiGDJmRNG01VC4FVnrfVpvPMU8lL7zSFffT2flX
-	 lP4wZIZ5QeXaoWs9m8YG7gTjc81x3Z0/g7Zr8UhEh1LVmnasgB13bkLfEAUvQF+b2T
-	 U4IlfF+n9ZQerJCii2rEGMRLYZ8m1fg1SL56llpe/Ciduv0oQA90NeMOREd+XqyAL/
-	 sBH+tLo1nSIp6ZMaUo+MCaefs5OSk5BIYw1PASE/Lg90fdIO9C/SzpVXXDV3gTz5Kz
-	 ej7u+AyVPQDlM2U/PbN8yBlrI8vNks5GNdsju6uIRAWMDU5AFXW7cYE8NhMQkiuJlr
-	 jC1da5YjKIb/w==
-Message-ID: <sashiko-outbox-286710@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] LoongArch: KVM: Inline kvm_flush_range() into
- kvm_arch_flush_shadow_all()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bibo Mao" <maobibo@loongson.cn>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261224011801.2691478-3-maobibo@loongson.cn>
-References: <20261224011801.2691478-1-maobibo@loongson.cn>
- <20261224011801.2691478-3-maobibo@loongson.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06AAE606A31A;
+	Thu, 24 Dec 2026 01:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06AAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0dc11caaff3b11f19a56ed5b684f684d-20261224
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:570ccfe6-42f7-4f1a-b60b-8aa92967bfd4,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:20d00519bdae26c25f2ff00006af7e8e,BulkI
+	D:nil,BulkQuantity:0,SF:102|123|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0dc11caaff3b11f19a56ed5b684f684d-20261224
+X-User: zhaoguohan@kylinos.cn
+Received: from ubuntu.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zhaoguohan@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1057668957; Thu, 24 Dec 2026 09:40:52 +0800
+From: zhaoguohan@kylinos.cn
+To: Alex Williamson <alex@shazbot.org>,
+	David Matlack <dmatlack@google.com>
+Cc: Shuah Khan <shuah@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Khan Zhao <zhaoguohan@kylinos.cn>
+Subject: [PATCH 0/2] vfio: selftests: Add cdev second-bind and PT replacement tests
+Date: Thu, 24 Dec 2026 09:40:45 +0800
+Message-ID: <20261224014047.29315-1-zhaoguohan@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,34 +71,23 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 01:29:18 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] LoongArch: KVM: commit message misstates kvm_flush_range()
-  callers
---
+From: Khan Zhao <zhaoguohan@kylinos.cn>
 
-commit 5f3470496cfcd3a9db4433121f6acbe921b34934
-Author: Bibo Mao <maobibo@loongson.cn>
+Add two test cases to vfio_iommufd_setup_test covering second-fd bind
+(-EBUSY and re-bind after close) and IOAS replacement via
+VFIO_DEVICE_ATTACH_IOMMUFD_PT.
 
-LoongArch: KVM: Inline kvm_flush_range() into kvm_arch_flush_shadow_all()
+Khan Zhao (2):
+  vfio: selftests: Test binding a second cdev fd
+  vfio: selftests: Test IOMMUFD page table replacement on cdev
 
-This commit open-codes the body of kvm_flush_range() directly into
-kvm_arch_flush_shadow_all().
+ .../selftests/vfio/vfio_iommufd_setup_test.c  | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
-> Inline kvm_flush_range() into its only caller,
-> kvm_arch_flush_shadow_all(). This is a pure code movement with no
-> functional change, in preparation for subsequent improvements.
 
-[Severity: Low]
-Is this description accurate?
+base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
+-- 
+2.43.0
 
-kvm_arch_flush_shadow_memslot() still calls kvm_flush_range(), and
-kvm_flush_range() is not removed by this patch.  The commit message could
-say that kvm_flush_range() is open-coded into kvm_arch_flush_shadow_all()
-to decouple it from kvm_arch_flush_shadow_memslot().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224011801.2691=
-478-1-maobibo@loongson.cn?part=3D2
