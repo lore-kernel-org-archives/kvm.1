@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798105638;
-	b=QbKG4rAj95a9eLnxhxkv9zSdVCRgzKNIjYsiVNBEeuIiyr4hdOLKuwti+TmXQZgDKwHX
-	 xPcAsonst2N0iReME++m1MLLS0LnQQfzFu/pXQSxZkm25lAO0+zKVaGinrVJokGaGgGsq
-	 rCC7UFBJcNIoMcxJmsunTY3XQIZUgeICEcjvDHGVZyU+6ojSaR4os5muIqvE8/79pYgsH
-	 JEd8YM2Tf5mQGClO4h0KP0UBljSRN07V49GbzEsjFjHzK054aKGf4zPKwoo4L+mU9s2T4
-	 YAwQS2W7e5qK25o3E7oGpf9L2QHB0GJguEFlvbVdCRVDlOxAxtTDvg+ClQtHem6t0zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105638;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 CC:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VDuxBZ/nYimGpXO7yhz+3/MYkqoCM1WTqeMC6a9atmY=;
-	b=m702sg989Ul1ukHttRKexjCqwZV40DmKPdpH/f+dygn+TtATYQOADILefZYkQ+8lriwt
-	 tGg3geGVXSwtbPS9wEfhSncbOG7EqPSnhi1c44ZuLGQGM2kjFxk10G9SxUyl36I76moAJ
-	 ODNRQn4bAqbeJ7IZG3E1CZFS2CzeLUcE6mEKrBB4IG6OnWOlVfLdbZdYX0B00MxUME5vM
-	 FfGhxfEoT5LYBNwJ6eb8tFNWVkX266/bRV0vnjkPAL9l3C9o1IpSeiqnFqzqV51Cm/R0W
-	 /09bgw5sLzR1mIOTAffWANX3XF0n7l6qYkXu04ToY1glbVoc8nTexqc919AsmDnhWBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JI6Zlms7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.52
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013052.outbound.protection.outlook.com [40.107.201.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798107663;
+	b=cKnIe9rmM77xjLoxLuYCifa9KKv7eTFu8GYaWm+1DivD1SNOBfOZ52zGSpaDlU7cDQi0
+	 dJjsYhT7jBc6BjI2Zlgl9JSrfJjTaedmtm7shGvOfhp+ZVO0Jww/ZJqnmIa784lP9TCbB
+	 JWOgU6SVBnx2VAJOuQL4H+slzr3CpcLPsuKki9e3rbmDqTyD/1LZOGMpnDTYQAWfuLyfu
+	 g5lFPyN5wQLbw2xjugx4NiG3KyeRWT0RkfybvseIuZ1KTEn6q7Q55Ipo099V7iRI36hwh
+	 +Uc5no1SxAQGMuehsqhlrL2mpryCLJdgx/QZZ3c93pRC11UlTiOmExaPt67B9fStSaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XtVrqO7e1mqPuTvd4SPEcmucaBfr0iFRcAtMr5pXHBw=;
+	b=qvYGZk0+j2b4iSdySdARp1S8aHmPb4bB75wWjONaKF79FVAgUQYj7hLF1ZamtppAx8Vr
+	 F5FPai6WjeKtOCgYBxGZzKZ/ztLuXnxkQBk0FVLE4wrX+o4nnNgrZ65nwO1+j2ZqdtbDI
+	 Z2s7J1iaiQ7pOcDEMyHPu+Ixkw+CsiFu2vPOYHYAN00TfxqCMWT/auRgspbkMNO23OLXj
+	 5MBloGbkswu2dglL5iEfm0VFE/xAvvtElVII04QNVrPpKMy+LTyPHBpuV2+p3D0VTXNJd
+	 OPp409yqPmESza53LfMOn9wL5X3npYMNn76xsSmuND7/k6fUSWDDFh8ETz1tUvL8KVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJrVryI0;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2986606A31A;
-	Thu, 24 Dec 2026 09:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2986606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B89606A31A
+	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 10:21:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B89606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JI6Zlms7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QLCxCKWAR3ZJqLaJAKzy/am83NoJpARXppJd3dKT+p93S/3xHYUFQ3nPKuv9kw6nYdhXyv6PDwxWWVr97fEle1b1KMIoVvuSWU4ksEzevdXDxAZodK0Im2i7N3jvYFH6eYu2EE+uQ1sZ9Icfu6TB3PCzA4eXnrCWAc9KLdPS1iXG1KhFfz1w1M7j447eI2KxVerH3PylzadLmnF95TElp0Z0jCH6kKRSp7SxOwpqeJbP2axR626QC1JA2Dq9Qh4YWPI9S9Q1iVZ94PJJQwa2kkvGcXDuov6SJ0SBWq5/BcBUpJZ+Uk43TKmqHganmFoRW4XF0GddgwHWhdqzVIRdww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VDuxBZ/nYimGpXO7yhz+3/MYkqoCM1WTqeMC6a9atmY=;
- b=OUeYR6+ySqyR44jzAHt3Ku06IYD7mhsOzApKOv3LO3UM0328rxbs4oqnwVAiSJlkw4cL8u50zC4QxnM05FSZo2VcSx50ukyFTumze5uCQnHU24h6XLwUjNi9BiI3bWSa0eKlTdPzYC1Gm9sPhclG8BZlBK70xsI0E7FmwWC4MWH6uHhT1rNs/8yCnkHujNx8Nap54OJ8MlyphxbQM/Cey1tW3csPbMUf8p+yopZrpu1ZTdAJH/4tTWDjnAg2f/ZfcaZEr9ZpBcpmvkTaV0Qbx0BK4z5+E1SwZqgxa0okvgG3w/vCDhW33dO0MkgD3oSmsQka2WhO9eQhgEaXwuiWDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VDuxBZ/nYimGpXO7yhz+3/MYkqoCM1WTqeMC6a9atmY=;
- b=JI6Zlms7s7peaQRSwkmPA9R6y2HMWBrgxNiPUau0qu92/9GkkuhSD2XcGLkpJjjQzHTOJZM+vpLDJpvf4VQdMHK9emszOHwZDgFbCJxtKtI549YmXkk0rjFij7r/wL/DWoZpytolj111LqorXtaTVxj5rdjPPLnXyXC9MsOxCtg=
-Received: from PH7P220CA0093.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:32d::16)
- by IA1PR12MB9738.namprd12.prod.outlook.com (2603:10b6:208:465::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 09:47:13 +0000
-Received: from BY1PEPF0001AE19.namprd04.prod.outlook.com
- (2603:10b6:510:32d:cafe::a2) by PH7P220CA0093.outlook.office365.com
- (2603:10b6:510:32d::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Thu,
- 24 Dec 2026 09:47:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BY1PEPF0001AE19.mail.protection.outlook.com (10.167.242.101) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 09:47:12 +0000
-Received: from [192.168.0.108] (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 24 Dec
- 2026 03:47:06 -0600
-Message-ID: <6c31739d-63b7-4aad-8cd0-9aa849bbaa09@amd.com>
-Date: Thu, 24 Dec 2026 15:16:51 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJrVryI0
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d60183f9so2570674c88.1
+        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 02:21:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798107662; x=1798712462; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XtVrqO7e1mqPuTvd4SPEcmucaBfr0iFRcAtMr5pXHBw=;
+        b=HJrVryI0XDvQRPasQLY/R1T0eZ4LzfY+2CRGrAHtO57xeofXzZxcIWR/BJiWBKSNGU
+         VvtC5jEjtOuA0aHIyZFrj8mxyRXUsnlJrbYFHcxOGEym1R/LCkPCIfSy6mAyCbQZfBCK
+         mI311+z/Mu+vPNPLMyVKjWndzptnzSDTUdZLKaKTJqgD1TZSogapzH1rA+dyBcfsYvea
+         T7WwjbqAeEzN1bmEVZoaEdT+u4ndY5qcLv5eqBTAyvbyXrYqPD9y9uU6YdX41f5A3BuF
+         rdAOimkukyDf/rOoek2YZ20a5PXclN29q/VB1ltZL7SEupV/uHT57HgCwbBitoBJbDj+
+         YcqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798107662; x=1798712462;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XtVrqO7e1mqPuTvd4SPEcmucaBfr0iFRcAtMr5pXHBw=;
+        b=XbrqFbol5rA101VIIG6xrMgLEXxL2Qnbgqfkcc0XDQXVatwsgCMMeY1l7Bemk7nVJD
+         5KGBtntlwdNHG7EL/enbvALSSGdmzpbFn2lb/VLm4TdQlPNiDCBhge0uPmg27/kTsrZC
+         BvCICN9lzsM4jAY6vU9w+k/lmw3RtZFtIPOftuFWqjFrTIJljLULxdl1ufmTum6qZ1hU
+         VBDwIUyPV9u6JBg4dPvcZ/tbMnY8pk9BqGEtTc4PdImpUgTWUwfzfkvOiq7l+zhcND/h
+         c0sBpbIV6GQtH5jcUICW+xd1Na5yHf0ui3qTTwSlqRJEhcxUDQEjcLfJdlFJce07Ez4z
+         VFvw==
+X-Forwarded-Encrypted: i=1; AL+hErH2n8k2xZFr7F4rdjviXdEXKfqDBBsc4Deag2JD8svZvAIcdd4tFGaMWAg+rMoQQn+0zIQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEJLYK2uCZKLfq9CIZ3uNgZQ1+KWj2XGP4oOif09UEG8SnfQzV
+	7mxwzqDqMRBtiimaGCaY9dkJEPPRI9F2rsC8cvetlNiwhLMY6z2Nlr5g
+X-Gm-Gg: AZFdTZf9eYGcDGZojWgOFmdDen3zdiK23tbNVwzdsc0EBD6yIQ2HJwpyyYVAMqNm/Fh
+	H77HSqZSBt8w2lep2R7YyL2QJE+XERYG0ZI2mGsFPTBGBE+VQZ1HhHN0/YWGua5AcET/n5BYRZt
+	zChmVs9YliJCeAp2MF6dKg/t/gniSR4nLmXoqREYsu2Fkty3C5JbwsrfrTEybqP/+D47ef5/fYU
+	pQGEjqrRrk/50kGe7qalevB1Wrp4aRBzsXlxD5C+1gZv74M3v/BCMkkVkcFw5LvHm4ZRew4pEIN
+	Z9yPWwTi96/lJ7J/bpZP2AS3NBU+xQtgXHor7dM4WWJWSw/ahHtBbMrBCUk1OUqJ3HnlZAgcttf
+	vYQEllHBRqceKiKJMQu6HSzKoPEgxhazMvh61n24KVtdeQYVWBWhcqIEfybcvsQYY6Pn1b/GUUD
+	SLxOnKv3FnQVISSWhlaBztSUUTtgQbN/vLyZSWworGX+sWw384rvG2WRDnLWPhdCAtjZ3IEII2U
+	vaARCsYQ1DVTyGpcGZwovmvezuaZ+CbZz/K8/iTNCiqeuIds+eUxHF9/Qxu9Y0iB6D8P2mNQZ+F
+	anGhG/d7NRczkwJZLtc1HHf7LKlVjGnU4l2tdo6JgvXPiUvh8cwetktkGzqZRq/VI1ND4t+giWu
+	KwKwv6rJzr8XoIFJ/HR4T5nYrw/FsWvIR4LieBiCq
+X-Received: by 2002:a05:7022:b1a2:20b0:1b7:5df6:a606 with SMTP id a92af1059eb24-1c9b80913b4mr7613546c88.13.1798107661640;
+        Thu, 24 Dec 2026 02:21:01 -0800 (PST)
+Received: from Soun.skbroadband ([211.176.214.155])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm56681980c88.11.2026.12.24.02.20.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:21:01 -0800 (PST)
+From: Kyungjae Lee <holyting07@gmail.com>
+To: anup@brainfault.org,
+	atish.patra@linux.dev
+Cc: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] RISC-V: KVM: Don't count hardware events on firmware counters
+Date: Thu, 24 Dec 2026 19:20:49 +0900
+Message-ID: <20261224102049.2663606-1-holyting07@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,217 +102,64 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] KVM: SVM: Wake vCPUs with pending IRQs when the GA
- log overflows
-Content-Language: en-US
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>, <seanjc@google.com>,
-	<pbonzini@redhat.com>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <joro@8bytes.org>,
-	<vasant.hegde@amd.com>, <suravee.suthikulpanit@amd.com>, <will@kernel.org>,
-	<robin.murphy@arm.com>
-CC: <x86@kernel.org>, <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<iommu@lists.linux.dev>
-References: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
- <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
-From: Sairaj Kodilkar <sarunkod@amd.com>
-In-Reply-To: <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE19:EE_|IA1PR12MB9738:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0ba38893-7301-4ef4-fe65-08df61a2e2a0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|36860700016|82310400026|1800799024|376014|7416014|23010399003|10067099003|18002099003|22082099003|6133799003|261009223027099003|3023799007|261021123027099003|261021121427099003|921020|261026140227099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|56012099006|11063799006|4143699003|261102130727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	YW8i9EMtib6JjkdDfWGR9ijgUYk6gCqu7DXG6RVJqM5SXt1ZJQUu0mKyO9ZaY8vVTM1lMuvwOH+flnAXHlA4ZrAb+LjDnjtLi4Ws3hUM/H5H+tmWBMloUus/I5t4viT2xJz1OY2HE6h7LnL+1hxXgoBTYOV9qOh0Da1eZrXtpnXgAGjGT1y6qP8Y3Rn+Uviry7ca1tnv/spfAed3EvbOf7i9jLmNR06SPpfkUPZ1fXIJX745+5tg5eLYH1sKE5c2usAYuYxJbMEJ6KASsh49Yhm3NH0Vlp/msw80xVIq+hGBMzYp+KbfCvW5UkDS3zbO/uqXuXXDlkWTS+qQFLRlgaP+Hcig1t4KQD95Qri/AzLLCyIJyUfF1i+xkPz+dfwQvLLTiqFBm+KB6leNBFeEOhyfVde387m+j32ETBAhFvSDx/Aget+T653myPriZdqqMsmgysYxelkwLNWpq3Ltx6zN6SJekH7elc5+5+W7Kf25GVLjmQrY6aDnpdeVktmPkHtdkSwXoH/kIImxasIE1uQ3caPqyeMTdVdDFKNUnZT4GhsGsHCpDxQ0ON919KfoDfvssTXjCARlcVtKIcDF90Gsm8JZUvJmDGIA2LZ/2ks6Goh8p4xoanyT3Z/q1SuWRQTC84dqP9VrjTUj2N19raQKTuwYPTK9pHR4HHV1qkoJsPjVkbyGalNGiBqp3AIiWrj9xFadA7W6rHesJrhrqNEAOVeesihazUES5Qb9zrQQqEuhGiaEI9SCEV/8Oy1V
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(261223233116899003)(36860700016)(82310400026)(1800799024)(376014)(7416014)(23010399003)(10067099003)(18002099003)(22082099003)(6133799003)(261009223027099003)(3023799007)(261021123027099003)(261021121427099003)(921020)(261026140227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(56012099006)(11063799006)(4143699003)(261102130727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	RJwcBc+DYMPMCH7fgnfjO9up4bFJzjNb5xBtdD9SRfsepsEAr/M9vOHYANaFC7/demaPIunLG7AJ51iRKcuRrvMpFGMUxyrJfvVzVJKV4ebJVCQjvzwZ1lXFm5qNU4eazHL8H66WVoXJKTAv718p7Yfev25gVfICpi2ZihDgqoH5RSj7Y1xnryJJydRas2Ld+je7niJmmFRU7sslXUyyCS5z242kXWgREmfq4XYzmmcrrjiCHKBHHxwvvz8/rE3+anWSHgawU6mEC9Ea9TvvNy5dCt5mksFFtvDM4x6hA6UK0OfkMnSG75eMeiiq9t2wCw9Gx5jhQZRfFVN0rxJE8UYT9dZuM5L8NdxIztZ9qS13beZxH70SNLGZx0J6VO84c++U/Sk5g0uZpeCQoP6Tn/cc6ip6wi3ALFIN5jn/LZAVmaMzS9KcByO7zA/m/IGi
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:47:12.3406
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ba38893-7301-4ef4-fe65-08df61a2e2a0
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0001AE19.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9738
+Content-Transfer-Encoding: 8bit
 
-On 12/17/2026 8:13 PM, Guanghui Feng wrote:
-> Register the GA log overflow notifier exported by the AMD IOMMU driver
-> to compensate for wakeup notifications discarded on overflow, a gap
-> left by commit af47b0a24058 ("iommu/amd: Handle GALog overflows").  A
-> single work item on system_dfl_long_wq coalesces overflow bursts
-> without blocking the IRQ thread; the long-running variant suits a scan
-> that may walk many VMs and vCPUs.  On teardown, unregister the notifier
-> before cancelling the work so no new work can be queued.
-> 
-> Walk vm_list under kvm_lock for the whole scan, with no allocation and
-> no VM references: vm_list additions and removals both happen under
-> kvm_lock, so a single hold keeps every VM alive, and kvm_vcpu_wake_up()
-> is an rcuwait wake-up that cannot invert against kvm_lock, mirroring
-> pvclock_gtod_update_fn().  kvm_vm_ioctl_create_vcpu() publishes each
-> vCPU with smp_wmb() before incrementing online_vcpus, so the iteration
-> only sees fully initialized vCPUs.  A long hold is acceptable because
-> GA log overflows are rare: the log is 512 entries deep and
-> commit b03500f03ea0 ("KVM: SVM: Generate GA log IRQs only if the
-> associated vCPUs is blocking") restricts GALogIntr to blocking vCPUs.
-> cond_resched() between VMs yields the CPU but not kvm_lock, so VM
-> creation and destruction are blocked during the scan; that is fine for
-> such a rare event.
-> 
-> The scan reads the IRR backing page directly, bypassing the irr_pending
-> software hint that hardware posting does not update, and wakes any
-> vCPU with IRR bits set.  No VM-level vendor filtering is needed: only
-> one vendor module can be loaded at a time, so vm_list contains only
-> AMD VMs.  Over-waking is harmless: kvm_vcpu_wake_up() is a no-op for a
-> non-blocking vCPU, and an over-woken vCPU re-evaluates with PPR masking
-> and re-blocks.
-> 
-> Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> ---
->  arch/x86/kvm/lapic.c    | 42 +++++++++++++++++++++++++++++++++++++++++
->  arch/x86/kvm/lapic.h    |  1 +
->  arch/x86/kvm/svm/avic.c | 24 +++++++++++++++++++++--
->  3 files changed, 65 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-> index 68baefabe0f5..f4656a4cf691 100644
-> --- a/arch/x86/kvm/lapic.c
-> +++ b/arch/x86/kvm/lapic.c
-> @@ -834,6 +834,48 @@ int kvm_lapic_find_highest_irr(struct kvm_vcpu *vcpu)
->  }
->  EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic_find_highest_irr);
->  
-> +static bool lapic_has_pending_irr(struct kvm_lapic *apic)
-> +{
-> +	int vec;
-> +
-> +	for (vec = 0; vec < MAX_APIC_VECTOR; vec += APIC_VECTORS_PER_REG) {
-> +		u32 *reg = apic->regs + APIC_IRR + APIC_VECTOR_TO_REG_OFFSET(vec);
-> +
-> +		if (READ_ONCE(*reg))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
-> +static void kvm_wake_vcpus_with_pending_irr(struct kvm *kvm)
-> +{
-> +	struct kvm_vcpu *vcpu;
-> +	unsigned long i;
-> +
-> +	/*
-> +	 * Read the backing page directly: irr_pending is only a software hint
-> +	 * that hardware posting does not update.
-> +	 */
-> +	kvm_for_each_vcpu(i, vcpu, kvm) {
-> +		if (lapic_in_kernel(vcpu) &&
-> +		    lapic_has_pending_irr(vcpu->arch.apic))
-> +			kvm_vcpu_wake_up(vcpu);
-> +	}
-> +}
-> +
-> +void kvm_lapic_wake_vcpus_with_pending_irr(void)
-> +{
-> +	struct kvm *kvm;
-> +
-> +	guard(mutex)(&kvm_lock);
-> +	list_for_each_entry(kvm, &vm_list, vm_list) {
-> +		kvm_wake_vcpus_with_pending_irr(kvm);
-> +		cond_resched();	/* yields the CPU, not kvm_lock */
-> +	}
-> +}
-> +EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic_wake_vcpus_with_pending_irr);
-> +
->  static int __apic_accept_irq(struct kvm_lapic *apic, int delivery_mode,
->  			     int vector, int level, int trig_mode,
->  			     struct rtc_status *rtc_status);
-> diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
-> index db071d0b172d..6bf8c96d486e 100644
-> --- a/arch/x86/kvm/lapic.h
-> +++ b/arch/x86/kvm/lapic.h
-> @@ -172,6 +172,7 @@ int kvm_apic_set_base(struct kvm_vcpu *vcpu, u64 value, bool host_initiated);
->  int kvm_apic_get_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s);
->  int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s);
->  int kvm_lapic_find_highest_irr(struct kvm_vcpu *vcpu);
-> +void kvm_lapic_wake_vcpus_with_pending_irr(void);
->  
->  u64 kvm_get_lapic_tscdeadline_msr(struct kvm_vcpu *vcpu);
->  void kvm_set_lapic_tscdeadline_msr(struct kvm_vcpu *vcpu, u64 data);
-> diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-> index 96ca39c0045f..2427072d39a1 100644
-> --- a/arch/x86/kvm/svm/avic.c
-> +++ b/arch/x86/kvm/svm/avic.c
-> @@ -20,6 +20,7 @@
->  #include <linux/kvm_host.h>
->  #include <linux/kvm_irqfd.h>
->  #include <linux/sysfs.h>
-> +#include <linux/workqueue.h>
->  
->  #include <asm/irq_remapping.h>
->  #include <asm/msr.h>
-> @@ -279,6 +280,19 @@ static int avic_ga_log_notifier(u32 ga_tag)
->  	return 0;
->  }
->  
-> +static void avic_ga_log_overflow_scan(struct work_struct *work)
-> +{
-> +	kvm_lapic_wake_vcpus_with_pending_irr();
-> +}
-> +
-> +static DECLARE_WORK(avic_ga_log_overflow_work, avic_ga_log_overflow_scan);
-> +
-> +static void avic_ga_log_overflow_notifier(void)
-> +{
-> +	/* One work item coalesces overflows without delaying the scan. */
-> +	queue_work(system_dfl_long_wq, &avic_ga_log_overflow_work);
-> +}
-> +
->  static int avic_get_physical_id_table_order(struct kvm *kvm)
->  {
->  	/* Provision for the maximum physical ID supported in x2avic mode */
-> @@ -1342,12 +1356,18 @@ bool __init avic_hardware_setup(void)
->  		enable_ipiv = false;
->  
->  	amd_iommu_register_ga_log_notifier(&avic_ga_log_notifier);
-> +	amd_iommu_register_ga_log_overflow_notifier(avic_ga_log_overflow_notifier);
->  
->  	return true;
->  }
->  
->  void avic_hardware_unsetup(void)
->  {
-> -	if (avic)
-> -		amd_iommu_register_ga_log_notifier(NULL);
-> +	if (!avic)
-> +		return;
-> +
-> +	/* Stop the IRQ thread from queuing any more work before cancelling it. */
-> +	amd_iommu_register_ga_log_overflow_notifier(NULL);
-> +	cancel_work_sync(&avic_ga_log_overflow_work);
-> +	amd_iommu_register_ga_log_notifier(NULL);
->  }
+With SBI_PMU_CFG_FLAG_SKIP_MATCH, the guest names a counter that is already
+in use and KVM skips the search for a suitable one.  KVM doesn't check that
+the counter can count the new event, so the guest can configure a hardware
+event on a firmware counter.
 
+The rest of the code relies on the type of the counter:
 
-Hi Guanghui
+ - A stop with SBI_PMU_STOP_FLAG_RESET marks the counter as unused without
+   releasing the perf event.  kvm_riscv_vcpu_pmu_deinit() then skips the
+   counter, and the event outlives the vCPU.  Since commit 16b0bde9a37c
+   ("RISC-V: KVM: Add perf sampling support for guests") the event has an
+   overflow handler, which uses the freed vCPU.
 
-For the next revision, could you send it as a new thread instead of
-replying to the v1 thread? When a new version is posted as a reply to an
-older one, lore nests the v2 patches under v1 and mixes the discussion
-of both versions, which makes the series hard to follow.
+ - A read uses the event code as index into fw_event[].  Only the codes of
+   firmware events are checked when the counter is configured.  Since
+   commit 99594f75b49e ("RISC-V: KVM: Fix array out-of-bounds in
+   pmu_ctr_read() and pmu_fw_ctr_read_hi()") the read fails with a WARN
+   instead.
 
-Thanks
-Sairaj
+Return SBI_ERR_NOT_SUPPORTED if the types of the counter and the event
+don't match.  Without SKIP_MATCH they always match.
+
+An AI assistant was used to find the bug and to write the fix.
+
+Fixes: badc386869e2 ("RISC-V: KVM: Support firmware events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+---
+Tested under QEMU: KVM now refuses the configuration, and the sbi_pmu_test and
+get-reg-list selftests pass.  6.6.y and 6.12.y need a small backport.
+
+I'll send the reproducers to the maintainers privately.
+
+ arch/riscv/kvm/vcpu_pmu.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
+index ea78861909..7c81d2b0aa 100644
+--- a/arch/riscv/kvm/vcpu_pmu.c
++++ b/arch/riscv/kvm/vcpu_pmu.c
+@@ -806,6 +806,13 @@ int kvm_riscv_vcpu_pmu_ctr_cfg_match(struct kvm_vcpu *vcpu, unsigned long ctr_ba
+ 
+ 	ctr_idx = array_index_nospec(ctr_idx, RISCV_KVM_MAX_COUNTERS);
+ 	pmc = &kvpmu->pmc[ctr_idx];
++
++	/* Firmware counters can only count firmware events */
++	if (is_fevent != (pmc->cinfo.type == SBI_PMU_CTR_TYPE_FW)) {
++		sbiret = SBI_ERR_NOT_SUPPORTED;
++		goto out;
++	}
++
+ 	pmc->idx = ctr_idx;
+ 
+ 	if (is_fevent) {
+
+base-commit: 113be58dcf981c1f50232eb808b242d2bd96bc50
+-- 
+2.43.0
+
