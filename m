@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138134;
-	b=lx6tDIiT09UHEtsOhZyyJzwMyNTnvglHDdyPG5Hab9NJn4ym3LiDZmxRbleqByNH7zXU
-	 F1UhHlx2yNgP9GGyP8dgjLiv4Xf+pPj7O75sJLHiJpnTHO28paEqN9R3A0uLt+ScDTm8n
-	 TweJrlp3TUeAaDS77zmS8Ua6x+OqGgLM34wdVlbWHG5ngsAIrKfcxxnprEjuXSbtI/uWL
-	 Hk2fMRJFTkzaecQ3ZU/pjE25x8u0wcHv21ceBw01+GNCtEAsqqUo8TA0miCN5v+PHCRI1
-	 ot3GlCRxC7fG1OJceKT+QGFo5bDbqtu4LW44ypTjP93zpjoSjhg3jyhevnCGG+FMGKg==
+	t=1798138144;
+	b=AQSA7Ng4O9BgqyZXXZu2JbrPCAQpkCzxOxkgFcgK6yqXvTZSUhWrnhrQpdmAyN2rdQ1F
+	 9zJVlDg9iAsH8qCyhPudfVlxJ9kapRroQGNwI1h8u77U4NVHXBuMEEv84Fh8+kCMaNHm0
+	 ts1IrCtikst7m0XSQopNCcS1H0dlj12Oan/I1k6PTlR/UnK2nv63O6YqT+v7673BYxNSa
+	 CxdlltUiWRIfWUVNboxXH5JSPxbtdC2jZtZsPmWg3ErXLrXJCGjiPl1Wlq62NIOMZ4xcu
+	 YMpwnWYo4wH65r+WQs6cMNQz0rI5TcjKZXU8l1cj3C3jBz6MQZDauEWZkQlw5iMXpbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138144;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=SOQUE66fbr/AeacZhwZHF+0nnnLO7YqeSTHJeEDQpaQ=;
-	b=rEAUYg/oGOPmVjMLTV4pH9dXfbg2GjBdTWodL7W8VcZdJkP7juhSdkk6d3B/2DmbpNcs
-	 nSBQMHDykoiN6/mXvYr7af6UGzS0h+WICwK+1h9bZgZ48jjFZuT9LGEWz0/Qlp88m7llJ
-	 ib4tUrZvkVNO4TydBHskloBI1lEOMA6oDXQ3MHrBJ2ftdewi+lKjV+wXfIrr5lp2lS2WL
-	 4TV5cOWbL6tClekgTWU4qyNcYKN1wY7b5qS8We8PmhuGdiodKxulO8W2F30j+uct7Dqtd
-	 dEWQhma416qpTUwaX1knOIb4lif3/Le+0+FAuLJ5SUVAef+E/cBtPtvx3CBFtZESJwQ==
+	bh=HcWmQx0Tyf++YfgGAmIcMF6vxao/xz2p0Ld0/FS2DrI=;
+	b=dJMN5/YX4XNyl9RkrZoECNMyca8+9/bOmL+4tAiraZAG5l7AKERDihQQnWYMaZwKshRV
+	 X8iu685aHHStsCzOdjbIPJJu8Unq2qaE+NTdF8B/m5ZFIc+YPiEGPErlJjz+iM365rz5y
+	 i/8pzMbzbjpUa8VjQ48kON78rWOx3qk2u1SIU+KTWB7Pb4HLPC8rWs6i11aNSqSi46ffj
+	 zLZW++V7+GF8nEUqbOhqmvcYxd7wUiSjadiNWqRVAWBV0OjhbmleQ/xeb3TtZWSHHmu/3
+	 jYusgJSV5gx8jQZliFJBxpJ6YfxmyQE77lcZkQRahOe+lr9qdHAuLA77sAKkq9wCuTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="WHs0B/8i";
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UMux7Uk5;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62011606A33B;
-	Thu, 24 Dec 2026 18:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62011606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDE5606A339;
+	Thu, 24 Dec 2026 18:49:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDE5606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WHs0B/8i
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UMux7Uk5
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id EFE4A4E41A97;
-	Thu, 24 Dec 2026 18:48:50 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3BF4C4E41A97;
+	Thu, 24 Dec 2026 18:49:00 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C1BCA608A0;
-	Thu, 24 Dec 2026 18:48:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 076C011550169;
-	Thu, 24 Dec 2026 19:48:42 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F1C2608A0;
+	Thu, 24 Dec 2026 18:49:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3F9E51155016B;
+	Thu, 24 Dec 2026 19:48:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138128; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138137; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=SOQUE66fbr/AeacZhwZHF+0nnnLO7YqeSTHJeEDQpaQ=;
-	b=WHs0B/8ikA4G2K+3au5WSiNzmQMTmjLuaoPACr6M3FueUOcFVoCwpj912CZ2ZqpntT+Jcn
-	ucl/KkWoHcD/s7/1zGpLhRjmSBFoeWhddjVs5z5xpiLcHlrBQxhhQxkmkehIO8Rqtj4t0b
-	bj2wplh757JZaDXqGo2NakmNaIajZq3nLPYbhh1O2TRQv1L5H+SThWOspN/ffMW/rLZYOP
-	RqSyt1T89vkfIYrq/yw9J91apE+kDfnxO/+i9gzBg6Ahi5tcw3E3Sv4owQ+uQso1AIK/gR
-	2mHRewnjxOZQfEFdv95afsoEnFE/OSprgJN/buKJlmQcc7plwAFkHEFwSWTU9g==
+	bh=HcWmQx0Tyf++YfgGAmIcMF6vxao/xz2p0Ld0/FS2DrI=;
+	b=UMux7Uk5ulr/uL8zPqmRy1Bj4WRx7+QMk3oQ+N93MOubtnf7J2oRPQzGn7OwUp4n673a+G
+	lDnQZLbtqViKlX7FPHofb/eumyTX2hs8d/uZt7h67zvtv7IeWxb9/YhrHtH7zPADrPELHz
+	4Asa6SCVqhRLh+/+eixiSXu8zCq4tcuqnKmVwEiiUhOGcNOHTUHSJLnU/exrBobAJg2xRD
+	n2nKqbT7iUNkWMT+NNaeRnPoMTvCaE+bRZtsfYCBbC/RP5/DQFGoRCTN/nWL3p4E++5H+b
+	+bKXHF11A+mvyUbpdW2+vexWn8O7cwpYzlX+kq1CfhRFKCD1lNi8SbleFrgkLg==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:58 +0100
-Subject: [PATCH v2 28/33] MIPS: KVM: free GPA page tables with free_page()
+Date: Thu, 24 Dec 2026 19:46:00 +0100
+Subject: [PATCH v2 30/33] MIPS: KVM: handle pending work before entering
+ the guest
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-28-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-30-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -92,135 +93,125 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org, Matthew Wilcox <willy@infradead.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-KVM GPA page tables are allocated as plain pages with __get_free_page(s)
-but freed with the generic pte_free_kernel(), pmd_free(), pud_free() and
-pgd_free() helpers. Those call pagetable_dtor() and therefore decrement
-NR_PAGETABLE and call ptlock_free().
+Before (re-)entering the guest, MIPS KVM only checks signal_pending().
+Reschedules and TIF_NOTIFY_RESUME work are delayed until the vCPU thread
+returns to userspace.
 
-Free them in symmetry with how they were allocated, using the expected
-free_page() and free_pages() functions.
+Select VIRT_XFER_TO_GUEST_WORK and handle pending work before each guest
+entry using the generic xfer_to_guest_mode helpers, like other
+architectures. This is needed by HAVE_POSIX_CPU_TIMERS_TASK_WORK.
 
-Fixes: b2b29d6d0119 ("mm: account PMD tables like PTE tables") # pmd_free()
-Fixes: 55d2a0bd5ead ("mm: add statistics for PUD level pagetable") # pud_free()
-Fixes: d95936a2267c ("mm: introduce ctor/dtor at PGD level") # pgd_free()
-Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs") # pte_free_kernel()
-Cc: <stable+noautosel@kernel.org> # no one noticed (?)
-Cc: Matthew Wilcox <willy@infradead.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Kevin Brodsky <kevin.brodsky@arm.com>
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/include/asm/kvm_host.h |  1 +
- arch/mips/kvm/mips.c             |  2 +-
- arch/mips/kvm/mmu.c              | 34 +++++++++++++++++++++++++++++++---
- 3 files changed, 33 insertions(+), 4 deletions(-)
+ arch/mips/kvm/Kconfig |  1 +
+ arch/mips/kvm/mips.c  | 57 ++++++++++++++++++++++++++++++++++++++++++---------
+ 2 files changed, 48 insertions(+), 10 deletions(-)
 
-diff --git a/arch/mips/include/asm/kvm_host.h b/arch/mips/include/asm/kvm_host.h
-index d481275f38eb..34cb513f18d4 100644
---- a/arch/mips/include/asm/kvm_host.h
-+++ b/arch/mips/include/asm/kvm_host.h
-@@ -808,6 +808,7 @@ void kvm_loongson_clear_guest_ftlb(void);
- bool kvm_mips_flush_gpa_pt(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn);
- int kvm_mips_mkclean_gpa_pt(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn);
- pgd_t *kvm_pgd_alloc(void);
-+void kvm_pgd_free(pgd_t *pgd);
- void kvm_mmu_free_memory_caches(struct kvm_vcpu *vcpu);
+diff --git a/arch/mips/kvm/Kconfig b/arch/mips/kvm/Kconfig
+index 849ce7c7c4df..fbc32d529f67 100644
+--- a/arch/mips/kvm/Kconfig
++++ b/arch/mips/kvm/Kconfig
+@@ -23,6 +23,7 @@ config KVM
+ 	select KVM_COMMON
+ 	select KVM_GENERIC_DIRTYLOG_READ_PROTECT
+ 	select KVM_GENERIC_HARDWARE_ENABLING
++	select VIRT_XFER_TO_GUEST_WORK
+ 	help
+ 	  Support for hosting Guest kernels.
  
- /* Emulation */
 diff --git a/arch/mips/kvm/mips.c b/arch/mips/kvm/mips.c
-index a53abbba43ea..7a183a51703f 100644
+index 4c3d18c62feb..039115c3d7ac 100644
 --- a/arch/mips/kvm/mips.c
 +++ b/arch/mips/kvm/mips.c
-@@ -163,7 +163,7 @@ static void kvm_mips_free_gpa_pt(struct kvm *kvm)
- {
- 	/* It should always be safe to remove after flushing the whole range */
- 	WARN_ON(!kvm_mips_flush_gpa_pt(kvm, 0, ~0));
--	pgd_free(NULL, kvm->arch.gpa_mm.pgd);
-+	kvm_pgd_free(kvm->arch.gpa_mm.pgd);
- }
- 
- void kvm_arch_destroy_vm(struct kvm *kvm)
-diff --git a/arch/mips/kvm/mmu.c b/arch/mips/kvm/mmu.c
-index d2c3b6b41f18..997b526b3452 100644
---- a/arch/mips/kvm/mmu.c
-+++ b/arch/mips/kvm/mmu.c
-@@ -87,6 +87,15 @@ pgd_t *kvm_pgd_alloc(void)
+@@ -419,6 +419,34 @@ static int noinstr kvm_mips_vcpu_enter_exit(struct kvm_vcpu *vcpu)
  	return ret;
  }
  
-+/**
-+ * kvm_pgd_free() - Free a KVM GPA page directory.
-+ * @pgd:	Page directory allocated by kvm_pgd_alloc().
-+ */
-+void kvm_pgd_free(pgd_t *pgd)
-+{
-+	free_pages((unsigned long)pgd, PGD_TABLE_ORDER);
-+}
-+
- /**
-  * kvm_mips_walk_pgd() - Walk page table with optional allocation.
-  * @pgd:	Page directory pointer.
-@@ -146,6 +155,25 @@ static pte_t *kvm_mips_pte_for_gpa(struct kvm *kvm,
- 	return kvm_mips_walk_pgd(kvm->arch.gpa_mm.pgd, cache, addr);
- }
- 
 +/*
-+ * GPA page tables are plain pages from the MMU memory cache, not constructed
-+ * with pagetable_*_ctor(), so free them with free_page() rather than the
-+ * generic {pte,pmd,pud}_free() helpers, which run pagetable_dtor().
++ * Handle the work pending before (re-)entering the guest: rescheduling,
++ * signals, task_work such as expired POSIX CPU timers, etc.
++ *
++ * Must be called with interrupts disabled, and returns with interrupts
++ * disabled. They are enabled while handling the work.
++ *
++ * Return: 0 if the guest can be entered, -EINTR if we must exit to userspace
++ * (vcpu->run->exit_reason is then set to KVM_EXIT_INTR).
 + */
-+static void kvm_mips_free_pmd(pmd_t *pmd)
++static int kvm_mips_handle_guest_work(struct kvm_vcpu *vcpu)
 +{
-+#ifndef __PAGETABLE_PMD_FOLDED
-+	free_page((unsigned long)pmd);
-+#endif
++	int r = 0;
++
++	xfer_to_guest_mode_prepare();
++
++	while (xfer_to_guest_mode_work_pending()) {
++		local_irq_enable();
++		r = kvm_xfer_to_guest_mode_handle_work(vcpu);
++		local_irq_disable();
++		if (r)
++			break;
++		xfer_to_guest_mode_prepare();
++	}
++
++	return r;
 +}
 +
-+static void kvm_mips_free_pud(pud_t *pud)
-+{
-+#ifndef __PAGETABLE_PUD_FOLDED
-+	free_page((unsigned long)pud);
-+#endif
-+}
+ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ {
+ 	int r = -EINTR;
+@@ -439,6 +467,13 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	lose_fpu(1);
+ 
+ 	local_irq_disable();
 +
- /*
-  * kvm_mips_flush_gpa_{pte,pmd,pud,pgd,pt}.
-  * Flush a range of guest physical address space from the VM's GPA page tables.
-@@ -188,7 +216,7 @@ static bool kvm_mips_flush_gpa_pmd(pmd_t *pmd, unsigned long start_gpa,
++	r = kvm_mips_handle_guest_work(vcpu);
++	if (r) {
++		local_irq_enable();
++		goto out;
++	}
++
+ 	guest_timing_enter_irqoff();
+ 	trace_kvm_enter(vcpu);
  
- 		if (kvm_mips_flush_gpa_pte(pte, start_gpa, end)) {
- 			pmd_clear(pmd + i);
--			pte_free_kernel(NULL, pte);
-+			free_page((unsigned long)pte);
- 		} else {
- 			safe_to_remove = false;
- 		}
-@@ -216,7 +244,7 @@ static bool kvm_mips_flush_gpa_pud(pud_t *pud, unsigned long start_gpa,
+@@ -1304,22 +1339,24 @@ static int __kvm_mips_handle_exit(struct kvm_vcpu *vcpu)
  
- 		if (kvm_mips_flush_gpa_pmd(pmd, start_gpa, end)) {
- 			pud_clear(pud + i);
--			pmd_free(NULL, pmd);
-+			kvm_mips_free_pmd(pmd);
- 		} else {
- 			safe_to_remove = false;
- 		}
-@@ -246,7 +274,7 @@ static bool kvm_mips_flush_gpa_pgd(pgd_t *pgd, unsigned long start_gpa,
+ 	local_irq_disable();
  
- 		if (kvm_mips_flush_gpa_pud(pud, start_gpa, end)) {
- 			pgd_clear(pgd + i);
--			pud_free(NULL, pud);
-+			kvm_mips_free_pud(pud);
- 		} else {
- 			safe_to_remove = false;
- 		}
++	if (!(ret & RESUME_HOST)) {
++		/*
++		 * Only handle pending work if not already exiting to userspace.
++		 * This must happen before the hard timer is acquired, as it may
++		 * enable interrupts and schedule.
++		 */
++		if (kvm_mips_handle_guest_work(vcpu)) {
++			ret = (-EINTR << 2) | RESUME_HOST;
++			trace_kvm_exit(vcpu, KVM_TRACE_EXIT_SIGNAL);
++		}
++	}
++
+ 	if (ret == RESUME_GUEST)
+ 		kvm_vz_acquire_htimer(vcpu);
+ 
+ 	if (er == EMULATE_DONE && !(ret & RESUME_HOST))
+ 		kvm_mips_deliver_interrupts(vcpu, cause);
+ 
+-	if (!(ret & RESUME_HOST)) {
+-		/* Only check for signals if not already exiting to userspace */
+-		if (signal_pending(current)) {
+-			run->exit_reason = KVM_EXIT_INTR;
+-			ret = (-EINTR << 2) | RESUME_HOST;
+-			++vcpu->stat.signal_exits;
+-			trace_kvm_exit(vcpu, KVM_TRACE_EXIT_SIGNAL);
+-		}
+-	}
+-
+ 	if (ret == RESUME_GUEST) {
+ 		trace_kvm_reenter(vcpu);
+ 
 
 -- 
 2.56.1
