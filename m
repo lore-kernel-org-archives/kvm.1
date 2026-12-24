@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094379;
-	b=dDGVrKmt6lHwumJZ911h3Ch2yWPfLjqRHFwnGVBY3nxo2haFsCdC4Zv21djP/KTy6OA9
-	 ViCTIng7XI/z77s0eFrQR58WDQa5GRzAzcaWmUUUwyLXaGcDwxZFI7iiVw4wYtrETapZ4
-	 M2WQhTaSKPI0jhFPYpjrBAo97QLh1ZPb9y9pd4tU0VdmAgwbb/YYR3uM24g6qU4CdwFhJ
-	 27PMmgQ57fZc6ga8FShJtPMNz2W7jZrWeg2VdR+QssKehxNRgHgkVQk4PVAqzCFsW9UMk
-	 PZqiFyAjpXxuJ0C8OGLiEfnRUwT4Ro64nnEne/WzkUvBrVdldszZRJ7y4yx7ZE560+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094379;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=0VBldsbn31vxpQEQFZPiBUDREqb/6diTv1bWYYxLNNo=;
-	b=c7vhkZcqRYpw/tBapoF6DOjgGjGHwOCDUergY+WdPkC7Sq5JAb6c9AMZHnjggtTwmd2I
-	 yQJ/4LSXTJOKMy0Hia2iLH4jUzAG8OcRvkAbbg1xJfwXKLRL8c/3pgyLzOR8sofsHablJ
-	 RhgUi7UxWiswWd+LO5MnAsQrXbTBtFC1IfGM8zDzP1GCMrb9dLot694pSvP99UZXfcqQM
-	 VufWInXMAGe4LNaW6nDhytjOaZbr9RTy+i5CeEBSTaNdxW9RSHx4TuLj6mb5w4hGRGVAb
-	 IFpeRhfPmRxAW71bXBDPnd0SA7VTw++v5Z9FrNND+Yamk1St0+TH67cAJ5+L5aXBjKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D28606A31F;
-	Thu, 24 Dec 2026 06:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D28606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8BxrtAovixrYcYrAA--.25680S3;
-	Thu, 24 Dec 2026 14:39:36 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJDxg8wlvixrtQ9BAA--.35064S2;
-	Thu, 24 Dec 2026 14:39:35 +0800 (CST)
-Subject: Re: [PATCH v2 4/4] LoongArch: KVM: Move page table walker out of lock
- in kvm_arch_flush_shadow_all()
-To: Tao Cui <cui.tao@linux.dev>, Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261224011801.2691478-1-maobibo@loongson.cn>
- <20261224011801.2691478-5-maobibo@loongson.cn>
- <dd9f1ec8-f221-4094-8852-fe1ffc15aa0c@linux.dev>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <1be0c174-1d66-55ce-3d0f-1d110c2e7b4a@loongson.cn>
-Date: Thu, 24 Dec 2026 14:40:42 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798095048;
+	b=BUIAhmkX2/kUdi2qqQhLzCefG19wE4Q/PR0kumZETcBE3MqwzsEqxwDBWZTphGG+iM/4
+	 nrRvPtUZXRrR8N9L4eXFP0AFHsK5L8eYR3Ko5uGlPqtPXeX5UkotlS6VWRA52ejRx8GYa
+	 abRsjf38PBMTnqxJsplBe7WsXlH/+ssBagp6Nw8dr4k25uuSx1xSU2MlxM9wZqdJ0i0hj
+	 9v/Jx0GhtIsOmjMFJxF0dKFyKyCl/tNiJ+opSH77AHwKqlFj9zUBfoZKHQb4aAlmZxJyh
+	 fPE/uBWbIpEOBXGysC8iEX19uwRxmDfNn4m7Iu4edkkjM0VXUUJAycbdsEATUVtQgQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095048;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qpNMfM5kF5f5j2qfn33jaM7yRfZIfLssGRkEERjB4QQ=;
+	b=mGZW8hhJNdKNYiq9kLPWCkudvfEfAHn0I/lfp21QRGOgeZ81nqEddrwJ/LQeetf+t/o/
+	 JjyxqrwHRi4Y7Mw/mPstudUfC4xsJPRGc9gpXOF9u/iarHekqreJkFPnthssuBBEnoSpa
+	 H2jbFf5cHUO2GipLWooXd5cz6+v1E1cTy6VLFJBRBzEEp6Apbvvo9jlxHiMOg9zBCiwxj
+	 tsKZxbBwElao3jfVq9hw7hl5LX4hgIXl0gKUFq2uKxwT6BHT692rouhQeVcFQmOFtvhuG
+	 vWvkJKyxVF95NE9//BBBVt+nzJfEZIai9P6UQtk8QaY3flNRl1p4vh3h7WLtpNtyDpg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve5SryOQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5207A606A31A;
+	Thu, 24 Dec 2026 06:50:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve5SryOQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798095047;
+	b=nz3WTa0UcNZ3EX43EXPbRUl10lKrsGVYdgCSfjKeYr7cKOyzXAIM20TS5JOqY1y1pDyH
+	 ofVZmKUQJW9OUTjJwpYrk9TO9taIYUAcMahoiBw4SR/7sfDLH2hFNarJAr4PgcbLzb5Xe
+	 YU0v0n0BAEzr99pXXGtvdZKN+g2wwOCgNAjjA1h6+UXzpjTTjjm6mclQ5b7aQfC6NgMlH
+	 0Vmbj6irvr5C3yGIwWuBIVIs++hGxmPeoeZt6si6Mss2foVyxiW9jE35QjI7/Sy//O2Zc
+	 mP7MYHiYbJZCn0DMcMMdEdM6LKzub9E7H2Y0Y6w+Jg4xOY62KFimohDD1GsvH26goVg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798095047;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qpNMfM5kF5f5j2qfn33jaM7yRfZIfLssGRkEERjB4QQ=;
+	b=GCbloLYFf8SMIi7jZxJpDOJWQ8Bvolo+gdeEgYioxY4eF+4D35vWx3RocSDa2p+UHSpR
+	 WuZ2NZg7sBB2MuXxkBzwlhwgA05YxF4H0s9jrI7hsnrDnzYsjC/MqUGwJx6eAsZ4i/2Z0
+	 A5aGbEso4Z5gaG5lMxP31SuHkIwJwT0TyA4mNiWY7rt8Pxc2OLATLDuC2maz+JSRqJSA4
+	 Nlu8ZazuQh2Gb4Z9LA63ORKryCE06DOntLJruZD8JDbTamax9KNg+AgByqWe9+EyfPX4d
+	 GA8ImHskWSd20bwnIIg0gmhqKYvNdxlJA3eylllnNYsqa/xtG1rbCJLGRri3xOFZUPA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 395E91F000D9;
+	Thu, 24 Dec 2026 06:50:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798095047;
+	bh=qpNMfM5kF5f5j2qfn33jaM7yRfZIfLssGRkEERjB4QQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ve5SryOQOABn6w4w/517ryZ2g5mh00Q8NbhL52rckYTUZFRYP5uGL4OtQkOULJ8vH
+	 EacZgH7mUxbuUora0a8hDPiu8m/dz3JEoTsNqVy16IjO1LiUJS6QZ3BvwL4Rdu+8Ki
+	 Ht9L8sT2rv0mC7y/nS5MJiyh2fL2W2bYzFfZSohgzlo7aiaYlJanu6WLS7ux/0bA7x
+	 IC/CHLO/8CXOMS05mrpOXP41LyRBrtHRssfTqgKfjFYMQfeJtAoDtHQotT4w1s5WNx
+	 0iLPgxJDhkP1bQwOWgx7y2MAtOWqUkzX06g0r29J8T821Q9u8EWLJuYK3ANNRs/fn1
+	 FA6JAmO3/q3oQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B758D573B9;
+	Thu, 24 Dec 2026 06:50:46 +0000 (UTC)
+From: Yihan Yang via B4 Relay <devnull+yihany5.illinois.edu@kernel.org>
+Date: Thu, 24 Dec 2026 00:50:34 -0600
+Subject: [PATCH] KVM: Flush the pending dirty ring batch when bailing on a
+ signal
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -56,63 +83,146 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <dd9f1ec8-f221-4094-8852-fe1ffc15aa0c@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxg8wlvixrtQ9BAA--.35064S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrKr47Cw4fCFy8uw13AFW8AFc_yoWDXrX_Z3
-	9YvrWkWw4Utw4IyF4aywn7AFW7Kw4UuF9rXFWxZr1IvFy3Ja9rJF4IgrZ5C3WxGFWfCrn3
-	Cry5W34jkwnFvosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbaAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1c
-	AE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E
-	14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4
-	CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1x
-	MIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF
-	4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsG
-	vfC2KfnxnUUI43ZEXa7IU8zwZ7UUUUU==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-k262-v1-1-ea98a5ce3d37@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIALnALGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMT3WwjMyPdZBNTE5Mk45REQ4skJaDSgqLUtMwKsDHRsbW1AKPduTp
+ WAAAA
+X-Change-ID: 20261224-k262-c4544b3da18b
+To: pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, seanjc@google.com, stable@vger.kernel.org, 
+ Yihan Yang <yihany5@illinois.edu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798095046; l=5132;
+ i=yihany5@illinois.edu; s=20261202; h=from:subject:message-id;
+ bh=rlVs8MrjwIuFH2/D/hnovbpm5/PvJ9oNNV0R0RNEV9E=;
+ b=xkPGHTMUeqC4CIT5k5RMs/7l5zVEA/cRd2y07pM86NwjllLuXOn+BxKHHlTH4kt04jabD05ZX
+ 1IpU6vm23d5BEFKmYRUaHiMGDLDK3yAX+6Va3deHaNpaAbRyiGwu3Vn
+X-Developer-Key: i=yihany5@illinois.edu; a=ed25519;
+ pk=ARRu2uE58lMxOa0a0T9PhX70oHN1wkRQMsWDfHrM3tE=
+X-Endpoint-Received: by B4 Relay for yihany5@illinois.edu/20261202 with
+ auth_id=1716
+X-Original-From: Yihan Yang <yihany5@illinois.edu>
+Reply-To: yihany5@illinois.edu
+Content-Transfer-Encoding: 7bit
 
+From: Yihan Yang <yihany5@illinois.edu>
 
+kvm_dirty_ring_reset() consumes a harvested entry (clears its flags,
+advances reset_index and counts it in *nr_entries_reset) before the
+entry's gfn is re-protected: gfns are collected in a batch, and the
+batch is passed to kvm_reset_dirty_gfn() only when the next entry
+cannot be merged into it, or by the final flush after the loop.  The
+last batch is therefore always left for the final flush.
 
-On 2026/12/24 下午1:48, Tao Cui wrote:
-> Hi, Bibo,
-> 
-> 在 2026/12/24 09:18, Bibo Mao 写道:
->> +	if (pgd) {
->> +		ctx.ops = kvm_flush_pte;
->> +		ctx.flag = _KVM_FLUSH_PGTABLE;
->> +		kvm_ptw_prepare(kvm, &ctx);
->> +		INIT_LIST_HEAD(&ctx.list);
->> +		kvm_ptw_top(pgd, 0, kvm->arch.gpa_size, &ctx);
->> +
->> +		free_page((unsigned long)pgd);
->> +	}
-> 
-> Since the PGD has already been detached, could we free the page
-> table pages directly instead of collecting them on ctx.list?
-> 
-> If we handle the mapping statistics separately, perhaps we could
-> also skip walking the individual leaf PTEs.
-yes, that is a good idea.
-Will add a new flag bit with ctx.flag to free the page immediately.
-> 
-> For large VMs, we could also consider calling cond_resched()
-> periodically, as arm64 does in stage2_destroy_range().
-will try to do this in next version, only that I am not sure whether 
-there is lock protection before calling kvm_arch_flush_shadow_all().
+Commit 49005a2a3d2a ("KVM: Bail from the dirty ring reset flow if a
+signal is pending") added a "return -EINTR" at the top of the loop.
+That return skips the final flush, so if a signal is pending once at
+least one entry has been consumed, the gfns in the current batch are
+never re-protected, even though their entries are already marked
+invalid and included in the count.  kvm_vm_ioctl_reset_dirty_pages()
+then returns that count to userspace, which has no way to tell that
+some of the entries it harvested were not reset: their flags are
+already 0, and the -EINTR itself is not passed on.
 
-Regards
-Bibo Mao
-> 
-> Thanks,
-> Tao
-> 
+Documentation/virt/kvm/api.rst says that after KVM_RESET_DIRTY_RINGS
+"the kernel will reprotect those collected GFNs", and VMMs rely on it:
+the page contents are read after the reset, and later writes are
+expected to show up in the ring again.  For the dropped gfns the SPTEs
+stay writable (or, with PML, keep their Dirty bit), so later guest
+writes to those pages are not pushed to the ring until something else
+write-protects or zaps the SPTE.  A VMM doing live migration can
+therefore miss dirty pages and send stale page contents to the
+destination.
+
+Break out of the loop instead, so that the final flush handles the
+pending batch, and return -EINTR after it.
+kvm_vm_ioctl_reset_dirty_pages() still stops at the first ring that
+returns an error and still returns the number of entries that were
+consumed; with this change, every one of those entries has also been
+re-protected.
+
+Not changed here: if the signal arrives before all harvested entries
+are consumed, the ioctl returns fewer entries than userspace harvested.
+The remaining entries stay harvested and are reset by the next call,
+so nothing is lost, but a VMM that requires the count to match what it
+harvested (QEMU asserts this) still fails that check.
+
+Found by checking the dirty ring reset, extracted to user space and
+ported to Verus, against the property that every entry counted by the
+reset has been passed to kvm_arch_mmu_enable_log_dirty_pt_masked().
+In the extracted code, a signal arriving after some entries were
+consumed left their gfns without re-protection; with this change no
+consumed entry is left out in the same tests.
+
+Tool use: this problem was found, and this patch and its changelog
+were drafted, by an AI coding agent (Claude Opus) with the user-space
+checks described above.  The patch was compiled and checked with
+checkpatch.pl.
+
+Reproduced in a VM (QEMU TCG, nested SVM; not real hardware): an L1
+kernel at b40f3b02 runs KVM (kvm_amd), with npt=1 and npt=0.  A
+stress test that dirties 512 pages per pass for 90 s while sending a
+signal to the resetting thread about every microsecond saw 20 to 81
+interrupted resets per run, and in every run guest writes in later
+passes went unlogged, starting after 1 or 2 interrupted resets.
+Without signals no write was missed.  With this patch, runs with 44
+and 43 interrupted resets missed none.  These numbers come from this
+artificial signal rate under TCG and say nothing about how often a
+real VMM hits the window.
+
+Fixes: 49005a2a3d2a ("KVM: Bail from the dirty ring reset flow if a signal is pending")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yihan Yang <yihany5@illinois.edu>
+---
+ virt/kvm/dirty_ring.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
+index e8ea7b1fe..fbd0c55c7 100644
+--- a/virt/kvm/dirty_ring.c
++++ b/virt/kvm/dirty_ring.c
+@@ -126,6 +126,7 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 	u64 cur_offset, next_offset;
+ 	unsigned long mask = 0;
+ 	struct kvm_dirty_gfn *entry;
++	int r = 0;
+ 
+ 	/*
+ 	 * Ensure concurrent calls to KVM_RESET_DIRTY_RINGS are serialized,
+@@ -136,8 +137,14 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 	lockdep_assert_held(&kvm->slots_lock);
+ 
+ 	while (likely((*nr_entries_reset) < INT_MAX)) {
+-		if (signal_pending(current))
+-			return -EINTR;
++		/*
++		 * Don't return directly, harvested entries that were already
++		 * consumed may still be pending in the current batch.
++		 */
++		if (signal_pending(current)) {
++			r = -EINTR;
++			break;
++		}
+ 
+ 		entry = &ring->dirty_gfns[ring->reset_index & (ring->size - 1)];
+ 
+@@ -227,7 +234,7 @@ int kvm_dirty_ring_reset(struct kvm *kvm, struct kvm_dirty_ring *ring,
+ 
+ 	trace_kvm_dirty_ring_reset(ring);
+ 
+-	return 0;
++	return r;
+ }
+ 
+ void kvm_dirty_ring_push(struct kvm_vcpu *vcpu, u32 slot, u64 offset)
+
+---
+base-commit: dac9b004693f68b02a2848ead4a70c190233fdb2
+change-id: 20261224-k262-c4544b3da18b
+
+Best regards,
+-- 
+Yihan Yang <yihany5@illinois.edu>
+
 
