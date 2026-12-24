@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092749;
-	b=GRdDh1sJXiGdGb8qdQ8zbvuHBfMiJXp0THGedDuFYBOz/cEDiHjmi0XcsSMZO+yJb353
-	 t5+xhNAgs61ONShQCinSAT/XXXxpLJkZ09kxxIYCVY1hamqIZ79xxSTrSE1czoqEfD0q/
-	 xbYeUk32vMSK0aIE9PlrkKn2eY8erCALRqy6DM58u3g+fMjRJ5/baTHXyKptoBjqDE3LM
-	 kmWPnDdrcjL9ef6ijgu8W+Sg7ND+DqJpM7KKO8sREejPBRlQtLT2KfhXKoyh1chsac+LK
-	 semoc243sCYt2AjWnJNMWGnuuhu3xzjJaPOdvCawJzor2UaG6l0OwvlddjPRM7uTRRw==
+	t=1798094379;
+	b=dDGVrKmt6lHwumJZ911h3Ch2yWPfLjqRHFwnGVBY3nxo2haFsCdC4Zv21djP/KTy6OA9
+	 ViCTIng7XI/z77s0eFrQR58WDQa5GRzAzcaWmUUUwyLXaGcDwxZFI7iiVw4wYtrETapZ4
+	 M2WQhTaSKPI0jhFPYpjrBAo97QLh1ZPb9y9pd4tU0VdmAgwbb/YYR3uM24g6qU4CdwFhJ
+	 27PMmgQ57fZc6ga8FShJtPMNz2W7jZrWeg2VdR+QssKehxNRgHgkVQk4PVAqzCFsW9UMk
+	 PZqiFyAjpXxuJ0C8OGLiEfnRUwT4Ro64nnEne/WzkUvBrVdldszZRJ7y4yx7ZE560+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092749;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Igc23p/ssBOJN3kh8Oqwcds4D8D1Tb+DS8mGe5GWlus=;
-	b=coIb7lHUMwo8GhNZQdXB69x8g795nMhD3cSPNOCyI2QR6mJdHpE3QEP1mjHGUFWyB4H1
-	 a3GSfog7+FkIUFuu5uEPmqgyqMzIY6ruxPFAT/AbMQ0jP9TBgHZIA4urNoWUAFR20ndv/
-	 j0H3p8/nVSD1tbeB7XkShVk9XCAxkuvHTbgZ3bU4kvb2Lkhxxzj8kD9URBGaOa5cAPplO
-	 tdf78wrOt6F4zAcA3f+qHS2FVNcHVDiVXVkktNqxY1JXxW1Gd4AedSNMUkzJ6X+BE29N9
-	 LeyH0hSPg2FDq0E6qEw+Kns06zhubfOGmQmTaQ//qdWTkBg9wRUCRqayCmsZX48QSKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094379;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=0VBldsbn31vxpQEQFZPiBUDREqb/6diTv1bWYYxLNNo=;
+	b=c7vhkZcqRYpw/tBapoF6DOjgGjGHwOCDUergY+WdPkC7Sq5JAb6c9AMZHnjggtTwmd2I
+	 yQJ/4LSXTJOKMy0Hia2iLH4jUzAG8OcRvkAbbg1xJfwXKLRL8c/3pgyLzOR8sofsHablJ
+	 RhgUi7UxWiswWd+LO5MnAsQrXbTBtFC1IfGM8zDzP1GCMrb9dLot694pSvP99UZXfcqQM
+	 VufWInXMAGe4LNaW6nDhytjOaZbr9RTy+i5CeEBSTaNdxW9RSHx4TuLj6mb5w4hGRGVAb
+	 IFpeRhfPmRxAW71bXBDPnd0SA7VTw++v5Z9FrNND+Yamk1St0+TH67cAJ5+L5aXBjKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUjTaBFt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77978606A31A;
-	Thu, 24 Dec 2026 06:12:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUjTaBFt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9CB01F000DA;
-	Thu, 24 Dec 2026 06:12:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092749;
-	bh=Igc23p/ssBOJN3kh8Oqwcds4D8D1Tb+DS8mGe5GWlus=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=aUjTaBFtKU60y9Z1dpFf1UiyblP9Ai2tnnPIOGgG/12dR1gCkpW1dIQfSvp1uR9CU
-	 W+lBiWgP5YkSYkGBDbugJRwz6LBnx4ZtnZ11ecpupIjbGYLk7EVJX4/5n6Fd/ApvSh
-	 EbROhvRnSM1f9t4b41L++ogz8bihWFm2lLkMms8t5EbSURA1/HRVIqZV4IQexSw7TW
-	 vZiCvd7Rcg1+hP0ijAMFjEDupF0SUCT77uU726KGpqKtlDTyuxyTLNVsQ4YFgPyfFO
-	 zw2QtV0Bt4N3RNhs0iQyc4ttD2ijOK9yzNJAgQlnEmRWRH6UdknkIrIKY4eq8nOHCd
-	 gdBWkdfwz3hTw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev,
-	Jiri Pirko <jiri@nvidia.com>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-In-Reply-To: <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com>
-Date: Thu, 24 Dec 2026 11:42:20 +0530
-Message-ID: <yq5amrpv437f.fsf@kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D28606A31F;
+	Thu, 24 Dec 2026 06:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D28606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8BxrtAovixrYcYrAA--.25680S3;
+	Thu, 24 Dec 2026 14:39:36 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJDxg8wlvixrtQ9BAA--.35064S2;
+	Thu, 24 Dec 2026 14:39:35 +0800 (CST)
+Subject: Re: [PATCH v2 4/4] LoongArch: KVM: Move page table walker out of lock
+ in kvm_arch_flush_shadow_all()
+To: Tao Cui <cui.tao@linux.dev>, Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261224011801.2691478-1-maobibo@loongson.cn>
+ <20261224011801.2691478-5-maobibo@loongson.cn>
+ <dd9f1ec8-f221-4094-8852-fe1ffc15aa0c@linux.dev>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <1be0c174-1d66-55ce-3d0f-1d110c2e7b4a@loongson.cn>
+Date: Thu, 24 Dec 2026 14:40:42 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,131 +56,63 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-
-Alexey Kardashevskiy <aik@amd.com> writes:
-
-> On 24/11/26 02:27, Jason Gunthorpe wrote:
->> On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
->>> A confidential guest needs to lock a PCI device before collecting and
->>> verifying evidence about it. Userspace also needs a way to unlock the
->>> device after use or when verification fails.
->>>
->>> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
->>> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
->>> lock callback. Unlock calls the matching driver's unlock callback
->> 
->> I thought we agreed not to do this in sysfs as we worked through the
->> SPDM stuff?
->
-> About this one. I am looking for a place to report the current TDI state, in both host and guest.
->
-> sysfs? We are moving away from that.
->
-> ctlv? What would the ctlv call look like? Unlike evidence-get, I want
-> that to trigger a request to the device to know the actual status.
->
-
-
-Below is the SPDM state changes with my series on the host and guest.
-After each operation, I query the state using:
-
-./ctlvctl/ctlvctl --spec-dir=./ctlvctl/specs --output-json exec attestation/attestation0 spdm-get
-
-Host
-----
-
-After spdm-start, the state is "prepared":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 1,
-      "spdm-state.state": "prepared",
-      "spdm-state.available-certificates": 0,
-      "spdm-state.transcript-entries": 0
-    }
-  }
-}
-
-After spdm-authenticate, the state is "authenticated":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 1,
-      "spdm-state.state": "authenticated",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 6
-    }
-  }
-}
-
-After evidence-accept, the state is "accepted":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 1,
-      "spdm-state.state": "accepted",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 6
-    }
-  }
-}
-
-Guest
------
-
-After spdm-start, the state is "locked":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 5756239559905539912,
-      "spdm-state.state": "locked",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 0
-    }
-  }
-}
-
-After evidence-accept, the state is "accepted":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 5756239559905539912,
-      "spdm-state.state": "accepted",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 0
-    }
-  }
-}
+In-Reply-To: <dd9f1ec8-f221-4094-8852-fe1ffc15aa0c@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxg8wlvixrtQ9BAA--.35064S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj9xXoWrKr47Cw4fCFy8uw13AFW8AFc_yoWDXrX_Z3
+	9YvrWkWw4Utw4IyF4aywn7AFW7Kw4UuF9rXFWxZr1IvFy3Ja9rJF4IgrZ5C3WxGFWfCrn3
+	Cry5W34jkwnFvosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbaAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1c
+	AE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E
+	14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4
+	CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1x
+	MIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF
+	4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsG
+	vfC2KfnxnUUI43ZEXa7IU8zwZ7UUUUU==
 
 
+
+On 2026/12/24 下午1:48, Tao Cui wrote:
+> Hi, Bibo,
+> 
+> 在 2026/12/24 09:18, Bibo Mao 写道:
+>> +	if (pgd) {
+>> +		ctx.ops = kvm_flush_pte;
+>> +		ctx.flag = _KVM_FLUSH_PGTABLE;
+>> +		kvm_ptw_prepare(kvm, &ctx);
+>> +		INIT_LIST_HEAD(&ctx.list);
+>> +		kvm_ptw_top(pgd, 0, kvm->arch.gpa_size, &ctx);
+>> +
+>> +		free_page((unsigned long)pgd);
+>> +	}
+> 
+> Since the PGD has already been detached, could we free the page
+> table pages directly instead of collecting them on ctx.list?
+> 
+> If we handle the mapping statistics separately, perhaps we could
+> also skip walking the individual leaf PTEs.
+yes, that is a good idea.
+Will add a new flag bit with ctx.flag to free the page immediately.
+> 
+> For large VMs, we could also consider calling cond_resched()
+> periodically, as arm64 does in stage2_destroy_range().
+will try to do this in next version, only that I am not sure whether 
+there is lock protection before calling kvm_arch_flush_shadow_all().
+
+Regards
+Bibo Mao
+> 
+> Thanks,
+> Tao
+> 
 
