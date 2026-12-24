@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114189;
-	b=Txpt5zpEgjDmsjOLbn/0SKWG55Bvi7Rt9LPXgwD3fW/KOVFHS4XEg/z8tVHopleMS180
-	 iD4X6NccAiEGe5L6/31XNst/uxLsLjqrqfoLWCyH0sROCAEWazFNHJuGdqBWlzYFHWxoC
-	 C6SvD4DXrHW2v9T/miMqNq9YKmS0DDwlWkbHSeforc0OIlxQbxvHfmzAZIAbNNVxYDaGg
-	 x7wwG0UiiARz2h7f1qTAGOAlLg4Uj+cFfHVKB4GaP5tFBin7PpYC8M/ENWDhLOZdryOk5
-	 PQR+iqDlCh8XL4t3ucncvI8N0aiKminPB5Ih/FHbM55KzRIHguzYAkDVURFWcD1ci4g==
+	t=1798118909;
+	b=fDlRJud8FRBcnPE1F/sDGvmaA8KJ+gM98ejJuiS3fvTEffXEqhCicjk0BLUr3zBVSRyw
+	 e5U6pkIh+DdL0KJFz2MuglNE56U34M1ZC1Cew8zSsA0hXWkiZxJBRbVEbvB+IaxFjkgtq
+	 gfpzJQn35YI3dhG8vWcfgfTYS7XcREQLrLIvTA41RL6izv4IxiAdQQq60Zo+6dVJWMCqu
+	 KutRNzrB8Mq+Gtf6/CBgJEWqja76iZ/azuN8jN2POp2AspYfBxg7kSycxDPwQgm8k6QNR
+	 qAPIIng22WU6Ge9K2/ao4jNjTEHGa7lSZ8gohpABEEYzQfK/vLKg1evPLx0LOtNKyPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114189;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=04fdGkDVdwgJyN8xzj8WepdICtKAZpk/KccAPciFOsY=;
-	b=Z6hF0dZQ3o04pecQbpPx1Sy05YTNXBCqHVRTQjW/uEYOAg8X7XCvcZbNBv63affvZVTx
-	 o8ZOh416Z2FLpMJwUebMgZtHZugKvMKHhNYh+KHfFXUWUp/8SQrInceBYvEpYqrn7eygU
-	 +IB0KC3ZYUQzoiOVuKuHDnzzweNuU4lGq00ana+BPLdAIFvghl0VJbi6wDd+vCgLbBnv4
-	 yjLx6H1SPQF005158swuODbGWcD/k//tfwReBrE4Crr8ZqRNQPOPxQLB0stJW9LsWvq4K
-	 4FYndg2+S8zdDLV/u6vVyv2DY5bF/1Kb/PT/sOGRPe9yUmk1X9aQyNTBF/VuGY7cmQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118909;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x17Pvy3o2dnJL550QG/cGmo5FQN6CxibC72dK0IW8Xg=;
+	b=F//j7+lcBfa3T2lyh+Z2Xn0TX1NJaQdMXahkxdRS3+bYThQUp6sTWO+Gt9hgsO0CC7z0
+	 A+wZJVB4Ac/7eeG7JKqFX45IG80mBhbrh5MWdnHqXk+fuzB5EbhMBqjTuhcSgm5qiatqS
+	 xtlt23Vw7AQGDEDqUYxm41kQXN5VxnPK0xsO7+WYi4kQRLoW79VPw4EopIpWblZ1OIOq0
+	 EVdsWkA2KFUUFdAl8d+bdhwVRykMfzDOWL53JlXy4iwKIiYJVHB+3vQGG8KFi8Y2+852G
+	 AJ/xx8105H6PQgqs2Nx1rtTt7q9s+j2R7vlBOmhl/HhMLn/LS5neST5YOv8IYqDUr7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC3K2pIv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ce6KOH90;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9AB606A31A;
-	Thu, 24 Dec 2026 12:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC7F606A320
+	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 13:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC7F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC3K2pIv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBD81F000D9;
-	Thu, 24 Dec 2026 12:09:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114189;
-	bh=04fdGkDVdwgJyN8xzj8WepdICtKAZpk/KccAPciFOsY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OC3K2pIv9tOZ9Hs59IkM2Yh+apCrEYTdeHVBFjKlFXUk6uY2QkoM1N0dVSNRUIIZv
-	 ADZxpknnuVqVovJyNb38pdohf2JzRruQXjb8Q2oi3XC18tV1MZulChtdDPKsFM8BzC
-	 bSWilYCa6M1rKTuVe8AP/OifYvCcYty4IyaNF2O9czleTr8aL/VUsgTVFnyqGWN5Y1
-	 2zVBlTtf0QuRzYjjGpXDjWL8SS2KcwqM1RS5I3qhDFkDCfJOknFsPHctqTtdtyi7l3
-	 VP+6E3b9gZ+kIZUubrFvrudY/f8JMUO1zCG42AY3x/6LyckhnIXV7m7LuldnXL4FvT
-	 9WkK0oESJJUfA==
-Message-ID: <sashiko-outbox-287278@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/4] iommu: Use resource_size_t for reserved region
- length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vikash Garodia" <vikash.garodia@oss.qualcomm.com>
-Cc: virtualization@lists.linux.dev, devicetree@vger.kernel.org, kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
-References: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
- <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ce6KOH90
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5510910eec.0
+        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 05:28:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798118907; x=1798723707; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x17Pvy3o2dnJL550QG/cGmo5FQN6CxibC72dK0IW8Xg=;
+        b=ce6KOH90AkDexrWiWhJuFcGbaMjKpQUA31FchZzNvNNoKuzihmCCZ4XzlppTxQBW6h
+         59WgDMfNbncGbaoMMLUcHuQ0BDK+Pydvqai9yGNsrQfbGmWKj/m6bu6UwI5LTEd7I4mF
+         ZcCffEFdAX1GwmdY5oMTYzE6ShtmAejIxyTMtHiX6vMLfln8R57YjtR9UHkUkyOnHsPS
+         fS6dWV7S0xrdTY0ddXEvJWkj9zvoXL925aAGDu4fAQRzl+tHrfim82oqpB+G0gaVXPXc
+         XKzMv0vRQkzpBl4WHDlrz/1OcTuZLwea7HMTMUeZ0azGhogFkOinSSYgazZjsTmAriNu
+         j0OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798118907; x=1798723707;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x17Pvy3o2dnJL550QG/cGmo5FQN6CxibC72dK0IW8Xg=;
+        b=PjGlkIxbPfer/eHVBt6ZSx9DokTQysii7DLG3n5NGa0aZPac1zBhbJrCKoHSl5rMhK
+         YK8KQQToF+MyeqxapFwPXgIVwpclp1m2F9S9DPYQNN5Iy9tOoz7Xxd1PFLYTOqPHjsZ8
+         AfpotA/ITLza+45SYSqUcGgAkq79NWMYfaQvwUBxKYloi12ZhjRJXvAttz0Y5xwLbkmO
+         3JE3wokzbMynzIhHNpxzkbdZDBQcpSvx0+BSveGCJdS+AugnIfZOmbREThHlL9jA61lU
+         KYl0kOLgaWE4OarhWj6zLX7SqZW3vyF2X5lETkZZRv0T5E6wlSu68XSVtWpshUNHTCCx
+         nGSA==
+X-Forwarded-Encrypted: i=1; AL+hErHZ7aJx98xX4xOx9TYr+XL4GO8+5C4h5WjDKX2uORUpZSit8pXUdRMMj1M0hn3Tw8lApVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3IlnO6nKW/3Nes3s0d221vQCOup9CT8F1r7yH+9GNQXYmCNxk
+	Xe91SHE1A63WLVGksF0oAc/PKVh6jGLpBBQ1mP1hqLOMTrv0kcpGSF76
+X-Gm-Gg: AZFdTZc8yQSIeXGmZ657ZuEntLr/xmaLfm6rHERBXDq2XCrjSdEyP2au0DslbybdweB
+	jPCUjl9RiO4l3y03AmSC0TvnKJA+WHV8J/UCZyiXQEiWjcZZvfvGr0+t5kU4TTdMQUvqhC97h6c
+	mbWp2l1Pa0HTxAG5QkPOpiUp/Hlr0rIHCqldE1cMZW4XiaTWzfI5ml0WYpYjlASyL7hCT+oqFLA
+	d8SxsZCrQ43d89YArz+KVsQjjMyvAuUmF/cGLhVnGPDrG0VSdmRr0uHc1ZIXQ8woAQSHhFfHaL0
+	4Fy5kZNCeMltYzoTAK201gey6iVWGqqBhcw6wgCcCQDGWbV+Y5C9jnSzdvmVZFfhqCML6/B3TwY
+	TF6uf7IEUEuctj+pNzK2UGf/t1jVwtXbtzei22m7ypC7QkqJCXwPzGohgQxjL9+8qqufVZTwCJr
+	mKLWkP2JMQ7xu1IKZidjaFWn5JifROjEgwK9fCYUlgdGaYsql1nEObcn1u45EDz5WOco//nJgKZ
+	ntWo1d0SNbp5qM3bEomqRljZ4UFPrAdqnY1RZyPG1lLseSX+3LziogwzsfMvvORAxAsYmJx4lNU
+	MmvbyL6UxQX+PmEpqqRTkfZc+n1LfubIz5+fSxyRlzGodI8oWT66tJakMbfq6cZj3U75daAJrCi
+	JvRb654QqrlLeiiDCnso17ryz7Gd/5gRkY6OWtCb4/0AqKuHOKAn3ZO3jDQQjqbot6OYkHmDCgC
+	A69BYmIplEcl/QEj5NNEw4o1c=
+X-Received: by 2002:a05:7301:688a:b0:38d:2379:77c8 with SMTP id 5a478bee46e88-38d2379a3bbmr1341309eec.30.1798118907013;
+        Thu, 24 Dec 2026 05:28:27 -0800 (PST)
+Received: from localhost.localdomain ([2406:7400:12b:de86:906b:b622:a527:448d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm63650258eec.24.2026.12.24.05.28.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 05:28:26 -0800 (PST)
+From: Anirudh Pupneja <apupneja2002@gmail.com>
+To: stable@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	sashal@kernel.org
+Cc: seanjc@google.com,
+	pbonzini@redhat.com,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.1.y] KVM: x86/mmu: Move misplaced TLB flush to kvm_unmap_gfn_range()
+Date: Thu, 24 Dec 2026 18:42:15 +0530
+Message-Id: <20261224131215.76364-1-apupneja2002@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,128 +101,98 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:09:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] iommufd: reserved region truncation in
-  iopt_table_enforce_dev_resv_regions()
-- [Medium] iommu: 32-bit overflow in
-  iommu_create_device_direct_mappings()
-- [Low] iommu/dma: 64-bit length truncated in
-  cookie_init_hw_msi_region()
---
+Move the TLB flush added by commit 304310043df3 ("KVM: x86/mmu: Flush TLBs
+in kvm_unmap_gfn_range() if the unmap may block/yield") from
+kvm_set_spte_gfn() to kvm_unmap_gfn_range(), where upstream has it.
 
-commit 81006e1df98577cd889a5c9a26500c12a50d94d5
-Author: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+In kvm_set_spte_gfn(), the flush is dead code: the function is only called
+for .change_pte() notifications, for which may_block is always false.
+Meanwhile, kvm_unmap_gfn_range() still returns with a flush pending, and so
+the bug described in that commit is still present in 6.1.y.  If an unmap
+straddles multiple memslots, KVM can drop mmu_lock before flushing TLBs, in
+which case a concurrent MMU notifier event can complete, and its page can
+be freed, while vCPUs can still access the page.
 
-iommu: Use resource_size_t for reserved region length
+The backport was posted on top of a backport of commit 0a8a5f2c8c26 ("KVM:
+x86: Use standard mmu_notifier invalidate hooks for APIC access page"),
+which is not in 6.1.y.  Without that commit, the context of the hunk
+doesn't match the end of kvm_unmap_gfn_range(), and patch(1) instead
+applies the hunk, with fuzz, at the end of kvm_set_spte_gfn().
 
-This commit widens reserved region length fields and parameters from size_t
-to resource_size_t across the IOMMU, OF, and VFIO code so regions larger
-than 4GiB are not truncated on 32-bit LPAE systems.
+This fix is specific to 6.1.y.  Mainline and the other maintained stable
+branches have the flush in the correct function.
 
-[ ... ]
+Fixes: 304310043df3 ("KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield")
+Cc: stable@vger.kernel.org # 6.1.y
+Link: https://lore.kernel.org/r/20261204180423.2168641-14-pbonzini@redhat.com
+Signed-off-by: Anirudh Pupneja <apupneja2002@gmail.com>
+---
+Tested on 6.1.196, on Intel with nested virtualization:
 
-> diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
-> index ec30e02048a58..3956f2cd15e86 100644
-> --- a/drivers/iommu/virtio-iommu.c
-> +++ b/drivers/iommu/virtio-iommu.c
-> @@ -483,7 +483,7 @@ static int viommu_add_resv_mem(struct viommu_endpoint=
- *vdev,
->  			       struct virtio_iommu_probe_resv_mem *mem,
->  			       size_t len)
->  {
-> -	size_t size;
-> +	resource_size_t size;
->  	u64 start64, end64;
->  	phys_addr_t start, end;
->  	struct iommu_resv_region *region =3D NULL, *next;
+ - A reproducer fails in 20 of 20 boots without this patch, and passes in
+   20 of 20 with it.  I am sending it to the maintainers privately.
+ - KVM selftests and KVM-unit-tests give the same results with and without
+   this patch.  Some tests fail or time out on both kernels in this nested
+   setup.
+ - No lockdep or KASAN reports from the reproducer or the selftests.
 
-[Severity: Low]
-Can cookie_init_hw_msi_region() now truncate the length of an
-IOMMU_RESV_MSI region on 32-bit LPAE?
+Builds cleanly with KVM_WERROR=y, with KVM_INTEL=m and KVM_AMD=m.  Not
+tested on AMD or on bare metal.
 
-With size widened to resource_size_t, viommu_add_resv_mem() accepts
-VIRTIO_IOMMU_RESV_MEM_T_MSI regions of 4GiB or larger instead of returning
--EOVERFLOW.  iova_reserve_iommu_regions() then passes the region to
-cookie_init_hw_msi_region(), which passes 64-bit (end - start) to
-iova_align().
+ arch/x86/kvm/mmu/mmu.c | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-Because iova_align() takes and returns a 32-bit size_t on 32-bit LPAE,
-(end - start) is truncated modulo 4GiB.  For a 4GiB MSI region, num_pages
-becomes 0 and cookie_init_hw_msi_region() silently skips populating
-cookie->msi_page_list while returning 0.
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index e3edbbf9cfb1..90a4dd6925df 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1541,6 +1541,21 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (is_tdp_mmu_enabled(kvm))
+ 		flush = kvm_tdp_mmu_unmap_gfn_range(kvm, range, flush);
+ 
++	/*
++	 * Immediately flush TLBs if a *future* invocation of the current unmap
++	 * operation may block, in which case the pending flush will be dropped
++	 * due to starting with "flush = false" above.
++	 *
++	 * TODO: Plumb @flush around common KVM so that pending flushes can be
++	 *       processed if and only if KVM actually yields, and so that this
++	 *       code doesn't rely on may_block being constant for the entirety
++	 *       of an unmap operation.
++	 */
++	if (flush && range->may_block) {
++		kvm_flush_remote_tlbs(kvm);
++		return false;
++	}
++
+ 	return flush;
+ }
+ 
+@@ -1554,21 +1569,6 @@ bool kvm_set_spte_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (is_tdp_mmu_enabled(kvm))
+ 		flush |= kvm_tdp_mmu_set_spte_gfn(kvm, range);
+ 
+-	/*
+-	 * Immediately flush TLBs if a *future* invocation of the current unmap
+-	 * operation may block, in which case the pending flush will be dropped
+-	 * due to starting with "flush = false" above.
+-	 *
+-	 * TODO: Plumb @flush around common KVM so that pending flushes can be
+-	 *       processed if and only if KVM actually yields, and so that this
+-	 *       code doesn't rely on may_block being constant for the entirety
+-	 *       of an unmap operation.
+-	 */
+-	if (flush && range->may_block) {
+-		kvm_flush_remote_tlbs(kvm);
+-		return false;
+-	}
+-
+ 	return flush;
+ }
+ 
 
-[ ... ]
-
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a365..1d8f9381a358e 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -306,7 +306,7 @@ enum iommu_resv_type {
->  struct iommu_resv_region {
->  	struct list_head	list;
->  	phys_addr_t		start;
-> -	size_t			length;
-> +	resource_size_t		length;
->  	int			prot;
->  	enum iommu_resv_type	type;
->  	void (*free)(struct device *dev, struct iommu_resv_region *region);
-
-[Severity: Medium]
-Can iommu_create_device_direct_mappings() now overflow map_size or truncate
-IOVAs on 32-bit LPAE?
-
-drivers/iommu/iommu.c:iommu_create_device_direct_mappings() {
-    ...
-	dma_addr_t start, end, addr;
-	size_t map_size =3D 0;
-    ...
-	if (!phys_addr) {
-		map_size +=3D pg_size;
-		continue;
-	}
-map_end:
-	if (map_size) {
-		ret =3D iommu_map(domain, addr - map_size,
-				addr - map_size, map_size,
-				entry->prot, GFP_KERNEL);
-    ...
-}
-
-On 32-bit LPAE, entry->length, start, end, and addr are 64-bit, while
-map_size remains a 32-bit size_t and iommu_map() takes a 32-bit unsigned
-long iova.  For a 4GiB IOMMU_RESV_DIRECT region, map_size wraps to 0 and
-skips mapping the region while returning 0, causing DMA faults.
-
-For a region slightly larger than 4GiB (such as start =3D 0, length =3D 4Gi=
-B +
-4KiB), map_size wraps to 4KiB and addr - map_size truncates iova to 0 while
-keeping paddr at 4GiB, programming a non-1:1 mapping.
-
-[Severity: High]
-Does widening length break reserved-region enforcement in
-iopt_table_enforce_dev_resv_regions() on 32-bit LPAE?
-
-drivers/iommu/iommufd/io_pagetable.c:iopt_table_enforce_dev_resv_regions() {
-    ...
-	rc =3D iopt_reserve_iova(iopt, resv->start,
-			       resv->length - 1 + resv->start, dev);
-    ...
-}
-
-iopt_reserve_iova() takes 32-bit unsigned long start and last on 32-bit
-LPAE without skipping resv->start > ULONG_MAX or clamping last to
-ULONG_MAX.  For a 4GiB reserved region starting at 0x80000000, last
-truncates to 0x7fffffff, inserting an inverted [0x80000000, 0x7fffffff]
-node into iopt->reserved_itree.
-
-interval_tree_span_iter_next() then emits a hole starting at last + 1
-(0x80000000), leaving the reserved range unreserved for userspace DMA.
-Should iopt_table_enforce_dev_resv_regions() skip regions with
-resv->start > ULONG_MAX and clamp last to ULONG_MAX?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-add_iommu_=
-ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com?part=3D2
+base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
+-- 
+2.43.0
