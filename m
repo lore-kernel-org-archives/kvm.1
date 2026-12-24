@@ -1,108 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114180;
-	b=3NE4kilApQN+QIgWxGp7ghVzYWacWfJa0BRwoiUSe0K2UhUqDR439WPrJeVLbbecbeVx
-	 ZHx4Q8+rLXZo0NbB3qOPInw2WbZXizd+3OZi1hJ3LTe1Og+2/uFgI2hXwxsJDfM5OkzDo
-	 a+IBS84sOvIo1O1tPBaGkJCNlY3sRSUqFqam5x5FGpZSyZmOFochxnX0TQr9VpWB7UfoS
-	 qb2S06+sG/f4wntOOrKZ89BEkLcRrZyqefAfzEOLce+otov2NecxsLFPlwZWKePmv8JVO
-	 KFoE/NORaBXnO9s1NeOr1YA2XVlPUePOOog2FJbABl9VtdHnjgeeyY5b7UIHWDj2hDA==
+	t=1798114189;
+	b=Txpt5zpEgjDmsjOLbn/0SKWG55Bvi7Rt9LPXgwD3fW/KOVFHS4XEg/z8tVHopleMS180
+	 iD4X6NccAiEGe5L6/31XNst/uxLsLjqrqfoLWCyH0sROCAEWazFNHJuGdqBWlzYFHWxoC
+	 C6SvD4DXrHW2v9T/miMqNq9YKmS0DDwlWkbHSeforc0OIlxQbxvHfmzAZIAbNNVxYDaGg
+	 x7wwG0UiiARz2h7f1qTAGOAlLg4Uj+cFfHVKB4GaP5tFBin7PpYC8M/ENWDhLOZdryOk5
+	 PQR+iqDlCh8XL4t3ucncvI8N0aiKminPB5Ih/FHbM55KzRIHguzYAkDVURFWcD1ci4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114180;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/YARthLIpZ94dZ57Pbpn715KL5Lr1eq97T5BXuAcw3U=;
-	b=MF4wJC0/oDvobpPBknvVvfI2qiw3YLg6pRp5JtLBbLZ7jahlMXXiX5cQ3puSGKomj5md
-	 7FFbpLRgOWb3Gm8zih3QmHmxR6uBEq4vLg7QwA6akrEVrKT16Hvu8PpVcqpgSzU3hI33e
-	 cuRz8frTyr+nVh/Ve1xdDvz/J/OShhCJxT2+MgsR1Llhvd42KXwaAJdgFaOjK+RThQ7iM
-	 +yIP6c5h6WBM3okaxmJpjGS2LfsNl0539iauzOVAxmckd5euA3xGmHEJTk6Xh/gLiiAAL
-	 mEC02G5T3hs0to46CT4s9s3tfcqEYfIsaO7lruiUzTu0cwrFGk06Io6yFdqvp+v182A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114189;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=04fdGkDVdwgJyN8xzj8WepdICtKAZpk/KccAPciFOsY=;
+	b=Z6hF0dZQ3o04pecQbpPx1Sy05YTNXBCqHVRTQjW/uEYOAg8X7XCvcZbNBv63affvZVTx
+	 o8ZOh416Z2FLpMJwUebMgZtHZugKvMKHhNYh+KHfFXUWUp/8SQrInceBYvEpYqrn7eygU
+	 +IB0KC3ZYUQzoiOVuKuHDnzzweNuU4lGq00ana+BPLdAIFvghl0VJbi6wDd+vCgLbBnv4
+	 yjLx6H1SPQF005158swuODbGWcD/k//tfwReBrE4Crr8ZqRNQPOPxQLB0stJW9LsWvq4K
+	 4FYndg2+S8zdDLV/u6vVyv2DY5bF/1Kb/PT/sOGRPe9yUmk1X9aQyNTBF/VuGY7cmQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q90RT3Nl;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=W5vIiz8D;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC3K2pIv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB32606A31A
-	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 12:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB32606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9AB606A31A;
+	Thu, 24 Dec 2026 12:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q90RT3Nl;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=W5vIiz8D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798114178;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/YARthLIpZ94dZ57Pbpn715KL5Lr1eq97T5BXuAcw3U=;
-	b=Q90RT3NlDFcGoVkkg8yFrlFCmR1OH3qnCFF6CSJsWnbxrByUZ2zJeYJxwLdWlqi9lINkxV
-	s+Y4Yll3M1RZT4upCHOH+rw0KWGFZj0JBHMn4H6FW7gy/7TPeOxZntGoECFS+62sWodPPe
-	6/N/aiJSAVq1Yd85eCzXlk9u8egKIRg=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-524-DKQtrTyZNf6ureAgxRpZRg-1; Thu, 24 Dec 2026 12:09:36 +0000
-X-MC-Unique: DKQtrTyZNf6ureAgxRpZRg-1
-X-Mimecast-MFC-AGG-ID: DKQtrTyZNf6ureAgxRpZRg_1798114175
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso23459105e9.3
-        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 04:09:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798114175; x=1798718975; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/YARthLIpZ94dZ57Pbpn715KL5Lr1eq97T5BXuAcw3U=;
-        b=W5vIiz8DxtyoQm4vSsD3MJ3LIS4dJe5JWBtY4/vUp+Ty8oyWoPN43ZKrBcxPhypdGr
-         Bgt20xOITP+dvMGetCK0lx1OiMpQxrfpWqXAGe/uOAqdM242Jdu9+GMcYlFVH+jhdV6K
-         CILLFxUQag72/tJgj8/CV4T4ynwVOTHoyJ5QiA2Xza9Y9iv9Z4mdanX8bOweNjJ7MUCF
-         hH7USz9jSwKcjfxHUmUP0F4b9amYCwiON+TO/IthhPJPRmCgEpG6BoVGlbowrsQbFbGj
-         bCQnCd8AdMUhRL5NX+5tgwIBdcszt+6xubKPdJCNcyIPvoyMp/9IKG+/w1XFqBddpN16
-         JNWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798114175; x=1798718975;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/YARthLIpZ94dZ57Pbpn715KL5Lr1eq97T5BXuAcw3U=;
-        b=nYUom+hCHlresljl2FMG2WadndTipgZe0gq81pskB8OU52hxsdkU93DIWEm2/KLLZC
-         9whesOtldwYyTCYm6COGos10D5MDEsHsghjbzig9uBfTEH5Iek3Fg8bqrpWKLu5iM5+7
-         Nx4jYB8AW3cYtNElyjJ4BfAmSCU3wjEfU7h0hnfG3yu07D7VGrvBVu9pEX341Rw+PcLx
-         ciDxlEKKp3lpJDZs0bErObVpulDusnPcAFLlLBeXDd4cZkdT1XC737q8IC127RPKX2Xp
-         dFcfhxgz66OEVQZqVksMENIkYZrqkG2OX7TnydC944WQOJK/Jco0HUj93Q2u9mQwluCP
-         Ygsg==
-X-Forwarded-Encrypted: i=1; AL+hErEuEmufh2FfpFmwRin1YA/nkvLHdDR2vNBFeHREtmVsspXhZSL5JEY+FKOjHQwcd5BHkzU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1vNlA2+twMqfLkMF9wXkfG9399EbNyfac4GxZXlMC3FdoO5hQ
-	KfOpQYf/Yrs1/bgvycxAxyuKhKVOb6b4XYc8UKgmgSU8uL/NL4poeS6PXvOQDHOZiQiTw58fiLB
-	LCcVXXzxd9kbzms1F7CKTT/qVxZD5FKXZXgXpCgmedwrzLKoue7eoLg==
-X-Gm-Gg: AZFdTZdB/N4RVH8VXFJ+JLJ/XUiH3EMhsO+nrXEVThhMOFSX8sGZ9YsyFNN5mm7cT0I
-	7Bl+MIhwrCTFmYzlaTv5RTdGJIj+b7/h66gLzPAxhOrOE1ZgCx26eJ7xZEQ/uZxAziX9xioWpnD
-	OO6ar7nbC2rJImNx3AhlSWaUZ/w3SEgDYbU5Q/2DkyfzM44jA6zS9T3OaR6e7AbiWdaylQZ/eir
-	33/SFFiw98UF8YdgKWoXvTL1E3w/4BuQPwOygazCRd15bD6/yJRxMW54Vb0NqKMNFKF4mAAonDY
-	97ocq8JfEXTysql4NKfbrmMlBjkDwQ4vZ/AFEsEVVKhWKD7DZ1WFbqyfEK24Szp3gCR36Jmy9AO
-	3jKxHSY2PD/0EPV1maEVmeIRBUv2cF616clQgfxsDI6/8ogUlDIS8+n5X3irYpsqG7uLZUVp8i+
-	egqZZtuVN1GY9paKo845VdhSq+yg==
-X-Received: by 2002:a05:600c:c096:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bdcf8c0371mr128936745e9.12.1798114175099;
-        Thu, 24 Dec 2026 04:09:35 -0800 (PST)
-X-Received: by 2002:a05:600c:c096:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bdcf8c0371mr128936415e9.12.1798114174675;
-        Thu, 24 Dec 2026 04:09:34 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm33630605f8f.12.2026.12.24.04.09.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 04:09:34 -0800 (PST)
-Message-ID: <57d275a1-a62e-4c15-8ccd-be22bda4e7a7@redhat.com>
-Date: Thu, 24 Dec 2026 13:09:32 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC3K2pIv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBD81F000D9;
+	Thu, 24 Dec 2026 12:09:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798114189;
+	bh=04fdGkDVdwgJyN8xzj8WepdICtKAZpk/KccAPciFOsY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OC3K2pIv9tOZ9Hs59IkM2Yh+apCrEYTdeHVBFjKlFXUk6uY2QkoM1N0dVSNRUIIZv
+	 ADZxpknnuVqVovJyNb38pdohf2JzRruQXjb8Q2oi3XC18tV1MZulChtdDPKsFM8BzC
+	 bSWilYCa6M1rKTuVe8AP/OifYvCcYty4IyaNF2O9czleTr8aL/VUsgTVFnyqGWN5Y1
+	 2zVBlTtf0QuRzYjjGpXDjWL8SS2KcwqM1RS5I3qhDFkDCfJOknFsPHctqTtdtyi7l3
+	 VP+6E3b9gZ+kIZUubrFvrudY/f8JMUO1zCG42AY3x/6LyckhnIXV7m7LuldnXL4FvT
+	 9WkK0oESJJUfA==
+Message-ID: <sashiko-outbox-287278@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 2/4] iommu: Use resource_size_t for reserved region
+ length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vikash Garodia" <vikash.garodia@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, devicetree@vger.kernel.org, kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
+References: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
+ <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,124 +62,128 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 19/21] qmp: add query-cpu-props-info command
-To: Markus Armbruster <armbru@redhat.com>,
- Khushit Shah <khushit.shah@nutanix.com>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, peter.maydell@linaro.org,
- eric.auger@redhat.com, eric.auger.pro@gmail.com,
- richard.henderson@linaro.org, pbonzini@redhat.com, philmd@oss.qualcomm.com,
- eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
- skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
- jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
-References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
- <20261208153936.1773531-20-khushit.shah@nutanix.com>
- <87o6atfgkj.fsf@pond.sub.org>
-Content-Language: en-US
-From: Eric Auger <eauger@redhat.com>
-In-Reply-To: <87o6atfgkj.fsf@pond.sub.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 12:09:48 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] iommufd: reserved region truncation in
+  iopt_table_enforce_dev_resv_regions()
+- [Medium] iommu: 32-bit overflow in
+  iommu_create_device_direct_mappings()
+- [Low] iommu/dma: 64-bit length truncated in
+  cookie_init_hw_msi_region()
+--
 
+commit 81006e1df98577cd889a5c9a26500c12a50d94d5
+Author: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 
-On 12/10/26 1:47 PM, Markus Armbruster wrote:
-> Khushit Shah <khushit.shah@nutanix.com> writes:
-> 
->> Introduce the 'query-cpu-props-info' QMP command. For each CPU model
->> property, it reports the type (boolean or number) and the set of values
->> supported under the active accelerator, host and machine state.
-> 
-> This is an introspection interface.  I'd like to understand how it
-> relates to existing introspection interfaces like QAPI/QMP and QOM
-> introspection.  Statement, not a question for you.  Questions are
-> further down :)
-> 
->> This helps the management stack to discover which values are supported
->> for a given CPU property. This is especially important for non-boolean
->> properties, where knowing that the host has value 'x' does not
->> inherently reveal the full range of valid values supported on the host.
->> For example, an Arm host with CTR_EL0.L1Ip=3 (PIPT) also allows 2
->> (VIPT) but a host with CTR_EL0.L1Ip=2 does not allow CTR_EL0.L1Ip=3
->> for a guest. Note that the returned values are per-property only, not
->> every valid combinations of the property values are supported. For
->> example, on x86, vmx=off and VMX sub-features like vmx-mbec=on is not a
->> valid combination, and on Arm, something like SVE=off and some SVE
->> related ZFR0 fields being non-zero is not valid.
-> 
-> To make sense of this, I had to refer back to the cover letter, which
-> has example output for the new command:
-> 
->         {
->             "name": "SYSREG_ID_AA64ISAR0_EL1_AES",
->             "supported-values": [
->                 { "min": 2, "max": 2 },
->                 { "min": 1, "max": 1 },
->                 { "min": 0, "max": 0 }
->             ],
->             "type": "number"
->         },
->         {
->             "name": "sve",
->             "supported-values": [ true, false ],
->             "type": "boolean"
->         }
-> 
-> Please consider repeating the example in the commit message or even the
-> QAPI schema.
-> 
-> The example doesn't show the exact command invocation.  Peeking ahead, I
-> see the command doesn't take arguments.  The commit message says it
-> reports "for each CPU model property".  The QAPI schema doc comment is a
-> bit more verbose:
-> 
->     # Return information about the CPU model properties.  For each
->     # property it reports the values supported under the active
->     # accelerator, host and machine state.
->     #
->     # The supported values are relative to current CPU and machine state,
->     # changing CPU options or machine options will affect the supported
->     # values.
-> 
-> What is the "current CPU"?  QMP has no concept of a current CPU.  What
-> if the machine has more than one?  What if it has different ones?  How
-> would I get information on all of them?
-> 
->> For numerical properties, the supported values are expressed as a list
->> of inclusive {min, max} ranges. For boolean properties, they are
->> represented as a list of true/false values.
-> 
-> Further up, you justified the command: "This helps the management stack
-> to discover which values are supported for a given CPU property", and
-> also clarified that supported means "supported under the active
-> accelerator, host and machine state."
-> 
-> But then you wrote that "the returned values are per-property only, not
-> every valid combinations of the property values are supported".  So, you
-> can't actually discover which values *are* supported in the current
-> state, but only which values *may be*.  Now, this may still satisfy the
-> needs of management applications.  To be reasonably confident it does,
-> we need to understand them.  Can you give me *concrete* use cases?
-> 
-> Once I understand the problem this command solves, I will review its
-> QAPI schema.
+iommu: Use resource_size_t for reserved region length
 
-I do agree with Markus on the fact we need an example of invocation. Logically this only applies to arm host model and named vcpu models.
+This commit widens reserved region length fields and parameters from size_t
+to resource_size_t across the IOMMU, OF, and VFIO code so regions larger
+than 4GiB are not truncated on 32-bit LPAE systems.
 
-I think you should also clearly output the info about whether a property is writable.
+[ ... ]
 
-The command gives theoretical values a property can take given the host you are running on, without checking other properties which may forbid some of those values. So anyway this is an incomplete check. But still useful. The only reliable check is the cpu expansion where all the props are tried against the scratch vcpu, validated against qemu code and KVM code.
+> diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+> index ec30e02048a58..3956f2cd15e86 100644
+> --- a/drivers/iommu/virtio-iommu.c
+> +++ b/drivers/iommu/virtio-iommu.c
+> @@ -483,7 +483,7 @@ static int viommu_add_resv_mem(struct viommu_endpoint=
+ *vdev,
+>  			       struct virtio_iommu_probe_resv_mem *mem,
+>  			       size_t len)
+>  {
+> -	size_t size;
+> +	resource_size_t size;
+>  	u64 start64, end64;
+>  	phys_addr_t start, end;
+>  	struct iommu_resv_region *region =3D NULL, *next;
 
-Thanks
+[Severity: Low]
+Can cookie_init_hw_msi_region() now truncate the length of an
+IOMMU_RESV_MSI region on 32-bit LPAE?
 
-Eric
-> 
->> The command and its return types (CpuPropertyType, CpuPropertyInfo and
->> friends) are defined in qapi/machine.json rather than an Arm-specific
->> schema, since the concept applies to other targets (e.g. x86, RISC-V)
->> too. Targets that do not implement it return an error.
->> (The following commit implements the command for Arm KVM.)
->>
->> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
-> 
+With size widened to resource_size_t, viommu_add_resv_mem() accepts
+VIRTIO_IOMMU_RESV_MEM_T_MSI regions of 4GiB or larger instead of returning
+-EOVERFLOW.  iova_reserve_iommu_regions() then passes the region to
+cookie_init_hw_msi_region(), which passes 64-bit (end - start) to
+iova_align().
 
+Because iova_align() takes and returns a 32-bit size_t on 32-bit LPAE,
+(end - start) is truncated modulo 4GiB.  For a 4GiB MSI region, num_pages
+becomes 0 and cookie_init_hw_msi_region() silently skips populating
+cookie->msi_page_list while returning 0.
+
+[ ... ]
+
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a365..1d8f9381a358e 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -306,7 +306,7 @@ enum iommu_resv_type {
+>  struct iommu_resv_region {
+>  	struct list_head	list;
+>  	phys_addr_t		start;
+> -	size_t			length;
+> +	resource_size_t		length;
+>  	int			prot;
+>  	enum iommu_resv_type	type;
+>  	void (*free)(struct device *dev, struct iommu_resv_region *region);
+
+[Severity: Medium]
+Can iommu_create_device_direct_mappings() now overflow map_size or truncate
+IOVAs on 32-bit LPAE?
+
+drivers/iommu/iommu.c:iommu_create_device_direct_mappings() {
+    ...
+	dma_addr_t start, end, addr;
+	size_t map_size =3D 0;
+    ...
+	if (!phys_addr) {
+		map_size +=3D pg_size;
+		continue;
+	}
+map_end:
+	if (map_size) {
+		ret =3D iommu_map(domain, addr - map_size,
+				addr - map_size, map_size,
+				entry->prot, GFP_KERNEL);
+    ...
+}
+
+On 32-bit LPAE, entry->length, start, end, and addr are 64-bit, while
+map_size remains a 32-bit size_t and iommu_map() takes a 32-bit unsigned
+long iova.  For a 4GiB IOMMU_RESV_DIRECT region, map_size wraps to 0 and
+skips mapping the region while returning 0, causing DMA faults.
+
+For a region slightly larger than 4GiB (such as start =3D 0, length =3D 4Gi=
+B +
+4KiB), map_size wraps to 4KiB and addr - map_size truncates iova to 0 while
+keeping paddr at 4GiB, programming a non-1:1 mapping.
+
+[Severity: High]
+Does widening length break reserved-region enforcement in
+iopt_table_enforce_dev_resv_regions() on 32-bit LPAE?
+
+drivers/iommu/iommufd/io_pagetable.c:iopt_table_enforce_dev_resv_regions() {
+    ...
+	rc =3D iopt_reserve_iova(iopt, resv->start,
+			       resv->length - 1 + resv->start, dev);
+    ...
+}
+
+iopt_reserve_iova() takes 32-bit unsigned long start and last on 32-bit
+LPAE without skipping resv->start > ULONG_MAX or clamping last to
+ULONG_MAX.  For a 4GiB reserved region starting at 0x80000000, last
+truncates to 0x7fffffff, inserting an inverted [0x80000000, 0x7fffffff]
+node into iopt->reserved_itree.
+
+interval_tree_span_iter_next() then emits a hole starting at last + 1
+(0x80000000), leaving the reserved range unreserved for userspace DMA.
+Should iopt_table_enforce_dev_resv_regions() skip regions with
+resv->start > ULONG_MAX and clamp last to ULONG_MAX?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-add_iommu_=
+ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com?part=3D2
