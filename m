@@ -1,69 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083496;
-	b=ubIluiX+DzDPVPTz9M3B78XsLkC+VUvn1je6ZMagY8N6rBC9ZyCl0/30vG9vjq5CQJ7s
-	 NpGshhusAStB3q72zGdcI4OI5CgcDNJO9pY9p/nSIZrcaYqqFvbvW1UaBGm9wAbFJyeqk
-	 2VzltlPAk1JWmSGHVSbV2rFfF6B4zB1zj/TSkABK47j+OMwWP28svLW6xYHTu+itDcbsH
-	 771K5CyN4BUCGEhGxSxxcjo8bvFi95KR1J1cX/0o2bF92Dvh7CDi8WZhv7MzrwEAh4K4a
-	 CpyCF/nA8w3Jn/FKhEY2lHptf7mU4AlroR5z9iuL6KSH3Gzgjyk2expobQVsPlu+h6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083496;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=TKYQPj6X4WSZCNB73fOvp6mqPJUpojKQS1LpB4nwgwA=;
-	b=m9TG96WXA4o1RfkoqrG1pkR2tsRsieLFIvb87Id9NITwuhN5L6casiwQkimUdjq7HAzU
-	 NG8uDLsHnpB5oqUQTLo0h+TERtzix9D/fcGKxqiqvJ/RE1VwAl+y6/EUDiOJQii2gUKRZ
-	 qeCFmiyyJ2lfcA3Gw96y4D/zBAt1a+HcTLbId1qkolThQVGGr64YNaU/OcaYnk/c/ZW/n
-	 kdRic+5xNfG17DxsI6CQiz0CxE/uotvPYs9jhyTXL7/aVl/2WJtMcLrtswhJ+29aLIQEO
-	 A7ZFtnmiqvZJhO1uI9jREGpfzxVm0C/iUKsWokPYbR4m3K8EYmivgKjFoHHe1TNFgow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Waedv0Z1;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798084971;
+	b=y+MEXUgbH/5QAvAVW/ZIpcF3g58YaV6AUBBEbDK+OFOfSwt20yP4+P1KpxJ/HIUpL7vU
+	 NeKfWw1MUD7buaW+7eqkdr+WIUOOuLsmm+yKX7EkOa8bXDpCKIm+WvVEqTdj6BO3HTCmO
+	 /HpkecEnkiP32GP7NuISUFH8IXXF6JFFTuK7nSMW91iREyfF41Z3QTxiKlGJUMYeI3nP0
+	 /7xmlx3kjbAKyhLeZ1YgztZX3ZIc1R/o/CpzqzYiY+eltXQl6NwWpl46u9IJXfonP4GzX
+	 gzh01sJJWd0tSFmy7tRWCpJz2Yc5JM3RztQC65CUU8oTa8U/B/G+crqN9CdHvtyHNfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798084971;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=QpjoVVTmcSTuaUrADOQ6a0KWX1d3wf5FoV6ChwPykNE=;
+	b=S6F4p++Td07uxJjDio9jQuiuaK1L+U7CM2eV0HtARV6zpZ7SvyW6YMVdIssHEvfz5N+z
+	 Lh+DzGxOe6REE2hUdlCJVPMzOZoOJsOkeN+z1+fL22Yh6okilHcutvIS/3n8svrbK9uYY
+	 1Rne0IYb/CFtpqWkIYnrr7qPIlqzaVAOMg9+dhMl3vgfNcv8PVaJCQ3H6jV/GkK3OLz91
+	 1HJBWwF/7B/b0WwvMRJpg+awwRZGV3RyzZWve3KqVryqrk1UQnxvTOmFmtY5M9XZXt4ld
+	 QN5Rnk4Et30vz42XEKPwuJoeBuPvKbyvPM2SEwfbZ3+lxZH+qK4MglD7Pp4HtnRMwwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G1ApJtrI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC42606A31A;
-	Thu, 24 Dec 2026 03:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC20D606A31A;
+	Thu, 24 Dec 2026 04:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC20D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Waedv0Z1
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=TKYQPj6X4WSZCNB73fOvp6mqPJUpojKQS1LpB4nwgwA=;
-	b=Waedv0Z1QWEtsKnQ1ETedG8hIKQ1B/I7lFOxbFldJg1tqQei5mEhPFNU8LAahIE4fuIjSLXlM
-	nkxYE/VM8pevPOrhRe1ZdPTFsBGnWVcDvvpXgi5yzEzIRLePrciHZeidLKxcOXO1IxkV+ePyfXv
-	PZLMhT/V8XChrwk/s+c8ggE=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvvfc3jGfzKm5B;
-	Thu, 24 Dec 2026 11:36:24 +0800 (CST)
-Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0C74A4057A;
-	Thu, 24 Dec 2026 11:38:03 +0800 (CST)
-Received: from [10.67.121.110] (10.67.121.110) by
- whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G1ApJtrI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798084971; x=1829620971;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=QpjoVVTmcSTuaUrADOQ6a0KWX1d3wf5FoV6ChwPykNE=;
+  b=G1ApJtrI0g341Pt+UyHnaZt8lFE/S3vQltdMrYk+sRtUD888BMUkP8P0
+   vIGmoVbU8yo9/s2EQ8o7QWOuIczYv+w/GpQ9cevQ0ylwb6DNLbDy7S1gP
+   jXppcX8EdSWfjQiJPk3Vq4cLLrE0c0sj7+fzoQ/aVwRKNo84ExTfgYwDz
+   Yw+9KJDzSA1fGfuFtuo2o1MM/Ri7hhM0TTkyofvKXb7MajQ06PR1qxhhH
+   uTkGMpiC3ROY0ffJP75lrOhoZ1Y8yK0Ql7sy7WNNsTF+5K/ItZi0zJGDb
+   5Ek3X8GHUhwpBetj2w9hqAKAQMTrpkzr5BgYLbHZBY4q549cuofFWWEI/
+   Q==;
+X-CSE-ConnectionGUID: f9butaGuTeKgn5qZP1xrxA==
+X-CSE-MsgGUID: uvdXzBuLS6yQu1UgxBqFLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7337162"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7337162"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:02:50 -0800
+X-CSE-ConnectionGUID: dLB8soSlRgy4Mqm8ikmyyQ==
+X-CSE-MsgGUID: oNqoW/lmSGiWadDC11gM0A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19515194"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:02:50 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 24 Dec 2026 11:38:01 +0800
-Subject: Re: [PATCH v2 0/2] hisi_acc_vfio_pci: Two fixes in the resume write
- path
-To: James Widner <jameswidner2@gmail.com>, Alex Williamson <alex@shazbot.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>, Shameer
- Kolothum <skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
-	<kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Giovanni Cabiddu
-	<giovanni.cabiddu@intel.com>
-References: <20261222191507.298582-1-jameswidner2@gmail.com>
-From: liulongfang <liulongfang@huawei.com>
-Message-ID: <6d06556a-82cd-67bf-c8a4-cd337da97ed4@huawei.com>
-Date: Thu, 24 Dec 2026 11:38:01 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
- Thunderbird/60.8.0
+ 15.2.2562.58; Wed, 23 Dec 2026 20:02:49 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 20:02:49 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.13) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 20:02:49 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TK/A/efFaMaMBeTKX5dHbTJV4ShnVIfKnhGZ8928jIyftYUTncYnbzTbeNSrql3KUZk3OMFcpSISMZm/U7/HtBYYWXlUCRxXYVV1T++jp2Kh2oZUzNE/5g0bkgAZHViWTie1VTGabc/rkAGJ5P0We1wQkouirt8iKIzQykeruzEyoDv1j5t3AKZ9S2bhnERygzxTBjf1xj4tAyyuS7oe1mEMIyrY08Bj/Rr1kn04bfYGz3EkFgDozqWVVJF4x8S6OgxarhG4SbSIz8zt0cdSMRaL11XQJUmZwkYppvfPn+A3UswD6wdfF6Vi5W6tam5bI+l5Mu/l4KE9EZsE2rQ/6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QpjoVVTmcSTuaUrADOQ6a0KWX1d3wf5FoV6ChwPykNE=;
+ b=Bd3FsJ+3g9aJHPEbqwVC7sXPcQmZWnmlRurZS4LfKxAiVKs3IuOQCY8Ly7LkVKkuGH20ISkAIMV4IWVLXcz2vgHOsdCh45dGiENyED50wuZfSM8w69mMhy+QyNZbwwSxP3BkbwuEbP58r3vEWXUyl2dLXiczN+L+I+6ng6hXvAzLcutuwAthBN1SE7cDIA0VZsEtAiGxQ+r8rxuQleo0HYOP1Nq2G75QXfHDOgux1vwsCTTHQM2elca2GabymCNaDI5edlNBSSF5rRmG4zlmH7lUWbgrooc8Nwhnx9nHW8PVGj03OIPqNEZ4frKfAemA83vPnAPU4/tTEEdxtVmKCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by PH9PR11MB016272.namprd11.prod.outlook.com
+ (2603:10b6:510:3eb::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 04:02:46 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 04:02:46 +0000
+Date: Wed, 23 Dec 2026 20:02:41 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: <moe@flashbots.net>
+CC: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+	<rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+	Erdem Aktas <erdemaktas@google.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+	Dan Williams <djbw@kernel.org>, Kuppuswamy Sathyanarayanan
+	<sathyanarayanan.kuppuswamy@linux.intel.com>, Xiaoyao Li
+	<xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, <x86@kernel.org>,
+	<linux-coco@lists.linux.dev>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH v4 0/2] virt: tdx-guest: Fix and speed up the wait for a
+ Quote
+Message-ID: <ayyZYWl65tBm0lht@intel.com>
+References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
+X-ClientProxiedBy: SJ0PR13CA0082.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c4::27) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,74 +138,90 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261222191507.298582-1-jameswidner2@gmail.com>
-Content-Type: text/plain; charset="gbk"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemk100014.china.huawei.com (7.152.184.20)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH9PR11MB016272:EE_
+X-MS-Office365-Filtering-Correlation-Id: c9481d6a-107d-4e32-e4db-08df6172c469
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|11063799006|6133799003|261009223027099003|261009221227099003|18002099003|22082099003|261102123227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: DCT3ezbeUamriEIHKxEWd6TG3J4F+eNhGZ3xcc7qr4NelvcCduKP9fD3TFOxUp7H2WhqMwLozM+pMJtqMz9UvJtYQFEERSh5up7YK2oCcFkWJt4BmfJGDctGBBHOX7wXNAC6NSpFfYN4HBrvkhe6/5fnDVs+/aknDeKOpOus4Ch0iZwVSvd2wDZdMq8RkLT8c4Y47nYEkePTUrxLUiK01RkI4jnU9Lt+rC14Jx31+WeHr+BuP7cdTF9T2FSRuZVCMi7khZvROrfHi+JOw4hoEb9o27AIuXDDf60otTVED+SILyXqwhMKBG3ohnuHqbN/7mr6NprOSO0X0ZbZB8ni4Eh+G+SsrZsVkmQXue0YrxSUP8Q+n+ZQD0QSakZC7bF6BoICU3rwLjlpWnCCrcX1vs7bgLItyVQOQGj2adUNReR/OMt0bimjlvrO84ZJVllcdozVc8FPRGYh0a6otWptZw1JFXKtLu8nETVaHD+8wzlp1Ethr9MlY5S1aahUu0H+5A2UxsT00V0Cno6eOipLF8/nmzy88sMP6Hcir5bbHf3W9Hl0AsLEyT8sZ77HO57Lpm3miOH64CwVnaq/yNG4cEf7eq9AgSG+42n0bkFEb3KAQ5rUpZYI8RuoA/2Z+Fmv
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(6133799003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?WmGhD+J0ycrsc9rW3ox0mAaNrnj+VklbnbVHt5edWpX4dQ0fPCWRoogRbJ38?=
+ =?us-ascii?Q?Ufvb9mYjhR5PFc4a9sqVbqZv8PfVE8XxHIFTnMqBut7O5fpwUVjMLiC6NnIM?=
+ =?us-ascii?Q?qOutOI85f2bqMOz1rmGyk+YfsF+VEigrZAHAXJ/KdGp6KSTOErAdqRKwqP6y?=
+ =?us-ascii?Q?QCMRq6USlyGIhtYg2IvgGgn5MIC8H4QdWt5L0zKNBk7KqN4Xl5vNfHE7IM5O?=
+ =?us-ascii?Q?/uzL8BUIcIBRxS+minWZQ5edJI6q5KGYPRKqva4thd0B9BanafXY+0vNHp/s?=
+ =?us-ascii?Q?z0PJi4omMbob7g/eErttvCb/DjXmsMcZ7JWudK+BwecIswo4hR5pxOKJwBIt?=
+ =?us-ascii?Q?Qh0D3iZEPnibbA4ZrDuruoOl+pgnTxUxqD2zPset9mSUGUnm0Jn2UFmsI/OA?=
+ =?us-ascii?Q?AJaUzpUSxXeY5a9Wm9CN1APmMC1U4oEqqlKn1yUBCuoPFBIgeI08w00mXyf2?=
+ =?us-ascii?Q?Q5E6ciSQPDsa9omMFCrmJlZVvFNzVjgzAL7UdFxiKT/CRBIWvT9HgRg4rQHB?=
+ =?us-ascii?Q?oLt60qf7XjluEyqEAt1VMWNaLvvX0zpGDkE+HsRypJlToKhzc8tE4I/FJXUa?=
+ =?us-ascii?Q?U0wmyv+s7+ch+kvmhl1HlW74goe5mzxTeDK33VyaD6ua90vKOPN8CQb6+FDM?=
+ =?us-ascii?Q?s43ozNIhnf9PyiR4xQxU5WGhQkkpmX9Cdk1I/dWelLLUgfcB0ReD5g+vYsBy?=
+ =?us-ascii?Q?TTuHTnhagdBEPFy78aFz0fOi2SecKWr+GnLqRq3WJXamwpZbK1HhWoXFe41h?=
+ =?us-ascii?Q?khNI7p/KOqnTNMmcPZOJMn+Rsny+0dOa/QOo8ofbJw6GBLfG4JKQ7II5Y9QH?=
+ =?us-ascii?Q?bhOMmIxSoRNajDcumt8LMVlgttcyIBRHLenhirBmDNHDfOH9KRRglBYHH75Z?=
+ =?us-ascii?Q?t/6LiwhJzfQDCCaH1UalZgeoF98Q/ShiKnUbdNtld0APlxP0dudK3aUvarfA?=
+ =?us-ascii?Q?jrwUOKtMiLUayF1C5PF3cBsV28M+p30TJ0vExJhcbR1xV2CuupZZtj8I7sIJ?=
+ =?us-ascii?Q?nNHB5+PGRSmIe2GAA1kce/h1bbP3pzEsHrkggKh3hu33SOY+wOvEw6nPlCe0?=
+ =?us-ascii?Q?yvd8S1qcsB3AXZ8sw6bcrOF3Sr/pHCGvLwzOG5vvbnO0rHz0d0qOH2L2hGIh?=
+ =?us-ascii?Q?tEDNmrYQESgqQ9qQAOnDTesardnjj8nZxLDVx40EXdb9Vg7PmkGDP3fGVxUw?=
+ =?us-ascii?Q?/cJD8UJASHTx5M8T4Zdj5b3g2+CdREw+JPItupOqzdWbca2QqMx+gUadPSHp?=
+ =?us-ascii?Q?i7yQF+wjGIt2VJ6Zm2mLY6y03IHhTzx7mp41Vm/TSS2nVVUPXIhyeIx/ClrE?=
+ =?us-ascii?Q?e2qiU/HmzsdyR3elIeOselq1pXXzG9L8mzZbQvxjkp2922PAUcpgk4fGpzzY?=
+ =?us-ascii?Q?wwaUKXYxOPhsOjaKK9o+pVd/YoXRnN5wfuuzWI4wEKwBgxcI+fSVfFdotrKQ?=
+ =?us-ascii?Q?GMSrk1gRG6btGhghSNxV45iOuAJ+6+mT35fEu1Xa4ySKjq6tN1Waxjn3DDpl?=
+ =?us-ascii?Q?N+q4BjR8Bkm0qbTnRsNDWB6k5ROYGW6nMgla+tjVGQKwcKsZ5lSMcDX2QZm5?=
+ =?us-ascii?Q?EeC/AWVqErsn3k8OMe57O4Qp7jzBsxe1KIwFshxTNkExo4NJ6n94GPPQLm5w?=
+ =?us-ascii?Q?FZwLb9GvZaV2BjOk1tVEMjtUrVqcysAiJoKCMzoWO52cHS9wv7IISGr5gzVa?=
+ =?us-ascii?Q?xvLyrzpCh0fKZjMMMvA8MKoRuLlv3/eyH81NIzZ09Cv3Ph1WmC3571vp/9VM?=
+ =?us-ascii?Q?WuHBJNSjFQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: d3tbCIFvJ9zS6tZ/ARQlfmBgXqgsN3owXh4Q0oF56HyYy06hUB3tdmW1daDShrhGKVA1RAv03eJJEeFJa3Lx4jtilDZLBSVqfQQ10fxTgdL6IwZGUpSiR1spP7z7wsj8w7xZBND7WUyns24gSu69CB5/Q3G2U/q/u8NAEleB/JagyZRtFWFIDGuAvRxj4SAg3fwBMOGUBvanuhpkq2fl7BEvg1qIRbzLUZ4YKF1S98lSe/P3LupWKrk++0EAouEGaH4miH7HNUoL/IX3/SEvnEyAGgqWMPidgBZokT8rTiUgXhdCudUjJrhdFFbG/YT4WmrEwyHkhemjbVfvTPepaA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9481d6a-107d-4e32-e4db-08df6172c469
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 04:02:46.0436
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ezVBiEkf7zlsi6d8xmr7z7zZObppZwqHJpz/+QMabNXhyVSX9dYWpyBmaFUapEULA9qKsfniHEfyzG3OLDN6Rw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR11MB016272
+X-OriginatorOrg: intel.com
 
-On 2026/12/23 3:15, James Widner wrote:
-> hisi_acc_vf_resume_write() in the HiSilicon accelerator VFIO driver has
-> two separate problems.
-> 
-> Patch 1 makes the compatibility check gate the restore. Today a rejected
-> write stays in the stream and is loaded when the device leaves RESUMING,
-> and after one successful check every later resuming session of the same
-> open device skips the check.
-> 
-> Patch 2 takes migf->lock before the write position is checked, as was
-> done for the QAT driver. Today two writes to the same migration file at
-> the same time can both pass the bounds check, and the second then
-> writes past the end of vf_data. samples/vfio-mdev/mtty.c has the same
-> order of check and lock and is not changed here.
-> 
-> The two patches do not depend on each other and apply in either order.
-> Both are based on vfio next f920bde87fe6.
-> 
-> Changes in v2:
-> 
->   - Patch 1: clear match_done in hisi_acc_vf_disable_fd(), as Longfang
->     Liu asked in his review of v1.
->   - Patch 2: no change.
-> 
-> Testing performed:
-> 
->   - kernels built from vfio next without the series and with both
->     patches, in x86_64 QEMU/KVM guests with KASAN and lockdep;
->   - the driver file of each tree in a test module with a mock VF;
->   - patch 1: a rejected stream is loaded without it, -EINVAL with it;
->   - patch 2: two writers forced to overlap; a KASAN out-of-bounds write
->     without it, -ENOMEM for the second write with it;
->   - the v2 code gives the same results as v1 in these tests. They do
->     not observe the line added in v2: the driver drops a disabled file
->     right after it is disabled;
->   - x86_64 and arm64 W=1 builds, strict checkpatch.
-> 
-> Not run on HiSilicon hardware, a real VF or arm64. The test code and
-> the logs are available on request.
-> 
-> These findings were researched and validated with substantial
-> assistance from LLM-based tools, including Codex Daybreak, DeepSeek 4.1
-> Heretic, Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the
-> series and take responsibility for it.
-> 
-> v1: https://lore.kernel.org/all/20261221030820.2624632-1-jameswidner2@gmail.com/
-> 
-> James Widner (2):
->   hisi_acc_vfio_pci: Only restore migration data that passed the match
->     check
->   hisi_acc_vfio_pci: Fix f_pos race in hisi_acc_vf_resume_write()
-> 
->  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 54 ++++++++++++-------
->  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.h    |  3 +-
->  2 files changed, 38 insertions(+), 19 deletions(-)
-> 
-> 
-> base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
->
+On Wed, Nov 25, 2026 at 02:11:49PM +0000, Moe Mahhouk via B4 Relay wrote:
+> Getting a TDX Quote takes at least one second, because
+> wait_for_quote_completion() sleeps a full second before each status
 
-Tested on real hardware (openEuler, aarch64): the functionality works as expected.
+Apologies for the slow response... This fell through the cracks for me.
 
-Thanks.
-Longfang!
+This sentence is imprecise, as previously pointed out by Xiaoyao [1].
 
+[1] https://lore.kernel.org/all/7a832e5c-eaff-426f-adff-7935be265bbd@intel.com/
+
+> check, while a local Quote Generation Service answers in a few
+> milliseconds. Patch 2 rechecks the status every 10 ms instead.
+> 
+> In v1, Kiryl noticed that the same loop gets a real timeout wrong.
+> Patch 1 fixes that on its own, so that it can be backported; patch 2
+> then replaces the loop.
+> 
+> The GHCI SetupEventNotifyInterrupt mechanism would avoid polling
+> altogether, but it relies on the VMM implementing that service. This
+> series keeps the existing polling model, which works with any VMM.
+> 
+> Jun Miao posted a patch for the same latency in September [1]. It polls
+> every 2 ms with read_poll_timeout() and lowers the timeout to 1 s. This
+> series keeps the 30 s timeout. Patch 1 is needed for released kernels
+> either way.
+
+This talks about a different series but does not mention what this
+series does (the fixed 10ms approach). It is only mentioned in the
+changelog. And IMO it'd be great to see a comparison of these two
+series and reasons why this one is preferred.
+
+> 
+> [1] https://lore.kernel.org/all/20260917102202.750895-1-jun.miao@intel.com/
+> 
