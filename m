@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091510;
-	b=NnTckQFMV6qiNWaBcVmkE0d32FkG12seo9kT+kRpKPWmtHILvy7g+ahfufdiPNM2BoBc
-	 T5ma6wiDOn5Sgi58TidPT/08RNokylFzK4AiEZORYOI139iigtjwBnQ+L5aO9O8+dnjXR
-	 W36SoLNlBHyuHpByKOBDEStBA4JMCxJMsxdTn+B+zW7+Aqm4iOiO7f0wC9nEbMxmADoXv
-	 TAvhM8HfHlU/u5UDO2YCOKBdl/SU14YHX5cpNTlbdtp8+3B/P/Tp5oS/aj7EEC00pPLmd
-	 RDtFiXhx+f2ybnKj0KyqG2xKgoaekNs/8w/N3T1+Srs+mkpi81j3MQevhcgg0sVZRYw==
+	t=1798091516;
+	b=rIAZgFfD6dyn/nywILV17ruQHSzRZbjSM2BKawkiU02uq2L5drmg6CQpJkjSGbGjCyiE
+	 VL2j0hkKuU0BHRjxQN3wr19374DbQsFPPPmuvq4sDoOT6ARONInoBnUDGrh4vN9orHeah
+	 MjvxX88Zz26au+vDZj9r9EPb6BaL99VnAHbBl5lMhoVZYX+PCVCIX2gKqwaFt5dJWkQA1
+	 e+htsSCCKHTN4Uo2l7HKQgkKMrZFxdpXUrHsIaCU1lskSz3g+4wLK5yfelmrMgyXNBg0f
+	 h49ZG+JCypxkzXRAanFsjtGvdbmtbYo7Ln68zZQOltWjfx/MzAdLCmAkSRO5CAsdy2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091516;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lTLN3jBGfBQXNA+Mk8BzDtQyoYsm/sRFA1cJw2eBKfU=;
-	b=2GPwZv4Kt2MM4ge0A9OGOUrUOLCPA2UK24finXsz5X+gmd99sSuds3O7lTVY/z7YQL2y
-	 ADNrtYClqmDfevZWWQaUnWN2/X/xfDSj/JtVuJ7ahtUYpEC1eWrjLKiLnZtYtM+jw4T53
-	 sMgiZS0YHh0o5IYYOMRgpWLfC1k6KTc/atvU8jahyxs5S8B09qq7D7jRlNuupOBXLTjK9
-	 d4YpgaZnajzdXe1Av02TSlM+RCkghd7/NcesvDyzwjTp77Fnd4H6Q+ZD00kCKDkSFHV4I
-	 cjTU9CHBUFGqeHYX8TkQKvILuEno+s60zk/WVOIoX4JggSj7FzmSdouy6oYs5Svg2ZQ==
+	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vsdngoJouH75Ut6ti55TnqNIB3yWVzGnqvTMz7oOgBU=;
+	b=aT85M+laH+HHDQ1qiSKfcrDsiTSrN77biURyDN7y6JVn0HWYKAmwrBCi+EnRGklGWJD4
+	 plJZUw0ZeaRiHzgiWEreEusVHiXbCSjnf4aP0XBHWoeQ8DfEDQ/NvXnFjCbjX2YWpR3H0
+	 0rhnC7/KpqWFxA8V92aJ/bMNDuYBPFX9heY5F+GM7UqWjHPRKPlqv+QAuyb44AbevDaSh
+	 /SiMRGd3DeQmiOZRXO/624Ia6IDrieAn6hGmRjOjxzAeidu8gaw4XsnTuUfu188cFzcq9
+	 KgV5Kqf4i3k4/vQ88sRvB8hrSwWWyiAv1NzShy8CSI8+lxcv0qXcGT8HHtoeph2sGQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IqDL45FI;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPpdS13u;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF86606A31A
-	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 05:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF86606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E41606A31A
+	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 05:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E41606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IqDL45FI
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3226951eec.1
-        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 21:51:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPpdS13u
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab327ff1bso1624549eec.0
+        for <kvm@vger.kernel.org>; Wed, 23 Dec 2026 21:51:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798091509; x=1798696309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lTLN3jBGfBQXNA+Mk8BzDtQyoYsm/sRFA1cJw2eBKfU=;
-        b=IqDL45FINDau+WFBmScc+riOxYn+hBQl/E4TW71blRepDRUH+/oFReWeLT5giqnXrR
-         YJwHH63ADHnvnpQjExOv2gnc2jhSuFGHreSCApMR+3eyxbRuVUyjGHSw3VUH320k8G53
-         W2pfAgV3YUR6YMbX2uI4+xQB0EP810JIuS7i64T4PV243MPVtfsK717VXwo6T2U30hf5
-         HqN5bK7rI7GfzF+DUhYBaF3MLTnpujZ5gcadkjnERY7inLUWAI9K48u9iGPqvr9m8bzi
-         iyYQUYxYMlot4vJh7FSo9HwmC4PpfEuqJCGNUFWhKx4H3Y7GLvyBAyxtFvVlI4AlQ12V
-         CQdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798091509; x=1798696309;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798091515; x=1798696315; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=lTLN3jBGfBQXNA+Mk8BzDtQyoYsm/sRFA1cJw2eBKfU=;
-        b=agUvBhzE99nJqbN2/7AM05pDAPEd9Om4BOsVJulK3iGU9knVYkpb3NA4Tuv3t8rGHh
-         Vtc++FF9fU2SAMESeZJVWOpVMwuwfTL//F9TzlHRrNZojmiNl9rxnwcuIdwnMImMRhMn
-         gtXhSgGFBlVY9dixDKNI7xxC1XLyw0gm/TuIDMG7tfdPnrbVQLZmrUW9UFIUEryFR9hb
-         slawB+6uHxyx+QuiZbu064UiGL4EF4KK1O53c/jiY65p1q6cT8w9EIBlW4z/JWfXmrEA
-         cPv2U9McabKg82jDGYbCjB5qRZkFqkOQZ4jKCXjwxGcHaTj6Vub4tFYo8A/ul3/Zji1f
-         f6tw==
-X-Forwarded-Encrypted: i=1; AL+hErE17CCJdwc7fC2wmoadywrDz1yiKp6rzcCkTCzaOYbmEpyMiGsYFcGXXaCRq4xN8vhb2O0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2Zs3LRNdJLpeMfIVHeRHqi0L/y9BirRJjpEXVP6/CeVU1/7c7
-	At8BevP7kAP8w7McPgpN+fAFmxDBOdhR4x4hZ12mqFU/Wd9bX4v9cPDF
-X-Gm-Gg: AZFdTZe3hLZzSieTQBU1smASvC9AexY/DPncfgkqin0ZmRwWVJlfdLnwnGkOmu8/aPC
-	Y3nR1HIpRAfXNwMwUdG6AxSphxeM17Rb569J/4AazQ2d2Lk3J6rsxYXSXD3US5z/569GFRG7JmZ
-	CDDJScD/Hvq8b03JZ7MafqP5ZaE+sJhIHq+5grisynPXJv1zxDJz42UnQzuwLT6XeyXb3edpfQg
-	omBRNVqcIgwlnhov4QZAzmBruRGTImqwWMIc7hVOVBwN28j4WZABx2xcVNl74FKQWbXUSoL39vG
-	Svj+QHst+w7/cFfcvSYLxk9nkzJ8hJfkmyCd+bbZp0HuU4cZ2ZRC2ZP+UhEONZMPF7HMvV8ST+b
-	h2qv5Mjq3I/hEtiksffRlU+rzW2fNsrQIQPsoJQRDGccPuJdaxuZ05o7XjRTc7BUI/8iypOh5pz
-	je2B90TowMW4RXHsGSpCB95RKAMF1tdijHGQJOcgNFb5CPuLcidG8WDv04v1mWs83GUDvMb5ASV
-	UXtYZuGrPidjV82J33oQjRqMtBtlXG3CQqGwlOW7bZZHLGC2uNmO4V4yOTa6YKVUn4fSM81eIfX
-	kr+p/wSAvZhfc6ZX26XqyLCNt2wrvXEXUOdKcZ1Z5vAi4+OqY42OPL/H4H3rax8XPToro2izFej
-	ppo/lMvwzWr0yXACw0FW8arRwduk=
-X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr10178458eec.8.1798091508809;
-        Wed, 23 Dec 2026 21:51:48 -0800 (PST)
+        bh=vsdngoJouH75Ut6ti55TnqNIB3yWVzGnqvTMz7oOgBU=;
+        b=zPpdS13uBQ+zXQbg/oQPciaH+tIdEYpCKKvnoVrSTlqf3YrNUncta4r2QOutqjl0Hn
+         cnNvmU4J47QYOazTItXhTVzUcMfkVJaOEWsoX3+fP4eqrbTOLKPiElivQYWaKSgiiyJO
+         z5uWX9KahZY4fkQ91djyXBpmIDKzM907Z8INNnqoqGMt/PI2jSytucKuQ1SPpsXu4PI9
+         TSgPxzMt+oSxYDXKHFsxitdiC5YZebuNDEqNwv6pKrC8HZiKqcjcO6eeAFY73KYXdIWY
+         adfj59BCnoknGXJ69MxsnD3hkDFRID/BOhG7nxXtIbo6mFB7OMjpL8OuBB+OuxeLouMa
+         QaOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798091515; x=1798696315;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=vsdngoJouH75Ut6ti55TnqNIB3yWVzGnqvTMz7oOgBU=;
+        b=y1ySgqrjqK6t/Vb1tPfGU6Q5qXHEcaM5zU1mJypFJ777k0850lqk1TjstXrK26dmmM
+         cYskYBApMelqQzRqgaJWBRW/MqT3NiEuAGhbFxrtVP8NMkrUWSNo+K7yrC1vjqFEB4XH
+         fbNf+lmnTRz/MM7zuS+r7m9LAHm6DcDLb3Hp+U4OABydtlAifG6Qr5R3BG69w1v2cVlF
+         EHQcnM3lvPg7Y3SRl0Zuv6x6Xt7KixZSnkxSY7vo8tB3+hv6IhPmHnZA6d7so5r2oaPm
+         fvUOfSV1SAv2+Xom4lUH3u28341cKyjFys6dvSnuJZtenuIehUujFDRd8p+JL2Mv6oll
+         +qEA==
+X-Forwarded-Encrypted: i=1; AL+hErFVmcr9Jhs3OA8tI94W2Zeq0lov136yQ63mpZjS1PIy6nHZovexbcEul1zDjnqKf50iuIg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHS5cxCp6moz+CW0SruIYzjOm4SMR0k1E18O7ybPLhn3UW63fij
+	aISVaQty/xgn2rr297HwO2ugLdmwkr497EunQvCWUwj+3o1RdeQ7fI1/
+X-Gm-Gg: AZFdTZd+SLPRsOBWDrmNckjHFr+YqLAfc9mfSa4eBUCEBv1UGl2MIJEXOBpK4TJYq3j
+	9Nf35kNFJC8nlc+2iHJdIHJgKOBE75ea8lrfuusMoNWzxEaic2p35xGWMNnoWLBm1jGFeSouMEh
+	ghG5TtEjMN+iPdt2mPSkJruBwzIMvIomLKqxmfk5Dxaq/mLquly/1wk+mAr8JpJtZeQiwerS7wV
+	e0R7Tlje7x+O65ETQ+NvtCBd6vCmmJWPjAh+GgEpTSGMNwApfSDGE+SBP+EqNiPuS7ug0CVip5k
+	/PJxhzhmRiJNmf5WLY/CHTAxC7vLUzCyRJ5hN65IowagX+Va0duNQvMBM1cAzOBDMMSHnJVNxux
+	hFI/Nu/nDW6wKxPfm+pK+mkiramgm0iIBvz66CoOwNEj5Vf6fXcH24k7JZhAsQpmFOza3fI5V3d
+	gvse6jbn1XtOPKs5uaviNVvUM9/zb8g+CkNElYSMNrNSNRU3Lyh+n1KQ8pWle0EDon4ePdai3jL
+	x19jLQUt1ltzBehtJtxxFvAyFuqS50jWIAnwTw6vlyEIw+NDhtFUV6Fy7JUK2yuAu0jlrLE4n77
+	6mKn1PgAA/cR00Uqh+pRBrEbq5Xh3vFYYA+2jdS8MOnLWUIqsWk8MlX17YwKUsY6K1/K6BQpt4X
+	2kFfTtEfWpQ0GRI03oVSzjpu6mnQHuWEUlnwcxfUb+BjfagUS
+X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id 5a478bee46e88-38b181e8bbbmr13655509eec.2.1798091514543;
+        Wed, 23 Dec 2026 21:51:54 -0800 (PST)
 Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com.com ([49.207.201.152])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm279565eec.27.2026.12.23.21.51.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm279565eec.27.2026.12.23.21.51.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:51:48 -0800 (PST)
+        Wed, 23 Dec 2026 21:51:54 -0800 (PST)
 From: "Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>
 To: maddy@linux.ibm.com,
 	mpe@ellerman.id.au,
@@ -96,10 +97,12 @@ To: maddy@linux.ibm.com,
 	frederic@kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	kvm@vger.kernel.org
-Subject: [PATCH V5 0/2] powerpc: Support for generic TIF bits
-Date: Thu, 24 Dec 2026 11:21:36 +0530
-Message-ID: <20261224055138.2742845-1-mkchauras@gmail.com>
+Subject: [PATCH V5 1/2] powerpc/time: Keep decrementer positive across deferred hrtimer rearm
+Date: Thu, 24 Dec 2026 11:21:37 +0530
+Message-ID: <20261224055138.2742845-2-mkchauras@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261224055138.2742845-1-mkchauras@gmail.com>
+References: <20261224055138.2742845-1-mkchauras@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -111,78 +114,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series switches powerpc over to the generic thread_info flag layout
-(HAVE_GENERIC_TIF_BITS).  powerpc already uses GENERIC_ENTRY, so the
-generic entry code already handles the arch-independent TIF flags; the
-only blocker was powerpc's private bit numbering, which conflicted with
-include/asm-generic/thread_info_tif.h.
+Once CONFIG_HRTIMER_REARM_DEFERRED is enabled, hrtimer_interrupt() only
+sets TIF_HRTIMER_REARM and no longer reprograms the decrementer. The rearm
+is left to the interrupt exit path.
 
-Patch 1 prepares the decrementer code for deferred hrtimer rearming
-(CONFIG_HRTIMER_REARM_DEFERRED), which patch 2 enables.  SPRN_DEC is
-level-triggered while negative on Book3S and MPC8xx, and timer_interrupt()
-does not always write it (e.g. when should_hard_irq_enable() is false).
-Previously hrtimer_interrupt() reprogrammed the decrementer before
-returning; with deferred rearming it only sets TIF_HRTIMER_REARM.
-SPRN_DEC can then stay negative until interrupts are re-enabled on the
-exit path, causing a spurious nested decrementer exception, extra
-cpu_base->lock acquisitions and, with CONFIG_PREEMPTION, preemption ahead
-of rseq_grant_slice_extension().  The patch writes a positive value to the
-decrementer in timer_interrupt() before running the clockevent handler,
-skips the handler if a rearm is already pending, and calls
-hrtimer_rearm_deferred() from KVM BookE, which runs timer_interrupt() with
-MSR[EE] clear and so never reaches the generic irq exit rearm.
+On Book3S and MPC8xx, SPRN_DEC is level-triggered while negative, and
+timer_interrupt() often does not write it because should_hard_irq_enable()
+is false. If interrupts are enabled on the exit path before the rearm,
+a spurious nested decrementer interrupt is taken. Under CONFIG_PREEMPTION
+this can preempt the task before rseq_grant_slice_extension() runs.
 
-Patch 2 selects HAVE_GENERIC_TIF_BITS, includes the generic header from
-asm/thread_info.h and renumbers the powerpc-private TIF bits to start at
-bit 16, the range reserved for architecture use.  This unlocks:
+Write a positive value to SPRN_DEC in timer_interrupt() before calling
+the event handler, unless it is not needed (no deferred rearm, BookE, or
+already written). Use set_dec_or_work() so that irq_work is not lost.
+Factor the PPC_WATCHDOG-aware value into dec_positive_val().
 
-  - CONFIG_HRTIMER_REARM_DEFERRED, which defers re-arming of the hrtimer
-    interrupt to the interrupt return path via TIF_HRTIMER_REARM,
-  - CONFIG_RSEQ_SLICE_EXTENSION and a dedicated TIF_RSEQ bit,
-  - TIF_USER_RETURN_NOTIFY.
+KVM BookE calls timer_interrupt() with MSR[EE] clear, so irqentry_exit()
+skips the deferred rearm and the vCPU can re-enter the guest with hrtimers
+unarmed. Call hrtimer_rearm_deferred() at the end of
+kvmppc_restart_interrupt(), as x86 does for KVM.
 
-Tested on powerpc (POWER11 pSeries CONFIG_RSEQ=y +
-CONFIG_RSEQ_SLICE_EXTENSION=y + CONFIG_HRTIMER_REARM_DEFERRED=y):
+If a deferred rearm is already pending when a nested decrementer
+interrupt arrives, *next_tb is still stale, so the event handler would
+run a second time. Skip it in that case, using the new
+hrtimer_rearm_pending() helper; the pending rearm reprograms the
+decrementer.
 
-  * tools/testing/selftests/rseq/ -- all tests pass (basic_test,
-    param_test, basic_percpu_ops_test, syscall_errors_test,
-    slice_test via run_timeslice_test.sh)
-  * tools/testing/selftests/timers/hrtimer-rearm.sh -- deferred=1
-    events observed; no new dmesg warnings
-  * Boot and basic workload testing shows no regression
+Signed-off-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+---
+ arch/powerpc/kernel/time.c | 65 +++++++++++++++++++++++++++++---------
+ arch/powerpc/kvm/booke.c   |  8 +++++
+ 2 files changed, 58 insertions(+), 15 deletions(-)
 
-Changelog:
-V4 -> V5:
- - Swapped the patch order so the decrementer fix comes first and the
-   series stays bisectable; HAVE_GENERIC_TIF_BITS is selected last
- - Call hrtimer_rearm_deferred() from KVM BookE after timer_interrupt()
- - Skip the clockevent handler in timer_interrupt() when a deferred
-   rearm is already pending
-V4: https://lore.kernel.org/all/20261223120708.1426612-1-mkchauras@gmail.com/
-
-V3 -> V4:
- - Added patch 2 to keep SPRN_DEC positive across deferred hrtimer rearm
- - Used generic TIF_POLLING_NRFLAG
-V3: https://lore.kernel.org/all/20261221125502.609880-1-mkchauras@gmail.com/
-
-V2 -> V3:
- - Rebased to latest powerpc/next-test
-V2: https://lore.kernel.org/all/20261027074710.129819-1-mkchauras@gmail.com/
-
-V1 -> V2:
- - Commit message updated
-V1: https://lore.kernel.org/all/20261021144453.232372-2-mkchauras@gmail.com/
-
-Mukesh Kumar Chaurasiya (IBM) (2):
-  powerpc/time: Keep decrementer positive across deferred hrtimer rearm
-  powerpc: Support for generic TIF bits
-
- arch/powerpc/Kconfig                   |  1 +
- arch/powerpc/include/asm/thread_info.h | 36 +++++---------
- arch/powerpc/kernel/time.c             | 65 ++++++++++++++++++++------
- arch/powerpc/kvm/booke.c               |  8 ++++
- 4 files changed, 71 insertions(+), 39 deletions(-)
-
+diff --git a/arch/powerpc/kernel/time.c b/arch/powerpc/kernel/time.c
+index e00dcda8240b..abed5c1fb6e0 100644
+--- a/arch/powerpc/kernel/time.c
++++ b/arch/powerpc/kernel/time.c
+@@ -559,6 +559,32 @@ void timer_rearm_host_dec(u64 now)
+ EXPORT_SYMBOL_GPL(timer_rearm_host_dec);
+ #endif
+ 
++/*
++ * Ensure a positive value is written to the decrementer, or else some CPUs
++ * will continue to take decrementer exceptions. When the PPC_WATCHDOG
++ * (decrementer based) is configured, keep this at most 31 bits, which is
++ * about 4 seconds on most systems, which gives the watchdog a chance of
++ * catching timer interrupt hard lockups.
++ */
++static inline u64 dec_positive_val(void)
++{
++	if (IS_ENABLED(CONFIG_PPC_WATCHDOG))
++		return 0x7fffffff;
++	return decrementer_max;
++}
++
++#ifdef CONFIG_HRTIMER_REARM_DEFERRED
++static inline bool hrtimer_rearm_pending(void)
++{
++	return test_thread_flag(TIF_HRTIMER_REARM);
++}
++#else
++static inline bool hrtimer_rearm_pending(void)
++{
++	return false;
++}
++#endif
++
+ /*
+  * timer_interrupt - gets called when the decrementer overflows,
+  * with interrupts disabled.
+@@ -568,6 +594,7 @@ DEFINE_INTERRUPT_HANDLER_ASYNC(timer_interrupt)
+ 	struct clock_event_device *evt = this_cpu_ptr(&decrementers);
+ 	u64 *next_tb = this_cpu_ptr(&decrementers_next_tb);
+ 	struct pt_regs *old_regs;
++	bool hard_enabled;
+ 	u64 now;
+ 
+ 	/*
+@@ -580,20 +607,9 @@ DEFINE_INTERRUPT_HANDLER_ASYNC(timer_interrupt)
+ 	}
+ 
+ 	/* Conditionally hard-enable interrupts. */
+-	if (should_hard_irq_enable(regs)) {
+-		/*
+-		 * Ensure a positive value is written to the decrementer, or
+-		 * else some CPUs will continue to take decrementer exceptions.
+-		 * When the PPC_WATCHDOG (decrementer based) is configured,
+-		 * keep this at most 31 bits, which is about 4 seconds on most
+-		 * systems, which gives the watchdog a chance of catching timer
+-		 * interrupt hard lockups.
+-		 */
+-		if (IS_ENABLED(CONFIG_PPC_WATCHDOG))
+-			set_dec(0x7fffffff);
+-		else
+-			set_dec(decrementer_max);
+-
++	hard_enabled = should_hard_irq_enable(regs);
++	if (hard_enabled) {
++		set_dec(dec_positive_val());
+ 		do_hard_irq_enable();
+ 	}
+ 
+@@ -614,7 +630,26 @@ DEFINE_INTERRUPT_HANDLER_ASYNC(timer_interrupt)
+ 
+ 	now = get_tb();
+ 	if (now >= *next_tb) {
+-		evt->event_handler(evt);
++		/*
++		 * SPRN_DEC is level-triggered while negative on Book3S and
++		 * MPC8xx, but not on BookE. With deferred hrtimer rearming, the
++		 * event handler no longer programs the decrementer, so it could
++		 * stay negative until interrupts are re-enabled on the exit path
++		 * and cause a spurious nested decrementer interrupt. Make sure it
++		 * is positive before running the handler, unless it was already
++		 * written above. Use set_dec_or_work() so that irq_work raised
++		 * since it was drained is not lost.
++		 */
++		if (IS_ENABLED(CONFIG_HRTIMER_REARM_DEFERRED) &&
++		    !IS_ENABLED(CONFIG_BOOKE) && !hard_enabled)
++			set_dec_or_work(dec_positive_val());
++		/*
++		 * If a deferred rearm is already pending, *next_tb is stale
++		 * and the rearm will reprogram the decrementer. Don't run the
++		 * event handler a second time.
++		 */
++		if (!hrtimer_rearm_pending())
++			evt->event_handler(evt);
+ 		inc_irq_stat(LOC_TIMER);
+ 	} else {
+ 		now = *next_tb - now;
+diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
+index 46cedbfe5268..33c1fb3b154c 100644
+--- a/arch/powerpc/kvm/booke.c
++++ b/arch/powerpc/kvm/booke.c
+@@ -17,6 +17,7 @@
+ #include <linux/module.h>
+ #include <linux/vmalloc.h>
+ #include <linux/fs.h>
++#include <linux/hrtimer_rearm.h>
+ 
+ #include <asm/cputable.h>
+ #include <linux/uaccess.h>
+@@ -976,6 +977,13 @@ static void kvmppc_restart_interrupt(struct kvm_vcpu *vcpu,
+ 		kvmppc_clear_dbsr();
+ 		break;
+ 	}
++
++	/*
++	 * The handlers above run with MSR[EE] clear, so irqentry_exit() sees
++	 * interrupts disabled and skips the deferred hrtimer rearm. Do it here
++	 * before re-entering the guest.
++	 */
++	hrtimer_rearm_deferred();
+ }
+ 
+ static int kvmppc_resume_inst_load(struct kvm_vcpu *vcpu,
 -- 
 2.56.1
 
