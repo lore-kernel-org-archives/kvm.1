@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145759;
-	b=RWpNrl0dyQX4mrrApTpgvrNlwV6XkMGZ/1cEsRbLRJVJQJEZioDfGUxv5NVv6PteFxrC
-	 /JL77VrpDXdoe8a36Vf9AW/oivpycRPqL6TrHxT/s4FsD5c33Kd3MSICUCz2asfwEPC6A
-	 cuB8st9eoTWmKBNfqum/kp6OQeV2ZQbMPDkFWEszIvL5GS8kibILQjZ8AbfgGPq/GK0d0
-	 AD6MPyFQwKOcrMW/5usBpivDqz04qA82czyIq7LU/3lyEr1B5nnVWZt4h3KIUa3n7WJpd
-	 eBEUb6/6+IMlluFox448mkGYD8Sd6x42TFw8bJDGcKVix7vt17P6N4k7VcjEbnLM0pQ==
+	t=1798145761;
+	b=wwOH4wbVOXDrfCsGFRMy79pHgiqOL32PU4z5yklT84r0ZLQsFD0YuBj8bc6Z+xmsp2zz
+	 qPmqI22NcdlehakXe3GPYAs83Q6emtBdtYIKFd6osahHWgkudM+jqiAMI+tl8w9WPUcu8
+	 TX/yVFrh4GI2CBCE4r7txlFJWwbuWASnHazBGl62ElRRZ2DWCrHqBPCn4qsv8lbVtGrei
+	 aqKUCBr8EOIZeJd4mAbE2PMn2tLSA0ySzU1j2VXoIMr+fWwlAk2Z8EHVeG/fIuPl58lwp
+	 ReAILW4JWwLMJChsDivAGQU2ysVPucMozHj0XQHfIe0QyVNsTdI8oWnQ2IgeaWutbQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145761;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SzSWW+8cArooKh6rSEmZx/K8tP5XrHVLiTrj8D46XNI=;
-	b=KwRBNa/3QMDWzBVOVABh3JFnc8t7P2Mu0oVAD2mAH0FO04J45yzwvEVHqLmL65QxYAyB
-	 oSbDqG5NihQbzeP41S9pmeSs+ZNM0tjmIQquoFmQf1abqXqAdFw4xKMBlw+rx9D9z5Vcw
-	 E+setSQ/79ycwxp5iB9ipbe9+t+ddWWoa8K2rnEfVg1iVlyOa8CYyk8nh8yiTUUEKARlB
-	 n+gCRbiaOzOWqPD7ggMWB/IuzG5eFyTPfjuivRctOvjEb2ZvxDbR06b8vZBU4E/7w0T4X
-	 ixsbowx7PHTFcl9Yj+cHF6MAwPCmzCc42Z9cDyokJdUSmwHgeEkoZXTD/WmTF2n3JlQ==
+	bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
+	b=ypQGsow7R3PW6wEzIhtRkDg+4o8HlK5Pp/9MZr/y+GZV3HsLzDz+p6IGQPvdBTkOyIqu
+	 cBBogwW4Jx7ZRcwQV7IXGyT5YFeq0qhRc1Li8SuiAh3kPRHMazV1FnEAzMI9Kr5X9EHTU
+	 aicUmMHRmP0k9XborcoRMt1Rf06bXJLxpMIuGyTq41csRFBmblpMfAUjhkit05jguy1Qs
+	 wE/nvb7A5XesyCpzrODW/GfqFi3gh/b2VnF02eH/f9yEtf5edvKtxOqKuk3Ud2/jTNdLJ
+	 G696NZ38F749gnpGrbCKUcHFvPOqUQMdtARyBDUT2zMUs7ur3s2u1vyKq78aX61h8Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Io/19gvn";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmyNKgKG;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481A6606A696
-	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 20:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 481A6606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36901606A6A9
+	for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 20:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36901606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Io/19gvn
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1818181f8f.0
-        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 12:55:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmyNKgKG
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so24056315e9.0
+        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 12:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798145758; x=1798750558; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798145759; x=1798750559; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SzSWW+8cArooKh6rSEmZx/K8tP5XrHVLiTrj8D46XNI=;
-        b=Io/19gvntNzRnbD8BX9ax+WnZ6xHISkzNgWVLAyq2Tieg7GA9WQgoYekQ+d7Obx5wR
-         zI/APEe9tBD/A4xkypnp3vw49msSuc7jHZ3SKKDj0jDSfEdz+BGKusFl1UB8nTEhMdOw
-         liWWeoYg+yxAhOc6d0hT7DRyCUKrk8eO1Z2cGx1+qcguCD7ud6OzcddIcZ5+x4PUbeQL
-         RXH4ZEcDuGuOourcE284mWoOMYVoHiqqjCnZcB4QsktuaFtS5aAmetFDKTwvJV/psjS/
-         Jvuc20DrC1+Yz+JL4UoPAfLk3HpuvXRXYeYAwXec95nTWAJs8fccqFVhEzpfIjEfrbPG
-         0XHQ==
+        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
+        b=BmyNKgKGBbs9SzXkhGvFIU6kPgwMVlOXOcd7gAFPAEits7JE5JFcDBxZJ0xt6vsIhz
+         RnLxXiKG4FsJs8sxVWc5HfxpK2E/chgans8WBJPA+nDQ0mayzl4rpPWAtNuc5sqR9MYs
+         7JAr/uDiazMY/5V8bg8ATnU4H3XUbPlBaxV63UTFWrzqkLVx3Ha8MeCXaUb5z+W13PDr
+         68PaYUC6sL5Ikbxk5eq7sO8J8H5QoHgHo292O8AVI0twaqGYWtel/Tt059aJJxHBiYv3
+         d5VDFyu80D04uzQliANd1hyLc+Steii4LgqRqtt8FerPqwgR4h5HDkT8gIA/iaFAJG/2
+         70hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145758; x=1798750558;
+        d=1e100.net; s=20260707; t=1798145759; x=1798750559;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SzSWW+8cArooKh6rSEmZx/K8tP5XrHVLiTrj8D46XNI=;
-        b=Uj+gWmR3ePYIgOdCtEwVvddPfO2fYDBaM2xoNOiXecg09TTYYdbD7nmGfUlQfL98M8
-         Axzy2Gs/HtVQkMLOBEpIxM2K/mMvquAnM62rxhediB0lMeSDubdslqfG/9yeAIFBqMad
-         jYaotHdrt6Ar6gT3TIIo6eWUaBXmVuTEopxLz1C8RMhLf6g/ksmhZ4deoFwGsl7uUu8o
-         BOAn21zPippizfahaQmCRkOXN2hHCJUg2a/nK+4qZF55z2fr6n0eaMw5YW8SSbMyBM/2
-         zokQRVol4Q5/1GZaQcFt3IB3ZX5v3dCFAV2Bzut42pjX+Yx1e0DREw+ziYAM1W3S3oi0
-         PI8g==
-X-Forwarded-Encrypted: i=1; AL+hErEWYhO+Tv9TAEMd72A8+Bayy6Jxc9W90CsBfQ4xhYQKHOjqnQ65t2bmLbr9kYMBVPWMl8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEiK/ojti1R+EaU1+P4t4V07sliynMkO3+9GtLoWAckAPhZLM0
-	oQhhrY9AAgVu/xguwJx1rmBzsC47mF1nMXrYuQKWpoFmKXmdujy2CpbJ
-X-Gm-Gg: AZFdTZcUOlyi5xFUUnn39iXujo95D6yVIYSpDzSD4B5sBnfAEhcDegbumvFODCICR/i
-	x9zIfxt/naVVMBUzmyc+4+QP3YyRPIPiCbGMWOYs1/SpraJZdAHhj8Dh56kg2DhiKsZtgAWDptF
-	bsrgZqM2zryvaPZyP4vpPldpzax40okiIPPcKxEwB2fh2nxTuwISfmStFhWk2V/E07A9rEAKhrk
-	vW06bD1iyPnG48T4x3XxhVQYLqHvwC4+qsZdyKIYuylwGPTOCjN5W6PkElFx/MyRNRchvJPduVN
-	B+d1hFtb5Cg0rEC+9vycFnx8tfAb+yacFdtnKDEhy7kSQyUXvdnAhyz1BFoLiyV9Cv12Bi4gzN6
-	MIXw/tbrDS0c1WCgdoa6/izmidielQOrhS9fhHqB02nEpzGjr4vn9gt48LW0Lqg3iR2rhNvRjP2
-	pa6fToghmKX6VnjMTL43N2CqbCUwU14IBqdXsyCjkj1OQFxx4SvbXF0eRJcIEBub9c/sZzQe0vO
-	BUxQWp7r5+DphhZ4I+gIUC3ssaIZvkS8Zsp0iLoutu+tebCwFMfCL1sR0liW17JiNbmoobnFlmy
-	Luepq/8YNl50zWkby3GvZGPWAvOpPLi7a9IcaE/ZOEdW7WG2GWlrc0DSeboZcLYbDDCZDKVPKxs
-	Zn0aFW3bSrea1hZJ0mGUSY3BgZxzcmx3uRpeXLauK0Z5waZRswFIzYT5iYK2SIiH22TiFAMWT05
-	fxAhMNTYwQeAjKm1RDWM4fYBsyrIgkCV8DkjcytxvlPBJGNPKRI2UJw7HWI8JjjNJOvp3NWXjGh
-	jM=
-X-Received: by 2002:a05:6000:2381:b0:4ef:855a:4eb2 with SMTP id ffacd0b85a97d-4effb7a5c47mr17610772f8f.2.1798145757724;
-        Thu, 24 Dec 2026 12:55:57 -0800 (PST)
+        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
+        b=OBh9dH/7f41/Fykqy5QIqN+37IeLIvGB65uoiztrBf2nwm0SjdEHimScSzXY8G/dRQ
+         i5uHyi2k1+pZ2iDAvzBK9Cd0LRnhkz2lRvojEt3COqrMToUFkldSB0sVqAplpo5tsNS1
+         0mnZK8kz1xarbzusc2dk/ghP/FMzbeD86Sbjn9tpbEGswjYRbuCg2fCDZ47M+0tspGRY
+         cbbIogVvgIX/tjNBhLqilUT6E/FzxQybhGNSgg4Do9SrmYFxbhY3YA+Z9Qc4E8JS97Jq
+         fF52rEq94wkoH9QSyFXLqF4q5J9fOpktjc9/IeNoILvp0U6bAlTrXu4jPt80HsO3gGH5
+         Ozhg==
+X-Forwarded-Encrypted: i=1; AL+hErGKpIf+RW2amblh8r72miJjCv/kcADRg7UEXf5FtQsJj3sIT3aygx1uiDhqw3enVMSYWRA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHA9bpY7On+rm7yB2nVoEUazykNYJsRtUzuWQiRex4rskPRu6Ei
+	mXg0OMPS+tYyEUTy9fxfE3kSHV0gvyiiR+fJY/D2TLFHzPuTOeO1nlff
+X-Gm-Gg: AZFdTZeinC47b74oj990ezOjZWOTJhzlJkUIIFhiyyturBNYI7dPByN6Qa24QUwSHJN
+	uYW3f4ghwnrmxxlZVPRvmBKqKwyI0og1ujtH8jtKJlTA9kECP1AmUU/DDszYEm13izVSaCRVP0v
+	tGD0uHnVfK/+n33996QmEZxSFI+cGyF+sIfqIy1oFGNVaOmpgz7CTcPBpJsMxlUGpqLnIfriI5w
+	lMiDx7xDtDJChgUBMCsc107g6W4TOW6IyyS5xSHwLdYDWDh4C+OxDSUTckvuKskPtuNDi8YwruF
+	Jq4b8khGE27oiGFOPWWGGVr5BtBzD9AMoQjKjzD5mpZ3dTp+QWWFofKCHMUCgegJvzdYGzioqiU
+	IByFkTlNpczA19kp3/Lq0h0jueHtN1m0TovirqZPEobygYAdmimUCOurRLrV/POvXFe6vIb1g17
+	sKBc111LTmYFTPVupl/Ahnz/XPaggpGM2K4uhBT8zHLl0iTt4h61sw8ACKzNirc08schyQTTDhi
+	PiJLa1XWRIVfErXX2aF4SwiRIHee4dGwyI8iorCXrtFIgrCV7SvvmyVvMP+7fn4oqkDOBlf51Jm
+	DtCON+FV5fE22PMNfXCvKY3VrdGOHGNK21DNjLtNv0Lb40+PAqkl8dSV7alvL7jE6ksEnV60kmV
+	sBXJuoaLpnKm44ZakxYGxjK/fWSOSNYxvofKFIc1K6JLMnXrD6edVRvBcGjoBtG36aSc7+iFMl1
+	phgSPZKbweM8+z2SIELdNwiz9usIpv08sevWIuaweZqtu2pz0u0YuOFsXlPqEf5VvSvrOVTrq7a
+	UTu0r2IhQo4r6B1zk6Ya0e2
+X-Received: by 2002:a05:600c:620c:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdcf8e49ffmr189708795e9.30.1798145758581;
+        Thu, 24 Dec 2026 12:55:58 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm19283151f8f.15.2026.12.24.12.55.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm19283151f8f.15.2026.12.24.12.55.57
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 12:55:57 -0800 (PST)
+        Thu, 24 Dec 2026 12:55:58 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -100,9 +100,9 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/4] powerpc/barrier: Include asm/synch.h for LWSYNC
-Date: Thu, 24 Dec 2026 21:55:51 +0100
-Message-ID: <20261224205552.40369-4-pepe.schlehofer@gmail.com>
+Subject: [PATCH 4/4] powerpc/module_32: Set the type and the flags of the .plt sections
+Date: Thu, 24 Dec 2026 21:55:52 +0100
+Message-ID: <20261224205552.40369-5-pepe.schlehofer@gmail.com>
 In-Reply-To: <20261224205552.40369-1-pepe.schlehofer@gmail.com>
 References: <20261224205552.40369-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
@@ -116,45 +116,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-asm/barrier.h uses LWSYNC, but it does not include asm/synch.h, which
-defines it. Before barrier.h was split off, asm/system.h got that header
-through linux/kernel.h. When linux/list.h is included before
-asm/synch.h, list_empty_careful() passes the word LWSYNC to the
-assembler.
+The module loader expects two empty sections for its trampolines in a
+module, .plt and .init.plt, and sets only their size. ld.lld has its own
+.plt section on 32-bit PowerPC, a writable table of addresses, and merges
+it into the one of the module:
 
-GNU as takes it as the name of an instruction, and for e500 it turns it
-into sync, so this works with GCC. The LLVM assembler makes a real lwsync
-of it. The e500v1 and e500v2 cores do not have that instruction, and a
-kernel built with clang stops early in the boot on a P2020:
+  ld.bfd: .plt  NOBITS    AX
+  ld.lld: .plt  PROGBITS  WAX
 
-  Oops: Exception in kernel mode, sig: 4 [#1]
+With CONFIG_STRICT_MODULE_RWX no module can be loaded then:
 
-The instruction is in finish_swait(). QEMU executes lwsync on these
-cores, so the crash does not show there.
+  nfnetlink: section .plt (index 7) has invalid WRITE|EXEC flags
 
-With GCC, e500v1 and e500v2 still get a sync in these places, now with an
-entry in the table of lwsync fixups like the other barriers. Other 32-bit
-kernels now use the same instruction here as in their other barriers.
+Without it, the loader copies data from the file into the table instead
+of leaving it empty, and do_plt_call() can write new entries past its
+end.
 
-Fixes: ae3a197e3d0b ("Disintegrate asm/system.h for PowerPC")
+Set the type and the flags too, like arm, arm64, loongarch and riscv do.
+
 Cc: stable@vger.kernel.org
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- arch/powerpc/include/asm/barrier.h | 1 +
- 1 file changed, 1 insertion(+)
+ arch/powerpc/kernel/module_32.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/barrier.h b/arch/powerpc/include/asm/barrier.h
-index 9d2f612cf..ec9a3719f 100644
---- a/arch/powerpc/include/asm/barrier.h
-+++ b/arch/powerpc/include/asm/barrier.h
-@@ -9,6 +9,7 @@
+diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
+index 61152deff..d367460a9 100644
+--- a/arch/powerpc/kernel/module_32.c
++++ b/arch/powerpc/kernel/module_32.c
+@@ -125,6 +125,7 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
+ 			      char *secstrings,
+ 			      struct module *me)
+ {
++	Elf32_Shdr *plt;
+ 	unsigned int i;
  
- #ifndef __ASSEMBLER__
- #include <asm/ppc-opcode.h>
-+#include <asm/synch.h>
- #endif
+ 	/* Find .plt and .init.plt sections */
+@@ -139,11 +140,20 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
+ 		return -ENOEXEC;
+ 	}
  
- /*
+-	/* Override their sizes */
+-	sechdrs[me->arch.core_plt_section].sh_size
+-		= get_plt_size(hdr, sechdrs, secstrings, 0);
+-	sechdrs[me->arch.init_plt_section].sh_size
+-		= get_plt_size(hdr, sechdrs, secstrings, 1);
++	/*
++	 * Override their sizes. ld.lld merges its own writable .plt into the
++	 * one of the module, so set the type and the flags too.
++	 */
++	plt = &sechdrs[me->arch.core_plt_section];
++	plt->sh_type = SHT_NOBITS;
++	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
++	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 0);
++
++	plt = &sechdrs[me->arch.init_plt_section];
++	plt->sh_type = SHT_NOBITS;
++	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
++	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 1);
++
+ 	return 0;
+ }
+ 
 -- 
 2.54.0 (Apple Git-157)
 
