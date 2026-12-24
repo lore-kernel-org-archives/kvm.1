@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099729;
-	b=AXmdApBuHMlyO/2yOMXxxAJ6DhSaZ8nhpdS/h50F6pSMqhKss3/AHQAbCzsREwWYLk/Z
-	 4QCt6XEQ0AyOnE5jpxPhen6+uyc/aY+KqfHUXcJDxq8Mp/gP8D5BGwL6xvmnTGCPSzOCT
-	 cNSKWfBwnD1/kZhfqM7aLi9FU5WFDQLhlfj5SnqVkO3SsZK9D1P6l/3aVp+WVYLwHnkJh
-	 RHaRDrzZquqnWciHqbZoSM06zcMaZ1t2aR1QDcPDp9NiiWNAePYXv1dWWYeMeJ1ZjgTpm
-	 tCrJeqQUCggH8dH/CZFuHBTcfDbyUysWfxFx/7flx8Gui3kBAIpY1bPGNobOJbH+Kgg==
+	t=1798099735;
+	b=wnLtN6DkQSpIeI/x08WMTZO2VbtT198KFCnVpO6A0ncIX1+86vbXx9AVyktQpfBKNj7L
+	 +/d10f5izImzf9zo4TsnVrkFOxSnRaW8tRwQdyMXp6WhtM8wvOcB+WxXsM7RAoSvYLFGb
+	 eDc+mPvtNiSKGm7n/ohRqMNAdkk75VusrY/QFu1SmcytpFNMVTgvWKDRSJC6n5jGabQ6J
+	 jbi7wK5U506rlyKT2GcEjbePQjb4S3AqUDHTYRBxeJw4lLUhOfbNKVKLnYWwvS3FDkXL4
+	 Fjjzc7rXB5hBmNPKrX16PDilW1F5XtUPsRUtiKiQGY38WAkt0cMnB+uj9ug2D+7zNYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099735;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5L7X5MtRH1481dTPgcURVIrI0qHsMXCWyb0Yk/hsN64=;
-	b=LZtPDWeAwbAK0rUnXu0iXRneDXn7QQOW3rtf0jDNb+4PC1IIOKwgb6wopbEsIKRX+iIa
-	 mij0GfkErKexy2ChmEzabjO1hfwEh+GyRfrZjGzDLNxaWO3ZaKQR4APy0cwobsui785rr
-	 Fj78q1xREr8ASrE3gSe9XsM8dIbUMKS5v5u1RRXr7iRl5Pz5kO9j8Qhow0oFpOrLSzDxN
-	 K/xSCJEYJCsTPMNvxsO46Xr2o1h3KgSLIfThY3TPqROUEoIoUN9idiFAFcaPUqRRShzZV
-	 ot8Yt7Cpkl+hIQ1kBbMc7bmOesPZ5lMEp4eyWfLzXeZDk1H1xnyXizEWtL3kZ5wL9FA==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VJJP+j3B/CyzbLCuxwjF0SZJItTP27+/4D5k+FtsjZY=;
+	b=P9qnAHoUrj9+9ibgoS6iUsIdFx+Oc77+L4nLIAW4J2lvM30WJQ1kBWfKRIoAGsQn8Tbv
+	 fFbwbXZpxQ6MkEz4uq15ulTjPYLFpzzps8+M7JheqGmwvw2FT4ouJiU+u1S6lJgworz8p
+	 2fbNsIpmrVwU2IFYrHV4Y5RWpjHi2VhF7mIdwsjCWfPUfuNF/JFbfUyEBen0lU1tokWUl
+	 GP6mpogrgrEIWUZW9R8jUazgbFAZaUBtL8vvCQDuFU3bifs9yATZBxwybHOrG8oYYrLmq
+	 PZ2ikOxxBWCB4RWoY3a+Od7YOJoZNpRzm3WtVMnKOSogEdeHOUkoK4tp1NwTu2rESYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QxNFH+fD;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79161606A31F;
-	Thu, 24 Dec 2026 08:08:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79161606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 699D6606A321;
+	Thu, 24 Dec 2026 08:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699D6606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QxNFH+fD
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8892A143D;
-	Thu, 24 Dec 2026 00:08:44 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 256361476;
+	Thu, 24 Dec 2026 00:08:52 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8DE473F85F;
-	Thu, 24 Dec 2026 00:08:40 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D88283F85F;
+	Thu, 24 Dec 2026 00:08:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798099727; bh=HfdJrd+GReLhNCsYhXr0ISWBhwxe5malXY8xVyDjKMM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=QxNFH+fDxX+NMFoOET5zC6d7ne3oE9uh7lc4m3v8SqbIdN9v7ipyCquMPdww4eOla
-	 AAHeNMYPGUw9sEVS0pljDBHzhRqyHJq/7M2Y2yL97ebs8ukCz1JWsOWx1Np4kjb9AU
-	 yohbxptIFG7f1uw2NzCNBvwhYkT+GClL9AS5Cdmc=
+	t=1798099734; bh=9N+/i+BHNt5Qpi8moArzuQ4PLrsFyu9DGToX4HFLu6A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=WKIgzEL0KP0mR1Cozz05FDroD1TqMB2oQR1rgtc7z9G4eZYRjsbajx+ITYuX+3lf9
+	 IyrDY9MKfBikcrp58tvwW4gFn8uyKSprdWL8iCv8ZnszGC9vUQR1IIE2L//rrhS7Uj
+	 gYQQxTWJhZYds1jGxVsi2ngz/+UNaWQ3dDwV5yw0=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -61,11 +62,14 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] KVM: arm64: nv: Fix ICH_ELRSR_EL2 and add MI status selftest
-Date: Thu, 24 Dec 2026 08:08:30 +0000
-Message-Id: <20261224080832.2582690-1-justin.he@arm.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+Date: Thu, 24 Dec 2026 08:08:31 +0000
+Message-Id: <20261224080832.2582690-2-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224080832.2582690-1-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,42 +81,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KVM reports every invalid list register in ICH_ELRSR_EL2, including
-LRs with HW=0 and EOI=1. Those LRs still have a pending EOI in
-ICH_EISR_EL2. An L1 that picks a free LR from ELRSR before reading
-EISR drops that EOI.
+An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+KVM reports all invalid LRs as empty, including LRs that have the EOI
+bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
+the EOI indication for the previous interrupt.
 
-ICH_ELRSR_EL2 is set only when State==00 and (HW==1 or EOI==0)
-(Arm IHI 0069H.c 12.5.6). ICH_MISR_EL2.U counts LRs with State!=00,
-so the empty mask cannot be reused for underflow.
+Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
+State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
+ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
+valid state (State != 00).
 
-The second patch tests ELRSR, EISR and MISR from EL2.
+Check the empty condition explicitly for ICH_ELRSR_EL2, and track
+invalid LRs separately in struct mi_state so underflow detection does
+not depend on ICH_ELRSR_EL2.
 
-Changes since v1:
-- State the ELRSR condition from IHI 0069H.c (Marc).
-- Track invalid LRs separately for MISR.U (Marc).
-- Add vgic_v3_nested_mi (Marc).
+Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/kvm/vgic/vgic-v3-nested.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-v1: https://lore.kernel.org/all/20261223102653.63935-1-justin.he@arm.com/
-
-Testing:
-Same vgic_v3_nested_mi binary on v7.4-rc7, VHE+NV2:
-- Unpatched: ICH_ELRSR_EL2, 0xf != 0xe.
-- ELRSR fixed, U still taken from elrsr: ICH_MISR_EL2, 0x1 != 0x3.
-- Patched: hello_el2 and vgic_v3_nested_mi pass.
-
-Jia He (2):
-  KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-  KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
-
- arch/arm64/kvm/vgic/vgic-v3-nested.c          |  15 +-
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
- 3 files changed, 265 insertions(+), 3 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+index 82bfc4d4f122..b6f3d0f19b94 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -22,6 +22,7 @@
+ struct mi_state {
+ 	u16	eisr;
+ 	u16	elrsr;
++	u16	invlr;
+ 	bool	pend;
+ };
+ 
+@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
+ 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
+ }
+ 
++static bool lr_is_empty(u64 lr)
++{
++	return !(lr & ICH_LR_STATE) && ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI));
++}
++
+ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_state)
+ {
+-	u16 eisr = 0, elrsr = 0;
++	u16 eisr = 0, elrsr = 0, invlr = 0;
+ 	bool pend = false;
+ 
+ 	for (int i = 0; i < kvm_vgic_global_state.nr_lr; i++) {
+@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ 
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |= BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (lr_is_empty(lr))
+ 			elrsr |= BIT(i);
++		if (!(lr & ICH_LR_STATE))
++			invlr |= BIT(i);
+ 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
+ 	}
+ 
+ 	mi_state->eisr	= eisr;
+ 	mi_state->elrsr	= elrsr;
++	mi_state->invlr	= invlr;
+ 	mi_state->pend	= pend;
+ }
+ 
+@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs = kvm_vgic_global_state.nr_lr;
+ 
+-		used_lrs -= hweight16(mi_state.elrsr);
++		used_lrs -= hweight16(mi_state.invlr);
+ 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+ 
 -- 
 2.34.1
 
