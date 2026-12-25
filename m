@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192632;
-	b=gBs+Gq5ML85+Qg7AKBAsv4FogokJ1uLHfdaAowtWJ6vkItMrjsMO9LzOj6i8texyQbZE
-	 Qu3MyFaP+qk4yK7FAf2dtRwssu4qPFeTLKI5V4WOvUwgOO7/gHd8KCrvQe5nLLbY5rwcV
-	 k3TdSeZNmOH4TwYlcfYk7fOwWX3rTMc+GON3O+xxChkqBgPRFwXNdQf3KMGJFcJH+5UR0
-	 SzgXz8H7bLvTBuYV36hkJIvWV5VmL9g6zkHvWvjvTjUlVADXvtj5/QtbAf3yR5SGCggVE
-	 0+f/AaZhNtlZobw04Y/vmud39+hzhwgZLmRvRG4qOzhJvtL0sihLycXl50sl+dSomLA==
+	t=1798192672;
+	b=zWgQ659O504XqRzAKHLlm257nE7DN4/vGXaPjMh5MwSrf+28iALMGxnHFqHXaeKerIU5
+	 mevazF2vcuKJo6X34o9tHtsNiXG9glpKWh5Ng3SAm29V9KGBBMFW4jpKodssa8Ij4wy4f
+	 z+pq1nB8IjlRqaOYTxyYVqp60E2Kh/G/NDPPXnAVgactbE3ucRq/Du7oR6DqOtq3TkmXO
+	 03+ryqSIEKvYoLCH1DU4b9uBGDHn1hhgxaieEmNhvS2S/txYbx2kXKrIndBtqjuYgjrYD
+	 scJwRNhf0vStBURy0/flr9cRWgc/nglcLYnWnawWoVV2Aw6QHgNtBQ/q/+pBhtnrc0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192672;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gu5V2E3ADkp+HBX4e9xp2yr2NUHmf5gXR25oR3jcHeM=;
-	b=ehlZHsOECu/NFFmuoRS6etiPunQ5SDTN40E9WVVortp0g7gEd04Pp6ziNJUCyDJOhIrj
-	 3nm3DhvQJV1L0QxGWr7gjAbnjsOLwRt8a/OAQElB0lpaQirB5Py/EU1X+Vi1vvDlNoWgy
-	 gtE+wHcZMsLObA7NELQwzA9y8Uv23T2ihQa31S7IQPiui8ET8AScXYKZsIdAM7u2hu+Qs
-	 jDTiMVxGOMZDvAZOFKNtNRgdXqkgkKbMxIhqZtrN08M/1JoOVZHALnManqIn6DW+dTRfQ
-	 BE5W6UW75kK7aYpmOmUN49WIWCZ2Sa7VhQE7xVkFUF7wZtTeDoMXt69JHF7YWutfxAg==
+	bh=fWa8Y2+8KYTy3wSCH6YDdzS6fl7si5h4TxmJj0r88a8=;
+	b=ljdVXOat7UeS8qX1KGbsyiZk0c33wEEJm35R1EKPbYuNi8NV8skXaM9du63NDbqjMjiu
+	 uw2WWAK5l6ParpqthBhjvnXUxcy0rgECyGk9NbYPh0EJ/gX5YgeNazE8tICyTLBNmHnDf
+	 nyIxFJiCxb/wRKHhvVV7OchVr8HKps3ORZuVS4yuOHgH2+rIR97qiOptAnYfvu4LSuFA0
+	 14AH9aVe/Q1nFGgaAty54BktZ5iIFmr5SR26f4ftLKL5/mZ0ir5wxLbXexx1OEb1Yexih
+	 y6mG3ACzjW0/uUSn95wO7l7ErF68oEVdsD3xCQ6TRue1qXbsqSoUQNVByyXDI9YYdDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjXto9P4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU1tHPuF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38628606A31A
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B1E606A31F
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:57:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjXto9P4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C661F000D9;
-	Fri, 25 Dec 2026 09:57:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU1tHPuF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506651F000DA;
+	Fri, 25 Dec 2026 09:57:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192631;
-	bh=gu5V2E3ADkp+HBX4e9xp2yr2NUHmf5gXR25oR3jcHeM=;
+	s=k20260515; t=1798192672;
+	bh=fWa8Y2+8KYTy3wSCH6YDdzS6fl7si5h4TxmJj0r88a8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kjXto9P4umn2bQdYTO74NesS6qALUiu1/f+/p/QfE8RqHRgR3CJAW8fz14YwJPrmu
-	 TAp1xtb0qPxJ/uG91lY/IrGrrVzLdlKqXt+XKxrzSFOKuqg2F4r7YTtzWaY61in8hq
-	 M1ejp8P6RGflj1poo2LpsdUTs5mijqqlWwhWVwOrya2+TPRS4RlEfuJjWOFSHTyiNB
-	 MJ7P0DSWyi9b9pcejzpvLFJ/nuAtxuGV+33zYTgD7DMVvd3Dwn+6/rX4BTJFvQGz0G
-	 TV0mBvPZUsRA0im1EwckuL/khPKkRlYEpmA3Px8ol0iZNOiPhpHBGGSslVlXVefE2j
-	 vxHrJ3SVy1UUQ==
-Message-ID: <sashiko-outbox-288145@kernel.org>
+	b=jU1tHPuFK9cdAtthFrMv4SUm9K8vGWofVCFAdd13+JSJ/a0K6m0y9m6WoMbtnovIb
+	 iONueQ8kTMVaI2eBWOPSq35SmqYqQGc+51eXkXtPnQ2MfFRw66mEkC7FB1hLoiPnVu
+	 Eqj73CdKqMHB7sA1aKOlihX+U/Q8t+0Q6UbbPmIrkMFpJHGItyqqfm3hDNJkoepo4z
+	 W+BC/0wseJH9gIIuY3N8qQ4F7BOBRBeVR8TPMUoEety7KuEKWxMUjxkd5NxntVhv6z
+	 kXKxNCXPYz5867rztgYRZadDW/zAYoRmoTY9gjCmyv9eeDJ4y2rZqsXXzPPQFqw0sk
+	 w7Cm3AR19DiJg==
+Message-ID: <sashiko-outbox-288146@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] KVM: nVMX: Track a full PML buffer in the page
- fault, not in the vCPU
+Subject: Re: [PATCH 1/3] KVM: nVMX: Don't WARN if emulating a write for L2
+ fills L1's PML buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261225094751.4022948-3-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261225094751.4022948-2-amirmohammad.eftekhar@cispa.de>
 References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
- <20261225094751.4022948-3-amirmohammad.eftekhar@cispa.de>
+ <20261225094751.4022948-2-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,44 +61,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:57:11 +0000
+Date: Fri, 25 Dec 2026 09:57:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] KVM: nVMX: missing Signed-off-by trailer in commit message
+- [High] KVM: nVMX: missing mandatory Signed-off-by trailer in commit
+  message
 --
 
-commit abe420c8e97bbf830bbcd952b388ac08d903a524
+commit 31e1f8d88069521cb75773f51348444e3690d402
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-> KVM: nVMX: Track a full PML buffer in the page fault, not in the vCPU
+> KVM: nVMX: Don't WARN if emulating a write for L2 fills L1's PML buffer
 >
-> Pass the information that L1's PML buffer is full along with the rest of
-> the page fault, instead of storing it in the vCPU.  The flag in the vCPU =
-is
-> reset only when the fault is injected into L1, but not all users of the
-> page walker do that:
+> Only sanity check that a nested PML-full exit stems from an EPT Violation
+> if the fault came from hardware.  KVM also walks L1's EPT when it emulates
+> an instruction for L2, and logs the page in L1's PML buffer just the same
+> if the write has to set the dirty bit.  If the buffer is full at that
+> point, the last VM-Exit wasn't an EPT Violation, but e.g. due to the INS
+> that KVM is emulating, and the WARN fires:
 >
->  - emulator_cmpxchg_emulated() ignores the fault and falls back to a plain
->    write, which translates the address again.  The second walk finds the
->    flag still set, and the WARN in nested_vmx_write_pml_buffer() fires.  =
-L2
->    can trigger it with a locked instruction on emulated MMIO.
+>   WARNING: vmx/nested.c:447 at nested_ept_inject_page_fault+0x661/0x7e0 [=
+kvm_intel]
+>   Call Trace:
+>    __kvm_inject_emulated_page_fault+0x141/0x1f0 [kvm]
+>    inject_emulated_exception+0x190/0x220 [kvm]
+>    x86_emulate_instruction+0x16ea/0x1c10 [kvm]
+>    complete_emulated_pio+0x110/0x1f0 [kvm]
+>    kvm_arch_vcpu_ioctl_run+0x1ae7/0x1f60 [kvm]
 >
->  - load_pdptrs() and KVM_TRANSLATE drop the fault for good, i.e. leave the
->    flag set.  The next EPT Violation that KVM reflects to L1 is then
->    reported as PML-full, even if L1 has stopped using PML by then.
+> All it takes is an L1 that uses PML and lets L2 access an I/O port or a
+> device that KVM or userspace emulates.  Xen does the former while it live
+> migrates a guest, as it doesn't intercept port 0x80.
 >
-> Remove the WARN along with the flag, there's nothing left to go stale.
+> PML-full is the right thing to report to L1 in this case, too, but don't
+> take the "NMI unblocking due to IRET" bit from the exit qualification of
+> the unrelated VM-Exit.
 >
-> Fixes: c5f983f6e845 ("nVMX: Implement emulated Page Modification Logging")
+> Fixes: 23ffe4bbf807 ("KVM: nVMX: Add a sanity check that nested PML Full =
+stems from EPT Violations")
 > Cc: stable@vger.kernel.org
 
 [Severity: High]
-This commit is missing a Signed-off-by trailer from the author, which is
-required to certify the Developer Certificate of Origin before a patch can
-be applied.
+This patch is missing a Signed-off-by trailer certifying the Developer's
+Certificate of Origin, which is required before it can be merged.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094751.4022=
-948-1-amirmohammad.eftekhar@cispa.de?part=3D2
+948-1-amirmohammad.eftekhar@cispa.de?part=3D1
