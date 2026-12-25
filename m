@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192087;
-	b=CEY93JN7pDFNlGsjxQgsbrwZcVXRR28ej796jJxxZsQEhtgjE6E4lBkC1BVPcyDkY61C
-	 kcQrzommOCwm9EytxhpXfwggzsJM4aKCqJ/AgZAteUVUXd0HL2Knhn+mOKUFJ+cjY13LS
-	 png1v/HWZcLOE76HsSoZ8ElSHz3VvUWbvjFn1uI2VaoNyiJKJEW0amek/uwEDoCR7Ut8f
-	 18s8cGDxikJGapcamG9Ndx86fLdlB9dYtnSceLLiKEgZvV/OlVcAjFPbT5BVq0B754xvA
-	 uvU2G4iI17AHZXPzFOf3WsZvVPU7+ac1BCfQANcOtrBEPcqfE3sy06I4orVsI+fLhAQ==
+	t=1798192101;
+	b=ScThOFxJk/iRAY7GmMfxKu5ypGOFrWlKGFXi13yOItyLA9WV1EQJ0H+YvLyDTr2Kb9KZ
+	 Vq9KZ6RJpGBYSjfUHjqM+yDeft6Rgp34Jur3jd4VNKDpL/zD1F5kJrk/+RWmz2AVG4tEv
+	 2HhnHv++5dmEAZ/ruZWm9XtlyNIMX8PJyRFgX4qJzXTzIVEw4P/3eXG7hcTK2ro33erLI
+	 qIeQLrO/uMZkvgzncB95dpcqrEI6Xr5/wTKMBMYaJ951pusH04A+dagIP/P4c2e23ym2X
+	 5cyMdIwzEM9hLRmwUTUA2Wid0FbvuZIJczdJf4tJFxh/OUxRe72/sSwWLN5x3//Prcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192087;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=l+Or9FeGTP/q0wdbtZ3FILevrxFpFRb5Jnet1q8j+8w=;
-	b=sVRmui/X47z2WMSRDCzwcasUPD6+MBCraeV5ILIsfNBVBHpl0P+4K3PezRD7fxuqs+KR
-	 YJoqk2B5oSYs8cJJ7OUPlJt7MAHKRtv3TzzE9DvGAQR05OvmoD1A1X4kWB2V6xZoKAnvR
-	 pjQ0d/B4ztT0GDvHBg6z8FgRDGrOpCzFhG48SgNwlB/sxJGTkqdRSVaYV0FBKBDl+CdnF
-	 z93pyyp5J1sGP81Whe3Ud+kW6/IBkKhYnpm+E/otsr7lLpDs2KAumRWnj5tT7tCVtQWvz
-	 mIIj8Kn6AanNmKMHsv0LkhQCS2xTRfcc15HtiLXMT1EUznFIeQQQxdJ8E2YNwHeYW/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192101;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HS9pTzRw/LKO00lbk7kFHLounZXhA2N9kBeO22fiyII=;
+	b=Zo4Hlua3CPaxsIUCjmNL8iLbz7YUI7Dqjyu1bZogtQrv83iheN+vEuYMwuQnUo++i0Bl
+	 4Ju7fTDdwh8nB8AKc5Pqo0QQPSAFdytAzl3GRAp7bOyRaJvybgG7YzMHSqG19LYc6bNpt
+	 KB9yLPJJPyGNJwFiPHxBXIXH8IkRkEFdCF2jbZJZASpu6LLKXD6XvRRd73BFCze3WYK+1
+	 04KaPvRgfxHPL8ga8HCS3MWfFh+Uoqr1CiwoOLMlQVkD+DDKkzrr7+boDPYUoPCDR4TyT
+	 iwI1HsyhxVCR+IqJ8wRj+IqnQtzbZ6A29HVROJVeTbuwuL10Jj+srLYHtoP5WTHoFiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Aca6VzRX;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHtOMQrp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5005C606A31A;
-	Fri, 25 Dec 2026 09:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5005C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC2E606A334
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Aca6VzRX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=l+Or9FeGTP/q0wdbtZ3FILevrxFpFRb5Jnet1q8j+8w=; b=Aca6VzRX4jku4HA2shhm1jtTCq
-	j5yKSeB26yxyOppJlz+FWOeEcd+sRwnlr7Ld0+csjZeLRydU9Vd9O2OO1CXSoWdaoeFMJNoui7L4M
-	Ru7xh06tjTCr1wIh2NHi31vdfWugJT+rkNfeomZ4oRv4IcUlBEEF+CfO61BciONGqDFNcVsvKEcac
-	Oc5Q7GTvdLw5k+pbISPRO1SS1J8BYvbqe9Tv7FWpLBzXFnHVB4lUX2WtKvmCc/laNgmRBN9eBRk9u
-	Po3dM1UQ4nyvtMcg74w1LbOqPEEOcZGu1CSLHLLsWVvKX0UqscPheqbBrLduOUjsTakwTjraap3yT
-	7UpLhYeQ==;
-Received: from mailer.gwdg.de ([134.76.10.26]:38944)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1u7-009asc-1D;
-	Fri, 25 Dec 2026 10:48:03 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1u7-00000000MML-1N5U;
-	Fri, 25 Dec 2026 10:48:03 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Fri, 25 Dec
- 2026 10:48:02 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <shuah@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH 1/3] KVM: nVMX: Don't WARN if emulating a write for L2 fills L1's PML buffer
-Date: Fri, 25 Dec 2026 10:47:49 +0100
-Message-ID: <20261225094751.4022948-2-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHtOMQrp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5551F000D9;
+	Fri, 25 Dec 2026 09:48:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798192100;
+	bh=HS9pTzRw/LKO00lbk7kFHLounZXhA2N9kBeO22fiyII=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XHtOMQrpd7YyiKxBkibkIzjH/MmBwyhKVnH6CjcuMcEaaakVWZILbytBGqIBErSqh
+	 rAwKsajrWlc+wy7gL4UFCxGq0cz+hpBp+QSIebcYBRcIULWXUZocCcBDmKzRt+y4UJ
+	 4EXUzjn+Z09UK7HmVOd/4/UiKzMAxqee1ufsJG3WmX9IWsHZ0UaxS3ysUzS1GGmLYQ
+	 NSK5ycVKSgopM+S+p3ICUT3CnmIw7KFknopA3JfqmmwGsGCaDeWaVMmuCiP90GEYuQ
+	 ZY3loy1NfQ+oB6xpXZV43vh6ABNOf1DPOxlHljw59o/Uc9pK3ueT/xWCsBdKpXgd3q
+	 dseOxBB4f+WXA==
+Message-ID: <sashiko-outbox-288130@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] KVM: x86/mmu: Mark L1's page dirty when setting A/D
+ bits in L2's page tables
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261225094208.4018486-1-amirmohammad.eftekhar@cispa.de>
+References: <cover.1798169403.git.amirmohammad.eftekhar@cispa.de>
+ <20261225094208.4018486-1-amirmohammad.eftekhar@cispa.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -83,84 +61,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-FMZ-05.um.gwdg.de (10.108.142.64) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+Date: Fri, 25 Dec 2026 09:48:20 +0000
 
-Only sanity check that a nested PML-full exit stems from an EPT Violation
-if the fault came from hardware.  KVM also walks L1's EPT when it emulates
-an instruction for L2, and logs the page in L1's PML buffer just the same
-if the write has to set the dirty bit.  If the buffer is full at that
-point, the last VM-Exit wasn't an EPT Violation, but e.g. due to the INS
-that KVM is emulating, and the WARN fires:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] KVM: x86/mmu: missing mandatory Signed-off-by trailer in commit
+  message
+--
 
-  WARNING: vmx/nested.c:447 at nested_ept_inject_page_fault+0x661/0x7e0 [kvm_intel]
-  Call Trace:
-   __kvm_inject_emulated_page_fault+0x141/0x1f0 [kvm]
-   inject_emulated_exception+0x190/0x220 [kvm]
-   x86_emulate_instruction+0x16ea/0x1c10 [kvm]
-   complete_emulated_pio+0x110/0x1f0 [kvm]
-   kvm_arch_vcpu_ioctl_run+0x1ae7/0x1f60 [kvm]
+commit 79d1bb77f21018205b3aac92d6254391aa98dda9
+Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-All it takes is an L1 that uses PML and lets L2 access an I/O port or a
-device that KVM or userspace emulates.  Xen does the former while it live
-migrates a guest, as it doesn't intercept port 0x80.
+> KVM: x86/mmu: Mark L1's page dirty when setting A/D bits in L2's page tab=
+les
+>
+> Record the GFN in L1, not the one in L2, for the page tables that KVM fin=
+ds
+> when it walks L2's page tables, so that the correct page is marked dirty =
+if
+> KVM sets an accessed or dirty bit.
+>
+> If L1 uses TDP, a gPTE of L2 yields an L2 GFN.  KVM does translate it to
+> read and update the next gPTE, but passes the untranslated GFN to
+> kvm_vcpu_mark_page_dirty().  Unless the two happen to be the same, the pa=
+ge
+> that KVM wrote to doesn't show up in the dirty log, and an unrelated one
+> might.
+>
+> If userspace is live migrating L1 at that point, the destination can end =
+up
+> with a stale copy of L2's page table.  E.g. if the page that KVM wrote on
+> behalf of L2 isn't marked dirty there, L2 may discard its contents.
+>
+> Shadow paging, the other user of table_gfn, isn't affected.  It walks
+> tables whose GFNs are L1 GFNs to begin with.  The tracepoints for setting
+> accessed and dirty bits now print the L1 GFN, i.e. the page that is being
+> written.
+>
+> Fixes: 2329d46d213d ("KVM: MMU: Make walk_addr_generic capable for two-le=
+vel walking")
+> Cc: stable@vger.kernel.org
 
-PML-full is the right thing to report to L1 in this case, too, but don't
-take the "NMI unblocking due to IRET" bit from the exit qualification of
-the unrelated VM-Exit.
+[Severity: High]
+This commit is missing a Signed-off-by trailer certifying the Developer
+Certificate of Origin, which is required before a patch can be applied.
 
-Fixes: 23ffe4bbf807 ("KVM: nVMX: Add a sanity check that nested PML Full stems from EPT Violations")
-Cc: stable@vger.kernel.org
----
- arch/x86/kvm/vmx/nested.c | 27 ++++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
-
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c416f..05a2272ebc523 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -437,21 +437,26 @@ static void nested_ept_inject_page_fault(struct kvm_vcpu *vcpu,
- 		vmx->nested.pml_full = false;
- 
- 		/*
--		 * It should be impossible to trigger a nested PML Full VM-Exit
--		 * for anything other than an EPT Violation from L2.  KVM *can*
--		 * trigger nEPT page fault injection in response to an EPT
--		 * Misconfig, e.g. if the MMIO SPTE was stale and L1's EPT
--		 * tables also changed, but KVM should not treat EPT Misconfig
--		 * VM-Exits as writes.
--		 */
--		WARN_ON_ONCE(vmx->vt.exit_reason.basic != EXIT_REASON_EPT_VIOLATION);
--
--		/*
-+		 * If the fault came from hardware, the VM-Exit from L2 must
-+		 * have been an EPT Violation.  KVM *can* trigger nEPT page
-+		 * fault injection in response to an EPT Misconfig, e.g. if the
-+		 * MMIO SPTE was stale and L1's EPT tables also changed, but KVM
-+		 * should not treat EPT Misconfig VM-Exits as writes.
-+		 *
- 		 * PML Full and EPT Violation VM-Exits both use bit 12 to report
- 		 * "NMI unblocking due to IRET", i.e. the bit can be propagated
- 		 * as-is from the original EXIT_QUALIFICATION.
-+		 *
-+		 * If KVM hit the full log while emulating an instruction for
-+		 * L2, e.g. INS, then L2 exited for some other reason and
-+		 * EXIT_QUALIFICATION has nothing to do with the fault.
- 		 */
--		exit_qualification = vt_get_exit_qual(vcpu) & INTR_INFO_UNBLOCK_NMI;
-+		if (from_hardware) {
-+			WARN_ON_ONCE(vmx->vt.exit_reason.basic != EXIT_REASON_EPT_VIOLATION);
-+			exit_qualification = vt_get_exit_qual(vcpu) & INTR_INFO_UNBLOCK_NMI;
-+		} else {
-+			exit_qualification = 0;
-+		}
- 	} else {
- 		if (fault->error_code & PFERR_RSVD_MASK) {
- 			vm_exit_reason = EXIT_REASON_EPT_MISCONFIG;
--- 
-2.34.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798169403.gi=
+t.amirmohammad.eftekhar@cispa.de?part=3D1
