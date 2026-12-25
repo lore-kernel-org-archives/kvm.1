@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160342;
-	b=A/xp0l74Xme49w71iW7urwG3iL3gYJlR3lFtxpxmOYUDJHN09MLcr3w4RPojQnyGh2zC
-	 S5fKo/ixvz+gWVX61yJdsZ2FxHM8RVqdRO9nyD+zLL034I8A0mjtbKk/1xUHq4W6gc1C/
-	 fLYtShFvdlNTlNb0iopxtQWmfr6krZzN5ZmNv/Zy8TZLryDxDaEOgvwxB71xKMYZTFVbc
-	 prHZXhDS0yOuuJyGNgNjWpP39NsOiV21xkz2yg77JprYeAYkdpSRcYhTsyNcg9OnF/1gY
-	 YUjywKoCcaaW2xRm4J11m6A10uL5NWjppA9vnckz9BgfV8kAWP9QnFxbqFmhqoZ5bzA==
+	t=1798160339;
+	b=r23AbAZsNp70zsueijQk01D7Z3EQ+hEuYYjBimKdgk4aFVP9wQ1nrvLvvb/0Gotuabdx
+	 fP0c20HvMUUGdT6oA6ROT0jvDZzMxMrwdUqYxEGSn//FDOmKdJ9Zvx8Be+klXQDQTRiZ6
+	 Q5brvV4SKjPosRH7IXWjCzE3cPxvDMDDv8HIiRFXwqAy+xlg3MP6hZWqDVOK/4J7pW6bT
+	 +/o9TpO9GGxFuDq9ckuaFszzzDJuvwGWe7gSb7ObKTn37JL/ZyfxLw7DfylEsJ+RIu81l
+	 Mha8mdj7iyM/gIfRo18VlicsQN6YOO2w9WADLFm2qTouTkpNjExvEVwGLZtt3SC0V1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798160339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-	b=f+5HuGM7bBoB4MvdlBpHqOHN0RL1tGKNMPYY3D3OF6U675oOTnoFfha3fEyEn7FuTKMk
-	 FnftoqRydDE2GlIS5Y1ZPgJsW07A6onDKcOyQlTqAzJIyxgUJ0GljrzAwxPX9wRJQ0QK3
-	 pfiUc1D5kUif4cWYtSHQ6euG9qPsujO2JD96H7aGwAO2ISwUakPbHgAhUY2y7ockof3Rp
-	 z6iMZwlLamC0/0vw4q6RH5kaOOYJ9EsOW6Mg4g4yCnOvK3KgWmKGMor6MGDQyPt8Vt5DV
-	 S7H6A7DVHuURVgEIFd6GF5G/6VP/5cuuY7ogHlr7YgGI12aAYt/Up36HjkPMYRFVYvw==
+	bh=JiZiucWRul39ZIziBkagdd+6WcbpXfwSi8lF0fpvLCc=;
+	b=sw+lkZaKI2QDjVfCKEe9cFFVKIBdt8DFlb5KsX6yRs8b9nDiCBpGNhPPRebYERzfo+aK
+	 WgDPu2vzgBh1C1w4cgHmodbDw9J18oF2mX+Lcw7OeGQrJMUgnnGQ7V6rZdYrWt9WFSDPT
+	 rqQjCNCxtPuslva35t3KueeXdF98RX2iq+y4LcT6xEsF6IfxX9ixAOwWclAfYULpImDeO
+	 rTbnDtTAacTm5/v2PrDzNYQDjCBvb1XBUQprtH5yKNTFTYP72wYJwSr4sUsNKd+T/qTGI
+	 rEYKJHtGUwUiLilKOAjQ9lbFrLFdgPoBC3ftaQUcnePmnhlZMFOnMrpCaWRA2/C6EIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDvzDB5C;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ik9yL+4U;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905DC60A2600
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 00:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905DC60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B466606A337
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 00:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B466606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDvzDB5C
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so21966695e9.3
-        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 16:59:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ik9yL+4U
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so1935453f8f.3
+        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 16:58:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798160340; x=1798765140; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798160337; x=1798765137; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=XDvzDB5CgpHTUjWJqIST2yNGBMAUQ9fIztoqHSFJeEWCXEyfkANaWe0Jy5BCBqGAGr
-         ycoNvuzSjezr7OYYKCOT1z353uW3NYWiBEZAnx6SvZaKUr3faLGf9XWNa0X8LZZskb15
-         hY/tSf8ekL2cw/ZefuwHV2lG69rcpAeonwZoo5mV20gy6L56dyYVn8///csr944qa2LQ
-         5XpDwLP+KbXl2xHqjVEwh9BUoa5c8D0wsdXekgIcONDmXp4GRrTFfznUinVa4L2sxJwQ
-         wGLyMmJfh7aFPKi+f45vECrZ59hNx3fsL1CsxRicKJuM6+65j4QjpMErQedzGLxkATtC
-         FNxg==
+        bh=JiZiucWRul39ZIziBkagdd+6WcbpXfwSi8lF0fpvLCc=;
+        b=ik9yL+4UrNC8vBvVk5FXC/5DfI//6Ud/L4/OCc3ZqTVXkzdcET1fAq73E0c5w2Fgv7
+         ixEORDbdiNwBu5RdV1rAa13c4SDkALiSQx/h+by5DgQRp4Ox2XYadLaLrtfwpK9p3nrn
+         bIEBglkcnxdvnULZ1OD9nii1v7iNKMzyUbhvGhzcK5DSXgeiJa82p419/iWMSLRTPbwH
+         W8H/+SgVWEcvjnDCxcNLQybOlXMc96RdKOyeCqZ0xSR+Tuyi1FFSHVGaGObJMUit8a+F
+         sIcD6Al8jY1eBGBM8j/SZjfWYPOwQk3N/qMBOq/LpjQapEvHNTTB+VvxD+VlLzufWJiM
+         Q5Ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798160340; x=1798765140;
+        d=1e100.net; s=20260707; t=1798160337; x=1798765137;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=IM0yInvCEBASQfydNu8BM18EWjmq6vrcJuheX0q4PaPyy5WeFr41DHiIRdSDD3H5WU
-         ZrxyFGL6F4wJMXPN8XXHInnPDqzW2VZzBwzv+cOkp1p0u5HMSqyp/JWfOPSDLU0a+Mpt
-         1eVvHD2dHlCrtlOw79gMWGVxcPRTel1HnLOjLcB4HEgkopHM3+e5p14EvUGYxDYCKJoj
-         bqhx9JM+vQh/yHvhFLqzg/g8qiHm6c7Lj8mkh8JgfEBNrtPQPZzQGroxVeZDGcSSVOI8
-         d6o0V77K2nFukXePzV+dh8CwHM2J+wS3D4Ct86T/3/Mk1cBuvDa8NWO4TfrgYWf19k88
-         MJpQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3ov7/yt3oiySqCi1jUbjSdTvx2888Z7QeWuQe7Ui0wtJwLNppgKcBbKCmbCB9u8cKEq0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFXMpejUYte6Ilu34MAzeB5gL0uBYNY/Kwts1ZzCLQ9do6XDTY
-	YTUEnBowDYZPEzlFu1OQDsNId61IbN71/OzM+AoUAiY7eeGLiG3MCNl2
-X-Gm-Gg: AZFdTZdc/45oXz/dhdbz1HwrHzwwt9t20qfszsp4KXHp4AfYZpD+vF29c7AOKqUi/ZQ
-	SOtfr4atjuGxBROThLlIVJPFndOnxEDlydSOgMpixOZosxMu196+L0D/au9hcmb5laSFED1NBss
-	IlLLlT4+hflWXBdfZ+U1cCSa7AFEJ8uL+7w2RkRTOTxrFUIkf9hDOPM8mYvg6satUQKo/yj1c7m
-	16cQhsQJcyu6tZlMQytGXJQGcabA+XT7vx3sAP2NTTSvaWW+g3Y7ndNdGHc4KWZmfHNFA8JHIPU
-	N1AYrgIjeVlLJtCockvp0FWV/umyhpMRrobP3sWRtceVsLgsT76dc2FOz3h8q+YiqG+mSAFN/rr
-	TGktEqpESOkO07srZs2EQffXvCMbUrtmBTh/Xj258ro4UoFhCk60lYVa/YRWZyj9GXejvXbypfE
-	6IKsTzUQA3LqN8ciJZ1BI6lkRlGEeuMD7I+deNZcx9yV9StQBojjkorsf0I7UyHwf26nYgjj5Za
-	eqgXkFE5aRy3NaCxvQiJVJfGNlxy8kx824bzlHeDetOEDKkMZtcwxypy2LoTmuFV8hlFLAL5xiS
-	v94uiFe2QcCv7SeXxFa8vkY6oD7fWsReDLkruPQAmV/d3xQJ8UUXPodlhs1DD+vApLN+0CwL/IK
-	roVddRSr92gRfIyVDi163u0t6RxyyIdMD7cAB+QWq+PGXgXEU0YlAgCWtBBNpRTx7yveLz1RQ7U
-	sFZsYUxQt/uxaO5IxITPAepue0QDAF0rqZRG6tq5Ac0fi/+yvp3ODQsqGMZw1MlO4qN3b6DpggO
-	lQ=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr179540655e9.12.1798160339987;
-        Thu, 24 Dec 2026 16:58:59 -0800 (PST)
+        bh=JiZiucWRul39ZIziBkagdd+6WcbpXfwSi8lF0fpvLCc=;
+        b=Bp9TNqy0TnN6yg3t9PUGR18rySx8ys+J3h+CqdCMBXxNUtYlNJnej+0cabpIl8/GCK
+         eX96T8Ppel3WFCRTaRP0+GuLcob/LAvC146NdVoJNeqLF7qO9HLnOqA9JDhWYoQMygrG
+         5tMPIP+opFkRsub587WcvIjmGBsnG0jpBmhkPM7JhmHEAy0Kmz2SvnR5++xGTMFhme6r
+         P1yD6kDe6i//oZRm/fwq/ywfJgSdGDjb7nH60ASOucwzkO9wMIZlGUaUijc9LKX2c+A/
+         RRFeRJWlyPTRpqQ/vPeEHeik5GhNXFQBzpZaAbheA/KMf88ufjoklvleteHV/60KM4Z6
+         e+HA==
+X-Forwarded-Encrypted: i=1; AL+hErGvQGowciOZGFZ0BmvGi2vv8DXoTOqLYFvKpyBOLnJXvM4FE8UsxP57ewEl1PT7hi8AV3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbx96D7O6tr9a62JiHq11pquPd3SNoMyqkRLktVmn6SkRFpQzl
+	FWF/fD7kciZgA9q3h4zwFUMdGtiVC7GFaDe5Qx4FKVaoqPCmqmdAt+Aj
+X-Gm-Gg: AZFdTZfJ+QM5y7lTROFwuAa9RCo5ueUa87VsbIHLUQv+BhokxLsNKIxzbbRlpnnhw0f
+	qaPbYh/d3xvRy0Ou0EjYLqBsj+dzXFceAowsTEbAr2900ixqfPibgmQy9ts2hOBr5hXj5WffoAL
+	dt23gcpj0dh1GwrkInEjKcU0/gJcRd9gQ6hoMTiaIVFoHfW4hgFVVooPXjihT7PVUwnQkKSHDiu
+	xjOy2AmbX7JTGTUJMMnj/hr6hwEaPioqwYQl7mNDAdUcIzjcb5KNqR1gu+Vz7s7CSK5K8fG9Sq7
+	fYHCkQ/P5e/67pxyyiNGg8AD0d3naCipXPya9o50jnQDGgd7ArkbjvZkDqYr1UXI89MI0H+ry06
+	TAcS99fb9FTH9EzQMjIKNuX19LC9uKV0Iq+7OSwV+oYLKLOVJNlXrj2baApM3vvqnIupMS39qPF
+	V+sIjrQWxunR+dTFaIgv6/gHCaQ8yYZEet944STkifQX70aybOkS9wIR6V1Le7vTbOJvJLbRyhD
+	N+TNtZU2XImMNcpskI77zt1tvEFhpSFghTB3IbLtR9RxW2Syz0zivs+MkE0Ld9IG81CmPtfu71J
+	MnaujTh76vt1h6zUbQXK3Ytriaot1QgWxCS3mG7/oucPOeCkKyZIq73RQx41WnrcDOVAi7W31au
+	NhT6HL8Q72phIDqzE0LXxa3UGm1wqHI7ly99hziSg/NmsX7JFLFcKxc7goZwNiiAmtL08pEFdC5
+	PCuVZNa4maDO0Z6uYV+7ZjvH021HazXh/lMjTSkSe7zOv+/oqOlUFiN9lqYv9WDcZ8beMLtvhBB
+	iXGTZ5DAAKQ5pSlu9plneSj
+X-Received: by 2002:a05:600c:6287:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bdcf80af8bmr180131915e9.0.1798160337470;
+        Thu, 24 Dec 2026 16:58:57 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm511480135e9.3.2026.12.24.16.58.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm511480135e9.3.2026.12.24.16.58.56
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 16:58:59 -0800 (PST)
+        Thu, 24 Dec 2026 16:58:57 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -99,10 +99,16 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	kvm@vger.kernel.org,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/4] powerpc/module_32: Set the type and the flags of the .plt sections
-Date: Fri, 25 Dec 2026 01:58:54 +0100
-Message-ID: <20261225005854.61216-5-pepe.schlehofer@gmail.com>
+	stable@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Breno Leitao <leitao@debian.org>,
+	Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	linux-crypto@vger.kernel.org
+Subject: [PATCH v2 1/4] powerpc/85xx: Use -mcpu=8548 to build for e500 cores
+Date: Fri, 25 Dec 2026 01:58:51 +0100
+Message-ID: <20261225005854.61216-2-pepe.schlehofer@gmail.com>
 In-Reply-To: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
 References: <20261225005854.61216-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
@@ -116,67 +122,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The module loader expects two empty sections for its trampolines in a
-module, .plt and .init.plt, and sets only their size. ld.lld has its own
-.plt section on 32-bit PowerPC, a writable table of addresses, and merges
-it into the one of the module:
+Since commit 45f7091aac35 ("powerpc/64: Set default CPU in Kconfig"),
+clang stops with an error when it builds a kernel for e500v1 and e500v2
+cores, because it does not know the 8540 CPU:
 
-  ld.bfd: .plt  NOBITS    AX
-  ld.lld: .plt  PROGBITS  WAX
+  error: unknown target CPU '8540'
 
-With CONFIG_STRICT_MODULE_RWX no module can be loaded then:
+Commit 4b10306e9845 ("powerpc: Disable CPU unknown by CLANG when
+CC_IS_CLANG") took care of the other unknown names, but missed this one.
 
-  nfnetlink: section .plt (index 7) has invalid WRITE|EXEC flags
+Both compilers know 8548 and clang maps it to its e500 model, so use that
+name. The 8540 has an e500v1 core and the 8548 an e500v2 core, which adds
+double precision floating point. This does not affect the kernel, which
+is built with -msoft-float and does not let the compiler use SPE
+instructions. With mpc85xx_smp_defconfig, GCC 8.4 and 16.2 generate the
+same code for both names in arch/powerpc, kernel, mm and lib.
 
-Without it, the loader copies data from the file into the table instead
-of leaving it empty, and do_plt_call() can write new entries past its
-end.
+Change the prompt too, because the option covers both cores, and the help
+text of CRYPTO_AES_PPC_SPE, which names it.
 
-Set the type and the flags too, like arm, arm64, loongarch and riscv do.
-
+Fixes: 45f7091aac35 ("powerpc/64: Set default CPU in Kconfig")
 Cc: stable@vger.kernel.org
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- arch/powerpc/kernel/module_32.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ arch/powerpc/crypto/Kconfig            | 2 +-
+ arch/powerpc/platforms/Kconfig.cputype | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
-index 61152deff..d367460a9 100644
---- a/arch/powerpc/kernel/module_32.c
-+++ b/arch/powerpc/kernel/module_32.c
-@@ -125,6 +125,7 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 			      char *secstrings,
- 			      struct module *me)
- {
-+	Elf32_Shdr *plt;
- 	unsigned int i;
+diff --git a/arch/powerpc/crypto/Kconfig b/arch/powerpc/crypto/Kconfig
+index b247f7ed9..28ab15a4e 100644
+--- a/arch/powerpc/crypto/Kconfig
++++ b/arch/powerpc/crypto/Kconfig
+@@ -15,7 +15,7 @@ config CRYPTO_AES_PPC_SPE
  
- 	/* Find .plt and .init.plt sections */
-@@ -139,11 +140,20 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 		return -ENOEXEC;
- 	}
+ 	  SPE is available for:
+ 	  - Processor Type: Freescale 8500
+-	  - CPU selection: e500 (8540)
++	  - CPU selection: e500 (e500v1 and e500v2)
  
--	/* Override their sizes */
--	sechdrs[me->arch.core_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 0);
--	sechdrs[me->arch.init_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 1);
-+	/*
-+	 * Override their sizes. ld.lld merges its own writable .plt into the
-+	 * one of the module, so set the type and the flags too.
-+	 */
-+	plt = &sechdrs[me->arch.core_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 0);
-+
-+	plt = &sechdrs[me->arch.init_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 1);
-+
- 	return 0;
- }
+ 	  This module should only be used for low power (router) devices
+ 	  without hardware AES acceleration (e.g. caam crypto). It reduces the
+diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+index f0adbf7ec..0b566f2e9 100644
+--- a/arch/powerpc/platforms/Kconfig.cputype
++++ b/arch/powerpc/platforms/Kconfig.cputype
+@@ -222,7 +222,7 @@ config G4_CPU
+ 	select ALTIVEC
+ 
+ config E500_CPU
+-	bool "e500 (8540)"
++	bool "e500 (e500v1 and e500v2)"
+ 	depends on PPC_85xx && !PPC_E500MC
+ 
+ config E500MC_CPU
+@@ -259,7 +259,7 @@ config TARGET_CPU
+ 	default "e300c2" if E300C2_CPU
+ 	default "e300c3" if E300C3_CPU
+ 	default "G4" if G4_CPU
+-	default "8540" if E500_CPU
++	default "8548" if E500_CPU
+ 	default "e500mc" if E500MC_CPU
+ 	default "powerpc" if POWERPC_CPU
  
 -- 
 2.54.0 (Apple Git-157)
