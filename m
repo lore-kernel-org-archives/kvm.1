@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192672;
-	b=zWgQ659O504XqRzAKHLlm257nE7DN4/vGXaPjMh5MwSrf+28iALMGxnHFqHXaeKerIU5
-	 mevazF2vcuKJo6X34o9tHtsNiXG9glpKWh5Ng3SAm29V9KGBBMFW4jpKodssa8Ij4wy4f
-	 z+pq1nB8IjlRqaOYTxyYVqp60E2Kh/G/NDPPXnAVgactbE3ucRq/Du7oR6DqOtq3TkmXO
-	 03+ryqSIEKvYoLCH1DU4b9uBGDHn1hhgxaieEmNhvS2S/txYbx2kXKrIndBtqjuYgjrYD
-	 scJwRNhf0vStBURy0/flr9cRWgc/nglcLYnWnawWoVV2Aw6QHgNtBQ/q/+pBhtnrc0w==
+	t=1798192700;
+	b=kU56FvqC4SeE9neYh1AH1T81r4KcfMXcK7ZlEVuKIioCz5H77WtEFkPBDixPxz+cx55U
+	 D5gG4oZNJ1ioafg5HAI5Iz4LRnFn0QLuKynfZCOpOMMaStTAYb/isZmj9YGCUpSQHx5a6
+	 unooYkrs4eAdezN8CFC9KP7hBbw6QdfYg5mx1rLEben+yUBs0qz8JTOlN/SWSTq5MjBLl
+	 YDCsufq6OcBB8vWKpzZXqZuuDciqABzNiBw5RpaOAXMC6o7R8az7oJU/qyi9LeGgXq9fX
+	 ek7Uq4OcDfa0il1muYsAbaHgOWF0URwGI85gw9SwXcfHP08TFXFJbqmnzXTY4LfosGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192700;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fWa8Y2+8KYTy3wSCH6YDdzS6fl7si5h4TxmJj0r88a8=;
-	b=ljdVXOat7UeS8qX1KGbsyiZk0c33wEEJm35R1EKPbYuNi8NV8skXaM9du63NDbqjMjiu
-	 uw2WWAK5l6ParpqthBhjvnXUxcy0rgECyGk9NbYPh0EJ/gX5YgeNazE8tICyTLBNmHnDf
-	 nyIxFJiCxb/wRKHhvVV7OchVr8HKps3ORZuVS4yuOHgH2+rIR97qiOptAnYfvu4LSuFA0
-	 14AH9aVe/Q1nFGgaAty54BktZ5iIFmr5SR26f4ftLKL5/mZ0ir5wxLbXexx1OEb1Yexih
-	 y6mG3ACzjW0/uUSn95wO7l7ErF68oEVdsD3xCQ6TRue1qXbsqSoUQNVByyXDI9YYdDw==
+	bh=4pf2w25iFHPtb/uRGouJZYfide+t3vNGJvh5MMLWvmo=;
+	b=AIxsWP6fQZOcY4flx3fv7stnc564VLymEJu5mCx0n8QHfA6CPrebipOa0Se2KViCuacy
+	 HR4/uifgC16JHb6gB/rzgMrK71pU+wTDdjRXouA5cQhWqtMQFd2oCm86oEakW7nu7BUTp
+	 RPVHBIglbq3Zh+bVXaafLQkNwWr4UbxsqSz9NtVYCGQDIQpDk3zX/ad9TlpF+9T1zhNAn
+	 ytOHAfBP+96ckVycPyb7zO+0eu6VcsTQlKNDP6JuWUHqbc2ndHgg6QNmlmeyPvUCO/w5H
+	 6xvoFzV/rpkU6Bqbscr++l0Ax6ePMFJLXY2j5dZpBGrSGw3ge01ftcXd79bE+LUUQrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU1tHPuF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bleEjwQ+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B1E606A31F
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:57:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B803606A327
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:58:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU1tHPuF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506651F000DA;
-	Fri, 25 Dec 2026 09:57:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bleEjwQ+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C907C1F000D9;
+	Fri, 25 Dec 2026 09:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192672;
-	bh=fWa8Y2+8KYTy3wSCH6YDdzS6fl7si5h4TxmJj0r88a8=;
+	s=k20260515; t=1798192699;
+	bh=4pf2w25iFHPtb/uRGouJZYfide+t3vNGJvh5MMLWvmo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jU1tHPuFK9cdAtthFrMv4SUm9K8vGWofVCFAdd13+JSJ/a0K6m0y9m6WoMbtnovIb
-	 iONueQ8kTMVaI2eBWOPSq35SmqYqQGc+51eXkXtPnQ2MfFRw66mEkC7FB1hLoiPnVu
-	 Eqj73CdKqMHB7sA1aKOlihX+U/Q8t+0Q6UbbPmIrkMFpJHGItyqqfm3hDNJkoepo4z
-	 W+BC/0wseJH9gIIuY3N8qQ4F7BOBRBeVR8TPMUoEety7KuEKWxMUjxkd5NxntVhv6z
-	 kXKxNCXPYz5867rztgYRZadDW/zAYoRmoTY9gjCmyv9eeDJ4y2rZqsXXzPPQFqw0sk
-	 w7Cm3AR19DiJg==
-Message-ID: <sashiko-outbox-288146@kernel.org>
+	b=bleEjwQ+unmc1Iyn+t/PEl7AkYnFv/wT5SMSD9r2pL+FTpnHGscQ5Ylr/6o1h5C6l
+	 6Z4o7ZmG4/Y3snHRcq2AlsSL71iAytw5LiHVo39ZZTjvHJ6sNeA6Brzktjh5HSd9Cf
+	 q6M0O7hrLPRBXmicMShq9sSa0jPd8XOKrzbn+AaOjj8zTWlLGtraHh/FWESQHz5cMb
+	 DfDD06JbkdOMjejOmdmFAcHvKIbyeRTiubM9Cr5jJnbDPJZoPxITZkA4Hb3CoDsp/w
+	 /fMuktlX/Akw1vv2/X96d81ZMb0nqRGw9CZ9VDkyg3RqGOvXGsVtfSC+ygciM0M1wC
+	 YXQJmRkRGgbNQ==
+Message-ID: <sashiko-outbox-288148@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] KVM: nVMX: Don't WARN if emulating a write for L2
- fills L1's PML buffer
+Subject: Re: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM
+ creation fails
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261225094751.4022948-2-amirmohammad.eftekhar@cispa.de>
-References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
- <20261225094751.4022948-2-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261225094830.4023454-1-amirmohammad.eftekhar@cispa.de>
+References: <20261225094830.4023454-1-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,51 +60,63 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:57:51 +0000
+Date: Fri, 25 Dec 2026 09:58:19 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] KVM: nVMX: missing mandatory Signed-off-by trailer in commit
-  message
+- [Low] KVM: SEV: bypasses sev_guest() instead of fixing kvm_create_vm()
+  users_count
 --
 
-commit 31e1f8d88069521cb75773f51348444e3690d402
+commit 90b37bdca2f3101ac927cab639c7026ac3cca1c1
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-> KVM: nVMX: Don't WARN if emulating a write for L2 fills L1's PML buffer
->
-> Only sanity check that a nested PML-full exit stems from an EPT Violation
-> if the fault came from hardware.  KVM also walks L1's EPT when it emulates
-> an instruction for L2, and logs the page in L1's PML buffer just the same
-> if the write has to set the dirty bit.  If the buffer is full at that
-> point, the last VM-Exit wasn't an EPT Violation, but e.g. due to the INS
-> that KVM is emulating, and the WARN fires:
->
->   WARNING: vmx/nested.c:447 at nested_ept_inject_page_fault+0x661/0x7e0 [=
-kvm_intel]
->   Call Trace:
->    __kvm_inject_emulated_page_fault+0x141/0x1f0 [kvm]
->    inject_emulated_exception+0x190/0x220 [kvm]
->    x86_emulate_instruction+0x16ea/0x1c10 [kvm]
->    complete_emulated_pio+0x110/0x1f0 [kvm]
->    kvm_arch_vcpu_ioctl_run+0x1ae7/0x1f60 [kvm]
->
-> All it takes is an L1 that uses PML and lets L2 access an I/O port or a
-> device that KVM or userspace emulates.  Xen does the former while it live
-> migrates a guest, as it doesn't intercept port 0x80.
->
-> PML-full is the right thing to report to L1 in this case, too, but don't
-> take the "NMI unblocking due to IRET" bit from the exit qualification of
-> the unrelated VM-Exit.
->
-> Fixes: 23ffe4bbf807 ("KVM: nVMX: Add a sanity check that nested PML Full =
-stems from EPT Violations")
-> Cc: stable@vger.kernel.org
+KVM: SEV: Don't trip the kvm->lock assertion if VM creation fails
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer certifying the Developer's
-Certificate of Origin, which is required before it can be merged.
+This commit switches sev_vm_destroy() from sev_guest() to ____sev_guest()
+so that tearing down a VM after a failed KVM_CREATE_VM does not trigger the
+kvm->lock lockdep assertion while kvm->users_count is still non-zero.
+
+> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> index f91a477fbbbbb..16850b6ef63f4 100644
+> --- a/arch/x86/kvm/svm/sev.c
+> +++ b/arch/x86/kvm/svm/sev.c
+> @@ -3004,7 +3004,12 @@ void sev_vm_destroy(struct kvm *kvm)
+>  	 */
+>  	sev_free_have_run_cpus(sev);
+> =20
+> -	if (!sev_guest(kvm))
+> +	/*
+> +	 * Checking for SEV+ outside of kvm->lock is safe, nothing else can
+> +	 * reach the VM.  Don't use sev_guest(), users_count is still elevated
+> +	 * if VM creation failed.
+> +	 */
+> +	if (!____sev_guest(kvm))
+>  		return;
+> =20
+>  	WARN_ON_ONCE(!list_empty(&sev->mirror_vms));
+
+[Severity: Low]
+As reported by Sean Christopherson on v1 [1], should this fix the
+kvm->users_count teardown in kvm_create_vm() instead of bypassing
+sev_guest() in sev_vm_destroy()?
+
+Keeping the local ____sev_guest() waiver leaves kvm_arch_destroy_vm()
+running with a non-zero kvm->users_count on KVM_CREATE_VM failure, unlike
+normal teardown in kvm_destroy_vm(), which forces arch code to work around
+the mismatch in lockdep assertions.
+
+Deferring refcount_set(&kvm->users_count, 1) past kvm_arch_init_vm() alone
+would break s390 ucontrol VM creation, where kvm_arch_init_vm() calls
+kvm_set_internal_memslot() -> kvm_set_memory_region() and hits
+WARN_ON_ONCE(!refcount_read(&kvm->users_count)).
+
+Decrementing kvm->users_count before kvm_arch_destroy_vm() in the
+kvm_create_vm() error unwind avoids that while fixing the root cause across
+all architectures.
+
+[1] https://lore.kernel.org/r/ayrtVxVdEcRNoHWx@seanjc-mac.roam.internal
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094751.4022=
-948-1-amirmohammad.eftekhar@cispa.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094830.4023=
+454-1-amirmohammad.eftekhar@cispa.de?part=3D1
