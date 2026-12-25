@@ -1,57 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192716;
-	b=KmT2+k2xxuj0c3A3M2c6koPnf70gJ56j+KamhZWbaKSDahWaGLS42HQ97Bc9RSuqTeKS
-	 bVgFNlYT9QYXgADgfQ3a/8r8O2mWoNwSTXUuPxLEdE6QaivFpHrCV/+sBjx5An6CMesgj
-	 bHi9uEQyjNrn0pgdfTTHFufpS7pr6EgNwmN4fDjGz4JADnXG/wmv/lYcP4aP05EIFhvVc
-	 gEuzfy4CnFUjJo5/CxRZor2ghAAvFkBPYpjYrHk0FCy0bzADPO66cgd690zI9jOhOhaQF
-	 xUHcrKZX+Q9qVLEsmQyb7a4GbCP0Qr/vgLsvdgwDt49BpQZSMhVUZEhIX6aZ3q0In+g==
+	t=1798196769;
+	b=SzYcz8l79Va4RIf7exX+9KHLVrSPuJ8lRR3DIPGaCVTvXtyZGljo/dXKviJIY5NZ3ivc
+	 cat2SJ1+hY+Oz6GFpGTk/y3wtcZxEk+AnCakggAMQaMLEMswWVWCHis/kSmQd89C6CXvG
+	 Q6tee3U7kzvgIeXFS+fFvzqGcw7bIkqddW6m0dug0OJXhghB7t4MQhX0kqTL4EdLwC1C3
+	 skPk28PmKeuuaw9ReW6mB9c7QNc3Aeil/ZFfrplChsATDrxdqXntsZ45Z/1RGT14Vxj+k
+	 NkkQh1vNUBMOd92VqIFdYCUxQu5wR78go42WOHk3OfsCrdNW42mXx9ZheclXP3CxrTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192716;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=x/m4/Am5OtjEu1vcNLQ0ZxPY5ONdk4VoYX51Z0IvbQo=;
-	b=3jAJghCLefnN3cka9y7m9/uoeWCjecjTXfdCSdv00mq9VSLTIrX9obDO2fNxpS+MC/BZ
-	 QvpG5Vn91Wqu8wZ7VUoCeCutG2RVnqxT+0wq1zSs8XFbihHqiZWcDsSJifQHNIGi6Hi98
-	 sgupwiksMVUawoEsBs0uCQNAyvNbh8BvXwZ6mwqe7jMCBvIUu2dAiEFWtejI4Zz9KS0nN
-	 FMO7BeoO2jiBgx8cGsZRLVTzWE0a2bNx0vpVM8Z8xq7LRaATz1w/pphEOtCju9IqZT7Gi
-	 cv3c2r47kjGZW8IkPHXjCeJsrwEE99p3yoAPHON+gKufsWxYg655PXX5f4lsUJKCR8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196769;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	b=i9mB5/WzGhR5cYlaVqUpXPOE5OJLbTCaouWmzcBpsbAXtKb1JckUZ6diMcOMsY7v69T+
+	 h/IJhl4Scl13EWxg7pSjOBO1ye3BcFBNfEBL3lCSP5Y+IiButgTexwHmBybf2lyZvh5bv
+	 E8U35vg2ax/ZeixabroArwwEcyCGoYuqPanqzgfoisVMb7rUi1ja3XORLMA7M+xDc+/8R
+	 nh0TE9eA47jfuaoMHjYeQJc2E1b5LNji38cGMpm8HM0rYvaHa6bVAweaid/razSxKttlS
+	 dV1lRti8V1p6+0564n3/fAzCmY+LEgebb0qRltBf6phMKUWBb424PlWnphy1iHOUBTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQN+Ckjb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F38606A31F
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB305606A31A;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQN+Ckjb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9B71F000D9;
-	Fri, 25 Dec 2026 09:58:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489C21F000D9;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192715;
-	bh=x/m4/Am5OtjEu1vcNLQ0ZxPY5ONdk4VoYX51Z0IvbQo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SQN+CkjbTfEAz09S1+BBxjLGubY4DRXF20MK0wqBNRYds/x/141MyW4z7qCrNxT4G
-	 p771Q9umzAMjsfu6cB8BzSRKGNB/Z7sopyB92/2yBxnR+67QW+4iuZoGs0TfiePf+x
-	 xLJr9E42htTdisWK0SEac77cV8Sk4GWl6xd0CCCLq+bRMxMr+CrNE+5PQESBymlUXK
-	 ufjF1t4jICcDdexJk7yRe4d7jKJ9pJxdtSzyJ8DjwQSCB/FuaZPaU8mIA39vIq1HyJ
-	 svWHbzHWKR3U3vCJs7UvvXXd3Xv8dkMcuQP35HRuxJiEKJWZRHWvLj9AWePMZQMKVu
-	 oeTLtgvjdH08w==
-Message-ID: <sashiko-outbox-288149@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] KVM: selftests: Test nested PML when KVM emulates
- L2's write
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261225094751.4022948-4-amirmohammad.eftekhar@cispa.de>
-References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
- <20261225094751.4022948-4-amirmohammad.eftekhar@cispa.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798196769;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=U8JghCGcB56bseNEJB9zTUB0yHFC3JYVpegGtiW+GJU9IF0DodR3LWScoc746Xpd9
+	 T3faofxQSGrARQQnM0s4ppVoYBqlfpyKXW8Wlg98J5XQUODkJ0LYi11BHqM1WZcxcs
+	 jEuskV3FkYyVZDePRFIVRoFqjQLymAE9tQF9CO8ayHva5OxbxzT4vtK2E5wQa447K7
+	 UEduJlnPs/Psl//PYFpfvvIiyu/Rq1NmwwCnlLQ6N1pyDlrAiWlySdMsZnLvA+Gxzp
+	 BRFHpp1Hv/6E9EP3NzcORBuTZ1qtlj+OCc/5rVJ20BEJQHfVejNL7wI/nfsOOZPema
+	 wFVX8gv5/CX7w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xh37e-0000000FNyJ-3X3Y;
+	Fri, 25 Dec 2026 11:06:06 +0000
+Date: Fri, 25 Dec 2026 11:06:06 +0000
+Message-ID: <86sdzl39i9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+In-Reply-To: <20261224080832.2582690-3-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
+	<20261224080832.2582690-3-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,134 +84,129 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:58:35 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] KVM: selftests: missing Signed-off-by trailer in commit message
-- [Medium] kvm: selftests: l2_guest_code() reads test_type after PML is
-  full
-- [Low] kvm: selftests: translate_with_full_log() leaves pt_gpa EPT
-  dirty bit clear
-- [Low] kvm: selftests: insb in l2_guest_code() modifies input-only D
-  operand
-- [Low] kvm: selftests: main() open-codes secondary exec control check
-  for PML
---
+On Thu, 24 Dec 2026 08:08:32 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> Test how KVM reports invalid LRs with a pending EOI. They must appear
+> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+> valid interrupts for underflow.
+> 
+> Give each LR a distinct vINTID. Configure 576 interrupts so that LR
+> bit 41 can also be tested as pINTID[9] when HW is set.
 
-commit 7959f1e08cb2d68c6adbc505e3d39654a2ec1497
-Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+It took me 10 minutes to work out what you meant by this. This test
+only deals with at most 32 interrupt, but because you want to make use
+of the HW bit, you need to program pINTID, and the EOI bit is part of
+that field and needs to be interpreted differently.
 
-> KVM: selftests: Test nested PML when KVM emulates L2's write
->
-> Verify that L1 gets a PML-full exit if its PML buffer is full and L2 writ=
-es
-> to a page that isn't dirty yet, and that the write is logged once L1 has
-> emptied the buffer.  Do so with a MOV as a baseline, with an INS that L1
-> doesn't intercept, and with a locked instruction on emulated MMIO, for
-> which KVM translates the address twice.
->
-> Also have KVM_TRANSLATE run into the full buffer.  There's no access by L2
-> behind it, so L1 must not hear about it, neither right away nor instead of
-> the next EPT Violation.
+So you effectively have two SPI ranges ([32,47], [544,559]), and
+that's rounded up to 576 because of the 32 SPI alignment requirement.
 
-[Severity: High]
-This commit is missing a Signed-off-by trailer.
+Probably worth making explicit.
 
-> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_pml_test.c b/tool=
-s/testing/selftests/kvm/x86/vmx_nested_pml_test.c
+> 
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
+>  2 files changed, 253 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> 
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index 283c59d7649c..194c31363cc9 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
+> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+>  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+>  TEST_GEN_PROGS_arm64 += arm64/no-vgic
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
 > new file mode 100644
-> index 0000000000000..ceee6376c39be
+> index 000000000000..fa1dea8018d2
 > --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_pml_test.c
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,252 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Check nested GICv3 list register and maintenance interrupt status. */
+> +#include "kvm_util.h"
+> +#include "gic.h"
+> +#include "processor.h"
+> +#include "test_util.h"
+> +#include "ucall.h"
+> +#include "vgic.h"
+> +
+> +#include <asm/sysreg.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +
+> +#define MAX_LRS		16
+> +#define HCR_IE_MASK	GENMASK_ULL(7, 1)
+> +#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
+> +#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
+> +
+> +struct lr_case {
+> +	u8 state;
+> +	bool hw;
+> +	bool bit41;
+> +};
+> +
+> +/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
+> +static const struct lr_case lr_cases[] = {
+> +	{ 0, false, false },
 
-[ ... ]
+Consider writing the state as 0b00, 0b01..., visually matching the
+spec.
 
-> +static void l2_guest_code(void)
+> +	{ 0, false, true  },
+> +	{ 1, false, false },
+> +	{ 1, false, true  },
+> +	{ 2, false, false },
+> +	{ 2, false, true  },
+> +	{ 3, false, false },
+> +	{ 3, false, true  },
+> +	{ 0, true,  false },
+> +	{ 0, true,  true  },
+> +	{ 1, true,  false },
+> +	{ 1, true,  true  },
+> +	{ 2, true,  false },
+> +	{ 2, true,  true  },
+> +};
+> +
+> +static u64 make_lr(unsigned int slot, const struct lr_case *c)
 > +{
-> +	u64 old =3D 0;
+> +	u32 intid = MIN_SPI + slot;
+> +	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
 > +
-> +	/*
-> +	 * Access both pages up front, so that the only thing left to log is
-> +	 * the write below.
-> +	 */
-> +	READ_ONCE(*(u64 *)TEST_RAM);
-> +	READ_ONCE(*(u64 *)TEST_MMIO);
-> +	vmcall();
+> +	if (c->hw) {
+> +		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
 > +
-> +	switch (test_type) {
-
-[Severity: Medium]
-Can reading test_type after vmcall() trigger a premature
-EXIT_REASON_PML_FULL?
-
-With EPT A/D enabled, walking L2's stage-1 page tables is treated as an EPT
-write and logs clean page-table pages into PML.  When .bss uses a different
-4 KiB stage-1 leaf page table than .text, reading test_type for the first
-time after L1 sets GUEST_PML_INDEX to PML_INDEX_FULL walks a clean PT page.
-
-That triggers a premature PML-full exit, failing TEST_TRANSLATE's EPT
-violation check and logging the .bss page-table page ahead of TEST_RAM or
-TEST_MMIO in the other subtests.  Reading test_type with READ_ONCE() before
-the initial vmcall() would dirty its page table while PML still has room.
-
-> +	case TEST_MOV:
-> +		WRITE_ONCE(*(u8 *)TEST_RAM, 1);
-> +		break;
-> +	case TEST_INS:
-> +		asm volatile("insb" :: "D"(TEST_RAM), "d"(TEST_PORT) : "memory");
-> +		break;
-
-[Severity: Low]
-Should the destination operand for insb use a read-write "+D" constraint
-instead of input-only "D"?
-
-insb updates RDI as it executes, and here execution continues in C after L1
-empties the PML buffer, so modifying an input-only operand violates inline
-assembly constraints.  Passing a local variable initialized to TEST_RAM via
-"+D" avoids undefined behavior.
-
-[ ... ]
-
-> +static void translate_with_full_log(struct kvm_vcpu *vcpu)
-> +{
-> +	struct kvm_translation tr =3D { .linear_address =3D TEST_RAM };
-> +	struct kvm_vm *vm =3D vcpu->vm;
-> +	gpa_t pt_gpa;
+> +		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
+> +	} else if (c->bit41) {
+> +		lr |= ICH_LR_EOI;
+> +	}
 > +
-> +	pt_gpa =3D addr_hva2gpa(vm, vm_get_pte(vm, TEST_RAM)) & PAGE_MASK;
-> +	*tdp_get_pte(vm, pt_gpa) &=3D ~PTE_DIRTY_MASK(&vm->stage2_mmu);
-> +
-> +	vcpu_ioctl(vcpu, KVM_TRANSLATE, &tr);
-> +	TEST_ASSERT(!tr.valid, "Translation succeeded despite the full log");
+> +	return lr;
 > +}
 
-[Severity: Low]
-Can leaving pt_gpa clean in L1's EPT after KVM_TRANSLATE make TEST_TRANSLATE
-flaky?
+This really is over-complicated. Why can't you simply iterate over the
+two ranges independently, and simply drive the EOI bit as needed?
+Being able to reason about a test is important, and having to guess
+what this is doing doesn't strike me as a very good move.
 
-TEST_RAM and TEST_UNMAPPED share pt_gpa, and L2 immediately reads
-TEST_UNMAPPED while GUEST_PML_INDEX is still PML_INDEX_FULL.  If a host MMU
-notifier zaps or write-protects L0's SPTE for pt_gpa in that window, L0
-re-walks L1's EPT and injects PML-full instead of EXIT_REASON_EPT_VIOLATION.
+Thanks,
 
-Restoring PTE_DIRTY_MASK on pt_gpa right after the KVM_TRANSLATE assertion
-would keep L1's EPT consistent with L0's shadow EPT.
+	M.
 
-[ ... ]
-
-> +int main(int argc, char *argv[])
-> +{
-> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
-> +	TEST_REQUIRE(kvm_cpu_has_ept());
-> +	TEST_REQUIRE(kvm_get_feature_msr(MSR_IA32_VMX_PROCBASED_CTLS2) >> 32 &
-> +		     SECONDARY_EXEC_ENABLE_PML);
-
-[Severity: Low]
-Could this use kvm_cpu_has_secondary_exec_control(SECONDARY_EXEC_ENABLE_PML)
-instead of open-coding the MSR_IA32_VMX_PROCBASED_CTLS2 check?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094751.4022=
-948-1-amirmohammad.eftekhar@cispa.de?part=3D3
+-- 
+Without deviation from the norm, progress is not possible.
