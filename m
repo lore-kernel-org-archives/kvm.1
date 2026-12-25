@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192087;
-	b=Gas/k08TrGn9DzwSNIw05BaDFGg8PXcx2rsbTKfhGJyTzSnTFgSAZX28q0ufzIcuHc21
-	 6PfYQq87YH64gGzloRUB/2zXVtVhmBtKQUgnjVHmJ9ZdII8TenUbbkVcWYsRACeqTVIFD
-	 4JquXTD4CrT2Yc55E5kvBEOn39BfOhGyuhUCwW6Q4oo3t8X29B6H/vgxYHleiTTw46CyV
-	 wM3xgX6KvxzbrCFRxVe7DJvu2U9bZWdjwY1mCoZ4Xc2hPZjN7ZFtT5saqe1XCWVUGRlQR
-	 8W2VyTUs8J4E7a5EDBpgB0q5WDi9zESv2PAoyG+JZdrYsCB7iOWV67WsRa/6YOEjNJQ==
+	t=1798192086;
+	b=J2106kNswW962WfuzsymRZ/zovw7pV039UJUjv+N41Svhwfib6ofLgvbFg9X9S4cwvN/
+	 29+ccqTw76QRm2yjY/uPvhMH9P9ie/+5DETNKI/PJ4KeFqoggc6b+iZj5H3nQ1fb9V1Ku
+	 SNycvBB9uflWxyRiQ23WvCEYiKDtCaCbiiLFNA3CU/V8Kb1gpZoUCqx2m0bt/CKRKmAFf
+	 brp2up4f0CNuIBIF6GMqib/5j9ZgZNdOwOr1Sh77zTuf0lANcVBpuNoxRR0vQNqDv0X/f
+	 YrJAGqYNZ8Qazz0lkS2v/FgHMsqov6SCXfNN/u8LfPx3hdGIX0jjTN2C7M5LbUQIzlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192086;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=8uN489WPgvBxL8xg+AnPnf5aVlNypIm5aBPoQVY27Pg=;
-	b=zdZRu4HI6rr/O6nlGLJLB7cKajxgOLGjhTZOYrUIt6U2tqOlONsa9WWMRdHoOFRC3piP
-	 F04A2BXq/+2IiXUYlwZbxmsXZ4FYP685eaVuHh4ys0yFAoUwTq7DVZzsZ6bqvHZsNq2b2
-	 uyBLaYDArqBqcKon4lzh3FHajWSAZApwuoL1dNoI6gq5l0xBTjMwghqKgL75OVfjoGqIT
-	 hmhal5X4GnqpmCTRDNGp4ct2P5oZRZLrr2Db2W+OJveG8l3Q5W525N+GhzUsfwnlbd4kS
-	 jsHDw8PIIFietTS+kAepSk5cobeiESaqu/FJUwuYEQg+RwE6nfdQCqRdf/TYwcy6KgA==
+	bh=FGtzMof5rDOdwZxuHzow6KQ7xFAotkXS/vfjr3Aw0hk=;
+	b=gelRwcCs922IMmaFv8bs1CWPWPVGPh+5zRSdV41xy4wrpB5E1YH8Rl3BokRtf4ZIMkNV
+	 NlpblRY53zx/5CjSZ8Iqr5oh3o3ZkaG91qvDi8fVWVmLLD+ysAPX/vd8akcUG2yd7HVcq
+	 xaxib66Pl721qqZCYlkEtfGI32BdfWS2kwdqJ3zCKFWY7pbENw6ve30B5lziFcQrACU4o
+	 RWEQalcEokAXg9wV1I4f++suabaVZET5eeHliSAB3U44TZuOyGUFROl7HNcKajEhbIJAm
+	 6RlCIZ0EdZufZ3qbrUmuwuUz2vIqXdpTpMdpT781jvOnoVEHy7Yx62T/dNWHdE3xcJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cispa.de;
 	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=mxadZuki;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=a5Qmr6mx;
 	arc=none smtp.remote-ip=134.76.10.21
 Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500AF606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50082606A31F;
 	Fri, 25 Dec 2026 09:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 500AF606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50082606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=mxadZuki
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=a5Qmr6mx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
+	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=8uN489WPgvBxL8xg+AnPnf5aVlNypIm5aBPoQVY27Pg=; b=mxadZukiAQTM7ZDJ6pPauvyIA3
-	um/LufWUlCSEJJ8qsyUqnpblhoHBHOJgJzrJvrmS4OXXshPeNCC34nM91HTSJW8Lu0TpgGp19JSuW
-	kZnOAor3WzrddlpF7L3K+WL5KyDpUZFpNKaIzQ6o/YSbGFGaWjbkVnkh/uD3zD4R2BCcT3wJ/80Nw
-	FmlCTMI2Ilh9EW0GQmlwmkj5KNhemjFh+DZnlciKNXDMD804RAbUSI5lWsQq15+0Tz+AfjeOT9L3m
-	lZwncFL40I8wo1ncQHz4j0tG4/46/Irm1lONrULfUztDOFlp1W8Mwt4YtKuBPxAcajpR8fbnAAXWn
-	n5mM1gOA==;
-Received: from mailer.gwdg.de ([134.76.10.26]:48942)
+	bh=FGtzMof5rDOdwZxuHzow6KQ7xFAotkXS/vfjr3Aw0hk=; b=a5Qmr6mxpPuLzpVkRF+HVLeHXw
+	z8wqdNdISogwPzAcy/twBIcNW+0dKYFE7IgLcooKIViMSBnIZNzjzxuTLuRpP6io7RmFww47cC7Fs
+	8km1/Tt7jbckAg0oj/wdXRa7Kt3Q/K8KM5F6NoaR5HfZQ2bv1f/gR4uoZP12d08E39DBu0+fEdBkt
+	XUIotovOhcOcZVl067logs4Y/wjjvEjFOoKJEDoowQ9QeOtclhHj8qDYUL9mlIVxYV3apKki170lq
+	g/10yunIpAxRcx+kLVIAT99UoFwFv6YXfBupCX8eYZdBHDgjF3fF4GFKzTfHZQrSDQJaTbiP8lwe4
+	MmE4UEAg==;
+Received: from mailer.gwdg.de ([134.76.10.26]:39749)
 	by mailer.gwdg.de with esmtp (GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1u7-009asm-2a;
-	Fri, 25 Dec 2026 10:48:03 +0100
+	id 1xh1u6-009asa-3C;
+	Fri, 25 Dec 2026 10:48:02 +0100
 Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
 	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
 	(GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1u7-00000000MMQ-37iy;
-	Fri, 25 Dec 2026 10:48:03 +0100
+	id 1xh1u6-00000000MMF-3tBY;
+	Fri, 25 Dec 2026 10:48:02 +0100
 Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
  (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Fri, 25 Dec
- 2026 10:48:03 +0100
+ 2026 10:48:02 +0100
 From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 To: <seanjc@google.com>, <pbonzini@redhat.com>
 CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
@@ -68,12 +68,10 @@ CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
 	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
 	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH 2/3] KVM: nVMX: Track a full PML buffer in the page fault, not in the vCPU
-Date: Fri, 25 Dec 2026 10:47:50 +0100
-Message-ID: <20261225094751.4022948-3-amirmohammad.eftekhar@cispa.de>
+Subject: [PATCH 0/3] KVM: nVMX: Fix nested PML-full when KVM emulates L2's write
+Date: Fri, 25 Dec 2026 10:47:48 +0100
+Message-ID: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -90,123 +88,58 @@ X-ClientProxiedBy: MBX19-FMZ-05.um.gwdg.de (10.108.142.64) To
 X-Virus-Scanned: (clean) by clamav
 X-Spam-Level: -
 
-Pass the information that L1's PML buffer is full along with the rest of
-the page fault, instead of storing it in the vCPU.  The flag in the vCPU is
-reset only when the fault is injected into L1, but not all users of the
-page walker do that:
+Hi,
 
- - emulator_cmpxchg_emulated() ignores the fault and falls back to a plain
-   write, which translates the address again.  The second walk finds the
-   flag still set, and the WARN in nested_vmx_write_pml_buffer() fires.  L2
-   can trigger it with a locked instruction on emulated MMIO.
+L2 can trigger the WARN in nested_ept_inject_page_fault() that checks that
+a nested PML-full exit comes from an EPT violation (23ffe4bbf807).  It
+does if the CPU does the write, but KVM also logs to L1's PML buffer when
+it writes to memory on behalf of L2, and then the last exit was something
+else.
 
- - load_pdptrs() and KVM_TRANSLATE drop the fault for good, i.e. leave the
-   flag set.  The next EPT Violation that KVM reflects to L1 is then
-   reported as PML-full, even if L1 has stopped using PML by then.
+It doesn't take an unusual L1.  Xen leaves port 0x80 open to its guests
+and uses PML when it live migrates them.  With Debian 13's Xen 4.20 as L1,
+a PVH guest that reads port 0x80 into its memory with INSB triggers the
+WARN when it's migrated, 3 out of 3 times.  With a plain store instead of
+the INSB, or without the migration, it doesn't.
 
-Remove the WARN along with the flag, there's nothing left to go stale.
+Patch 1 fixes that.  The exit that L1 gets was already the right one, it
+only got a stray bit in the exit qualification.
 
-Fixes: c5f983f6e845 ("nVMX: Implement emulated Page Modification Logging")
-Cc: stable@vger.kernel.org
----
- arch/x86/kvm/kvm_emulate.h     |  1 +
- arch/x86/kvm/mmu/paging_tmpl.h |  6 +++++-
- arch/x86/kvm/vmx/nested.c      | 11 ++---------
- arch/x86/kvm/vmx/vmx.h         |  1 -
- 4 files changed, 8 insertions(+), 11 deletions(-)
+Patch 2 fixes something I found while testing patch 1.  The "PML buffer is
+full" flag lives in the vCPU, and not every caller of the page walker ends
+up injecting the fault that would clear it.  If one doesn't, there's
+another WARN, or L1 gets a PML-full exit where it should get an EPT
+violation.  The patch moves the flag into struct x86_exception, where the
+rest of the fault is.
 
-diff --git a/arch/x86/kvm/kvm_emulate.h b/arch/x86/kvm/kvm_emulate.h
-index c4bd50a28e8a7..ba1e913f24750 100644
---- a/arch/x86/kvm/kvm_emulate.h
-+++ b/arch/x86/kvm/kvm_emulate.h
-@@ -24,6 +24,7 @@ struct x86_exception {
- 	bool error_code_valid;
- 	u64 error_code;
- 	bool nested_page_fault;
-+	bool nested_pml_full;
- 	union {
- 		u64 address; /* cr2 or nested page fault gpa */
- 		unsigned long dr6;
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 939a10fc11107..1afe048da6521 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -235,8 +235,10 @@ static int FNAME(update_accessed_dirty_bits)(struct kvm_vcpu *vcpu,
- 				!(pte & PT_GUEST_DIRTY_MASK)) {
- 			trace_kvm_mmu_set_dirty_bit(table_gfn, index, sizeof(pte));
- #if PTTYPE == PTTYPE_EPT
--			if (kvm_nested_call(write_log_dirty)(vcpu, addr))
-+			if (kvm_nested_call(write_log_dirty)(vcpu, addr)) {
-+				walker->fault.nested_pml_full = true;
- 				return -EINVAL;
-+			}
- #endif
- 			pte |= PT_GUEST_DIRTY_MASK;
- 		}
-@@ -347,6 +349,8 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 	might_sleep();
- 
- 	trace_kvm_mmu_pagetable_walk(addr, access);
-+
-+	walker->fault.nested_pml_full = false;
- retry_walk:
- 	walker->level = w->cpu_role.base.level;
- 	pte           = kvm_mmu_get_guest_pgd(vcpu, w);
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 05a2272ebc523..49fdf3a018d88 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -432,9 +432,8 @@ static void nested_ept_inject_page_fault(struct kvm_vcpu *vcpu,
- 	unsigned long exit_qualification;
- 	u32 vm_exit_reason;
- 
--	if (vmx->nested.pml_full) {
-+	if (fault->nested_pml_full) {
- 		vm_exit_reason = EXIT_REASON_PML_FULL;
--		vmx->nested.pml_full = false;
- 
- 		/*
- 		 * If the fault came from hardware, the VM-Exit from L2 must
-@@ -3509,15 +3508,11 @@ static bool vmx_get_nested_state_pages(struct kvm_vcpu *vcpu)
- static int nested_vmx_write_pml_buffer(struct kvm_vcpu *vcpu, gpa_t gpa)
- {
- 	struct vmcs12 *vmcs12;
--	struct vcpu_vmx *vmx = to_vmx(vcpu);
- 	gpa_t dst;
- 
- 	if (WARN_ON_ONCE(!is_guest_mode(vcpu)))
- 		return 0;
- 
--	if (WARN_ON_ONCE(vmx->nested.pml_full))
--		return 1;
--
- 	/*
- 	 * Check if PML is enabled for the nested guest. Whether eptp bit 6 is
- 	 * set is already checked as part of A/D emulation.
-@@ -3526,10 +3521,8 @@ static int nested_vmx_write_pml_buffer(struct kvm_vcpu *vcpu, gpa_t gpa)
- 	if (!nested_cpu_has_pml(vmcs12))
- 		return 0;
- 
--	if (vmcs12->guest_pml_index >= PML_LOG_NR_ENTRIES) {
--		vmx->nested.pml_full = true;
-+	if (vmcs12->guest_pml_index >= PML_LOG_NR_ENTRIES)
- 		return 1;
--	}
- 
- 	gpa &= ~0xFFFull;
- 	dst = vmcs12->pml_address + sizeof(u64) * vmcs12->guest_pml_index;
-diff --git a/arch/x86/kvm/vmx/vmx.h b/arch/x86/kvm/vmx/vmx.h
-index 144ccf31be619..a3f35b8802174 100644
---- a/arch/x86/kvm/vmx/vmx.h
-+++ b/arch/x86/kvm/vmx/vmx.h
-@@ -74,7 +74,6 @@ struct nested_vmx {
- 	/* Has the level1 guest done vmxon? */
- 	bool vmxon;
- 	gpa_t vmxon_ptr;
--	bool pml_full;
- 
- 	/* The guest-physical address of the current VMCS L1 keeps for L2 */
- 	gpa_t current_vmptr;
+Patch 3 is a selftest for both.
+
+Tested on an i7-1355U.  The selftest fails 3/3 without the fixes and
+passes 3/3 with them.  The other x86 selftests and the VMX tests in
+kvm-unit-tests, the latter also with ept=0, give the same results as
+before.  With the fixes, migrating the Xen guest doesn't trigger the WARN
+any more (3/3).
+
+Thanks,
+Amirmohammad
+
+Amirmohammad Eftekhar (3):
+  KVM: nVMX: Don't WARN if emulating a write for L2 fills L1's PML
+    buffer
+  KVM: nVMX: Track a full PML buffer in the page fault, not in the vCPU
+  KVM: selftests: Test nested PML when KVM emulates L2's write
+
+ arch/x86/kvm/kvm_emulate.h                    |   1 +
+ arch/x86/kvm/mmu/paging_tmpl.h                |   6 +-
+ arch/x86/kvm/vmx/nested.c                     |  38 ++--
+ arch/x86/kvm/vmx/vmx.h                        |   1 -
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/x86/vmx_nested_pml_test.c   | 187 ++++++++++++++++++
+ 6 files changed, 212 insertions(+), 22 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/vmx_nested_pml_test.c
+
+
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
 -- 
 2.34.1
 
