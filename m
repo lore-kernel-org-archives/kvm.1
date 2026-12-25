@@ -1,122 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798182430;
-	b=Y511kDPQLPUvhADzHpyzklUhtZuHfQhCrcIX1PI98bIebh/JEIqZ7WseBo99tDSohTc8
-	 IMEEgJ5RqSTXc2ld0rICoAXU4oO4iwmzvtXJdFkPSClhNMe/OTYoNhIf0lFcchDJ0tqT6
-	 BQ/pNBz9c/OgDSpI/OhKFDvNcRiKoTkcfXAxT5m+kELcGJf8yOaC2TiOxUl+VcbGBTlI5
-	 h6H3XD6cYbY1br4JNPJLFnOiwt+83lYyh6/tzc5UEAdpxTYlNQ703GkTroqI1ghE1BHhT
-	 /kR4Y9Cbu1A3I+VPHdyySZDkxIyKGQ+oP6yCrKdOgmG+vzd9nWVtV7WOx5t0Sond2/A==
+	t=1798191715;
+	b=izDejrkhqyxwvD9WMjvlwjRmebJzCLe/Iyh3WmBNKXkDTj05DhuKF/JhQEwGQUAOwYJW
+	 uXCu3It8VCYK+mULXbMcU4XhMpKUh0bLbAuuOWN3NVmh7548QGzR83smMU2W5HOioDiAV
+	 eK5xEjSF2+IVWJzUD9f7AI5UQpyMvV5oq18TefzgJPUqAPif375uzaJARHpcI2xAcirYf
+	 kZo3rZubSN85qFy66c7iydhpN/mUKCYuUOvdZvsnukhBEKnCanbaQet/Pr7VsPq7EXeDH
+	 AUC5Lq/fZznT/lw8k7UeKtx8Pxgje2MycZixTzTr5FaronM4wYEYKh+IrRen0FV1Cdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lvj6wPqz7Z+nckFQOx7wKter19V0M+fDDqmYzJgpKKI=;
-	b=rjvAypkwpWDknQ9BzzL0Q9hWcsfk/SPqtsWhARzXuiePXFadt/WQ5LDEAxNTmhVQjV5Z
-	 QOMuYaxJ2EHhfsQ9E3LnuGlR/fcb1sr7HugVNcUJUEioXpyF+8FyYBz6hh1VBVeoStgbd
-	 bd/EvGw5RakOAFKDwo7FGTF4synCMm8G58oCCg+7Fi4LZAMHcvtDj6cP51GasydPp2Pkv
-	 ORf1MkYlhuRDR1mhnOCUfyNwVUXYOCq+CYqLdTRWdPFm/rTBDL6JMtQiBlpCzcEqG0G4O
-	 yLX7OZmpIuMFj3Vgxm2y5iFPGxDXWcb9Ko2xHK5u8sLN8Pi+Jao5GXlXHXfjc5lFOjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798191715;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=IpVdgJ5ErbNzExctp6ak5hmv/c5txQMvEBLmAAZmj+o=;
+	b=mbXvC7gfU778D7dCoM8MyaCkY0rP+jWXzXq3kkt6Lk084ZKch3m5aZ5AfBXyjksoUHod
+	 RswN1S04zvuf8Mkm602ami8kM8n8ZUjhwqfLkrFPlLprpX2y0cP84t1GOO+vZY383CWJz
+	 KyKOX+BUDeRG9bS7xbU/I5BS3rPX4fHPA3ty5UHF2+H/BpWafVe7Q1GFgHHhpmLm+q6Hb
+	 Y4FwU59jU2aFcbXpYpDn6bVc8nej1J3Ftn5O7Er6svGB3TPbMg0aXZZM9sKVa13WPuObM
+	 zxKTCm+o9Nt/6YfaduhJSYoAVEkK55r6naslc+6hPLgClozsS+ZNK3XSZUtKbi6GDLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UEvVnlhA;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Ulm+EKP1;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0F1606A320
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 07:07:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0F1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C931B606A320;
+	Fri, 25 Dec 2026 09:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C931B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UEvVnlhA
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4870760eec.0
-        for <kvm@vger.kernel.org>; Thu, 24 Dec 2026 23:07:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798182429; x=1798787229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lvj6wPqz7Z+nckFQOx7wKter19V0M+fDDqmYzJgpKKI=;
-        b=UEvVnlhAtS4ngggWqF/U3fP0NSZptgwOoun6q4B+8+uyVGXb5soKIj2qiEHbpnb6u6
-         iNQTdXl5jGyHF3Qc5P0Yt9NxJrgA026yrqRXDI22Fzr/ugE0SoFkxiK6Xl+xpq3dZWEB
-         0EHgJI+ZkXXr3GMgSDAgyc/OXxWJT+9FXfbjEmMdS5ao9IKwZnM6sDAWjbeo7gRRv+DS
-         MBxfSRfjm+gcvRbAOn6YllqLC8frCQ8snZdocWLzgsx289in+n3VGNtrYmDDEPsebsax
-         wz+6Fv5mmi7o5bU2CxPI19aIzQIlZ8Oa81+Xls7ja2rf9ujJOjtIhIBrEvgwn3neibIL
-         FLwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798182429; x=1798787229;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lvj6wPqz7Z+nckFQOx7wKter19V0M+fDDqmYzJgpKKI=;
-        b=Xq+tNObg4vkQfj09sNGuXyF78kUUkzOuzXtusOdZAgpecSaOjl16lfrhlXJFn96AnT
-         xKA11GidYnCfQOjZTBcQ6MszIA6rGuoy5qPTV3xxKpfnACjGPQuBwncE1tsCSyXWrNl3
-         auNxDOSo9te4Yd92d5BH2jdiwQEE59w6llnf5OLIYCh8cMIo+Kwqr0IeOviZdXXqfs+0
-         WPb4gQqX4VQOdML6Q/VAYJaHbZz8GYv+MG4kecAU5nQ7mM4Wd1e7t0GUgCqveH2j5JQ0
-         TTZfaKZp0+gO+6N7Z7U4KXI4noOIZKMP1hmnoHnr2TLG2WAKUZxl4V3nGEA91+ErmHLm
-         7UBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHvG6k7HxM0qS0cp2+w8FYGf95h/kcbqW2EiV3r4ky77ZU4W37rDU2fxVMMIbt8tvKNeb8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPWiMJiPdt8omA4ekVdRZ2VMkPqO8aqrTGvXpv15pslozwiRqk
-	vdOyxyg6XCu4f4qodTj3zebYt6WNvsVp8hHxhOCrKCqqoI1LFyHY78kg
-X-Gm-Gg: AZFdTZdWj2gFfmOcsCIiIunKT6W1BO4DGK5jHzU2t5k5jwLxEdHlUMwOsduiMsXprhl
-	VWKu3JJjjh3vIMVWtgNmugixG9hrLhG5E0KjzxaYCTjZwspll8UzgjhKgyeg4x+NNND5RGLS0b3
-	NGh9MGz/rYOzJ6D/XJMxzMQP6IbKPfbGbgaw6vKQl4RrkmwZxCsUAH/d7jbmEqqAXl6JvXepAJ+
-	qxI3EUMf+XTm+Np5r5L8XtBI3JtU2KEklVyBcCtkguL4Aa0cbkJ/QJ12gtpj7yy92WTGHMfJD2m
-	gRXitQHbeJxwS9PPXDxMeJIwI3aD6iFiuPOnRiWbe12esGavCyKzbT4kcybYJIbwj/Twa+Jj0W2
-	t7Mpk/2eM4POq1Jj/sj1gCm4v7DMnAkKho1Yn3QN9RWjCgDQw592nxh6FQeE8v2hi8jYPTk58k2
-	gzCIGEtVMebNQVwhjmKmgStRyKD1JsaRMut9k/Lbu/0qU25ImI61FUwAlP0EJLfAUVfhBMqFvNU
-	NivS9pV9KsjZVenT++BfGpLWGSdAG5oDo8v4yS3y6N2k2WP0NteOa4wzaPmdFwSlcjnnKnLAhTp
-	PgQSmqJ/ThjxrFHEN3QlytCP5apK1WfI4PUy3IFdQLrB+OwrBHqGHtHabE68xgAsSQ==
-X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr15199449eec.25.1798182428938;
-        Thu, 24 Dec 2026 23:07:08 -0800 (PST)
-Received: from localhost.localdomain ([156.239.40.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm59770518eec.19.2026.12.24.23.07.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 23:07:08 -0800 (PST)
-From: Dailin Guo <dailin.guo.dev@gmail.com>
-To: Daejun Park <daejun7.park@samsung.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: Steffen Eiden <seiden@linux.ibm.com>,
-	Andreas Grapentin <gra@linux.ibm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Douglas Freimuth <freimuth@linux.ibm.com>,
-	Marcelo Tosatti <mtosatti@redhat.com>,
-	Avi Kivity <avi@redhat.com>,
-	Dominik Dingel <dingel@linux.vnet.ibm.com>,
-	kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Vivek Goyal <vgoyal@redhat.com>,
-	pdaejun@gmail.com
-Subject: Re: [PATCH 3/3] KVM: selftests: Verify the access type of faults handled by async #PF
-Date: Fri, 25 Dec 2026 15:06:56 +0800
-Message-ID: <20261225070656.94723-1-dailin.guo.dev@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223-kvm-apf-read-faults-v1-3-6264215e2c1c@samsung.com>
-References: <20261223-kvm-apf-read-faults-v1-3-6264215e2c1c@samsung.com>
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Ulm+EKP1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
+	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=IpVdgJ5ErbNzExctp6ak5hmv/c5txQMvEBLmAAZmj+o=; b=Ulm+EKP1wtyznHZ2XYRGXcv23s
+	o7m3V1YYWZlpMToinmWwUoXoa/7bgGVx0j9Dy9LWH+TMGEQnf0u0OQU9p0ZPkRVZE69YSpDK1QbWv
+	u+Ts6WvOI4D/xvH0wP+8W9oIKSFd0+oi8zq2CVqlCgOdg7U9XtH55LnDbR3we8lZcAJ8dLwrQn8rl
+	w8viEtYHnoC8s+VkrbFQeJdsrdHy+HiJF7Q+e843rgnndf0rf82EMsLyLsAVsXoUuEvJKra082su+
+	TiMVy1+Eyjz9jofiSbh58Rt3BufGOYSCfcZuYObIvo01TmFSE1l1LSRqlEPKMi8qV+8KCRXE1IN6y
+	RSAEHNpA==;
+Received: from mailer.gwdg.de ([134.76.10.26]:42658)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xh1ny-009apA-2o;
+	Fri, 25 Dec 2026 10:41:42 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xh1ny-00000000LWV-3Py5;
+	Fri, 25 Dec 2026 10:41:42 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 25 Dec
+ 2026 10:41:36 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <shuah@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
+	<amirmohammadeftekhar@gmail.com>
+Subject: [PATCH 0/3] KVM: nVMX: Don't lose INT1 and MTF events injected by L1
+Date: Fri, 25 Dec 2026 10:41:20 +0100
+Message-ID: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -127,15 +82,63 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: mbx19-fmz-01.um.gwdg.de (10.108.142.52) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-Hi Daejun,
+Hi,
 
-Verified x86/async_pf_access_test on Intel VMX in a nested L1 guest
-(Intel Core i7-8550U host), based on kvm-x86/next (692aec42b449):
+When KVM can't deliver an event on the first attempt, it takes the event
+out of the VMCS and queues it again.  __vmx_complete_interrupts() does
+that for all event types except for two, INT1 (privileged software
+exception) and pending MTF ("other event").  KVM never injects those
+itself, but L1 can inject them into L2, and then they are lost if
 
-- Unpatched kernel with this test (kvm_intel.ept=1):
-  fails as expected ("Guest read was a write fault in the host").
-- With patch 1 applied:
-  passes 10/10 runs with both kvm_intel.ept=1 and kvm_intel.ept=0.
+ - VM-Enter is canceled, e.g. because of a signal, or
 
-Tested-by: Dailin Guo <dailin.guo.dev@gmail.com>
+ - in case of INT1, its delivery runs into an EPT violation that KVM has to
+   fix, e.g. because L2's IDT isn't mapped yet.
+
+L2 simply keeps running in both cases, and L1 has no way to tell.  With a
+signal every 20us or so, about 5% of 300,000 MTF exits got lost.
+
+I haven't seen this with a real hypervisor.  An L1 that runs KVM isn't
+affected, as it never injects either of the two.
+
+Patch 1 fixes MTF, patch 2 INT1, and patch 3 adds a selftest.  Patch 2
+needs a new flag in struct kvm_queued_exception, since INT1 and any other
+#DB have the same vector, but have to be reinjected differently.  I didn't
+add the flag to KVM_{G,S}ET_VCPU_EVENTS.  The instruction length isn't in
+there either, so INT3 and INTO already have the same gap.
+
+Tested on an i7-1355U.  Without the fixes the selftest fails 3/3, both for
+MTF and for INT1.  With them it passes 3/3, and the other x86 selftests
+and the VMX tests in kvm-unit-tests give the same results as before.  Note
+that the selftest needs to run on bare metal.  In a VM it depends on the
+KVM below, which loses the same events if it isn't fixed.
+
+Thanks,
+Amirmohammad
+
+Amirmohammad Eftekhar (3):
+  KVM: nVMX: Don't lose a pending MTF VM-Exit if VM-Enter is canceled
+  KVM: VMX: Reinject INT1, a.k.a. ICEBP, instead of dropping it
+  KVM: selftests: Test events that KVM only injects on behalf of L1
+
+ arch/x86/include/asm/kvm_host.h               |   1 +
+ arch/x86/kvm/vmx/nested.c                     |   7 +-
+ arch/x86/kvm/vmx/vmx.c                        |  19 +-
+ arch/x86/kvm/x86.c                            |   3 +
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ tools/testing/selftests/kvm/include/x86/vmx.h |   9 +
+ .../kvm/x86/vmx_nested_event_reinject_test.c  | 203 ++++++++++++++++++
+ 7 files changed, 240 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/vmx_nested_event_reinject_test.c
+
+
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+-- 
+2.34.1
+
