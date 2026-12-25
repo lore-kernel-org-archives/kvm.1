@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192700;
-	b=kU56FvqC4SeE9neYh1AH1T81r4KcfMXcK7ZlEVuKIioCz5H77WtEFkPBDixPxz+cx55U
-	 D5gG4oZNJ1ioafg5HAI5Iz4LRnFn0QLuKynfZCOpOMMaStTAYb/isZmj9YGCUpSQHx5a6
-	 unooYkrs4eAdezN8CFC9KP7hBbw6QdfYg5mx1rLEben+yUBs0qz8JTOlN/SWSTq5MjBLl
-	 YDCsufq6OcBB8vWKpzZXqZuuDciqABzNiBw5RpaOAXMC6o7R8az7oJU/qyi9LeGgXq9fX
-	 ek7Uq4OcDfa0il1muYsAbaHgOWF0URwGI85gw9SwXcfHP08TFXFJbqmnzXTY4LfosGQ==
+	t=1798192716;
+	b=KmT2+k2xxuj0c3A3M2c6koPnf70gJ56j+KamhZWbaKSDahWaGLS42HQ97Bc9RSuqTeKS
+	 bVgFNlYT9QYXgADgfQ3a/8r8O2mWoNwSTXUuPxLEdE6QaivFpHrCV/+sBjx5An6CMesgj
+	 bHi9uEQyjNrn0pgdfTTHFufpS7pr6EgNwmN4fDjGz4JADnXG/wmv/lYcP4aP05EIFhvVc
+	 gEuzfy4CnFUjJo5/CxRZor2ghAAvFkBPYpjYrHk0FCy0bzADPO66cgd690zI9jOhOhaQF
+	 xUHcrKZX+Q9qVLEsmQyb7a4GbCP0Qr/vgLsvdgwDt49BpQZSMhVUZEhIX6aZ3q0In+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192716;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4pf2w25iFHPtb/uRGouJZYfide+t3vNGJvh5MMLWvmo=;
-	b=AIxsWP6fQZOcY4flx3fv7stnc564VLymEJu5mCx0n8QHfA6CPrebipOa0Se2KViCuacy
-	 HR4/uifgC16JHb6gB/rzgMrK71pU+wTDdjRXouA5cQhWqtMQFd2oCm86oEakW7nu7BUTp
-	 RPVHBIglbq3Zh+bVXaafLQkNwWr4UbxsqSz9NtVYCGQDIQpDk3zX/ad9TlpF+9T1zhNAn
-	 ytOHAfBP+96ckVycPyb7zO+0eu6VcsTQlKNDP6JuWUHqbc2ndHgg6QNmlmeyPvUCO/w5H
-	 6xvoFzV/rpkU6Bqbscr++l0Ax6ePMFJLXY2j5dZpBGrSGw3ge01ftcXd79bE+LUUQrQ==
+	bh=x/m4/Am5OtjEu1vcNLQ0ZxPY5ONdk4VoYX51Z0IvbQo=;
+	b=3jAJghCLefnN3cka9y7m9/uoeWCjecjTXfdCSdv00mq9VSLTIrX9obDO2fNxpS+MC/BZ
+	 QvpG5Vn91Wqu8wZ7VUoCeCutG2RVnqxT+0wq1zSs8XFbihHqiZWcDsSJifQHNIGi6Hi98
+	 sgupwiksMVUawoEsBs0uCQNAyvNbh8BvXwZ6mwqe7jMCBvIUu2dAiEFWtejI4Zz9KS0nN
+	 FMO7BeoO2jiBgx8cGsZRLVTzWE0a2bNx0vpVM8Z8xq7LRaATz1w/pphEOtCju9IqZT7Gi
+	 cv3c2r47kjGZW8IkPHXjCeJsrwEE99p3yoAPHON+gKufsWxYg655PXX5f4lsUJKCR8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bleEjwQ+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQN+Ckjb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B803606A327
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F38606A31F
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bleEjwQ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C907C1F000D9;
-	Fri, 25 Dec 2026 09:58:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQN+Ckjb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9B71F000D9;
+	Fri, 25 Dec 2026 09:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192699;
-	bh=4pf2w25iFHPtb/uRGouJZYfide+t3vNGJvh5MMLWvmo=;
+	s=k20260515; t=1798192715;
+	bh=x/m4/Am5OtjEu1vcNLQ0ZxPY5ONdk4VoYX51Z0IvbQo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bleEjwQ+unmc1Iyn+t/PEl7AkYnFv/wT5SMSD9r2pL+FTpnHGscQ5Ylr/6o1h5C6l
-	 6Z4o7ZmG4/Y3snHRcq2AlsSL71iAytw5LiHVo39ZZTjvHJ6sNeA6Brzktjh5HSd9Cf
-	 q6M0O7hrLPRBXmicMShq9sSa0jPd8XOKrzbn+AaOjj8zTWlLGtraHh/FWESQHz5cMb
-	 DfDD06JbkdOMjejOmdmFAcHvKIbyeRTiubM9Cr5jJnbDPJZoPxITZkA4Hb3CoDsp/w
-	 /fMuktlX/Akw1vv2/X96d81ZMb0nqRGw9CZ9VDkyg3RqGOvXGsVtfSC+ygciM0M1wC
-	 YXQJmRkRGgbNQ==
-Message-ID: <sashiko-outbox-288148@kernel.org>
+	b=SQN+CkjbTfEAz09S1+BBxjLGubY4DRXF20MK0wqBNRYds/x/141MyW4z7qCrNxT4G
+	 p771Q9umzAMjsfu6cB8BzSRKGNB/Z7sopyB92/2yBxnR+67QW+4iuZoGs0TfiePf+x
+	 xLJr9E42htTdisWK0SEac77cV8Sk4GWl6xd0CCCLq+bRMxMr+CrNE+5PQESBymlUXK
+	 ufjF1t4jICcDdexJk7yRe4d7jKJ9pJxdtSzyJ8DjwQSCB/FuaZPaU8mIA39vIq1HyJ
+	 svWHbzHWKR3U3vCJs7UvvXXd3Xv8dkMcuQP35HRuxJiEKJWZRHWvLj9AWePMZQMKVu
+	 oeTLtgvjdH08w==
+Message-ID: <sashiko-outbox-288149@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM
- creation fails
+Subject: Re: [PATCH 3/3] KVM: selftests: Test nested PML when KVM emulates
+ L2's write
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261225094830.4023454-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094830.4023454-1-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261225094751.4022948-4-amirmohammad.eftekhar@cispa.de>
+References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
+ <20261225094751.4022948-4-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,63 +61,133 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:58:19 +0000
+Date: Fri, 25 Dec 2026 09:58:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: SEV: bypasses sev_guest() instead of fixing kvm_create_vm()
-  users_count
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] KVM: selftests: missing Signed-off-by trailer in commit message
+- [Medium] kvm: selftests: l2_guest_code() reads test_type after PML is
+  full
+- [Low] kvm: selftests: translate_with_full_log() leaves pt_gpa EPT
+  dirty bit clear
+- [Low] kvm: selftests: insb in l2_guest_code() modifies input-only D
+  operand
+- [Low] kvm: selftests: main() open-codes secondary exec control check
+  for PML
 --
 
-commit 90b37bdca2f3101ac927cab639c7026ac3cca1c1
+commit 7959f1e08cb2d68c6adbc505e3d39654a2ec1497
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-KVM: SEV: Don't trip the kvm->lock assertion if VM creation fails
+> KVM: selftests: Test nested PML when KVM emulates L2's write
+>
+> Verify that L1 gets a PML-full exit if its PML buffer is full and L2 writ=
+es
+> to a page that isn't dirty yet, and that the write is logged once L1 has
+> emptied the buffer.  Do so with a MOV as a baseline, with an INS that L1
+> doesn't intercept, and with a locked instruction on emulated MMIO, for
+> which KVM translates the address twice.
+>
+> Also have KVM_TRANSLATE run into the full buffer.  There's no access by L2
+> behind it, so L1 must not hear about it, neither right away nor instead of
+> the next EPT Violation.
 
-This commit switches sev_vm_destroy() from sev_guest() to ____sev_guest()
-so that tearing down a VM after a failed KVM_CREATE_VM does not trigger the
-kvm->lock lockdep assertion while kvm->users_count is still non-zero.
+[Severity: High]
+This commit is missing a Signed-off-by trailer.
 
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index f91a477fbbbbb..16850b6ef63f4 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-> @@ -3004,7 +3004,12 @@ void sev_vm_destroy(struct kvm *kvm)
->  	 */
->  	sev_free_have_run_cpus(sev);
-> =20
-> -	if (!sev_guest(kvm))
+> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_pml_test.c b/tool=
+s/testing/selftests/kvm/x86/vmx_nested_pml_test.c
+> new file mode 100644
+> index 0000000000000..ceee6376c39be
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_pml_test.c
+
+[ ... ]
+
+> +static void l2_guest_code(void)
+> +{
+> +	u64 old =3D 0;
+> +
 > +	/*
-> +	 * Checking for SEV+ outside of kvm->lock is safe, nothing else can
-> +	 * reach the VM.  Don't use sev_guest(), users_count is still elevated
-> +	 * if VM creation failed.
+> +	 * Access both pages up front, so that the only thing left to log is
+> +	 * the write below.
 > +	 */
-> +	if (!____sev_guest(kvm))
->  		return;
-> =20
->  	WARN_ON_ONCE(!list_empty(&sev->mirror_vms));
+> +	READ_ONCE(*(u64 *)TEST_RAM);
+> +	READ_ONCE(*(u64 *)TEST_MMIO);
+> +	vmcall();
+> +
+> +	switch (test_type) {
+
+[Severity: Medium]
+Can reading test_type after vmcall() trigger a premature
+EXIT_REASON_PML_FULL?
+
+With EPT A/D enabled, walking L2's stage-1 page tables is treated as an EPT
+write and logs clean page-table pages into PML.  When .bss uses a different
+4 KiB stage-1 leaf page table than .text, reading test_type for the first
+time after L1 sets GUEST_PML_INDEX to PML_INDEX_FULL walks a clean PT page.
+
+That triggers a premature PML-full exit, failing TEST_TRANSLATE's EPT
+violation check and logging the .bss page-table page ahead of TEST_RAM or
+TEST_MMIO in the other subtests.  Reading test_type with READ_ONCE() before
+the initial vmcall() would dirty its page table while PML still has room.
+
+> +	case TEST_MOV:
+> +		WRITE_ONCE(*(u8 *)TEST_RAM, 1);
+> +		break;
+> +	case TEST_INS:
+> +		asm volatile("insb" :: "D"(TEST_RAM), "d"(TEST_PORT) : "memory");
+> +		break;
 
 [Severity: Low]
-As reported by Sean Christopherson on v1 [1], should this fix the
-kvm->users_count teardown in kvm_create_vm() instead of bypassing
-sev_guest() in sev_vm_destroy()?
+Should the destination operand for insb use a read-write "+D" constraint
+instead of input-only "D"?
 
-Keeping the local ____sev_guest() waiver leaves kvm_arch_destroy_vm()
-running with a non-zero kvm->users_count on KVM_CREATE_VM failure, unlike
-normal teardown in kvm_destroy_vm(), which forces arch code to work around
-the mismatch in lockdep assertions.
+insb updates RDI as it executes, and here execution continues in C after L1
+empties the PML buffer, so modifying an input-only operand violates inline
+assembly constraints.  Passing a local variable initialized to TEST_RAM via
+"+D" avoids undefined behavior.
 
-Deferring refcount_set(&kvm->users_count, 1) past kvm_arch_init_vm() alone
-would break s390 ucontrol VM creation, where kvm_arch_init_vm() calls
-kvm_set_internal_memslot() -> kvm_set_memory_region() and hits
-WARN_ON_ONCE(!refcount_read(&kvm->users_count)).
+[ ... ]
 
-Decrementing kvm->users_count before kvm_arch_destroy_vm() in the
-kvm_create_vm() error unwind avoids that while fixing the root cause across
-all architectures.
+> +static void translate_with_full_log(struct kvm_vcpu *vcpu)
+> +{
+> +	struct kvm_translation tr =3D { .linear_address =3D TEST_RAM };
+> +	struct kvm_vm *vm =3D vcpu->vm;
+> +	gpa_t pt_gpa;
+> +
+> +	pt_gpa =3D addr_hva2gpa(vm, vm_get_pte(vm, TEST_RAM)) & PAGE_MASK;
+> +	*tdp_get_pte(vm, pt_gpa) &=3D ~PTE_DIRTY_MASK(&vm->stage2_mmu);
+> +
+> +	vcpu_ioctl(vcpu, KVM_TRANSLATE, &tr);
+> +	TEST_ASSERT(!tr.valid, "Translation succeeded despite the full log");
+> +}
 
-[1] https://lore.kernel.org/r/ayrtVxVdEcRNoHWx@seanjc-mac.roam.internal
+[Severity: Low]
+Can leaving pt_gpa clean in L1's EPT after KVM_TRANSLATE make TEST_TRANSLATE
+flaky?
+
+TEST_RAM and TEST_UNMAPPED share pt_gpa, and L2 immediately reads
+TEST_UNMAPPED while GUEST_PML_INDEX is still PML_INDEX_FULL.  If a host MMU
+notifier zaps or write-protects L0's SPTE for pt_gpa in that window, L0
+re-walks L1's EPT and injects PML-full instead of EXIT_REASON_EPT_VIOLATION.
+
+Restoring PTE_DIRTY_MASK on pt_gpa right after the KVM_TRANSLATE assertion
+would keep L1's EPT consistent with L0's shadow EPT.
+
+[ ... ]
+
+> +int main(int argc, char *argv[])
+> +{
+> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
+> +	TEST_REQUIRE(kvm_cpu_has_ept());
+> +	TEST_REQUIRE(kvm_get_feature_msr(MSR_IA32_VMX_PROCBASED_CTLS2) >> 32 &
+> +		     SECONDARY_EXEC_ENABLE_PML);
+
+[Severity: Low]
+Could this use kvm_cpu_has_secondary_exec_control(SECONDARY_EXEC_ENABLE_PML)
+instead of open-coding the MSR_IA32_VMX_PROCBASED_CTLS2 check?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094830.4023=
-454-1-amirmohammad.eftekhar@cispa.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094751.4022=
+948-1-amirmohammad.eftekhar@cispa.de?part=3D3
