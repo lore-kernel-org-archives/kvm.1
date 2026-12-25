@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197600;
-	b=eBH8rV0W8fk3E2HfQ9oYNny3+/Gch+/iK881NfXanziB0lOLvUZ1hxANR+GMydCyAAp9
-	 RfaEdhhbD2SmpEmYQl/Abhy1JmzslZ8R2THJRLd7pt/WIl1ye81wLjkH7SDsw/PDM5jJr
-	 lps45zyx/gf3op7YCpsd2dabcxB1lmUWPDeGKLtFk2ONFqqD/I0XnuQKlkMRnzxP7+N71
-	 n3mm3tCRUmYA0RppFvfqm5QTUjbp8qFQ19FladlXp1+tHHlLqTSa9i8nDeRbP4d3LZX+L
-	 oKnnIbxekRGEMX/lSvH8sq47gDDDvM6wvkzwcZXp4xKRt79TPI+r6Fqc7J4M+nCGDWg==
+	t=1798197622;
+	b=d/JSeMdXQezfmaqoBDCNU7viJx0EidWsdC4elx9ZOHyOgxa1EAe/NI+76NsaxuOinouS
+	 sGdPXMLxxFQ8fxOvdXciMIEUQNglwa2/1d6/aTsd96cXrzeV8YBrP+FBcUiuF+qkYB8l5
+	 kdWNxgfj24rYtjCdghNkN8D4ADgf7+9YfT1lMSgmbsY4tXplhOeXnpCmCfizVNgIwYOEJ
+	 rRxGtJulss3mTfsyITcWorW0TkHRX1+530eUEpbmudAzofiSXX59BxoGfapWZD7NtIWxz
+	 FA82VGJ/VFMkksQSKkR9Lp30mNrUIwYbcgw0urgFBtW7OnKsIsbBmRGZVPADGyScd0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798197622;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1Idn8b8ntNhikpjkmdS1ABabY+kTfYvIT10uAiUAfrY=;
-	b=tmbAmlFsaJq8h6W0c9tyT2+4mml80cBNmZQPPVLMPKyGDrUUSvrQiLptfMyg8A3fzmk1
-	 Cx/JTBlr/W2H1eM7QpMSBnr4UoiSPJheaoW0yGDETNGk/Gk0ZLGsZv+NTx0WIIQckUAOt
-	 6KCdKa1BsiMQjpmLAY3svGO5x2FBHwkBERl/tQaV5zUHiFmXYqF39xYc900i5vAl/bNX/
-	 Ix9mNpCDrRQSYne9bv27WosyJfEJQ9a8n0V/iuQnUQxoZwnQvE9rVFHCcAYWScnvdfU7x
-	 BSqy1OLZK9OsWN2LnI9FsR7S/5gN6JHEwJbyLReRu8o9kHGrSGjYO7KNPV4AZ7WWC7A==
+	bh=3di8aFtaxKaVXBTq1fwyqzLKa2OBdd9jl079nDfpi6M=;
+	b=lgcMtrSpzVb9XZ+wb4eGvcaWdn2G2uZ/5UPAcIcgGCcONefEz50ngu8x7KmuXiHDRnzp
+	 7GGRscTP1r08v9dP3FxYLwBUZ16zg1KKYqH4X7+LFRxV2el4OydkvP+9g5N6duxlSFNo0
+	 evoCIEY3Yyi58obuVXBv4hOFmctptxH9DW49SGSe+EfZZPQd2XSOVOIr99M6jqUAHGY5w
+	 Lz3BWAqaY6OVNm0vJKDkMwXlLSadskTDPqo5eLTuQtD+0pifhFc0IqJHUyOybF6hIYpZm
+	 u/IOWWW2mMFD7CgRKsyysvsZQCkq69cSLMSEERKI7e0C/F1F8jTu2p3xDnh5MY0eV5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y5VmG39/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP2Zqdv+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFDE606A31F
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 11:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF3C606A31A
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 11:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5VmG39/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA301F000D9;
-	Fri, 25 Dec 2026 11:20:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP2Zqdv+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DAA1F000DA;
+	Fri, 25 Dec 2026 11:20:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798197600;
-	bh=1Idn8b8ntNhikpjkmdS1ABabY+kTfYvIT10uAiUAfrY=;
+	s=k20260515; t=1798197622;
+	bh=3di8aFtaxKaVXBTq1fwyqzLKa2OBdd9jl079nDfpi6M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y5VmG39/pRoWzOLExtTPNOoRmTM6gl1wNh0IrRPnpva5pVv96XrrKF0yQ5GGSXkcf
-	 7I4kWXW4V2qIj2hg5d+rFDlJ9R8jlMkMIqgLgpYYCab+oL9QXIprBCme0UfUGkbori
-	 xmKbDTvRjet1TNn/BSC2xVGn8AtmbQ/PGalTudHb8N5EaSj1RKw9BXz8i/w2Efnqid
-	 Wim8Kw/WtbGdSVZhv8/gX59mxA3u3BMiwkz9ivHzfny8jK6a//fxHCpf2QDc7WdROi
-	 6joCGOZ/5vLrkOGWUv13aspyEI+hfF6VA7p6Jc+cPJmYk3NDynL4dOimbSxUvUZ6zq
-	 fzze4sUK+9/GA==
-Message-ID: <sashiko-outbox-288188@kernel.org>
+	b=hP2Zqdv+bi1bHlrbRhd0DI5FdyEpFI2fI3EYkK2iWDIL9Vp9zmMx24BCSqTd2g8gX
+	 GYvYbMaFXp01KxRhLK2naKHjfDMfC4pqsr76QPtVJtNJpzkNrERyJLN9wJIu+s361Q
+	 99TTk8x7U2iMQOpsjsnuTXgjW0lil1tJICv6Ppi/7tmYKW1vM37DMd+B4L48Q/Jb0o
+	 DLaOnFhEZc+OiG8qiTFw9nHxKl3P0Pugg5uO7xd/gUzMUFr+oT42AEmRQCraCTwqPb
+	 T6C2Eg0okXzxoLgoOwRP0aSZoq/0RoLuCkV3qut6XS/0QpdLq4/UfSnGBVlX0zbQvO
+	 3JiSgDyJy5MfQ==
+Message-ID: <sashiko-outbox-288189@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: SEV: Don't trip the kvm->lock assertion if VM
- creation fails
+Subject: Re: [PATCH 2/2] KVM: selftests: Test the MMU after a forced nested
+ SVM leave
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261225110921.4097463-1-amirmohammad.eftekhar@cispa.de>
-References: <ayrtVxVdEcRNoHWx@seanjc-mac.roam.internal>
- <20261225110921.4097463-1-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261225111101.4098522-2-amirmohammad.eftekhar@cispa.de>
+References: <cover.1798194707.git.amirmohammad.eftekhar@cispa.de>
+ <20261225111101.4098522-2-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,123 +61,142 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 11:20:00 +0000
+Date: Fri, 25 Dec 2026 11:20:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] KVM: missing mandatory Signed-off-by trailer in commit message
-- [Medium] KVM: kvm_create_vm() clobbers users_count and drops refcount
-  check on error
-- [Low] KVM: commit message is an unedited reply contradicting the
-  committed diff
-- [Low] KVM: missing Fixes trailer for commit ba903f738249
+- [Low] selftests/kvm: unchecked non-EINTR __vcpu_run() errors in
+  test_forced_leave()
+- [Low] selftests/kvm: force_leave() treats KVM_SET_MSRS errors as
+  EFER.SVME refusal
+- [Low] selftests/kvm: svm_nested_forced_leave_mmu_test omits kselftest
+  TAP wrappers
+- [Low] selftests/kvm: empty sigalrm_handler() races with __vcpu_run()
+  and EINTR
 --
 
-commit b85fedc55efa6674059e2fbea0e11a0f5317a97a
+commit d0bece5d5b17fa75e72ea987330b6d0eba5e4705
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-> KVM: SEV: Don't trip the kvm->lock assertion if VM creation fails
->
-> On Tue, Dec 22, 2026, Sean Christopherson wrote:
-> > Well that's just silly.  I can't think of any reason why the refcount n=
-eeds to
-> > be initialized prior to calling into arch code.  Handing out references=
- at that
-> > stage *can't* be safe, as the VM is still not ready.  KVM needs to init=
-ialize
-> > the refcount before adding the VM to vm_list, but AFAICT that's it.
->
-> Agreed, that's the better place to fix it.  And please ignore the second
-> copy of my patch from December 25, I resent the old version by mistake.
-> Sorry for the noise.
->
-> I tested your diff with PROVE_LOCKING on kvm-x86/next 692aec42b449, in a
-> VM on a Zen 4 box.  Without it, the splat shows up in 3 out of 3 runs, wi=
-th
-> it in none, and KVM_CREATE_VM still fails with -EINTR as it should.
->
-> There's one user in arch code, though, which Sashiko pointed out in its
-> reply to the resend: s390 sets a memslot in kvm_arch_init_vm() for
-> KVM_VM_S390_UCONTROL.  Since 83e8d26455db ("KVM: Disallow setting memslots
-> when the VM is being destroyed"), kvm_set_memory_region() WARNs and retur=
-ns
-> -EIO if users_count is 0, and the KVM_BUG_ON() around the call then kills
-> the VM.  I only read the code for that one, I don't have an s390 to try it
-> on.
->
-> Dropping the count before calling into arch code on the error path avoids
-> that, and it's also what arch code sees in kvm_destroy_vm():
+KVM: selftests: Test the MMU after a forced nested SVM leave
 
-[Severity: High]
-This commit is missing a Signed-off-by trailer.
+This commit adds a KVM x86 selftest that runs L2 without nested NPT,
+forces the vCPU out of L2 from userspace, and verifies that L1 can still
+fault in and write untouched pages.
 
-[Severity: Low]
-The commit message is an unedited mailing-list reply that ends with a
-trailing colon and contradicts the patch.  It reports test results for an
-earlier proposed diff (deferring users_count initialization) rather than
-this change, and it does not mention removing the
-WARN_ON_ONCE(!refcount_dec_and_test(&kvm->users_count)) check at
-out_err_no_arch_destroy_vm.
+> diff --git a/tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_=
+test.c b/tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_test.c
+> new file mode 100644
+> index 0000000000000..b36a2517ebea7
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_test.c
+> @@ -0,0 +1,175 @@
+
+[ ... ]
+
+> +static void sigalrm_handler(int sig)
+> +{
+> +}
+> +
+> +static bool force_leave(struct kvm_vcpu *vcpu, enum leave_method method)
+> +{
+> +	struct kvm_nested_state state =3D {
+> +		.flags =3D KVM_STATE_NESTED_GIF_SET,
+> +		.format =3D KVM_STATE_NESTED_FORMAT_SVM,
+> +		.size =3D sizeof(state),
+> +	};
+> +
+> +	if (method =3D=3D LEAVE_CLEAR_EFER_SVME) {
+> +		u64 efer =3D vcpu_get_msr(vcpu, MSR_EFER);
+> +
+> +		/* Newer KVM refuses to clear EFER.SVME while L2 is active. */
+> +		return _vcpu_set_msr(vcpu, MSR_EFER, efer & ~EFER_SVME) =3D=3D 1;
+> +	}
 
 [Severity: Low]
-This looks like a bug fix for the lockdep assertion splat on failed VM
-creation.  Should this include:
+Can checking =3D=3D 1 hide an unexpected KVM_SET_MSRS ioctl error?
 
-  Fixes: ba903f738249 ("KVM: SEV: Assert that kvm->lock is held when queryi=
-ng SEV+ support")
+KVM_SET_MSRS returns 0 when KVM refuses the MSR write and -1 on an ioctl
+error.  Returning _vcpu_set_msr() =3D=3D 1 treats both identically, so an
+ioctl failure silently skips the LEAVE_CLEAR_EFER_SVME subtest instead of
+failing it.  Asserting that the return value is 0 or 1 would catch
+unexpected ioctl errors.
 
-> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> index 93bd8526ba8e0..1f9ac442e2c76 100644
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@ -1306,9 +1306,11 @@ static struct kvm *kvm_create_vm(unsigned long typ=
-e, const char *fdname)
->  out_err_no_mmu_notifier:
->  	kvm_disable_virtualization();
->  out_err_no_disable:
-> +	/* As in kvm_destroy_vm(), arch code must not see any users. */
-> +	refcount_set(&kvm->users_count, 0);
->  	kvm_arch_destroy_vm(kvm);
->  out_err_no_arch_destroy_vm:
-> -	WARN_ON_ONCE(!refcount_dec_and_test(&kvm->users_count));
-> +	refcount_set(&kvm->users_count, 0);
->  	for (i =3D 0; i < KVM_NR_BUSES; i++)
->  		kfree(kvm_get_bus_for_destruction(kvm, i));
->  	kvm_free_irq_routing(kvm);
+[ ... ]
 
-[Severity: Medium]
-Can unconditional refcount_set(&kvm->users_count, 0) silently clobber an
-elevated refcount and drop the refcount-balance check here?
+> +	sigaction(SIGALRM, &sa, NULL);
+> +	alarm(5);
+> +	r =3D __vcpu_run(vcpu);
+> +	alarm(0);
+> +	TEST_ASSERT(!r || errno !=3D EINTR,
+> +		    "L1 made no forward progress after a forced leave via %s",
+> +		    leave_method_names[method]);
 
-kvm_create_vm_debugfs() publishes per-VM stat files while users_count is 1.
-A concurrent open can raise users_count to 2 before a later allocation in
-kvm_create_vm_debugfs() fails and unwinds through out_err_no_disable:
+[Severity: Low]
+Can the empty sigalrm_handler() cause spurious timeout failures or a lost
+alarm?
 
-CPU0                                  CPU1
-kvm_create_vm()
-  kvm_create_vm_debugfs()
-    debugfs_create_file(...)
-                                      kvm_debugfs_open()
-                                        kvm_get_kvm_safe() (users_count =3D=
- 2)
-    alloc fails -> out_err_no_debugfs
-  ...
-  out_err_no_disable:
-    refcount_set(&kvm->users_count, 0)
-  kvm_arch_free_vm(kvm)
-                                      kvm_debugfs_release()
-                                        kvm_put_kvm()  <-- use-after-free
+KVM_RUN returns -EINTR on any pending signal, not just SIGALRM, which is
+why _vcpu_run() retries on EINTR.  Without recording SIGALRM in a
+volatile sig_atomic_t flag, any unrelated signal interrupting
+__vcpu_run() fails the test as a timeout.
 
-Zeroing users_count overwrites the active reference without warning, so the
-later kvm_put_kvm() hits a refcount underflow before kvm_arch_free_vm() or
-a use-after-free after it.  Falling through from out_err_no_disable to
-out_err_no_arch_destroy_vm also writes 0 to users_count twice.
+Because alarm(5) is one-shot and sigalrm_handler() is a no-op, an early
+SIGALRM before entering KVM_RUN is also lost:
 
-Keeping a single WARN_ON_ONCE(!refcount_dec_and_test(&kvm->users_count))
-before kvm_arch_destroy_vm() and jumping past the
-out_err_no_arch_destroy_vm decrement would preserve the check while letting
-arch teardown see a zero count.
+test_forced_leave()
+  alarm(5)
+  <SIGALRM>
+    sigalrm_handler()  /* no-op */
+  __vcpu_run(vcpu)     <-- no alarm armed, can hang forever
+
+Setting a volatile sig_atomic_t flag in sigalrm_handler() and retrying
+non-timeout EINTR (or failing directly from the handler with _vcpu_run())
+avoids both races.
+
+> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
+> +
+> +	switch (get_ucall(vcpu, &uc)) {
+
+[Severity: Low]
+Does a non-EINTR error from __vcpu_run() fall through to stale exit state
+here?
+
+If __vcpu_run() returns -1 with errno !=3D EINTR, (!r || errno !=3D EINTR)
+passes and execution continues without asserting !r.  Because the prior
+GUEST_SYNC exit left KVM_EXIT_IO, UCALL_PIO_PORT, and regs.rdi intact
+(and vcpu_run_complete_io() returns via immediate_exit without clearing
+exit_reason), TEST_ASSERT_KVM_EXIT_REASON() passes and get_ucall() reads
+the stale UCALL_SYNC state instead of reporting the KVM_RUN error.
+Adding TEST_ASSERT(!r, KVM_IOCTL_ERROR(KVM_RUN, r)) after the EINTR check
+would surface the real failure.
+
+[ ... ]
+
+> +int main(int argc, char *argv[])
+> +{
+> +	enum leave_method method;
+> +
+> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SVM));
+> +	TEST_REQUIRE(kvm_has_cap(KVM_CAP_NESTED_STATE));
+> +
+> +	for (method =3D 0; method < NR_LEAVE_METHODS; method++)
+> +		test_forced_leave(method);
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should this test report its subtest results through the kselftest.h TAP
+wrappers instead of pr_info() and a bare return 0?
+
+test_forced_leave() only logs skips via pr_info(), which is compiled out
+under -DQUIET, and TAP harnesses cannot observe individual pass or skip
+outcomes (such as LEAVE_CLEAR_EFER_SVME skipping on current kernels).
+Using ksft_print_header(), ksft_set_plan(NR_LEAVE_METHODS),
+ksft_test_result_pass(), ksft_test_result_skip(), and ksft_finished()
+matches adjacent multi-subtest KVM tests like svm_nested_efer_test.c.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225110921.4097=
-463-1-amirmohammad.eftekhar@cispa.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798194707.gi=
+t.amirmohammad.eftekhar@cispa.de?part=3D2
