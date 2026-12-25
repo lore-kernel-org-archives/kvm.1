@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192307;
-	b=ZXxA8WBTLQV4XwFATVJOL0uzhwJFJh+CY/7e62/M/6LB2f9RUA/NkXWFa6Go+6OcZQmh
-	 nwB2PKYujGP/SXVHcvoi8dVCrD3pftC6qb1VCqrN04+XIdFSMa0FdHacp4nuHcSfPlg1h
-	 pvVhUwZ5LiWf0Tn+7C5dnbzw6aMHbhu/JC18bxUKnKfIVsRY4y9KLe2wdPCPOI79E107h
-	 fF43LPCEZ4ViN3UMAVHzE/SSBDRk/Eg0eObatfNyN1TS914/eKOotwEcv4NE23KJuaKxn
-	 deh0wNu8wyjki9bE5SsBUPmFjpfUU+7pJx6S99x8xeOm4VGQ3YJjr4OY35KL8WutnYQ==
+	t=1798192413;
+	b=cSVLxLTw5pEPW74CQJdOGvVNrWV+6TkMCkJx6Ko/7lqZxvfZs4t5y6BtqJnDwfce5Vtw
+	 YiD+kMjLX+0IPc4tN3YUpmfYwJSF69zFQi0bgEhCK2HiV01Pu67Ds1t2xCO0a4VaTqs96
+	 tVQAR0pi2A+d0H8t6e8iJl+qaGwoW1wwOso8NxzburVL2eLyk+Ib/EK5fRNrUiyUgZpGD
+	 odBBzE0ONMnDJ+gGktDSPUthWskBGR/Nejad+YSG9U4UeTzP5ZaYazQWm5D6gfEaQCwDl
+	 khbfe05ET0BoVwzn81GGwWr8Ola1Cztutyigj+BLOQqZk4vxqLtjyCmq61lPcjGGTSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192413;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SL9g3FKGMGJpr7e2iZh1ZS04doufzWa0tu6IiNXTNS8=;
-	b=3Go6KkB2Mlt7m5DwfZqFdmhb/bIzGCR7o3+JkBGQbOGp5hhu11nOAO90JAvHhzdsdLVc
-	 2VODYeQsc8RH77mPe6YnT0qBacu6QeRFfjCqATU3uHi4cX+NBt7FkSS33pkq9iDSR+hvE
-	 kPUffy6KpqjXSvvptDa8viVUGyM7+MUHENx2sSxukfPxuG/xNA5lDz7g1GW/iVrszk9h8
-	 4Hlh9LUCOAV49+CuEHpf30MrjB1r3xiETc4UqL/qAOruQ/Ok5KjCVIeTKZMswYwEKXOGb
-	 cn3xtbNhxZao9t0An2SEvOu7T/grwh3tou6DS6vQO/j7thGcjWqK72vIGjcLWxGCtsA==
+	bh=pWVYAhuEPrtcc4DJTQ1aUfc7SHGA+tb2sLLFYjZanwA=;
+	b=WEBj+w7fQTfARHKA+SiIDoOd8s6WIt2SXY1iPBNnEBbHQuI8wTdiiSboHZjRxCjsyKSZ
+	 InOtI2M/huI/aRH5S/YK4k+JOuU0OZRS9Iv/fHtLz2HPYR66zG+oJHICn1gkghIVfr5y6
+	 63A14W9w5q5IrfuRkvtrdnFobeJ7IQvZfkR+4vsNwn3GgMF76aFbhlpYF37pak3g4b/Sx
+	 vJUpU42oTtqL4N9D+k2O1p0ZypdYmes7Qjc7Z7Wh+mnzsZUQy71AwmfqjwHKBdypuDNFw
+	 Rr7PqjHqy/TAMdgAKW0T3Awo0dI+QiBrGhmOU6m2TYUdTcQMBGFhY/CG6zsO5tl/uJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDwqjyhg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMAbyRU7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A86F606A31F
-	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856BE606A31A
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDwqjyhg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 096A81F000DD;
-	Fri, 25 Dec 2026 09:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMAbyRU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1A31F000DA;
+	Fri, 25 Dec 2026 09:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192307;
-	bh=SL9g3FKGMGJpr7e2iZh1ZS04doufzWa0tu6IiNXTNS8=;
+	s=k20260515; t=1798192413;
+	bh=pWVYAhuEPrtcc4DJTQ1aUfc7SHGA+tb2sLLFYjZanwA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UDwqjyhgZ3V0VbnmXA9PiWIZzfgNR9qKh6IWU5sA03EYH1Qiu9DKKYIQ4KMuSqamB
-	 ufQBSxmWqetMla86wfiM5hVfG5f0z7i5M9EZwb8ac2V6NBDaYOL8x8L59oGnKaW2K5
-	 +Bc9T5RTnFTyPKQ5L/Ewbhab4nxnuVECJODMHDq1Q3lStkJw8g3pjbWOOY0DuuqvoD
-	 bvFM2VujDb2+cdjhLsHXS2iFTRaSgwJb1HFmJwgcidV+eKQmhhmB3qcC3fLDid++33
-	 PWK4dUz8HJ2ZZVKTuGiay+P2frQ+C3ThJ/eLrsdMQb82SPvSfOdCv61bTKZ3ras5zG
-	 nxRw5FXp9MS4g==
-Message-ID: <sashiko-outbox-288139@kernel.org>
+	b=WMAbyRU728FnIUL6wNrabsaniQrRyMTq/yPqYfI6P6rvuo1jYLGZB32B/xJiR/58e
+	 PQ3Vq2+1mpMpilPzcelbFcW0GHs4MmR1ipY+QQFcC9ZryGSFjTkjlohUC3zc/sQ6bn
+	 6BA+MkJr8f3FVvuqpYhBakV0xktiVVYDebaNFuVKmMtHjEzDfaOzPW0Bgd3Csbq3GS
+	 fXwqNSK6MUUZsRe+dnTAMW7mIGmGWhBmPV0is/NpWV475UITKZyg1oQiOyaE2dDXU0
+	 Plvt/lua8xVoDCwpmflz7fR8QA5BI7tLHQhpgXN6Koqj4k4IXo3aN0tOUF45JIOdll
+	 YNSJmzj8Cp0jw==
+Message-ID: <sashiko-outbox-288141@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: selftests: Test dirty logging of A/D updates
- in L2's page tables
+Subject: Re: [PATCH 1/3] KVM: nVMX: Don't lose a pending MTF VM-Exit if
+ VM-Enter is canceled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Amirmohammad Eftekhar" <amirmohammad.eftekhar@cispa.de>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261225094208.4018486-2-amirmohammad.eftekhar@cispa.de>
-References: <cover.1798169403.git.amirmohammad.eftekhar@cispa.de>
- <20261225094208.4018486-2-amirmohammad.eftekhar@cispa.de>
+In-Reply-To: <20261225094123.4018057-2-amirmohammad.eftekhar@cispa.de>
+References: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
+ <20261225094123.4018057-2-amirmohammad.eftekhar@cispa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,144 +61,89 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:51:46 +0000
+Date: Fri, 25 Dec 2026 09:53:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] KVM: selftests: missing Signed-off-by trailer in commit message
-- [Medium] KVM: selftests: is_logged() clears dirty log and defeats
-  unused-page check
-- [Low] KVM: selftests: consider extending nested_dirty_log_test instead
-  of new binary
-- [Low] KVM: selftests: outsb/insb in l2_guest_code() modify input-only
-  RSI/RDI
-- [Low] KVM: selftests: uninitialized uc.cmd read in TEST_ASSERT() in
-  main()
-- [Low] KVM: selftests: missing REPORT_GUEST_ASSERT() for UCALL_ABORT
-  exits
-- [Low] KVM: selftests: raw 0 passed as enum kvm_mem_region_type in
-  main()
+- [High] KVM: nVMX: missing Signed-off-by trailer in commit message
+- [Medium] KVM: nVMX: __vmx_complete_interrupts() breaks MTF priority on
+  retry VM-Enter
 --
 
-commit b261b95b39144a38bc016301cab8458cab2fc58e
+commit 2a89f968326508298088ec0850873f33bd3a1ef2
 Author: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 
-> KVM: selftests: Test dirty logging of A/D updates in L2's page tables
+> KVM: nVMX: Don't lose a pending MTF VM-Exit if VM-Enter is canceled
 >
-> Verify that a page table of L2 shows up in L1's dirty log if KVM sets an
-> accessed or dirty bit in it.  Use OUTS and INS, for which the CPU exits
-> before it accesses memory, so that it's KVM that walks L2's page tables
-> first.  Put the page table at different addresses in L1 and L2 to detect =
-if
-> KVM mixes them up.
+> If VM-Enter to L2 is canceled, e.g. because of a signal, and L1 has
+> injected a pending MTF VM-Exit, have KVM synthesize the VM-Exit.  When it
+> cancels the VM-Enter, KVM puts the event in vmcs02 back into its own
+> queues, but ignores "other events", i.e. MTF.  L2 then keeps running as if
+> L1 hadn't injected anything.  An L1 that uses the feature to regain contr=
+ol
+> after an instruction or an event may not get it back any time soon.
+>
+> Hand the event over to nested.mtf_pending, which exists for MTFs due to
+> emulated instructions.  vmx_check_nested_events() does the VM-Exit once t=
+he
+> nested VM-Enter has completed, and the flag is part of the nested state,
+> i.e. survives live migration.
+>
+> Fixes: fe3ef05c7572 ("KVM: nVMX: Prepare vmcs02 from vmcs01 and vmcs12")
 
 [Severity: High]
-The commit message is missing a Signed-off-by trailer.
+This commit is missing a Signed-off-by: trailer, which is required by the
+Developer Certificate of Origin.
 
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/sel=
-ftests/kvm/Makefile.kvm
-> index 68da5c6cdc438..dcbd0450c6e8e 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -109,6 +109,7 @@ TEST_GEN_PROGS_x86 +=3D x86/nested_dirty_log_test
->  TEST_GEN_PROGS_x86 +=3D x86/nested_emulation_test
->  TEST_GEN_PROGS_x86 +=3D x86/nested_exceptions_test
->  TEST_GEN_PROGS_x86 +=3D x86/nested_invalid_cr3_test
-> +TEST_GEN_PROGS_x86 +=3D x86/nested_pt_dirty_log_test
->  TEST_GEN_PROGS_x86 +=3D x86/nested_set_state_test
->  TEST_GEN_PROGS_x86 +=3D x86/nested_tdp_fault_test
->  TEST_GEN_PROGS_x86 +=3D x86/nested_tsc_adjust_test
-
-[Severity: Low]
-Could this be added as a sub-case in x86/nested_dirty_log_test.c rather than
-a new standalone binary?  nested_dirty_log_test.c already sets up nested
-VMX/SVM with TDP, dirty logging on a separate memslot, and aliased L1/L2
-GPAs.
-
-> diff --git a/tools/testing/selftests/kvm/x86/nested_pt_dirty_log_test.c b=
-/tools/testing/selftests/kvm/x86/nested_pt_dirty_log_test.c
-> new file mode 100644
-> index 0000000000000..065bd79d6c1d5
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/nested_pt_dirty_log_test.c
-> @@ -0,0 +1,126 @@
-
-[ ... ]
-
-> +static void l2_guest_code(void)
-> +{
-> +	/* The CPU exits before it accesses the memory operands. */
-> +	asm volatile("outsb" : : "S"(TEST_GVA), "d"(TEST_IO_PORT) : "memory");
-> +	asm volatile("insb" : : "D"(TEST_GVA), "d"(TEST_IO_PORT) : "memory");
-> +	GUEST_DONE();
-> +}
-
-[Severity: Low]
-Should RSI and RDI use read-write constraints ("+S" and "+D") instead of
-input-only operands?  outsb modifies RSI and insb modifies RDI, so marking
-them input-only lets the compiler assume RSI still holds TEST_GVA and copy
-it into RDI for insb, accessing TEST_GVA + 1 (or an unmapped address if DF
-were set).
-
-[ ... ]
-
-> +static bool is_logged(struct kvm_vm *vm, int page)
-> +{
-> +	unsigned long bmap =3D 0;
-> +
-> +	kvm_vm_get_dirty_log(vm, TEST_SLOT, &bmap);
-> +	return test_bit(page, &bmap);
-> +}
+> diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+> index 47608d6f015a0..bfd293fb0ca9e 100644
+> --- a/arch/x86/kvm/vmx/vmx.c
+> +++ b/arch/x86/kvm/vmx/vmx.c
+> @@ -7208,6 +7208,15 @@ static void __vmx_complete_interrupts(struct kvm_v=
+cpu *vcpu,
+>  	case INTR_TYPE_EXT_INTR:
+>  		kvm_queue_interrupt(vcpu, vector, type =3D=3D INTR_TYPE_SOFT_INTR);
+>  		break;
+> +	case INTR_TYPE_OTHER_EVENT:
+> +		/*
+> +		 * The only "other" event is a pending MTF VM-Exit, which only
+> +		 * L1 injects, and which is seen here only if VM-Enter to L2 is
+> +		 * canceled, as it's never reported as vectoring info.
+> +		 */
+> +		if (!WARN_ON_ONCE(!is_guest_mode(vcpu)))
+> +			to_vmx(vcpu)->nested.mtf_pending =3D true;
+> +		break;
+>  	default:
+>  		break;
+>  	}
 
 [Severity: Medium]
-Does calling kvm_vm_get_dirty_log() inside is_logged() defeat the
-unused-page check?
+Does converting a canceled INTR_TYPE_OTHER_EVENT into nested.mtf_pending
+break VMX event priority on the retried VM-Enter to L2?
 
-Without manual dirty-log protection, KVM_GET_DIRTY_LOG atomically clears
-every bit in TEST_SLOT, so calling is_logged(vm, 0) in main() clears bit 1
-before the immediately following !is_logged(vm, 1) runs, making that
-assertion always pass.  The earlier is_logged(vm, 0) after OUTS also
-discards bit 1 without checking it.  Fetching the dirty bitmap once per
-checkpoint and checking both bits against that snapshot would fix this.
+After vmx_cancel_injection() clears VM_ENTRY_INTR_INFO_FIELD, the next
+vcpu_enter_guest() still has nested_run_pending set.  Since
+vmx_check_nested_events() returns -EBUSY, vmx_vcpu_run() enters L2 with
+VM_ENTRY_INTR_INFO_FIELD cleared and uses KVM_RUN_FORCE_IMMEDIATE_EXIT.
 
-> +
-> +static void run_to_io(struct kvm_vcpu *vcpu)
-> +{
-> +	vcpu_run(vcpu);
-> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-> +	TEST_ASSERT(vcpu->run->io.port =3D=3D TEST_IO_PORT,
-> +		    "Unexpected I/O port 0x%x", vcpu->run->io.port);
-> +}
+MTF VM-Exits have higher priority than GUEST_PENDING_DBG_EXCEPTIONS, the
+preemption timer, and external interrupts.  If
+vmcs12->guest_pending_dbg_exceptions is non-zero, hardware takes #DB before
+the immediate exit fires.
 
-[Severity: Low]
-If L1 hits GUEST_FAIL("Unexpected exit from L2") or a vmlaunch() VM-Fail
-assertion before the expected I/O exit, does run_to_io() discard the guest
-assertion message?  x86 ucalls exit with KVM_EXIT_IO on UCALL_PIO_PORT, so
-run_to_io() fails with only an unexpected I/O port instead of calling
-REPORT_GUEST_ASSERT().  The get_ucall() check at the end of main() also
-skips REPORT_GUEST_ASSERT() on UCALL_ABORT.
+If L1 intercepts #DB, __nested_vmx_vmexit() clears nested.mtf_pending and
+drops the MTF VM-Exit; otherwise #DB is delivered to L2 before KVM later
+synthesizes MTF at the wrong RIP.
 
-[ ... ]
+When enable_preemption_timer is false, NMI/interrupt-window exiting,
+virtual-interrupt delivery, or an L0-emulated instruction (clearing
+mtf_pending in vmx_update_emulated_instruction() when MTF is off in vmcs12)
+can similarly preempt the self-IPI.
 
-> +	virt_map(vm, TEST_GVA, vm_phy_page_alloc(vm, 0), 1);
-
-[Severity: Low]
-Should vm_phy_page_alloc() be passed MEM_REGION_TEST_DATA instead of raw 0?
-The second parameter is an enum kvm_mem_region_type where 0 is
-MEM_REGION_CODE rather than a memslot index.
-
-[ ... ]
-
-> +	TEST_ASSERT(get_ucall(vcpu, &uc) =3D=3D UCALL_DONE, "Unexpected ucall: =
-%lu", uc.cmd);
-
-[Severity: Low]
-Can this read uninitialized stack memory from uc.cmd?  TEST_ASSERT() expands
-directly to a test_assert() function call, so the compiler is free to
-evaluate uc.cmd before get_ucall(vcpu, &uc) populates uc.  Calling
-get_ucall() in a separate statement before checking its return value would
-avoid this.
+Re-injecting INTR_TYPE_OTHER_EVENT into VM_ENTRY_INTR_INFO_FIELD in
+kvm_check_and_inject_events(), as done for canceled exceptions, NMIs, and
+interrupts, would preserve hardware MTF priority.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798169403.gi=
-t.amirmohammad.eftekhar@cispa.de?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094123.4018=
+057-1-amirmohammad.eftekhar@cispa.de?part=3D1
