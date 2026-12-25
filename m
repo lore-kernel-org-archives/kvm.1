@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798203756;
-	b=2L7jAPGJfd6RwdDs0BaGcC8Z1jmO27/9ripul+OFCInzo3YmA/z8mTaX4iHgdv+t0SaN
-	 2RqZ2w/xvUc0qo7/OCINxj/tgX71qDhOYW38Z2L1OxNMLhlMSLd1PSLuw0J9GPlU7bOHX
-	 waZ5Tj4UblFd/DROeqbq7Ykpa8PiiiLcFUsK61uqRU14U9WAyvphevBe5mmz5tkBLNnEj
-	 YjeE2OyRW9XX8mPIA8/leC7G/FCpNsIUQuW22/tNS1feIk0d1QjNr64j3ZD9hbfxFcGNU
-	 1r+bpX12s04/1mrgMhJls0ZSlPLGTYAHJEXD5cdwe8HGAVjHriPXquGI6EN1ksyeUmw==
+	t=1798218097;
+	b=ewUbL8lw0BXWyD6UqJ+AjPyDJNm/PJTznb0IDRckGOGXNiq7GnjF3oh2aE/oNWkdy7VQ
+	 YNcTPUMPyQS/adV2Xm6DTU8DV7sbJURgm8x2pe7gLHVPx0zyg1WZg48Q4CyXOsNeWAgY4
+	 LoyFNci9swhgPCw56IH8fH5+FqZ6QIWljuckvvUAFlZiWVaf8/4SBM0N+E21Cpvi/+JaW
+	 RXv31gA3noHQZRIQlOSmYYowN3J3294G0VEkY7BRUpYtcnLL2MSf0uQO4Iy/wv7mVs5mG
+	 offCANHJXcWRhdRFAjjgey0CQNVLHoWhiSoJ2PCpt3ee2WUy9e54IAtIA6euYaySBKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798203756;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=TSR6Pe3yvygpADbt/QUZUKo8QeBHegu5zTL1oNjPEGM=;
-	b=h8uLn//kiRWjp6hUhwOMKPmM9KCHINgnXtb+2jtHlOou1O5mkId4GPpUOl1gnkiEYx+Y
-	 UVMJI5mci18TzmfBVmY+97uPVsdZBIlPUc0oiNjmPOmcoTWvP0c3zVvyXVRDhftOtiJwK
-	 QoeiLOkBAg99Ca/xyvC0RnJpsl65Y4NrNjJbueVxJb/Da6cfeQPQxejvRwSLn/Pt2OUy3
-	 ZFE6rKosTecCLLCjzQu023myWl7zKU1b/v428g9spDAPABzeb2PfqRr1uxBwSc2JL5ba5
-	 pgYEKHuotUk3CQIU+l8WUIJDqSr79PYBMrsYRKCXbDfUVKDE0pH5rwmNzF1rx3X25NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+	b=ELdD6LPsNh466FONO//Eev1d0OUztu/a51lL+zvBEJZDJGqltSZQyPcAlpTHo8RKwq8o
+	 WzVopRZouHY+2iHBgTDhkd6Hpd4jFXN/31/5sFX3XrD32MnPnMT1XiMUxIgUTp3nJrry4
+	 /EvZtVlb4R+4n48EUBT/kTXW+tLAGO5tNhTzbzfAXUyQwhP8jE3MZ0ktzjZPM9CheZtVE
+	 sdrGphUx9UXSaMUR2Nzz5eAzTPhvYDienhkXvNOgVeHLBBaaIuFm8xivYfddtB9pv5w+M
+	 J5MQmQi0k2pg+QaIA49EJRDJL2XI2W5Fc1peR/1qX/KvZBsS6TOl1VReP3RrzyFdSjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Wj3VXfKT;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=stellman-greene.com;
+	spf=pass smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XUFjAsRq;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E801606A31A;
-	Fri, 25 Dec 2026 13:02:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E801606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F20606A321
+	for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 17:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F20606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Wj3VXfKT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=TSR6Pe3yvygpADbt/QUZUKo8QeBHegu5zTL1oNjPEGM=; b=Wj3VXfKTtaw1qQwJGy8JZpjOHa
-	F0fB8OVPutDCbwc7aH/kpJb+EcEoe20d6bUweSGElTr1RTRhCSqb2h/pZn1w0w95T/v09/JO3IHQ1
-	Lxv91HnwuZL8vFGxUiDMFN8zg68SZPxFTUIaVC5plXm51nvsXoUpWaVc9WfShG2Cv5d+uOiGbt8FC
-	ANCtkjI2SZMpvswlT1HZGw1jbemxFMxWdP/wk9UEPPw4ec9Y/drZQTO0o4ikMtIV3psqiikBeXe/7
-	2rU4pJxUCkM38IXMme1l+JfSlGnMs4YC7caKxzHac3RLo3+8ednfpu6eq9EwtXS4OTv/IRTwDj0iw
-	zlCF9X9A==;
-Received: from mailer.gwdg.de ([134.76.10.26]:55138)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh4wI-009cIi-2U;
-	Fri, 25 Dec 2026 14:02:30 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh4wI-00000000D7K-30hu;
-	Fri, 25 Dec 2026 14:02:30 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 25 Dec
- 2026 14:02:24 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <sohil.mehta@intel.com>, <chao.gao@intel.com>, <kvm@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<shuah@kernel.org>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <x86@kernel.org>, <hpa@zytor.com>,
-	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
-Subject: Re: [PATCH 0/3] KVM: nVMX: Don't lose INT1 and MTF events injected by L1
-Date: Fri, 25 Dec 2026 14:02:13 +0100
-Message-ID: <20261225130213.25812-1-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XUFjAsRq
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-926613a5cf9so5176486d6.2
+        for <kvm@vger.kernel.org>; Fri, 25 Dec 2026 09:01:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1798218095; x=1798822895; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+        b=XUFjAsRqKcP+umMB9Rahh/8NUhppANq1XcUV6raZ+YlCOtwjdGaUugH74xpW73rFnV
+         GoPuaiX0dPK+HwtLTuSNSOG0WdImwI6bBiWlx+X8HEFwgwwitCMUl2c9q0ZMRIBMyvHt
+         udUcP8lHqTqf1oc63tC0eoL6A/O32Ml3EncFZNZJYMxXq0tefxKrePZoBtObrL3NRjrx
+         x6rNTNvLiLYflQ2ppcSNj7MFpOkcigxk4iEJl/7wTPFDSOFVW9gDx1YeV8penJoH/ylO
+         3oQW0QWasQAph6YUYrw+HUcgOmIXYEoSnTeavpbKTTTgfRBbyZuquPdlMH3UptgZp20E
+         ZKLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798218095; x=1798822895;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+        b=EF2+AG11CJKEKW08GwhTPZOlkn3xbuYvhueB8nhWbOarZwaucGPcYPyxc3Iz7lKH8k
+         6OiCmzhF+ye0UKYZVM3MAKAkie6ZqrfrUj3dNmKZI3T+NB3rfyFKDV09BlCi4+YzWj9/
+         M1uVcq2rc163br4XfDhKCP3euc3f47tJTb1v/cqyykVj2nuSLOWHq2gjtwrMnRwFeDY1
+         +1FVBfkJNzfVB6xvdHs7PHjyYZuMpOnZXueGSh2Y12Si7ddLQXHnMviPIseQ5F60ykzV
+         p76qRB6wbII8b0cLOazqqllIAfLkId0S78q3rYy1dQdPxXOFe6t95w2w4sQp3tvuU27N
+         L/rw==
+X-Forwarded-Encrypted: i=1; AL+hErHxEXyQIRdsQcNUq0ALl0CVhKuvGe3qk5OkQwSzZRtu4tTsTb4n08orZiGdk9UX0OT3Dsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqlkq+oMF4KzLooceIdL7BkohArds837MCbuZQdQwy9JIb7DLc
+	+Lo+mps/sGTNbf570ZkfGKcDVI6Jl9wwl4CAh5bU9666tbf4LxBM9ulN8B5CBOZD0YM=
+X-Gm-Gg: AZFdTZc9Zhrp+z+u1V7PcheZBPalFTtoaTi0FXF6c47d02tedYtKVu21GWndE3UWtY0
+	jTljwlhO/D3B/OZl58dj0PMrxKGpGsIpnFgRLNe3JmRR/rMOYQaPW7t0ZKQSmu8/cFjCFlqMdwX
+	f4WWxWkBlYoh2BP8Vh9hATe7vO7e8vtr36mWNUJLaO0PQBK6mjOld7w30nd57xI/HA4rViEMa2r
+	xEvHPEdZRbaW4LSxR60ubCz1EkuIcxGWOAy8bTdgZ/EJqm8ijqhlHPa7VRTOWZMepIhcS4WPFuY
+	FOCBXPp09Ko/X3FY8XAm9N20cdoKych412j8qPG/FV48wDBGK1zX5l1los3C1/NlNnDxjUtfaIW
+	MpVOQEy79FO19WdIvGm3nuGXifDcZWjBzQJCA81DaEC6EiYd0PLK9W1FByS8dC+fu6Yg4GHo88R
+	nt6gmfllVRIiyDbZtaKtznn5vP/Y/G/2FXpidnGL5AGi7IBQqYd1LRzo9TajVb2bvkAVNnCS8Y4
+	74FeEJdfTescfnnxVdgQ7n3X9ggkjX1927IRewZc2kT85gIwWX7okDyqRFjzuB7VnsvUrNGWcAN
+	Dsh4D56Y8NWu2p1wMsHqXHJUmKCHVJnOBwdRXaI2Wiy2aAm41so4brsG5hEs73BBTCACKGKnzsl
+	nzxnx+Inj1et8B14sf2l7lHum4HzKOe5GSL46Z+iLqSad
+X-Received: by 2002:a05:6214:2b8b:b0:924:6ef2:3358 with SMTP id 6a1803df08f44-9249fe87ce7mr215311856d6.52.1798218095305;
+        Fri, 25 Dec 2026 09:01:35 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:6ccf:d817:a75d:c8ae])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm157105446d6.9.2026.12.25.09.01.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 09:01:35 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] vhost: reject NEXT on indirect descriptors
+Date: Fri, 25 Dec 2026 12:01:33 -0500
+Message-ID: <20261225170133.6282-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -84,21 +101,52 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mbx19-gwd-01.um.gwdg.de (10.108.142.50) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
 
-Hi,
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-one more thing: the INT1 half of this is already fixed by Sohil's series
-from December 2, which I missed, sorry:
+vhost_get_vq_desc_n() follows NEXT on an indirect descriptor, so a guest
+can chain up to vq->num indirect tables with a large len, and
+get_indirect() translates each whole table.  Fail the chain if a
+descriptor has both INDIRECT and NEXT.  vhost used to accept such chains.
 
-https://lore.kernel.org/all/20261202080224.4165883-3-sohil.mehta@intel.com
+The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I reviewed both of them.
 
-I'll drop patch 2.  v2 will only have the MTF fix and its test, that part
-isn't in Sohil's series.
+Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
+Suggested-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: reject INDIRECT|NEXT, as Stjepan Poljak and the Sashiko review
+suggested, since v1's entry count could be bypassed.
 
-Thanks,
-Amirmohammad
+Tested on mainline a3e4404bbb72 (arm64 QEMU, KASAN, preempt=none): a
+32768-descriptor INDIRECT|NEXT chain completed before and failed after.
+
+A reproducer is available on request.
+
+v1: https://lore.kernel.org/r/20261211142516.94046-1-bugs@stellman-greene.com
+
+ drivers/vhost/vhost.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index a00151932e4e..bf2f0e8e155f 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3012,6 +3012,10 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
+ 			return -EFAULT;
+ 		}
+ 		if (desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_INDIRECT)) {
++			if (unlikely(desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_NEXT))) {
++				vq_err(vq, "Indirect descriptor has NEXT flag: idx %d\n", i);
++				return -EINVAL;
++			}
+ 			ret = get_indirect(vq, iov, iov_size,
+ 					   out_num, in_num,
+ 					   log, log_num, &desc);
+-- 
+2.53.0
+
