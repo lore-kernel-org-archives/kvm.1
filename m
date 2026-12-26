@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798272161;
-	b=ydzTB4E37n6iFPcpEGsoq+CFz1axtjK5ibTnDtUjOyO3o2fyT0/2ee8hQud9bJ33oiYW
-	 DPb06njdFdMhPPzOFri8nT6rEq+GS6yR2pGfwJp/YuKgsZiXbnRTKlSTAwgrieiPoh9me
-	 Hx/dq3Yx+kvOI8UQOC61cnn+GOhRr9BatwCV2pzjPhDrfadEiLBAjAbFT82efbD1aVcW6
-	 PcydbmISWlKr27/Eup5r/0BeIS735rH+Hxa5J+PYlpPuK36ZSlgJiPOZFU0MfHQkAZE+2
-	 juS5gezTqN1QFa1PMySgbde5GJ+LCCHSVMvhBdVivz3OIDsSbfuch0CtT2f5njpzviA==
+	b=cyNYfsxNdRy6UPniHAlkMCBc1Vgyo45svlG/MMImyr86Y3jE/k0G4l+dwk6dnIk6/Bgd
+	 9bxM+Ds7XzA1UGvGpx1iyUVAUe4ESe/RF4pLU8wwyqiKNyPQaMenq62XJd69EP8dtli8t
+	 fjegFO+4j7CdEN77DBmY6Trn6KZkyqLX2/Z7jmJSBdmhB7LoNt04xmkRRUJN7ceKW/y44
+	 l09pzlGtV906qgtpRqTmPvd2eSfq6A8fPONGJaeiom70gOCgLnb7tCsTBQxAxj7NYfTGK
+	 Os8Ehh0uYrWv5adPEyDJSYkIi21O/fu/e+HnG4F9Y20nlg6OQ2DYZoJitpNhXA4BuzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=O9n3sV4eX5L8ah7og+KFGzc1sY1Ohjp1xrEvC8ipMNo=;
-	b=OMO3oAbOL+a+31HSDYYf1POGrANH6zKayXIYI4/Evi3tpL9w7p/S+NNoHlGxb0YxaxpO
-	 SGgg2IKpAeuUMyOmV5oy3yTf+ZaQlRy0m/d/viSBUlnnJviQWmXR7+S8Ab5r/p+cUv480
-	 yUxzfJNo/eTaI34cBeZLukg3w1C1rIBMYNez9LkhVn8TpKJn+bhRFXvDFAabD9SDnu+8d
-	 yFihSYI7XxzmakyPFAcsG46CBFrocShHNdHhOVlqxIOvx2R84G5R/TDyTU6SinDXLMnO7
-	 r1NKc6KE1FDryYfh2bOMHrzkQ7PrlovB1QvdAxiTBc8TVTa7sSmgwURZp+uRaRrmEag==
+	bh=hHTWYjsDh3cmw20g/ErfFxQXKa8vqqMi456ga6RS9gA=;
+	b=ppCVx4qTQHTE5dA5kp+e4iPWjKwY0vPLkR/WaKNB3XVnOadgZ2TDskd2A4S+IPGyIaNr
+	 GspcEps7vLdXV8b1eqeBaVnAVfY/0S295a5vReHnxzfR8NaLvNKByob3c7hYZgyQZnHSo
+	 9AYK6PL2HZ29E/1uHG79xFCvakWVqDhNIF10raOZcrB3jn5lFSIAINuagWW50Wyj4fQCC
+	 z8/muy2cp8FD72t/C5ewXXP7y+aqRDnU7ygONQgVFHOtqGEM8r+GAUD621hwkM7FxVXTa
+	 gtu03nM4nEx9EaaFWzEV2TnbdbvU+oT0s3Ks8H3gRBxPwl9kLS2oqMEtGCiYNts2D4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZHFITzx7;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Px3EhmiN;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606AA60A260A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457C5606A324;
 	Sat, 26 Dec 2026 08:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606AA60A260A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 457C5606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZHFITzx7
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Px3EhmiN
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=O9n3sV4eX5L8ah7og+KFGzc1sY1Ohjp1xrEvC8ipMNo=;
-	b=ZHFITzx7GSqen5dBfRoCUi1JhBrsP3kiM5h0s4DYdA3yyaJulB7TolbtP/Np1/XPUlUWLoz/O
-	v9ZE6ndNuYznZBx5N/f7eEeYe3uNIZSmGjwzPUX64+492/esUAQa+vYgkpc06t4I4OiWGDtstGg
-	4wwAtXdK7RmlRX/sZtlsOJQ=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQQ1fZXzpSy2;
-	Sat, 26 Dec 2026 16:00:30 +0800 (CST)
+	bh=hHTWYjsDh3cmw20g/ErfFxQXKa8vqqMi456ga6RS9gA=;
+	b=Px3EhmiN/T2Bkyq6tb9ttpM9ZKLHs+3m4dN8j5t2y63VGZJaZkNGTpeX4RoT5xK/WtGkg/j29
+	Z0YVaXltxG5SndDBIaVI9eLYodvEfBt0yYYXi6x4EurcpYetKjPrTZTF3IJ2LCeH3KOGpqJPzRu
+	pD5H/lPo1ACG5Yls3I3rfKY=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQj2lYtzLlSd;
+	Sat, 26 Dec 2026 16:00:45 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id AC2BB40579;
-	Sat, 26 Dec 2026 16:02:27 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 5DC8340586;
+	Sat, 26 Dec 2026 16:02:30 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:26 +0800
+ 2026 16:02:29 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 02/13] KVM: arm64: pgtables: Select the write bit by FEAT_HAFDBS
-Date: Sat, 26 Dec 2026 16:02:12 +0800
-Message-ID: <20261226080223.1666764-3-zhengtian10@huawei.com>
+Subject: [PATCH v6 05/13] KVM: arm64: Add support for FEAT_HDBSS
+Date: Sat, 26 Dec 2026 16:02:15 +0800
+Message-ID: <20261226080223.1666764-6-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -85,293 +85,84 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 
-From: Leonardo Bras <leo.bras@arm.com>
+Armv9.5 introduces the Hardware dirty state tracking structure
+(HDBSS), indicated by ID_AA64MMFR1_EL1.HAFDBS == 0b0100.
 
-Switch the stage-2 write bit from S2AP[1] to DBM, selected per
-system FEAT_HAFDBS support like the HVHE AP encoding for the hyp
-stage-1 page tables.  On a host with FEAT_HAFDBS, DBM carries the
-write permission and S2AP[1] the dirty state; without it, both
-KVM_PGTABLE_PROT_W and KVM_PGTABLE_PROT_DIRTY alias to S2AP[1].
+Add CPU capability detection for HDBSS. The capability is restricted
+to VHE systems, as the buffer registers HDBSSBR_EL2 and HDBSSPROD_EL2
+are EL2-only and are programmed directly from host context. A
+system_supports_hdbss() helper is provided for the rest of the
+series, as the buffer handling in later patches gates on it before
+touching the registers.
 
-  with FEAT_HAFDBS:    PROT_W -> DBM,       PROT_DIRTY -> S2AP[1]
-  without:             PROT_W -> S2AP[1],   PROT_DIRTY -> S2AP[1]
-
-On a host with FEAT_HAFDBS, the descriptor encodes three states,
-valid whether or not the VM runs with HD set.
-
-  RO (DBM=0, S2AP[1]=0)  read-only, write -> permission fault
-  WC (DBM=1, S2AP[1]=0)  writable-clean, with HD=1 hardware promotes
-                         it to dirty on write with no fault, with
-                         HD=0 the write faults and software installs
-                         it dirty
-  WD (DBM=1, S2AP[1]=1)  writable-dirty, writes do not fault
-
-On the fault path kvm_release_faultin_page() marks the host folio
-dirty whenever the mapping is writable, as hardware can promote WC
-to WD with no VM exit and a clean folio would lose that write at
-reclaim.  mark_page_dirty_in_slot() only fills the dirty bitmap for
-WD mappings, since marking WC mappings as well would feed pre-copy
-every writable page.
-
-L1 descriptors keep the legacy encoding, where S2AP[1] is the write
-permission and DBM is RES0 (the L1-visible HAFDBS is limited to
-AF-only).
-
-Link: https://lore.kernel.org/all/20260901171558.2674031-2-leo.bras@arm.com/
-Link: https://lore.kernel.org/all/20260901171558.2674031-3-leo.bras@arm.com/
-Suggested-by: Oliver Upton <oupton@kernel.org>
-Signed-off-by: Leonardo Bras <leo.bras@arm.com>
-[zhengtian: select the write bit per system support, gate via
- cpucap_is_possible, document the VHE-only reasoning, reword the message]
+Suggested-by: Zhou Wang <wangzhou1@hisilicon.com>
+Co-developed-by: Eillon <yezhenyu2@huawei.com>
+Signed-off-by: Eillon <yezhenyu2@huawei.com>
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/include/asm/cpucaps.h     |  2 ++
- arch/arm64/include/asm/kvm_pgtable.h | 20 ++++++++++++++++++++
- arch/arm64/kvm/hyp/pgtable.c         | 14 +++++++++++---
- arch/arm64/kvm/mmu.c                 | 28 +++++++++++++++++++---------
- arch/arm64/kvm/nested.c              |  1 +
- arch/arm64/kvm/ptdump.c              | 27 +++++++++++++++++++++++----
- 6 files changed, 76 insertions(+), 16 deletions(-)
+ arch/arm64/include/asm/cpufeature.h |  5 +++++
+ arch/arm64/kernel/cpufeature.c      | 12 ++++++++++++
+ arch/arm64/tools/cpucaps            |  1 +
+ 3 files changed, 18 insertions(+)
 
-diff --git a/arch/arm64/include/asm/cpucaps.h b/arch/arm64/include/asm/cpucaps.h
-index 0c3bfbe99aad..3235a162aeed 100644
---- a/arch/arm64/include/asm/cpucaps.h
-+++ b/arch/arm64/include/asm/cpucaps.h
-@@ -46,6 +46,8 @@ cpucap_is_possible(const unsigned int cap)
- 		return IS_ENABLED(CONFIG_ARM64_GCS);
- 	case ARM64_HAFT:
- 		return IS_ENABLED(CONFIG_ARM64_HAFT);
-+	case ARM64_HW_DBM:
-+		return IS_ENABLED(CONFIG_ARM64_HW_AFDBM);
- 	case ARM64_UNMAP_KERNEL_AT_EL0:
- 		return IS_ENABLED(CONFIG_UNMAP_KERNEL_AT_EL0);
- 	case ARM64_WORKAROUND_843419:
-diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
-index 808cdec41d8a..922086844166 100644
---- a/arch/arm64/include/asm/kvm_pgtable.h
-+++ b/arch/arm64/include/asm/kvm_pgtable.h
-@@ -101,12 +101,32 @@ typedef u64 kvm_pte_t;
+diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
+index 7d7b8eb7f72f..e8d9bcc2291e 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -892,6 +892,11 @@ static inline bool system_supports_haft(void)
+ 	return cpus_have_final_cap(ARM64_HAFT);
+ }
 
- #define KVM_PTE_LEAF_ATTR_HI_S2_XN	GENMASK(54, 53)
-
-+#define KVM_PTE_LEAF_ATTR_HI_S2_DBM	BIT(51)
-+
- #define KVM_PTE_LEAF_ATTR_HI_S1_GP	BIT(50)
-
- #define KVM_PTE_LEAF_ATTR_S2_PERMS	(KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R | \
- 					 KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W | \
-+					 KVM_PTE_LEAF_ATTR_HI_S2_DBM | \
- 					 KVM_PTE_LEAF_ATTR_HI_S2_XN)
-
-+static inline bool kvm_supports_hafdbs(void)
++static inline bool system_supports_hdbss(void)
 +{
-+	/*
-+	 * VHE only, as the dirty-mode update and the HDBSS paths are
-+	 * implemented in host context, which is EL2 only on VHE.
-+	 */
-+	return cpucap_is_possible(ARM64_HW_DBM) && has_vhe() &&
-+		!cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC03_CPU_38) &&
-+		cpus_have_final_cap(ARM64_HW_DBM);
++	return cpus_have_final_cap(ARM64_HAS_HDBSS);
 +}
 +
-+static inline kvm_pte_t kvm_pgtable_stage2_write_attr(void)
+ static __always_inline bool system_supports_mpam(void)
+ {
+ 	return alternative_has_cap_unlikely(ARM64_MPAM);
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index 64c333fc1064..c7acf76dc6c8 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2001,6 +2001,11 @@ static bool hvhe_possible(const struct arm64_cpu_capabilities *entry,
+ 	return arm64_test_sw_feature_override(ARM64_SW_FEATURE_OVERRIDE_HVHE);
+ }
+
++static bool has_vhe_hdbss(const struct arm64_cpu_capabilities *entry, int scope)
 +{
-+	return kvm_supports_hafdbs() ? KVM_PTE_LEAF_ATTR_HI_S2_DBM :
-+	       KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
++	return is_kernel_in_hyp_mode() && has_cpuid_feature(entry, scope);
 +}
 +
- /* pKVM invalid pte encodings */
- #define KVM_INVALID_PTE_TYPE_MASK	GENMASK(63, 60)
- #define KVM_INVALID_PTE_ANNOT_MASK	~(KVM_PTE_VALID | \
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 48a275eea53c..d568eba9e69c 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -754,7 +754,10 @@ static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot p
- 	if (prot & KVM_PGTABLE_PROT_R)
- 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
-
--	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
-+	if (prot & KVM_PGTABLE_PROT_W)
-+		attr |= kvm_pgtable_stage2_write_attr();
-+
-+	if (prot & KVM_PGTABLE_PROT_DIRTY)
- 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
-
- 	if (!kvm_lpa2_is_enabled())
-@@ -776,8 +779,10 @@ enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
-
- 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R)
- 		prot |= KVM_PGTABLE_PROT_R;
-+	if (pte & kvm_pgtable_stage2_write_attr())
-+		prot |= KVM_PGTABLE_PROT_W;
- 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W)
--		prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
-+		prot |= KVM_PGTABLE_PROT_DIRTY;
-
- 	switch (FIELD_GET(KVM_PTE_LEAF_ATTR_HI_S2_XN, pte)) {
- 	case 0b00:
-@@ -1402,7 +1407,10 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
- 	if (prot & KVM_PGTABLE_PROT_R)
- 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
-
--	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
-+	if (prot & KVM_PGTABLE_PROT_W)
-+		set |= kvm_pgtable_stage2_write_attr();
-+
-+	if (prot & KVM_PGTABLE_PROT_DIRTY)
- 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
-
- 	if (prot & KVM_PGTABLE_PROT_X) {
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index c21a7763d9de..a399b2445173 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1302,7 +1302,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
- 	struct kvm_pgtable *pgt = mmu->pgt;
- 	enum kvm_pgtable_prot prot = KVM_PGTABLE_PROT_DEVICE |
- 				     KVM_PGTABLE_PROT_R |
--				     (writable ? KVM_PGTABLE_PROT_W : 0);
-+				     (writable ?
-+				      (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY) :
-+				      0);
-
- 	if (kvm_vm_hyp_is_distrusting(kvm))
- 		return -EPERM;
-@@ -1684,7 +1686,7 @@ static enum kvm_pgtable_prot adjust_nested_fault_perms(struct kvm_s2_trans *nest
- 						       enum kvm_pgtable_prot prot)
+ bool cpu_supports_bbml3(void)
  {
- 	if (!kvm_s2_trans_writable(nested))
--		prot &= ~KVM_PGTABLE_PROT_W;
-+		prot &= ~(KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY);
- 	if (!kvm_s2_trans_readable(nested))
- 		prot &= ~KVM_PGTABLE_PROT_R;
-
-@@ -1786,7 +1788,7 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
- 	}
-
- 	if (!(s2fd->memslot->flags & KVM_MEM_READONLY))
--		prot |= KVM_PGTABLE_PROT_W;
-+		prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
-
- 	if (s2fd->nested)
- 		prot = adjust_nested_fault_perms(s2fd->nested, prot);
-@@ -1832,7 +1834,7 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
- 	kvm_fault_unlock(kvm);
- 	kfree(mapping);
-
--	if ((prot & KVM_PGTABLE_PROT_W) && !ret)
-+	if ((prot & KVM_PGTABLE_PROT_DIRTY) && !ret)
- 		mark_page_dirty_in_slot(kvm, s2fd->memslot, canonical_gfn);
-
- 	if (ret == -EAGAIN)
-@@ -2110,10 +2112,17 @@ static int kvm_s2_fault_compute_prot(const struct kvm_s2_fault_desc *s2fd,
-
- 	*prot = KVM_PGTABLE_PROT_R;
-
--	if (s2vi->map_writable && (s2vi->device ||
--				   !memslot_is_logging(s2fd->memslot) ||
--				   kvm_s2_fault_is_write(s2fd)))
--		*prot |= KVM_PGTABLE_PROT_W;
-+	if (s2vi->map_writable) {
-+		if (s2vi->device || !memslot_is_logging(s2fd->memslot) ||
-+		    kvm_s2_fault_is_write(s2fd)) {
-+			*prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
-+		} else if (kvm_supports_hafdbs()) {
-+			/* Logging read fault: map writable-clean. */
-+			*prot |= KVM_PGTABLE_PROT_W;
-+		}
-+
-+		/* Without HAFDBS a logging read fault stays read-only. */
-+	}
-
- 	if (s2fd->nested)
- 		*prot = adjust_nested_fault_perms(s2fd->nested, *prot);
-@@ -2147,6 +2156,7 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
- {
- 	enum kvm_pgtable_walk_flags flags = KVM_PGTABLE_WALK_SHARED;
- 	struct kvm_guest_s2_mapping *mapping = NULL;
-+	bool dirty = prot & KVM_PGTABLE_PROT_DIRTY;
- 	bool writable = prot & KVM_PGTABLE_PROT_W;
- 	struct kvm *kvm = s2fd->vcpu->kvm;
- 	phys_addr_t canonical_ipa;
-@@ -2234,7 +2244,7 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
- 	kfree(mapping);
-
- 	/* Mark the page dirty only if the fault is handled successfully. */
--	if (writable && !ret)
-+	if (dirty && !ret)
- 		mark_page_dirty_in_slot(kvm, s2fd->memslot,
- 					gpa_to_gfn(canonical_ipa));
-
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 98ab98615d73..f0b137add680 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -382,6 +382,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
- 		(ipa & GENMASK_ULL(addr_bottom - 1, 0));
- 	out->output = paddr;
- 	out->block_size = 1UL << ((3 - level) * stride + wi->pgshift);
-+	/* L1 keeps the legacy encoding, where S2AP[1] is the write bit. */
- 	out->readable = desc & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
- 	out->writable = desc & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
- 	out->level = level;
-diff --git a/arch/arm64/kvm/ptdump.c b/arch/arm64/kvm/ptdump.c
-index 9f0aebacea5b..2b95ee389de9 100644
---- a/arch/arm64/kvm/ptdump.c
-+++ b/arch/arm64/kvm/ptdump.c
-@@ -26,7 +26,7 @@ struct kvm_ptdump_guest_state {
- 	struct ptdump_pg_level	level[KVM_PGTABLE_MAX_LEVELS];
- };
-
--static const struct ptdump_prot_bits stage2_pte_bits[] = {
-+static struct ptdump_prot_bits stage2_pte_bits[] = {
- 	{
- 		.mask	= PTE_VALID,
- 		.val	= PTE_VALID,
-@@ -40,11 +40,17 @@ static const struct ptdump_prot_bits stage2_pte_bits[] = {
- 		.clear	= " ",
+ 	/*
+@@ -2694,6 +2699,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
+ 		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, HAFT)
  	},
- 	{
--		.mask	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
--		.val	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
-+		.mask	= KVM_PTE_LEAF_ATTR_HI_S2_DBM,
-+		.val	= KVM_PTE_LEAF_ATTR_HI_S2_DBM,
- 		.set	= "W",
- 		.clear	= " ",
- 	},
+ #endif
 +	{
-+		.mask	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
-+		.val	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
-+		.set	= "D",
-+		.clear	= "C",
++		.desc = "Hardware dirty state tracking structure (HDBSS)",
++		.type = ARM64_CPUCAP_SYSTEM_FEATURE,
++		.capability = ARM64_HAS_HDBSS,
++		.matches = has_vhe_hdbss,
++		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, HDBSS)
 +	},
  	{
- 		.mask	= KVM_PTE_LEAF_ATTR_HI_S2_XN,
- 		.val	= 0b00UL << __bf_shf(KVM_PTE_LEAF_ATTR_HI_S2_XN),
-@@ -99,8 +105,21 @@ static int kvm_ptdump_build_levels(struct ptdump_pg_level *level, u32 start_lvl)
- 		return -EINVAL;
-
- 	mask = 0;
--	for (i = 0; i < ARRAY_SIZE(stage2_pte_bits); i++)
-+	for (i = 0; i < ARRAY_SIZE(stage2_pte_bits); i++) {
-+		/*
-+		 * Without FEAT_HAFDBS, S2AP[1] is the write permission,
-+		 * so relabel that entry.  The entry is found by mask
-+		 * rather than position, and the DBM entry needs no
-+		 * change, as the bit is RES0 and never set.
-+		 */
-+		if (!kvm_supports_hafdbs() &&
-+		    stage2_pte_bits[i].mask ==
-+		    KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W) {
-+			stage2_pte_bits[i].set = "W";
-+			stage2_pte_bits[i].clear = " ";
-+		}
- 		mask |= stage2_pte_bits[i].mask;
-+	}
-
- 	for (i = start_lvl; i < KVM_PGTABLE_MAX_LEVELS; i++) {
- 		snprintf(level[i].name, sizeof(level[i].name), "%u", i);
+ 		.desc = "CRC32 instructions",
+ 		.capability = ARM64_HAS_CRC32,
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd09..ea541d733693 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -72,6 +72,7 @@ HAS_VA52
+ HAS_VIRT_HOST_EXTN
+ HAS_WFXT
+ HAS_XNX
++HAS_HDBSS
+ HAFT
+ HW_DBM
+ KVM_HVHE
 --
 2.33.0
 
