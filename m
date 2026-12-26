@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798265944;
-	b=3iXZnpQY/q08S41DB/1maR9YlZmMHiMOkXdaOA3lvIY1sPVHZy/6lYzeL1cYraRF6yLo
-	 cAw5MlfkMJiXO0HpQdcc3/CMfO2h/oWZOYUgQ94dDTz8BbSwNiQ6b8mEQU09mtJTM9Ikm
-	 zvb5cYQsLC0/1Q8bUCq+U/8pPg3ZqHWwsmM5Xmq7WYIxAXqcjIM6FEGqQL7kHvvr+OEd/
-	 LyPxofhP8JVCxkAlT+HY6R3F0imqVcY7nYGCoNm6uQsIBgXOSFvy+c+iA5p9C/C5pO0+P
-	 SJ9gI8OGgnRIKCTT9zeTZJewPHB1Wc9mAvkSVF3LtzYb1wkxJnCrtFUJ2meZJO8a47g==
+	t=1798265971;
+	b=M60UbFmN//9sHvgo+O/8+qyeeaMVppLrj9luiLBYrJ85HE2utiuFNedyaONTMsc8Vz3e
+	 X3v6pzvJxUFynnXybAq1w7rwu/OrnNrgSQzonGb+y5JCTXpdhLVh1lTxNM6xcdBuoW8R/
+	 4DUCF4U6yQrktfreW1/Me2UmB/w5YqAlkd6BY2VfhLNW8Yp5S6nAgp8aC2FKbYWbU5JXp
+	 6+CCZJCqxnT8sAY9ey50dWC0IQcw+uc6KHUZSBO9IlfEznAYyglkIya8xZXehL8ibb6Nx
+	 txBy7cpa+El8mvFh9v/6zDI36ZKKl2Ur+IJWT88MCNCS7yHjYmkw5LFqW6Pdmt+UfMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798265944;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=b3H4PvbGNjJrdq+Lk7q6oYkc3i18ZjrwvBrvk77nqzs=;
-	b=s7Ga7ziH0Rr4Cq6ukBe8ftoxwIAGriMjTOF50i/jAGTnYxcAZeWsoYdnm7ErgvpXNnf1
-	 s2+F4nAuCt8hqWT2KRdfaEOac9v8Ax1nCOmaQLQxBcqyP/2mnTqApJVOutK0PF7KpOTD7
-	 UXWUsnoGnQ2PszT4kNzMminVCKaiLwL+B35YhwHhQ2MXIF77LLahz1Y1CPe5LMTfYBtD/
-	 b5STbBFhk7DNE7r722WXOvPcjvkugRaDavoTxX2L2Acq+xf72MyZX9ygJWMYZfXQPYo8a
-	 2/YqYoW6wCz3a6ObK2d4s31qGdPiQStFht7+6h4WnB82QEL8tMwcZEY8mgAduRAn2/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798265971;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uu1VOTAdtevTYfyU8koVFDT7b5gGVJLlBY/U1Euk6fY=;
+	b=5jwGKBcyyu/yxVlioA+qu4ZTKyEML8Iiuz9/N8BfZIf2ghkTrHivVSuzrcD8d/i4JSbI
+	 dlfrNwFDUFAuGPpcAS8tX/UeEr+iIOuInzTY2BCpJ46EVhfpTxKdZBO4GS8Y8DhsRhLXX
+	 u81ht8LdKIb205lCt0kyEbSnyuCpY4z0euHtfj9C7x0mito0rECi1306r2HDqisR5fWhr
+	 lRV/bhYba5uVcHQI/zLqvIAkpxsNtclVqrFlKmt2mJ3SVe7s6qZ4PJ1Fsd63ay8NShy2a
+	 XgLb7SmoSbDsXTmZZTpoE9v80hluwFAbJoIGyiy6cs9d0gBU4gIIeEgwEnJ+qksX/Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSQnjHGi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UndpZdQ2;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B766E606A31A
-	for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 06:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C4D606A31A
+	for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 06:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C4D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSQnjHGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397AF1F000DA;
-	Sat, 26 Dec 2026 06:19:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798265944;
-	bh=b3H4PvbGNjJrdq+Lk7q6oYkc3i18ZjrwvBrvk77nqzs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KSQnjHGimWUE9+JXwTIAqkSPChP4udEttU0AERPswGLemh51RVySyB2ZhaKzr8zOp
-	 zccjRKqLmNqdkT55/5R5YSHGEW3oU3asYtpYnXJ8FGvvaZsKAYcPfHxvz9dFkMiNyR
-	 vBDhb/eT7ErAr7L92TEJWHglO2rViHFlDoPBMswXykNBVT1Qi/O50kTW9UbReTs71s
-	 tBmDXRtlYcQIuKf6wp3MronTtNQBw7Y1ZDsles0yme60KlTGVjhr6ehfGFuu3IABDb
-	 idzgGs6azrhIk5l5+k2qCjuZfjUg+xFWAezROIVef7Fhx01fFAXcMMoejMPxmhItGc
-	 KqGmIpHvNaxDg==
-Message-ID: <sashiko-outbox-288700@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: selftests: Add a RISC-V read-only memslot test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Yuhang.chen <yhchen312@gmail.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261226060438.1148541-1-yhchen312@gmail.com>
-References: <20261226060438.1148541-1-yhchen312@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UndpZdQ2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uu
+	1VOTAdtevTYfyU8koVFDT7b5gGVJLlBY/U1Euk6fY=; b=UndpZdQ2dIApZ3QRxK
+	p+e5vN6QS0jbD76iE0xddSleRrl533qLx1Lmu6i0VbcrrT03sNGEqo94kDmxx4t3
+	UNFUiACOi5hvza+i9FPGG/peBQgEVMtUNp8Uex5KXZLPfu3oajna8eEaFM7FgHHp
+	YI0kuWIiy3iBvf4XsP+/ZBSrI=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCHKjcUXC9r7dfEOA--.22016S2;
+	Sat, 26 Dec 2026 14:18:11 +0800 (CST)
+From: xin guo <m18700951735@163.com>
+To: qemu-devel@nongnu.org
+Cc: pbonzini@redhat.com,
+	mtosatti@redhat.com,
+	kvm@vger.kernel.org,
+	m18700951735@163.com
+Subject: [PATCH] target/i386/kvm: Set HV_PERF_MONITOR_AVAILABLE when vPMU is enabled
+Date: Sat, 26 Dec 2026 14:17:54 +0800
+Message-ID: <20261226061754.1699696-1-m18700951735@163.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,75 +61,38 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 06:19:03 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgCHKjcUXC9r7dfEOA--.22016S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrur15XF1fKr18Wr4fZry3twb_yoWfJwcEka
+	y7Kr4rGrWYqrsrtay7Cw15Cr12vr1fCwn3ua1DKFs0k34kJa98X3yqg3Z7Xry8Za17Cwn8
+	A3y7Wr93Kr43KjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRiHUD5UUUUU==
+X-CM-SenderInfo: jpryliyqzvilitv6il2tof0z/xtbC6QPFDGsvXCOwNwAA3f
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/kvm: missing cross-hart icache flush in
-  readonly_memslot_test
---
+When vPMU is available, set HV_PERF_MONITOR_AVAILABLE (CPUID
+0x40000003 EDX[2]) in the Hyper-V features leaf.
+Windows HAL checks this bit to select the hardware PMU profile source
+over DefaultProfileInterface.
 
-commit 60f247bc426b190a2889b2dec50c7ba69d94257d
-Author: Yuhang.chen <yhchen312@gmail.com>
+Signed-off-by: xin guo <m18700951735@163.com>
+---
+ target/i386/kvm/kvm.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-KVM: selftests: Add a RISC-V read-only memslot test
+diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+index 302621f30a..46a945d1e4 100644
+--- a/target/i386/kvm/kvm.c
++++ b/target/i386/kvm/kvm.c
+@@ -1614,6 +1614,9 @@ static int hyperv_fill_cpuids(CPUState *cs,
+ 
+     /* Not exposed by KVM but needed to make CPU hotplug in Windows work */
+     c->edx |= HV_CPU_DYNAMIC_PARTITIONING_AVAILABLE;
++    if (cpu->enable_pmu) {
++        c->edx |= HV_PERF_MONITOR_AVAILABLE;
++    }
+ 
+     c = &cpuid_ent[cpuid_i++];
+     c->function = HV_CPUID_ENLIGHTMENT_INFO;
+-- 
+2.43.7
 
-This commit adds a RISC-V KVM selftest that verifies reading, executing
-code, and handling MMIO write exits on a read-only memslot.
-
-> diff --git a/tools/testing/selftests/kvm/riscv/readonly_memslot_test.c b/=
-tools/testing/selftests/kvm/riscv/readonly_memslot_test.c
-> new file mode 100644
-> index 0000000000000..0f73008b83f5a
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/riscv/readonly_memslot_test.c
-
-[ ... ]
-
-> +static void guest_code(gva_t gva)
-> +{
-> +	u32 *data =3D (u32 *)gva;
-> +	int (*func)(void);
-> +
-> +	func =3D (void *)(gva + CODE_OFFSET);
-> +
-> +	GUEST_ASSERT_EQ(READ_ONCE(*data), INITIAL_VALUE);
-> +	asm volatile("fence.i" ::: "memory");
-> +	GUEST_ASSERT_EQ(func(), CODE_RESULT);
-
-[ ... ]
-
-> +	/* Keep the host mapping writable to test the memslot protection. */
-> +	data =3D addr_gpa2hva(vm, TEST_GPA);
-> +	*data =3D INITIAL_VALUE;
-> +	memcpy((u8 *)data + CODE_OFFSET, insns, sizeof(insns));
-
-[Severity: Low]
-Does this need a cross-hart instruction cache flush after copying insns?
-
-vm_userspace_mem_region_add() maps the host backing without PROT_EXEC, so
-mm->context.icache_stale_mask remains clear, and kvm_riscv_mmu_map() maps
-the G-stage page executable without flushing the icache.  The bare fence.i
-in guest_code() only synchronizes instruction fetch on the current hart:
-
-CPU0 (vCPU)                       CPU1 (vCPU after migration)
-guest_code()
-  fence.i
-  <preempt / migrate to CPU1>
-                                  switch_mm() -> flush_icache_deferred()
-                                    (icache_stale_mask clear, no flush)
-                                  kvm_riscv_local_tlb_sanitize()
-                                    (TLB flush only, no fence.i)
-                                  func()  <-- fetches stale icache
-
-On SMP RISC-V hardware with non-coherent instruction caches, migrating the
-vCPU thread in that window can cause sporadic test failures with an
-unexpected trap or a wrong return value from func().
-
-Calling __builtin___clear_cache() on the copied instructions in main()
-invokes sys_riscv_flush_icache() and populates mm->context.icache_stale_mask
-so any hart the vCPU later migrates to flushes its icache.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226060438.1148=
-541-1-yhchen312@gmail.com?part=3D1
