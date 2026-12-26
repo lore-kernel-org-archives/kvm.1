@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798272156;
-	b=4RHGYOJHdgDUjHw+IRRQT6u6O25qjHEd+dtVFzzmQn8HcPDIKkv++CD2pn2uonepRqNd
-	 QLj5pu2uiAVr+0ST10EbvXJkWI/fU+TruJuXwHqNSqHXcxI7NZtKLV0UzfMV+sHemPBdj
-	 mcD6zW+EjWFWlBAULz0VnWxJDvtELpgz4uaJoTv8UrYnUtoFH4qbo9Q/YQ7aMx2+rWMhi
-	 rwbJDIFZJFjx0L4qWwPYysYJTmUA4eI/Zq9CFqE89moOYGk0UL4fVrqSp6T3pR01YIwfO
-	 9hoCrqfKJD2pjGUhpsUUh+r0GvQM5EgGgwKbHES5gyaiN7roNyk4HZqKLOtsea4I2yA==
+	b=D4KJXCDFmxd9GoMRBH7S47UFI0y24ua6G1hoBEU/JmNHE2tK+fYE0YnhBJ5eyUHJtIrj
+	 UMp1unQYeD7DpY3HIqDzLS43GVgdtUCwAs5mdvBGQ2W+vFqXDHDOIH2nh5n/2ene3UOEv
+	 KDJnGTA/wfEqTuYJx3AYS8KHd9L+1dSloEBu8fb04x49C/T+AKrVFkSnPOnjXwn8a/oZq
+	 8ng4gkUMUG+f2R5HPuAOEp0WiEKhd6PCxCp09jxz4EQiFtaszmXOLsgUkl7hsAvYBHIZJ
+	 bDYGxqspuAsZvsY6OCKncE1vyMHQWa5uTyZ0egKxiTgXm48SakOOTeLA2sXogEWQirg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798272156;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=cxeUOG59CczYnTfzuGb769d9iDVphFsathXVHbNBIOY=;
-	b=QF5wMnYBRNYQoaBiUriH/qW4nE/WsKsHrHqk+03r/n4+lcP3QVGjejMwTQ0I3OGY7kXE
-	 BZ6PJc0YYzCNHKEQyxO8JMwHzqlMINC+jrfu1A606I7feoHXb6W34Wj5y7tSSYhvdJt/+
-	 XIZ7DkJTnXNLXp1KiC07Dgz8zxJlOZ4t0LvKcX6WBxIejF/tf9wY9BBILkn4HaTI2V24y
-	 Yl7RlSQSbf3z6zzlDzRtZQiepuFS0Ov2jNSx4RY0x3TvsAV27E0pvWnZjuCjolQGFUDfD
-	 yTfdNLPdQW5c5q0zjJmdOPBcSGTBfabG1VxaN7dhiAW1szGFZ9HOXoHky0Hk8FJADbw==
+	bh=Qp4XbLun1TKm9KhH0a3KdnYTKsZiofBjfnHZiaku3tE=;
+	b=dpVIw7XJfr/36TOH6mObRsMxE775WO+fs1a28ndX6bVtEKgncBRCaNl8kwLkWZzsqHY3
+	 eM3FS44UQkRV1gJmHWQGIntg0L8P4tDlk+6hiUh6M2pyAsLSyRCVUtLr5JhA+iapGJr7o
+	 E90kWmfwdurmxK8AjHj9KvCrKhUR3A/F4zPHjRkLtDZXTa+nsgYVzmvwKFvq5NiSsMXe9
+	 goAqzNv9G3XO5QrhSbC1ps8kFOrfr+t0urIcCRanNnQg9GJJwRSW862GmeFyujWRiknce
+	 Y0kEZUL3Vyq/kp9wiGkF+VpFLsFIc1LmUmI0dNbTiVlLf25aXmUSipXzY2BH1bq0GHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vbK7UFVq;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LBE65J42;
 	arc=none smtp.remote-ip=113.46.200.227
 Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6F3606A321;
-	Sat, 26 Dec 2026 08:02:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6F3606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7ED606A320;
+	Sat, 26 Dec 2026 08:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7ED606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vbK7UFVq
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LBE65J42
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=cxeUOG59CczYnTfzuGb769d9iDVphFsathXVHbNBIOY=;
-	b=vbK7UFVq2HozYqwQLaFkaGBDrpyve2dPWS1MonLPrKNl8sOMDrwLSSM2AKih858m1rryGaJGS
-	j7I/jOhQjP94ZTqtFR2gQNeLMefBxsuDkfyQlfpXIAtf+SJ7KUrRHkhq7lMS2aY69EggOcpfDG7
-	go8v+mazzcaauZq5fGJS+Qk=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQz1GdfznTV6;
-	Sat, 26 Dec 2026 16:00:59 +0800 (CST)
+	bh=Qp4XbLun1TKm9KhH0a3KdnYTKsZiofBjfnHZiaku3tE=;
+	b=LBE65J42nLJ1U+dxeQWcI9kCmwzkF2tD8m60pdCDTSAoBbDIVWpXODF1G6dJwyYEDeH/qAcY0
+	hcXk53gF+Yw0eg+eyJPjqXy2Otp9dmcRu0Anv5449CNCUMetOOUHJH/cHbvZJ2QXiIEZQxx19fq
+	fUF4LZ8MbBf5PsyJW+p/4BQ=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQr5RXgznTV6;
+	Sat, 26 Dec 2026 16:00:52 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id 266DC40563;
-	Sat, 26 Dec 2026 16:02:33 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id B7E2B40563;
+	Sat, 26 Dec 2026 16:02:26 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:32 +0800
+ 2026 16:02:25 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 08/13] KVM: arm64: Handle HDBSS faults
-Date: Sat, 26 Dec 2026 16:02:18 +0800
-Message-ID: <20261226080223.1666764-9-zhengtian10@huawei.com>
+Subject: [PATCH v6 01/13] KVM: arm64: Add KVM_PGTABLE_PROT_DIRTY
+Date: Sat, 26 Dec 2026 16:02:11 +0800
+Message-ID: <20261226080223.1666764-2-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -85,109 +85,95 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 
-From: Eillon <yezhenyu2@huawei.com>
+From: Leonardo Bras <leo.bras@arm.com>
 
-Once the buffer is full, hardware stops promoting writable-clean
-descriptors and raises a stage-2 Permission fault with
-ESR_EL2.ISS2.HDBSSF instead. Failed HDBSS accesses, such as external
-aborts and granule protection faults, are reported the same way.
+Introduce the concept of a dirty stage-2 mapping ahead of the
+encoding change. KVM_PGTABLE_PROT_DIRTY aliases to S2AP[1] alongside
+KVM_PGTABLE_PROT_W, so the generated descriptors are unchanged.
 
-Dispatch from kvm_handle_guest_abort() via the new esr_iss2_is_hdbssf()
-helper. FSC == OK means the exit path already flushed, so resume the
-guest. Any other FSC is an error, so clear it and report -EFAULT.
+With the alias in place, either prot bit maps to S2AP[1], and a
+descriptor with S2AP[1] set decodes to PROT_W | PROT_DIRTY, the
+legacy meaning of the bit, where writable implies dirty.
 
-Signed-off-by: Eillon <yezhenyu2@huawei.com>
+The descriptor encoding is split in the next commit, on systems
+whose hardware supports it.
+
+Link: https://lore.kernel.org/all/20260901171558.2674031-3-leo.bras@arm.com/
+Suggested-by: Oliver Upton <oupton@kernel.org>
+Signed-off-by: Leonardo Bras <leo.bras@arm.com>
+[zhengtian: introduce the dirty state ahead of the encoding switch]
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/include/asm/esr.h           |  5 +++++
- arch/arm64/include/asm/kvm_dirty_bit.h |  1 +
- arch/arm64/kvm/dirty_bit.c             | 25 +++++++++++++++++++++++++
- arch/arm64/kvm/mmu.c                   |  4 ++++
- 4 files changed, 35 insertions(+)
+ arch/arm64/include/asm/kvm_pgtable.h | 9 ++++++---
+ arch/arm64/kvm/hyp/pgtable.c         | 6 +++---
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/include/asm/esr.h b/arch/arm64/include/asm/esr.h
-index a584f88dbaf9..1c6c323afad9 100644
---- a/arch/arm64/include/asm/esr.h
-+++ b/arch/arm64/include/asm/esr.h
-@@ -438,6 +438,11 @@
- #ifndef __ASSEMBLER__
- #include <linux/types.h>
+diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
+index b674095042d7..808cdec41d8a 100644
+--- a/arch/arm64/include/asm/kvm_pgtable.h
++++ b/arch/arm64/include/asm/kvm_pgtable.h
+@@ -270,6 +270,7 @@ enum kvm_pgtable_stage2_flags {
+  * @KVM_PGTABLE_PROT_X:		Privileged and unprivileged execute permission.
+  * @KVM_PGTABLE_PROT_W:		Write permission.
+  * @KVM_PGTABLE_PROT_R:		Read permission.
++ * @KVM_PGTABLE_PROT_DIRTY:	Dirty attribute.
+  * @KVM_PGTABLE_PROT_DEVICE:	Device attributes.
+  * @KVM_PGTABLE_PROT_NORMAL_NC:	Normal noncacheable attributes.
+  * @KVM_PGTABLE_PROT_SW0:	Software bit 0.
+@@ -284,9 +285,10 @@ enum kvm_pgtable_prot {
+ 						  KVM_PGTABLE_PROT_UX,
+ 	KVM_PGTABLE_PROT_W			= BIT(2),
+ 	KVM_PGTABLE_PROT_R			= BIT(3),
++	KVM_PGTABLE_PROT_DIRTY			= BIT(4),
 
-+static inline bool esr_iss2_is_hdbssf(unsigned long esr)
-+{
-+	return !!(ESR_ELx_ISS2(esr) & ESR_ELx_HDBSSF);
-+}
-+
- static __always_inline bool esr_trap_is_iabt(unsigned long esr)
- {
- 	return ESR_ELx_EC(esr) == ESR_ELx_EC_IABT_LOW;
-diff --git a/arch/arm64/include/asm/kvm_dirty_bit.h b/arch/arm64/include/asm/kvm_dirty_bit.h
-index 5d89cfe99986..0b5c0f98a518 100644
---- a/arch/arm64/include/asm/kvm_dirty_bit.h
-+++ b/arch/arm64/include/asm/kvm_dirty_bit.h
-@@ -24,6 +24,7 @@ static inline bool kvm_hdbss_enabled(struct kvm *kvm)
- }
+-	KVM_PGTABLE_PROT_DEVICE			= BIT(4),
+-	KVM_PGTABLE_PROT_NORMAL_NC		= BIT(5),
++	KVM_PGTABLE_PROT_DEVICE			= BIT(5),
++	KVM_PGTABLE_PROT_NORMAL_NC		= BIT(6),
 
- void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu);
-+int kvm_handle_hdbss_fault(struct kvm_vcpu *vcpu);
+ 	KVM_PGTABLE_PROT_SW0			= BIT(55),
+ 	KVM_PGTABLE_PROT_SW1			= BIT(56),
+@@ -294,7 +296,8 @@ enum kvm_pgtable_prot {
+ 	KVM_PGTABLE_PROT_SW3			= BIT(58),
+ };
 
- int kvm_arm_vcpu_alloc_hdbss(struct kvm_vcpu *vcpu);
- void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu);
-diff --git a/arch/arm64/kvm/dirty_bit.c b/arch/arm64/kvm/dirty_bit.c
-index 75dc9dfe6718..c1dee79c401b 100644
---- a/arch/arm64/kvm/dirty_bit.c
-+++ b/arch/arm64/kvm/dirty_bit.c
-@@ -111,3 +111,28 @@ void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu)
- 	vcpu->arch.hdbss.hdbssprod_el2 = prod;
- 	isb();
- }
-+
-+int kvm_handle_hdbss_fault(struct kvm_vcpu *vcpu)
-+{
-+	u64 prod;
-+	u64 fsc;
-+
-+	if (WARN_ON_ONCE(!system_supports_hdbss()))
-+		return -EFAULT;
-+
-+	prod = read_sysreg_s(SYS_HDBSSPROD_EL2);
-+	fsc = FIELD_GET(HDBSSPROD_EL2_FSC_MASK, prod);
-+
-+	if (fsc == HDBSSPROD_EL2_FSC_OK)
-+		/* Buffer full: the exit path drained it before handle_exit. */
-+		return 1;
-+
-+	WARN_ONCE(fsc != HDBSSPROD_EL2_FSC_ExternalAbort &&
-+		  fsc != HDBSSPROD_EL2_FSC_GPF,
-+		  "Unexpected HDBSS fault type, FSC: 0x%llx (prod=0x%llx, vcpu=%d)\n",
-+		  fsc, prod, vcpu->vcpu_id);
-+
-+	/* Clear FSC so hardware dirty state updates can resume. */
-+	write_sysreg_s(prod & ~HDBSSPROD_EL2_FSC_MASK, SYS_HDBSSPROD_EL2);
-+	return -EFAULT;
-+}
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index a399b2445173..c1f733d7d2a4 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -17,6 +17,7 @@
- #include <asm/pgalloc.h>
- #include <asm/cacheflush.h>
- #include <asm/kvm_arm.h>
-+#include <asm/kvm_dirty_bit.h>
- #include <asm/kvm_mmu.h>
- #include <asm/kvm_pgtable.h>
- #include <asm/kvm_pkvm.h>
-@@ -2431,6 +2432,9 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
- 	if (KVM_BUG_ON(ipa == INVALID_GPA, kvm))
- 		return -EFAULT;
+-#define KVM_PGTABLE_PROT_RW	(KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W)
++#define KVM_PGTABLE_PROT_RW	(KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W | \
++				 KVM_PGTABLE_PROT_DIRTY)
+ #define KVM_PGTABLE_PROT_RWX	(KVM_PGTABLE_PROT_RW | KVM_PGTABLE_PROT_X)
 
-+	if (esr_iss2_is_hdbssf(esr))
-+		return kvm_handle_hdbss_fault(vcpu);
-+
- 	is_iabt = esr_trap_is_iabt(esr);
+ #define PKVM_HOST_MEM_PROT	KVM_PGTABLE_PROT_RWX
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 45bb3247312c..48a275eea53c 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -754,7 +754,7 @@ static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot p
+ 	if (prot & KVM_PGTABLE_PROT_R)
+ 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
 
- 	if (esr_fsc_is_translation_fault(esr)) {
+-	if (prot & KVM_PGTABLE_PROT_W)
++	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
+ 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
+
+ 	if (!kvm_lpa2_is_enabled())
+@@ -777,7 +777,7 @@ enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
+ 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R)
+ 		prot |= KVM_PGTABLE_PROT_R;
+ 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W)
+-		prot |= KVM_PGTABLE_PROT_W;
++		prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
+
+ 	switch (FIELD_GET(KVM_PTE_LEAF_ATTR_HI_S2_XN, pte)) {
+ 	case 0b00:
+@@ -1402,7 +1402,7 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
+ 	if (prot & KVM_PGTABLE_PROT_R)
+ 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+
+-	if (prot & KVM_PGTABLE_PROT_W)
++	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
+ 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
+
+ 	if (prot & KVM_PGTABLE_PROT_X) {
 --
 2.33.0
 
