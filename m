@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798272161;
-	b=WtdJArUrLQtDHNtAcHTEfkZRuSUiwvEOZ2cJOZ6/GjJ9tnW8f07KhQMHG4EYdLeV0wip
-	 n/DVNYrsdCV75crLIRaWdSlRgEZAQFxKz2ny1JJm84TaU0UUdTIZ+fGsc23L2dRzSUM1g
-	 hI+xRpXRbMom/1f090ncwyBvdl0tcFKBmxueY/pih01jZzyNKN8rJGkOYRMDFOrU3rEmD
-	 atRxg8WNNROjUFzx4n1kdxi6wlX4euX74cbhm8RQegvnHvXsKHdhyVno7s+qxFD4MnT0B
-	 ayuDtQRW2xzPVXMzR4VnNCIlnI7Qt6eHe9ywJlu22qx/SM3wueu2d23B4JSdQr0Ac+A==
+	t=1798272164;
+	b=It2W3qFcwWKgs4GWmzXe/Kmjr/3ZEgwZnod1tmmxYNDgQEj0mfuqqqf0m5Jd6vVtomII
+	 sX7I68HL0Qyjgt3f5sE6cWgo19wSXbcoZ+uqplQQqcuc4E0vo8orgZoDELie96j8NDVWi
+	 PQfpU0wbZi+GmW4s0Rg5yofzEtmF7W6hWEqy3IS8ArJfsgZqBh+y78p3nT1Y4yzRqsvrk
+	 KPVv61wXns9/xV0jx8aSL4EP2P9rmp95dIJzEA3Meeg6zRMwbpezKesuJZ43TFqzi+/Zs
+	 0iqsUfUsJyYSvQk4EE4zSkW7OXg2vbIuoBEhs7Aep3yPSIWTvi7sG4tW5qGc+xuLmaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272164;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
-	b=Wa7sE1iZKALrTpLPfS1Qb+pUbX1I1eZ+3fZQFWhI4VRmLkYZU65NZOtGb65VfrAHE1uU
-	 CK0qrMoqViLDUMbA9uGuzBUZL5UFwf/bXYeWPp/8q1kFhIdwcU9e3RLz1x38r9zW7XjO/
-	 +k6ZX3oQSHAJGRggz57lUWxGcXqFdXtTwOLPPyYgtwtm7yr9zRNnKfqpZ3hhEQskmqlTD
-	 Kus0F4529KGCI1ZQVMShtEN2ykvaTsjQHGNUeJ2+Xfqa1C7+SIC9Yq/Qq+hGuYSOiEuGf
-	 qNvnFkoN8UQjs6wPTULysnh3XQoe0GL6kjtHXPxNWPLAi13AXWOQVoyIIEJtIeB312g==
+	bh=+5FjXA0OEH3YBDDSCUareH8Sc/kz5MNszrMrlkUivy4=;
+	b=BmvkKxL7ZRz8DJR6DOBSKGKm12PWG2awllosBKTyQk4x/GbLAkTEpqLNAulbYrip9ikF
+	 9ZtizsCN4UUtTCSv4yOtDO83p1NsBuJcjcJbRn3LKi1Ax4aXUdvH/ugOKMg0pZCvX1W13
+	 5lDW0pR50NzaSF7IJLbt5w1EJaVJ2AC+pJdLGcz2BmeFtPlnSmaxwsLJuzE4qmKsAHslr
+	 yTaokfjQ+u93VJ1TiDkdfm4c2m/cagPJ+cnmpAE9S18EQ0J2lt+ftfVrJun8LtJ/tRYFB
+	 8V/P0Rhh+6FQlZ/byjvTjc3CwuvIyA+viqWN/lzEfGVcgOWfUSdXJAd4NJ0M7YSMZyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wil4y+F9;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D062D60A2607;
-	Sat, 26 Dec 2026 08:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D062D60A2607
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B8060A383F;
+	Sat, 26 Dec 2026 08:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B8060A383F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wil4y+F9
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
-	b=2oDg7qN74Ita5jNBrnis8kR0hetYEvMdnJwJufTk1KmRSs3rsY2v5xInS6ikr5x+LayYcrlMj
-	QFZl03UduLcj/R4VfqGEM8PoEg1/U7eY5K2yUzrJdA/y0LZTUppVU9T7R66vqAJ91h3hmDsxn+p
-	2Fm0/AVx14UitseRBYwVC48=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQp3SnyzRhQZ;
-	Sat, 26 Dec 2026 16:00:50 +0800 (CST)
+	bh=+5FjXA0OEH3YBDDSCUareH8Sc/kz5MNszrMrlkUivy4=;
+	b=wil4y+F9us955hiiO56v4wH1Bx89Qm+tTdOdU59lWtfSOg1mZb4cT0O8lGSto/BUlusxB7gs2
+	8nX7WK3YFccCPZMoaCNJPjSEAkFq+NxGKN2RkRFB1gPQixh34C0/MuoCdANr9HRJzFiXo25zpqR
+	tlVpFKE5RQWVubl+7l24+b8=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jxFR32Fg7z12LGX;
+	Sat, 26 Dec 2026 16:01:03 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id 70F8140561;
-	Sat, 26 Dec 2026 16:02:29 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 1357E40537;
+	Sat, 26 Dec 2026 16:02:35 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:28 +0800
+ 2026 16:02:33 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 04/13] KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
-Date: Sat, 26 Dec 2026 16:02:14 +0800
-Message-ID: <20261226080223.1666764-5-zhengtian10@huawei.com>
+Subject: [PATCH v6 10/13] KVM: arm64: Derive the VM hardware dirty mode from dirty logging
+Date: Sat, 26 Dec 2026 16:02:20 +0800
+Message-ID: <20261226080223.1666764-11-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -85,67 +85,211 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 
-From: Leonardo Bras <leo.bras@arm.com>
+Add kvm_arch_update_hw_dirty_mode(), deriving the hardware dirty
+mode from the number of logging memslots.
 
-Add a vcpu request to exit the guest, reload stage-2, and come back
-to the guest.
+  - logging && HDBSS-capable  -> HD|HA|HDBSS
+  - otherwise                 -> HA (the kvm_get_vtcr() default)
 
-This will be used by subsequent patches that enable S2 HAFDBS and
-HDBSS, as they may need to change VTCR bits for enabling/disabling
-the feature when the vcpus are still running.
+HDBSS arms only while dirty logging is active, on a VHE, non-nested
+VM, as keeping hardware dirty-state management (HD) enabled outside
+dirty tracking was measured to buy nothing [1], and nested VMs reserve
+no ring space.
 
-Link: https://lore.kernel.org/all/20260901171558.2674031-5-leo.bras@arm.com/
-Signed-off-by: Leonardo Bras <leo.bras@arm.com>
-[zhengtian: reword the commit message]
+Arming allocates the per-vCPU buffers before the VTCR flip; a
+failure degrades to the software write-protect model.  VCPU_INIT
+also ensures each vCPU has a buffer before it can run, closing the
+race with vCPU creation.  Disarming frees each buffer in the RELOAD
+handler, re-checked under config_lock so a racing re-arm cannot
+leave HDBSSBR_EL2 pointing at freed memory.  The switch also issues
+a VMID-wide TLB invalidation, as the RELOAD request only reloads
+VTCR_EL2.
+
+Also factor kvm_has_nv() out of vcpu_has_nv().
+
+Rework of Leonardo Bras' "Enable HAFDBS for guests not on migration";
+the HAFDBS-always-on behavior was dropped by his own measurements [1], and
+the lazy allocation and in-handler free follow his suggestions [2].
+
+Suggested-by: Leonardo Bras <leo.bras@arm.com>
+Link: https://lore.kernel.org/all/20260901171558.2674031-6-leo.bras@arm.com/
+[1]: https://lore.kernel.org/all/as-mH36YSMxAosND@LeoBrasDK/
+[2]: https://lore.kernel.org/all/axKzq_4xl-lky4Hc@LeoBrasDK/
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/include/asm/kvm_host.h |  2 ++
- arch/arm64/kvm/arm.c              | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
+ arch/arm64/include/asm/kvm_mmu.h    |  9 ++++-
+ arch/arm64/include/asm/kvm_nested.h |  9 ++++-
+ arch/arm64/kvm/arm.c                | 12 ++++++
+ arch/arm64/kvm/mmu.c                | 62 ++++++++++++++++++++++++++++-
+ 4 files changed, 88 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 69c895caaad3..b1e3b0a16f23 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -62,6 +62,8 @@
- #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
- #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
- #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
-+#define KVM_REQ_RELOAD_STAGE2 \
-+	KVM_ARCH_REQ_FLAGS(13, KVM_REQUEST_WAIT)
+diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
+index 69de28228c7f..f0caa5ecc0f5 100644
+--- a/arch/arm64/include/asm/kvm_mmu.h
++++ b/arch/arm64/include/asm/kvm_mmu.h
+@@ -332,7 +332,7 @@ static __always_inline u64 kvm_get_vttbr(struct kvm_s2_mmu *mmu)
+  */
+ static __always_inline void __load_stage2(struct kvm_s2_mmu *mmu)
+ {
+-	write_sysreg(mmu->vtcr, vtcr_el2);
++	write_sysreg(READ_ONCE(mmu->vtcr), vtcr_el2);
+ 	write_sysreg(kvm_get_vttbr(mmu), vttbr_el2);
 
- /* Bit indices for kvm_arch::flags */
- enum {
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 87ba67110a85..86ed0b34ea2f 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1257,6 +1257,15 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
- 	return 1;
+ 	/*
+@@ -402,6 +402,13 @@ static inline bool kvm_supports_cacheable_pfnmap(void)
+ 	       cpus_have_final_cap(ARM64_HAS_CACHE_DIC);
  }
 
-+static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
++static inline bool kvm_supports_hdbss(struct kvm *kvm)
 +{
-+	unsigned long flags;
-+
-+	local_irq_save(flags);
-+	__load_stage2(vcpu->arch.hw_mmu);
-+	local_irq_restore(flags);
++	return system_supports_hdbss() && !kvm_has_nv(kvm);
 +}
 +
- /**
-  * check_vcpu_requests - check and handle pending vCPU requests
-  * @vcpu:	the VCPU pointer
-@@ -1319,6 +1328,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
- 		if (kvm_dirty_ring_check_request(vcpu))
- 			return 0;
-
-+		if (kvm_check_request(KVM_REQ_RELOAD_STAGE2, vcpu))
-+			kvm_handle_reload_stage2(vcpu);
++void kvm_arch_update_hw_dirty_mode(struct kvm *kvm);
 +
- 		check_nested_vcpu_requests(vcpu);
- 	}
+ #ifdef CONFIG_PTDUMP_STAGE2_DEBUGFS
+ void kvm_s2_ptdump_create_debugfs(struct kvm *kvm);
+ void kvm_nested_s2_ptdump_create_debugfs(struct kvm_s2_mmu *mmu, int idx);
+diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
+index 5d174e18d8ae..af3b443d2015 100644
+--- a/arch/arm64/include/asm/kvm_nested.h
++++ b/arch/arm64/include/asm/kvm_nested.h
+@@ -7,11 +7,16 @@
+ #include <asm/kvm_emulate.h>
+ #include <asm/kvm_pgtable.h>
 
+-static inline bool vcpu_has_nv(const struct kvm_vcpu *vcpu)
++static inline bool kvm_has_nv(const struct kvm *kvm)
+ {
+ 	return (!__is_defined(__KVM_NVHE_HYPERVISOR__) &&
+ 		cpus_have_final_cap(ARM64_HAS_NESTED_VIRT) &&
+-		vcpu_has_feature(vcpu, KVM_ARM_VCPU_HAS_EL2));
++		kvm_vcpu_has_feature(kvm, KVM_ARM_VCPU_HAS_EL2));
++}
++
++static inline bool vcpu_has_nv(const struct kvm_vcpu *vcpu)
++{
++	return kvm_has_nv(vcpu->kvm);
+ }
+
+ /* Translation helpers from non-VHE EL2 to EL1 */
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 230485056b75..e3346221457c 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1274,7 +1274,16 @@ static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
+
+ 	local_irq_save(flags);
+ 	__load_stage2(vcpu->arch.hw_mmu);
++	__load_hdbss(vcpu);
+ 	local_irq_restore(flags);
++
++	if (READ_ONCE(vcpu->arch.hdbss.hdbss_pg) &&
++	    !kvm_hdbss_enabled(vcpu->kvm)) {
++		mutex_lock(&vcpu->kvm->arch.config_lock);
++		if (!kvm_hdbss_enabled(vcpu->kvm))
++			kvm_arm_vcpu_free_hdbss(vcpu);
++		mutex_unlock(&vcpu->kvm->arch.config_lock);
++	}
+ }
+
+ /**
+@@ -1909,6 +1918,9 @@ static int __kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
+ 	/* Now we know what it is, we can reset it. */
+ 	kvm_reset_vcpu(vcpu);
+
++	/* Keep HDBSS off for nested. */
++	kvm_arch_update_hw_dirty_mode(kvm);
++
+ 	set_bit(KVM_ARCH_FLAG_VCPU_FEATURES_CONFIGURED, &kvm->arch.flags);
+ 	vcpu_set_flag(vcpu, VCPU_INITIALIZED);
+ 	ret = 0;
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index b3edec08c42b..49e051628bfc 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -2760,6 +2759,61 @@ int __init kvm_mmu_init(u32 hyp_va_bits)
+ 	return err;
+ }
+
++void kvm_arch_update_hw_dirty_mode(struct kvm *kvm)
++{
++	unsigned long cur, target, vtcr;
++	bool logging = atomic_read(&kvm->nr_memslots_dirty_logging) != 0;
++
++	lockdep_assert_held(&kvm->arch.config_lock);
++
++	if (!kvm_supports_hafdbs())
++		return;
++
++	if (logging && kvm_supports_hdbss(kvm))
++		target = VTCR_EL2_HD | VTCR_EL2_HA | VTCR_EL2_HDBSS;
++	else
++		target = VTCR_EL2_HA;
++
++	vtcr = READ_ONCE(kvm->arch.mmu.vtcr);
++	cur = vtcr & (VTCR_EL2_HD | VTCR_EL2_HA | VTCR_EL2_HDBSS);
++	if (cur == target)
++		return;
++
++	if (target & VTCR_EL2_HDBSS) {
++		struct kvm_vcpu *vcpu;
++		unsigned long i;
++		int err = 0;
++
++		kvm_for_each_vcpu(i, vcpu, kvm) {
++			err = kvm_arm_vcpu_alloc_hdbss(vcpu);
++			if (err)
++				break;
++		}
++		if (err) {
++			pr_warn_once("kvm: HDBSS buffer allocation failed, falling back to write-protect tracking\n");
++			/*
++			 * VTCR is left unarmed. Let each vCPU drop any
++			 * buffer (new or stale) and disarm in its own reload
++			 * context.
++			 */
++			kvm_make_all_cpus_request(kvm, KVM_REQ_RELOAD_STAGE2);
++			return;
++		}
++	}
++
++	WRITE_ONCE(kvm->arch.mmu.vtcr,
++		   (vtcr & ~(VTCR_EL2_HD | VTCR_EL2_HA | VTCR_EL2_HDBSS)) |
++		   target);
++
++	kvm_make_all_cpus_request(kvm, KVM_REQ_RELOAD_STAGE2);
++
++	/*
++	 * The request only reloads VTCR_EL2; cached translations keep
++	 * the old permissions until invalidated.
++	 */
++	kvm_flush_remote_tlbs(kvm);
++}
++
+ void kvm_arch_commit_memory_region(struct kvm *kvm,
+ 				   struct kvm_memory_slot *old,
+ 				   const struct kvm_memory_slot *new,
+@@ -2767,6 +2822,10 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+ {
+ 	bool log_dirty_pages = new && new->flags & KVM_MEM_LOG_DIRTY_PAGES;
+
++	mutex_lock(&kvm->arch.config_lock);
++	kvm_arch_update_hw_dirty_mode(kvm);
++	mutex_unlock(&kvm->arch.config_lock);
++
+ 	/*
+ 	 * At this point memslot has been committed and there is an
+ 	 * allocated dirty_bitmap[], dirty pages will be tracked while the
+@@ -3182,7 +3241,7 @@ int kvm_cpu_dirty_log_size(struct kvm *kvm)
+ 	if (!kvm->dirty_ring_size)
+ 		return 0;
+
+-	if (!system_supports_hdbss())
++	if (!kvm_supports_hdbss(kvm))
+ 		return 0;
+
+ 	return kvm->arch.hdbss_buffer_size / sizeof(u64) -
 --
 2.33.0
 
