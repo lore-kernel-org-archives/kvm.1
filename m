@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304609;
-	b=cKl1PNlHsTfemgraWmGzuCJI/XKki9Xfjm2JA1swTyp36wZNh7vVoUtO1V6KmV9JLrPH
-	 NmoPzR0oGMwdLr4lad3we2AJo5ZNDnk+FtB3y+oS82Q11N+vgjZYCBijQ2SVYUIuTdzfG
-	 iCDimdVJLaCADUBMuo0KLMiiOuUQpyBSkbOKXRVM96jEzV7Hg2Q9qmN6tGckv1L219eYi
-	 hKIWmvGpm9URLZm8RV9N2exo+PtLbui7JjBIj4ycXlsyFenrstkqX14JRQic+NDYNoloa
-	 aqiqu1MUk1Ek5s6+tJ7n84z2GEmJCrQFhzFYYrSTpNw5lNhV75FhIQ1z2Gxigfs8kLA==
+	t=1798319975;
+	b=ZQ0Nr9UnxccURUignKMKPytWB2Wufe2FYkptvSxKQWWjHkvZFGToQs8auiH1kfguP8dy
+	 yRV5G1VdPYEnCyLlVLn3/p1BCXBSsMrBpWSGyN1fdjUz3h719c1FHlAhT2w057egYNjTJ
+	 /aNmarG0EDMXzn7BGu2f05FvU9upYeRPf1gPPg4aRLRGPULQgugoarWr5qo+xLBOI1+Li
+	 Blfez6LpfF7zr/cooWo9USSAaomS5fNX6KKgtIdJnKq26KUwzK18viqMjP2GW3mlQjheE
+	 PYlN4TXehjCRN+uPEOGycXX8Gb2ylQnaKoSeLXa2fDhVSteewci2AmdJSbSdZPWy6jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304609;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mVqhS3xYp55NAdq7bCWosq33Qp9tV6Dn4W9uYYV2TSY=;
-	b=GKtZUQPZnCVliB7IHx7nAAFMqBTGhe64EGfoMwvnKhpY9MNT+n7Tv/dkYmYXJVyCmQed
-	 u7+j+3J3S1sd6kN2ZsuK8oFQl/e+1RJggQ9t9AYaGMshLF7283RBPqDhhl1mSlINo9bZJ
-	 5mvomG3uQeUh4fmsOSCm68cYn3Fytln7hD2KF/FWcKlPwDZMNmpJ4SwwCVp5xZh53YHTU
-	 BqBf5RtmfsBrGaAcRCkfJFEo2g9snQEf+mO6lnc2P4QIadnBfwPxCdJaQTEj0JTiCu4qC
-	 MEpeu5/4gCHftP3+0LaR3cVIweYUYJR1euxAG7e9zGvNQhg142/H0o1eT0S7hzZUKwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798319975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qJwIyt9OOO3DlLGo3Hm5f3gTNmOgkkzake//x6C+6A0=;
+	b=Cqe6/u2XNLZQzRddermxvGoKTox2+mmFsTz3uOevuh6iAGMuq9bVP2b9XNwaGWW8sdbc
+	 v99HowfKZJaccpBxibiI7Wp6EYxKsPHlQ2qYK1hApQfoKnQD48FaIkDzXI1FrivLv7b30
+	 eY4ilQY0qmx0qYFpxO1vgotAXEnP8jOyuJfeQRsyZmpsO/spSCfMeyKNa0wc+r+B3qyAa
+	 zTRqq5DuA0epGIe5efPYtZKWEhOF+Z9IjE7WtbjsUHaGxlGnX3vUINnihSfMik5SQnAhV
+	 FyJOj9rTffb7RLj/knQ1xMc2DsAHJcu44XmAp0EjAdK5PnvjjpTtj5Wfj9d6lqcISoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXDO8Rcg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fRNNMal/";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBC4606A31A
-	for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 17:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED710606A31F
+	for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 21:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED710606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXDO8Rcg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF9891F000DB;
-	Sat, 26 Dec 2026 17:03:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798304609;
-	bh=mVqhS3xYp55NAdq7bCWosq33Qp9tV6Dn4W9uYYV2TSY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oXDO8RcgO9yW6p5O1q1vm03MlgRm7jal0bmjktfkJ4wId9WPn1gFWoYduU4h35dga
-	 gkQFqJHVDnwsensTsq0TgsPQMjbWW9cy+2oD6iQXIQQhriHqtFMqAwFLjEbj6jg9uV
-	 P6IwG0W1lFl59Op+pNz5MY326ifIXojm7GBL1GYZu3vDjml0DTdZrRMeJwZIVo2BK5
-	 xR/cSRWjDtZmm0BMGbnR7P57aILcp/IXyhaIxxy1C7UvJC9D1mQUk5KBkhnAPFThih
-	 k1XRrt7XSv0afWnBnWivK872BShwrZPWwtn6TuWu1hypyOmAEXnV2tu1xrk6fBxcyX
-	 0IeQ93rxIgFTg==
-Message-ID: <sashiko-outbox-289105@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RISC-V: KVM: Fix G-stage fault access type for implicit
- VS-stage accesses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tan Chi" <tanchi25@mails.ucas.ac.cn>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261226165336.944506-1-tanchi25@mails.ucas.ac.cn>
-References: <20261226165336.944506-1-tanchi25@mails.ucas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fRNNMal/
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso32244695e9.0
+        for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 13:19:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798319973; x=1798924773; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qJwIyt9OOO3DlLGo3Hm5f3gTNmOgkkzake//x6C+6A0=;
+        b=fRNNMal/ONmz+Ri2e0pYxQQd/I5//Otk/TWqSU0wdeWM9qZik5hRc3GQCyOE1YOL/2
+         Rou0/H/3OOzDWVBb0JpHVaf7uA+4Csl6RbmXGdjT/5aW99Aw6ce7kRB9oWlBD0qEV+V9
+         SnBTa8M1tm8gatVoTA/jCI4ce2QzwN0l3yjsTxkghpXffLHXq+xrrkb2o8gD1hAlURqP
+         eAjOYspOYrDAqag3fyGgIGZ+rH+IQZZTn8jkJWr69bH24FZ5PFJDzvkerIIhb2AHKBub
+         xz67HbHIPHyT2UPnWugVsMYxsP2vZ3BbJeIpGaYdoft8B5T3T5zFkOFKORGU5GsQLDXu
+         +zcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798319973; x=1798924773;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qJwIyt9OOO3DlLGo3Hm5f3gTNmOgkkzake//x6C+6A0=;
+        b=R+jXxyqib5nr8JDXOzhiNj0OEGbA4WUfD5YHZUOyUjKOaShLJzjPREm0VCd4S/0Jgl
+         34NSyEMncV7HLPaKeJUVL0CMSlKvOCU12Jkyg/K3NC3+S/rs8HDmeRmIhcS4Z5N7zQTP
+         aXbwL9Dx3vuIe832tH3tJz9pYT27GnG5Pjox9QrHzuPy79akxeB+yO4f1YpgTcQe40Q4
+         du64i6bZthBpayk6wLIy+XtUUm+bcUkraTxIlIakgZOdn9I+aul7ViX7x2RfkmaEU3YJ
+         WZb/rIUchJ64Iae+PQ85fGk4mSdu7uXURTakMpiOuRqKpJIn3RIKwQtJzxjJk5jOMi2Q
+         jgNQ==
+X-Gm-Message-State: AB4q+uEGLi2+USlD5RBqEOXKR3Q83KtLnmhhjsRAhJA/wsg+qNJxUsSY
+	Gi9gZdIrahPKVYiMtFbFeN5pHLxIK7VUIRHf2Xrslt0gfkUK7RI2FhAs
+X-Gm-Gg: AZFdTZeU67GYQB/+ZsvKzKrGbEGD9XmZG6Ux/pqnSUnGGWnHW0eJcUTCSH6zy+RSBOS
+	mQF21XjK1p7LNQ8kbKR6of3tVcgu+8uvcZYz5I5heb6xna78VpwC12GBC3u9nzo2a4/q/EgSwxE
+	d3ZeoLkSSP9U4x6RDaUO14bI516Kv3aZDsEXL7Lze2bZTunO+HNFyru1AdGOQk9gGjTHAipTAee
+	h5eF8x+keOLCVV8qDVS9Jox7qUVsoWA8lZqDSRckbXLH7lo6CkL8KDqOt2jSSbjEyHPuT4DY9WM
+	ZuEV4IMLbftHMEMQDyB6AXcFqBdprT21zXLwq2Jtg7NV+7+aV0a3hw1PXkS8oHUTDPHQ2zcYx/g
+	iqGEZWWaYE1l3a0r9HxqDXP3ZTW+eHiziufmc3PnL5ExQQTJLcdmQSojiNlBDqnwMUMRKuw5179
+	OXZ3tjRfeGmXJGuh0Kwjmr5TEUwPTP7dqqRTIE4YutqONQd3Ptopusp2BAIBca1EuUksbXQtfGs
+	zftkfrbuD9UPPKw3cxROtycoq6tSIlL5txqMW6hiyW07W3zsj6zsmkBcwf7ikJ4lDdHr9b86eUM
+	r8wj8ULnZp3w5LnxubS2PhM8tOoGJoBdl2K0Ku73x1HuJ6TMlTH4NN9XfRX+u9I7QcMxoBRy0oi
+	mLWWwwW8RnfKHH70UPwZDQeqn5r/KRlM=
+X-Received: by 2002:a05:600d:6507:10b0:4bd:b035:9cc4 with SMTP id 5b1f17b1804b1-4bdcf85c89amr165458305e9.1.1798319972983;
+        Sat, 26 Dec 2026 13:19:32 -0800 (PST)
+Received: from localhost.localdomain (93-38-67-64.ip69.fastwebnet.it. [93.38.67.64])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm50850549f8f.17.2026.12.26.13.19.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 13:19:32 -0800 (PST)
+From: Guido Iaquinti <guido.iaquinti@gmail.com>
+To: seanjc@google.com,
+	pbonzini@redhat.com
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guido Iaquinti <guido.iaquinti@gmail.com>
+Subject: [PATCH 0/2] KVM: x86/mmu: Fix shadowing of nested NPT PAE PDPTEs
+Date: Sat, 26 Dec 2026 22:19:22 +0100
+Message-ID: <20261226211924.49393-1-guido.iaquinti@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,67 +95,43 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 17:03:28 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: kvm: gstage_page_fault() read-only memslot check
-  ignores htinst
+If L1's nested page tables use PAE paging, KVM reads the nested PDPTEs
+from guest memory on every walk, but loads the PAE roots that shadow them
+only once, and checks neither for reserved bits.  If a walk and the PAE
+root it ends up in disagree, FNAME(fetch) hits its KVM_BUG_ON().
+
+Patch 1 checks nested PDPTEs for reserved bits, both in the walker and when
+loading the PAE roots.  Patch 2 reloads the roots and retries the fault if
+the PAE root doesn't shadow the page directory used by the walk.  Patch 2
+depends on patch 1: without it, a PDPTE with reserved bits is never
+shadowed but is still used by the walker, and the fault would be retried
+indefinitely.
+
+Found with property-based testing (an AI coding assistant wrote the
+tests and these patches), in an x86_64 guest running KVM on QEMU TCG with
+an emulated AMD CPU (SVM and NPT). Tested there with an L1 that uses
+PAE nested page tables.  Before patch 1, a nested PDPTE with reserved bits
+is used for translation, or hits the KVM_BUG_ON() if any of bits 63:52 is
+set; after it, L1 gets a #NPF with PFERR_RSVD_MASK.  Before patch 2, a
+nested PDPTE that becomes present while L2 runs hits the KVM_BUG_ON(), and
+one that is pointed at another page directory makes a shadow page shared
+by another PAE root translate through the new page directory; after it,
+both translate as expected.  KVM selftests show no regressions with npt=1
+and npt=0, and emulator tests for a PAE guest on shadow paging
+(npt=0) pass as before.  Not tested on Intel or on real hardware, and
+kvm-unit-tests weren't run.
+
+Guido Iaquinti (2):
+  KVM: x86/mmu: Fault on reserved bits in nested NPT PAE PDPTEs
+  KVM: x86/mmu: Reload PAE roots if a nested NPT PDPTE has changed
+
+ arch/x86/kvm/mmu/mmu.c         | 11 ++++++++++-
+ arch/x86/kvm/mmu/paging_tmpl.h | 24 ++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+
+
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
 --
-
-commit b6a04d12cbacb01ef7760f9da2d72b150b95e683
-Author: Tan Chi <tanchi25@mails.ucas.ac.cn>
-
-RISC-V: KVM: Fix G-stage fault access type for implicit VS-stage accesses
-
-This commit adds pseudoinstruction definitions for implicit VS-stage page
-table accesses and updates gstage_page_fault() to derive the write flag
-passed to kvm_riscv_mmu_map() from trap->htinst via gstage_fault_is_write().
-
-> diff --git a/arch/riscv/kvm/vcpu_exit.c b/arch/riscv/kvm/vcpu_exit.c
-> index cab46eb32e9d0..08bdbedabfbcc 100644
-> --- a/arch/riscv/kvm/vcpu_exit.c
-> +++ b/arch/riscv/kvm/vcpu_exit.c
-
-[ ... ]
-
-> @@ -65,7 +85,7 @@ static int gstage_page_fault(struct kvm_vcpu *vcpu, str=
-uct kvm_run *run,
->  	}
-> =20
->  	ret =3D kvm_riscv_mmu_map(vcpu, memslot, fault_addr, hva,
-> -				(trap->scause =3D=3D EXC_STORE_GUEST_PAGE_FAULT) ? true : false,
-> +				gstage_fault_is_write(trap) ? true : false,
->  				&host_map);
->  	if (ret < 0)
->  		return ret;
-
-[Severity: Medium]
-Should the read-only memslot check earlier in gstage_page_fault() also
-account for trap->htinst?
-
-arch/riscv/kvm/vcpu_exit.c:gstage_page_fault() {
-    ...
-	if (kvm_is_error_hva(hva) ||
-	    (trap->scause =3D=3D EXC_STORE_GUEST_PAGE_FAULT && !writable)) {
-    ...
-}
-
-On a KVM_MEM_READONLY memslot, an implicit VS-stage PTE write during a
-guest load or fetch skips that check and calls kvm_riscv_mmu_map() with
-is_write set to true.  __kvm_faultin_pfn() then returns
-KVM_PFN_ERR_RO_FAULT, aborting KVM_RUN with -EFAULT and kvm_err() logs.
-
-Conversely, an implicit VS-stage PTE read during a guest store on a
-read-only memslot still hits the !writable branch and enters
-kvm_riscv_vcpu_mmio_store(), which emulates the guest store at sepc
-against the PTE GPA instead of mapping the page read-only.
-
-Checking gstage_fault_is_write(trap) there is not enough by itself because
-the switch inside that block dispatches loads and stores to MMIO
-emulation; an implicit VS-stage write to a read-only memslot should
-reflect the corresponding guest access fault instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226165336.9445=
-06-1-tanchi25@mails.ucas.ac.cn?part=3D1
+2.43.0
