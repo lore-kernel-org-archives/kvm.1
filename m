@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798289102;
-	b=AZlP/f/+AZpCqGaj+lCcvMgh05gJ3dvdBq0R3byOxBtz3ZTg36qnNJ+K5a5Zv8JPb+1p
-	 q1GYUfjP9YP8ZkWa0WraAyNh6Nn20jqM8ZI/gCAIARuXW/tevhzlQyjZstJQFzeDPBp+x
-	 gUnknZMJAFISHMEA/Ldx1Q8yJRMGM3KP9M132Fc9JJdKtLpYWsKzDt1NdhS2tsBXChNh4
-	 QQbMnDpjJ2njIEXR41M7SNIL4p2DKLZq12p6KfWACa3gQds53JJq17gMqHcpiSGTA1J+O
-	 gYxyVIqhU7srU0MvVDnlzoPVekr031vE12tT6W3FYkrLrAKuorsbosHoZR4Mu/9dWnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798289102;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HD/bdOpZhfG5PrT2qTckEjLZhTvsroStoxyc7/4+OP4=;
-	b=QymOpT0/uuKqySkdt5LINaEWX1By7B59+bev0l+i7X9rFIq/aGwv3/u0X2aYBxMNFdsG
-	 rnRy0UQEn9e9GJCinLOdEoDwPM0aTZxCSuy1V6XGTLrRb9WqnFf/wj2jq9mJXBZXdRhhm
-	 BPawcyEcZ3Y8AWPrmlSBe+8ekGdf/tJT/D1BL8xy7Hih+rmhHSN5yGIbDo8VAPnlTwLae
-	 dY6iR6q5cmDsj8QFOeI15r6jNRYPdrt0DoKVvTO3CHioC5/itI8F+siTxXq8Aqrd/e1yg
-	 TBGYZe6kHQHS9Xbdr1R28hb2yeE9dQVq9dGRz4EZVh6CpF3HEV1bmd9UfV0zF1BbFqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ith5VLjR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798291254;
+	b=Fhsr/rHTqIGBGiIvJ4AFz9T4JogOHLBf/oVqJ0bQ/GvCUg15uyC/T0FmsidhunmWPtgD
+	 vvX7XaJiwieOlURBu04wtRx+ZprLm3fwYESRMRwIeinRUwAnS+uXDH8jeqsSofZVR/RPL
+	 d5d88Wl5jpyJQ0S+fV38LSorlYicylBMyM7uhdznmPy1PnJPgAuut07Rh+UddUQaA3+76
+	 p4N4Doyg/z1jCqolH3WvuiATs2rH0HCFtU6yFu5S7ZylrnNu4/SffPsRGp55nZ3vhtZGD
+	 8amkujJ9N7pq7CMQpr24scublA9PuKA/Leu31CC8GoS5m6o0be0xQJEY2tfN61vM7IA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291254;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=6vhY8lkNT7UQaqU7QQ9UuGybFdbqLMA9xdTNwPMJ4sY=;
+	b=2urLrSxJUHvwomcNogbA/2dlPZ/VvRQFItJ2SbNa/bgBxLWmOHrdR93ejsHn9VQPKqnc
+	 3uJXmQwmyQk3ClIptdRN8iFw8UhvWTVZP1chl4Wn2mBbhBF2XiJNzGSUwS+kcFnfbH1AV
+	 V8ZPX0nQATcRT6ZeqXooODL9BRNjVe1jeKlsirwjg04sdRrBVjsdjr5nLo4UI7s+rZkg5
+	 8VGumJ417pEdzl3AXm+6DySVNuYWUM3r2m8Ln8O2Qe8NbYbO0lXw/F9G1snGjkeaPeORl
+	 NQXAdOmJrFShVPmF0Ld3vb+uQcN9Lm7t6SLkKzhDu4t0C6SIj9l3dHIdcJxBuztI9eg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="I5tdbr/i";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D47606A31A
-	for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 12:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01AD606A31A
+	for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 13:20:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B01AD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ith5VLjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C521F000D9;
-	Sat, 26 Dec 2026 12:45:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798289102;
-	bh=HD/bdOpZhfG5PrT2qTckEjLZhTvsroStoxyc7/4+OP4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ith5VLjRqa3I2BwJl5BH8kHk3sgmj0msKd1a/IL2izfclekWEvhJsQTt5VzvVkUIu
-	 l20npyAUZ9i+K4FIu0+7hRSvVEZL5KtMeRGRDWEZeEVnPnRDb6Ga0Jpetew/eroDAn
-	 IqrshAv89v8xtH/HbQMAfIZQ0Odn2P1HVeKbSh7pTRDfs/2KHCTU6k8tQy9+OhWx18
-	 p3d6pXkUtM363JW47r3YC9oV3rlD9WcMgNngMKdJWPPySp8UKeyRq1w8aTLxURsM/9
-	 dwqB8ZSVk2CUp6BiAeQ9NR02ftlyASCfyJGYlDeuqJbD55NmNkLtnntU34YYcparHD
-	 mTAuFkq46c5Cw==
-Message-ID: <sashiko-outbox-288944@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: selftests: Print effective kvm_max_vcpu_id after
- fallback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ankur Kumar Agarwal" <ankur.agwl.linux@gmail.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261226123911.17553-1-ankur.agwl.linux@gmail.com>
-References: <20261226123911.17553-1-ankur.agwl.linux@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5tdbr/i
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c316e01c88so2630901fa.0
+        for <kvm@vger.kernel.org>; Sat, 26 Dec 2026 05:20:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798291252; cv=none;
+        d=google.com; s=arc-20260327;
+        b=P9msUI+utr01ozcbmlActX9EghfvbYMRTqvS2GqzGiVJ/V+lZi99WyJfKqvsyh/Aut
+         x72gp/m+OSABM4NOcVroQae82ioSvs70jPvQL2cwzRFFN1PuC4HLYYKNDZZuNGB2+aGU
+         zbljuLa2FVqQDU3D+QNGzns1O0yCXajyh2Qrd9fSbrgcChw2GpUFjcjsV0/2GbnyNHbz
+         p7UPvh7MraPSuPE55w6/xkzFYMTgRAdOSCRZ+8a/r3zO7K/3dp/Yn7vcy4/B8HDhMiax
+         71PcgYu5ed5oJtaucfdqsz6ZLoanqHowIpFe5aELDndIbS5wKih+y/AQjFgAnIHDXx7V
+         1Qlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6vhY8lkNT7UQaqU7QQ9UuGybFdbqLMA9xdTNwPMJ4sY=;
+        fh=fItrUtV5UsY1KSNx1ZNnzv3miYMbODbRRQWQ18AP5Zc=;
+        b=M7fcIl0Wjj0bjlC2pMwup3tg4tGjRlXmax79SppCZjvgxjH1PhWrHWHciAMIb25E4U
+         aBjZJ5QHnMXD7iEPgBKTYf6ms5h/4bYGrfFsKvr0DwODqSAyDzEtJHHv77SxE61Bnsco
+         zg3yr98bRJm88WQffLYzojaRtFBlAGlnKU1WrwL4exAr+ZjHbI4uHv6Z9NZSfXVgDkpc
+         +9Btm5JWbvFrk001YaaOY+n/CFnqVkjxnUye4vEgDMcZsfTt7YryVpXdLCzwl7lgrnMJ
+         c8oMr2qXB81JNc7axBLbtGoVYXIaCJJwNG56rkeI7Ty7+3XMLqOfBmAqQfnrdecsGVw/
+         ECdg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798291252; x=1798896052; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6vhY8lkNT7UQaqU7QQ9UuGybFdbqLMA9xdTNwPMJ4sY=;
+        b=I5tdbr/iRoHcvUpPc05+q1WDDtkuOfc0K/kmuGtWo1pXYjIeZ2TgLbqvl1W02rjqNC
+         uoTTvSSJ7y//FXnsqwDpER3IdO4ZkK3Xoq27g8BF9B36z/FydSwcyUf8aJmM4T15YYBa
+         P2HZz1pkzyyfScuL02Gu8XrY0IeO4YC6Igyj4Y4NdF3iJWZdKn3m8mKn/ye9zceZ8H2K
+         8m0yBvegO/XLdaSO2hWO3gubNdjDqSOJlYgJzsFL+h3cVLh+RrjfBdpbGcCAe6H9n31U
+         zj2qfV8fQkVlFIGm5bgcd/HVllV5jBqCRZ3YarkNWzlK4JN96YDpsn1IyVZOlGPdV2kR
+         ruYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798291252; x=1798896052;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6vhY8lkNT7UQaqU7QQ9UuGybFdbqLMA9xdTNwPMJ4sY=;
+        b=YJ+nCusbENy75RaquDF2KXFr2KcTsAeoJjwxt3XMBMCZ3tbF0xoUaTe8EaD07wJ6kK
+         6gPQqDZRnXGDRIV/ksXR2w4BkIp4ZjWrUNtdRGj1fn74ZuMJWY04k4n0bP24buK8litH
+         7TIZLRUSV/nLplqWTnIxeOIPYF4WpHS1KGKjLUni0kIBL1s1IJ/QVeHO4QpZF1jtJfto
+         /CTpp6MWJJPM/PRUC3YUoVa6FeqhmjDq9mqr90XDDy3fMYUs9P88YEUBmTHSfiojAiGv
+         pzNHILzvNV3thZ0bp/bAQXLyuLTS1qzNViqGVAInqbFxhBXrePFKTJevkJk7ljWQgn/u
+         aCfA==
+X-Gm-Message-State: AB4q+uEJK7syEPryLpyOztL7aZXZVyTMNv7lRy0rCU/kQv28a05+AMHE
+	quTrcj60zeTasQsBcD6QcyaU9dCuul0qd9ZNYavMYNRyBxQMCNJsaGOnd/3VkA8WmhhkG/KUXJL
+	a9zDvKjyS6BhK5zhHn+s19/qFRGK2vxR6C6mX7FU=
+X-Gm-Gg: AZFdTZfcG2fnJ/15pmeq8YQCMdonIFblFjbvg0PESDIMNWKAC7suvKlo73RzgRZfYaB
+	Rqqf7wpG+gPXvcXyo52aB0Ul30uQGrDlsXeviwDVfOUoHczB2Kp3tsVJmdVDq8B5Elf9WlMDtTM
+	4fdxsZLmZLL1ZTN8+Uft/YUhPAxa4Oy5kp/rohXL9D8rhE26YZXIDtQwnS6EExwuU7MtYIRwP/x
+	k2JW95TK55WtLcLxip2MQYIAFJ2RwTgT/I/RnT/0O1VGGRGn4Rg7ke78Zeg8EG5PTUB6PM/OXoS
+	rzCUYJ6l8OQuI3onMVpGI4bbL4R2AOaPgGkEEC/2cBNG3rfWsmau23hUiKJ3CzgE6MiQ0VSAndU
+	nDOY7+OT0I4GxkTiwJwuHdF7bc0EHbPzTE/2KI9p/U0ti9fX+Q4re2AxTSVCAWTbW/Zl3oJ2mDD
+	N9iRVTVENJxm6TvThf
+X-Received: by 2002:a05:6512:128a:b0:5c3:99e3:900c with SMTP id
+ 2adb3069b0e04-5c5a3d08687mr3306271e87.3.1798291251428; Sat, 26 Dec 2026
+ 05:20:51 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,57 +103,16 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:45:01 +0000
+References: <20261226123911.17553-1-ankur.agwl.linux@gmail.com> <sashiko-outbox-288944@kernel.org>
+In-Reply-To: <sashiko-outbox-288944@kernel.org>
+From: Ankur <ankur.agwl.linux@gmail.com>
+Date: Sat, 26 Dec 2026 18:50:40 +0530
+X-Gm-Features: Aa3M54q_Ds2rxzV4nWFH5EAv7AtdGxXJOjfQ_1aAwB1M52-q-OTU0tbSHrT9Y_0
+Message-ID: <CAGdVvy1cDBbM9dLJRWyn2pR2j-Xm8mGQYyhLY8Y-KitMVbUCgw@mail.gmail.com>
+Subject: Re: [PATCH] KVM: selftests: Print effective kvm_max_vcpu_id after fallback
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: selftests: main() prints fallback value under
-  KVM_CAP_MAX_VCPU_ID label
---
-
-commit 5c3f7388fe7338e02fc3cc73ee1665f42e8874b8
-Author: Ankur Kumar Agarwal <ankur.agwl.linux@gmail.com>
-
-KVM: selftests: Print effective kvm_max_vcpu_id after fallback
-
-This commit moves the KVM_CAP_MAX_VCPU_ID fallback assignment before the
-pr_info() calls in main() of kvm_create_max_vcpus.
-
-> diff --git a/tools/testing/selftests/kvm/kvm_create_max_vcpus.c b/tools/t=
-esting/selftests/kvm/kvm_create_max_vcpus.c
-> index 22279c638d061..851f97cb10ef9 100644
-> --- a/tools/testing/selftests/kvm/kvm_create_max_vcpus.c
-> +++ b/tools/testing/selftests/kvm/kvm_create_max_vcpus.c
-> @@ -39,6 +39,14 @@ int main(int argc, char *argv[])
->  	int kvm_max_vcpu_id =3D kvm_check_cap(KVM_CAP_MAX_VCPU_ID);
->  	int kvm_max_vcpus =3D kvm_check_cap(KVM_CAP_MAX_VCPUS);
-> =20
-> +	/*
-> +	 * Upstream KVM prior to 4.8 does not support KVM_CAP_MAX_VCPU_ID.
-> +	 * Userspace is supposed to use KVM_CAP_MAX_VCPUS as the maximum ID
-> +	 * in this case.
-> +	 */
-> +	if (!kvm_max_vcpu_id)
-> +		kvm_max_vcpu_id =3D kvm_max_vcpus;
-> +
->  	/*
->  	 * PowerPC's PAPR L0 does not guarantee KVM_CAP_MAX_VCPUS when running
->  	 * on pseries LPAR (nested kvm-on-powervm).
-
-[Severity: Low]
-Does moving this fallback before pr_info("KVM_CAP_MAX_VCPU_ID: %d\n", ...)
-cause main() to log the fallback KVM_CAP_MAX_VCPUS value under the
-KVM_CAP_MAX_VCPU_ID label?
-
-When KVM_CAP_MAX_VCPU_ID returns 0, as on RISC-V where
-kvm_vm_ioctl_check_extension() does not handle it, the test now reports
-KVM_CAP_MAX_VCPU_ID as equal to KVM_CAP_MAX_VCPUS.  That hides a 0 return
-and obscures why the second test_vcpu_creation() call is skipped.
-
-Printing the raw capability value (or noting the fallback) separately from
-the effective maximum vCPU ID would avoid misrepresenting what the kernel
-returned.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226123911.1755=
-3-1-ankur.agwl.linux@gmail.com?part=3D1
+Thanks for catching that! I didn't realize KVM_CAP_MAX_VCPU_ID returns
+0 on RISC-V, where logging 0 is intentional. Please drop this patch.
