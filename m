@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798272161;
-	b=MJg2EqoijlfC5m7az9HyAzYOWMEMmxcj8j4AS+s7V3isog40INSJR3IZ7B34/CC8l+6w
-	 HumjTJLWkhWOXtf4XTddd/ORzNgtoK3os7OVimWgiSc7H+NXQCZFF6FFpJ2afQKD3MX1u
-	 uQV2LxBKQLEHXDn/hEgSaASrsgyzCvbQmXMDJDqkFDHdGCNHdPYg6MIwwy3ffl9NsEuq5
-	 rIQ95UKL1o/XacxCsCcD1q1DN2MfKDXGdts5wIDRTIaJV5f5w4mUsK0UnUAv1jBH4JFMF
-	 wCddSlHY0MgsfiD6/pANxjjUcgrBLCULb4T5HkQid2X9lFlHyTm3NZptktNVxR7R2kA==
+	b=ydzTB4E37n6iFPcpEGsoq+CFz1axtjK5ibTnDtUjOyO3o2fyT0/2ee8hQud9bJ33oiYW
+	 DPb06njdFdMhPPzOFri8nT6rEq+GS6yR2pGfwJp/YuKgsZiXbnRTKlSTAwgrieiPoh9me
+	 Hx/dq3Yx+kvOI8UQOC61cnn+GOhRr9BatwCV2pzjPhDrfadEiLBAjAbFT82efbD1aVcW6
+	 PcydbmISWlKr27/Eup5r/0BeIS735rH+Hxa5J+PYlpPuK36ZSlgJiPOZFU0MfHQkAZE+2
+	 juS5gezTqN1QFa1PMySgbde5GJ+LCCHSVMvhBdVivz3OIDsSbfuch0CtT2f5njpzviA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=29O2Uc7StX/76bcKcs1DPdXJi/lXYJ1xf31+Q3XE2Lk=;
-	b=WR8KnWKwV9wsQvAtjrf3zjMCtBcNqRoSOoIHNdcAEAm3nkt6pVXxZDdg6xZkWgZs6RrH
-	 xbI5vvXGo6p7b5u9FllMMQd4C3SQE5SkqSG1anbR2q4QGBuT+uTKSzHhdsdbBDy7OqJ1B
-	 PEaLasulNQlsNvNPR1P7ojQXsZkTpzmTSVLdc5bXi2YzpgEy1EmnD1U4fpXzrmonAJWEt
-	 SpAkJkjNnH6YywgT4pfZ3mTW4Yxl9X+vcsh0wkFJXTFtSo3ohgmwc2Z1ino0jOJanqcor
-	 F/zfG3DxZZezYCLJzWOckBN36Ra2iaYz17bV06vwLr21Yiz9cbGsUmkmWMlZPZyVX8A==
+	bh=O9n3sV4eX5L8ah7og+KFGzc1sY1Ohjp1xrEvC8ipMNo=;
+	b=OMO3oAbOL+a+31HSDYYf1POGrANH6zKayXIYI4/Evi3tpL9w7p/S+NNoHlGxb0YxaxpO
+	 SGgg2IKpAeuUMyOmV5oy3yTf+ZaQlRy0m/d/viSBUlnnJviQWmXR7+S8Ab5r/p+cUv480
+	 yUxzfJNo/eTaI34cBeZLukg3w1C1rIBMYNez9LkhVn8TpKJn+bhRFXvDFAabD9SDnu+8d
+	 yFihSYI7XxzmakyPFAcsG46CBFrocShHNdHhOVlqxIOvx2R84G5R/TDyTU6SinDXLMnO7
+	 r1NKc6KE1FDryYfh2bOMHrzkQ7PrlovB1QvdAxiTBc8TVTa7sSmgwURZp+uRaRrmEag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=atxwbHNV;
-	arc=none smtp.remote-ip=113.46.200.227
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZHFITzx7;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AC360A2608;
-	Sat, 26 Dec 2026 08:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0AC360A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606AA60A260A;
+	Sat, 26 Dec 2026 08:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606AA60A260A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=atxwbHNV
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZHFITzx7
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=29O2Uc7StX/76bcKcs1DPdXJi/lXYJ1xf31+Q3XE2Lk=;
-	b=atxwbHNVHZYAoyM5VBwYUOfeJL6nPaciRY2++eV29tktCmKadBSE7wVHXSM05G59jQPkncMPT
-	QNDk6Fg5xfFXgBZ1jBhimVdTspMZ/1iEmiLARk9INSYx62SxLx/6sycq0nl8a1T5FGwopUX6Kbc
-	vXuhsAFS9ENwwjGnZCW66t0=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jxFR35v9NznTZN;
-	Sat, 26 Dec 2026 16:01:03 +0800 (CST)
+	bh=O9n3sV4eX5L8ah7og+KFGzc1sY1Ohjp1xrEvC8ipMNo=;
+	b=ZHFITzx7GSqen5dBfRoCUi1JhBrsP3kiM5h0s4DYdA3yyaJulB7TolbtP/Np1/XPUlUWLoz/O
+	v9ZE6ndNuYznZBx5N/f7eEeYe3uNIZSmGjwzPUX64+492/esUAQa+vYgkpc06t4I4OiWGDtstGg
+	4wwAtXdK7RmlRX/sZtlsOJQ=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQQ1fZXzpSy2;
+	Sat, 26 Dec 2026 16:00:30 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id C82C440586;
-	Sat, 26 Dec 2026 16:02:37 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id AC2BB40579;
+	Sat, 26 Dec 2026 16:02:27 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:36 +0800
+ 2026 16:02:26 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 13/13] KVM: arm64: selftests: Add HDBSS buffer size ioctl interface test
-Date: Sat, 26 Dec 2026 16:02:23 +0800
-Message-ID: <20261226080223.1666764-14-zhengtian10@huawei.com>
+Subject: [PATCH v6 02/13] KVM: arm64: pgtables: Select the write bit by FEAT_HAFDBS
+Date: Sat, 26 Dec 2026 16:02:12 +0800
+Message-ID: <20261226080223.1666764-3-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -85,360 +85,293 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 
-Add a selftest (arm64/hdbss_test) for the KVM_CAP_ARM_HDBSS_BUFFER_SIZE
-interface, covering the CHECK_EXTENSION semantics (global max, per-VM
-default and configured values), the accepted sizes (powers of two in
-[SZ_4K, SZ_2M], the lower bound independent of the page size), the
-rejection paths (invalid sizes, a different size while a vCPU still
-holds a buffer, including after the dirty-logging flag is cleared
-with the vCPU idle, the dirty ring enabled), the repeatable and
-same-value contracts while HDBSS is off, and the dirty-ring
-interaction, where the size is derived from the ring at vCPU
-creation (half the entries, clamped), superseding a size set before
-the ring.
+From: Leonardo Bras <leo.bras@arm.com>
 
-The tiny-ring cases (the 4KB minimum kept via the producer offset) run
-only on 4K pages. The ring must be at least one page, so on 16KB/64KB
-page systems the smallest legal ring already derives at or above the
-minimum.  The default and derived-size assertions hold on any page
-size.
+Switch the stage-2 write bit from S2AP[1] to DBM, selected per
+system FEAT_HAFDBS support like the HVHE AP encoding for the hyp
+stage-1 page tables.  On a host with FEAT_HAFDBS, DBM carries the
+write permission and S2AP[1] the dirty state; without it, both
+KVM_PGTABLE_PROT_W and KVM_PGTABLE_PROT_DIRTY alias to S2AP[1].
 
-The test does not run guest code.
+  with FEAT_HAFDBS:    PROT_W -> DBM,       PROT_DIRTY -> S2AP[1]
+  without:             PROT_W -> S2AP[1],   PROT_DIRTY -> S2AP[1]
 
+On a host with FEAT_HAFDBS, the descriptor encodes three states,
+valid whether or not the VM runs with HD set.
+
+  RO (DBM=0, S2AP[1]=0)  read-only, write -> permission fault
+  WC (DBM=1, S2AP[1]=0)  writable-clean, with HD=1 hardware promotes
+                         it to dirty on write with no fault, with
+                         HD=0 the write faults and software installs
+                         it dirty
+  WD (DBM=1, S2AP[1]=1)  writable-dirty, writes do not fault
+
+On the fault path kvm_release_faultin_page() marks the host folio
+dirty whenever the mapping is writable, as hardware can promote WC
+to WD with no VM exit and a clean folio would lose that write at
+reclaim.  mark_page_dirty_in_slot() only fills the dirty bitmap for
+WD mappings, since marking WC mappings as well would feed pre-copy
+every writable page.
+
+L1 descriptors keep the legacy encoding, where S2AP[1] is the write
+permission and DBM is RES0 (the L1-visible HAFDBS is limited to
+AF-only).
+
+Link: https://lore.kernel.org/all/20260901171558.2674031-2-leo.bras@arm.com/
+Link: https://lore.kernel.org/all/20260901171558.2674031-3-leo.bras@arm.com/
+Suggested-by: Oliver Upton <oupton@kernel.org>
+Signed-off-by: Leonardo Bras <leo.bras@arm.com>
+[zhengtian: select the write bit per system support, gate via
+ cpucap_is_possible, document the VHE-only reasoning, reword the message]
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../testing/selftests/kvm/arm64/hdbss_test.c  | 309 ++++++++++++++++++
- 2 files changed, 310 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/hdbss_test.c
+ arch/arm64/include/asm/cpucaps.h     |  2 ++
+ arch/arm64/include/asm/kvm_pgtable.h | 20 ++++++++++++++++++++
+ arch/arm64/kvm/hyp/pgtable.c         | 14 +++++++++++---
+ arch/arm64/kvm/mmu.c                 | 28 +++++++++++++++++++---------
+ arch/arm64/kvm/nested.c              |  1 +
+ arch/arm64/kvm/ptdump.c              | 27 +++++++++++++++++++++++----
+ 6 files changed, 76 insertions(+), 16 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 6e70ee45854e..3906502af961 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -197,6 +197,7 @@ TEST_GEN_PROGS_arm64 += arm64/hypercalls
- TEST_GEN_PROGS_arm64 += arm64/nv_pre_fault_memory_test
- TEST_GEN_PROGS_arm64 += arm64/nv_vncr_abort
- TEST_GEN_PROGS_arm64 += arm64/external_aborts
-+TEST_GEN_PROGS_arm64 += arm64/hdbss_test
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
- TEST_GEN_PROGS_arm64 += arm64/psci_test
-diff --git a/tools/testing/selftests/kvm/arm64/hdbss_test.c b/tools/testing/selftests/kvm/arm64/hdbss_test.c
-new file mode 100644
-index 000000000000..afba39a7cdae
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/hdbss_test.c
-@@ -0,0 +1,309 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Test the KVM_CAP_ARM_HDBSS_BUFFER_SIZE ioctl interface: query
-+ * semantics, accepted/rejected sizes, and the interaction with the
-+ * dirty ring. Does not run guest code.
-+ *
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd
-+ * Author: Tian Zheng <zhengtian10@huawei.com>
-+ */
+diff --git a/arch/arm64/include/asm/cpucaps.h b/arch/arm64/include/asm/cpucaps.h
+index 0c3bfbe99aad..3235a162aeed 100644
+--- a/arch/arm64/include/asm/cpucaps.h
++++ b/arch/arm64/include/asm/cpucaps.h
+@@ -46,6 +46,8 @@ cpucap_is_possible(const unsigned int cap)
+ 		return IS_ENABLED(CONFIG_ARM64_GCS);
+ 	case ARM64_HAFT:
+ 		return IS_ENABLED(CONFIG_ARM64_HAFT);
++	case ARM64_HW_DBM:
++		return IS_ENABLED(CONFIG_ARM64_HW_AFDBM);
+ 	case ARM64_UNMAP_KERNEL_AT_EL0:
+ 		return IS_ENABLED(CONFIG_UNMAP_KERNEL_AT_EL0);
+ 	case ARM64_WORKAROUND_843419:
+diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
+index 808cdec41d8a..922086844166 100644
+--- a/arch/arm64/include/asm/kvm_pgtable.h
++++ b/arch/arm64/include/asm/kvm_pgtable.h
+@@ -101,12 +101,32 @@ typedef u64 kvm_pte_t;
+
+ #define KVM_PTE_LEAF_ATTR_HI_S2_XN	GENMASK(54, 53)
+
++#define KVM_PTE_LEAF_ATTR_HI_S2_DBM	BIT(51)
 +
-+#include <errno.h>
-+#include <linux/sizes.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+
-+#include "kvm_util.h"
-+#include "test_util.h"
-+
-+/*
-+ * The kernel default is PAGE_SIZE (derived from the running kernel for
-+ * 16KB/64KB page systems); the kernel minimum is SZ_4K, independent of
-+ * the page size.
-+ */
-+#define HDBSS_DEFAULT_SIZE	((u64)getpagesize())
-+#define HDBSS_MIN_SIZE		SZ_4K
-+#define HDBSS_MAX_SIZE		SZ_2M
-+
-+static bool hdbss_supported(void)
+ #define KVM_PTE_LEAF_ATTR_HI_S1_GP	BIT(50)
+
+ #define KVM_PTE_LEAF_ATTR_S2_PERMS	(KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R | \
+ 					 KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W | \
++					 KVM_PTE_LEAF_ATTR_HI_S2_DBM | \
+ 					 KVM_PTE_LEAF_ATTR_HI_S2_XN)
+
++static inline bool kvm_supports_hafdbs(void)
 +{
-+	return kvm_check_cap(KVM_CAP_ARM_HDBSS_BUFFER_SIZE) > 0;
-+}
-+
-+static long hdbss_global_query(void)
-+{
-+	return (long)kvm_check_cap(KVM_CAP_ARM_HDBSS_BUFFER_SIZE);
-+}
-+
-+static long hdbss_vm_query(struct kvm_vm *vm)
-+{
-+	return (long)vm_check_cap(vm, KVM_CAP_ARM_HDBSS_BUFFER_SIZE);
-+}
-+
-+static int hdbss_set(struct kvm_vm *vm, u64 size)
-+{
-+	return __vm_enable_cap(vm, KVM_CAP_ARM_HDBSS_BUFFER_SIZE, size);
-+}
-+
-+static void test_global_query(void)
-+{
-+	long ret;
-+
-+	ret = hdbss_global_query();
-+	TEST_ASSERT(ret == HDBSS_MAX_SIZE,
-+		    "Global HDBSS query returned %ld (0x%lx), expected %d (0x%x)",
-+		    ret, ret, HDBSS_MAX_SIZE, HDBSS_MAX_SIZE);
-+	pr_info("Global HDBSS max size: %ld bytes\n", ret);
-+}
-+
-+static void test_vm_query_default(void)
-+{
-+	struct kvm_vm *vm;
-+	long ret;
-+
-+	vm = vm_create_barebones();
-+	ret = hdbss_vm_query(vm);
-+	TEST_ASSERT(ret == HDBSS_DEFAULT_SIZE,
-+		    "Per-VM HDBSS query (unconfigured) returned %ld, expected %ld",
-+		    ret, (long)HDBSS_DEFAULT_SIZE);
-+	pr_info("Default HDBSS buffer size: %ld bytes\n", ret);
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_vm_query_after_set(u64 set_size)
-+{
-+	struct kvm_vm *vm;
-+	long ret;
-+
-+	vm = vm_create_barebones();
-+	TEST_ASSERT_EQ(hdbss_set(vm, set_size), 0);
-+	ret = hdbss_vm_query(vm);
-+	TEST_ASSERT(ret == (long)set_size,
-+		    "Per-VM HDBSS query after set returned %ld, expected %lld",
-+		    ret, (unsigned long long)set_size);
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_set_valid(u64 size)
-+{
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_barebones();
-+	ret = hdbss_set(vm, size);
-+	TEST_ASSERT(ret == 0,
-+		    "Setting HDBSS buffer size to %lld (0x%llx) failed: %d (%s)",
-+		    (unsigned long long)size, (unsigned long long)size,
-+		    ret, strerror(errno));
-+	pr_info("Set HDBSS buffer size to %lld bytes: OK\n",
-+		(unsigned long long)size);
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_set_invalid(u64 size, int expected_errno)
-+{
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_barebones();
-+	ret = hdbss_set(vm, size);
-+	TEST_ASSERT(ret == -1 && errno == expected_errno,
-+		    "HDBSS buffer size set to %lld (0x%llx) should fail with %d, got ret=%d errno=%d (%s)",
-+		    (unsigned long long)size, (unsigned long long)size,
-+		    expected_errno, ret, errno, strerror(errno));
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_set_after_vcpu(void)
-+{
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_barebones();
-+	__vm_vcpu_add(vm, 0);
-+	ret = hdbss_set(vm, SZ_64K);
-+	TEST_ASSERT(ret == 0,
-+		    "Setting HDBSS buffer size after vCPU creation (no buffers allocated) failed: %d (%s)",
-+		    ret, strerror(errno));
-+	pr_info("Set HDBSS after vCPU creation (no enable yet): allowed\n");
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * With HDBSS enabled the per-vCPU buffers are allocated, so a
-+ * different size is rejected with -EBUSY and setting the current
-+ * size is allowed.  An invalid size still returns -EINVAL, as the
-+ * validation runs first.
-+ *
-+ * The buffers are freed only when a vCPU processes the stage-2
-+ * reload request in its run loop, so clearing the dirty-logging
-+ * flag without running the vCPU keeps the -EBUSY answer in place.
-+ */
-+static void test_set_after_enable(void)
-+{
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_barebones();
-+	__vm_vcpu_add(vm, 0);
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, 0x10000000,
-+				    1, 64, 0);
-+	vm_mem_region_set_flags(vm, 1, KVM_MEM_LOG_DIRTY_PAGES);
-+
-+	ret = hdbss_set(vm, HDBSS_DEFAULT_SIZE);
-+	TEST_ASSERT(ret == 0,
-+		    "Setting the current size with HDBSS enabled should be allowed, got ret=%d errno=%d (%s)",
-+		    ret, errno, strerror(errno));
-+	pr_info("Set same size with HDBSS enabled: allowed\n");
-+
-+	ret = hdbss_set(vm, HDBSS_DEFAULT_SIZE * 2);
-+	TEST_ASSERT(ret == -1 && errno == EBUSY,
-+		    "Setting a different size with HDBSS enabled should fail with EBUSY, got ret=%d errno=%d",
-+		    ret, errno);
-+	pr_info("Set different size with HDBSS enabled: correctly rejected\n");
-+
-+	/* Validation runs before the EBUSY check. */
-+	ret = hdbss_set(vm, 3);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL,
-+		    "An invalid size with HDBSS enabled should fail with EINVAL, got ret=%d errno=%d (%s)",
-+		    ret, errno, strerror(errno));
-+	pr_info("Invalid size with HDBSS enabled: EINVAL wins over EBUSY\n");
-+
-+	/* The vCPU never processes the reload, so the buffers stay held. */
-+	vm_mem_region_set_flags(vm, 1, 0);
-+	ret = hdbss_set(vm, HDBSS_DEFAULT_SIZE * 2);
-+	TEST_ASSERT(ret == -1 && errno == EBUSY,
-+		    "Setting a different size after clearing the dirty-logging flag with the vCPU idle should fail with EBUSY, got ret=%d errno=%d",
-+		    ret, errno);
-+	pr_info("Set different size after disable with idle vCPU: still EBUSY\n");
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_set_repeatable(void)
-+{
-+	struct kvm_vm *vm;
-+
-+	/* Repeatable while no vCPU exists and HDBSS is not active. */
-+	vm = vm_create_barebones();
-+	TEST_ASSERT_EQ(hdbss_set(vm, HDBSS_DEFAULT_SIZE), 0);
-+	TEST_ASSERT_EQ(hdbss_set(vm, HDBSS_DEFAULT_SIZE * 2), 0);
-+	TEST_ASSERT_EQ(hdbss_set(vm, HDBSS_MAX_SIZE), 0);
-+	pr_info("HDBSS set is repeatable before vCPU creation\n");
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_mutex_dirty_ring_then_hdbss(void)
-+{
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_barebones();
-+
-+	/* 256KiB: above the one-page floor on any arm64 page size. */
-+	vm_enable_dirty_ring(vm, 16384 * sizeof(struct kvm_dirty_gfn));
-+
-+	ret = hdbss_set(vm, HDBSS_DEFAULT_SIZE);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL,
-+		    "Setting HDBSS after dirty ring should fail with EINVAL, got ret=%d errno=%d",
-+		    ret, errno);
-+	pr_info("HDBSS after dirty ring: correctly rejected\n");
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * Ring mode derives the buffer size from the ring size at vCPU
-+ * creation: half the ring's entries, clamped to [SZ_4K, SZ_2M].
-+ * A size set by the ioctl before the ring is irrelevant.  Rings
-+ * smaller than the clamped size keep the 4KB minimum (the usable
-+ * range shrinks via the producer offset, not the size).
-+ */
-+static void test_ring_derives_size(long ring_entries, u64 derived)
-+{
-+	struct kvm_vm *vm;
-+	long ret;
-+
-+	vm = vm_create_barebones();
-+	vm_enable_dirty_ring(vm, ring_entries * sizeof(struct kvm_dirty_gfn));
-+	__vm_vcpu_add(vm, 0);
-+	ret = hdbss_vm_query(vm);
-+	TEST_ASSERT(ret == (long)derived,
-+		    "Ring of %ld entries should derive a %lld byte buffer, got %ld",
-+		    ring_entries, (unsigned long long)derived, ret);
-+	pr_info("Ring of %ld entries derives a %lld byte buffer\n",
-+		ring_entries, (unsigned long long)derived);
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_ioctl_superseded_by_ring(void)
-+{
-+	struct kvm_vm *vm;
-+	long ret;
-+
-+	vm = vm_create_barebones();
-+
-+	/* A size set before the ring is superseded by the derivation. */
-+	TEST_ASSERT_EQ(hdbss_set(vm, SZ_256K), 0);
-+	vm_enable_dirty_ring(vm, 8192 * sizeof(struct kvm_dirty_gfn));
-+	__vm_vcpu_add(vm, 0);
-+	ret = hdbss_vm_query(vm);
-+	TEST_ASSERT(ret == (long)SZ_32K,
-+		    "Ring of 8192 entries should derive 32K regardless of the prior ioctl setting, got %ld",
-+		    ret);
-+	pr_info("Prior ioctl setting superseded by ring derivation\n");
-+	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	TEST_REQUIRE(hdbss_supported());
-+
-+	pr_info("Starting HDBSS ioctl interface tests\n\n");
-+
-+	test_global_query();
-+	test_vm_query_default();
-+	test_vm_query_after_set(SZ_16K);
-+	test_vm_query_after_set(HDBSS_MAX_SIZE);
-+
-+	/* The minimum is SZ_4K on any page size. */
-+	test_set_valid(HDBSS_MIN_SIZE);
-+	test_set_valid(SZ_8K);
-+	test_set_valid(SZ_64K);
-+	test_set_valid(HDBSS_DEFAULT_SIZE);
-+	test_set_valid(HDBSS_MAX_SIZE);
-+
-+	test_set_invalid(0, EINVAL);
-+	test_set_invalid(3, EINVAL);
-+	test_set_invalid(HDBSS_MIN_SIZE - 1, EINVAL);
-+	test_set_invalid(HDBSS_MIN_SIZE + 1, EINVAL);
-+	test_set_invalid(HDBSS_MAX_SIZE * 2, EINVAL);
-+
-+	test_set_after_vcpu();
-+	test_set_after_enable();
-+	test_set_repeatable();
-+	test_mutex_dirty_ring_then_hdbss();
-+
 +	/*
-+	 * Ring-mode derivation: 1/2 of the ring, clamped.  The ring is
-+	 * capped at 1MiB (KVM_DIRTY_RING_MAX_ENTRIES), which bounds the
-+	 * derivation at 256K: the SZ_2M clamp leg is reachable only
-+	 * through the ioctl.
-+	 *
-+	 * The tiny-ring cases (the 4KB minimum kept via the producer
-+	 * offset) run only on 4K pages: the ring must be at least one
-+	 * page, so on 16KB/64KB page systems the smallest legal ring
-+	 * already derives at or above the minimum.
++	 * VHE only, as the dirty-mode update and the HDBSS paths are
++	 * implemented in host context, which is EL2 only on VHE.
 +	 */
-+	if (getpagesize() == SZ_4K) {
-+		test_ring_derives_size(256, SZ_4K);
-+		test_ring_derives_size(512, SZ_4K);
-+	}
-+	test_ring_derives_size(8192, SZ_32K);
-+	test_ring_derives_size(65536, SZ_256K);	/* 1MiB ring: the cap */
-+	test_ioctl_superseded_by_ring();
-+
-+	pr_info("\nAll HDBSS ioctl interface tests passed!\n");
-+	return 0;
++	return cpucap_is_possible(ARM64_HW_DBM) && has_vhe() &&
++		!cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC03_CPU_38) &&
++		cpus_have_final_cap(ARM64_HW_DBM);
 +}
++
++static inline kvm_pte_t kvm_pgtable_stage2_write_attr(void)
++{
++	return kvm_supports_hafdbs() ? KVM_PTE_LEAF_ATTR_HI_S2_DBM :
++	       KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
++}
++
+ /* pKVM invalid pte encodings */
+ #define KVM_INVALID_PTE_TYPE_MASK	GENMASK(63, 60)
+ #define KVM_INVALID_PTE_ANNOT_MASK	~(KVM_PTE_VALID | \
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 48a275eea53c..d568eba9e69c 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -754,7 +754,10 @@ static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot p
+ 	if (prot & KVM_PGTABLE_PROT_R)
+ 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+
+-	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
++	if (prot & KVM_PGTABLE_PROT_W)
++		attr |= kvm_pgtable_stage2_write_attr();
++
++	if (prot & KVM_PGTABLE_PROT_DIRTY)
+ 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
+
+ 	if (!kvm_lpa2_is_enabled())
+@@ -776,8 +779,10 @@ enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
+
+ 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R)
+ 		prot |= KVM_PGTABLE_PROT_R;
++	if (pte & kvm_pgtable_stage2_write_attr())
++		prot |= KVM_PGTABLE_PROT_W;
+ 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W)
+-		prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
++		prot |= KVM_PGTABLE_PROT_DIRTY;
+
+ 	switch (FIELD_GET(KVM_PTE_LEAF_ATTR_HI_S2_XN, pte)) {
+ 	case 0b00:
+@@ -1402,7 +1407,10 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
+ 	if (prot & KVM_PGTABLE_PROT_R)
+ 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+
+-	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
++	if (prot & KVM_PGTABLE_PROT_W)
++		set |= kvm_pgtable_stage2_write_attr();
++
++	if (prot & KVM_PGTABLE_PROT_DIRTY)
+ 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
+
+ 	if (prot & KVM_PGTABLE_PROT_X) {
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index c21a7763d9de..a399b2445173 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1302,7 +1302,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+ 	struct kvm_pgtable *pgt = mmu->pgt;
+ 	enum kvm_pgtable_prot prot = KVM_PGTABLE_PROT_DEVICE |
+ 				     KVM_PGTABLE_PROT_R |
+-				     (writable ? KVM_PGTABLE_PROT_W : 0);
++				     (writable ?
++				      (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY) :
++				      0);
+
+ 	if (kvm_vm_hyp_is_distrusting(kvm))
+ 		return -EPERM;
+@@ -1684,7 +1686,7 @@ static enum kvm_pgtable_prot adjust_nested_fault_perms(struct kvm_s2_trans *nest
+ 						       enum kvm_pgtable_prot prot)
+ {
+ 	if (!kvm_s2_trans_writable(nested))
+-		prot &= ~KVM_PGTABLE_PROT_W;
++		prot &= ~(KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY);
+ 	if (!kvm_s2_trans_readable(nested))
+ 		prot &= ~KVM_PGTABLE_PROT_R;
+
+@@ -1786,7 +1788,7 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 	}
+
+ 	if (!(s2fd->memslot->flags & KVM_MEM_READONLY))
+-		prot |= KVM_PGTABLE_PROT_W;
++		prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
+
+ 	if (s2fd->nested)
+ 		prot = adjust_nested_fault_perms(s2fd->nested, prot);
+@@ -1832,7 +1834,7 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 	kvm_fault_unlock(kvm);
+ 	kfree(mapping);
+
+-	if ((prot & KVM_PGTABLE_PROT_W) && !ret)
++	if ((prot & KVM_PGTABLE_PROT_DIRTY) && !ret)
+ 		mark_page_dirty_in_slot(kvm, s2fd->memslot, canonical_gfn);
+
+ 	if (ret == -EAGAIN)
+@@ -2110,10 +2112,17 @@ static int kvm_s2_fault_compute_prot(const struct kvm_s2_fault_desc *s2fd,
+
+ 	*prot = KVM_PGTABLE_PROT_R;
+
+-	if (s2vi->map_writable && (s2vi->device ||
+-				   !memslot_is_logging(s2fd->memslot) ||
+-				   kvm_s2_fault_is_write(s2fd)))
+-		*prot |= KVM_PGTABLE_PROT_W;
++	if (s2vi->map_writable) {
++		if (s2vi->device || !memslot_is_logging(s2fd->memslot) ||
++		    kvm_s2_fault_is_write(s2fd)) {
++			*prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
++		} else if (kvm_supports_hafdbs()) {
++			/* Logging read fault: map writable-clean. */
++			*prot |= KVM_PGTABLE_PROT_W;
++		}
++
++		/* Without HAFDBS a logging read fault stays read-only. */
++	}
+
+ 	if (s2fd->nested)
+ 		*prot = adjust_nested_fault_perms(s2fd->nested, *prot);
+@@ -2147,6 +2156,7 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+ {
+ 	enum kvm_pgtable_walk_flags flags = KVM_PGTABLE_WALK_SHARED;
+ 	struct kvm_guest_s2_mapping *mapping = NULL;
++	bool dirty = prot & KVM_PGTABLE_PROT_DIRTY;
+ 	bool writable = prot & KVM_PGTABLE_PROT_W;
+ 	struct kvm *kvm = s2fd->vcpu->kvm;
+ 	phys_addr_t canonical_ipa;
+@@ -2234,7 +2244,7 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+ 	kfree(mapping);
+
+ 	/* Mark the page dirty only if the fault is handled successfully. */
+-	if (writable && !ret)
++	if (dirty && !ret)
+ 		mark_page_dirty_in_slot(kvm, s2fd->memslot,
+ 					gpa_to_gfn(canonical_ipa));
+
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 98ab98615d73..f0b137add680 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -382,6 +382,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+ 		(ipa & GENMASK_ULL(addr_bottom - 1, 0));
+ 	out->output = paddr;
+ 	out->block_size = 1UL << ((3 - level) * stride + wi->pgshift);
++	/* L1 keeps the legacy encoding, where S2AP[1] is the write bit. */
+ 	out->readable = desc & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+ 	out->writable = desc & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
+ 	out->level = level;
+diff --git a/arch/arm64/kvm/ptdump.c b/arch/arm64/kvm/ptdump.c
+index 9f0aebacea5b..2b95ee389de9 100644
+--- a/arch/arm64/kvm/ptdump.c
++++ b/arch/arm64/kvm/ptdump.c
+@@ -26,7 +26,7 @@ struct kvm_ptdump_guest_state {
+ 	struct ptdump_pg_level	level[KVM_PGTABLE_MAX_LEVELS];
+ };
+
+-static const struct ptdump_prot_bits stage2_pte_bits[] = {
++static struct ptdump_prot_bits stage2_pte_bits[] = {
+ 	{
+ 		.mask	= PTE_VALID,
+ 		.val	= PTE_VALID,
+@@ -40,11 +40,17 @@ static const struct ptdump_prot_bits stage2_pte_bits[] = {
+ 		.clear	= " ",
+ 	},
+ 	{
+-		.mask	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
+-		.val	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
++		.mask	= KVM_PTE_LEAF_ATTR_HI_S2_DBM,
++		.val	= KVM_PTE_LEAF_ATTR_HI_S2_DBM,
+ 		.set	= "W",
+ 		.clear	= " ",
+ 	},
++	{
++		.mask	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
++		.val	= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W,
++		.set	= "D",
++		.clear	= "C",
++	},
+ 	{
+ 		.mask	= KVM_PTE_LEAF_ATTR_HI_S2_XN,
+ 		.val	= 0b00UL << __bf_shf(KVM_PTE_LEAF_ATTR_HI_S2_XN),
+@@ -99,8 +105,21 @@ static int kvm_ptdump_build_levels(struct ptdump_pg_level *level, u32 start_lvl)
+ 		return -EINVAL;
+
+ 	mask = 0;
+-	for (i = 0; i < ARRAY_SIZE(stage2_pte_bits); i++)
++	for (i = 0; i < ARRAY_SIZE(stage2_pte_bits); i++) {
++		/*
++		 * Without FEAT_HAFDBS, S2AP[1] is the write permission,
++		 * so relabel that entry.  The entry is found by mask
++		 * rather than position, and the DBM entry needs no
++		 * change, as the bit is RES0 and never set.
++		 */
++		if (!kvm_supports_hafdbs() &&
++		    stage2_pte_bits[i].mask ==
++		    KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W) {
++			stage2_pte_bits[i].set = "W";
++			stage2_pte_bits[i].clear = " ";
++		}
+ 		mask |= stage2_pte_bits[i].mask;
++	}
+
+ 	for (i = start_lvl; i < KVM_PGTABLE_MAX_LEVELS; i++) {
+ 		snprintf(level[i].name, sizeof(level[i].name), "%u", i);
 --
 2.33.0
 
