@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798272161;
-	b=1wFYwqMCEy1lcDGhu7v8I102RiBJ99r7U5sr+UhqbQWpvqHdHPlxTbPJdVeJb37kKG+S
-	 a1S+96Kk5NdtQb0QmTH1TM9SvrK5PSI5YuERj3CM1znoKW7QfAcQDrrFRbhAQApXhvsW3
-	 ASK7D5zshtcGXxiRisucV0TvzcU4MwNrIWomc0iRJsi7RO/9V6aE9Jmg/BkBjGX5+w7HI
-	 K96mnZ7U4oWkj0JX9ez8uxP/Od+0sOTq59rooHg0OneoImmBw3MaTzJ6LCbkbVNpVJ2Ep
-	 Gp3tnHQm9YCIWEH2Ew0SXYqtlQ2Rp0PZVUfyIeHKnbeasDrcxUGBkTkV8G0RxytIhyQ==
+	b=WtdJArUrLQtDHNtAcHTEfkZRuSUiwvEOZ2cJOZ6/GjJ9tnW8f07KhQMHG4EYdLeV0wip
+	 n/DVNYrsdCV75crLIRaWdSlRgEZAQFxKz2ny1JJm84TaU0UUdTIZ+fGsc23L2dRzSUM1g
+	 hI+xRpXRbMom/1f090ncwyBvdl0tcFKBmxueY/pih01jZzyNKN8rJGkOYRMDFOrU3rEmD
+	 atRxg8WNNROjUFzx4n1kdxi6wlX4euX74cbhm8RQegvnHvXsKHdhyVno7s+qxFD4MnT0B
+	 ayuDtQRW2xzPVXMzR4VnNCIlnI7Qt6eHe9ywJlu22qx/SM3wueu2d23B4JSdQr0Ac+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=QsmpFWdU5IJ8f5rkOwtwX4eFhae4gLgxOnIDSJ8Xa80=;
-	b=wJlNW9766FOz+GCx2UYCT/xUMDRS2nZmzPKSbFhW3WmSXVSAseJVD0XIVx1coBZG3pPQ
-	 Pve27jaPRxmG7eRKUy7RXgPuWuT5qBZp9aedRMwj9Qk5fDJnYBwNprAVnoXLuV1MChx2s
-	 Dl2hGSmc2baO32ZgmtRKd8JJfuyvOgWTLyIcqexQTjDVAnrBEvO1rfTO8rZZSu8SMjtmd
-	 7PP21Y8Cp/VQD6KqXNUkH8NgOyby2+Bom6OgezHd2YURUyuy1yqF5z0JB9t2GcDx560wp
-	 BnlWHTbQ3m1yecJ41DzwkzIeJFkiQmsuAstl3T6edA5+KTt/B+uhmi+5rMYLwPJq3rg==
+	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
+	b=Wa7sE1iZKALrTpLPfS1Qb+pUbX1I1eZ+3fZQFWhI4VRmLkYZU65NZOtGb65VfrAHE1uU
+	 CK0qrMoqViLDUMbA9uGuzBUZL5UFwf/bXYeWPp/8q1kFhIdwcU9e3RLz1x38r9zW7XjO/
+	 +k6ZX3oQSHAJGRggz57lUWxGcXqFdXtTwOLPPyYgtwtm7yr9zRNnKfqpZ3hhEQskmqlTD
+	 Kus0F4529KGCI1ZQVMShtEN2ykvaTsjQHGNUeJ2+Xfqa1C7+SIC9Yq/Qq+hGuYSOiEuGf
+	 qNvnFkoN8UQjs6wPTULysnh3XQoe0GL6kjtHXPxNWPLAi13AXWOQVoyIIEJtIeB312g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rkznPTEQ;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90150606A32E;
-	Sat, 26 Dec 2026 08:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90150606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D062D60A2607;
+	Sat, 26 Dec 2026 08:02:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D062D60A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rkznPTEQ
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2oDg7qN7
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=QsmpFWdU5IJ8f5rkOwtwX4eFhae4gLgxOnIDSJ8Xa80=;
-	b=rkznPTEQgfIpmk0rTunMdusRZzC1eWc4mIuY04CTDuQw3K5fSbjcCikudErjfhB/oceZQjBxt
-	AFHb4ZZ+qAanOxbnKqjJJFynVCLrp/TGhTcFPiyu1Ut19P5CAHCUHIpdzgqMSigJ7rLrqnlFHm6
-	6rScePPZxISwqxIFo7qOq+4=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQw0g9czKm5D;
-	Sat, 26 Dec 2026 16:00:56 +0800 (CST)
+	bh=cxt7vlAep+I3/WllmhpVYkmXDSD+qgndu/yuwMZpml4=;
+	b=2oDg7qN74Ita5jNBrnis8kR0hetYEvMdnJwJufTk1KmRSs3rsY2v5xInS6ikr5x+LayYcrlMj
+	QFZl03UduLcj/R4VfqGEM8PoEg1/U7eY5K2yUzrJdA/y0LZTUppVU9T7R66vqAJ91h3hmDsxn+p
+	2Fm0/AVx14UitseRBYwVC48=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQp3SnyzRhQZ;
+	Sat, 26 Dec 2026 16:00:50 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id F191640586;
-	Sat, 26 Dec 2026 16:02:35 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 70F8140561;
+	Sat, 26 Dec 2026 16:02:29 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:34 +0800
+ 2026 16:02:28 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -65,9 +65,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 11/13] KVM: arm64: Add HDBSS buffer size ioctl for dirty-bitmap mode
-Date: Sat, 26 Dec 2026 16:02:21 +0800
-Message-ID: <20261226080223.1666764-12-zhengtian10@huawei.com>
+Subject: [PATCH v6 04/13] KVM: arm64: Add KVM_REQ_RELOAD_STAGE2
+Date: Sat, 26 Dec 2026 16:02:14 +0800
+Message-ID: <20261226080223.1666764-5-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -85,119 +85,67 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 
-Add KVM_CAP_ARM_HDBSS_BUFFER_SIZE, letting userspace configure the
-per-vCPU HDBSS buffer size in dirty-bitmap mode.  The size is given
-in bytes and must be a power of two in [SZ_4K, SZ_2M], a logical
-range independent of the kernel page size.  Without configuration
-the buffer defaults to one page per vCPU.
+From: Leonardo Bras <leo.bras@arm.com>
 
-The size can be set any time HDBSS is off and takes effect at the
-next enable, but while any vCPU still holds a buffer the capability
-returns -EBUSY, except that setting the current size is always
-allowed.  Dirty-ring mode rejects the capability entirely, as the
-size is derived from the ring at vCPU creation.
+Add a vcpu request to exit the guest, reload stage-2, and come back
+to the guest.
 
+This will be used by subsequent patches that enable S2 HAFDBS and
+HDBSS, as they may need to change VTCR bits for enabling/disabling
+the feature when the vcpus are still running.
+
+Link: https://lore.kernel.org/all/20260901171558.2674031-5-leo.bras@arm.com/
+Signed-off-by: Leonardo Bras <leo.bras@arm.com>
+[zhengtian: reword the commit message]
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/kvm/arm.c     | 51 ++++++++++++++++++++++++++++++++++++++++
- include/uapi/linux/kvm.h |  1 +
- 2 files changed, 52 insertions(+)
+ arch/arm64/include/asm/kvm_host.h |  2 ++
+ arch/arm64/kvm/arm.c              | 12 ++++++++++++
+ 2 files changed, 14 insertions(+)
 
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 69c895caaad3..b1e3b0a16f23 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -62,6 +62,8 @@
+ #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
+ #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
+ #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
++#define KVM_REQ_RELOAD_STAGE2 \
++	KVM_ARCH_REQ_FLAGS(13, KVM_REQUEST_WAIT)
+
+ /* Bit indices for kvm_arch::flags */
+ enum {
 diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index e3346221457c..839593828fea 100644
+index 87ba67110a85..86ed0b34ea2f 100644
 --- a/arch/arm64/kvm/arm.c
 +++ b/arch/arm64/kvm/arm.c
-@@ -19,6 +19,7 @@
- #include <linux/kvm.h>
- #include <linux/kvm_irqfd.h>
- #include <linux/irqbypass.h>
-+#include <linux/log2.h>
- #include <linux/sched/stat.h>
- #include <linux/psci.h>
- #include <trace/events/kvm.h>
-@@ -130,6 +131,17 @@ bool is_kvm_arm_initialised(void)
- 	return kvm_arm_initialised;
+@@ -1257,6 +1257,15 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
+ 	return 1;
  }
 
-+static bool kvm_any_vcpu_hdbss_buffer(struct kvm *kvm)
++static void kvm_handle_reload_stage2(struct kvm_vcpu *vcpu)
 +{
-+	struct kvm_vcpu *vcpu;
-+	unsigned long i;
++	unsigned long flags;
 +
-+	kvm_for_each_vcpu(i, vcpu, kvm)
-+		if (READ_ONCE(vcpu->arch.hdbss.hdbss_pg))
-+			return true;
-+	return false;
++	local_irq_save(flags);
++	__load_stage2(vcpu->arch.hw_mmu);
++	local_irq_restore(flags);
 +}
 +
- int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
- 			    struct kvm_enable_cap *cap)
- {
-@@ -200,6 +212,37 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
- 		r = 0;
- 		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
- 		break;
-+	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
-+		u64 size = cap->args[0];
-+
-+		if (!system_supports_hdbss())
-+			break;
-+		if (kvm->dirty_ring_size)
-+			break;
-+		if (size < KVM_ARM_HDBSS_MIN_SIZE ||
-+		    size > KVM_ARM_HDBSS_MAX_SIZE)
-+			break;
-+		if (!is_power_of_2(size))
-+			break;
-+
-+		/*
-+		 * kvm->lock guards the size, config_lock serializes
-+		 * against the HDBSS arm and VCPU_INIT paths.
-+		 */
-+		mutex_lock(&kvm->lock);
-+		mutex_lock(&kvm->arch.config_lock);
-+		if (size != kvm->arch.hdbss_buffer_size &&
-+		    kvm_any_vcpu_hdbss_buffer(kvm)) {
-+			/* HDBSS is on, or a disable is still freeing. */
-+			r = -EBUSY;
-+		} else {
-+			kvm->arch.hdbss_buffer_size = size;
-+			r = 0;
-+		}
-+		mutex_unlock(&kvm->arch.config_lock);
-+		mutex_unlock(&kvm->lock);
-+		break;
-+	}
- 	default:
- 		break;
- 	}
-@@ -518,6 +561,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 		else
- 			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
- 		break;
-+	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
-+		if (kvm)
-+			r = kvm->arch.hdbss_buffer_size;
-+		else if (system_supports_hdbss())
-+			r = KVM_ARM_HDBSS_MAX_SIZE;
-+		else
-+			r = 0;
-+		break;
- 	case KVM_CAP_ARM_SUPPORTED_BLOCK_SIZES:
- 		r = kvm_supported_block_sizes();
- 		break;
-diff --git a/include/uapi/linux/kvm.h b/include/uapi/linux/kvm.h
-index b215aaa50b3c..28d3cfcb72d7 100644
---- a/include/uapi/linux/kvm.h
-+++ b/include/uapi/linux/kvm.h
-@@ -1005,6 +1005,7 @@ struct kvm_enable_cap {
- #define KVM_CAP_ARM_PMU_V3_STRICT 251
- #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
- #define KVM_CAP_IOEVENTFD_POST_WRITE 253
-+#define KVM_CAP_ARM_HDBSS_BUFFER_SIZE 254
+ /**
+  * check_vcpu_requests - check and handle pending vCPU requests
+  * @vcpu:	the VCPU pointer
+@@ -1319,6 +1328,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 		if (kvm_dirty_ring_check_request(vcpu))
+ 			return 0;
 
- struct kvm_irq_routing_irqchip {
- 	__u32 irqchip;
++		if (kvm_check_request(KVM_REQ_RELOAD_STAGE2, vcpu))
++			kvm_handle_reload_stage2(vcpu);
++
+ 		check_nested_vcpu_requests(vcpu);
+ 	}
+
 --
 2.33.0
 
