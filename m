@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360080;
-	b=MNvqBmd3jCCY7zcOJLbq7j7qzmCQbRppcZ/Mpd06E6rCBp6dDxZZmtKNZcCtbiSE7Hid
-	 puz/Utv2jVmP8lPcyMw65OCqaqgWVYvAFvOJpLND6DLCcbS4QEHhg3ImjytjJ9/lhHzcn
-	 GHGcNWhk++kUXmhfdwBu/Q6NKTZv4dNjBx4Sl72NB/rne6dezdPddqRCAf+5P94k5i+BR
-	 kG4LI9170rEwymZuyRb5mxod9LkJSaOJh4+wQDgXvxX0EQMrft9YRmxoKMwAn12DinQex
-	 ZAszs/1lifpXkrBc5wpHPMWuCWKKYVPT6yuM/I7ZgrkENIF6Q4NIZjnXyVtX4mtbNYQ==
+	t=1798367822;
+	b=qGG+s31/Wr6nfIwRV4C/IgeHFgj5NGfdaIrp0gtAgfBYRHH9dnvnY896/6dYiOjuLIi3
+	 xer2Ygr/W246Webm6t3SCK9DuEEPCnrKKC0h2t6F+8mS8OzsLXrfIIvyH+5QkYOW9PzVz
+	 GIynuUCVTdfrPm3akNgQqB8VR8Cu8cWETUStC5/QkDAUN0b66B9oTTXPM5LDN/N+j+zzX
+	 3n6azNYlBq4kOqZ1B01bj3YmEDiaTPS2yZf1yhTM9bBavc8cb7OzhERpBILRg/yQXuC3f
+	 Vj3p7v0FxGF7zrCB4ljTZUuJ2lLPEzNBbUt0SPRMXRruNZvQPMdlojkCQ5vOkGzRUMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360080;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=LIODCZi2p5xF0TxVXxunEkl6B3UOmvOE4pLVT9JepoY=;
-	b=mIcSVc8GU6rxmh4K+MoSjy0bfPsyAH81u1ZXGNB4fzVVzTTBa+tJjCPzPi5n9wD83C1Q
-	 nf5/nomFtwVD7hQoEGUdDk7FNacnJfhiznLJEpmtqw0XehUco3vCVaKIXF8HUlvVCXN5O
-	 0miYtHUFp080IPopyuQZ6pGh+pkJN7t7dRV8U2JWtUGhn12TcFNNjNg9d1kPAf9k0udZh
-	 xJJ0ZvLfftMcJOQkKw808YaRjGPP7Kof1rjyXhN/Q8Pr5tDbJiV2Qj7vMJ7Sq6tTClzkb
-	 sK/A8FdbkF1sAfRrbrAV4QM79uPF+PZXBVymHXeFpRu6pl7q0J5O3GW6qphhmeiNqHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367822;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=llL4iDvc1lsJ9LzoymoxyPcIcdfew5uFFBHxoegj9W0=;
+	b=ZNDRdKnWjhY/t3sAo/725x1Hw2vV2xIuI/HnrP+bqAkkkAfslPO3tWwv4XfquSGoxUZE
+	 jtAqp/3xWqnza/O6Bk9vmKWDI9VfMQRN5alRxtZdpDG3Y0kgtnsvqyr/KsR0b3FTDJx+N
+	 88eISs3oG++F12alJtuO2bDdPMIvom9ax81kfmWEIjshR2AwqSQKiA31Qn1TA+EXabeax
+	 N2cWI3QNsa9BR1yKRTDr36OJspOav1SXAEs8Kd3jOtCZpF+5OFesSrGUCIYsHFjuz1ckL
+	 uRYQbFIStTgSzcMF+ZNO8xnkwD73ZT+Xk/d4lNPbWAEySjlQcSkDNwdAYVxK5gWQZoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=unpredictable.fr;
-	spf=pass smtp.mailfrom=unpredictable.fr;
-	dkim=pass header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=teJvcktJ;
-	arc=none smtp.remote-ip=57.103.86.133
-Received: from outbound.qs.icloud.com (qs-2005a-snip4-2.eps.apple.com [57.103.86.133])
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CECC606A31A
-	for <kvm@vger.kernel.org>; Sun, 27 Dec 2026 08:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CECC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=unpredictable.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unpredictable.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED91606A31A;
+	Sun, 27 Dec 2026 10:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED91606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unpredictable.fr header.i=@unpredictable.fr header.a=rsa-sha256 header.s=sig1 header.b=teJvcktJ
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-1 (Postfix) with ESMTPS id D7CF3300053A;
-	Sun, 27 Dec 2026 08:27:53 +0000 (UTC)
-X-ICL-RepId: 01a2b69d-05a1-7d7d-8423-f0f89e773a88
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unpredictable.fr; s=sig1; t=1798360076; x=1829896076; bh=LIODCZi2p5xF0TxVXxunEkl6B3UOmvOE4pLVT9JepoY=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=teJvcktJDv9cFcnkxNsVIPEenvT/l5neWjMLF1usbij3oqkE0oyAv3K1byKZL8kNKVdhU5o6eLuzDti01nXL6ytU5xxvwKiDx5ZByaOMePeAF+fAEUktWMoEGnIE9A1F7N24qP78sA9ObWIqaaebvslxY/TALpfsd/rY/HoCTJt09efj+DxzfnjZootqSD2qoxsqOQlciJpmCdUdKOQkPHTKkwIxbQxejdBY06DSp+6JK9zA+MkqfOdT3B9ctau83mij8Qc32qx/PSPvBvD90t3YMtwvmG6NJoQIxVIujQGAJtTnzo3fECpDiw2Qhv6+fE9rhwvzBsxYoXwod5bTkw==
-mail-alias-created-date: 1752046281608
-Received: from smtpclient.apple (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-1 (Postfix) with ESMTPSA id 19A4F3000207;
-	Sun, 27 Dec 2026 08:27:52 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
+	s=mail; t=1798367812;
+	bh=R+RaJ42CVoFTjspwCclphb7Y6u29WUHhV8MhwciW7Cg=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=nKji2R5IQ6dVI+WJsXU1LHCh+oQZhhG6ZalNXTb9JsxY0ikr/5kNw09WaoD/WxXyZ
+	 9x7yjd16/3yEdxAHPWP70LauGkzGN/hKOnQwUbKrGWNlvkGcFaPm04vjZy6aJCUrxc
+	 wNTGbRx09yMAjwuOWMJhQsq8RAAvCY+r3XcscukY=
+Date: Sun, 27 Dec 2026 11:36:50 +0100
+From: Paul Cercueil <paul@crapouillou.net>
+To: =?ISO-8859-1?Q?Th=E9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ John Crispin <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Linus Walleij <linusw@kernel.org>
+CC: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?ISO-8859-1?Q?Beno=EEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_12/33=5D_irqchip/ingenic-tcu=3A_U?=
+ =?US-ASCII?Q?se_a_raw_spinlock_for_the_shared_TCU_regmap?=
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+Message-ID: <755A2985-31CD-4170-A054-1C2B56FC2741@crapouillou.net>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -55,93 +81,118 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [PATCH] target/i386/kvm: Set HV_PERF_MONITOR_AVAILABLE when vPMU
- is enabled
-From: Mohamed Mediouni <mohamed@unpredictable.fr>
-In-Reply-To: <tencent_A450AC67B7988B2CC9288F6683A39AF7690A@qq.com>
-Date: Sun, 27 Dec 2026 09:27:40 +0100
-Cc: qemu-devel@nongnu.org,
- pbonzini@redhat.com,
- mtosatti@redhat.com,
- kvm@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <6E7EDCF5-118D-4AE3-AEC7-479F1260972F@unpredictable.fr>
-References: <tencent_A450AC67B7988B2CC9288F6683A39AF7690A@qq.com>
-To: xin guo <459498995@qq.com>
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Proofpoint-ORIG-GUID: hcEYoaiPOQxPTLL83lYtkvyggBCrD0Yh
-X-Proofpoint-GUID: hcEYoaiPOQxPTLL83lYtkvyggBCrD0Yh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfX/edOdaOIJqW0
- S/Dh0nbWvOmertCWcRVKe1aAnCq7uHywfWU50z+0iSd+enBlifzJKdHk7SytPqQjTxfw0PECnRe
- Io9i/nmHT2GEktVPWebp9b/nm1360iA=
-X-Authority-Info-Out: v=2.4 cv=CIe/zhrD c=1 sm=1 tr=0 ts=6b30cc0a
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=MUMyTuqJ5fOr1Nv7BSmb:22
- a=dZbOZ2KzAAAA:8 a=KKAkSRfTAAAA:8 a=EekFhBb7dJqdK3HjRj8A:9 a=CjuIK1q_8ugA:10
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfX0cFaj1vXM2+W
- pDhElhTyNwZlTZ/YMsmZ5i9iDxLcaIjo5yU/csMpKBio0gtvVIffJ5+dolo2A3ZyvM1txh9x7Dq
- CCKJ0v2XrLbQtVMO0BFl9WsZyRqQS84mu7VvmHbJCiASPfFQ1ikq6WtTgnn/nNtZRMU0k7QOvhd
- L84N4QSdmjMbBJ6pADAicv4GHtbfYn8l/Xc+H/4pqqY4Z1nLYCpK6nagEBy/ZnmL42z5oyD/Yeq
- YmknctBJOMNP64ImYnv/eeGE5yWgeDd2DYs8VwTJy13X1/q0nHU+ee0sRro8SkAisnay7+kCUe4
- 9E9VW+9eUfarwuu8c3iHOeZxWZ/m57vEuh14AYJt2yOIwISx9S4No0WfOPJCyg=
-X-JNJ: AAAAAAAB84oeGMxeeCDLpjpfwYWYPf4ALgmFOouVQJwMRY9PAZEgwGz5fiePx4pwdeiFm0
- wjoH7SOnKz2PaSzaypZOGhrkNziJCipeIXKKF6bBwLFe5OTzDnNZCZ5ke08JfAAFWL6cft
- pboxFdOoQoiuJ6cM+Rdev/857DN6vuA7GiveNeMMgSF1CNqCbocnbI2jwy7KoLAESMCkf3
- qYgctoROGV0Z9JnWynJtDq69qLeh8FrJFeZYvMk+PtRE1ePhINNx6tz6S78bUR5rpDiCCp
- BOvoVtySW/L1mMmyfm1UQaen+3fLh67em8FdXZHATUYEw3jlludwQRVamdCrEn8PhzMtAT
- OsXblK+DE6ia+TiwCr1fUN3z9ocw470OzqS1XEDNVcG4hsUpz8R8v9Mn99pz82aaKbrP2o
- FMFUwJyg06AF9Zdxqo5f1OfPH5FzgWR29qHpv45noJcGCPThTRfFoPk1BR6UDztNfCFVD0
- XrIl4zVUnuXYWSBxJk24V7TJjVQXgg6JEfu8eeHA9uWSBSxWFVoxXKAbqlynMiMhXMZD58
- Tj7cPYiqTh2zpTHETEUoytjFi2HT6CjqPR2Y4fqfvvrFayOb/7Oiy9msy+2/c9JJnXzTTy
- ieSB/y9lIENbPAJ6OcMeX3vsf5vDTRAICDVkuIVuYTRWp5tsvAGuiv+gAYxLTGP76HcuMc
- sOhn0uBbdXpgBkPAHv48r3DJV77kDYcun7bsdCqs/5vXFYpu0ejwdqbkBr8g2mTnyzdgVL
- pcFjfK/0fWe6isE2xPtCKGkzIOYWlXKaX36QXVnMIu4YPu7ZgqQqwh1GARL6+LAqZNES0e
- Ntu51ISkOe+2WZS4GMhkPeaYFbOF6Evfl8R0WfcSLtQXxhniW6R42POxXKz/KUdi3vyybm
- FD8IlgTNxoAZQYI3JZjaXtHnvKdLXMwfq0sgWfX70YJkOJjPgjDkyWi3+cfVp+SK4PYyuB
- gG9oqrIV3LnzMNmnMa6efzZq2U6bWTJ9sbkFq4be5rGyKQ8NBjxciwOCdfg2sb7MBTrufy
- 8TOFqcraaZ95W2d1mz3AZQCTmQRsvutYTGlXwybYCzUpqoXAiWCkKZeIGOO0IVfmhiN9VV
- 5WKmXS8ktzwoR1DeI6lZ0pfTif93DfgUXmUMLQjAYvkeIlSqAf+azBEsrs6BYKJx3HIpah
- TnNHcN4G36SdRDTdSHdRUpbO2TzUW2OuoxxOYsvvyIG2vkItPiVgvVSSBBvZBaKhcBAuh5
- M2XIUbHreQk+jgAJKkYCsUQgbjmjOYi2Z6GR9T8V2q6S9I9P/GRDscXU+GFp6xRgCflSAy
- 4aotw13i2iOKE0UaH2qtszP66DNg2Tx0kTRVkoYrKoeN5Ek9gzixhXpkopRqOIpa7D2jKR
- qBiVy0YOeaIxZv+Du7ltjvBsV7tLLrUSm5SIUVhYF2hJHxFwHCygOfcKoy/s8RRe3/rOYo
- 3cRRRAcaxGQ4Ot/DmpkEOg6A==
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Th=C3=A9o,
+
+What bothers me with this approach is that it loses the atomicity of regis=
+ter accesses across the TCU drivers, which was previously guaranteed with t=
+he use of a common regmap=2E
+
+Cheers,
+-Paul
 
 
-
-> On 27. Dec 2026, at 04:02, xin guo <459498995@qq.com> wrote:
-> 
-> When vPMU is available, set HV_PERF_MONITOR_AVAILABLE (CPUID
-> 0x40000003 EDX[2]) in the Hyper-V features leaf.
-> Windows HAL checks this bit to select the hardware PMU profile source
-> over DefaultProfileInterface.
-> 
-> Signed-off-by: xin guo <459498995@qq.com>
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
-
-> ---
-> target/i386/kvm/kvm.c | 3 +++
-> 1 file changed, 3 insertions(+)
-> 
-> diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
-> index 302621f30a..46a945d1e4 100644
-> --- a/target/i386/kvm/kvm.c
-> +++ b/target/i386/kvm/kvm.c
-> @@ -1614,6 +1614,9 @@ static int hyperv_fill_cpuids(CPUState *cs,
-> 
->     /* Not exposed by KVM but needed to make CPU hotplug in Windows work */
->     c->edx |= HV_CPU_DYNAMIC_PARTITIONING_AVAILABLE;
-> +    if (cpu->enable_pmu) {
-> +        c->edx |= HV_PERF_MONITOR_AVAILABLE;
-> +    }
-> 
->     c = &cpuid_ent[cpuid_i++];
->     c->function = HV_CPUID_ENLIGHTMENT_INFO;
-> -- 
-> 2.43.7
-> 
-> 
-
+Le 24 d=C3=A9cembre 2026 19:45:42 GMT+01:00, "Th=C3=A9o Lebrun" <theo=2Ele=
+brun@bootlin=2Ecom> a =C3=A9crit :
+>From: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
+>
+>The TCU cascade reads the interrupt status and mask in hard IRQ
+>context=2E The mask and acknowledge callbacks also access the same
+>register map while holding the generic IRQ chip's raw spinlock=2E
+>The default MMIO regmap spinlock can sleep on PREEMPT_RT=2E
+>
+>The TCU interrupt controller runs before the clock and timer drivers=2E
+>Create the map here with use_raw_spinlock and register it with syscon=2E
+>All TCU users then serialize register accesses through the same lock,
+>including the clock event and clocksource callbacks=2E
+>
+>Sashiko flagged the TCU locking issue=2E On a CI20 keeping just the
+>INTC cascade unthreaded still left the RT kernel unable to boot=2E
+>With the TCU change it reached userspace and ran cyclictest on both
+>CPUs=2E OpenAI Codex prepared and tested the change=2E
+>
+>Link: https://lore=2Ekernel=2Eorg/all/sashiko-outbox-281700@kernel=2Eorg/
+>Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+>Signed-off-by: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
+>Signed-off-by: Th=C3=A9o Lebrun <theo=2Elebrun@bootlin=2Ecom>
+>---
+> drivers/irqchip/irq-ingenic-tcu=2Ec | 41 +++++++++++++++++++++++++++++++=
++++++++-
+> 1 file changed, 40 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/irqchip/irq-ingenic-tcu=2Ec b/drivers/irqchip/irq-in=
+genic-tcu=2Ec
+>index eebfdf107bd9=2E=2E1076a80d5832 100644
+>--- a/drivers/irqchip/irq-ingenic-tcu=2Ec
+>+++ b/drivers/irqchip/irq-ingenic-tcu=2Ec
+>@@ -10,6 +10,7 @@
+> #include <linux/irqchip/chained_irq=2Eh>
+> #include <linux/mfd/ingenic-tcu=2Eh>
+> #include <linux/mfd/syscon=2Eh>
+>+#include <linux/of_address=2Eh>
+> #include <linux/of_irq=2Eh>
+> #include <linux/regmap=2Eh>
+>=20
+>@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(st=
+ruct irq_data *d)
+> 	regmap_write(map, ct->regs=2Edisable, mask);
+> }
+>=20
+>+/*
+>+ * The irqchip is the first TCU user=2E Publish one regmap for the IRQ,
+>+ * timer and clock drivers before they look it up through syscon=2E
+>+ * The cascade and clock event paths must be able to use it in hard IRQs=
+=2E
+>+ */
+>+static struct regmap *__init ingenic_tcu_init_regmap(struct device_node =
+*np)
+>+{
+>+	static const struct regmap_config config =3D {
+>+		=2Ereg_bits =3D 32,
+>+		=2Eval_bits =3D 32,
+>+		=2Ereg_stride =3D 4,
+>+		=2Emax_register =3D TCU_REG_OST_CNTHBUF,
+>+		=2Euse_raw_spinlock =3D true,
+>+	};
+>+	void __iomem *base;
+>+	struct regmap *map;
+>+	int ret;
+>+
+>+	base =3D of_iomap(np, 0);
+>+	if (!base)
+>+		return ERR_PTR(-ENOMEM);
+>+
+>+	map =3D regmap_init_mmio(NULL, base, &config);
+>+	if (IS_ERR(map)) {
+>+		iounmap(base);
+>+		return map;
+>+	}
+>+
+>+	ret =3D of_syscon_register_regmap(np, map);
+>+	if (ret) {
+>+		regmap_exit(map);
+>+		iounmap(base);
+>+		return ERR_PTR(ret);
+>+	}
+>+
+>+	return map;
+>+}
+>+
+> static int __init ingenic_tcu_irq_init(struct device_node *np,
+> 				       struct device_node *parent)
+> {
+>@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_n=
+ode *np,
+> 	unsigned int i;
+> 	int ret, irqs;
+>=20
+>-	map =3D device_node_to_regmap(np);
+>+	map =3D ingenic_tcu_init_regmap(np);
+> 	if (IS_ERR(map))
+> 		return PTR_ERR(map);
+>=20
+>
