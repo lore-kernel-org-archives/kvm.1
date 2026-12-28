@@ -1,102 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443621;
-	b=ub1X7wTxgsyEU//Sl6ecxvOdH8orTAdqeEHr1TrRHAXzjYimw+flL7IVwbDccjoatWbO
-	 W7HdbnholuvgHxIqz4DDDRUmUXBvw9xjlOAGNe22EmoGh+EYsvBL9FYTTNZVEiPfkWjm9
-	 dLLsUCoyH2tKbYIYxPLLYf28Gz2FNCy86qmVVDrbKJHnupsPvnm1kfRmsOw8HDwpp2+wv
-	 QxpFirc/SS3R9luWJVeFwtRgfxnR6zrYPrtTMPL7qjbBvTIS2yMzBFVT5VL1Uptjrn7Xh
-	 K/Av6hzeY/xiDv8ZFQcXlTq7Ph8CmyXl5grJa9VdMzPMM+Bs3tpyV+rY6So/HDGIvEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443621;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0iRrjRm4buHpXmoyk/ubXZUyC7VpGe0UbUsboLwk7OA=;
-	b=jKRNz2lcDvRZQcP8xKPLl7vkwlaC7gApJ2ZBDTm9drIxDX9qTGmoDL0/4bc504SMEMmJ
-	 7KkbcuR4VHejIlX3gS7OLcNt/izGZRg5nKlWQJvFF6yAAz+4JApso+ipNS7q5YnJgTq0J
-	 d45Uhhcuo4ru8zY/LaqZOzuDg1VuxNC2w4mXiThRhpMleLQKCOV4Cq3Tx9G9vivMxH/w6
-	 UMLVAmKHC2AMjFPNjTze1xvvhr01HrlG4BB+8mtvDRETXR8k8xgKbManNpjh9UJK4609Z
-	 fY0LHnhZ8xn0g3YAcTcipfJHLB04siGE0QIzQAGldcEXnqmLyGAZBcM4ttURwoXncbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xs8GwbzB;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798449996;
+	b=t2YQ2MARY9vuaQ4U5iQWsJpTvgSTwVT/DaS+JColqt8/VmR9VkRZdaEAkxRs49GIK0Nn
+	 8oofA9ZNalmnh9fvO+uVqHMUUQqy63P42TcZHjnC3MjxZ47vt7nPR3KILxpJD0OvHfqLB
+	 hkadRvsjWxns/deMD8bibl+gyCFJh8Q3K1JWtVGBDjWf8TOVl/xx6NkZVimNjE5xNHp2J
+	 FgzdfPpG0D89qYF28UTmK/VaflBgPgogCFZCyVI0TDny1DV4ba8Gi/092vyU2qMWk+zFc
+	 cP8yijYd1jOHxqBAaS4Qj9QWbtBoOHy8GtmmnBi+FUq3Pw8cFdHWye0ucbUzPH9kdbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449996;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=bR11up01Fy7Z9wBcsEEHQ2PVzRU4bzHNaK1eCqF5yOM=;
+	b=oOdKhz+dKuaOg2B2ZJBhF9wPeQYqfKbqrOQE1Pq0AxaSv8vFAVGhiBAuUOBtzD3u6rF3
+	 n3ZShTUW65nb4ENe0Qsi50VWvoJZt0o1BA1sjzY14eoMoZQ2sX1bdyJISpaBsb/tCZD7H
+	 niXKMPOJqBi0UHHL95sIShLycjx8/nszM0f54BLNO6fkBXDXibkHhczGSoTq9tQ+zCzBm
+	 U3ys+O+eSdbdP93ulzWh3m8obP7N1ZHMk+msL6lkfK11yJqnGJyGInUJqQysU/04S1NPX
+	 pB2lrT8o0bS6bBdwy5hGIZ93fmTyO29bXHaU8XN+NQaf/W3iQ5onD8HY7FqqDXk2+1g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LJVdMWlj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01E5606A682
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 07:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01E5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D608606A31F;
+	Mon, 28 Dec 2026 09:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D608606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xs8GwbzB
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3bc6cb28a75so466279a91.0
-        for <kvm@vger.kernel.org>; Sun, 27 Dec 2026 23:40:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LJVdMWlj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798443620; x=1799048420; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0iRrjRm4buHpXmoyk/ubXZUyC7VpGe0UbUsboLwk7OA=;
-        b=xs8GwbzBJ2x5NaPi3B/1WjVYGeyNtPBOjKoW2d8JyAYs9lG4r4Gv358gFXgxN7tt8J
-         JvP4XQhCsgOzYwltdbP3DFojzdCQT7LhdBCa//wHgopG9pRkfhXrMCU+uFLHoUn/oDdr
-         qfaPuZTK2y1Cj9NSqhRffUf1xv7Eu3oKHHdwogcTydFBr7RHIKyBkI9Ds1A9Ip6uBaM2
-         5O4pWVgZUiFCI8ZtUrLW8nBUGVeSgJ5bPiFsYOF9bxPKNEyCzA24cVoBrY1dLTN3h/uq
-         IO82v9meHd5NuLreSAJpZ0AJ3alx39qqJpdi8RzYTsKRQDl9qUTyNVoK06iCBVc0u+9k
-         O/ZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798443620; x=1799048420;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0iRrjRm4buHpXmoyk/ubXZUyC7VpGe0UbUsboLwk7OA=;
-        b=GczuFLT31kz02n+wFa2VDYKj4rWsZWkLRT7wYa4om4RwnHpR/U7y92GVWm9W0sTnqD
-         allpQMCvBep4hs/sBFoKoa6y5Qrr/eY9YRGYtRY5OrmOnCyhgnOdKtNTGQ4dN7DnB2i2
-         0dHhyw16M7Nq507E+Ex92Q1uw6mmhWVl8uiMzaQ5+T2k0H4CTQ+DMyxQxAYxwEPVQ9qW
-         wUYeYm43mqM7ePyzZpqhkE5ZhaQVQyW7GWqZXOMw8Y+yKwydwXG4/QDTwgiGCQx6B3kr
-         +qq4a4lFnRJ13ftVuHaTczneDJ0OHXpiksXD9R8YXhyWBFlZaVxI9Y4gJUJFnPvH6uWR
-         Iueg==
-X-Forwarded-Encrypted: i=1; AL+hErG59BvI80Y5tw0g77AekFWQOOEuiEIvu1tyNLNj7SGhw/aJV3od76+5xtAlKEgadxfkzCI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+kh01VAQL0ZRMf1KeHxeozJgwk7lkDk2BiB7GD2vsGZTnX8pO
-	eesV5ZwvyWjaxBXgHdsJVMJNZm8PEqk6UkI3uwQP8ijaaPcZTCyIf3gz
-X-Gm-Gg: AZFdTZdAc4nleGcJv5ykafXwd3oyCazQKIZq6TRx81iR3LkKNrXfLy4uUPnZmVTiN1S
-	P5It911k0PuW0DcJ9ChA9Qpp+kMJL79OzLCoRWmej2l6llsV8rKxe2sExkXx0FRVIQFFRa/Lm5t
-	nfs7DmUQDEWXSLf+o2vjc6R4u0Gfcef1tC6vloxSRsSCoY0vhGz4cteU61yMzxIhM1//+vK6Uy8
-	FmB7Fle7L1zHorKFoS3QACPAdBuUtisckVpk7r01xuiXOsyd9cbfvuoYCtKN17ZVqs/QflANf7h
-	z6PiIiwNxY4/yrpv3FS3Z3Bc8JO+OfBAOmI00yWya+GXGiUW5M7gzVWo+qT7y3+E38FsEfwEKLf
-	7HXuqgj1CoPlL2223JY/K1isHyfcKbba5wglEi/xqv8UVKDaOhiTWJGrsIYUvQ8lWnmuMT4BvcP
-	jHIAcGgaqP0BGTPnxZzr4NCBRgWTeE19p1gGw4petsF3imelG6+DMyzMqOv4OueweYx6sSRx1fZ
-	fsqvs0DstlP/xQCoTkjWInWqtjrwcLpxq68KHjDl2stg9QKl4BtlK1ExzJ8Y3GIU+Mlov6GK1uH
-	CN0leMCebqU1wAhJ4n71fhhTKSbH29xTCmMtLkBP8fM6pg7dfDmljFoOfzjA9HtwY57UDMKQ6o6
-	pZJaOCt4=
-X-Received: by 2002:a17:90b:5604:b0:3bc:bb7:425 with SMTP id 98e67ed59e1d1-3bc0bb7065fmr9483861a91.26.1798443619982;
-        Sun, 27 Dec 2026 23:40:19 -0800 (PST)
-Received: from localhost.localdomain ([111.55.9.132])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm42817738a91.9.2026.12.27.23.40.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:40:19 -0800 (PST)
-From: Hang Nan <nanx95726@gmail.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vkuznets@redhat.com
-Subject: [PATCH v8] KVM: x86/mmu: Wait for lockless SPTE walkers after Hyper-V TLB flush
-Date: Mon, 28 Dec 2026 15:39:52 +0800
-Message-ID: <20261228073952.32450-1-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal>
-References: <ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798449997; x=1829985997;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=bR11up01Fy7Z9wBcsEEHQ2PVzRU4bzHNaK1eCqF5yOM=;
+  b=LJVdMWljjnBJAejhqRMmOg2HgUWktJGbUJn6gVYYU3Kf5bFH2HVgngar
+   oyxuD1VJ7PBDSB8hyx3Ff3wtht0XXcZqr2vkRkxmKspNlE8ItlIxLrWo6
+   /I3wOi/HTQTx96bStRXBUhOB5R/3njA974DVboiJDYrY12PCFacgXBLie
+   Sxlv+7DW02YlHfrx7nfA3sTKn+BGowSjd6E8d/9i8Y2kf3l2wy48jNEzV
+   DVbVY4qQZA8E/JkM2tkIL1bG67eLPE3kfvbj4FfNVKazCjOtDJvSPZvPu
+   xZpKCW6nqSXiomv+4Qzuh6DMpoRjQ6J+K5PJVZsbv9FoaZh0xt1J1Dcx/
+   A==;
+X-CSE-ConnectionGUID: im+mXntdTBupp9Gsg1esgQ==
+X-CSE-MsgGUID: i1xoawcwQQWUWTr/gyKIBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7318718"
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="7318718"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 01:26:36 -0800
+X-CSE-ConnectionGUID: Mp1Tx/w+QG+SIRdjSg7cLg==
+X-CSE-MsgGUID: cQHDI9PvRxuv9vQkqyez5w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="20063294"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 01:26:36 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 01:26:35 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 01:26:35 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.43) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 01:26:35 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vh3WEK1NCFPVayrVaNxKPptjUb2CLk3zF0Whpf/JOaLWt+9rOm7k9Pp1G+XJM0Pf3F6CvBF+JGJrJk0QUlYcPbCDbjGCyIbUvz48WRHXdC4qhd4FCZy+ICS6G2UKfdSwinCDP2/Bwq3l90h7KYMhQyCXQ1NgzJ8fJLDeSt4kRZJpCqDKqqzj2KpRgldQ41YRBSseVhNsS9uzQWO8IyvTK3JaSAb/Q+1wKgjjldB9L2CsV9yNQQU4C6X1bCDZ5ZPTIskKc0Ip5q6ezt/FOuFmxNzYjWdD0+FyTO7NYaVKdHOESmBAsRHYXI1NK8i0w2GphwvyOxxcrOpRLpDRhmSoxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bR11up01Fy7Z9wBcsEEHQ2PVzRU4bzHNaK1eCqF5yOM=;
+ b=l8FkQI4xY1pZJbphl4dszNLL9aITwtVxNibsE71ZkqtP6DjfYuzbwunl/n+T2ovzozrH/5PDimjXx7zLbaJefs34NZy2IYZ6if4xFQMMC/P8k8Xq9aX6CcAkhUeY0yOLYI3WCr6/yM3lDDbtaFg6VjJKXykt48j8Ww50ePxJEKLi/s0PWQtxtk0KzYSmq0mqqtoc7QuiWlAs+EBem6WnIh1mOll/2qMZXm0QbToSwiKk+yGQ9NhT91SqrrNMjlr9oBy6mREBY5Ye62t+eywAs8wBpgrkx9/XXB8sEqY2ZGE6sQdQt8AyRgjFlP8C3gIhJe9cu2eQ0Jn/c04jRCQj9A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by SA2PR11MB4809.namprd11.prod.outlook.com
+ (2603:10b6:806:112::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 09:26:31 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 09:26:30 +0000
+Date: Mon, 28 Dec 2026 01:26:24 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: Binbin Wu <binbin.wu@linux.intel.com>
+CC: Nikolay Borisov <nik.borisov@suse.com>, Dave Hansen
+	<dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>, "Rick
+ Edgecombe" <rick.p.edgecombe@intel.com>, Sean Christopherson
+	<seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner
+	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
+	<linux-kernel@vger.kernel.org>, <linux-coco@lists.linux.dev>,
+	<kvm@vger.kernel.org>, Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe
+	<jgg@nvidia.com>, Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+	<chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, Sohil Mehta
+	<sohil.mehta@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, "Kishen
+ Maloor" <kishen.maloor@intel.com>, Elena Reshetova
+	<elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
+Message-ID: <azIrQOX-pBNAeqo9@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-2-peter.fang@intel.com>
+ <02b242bb-088a-42b1-8760-87483a36ecff@suse.com>
+ <axn76QgLsAWX2p8J@intel.com>
+ <dab133b2-ccc3-4000-addb-9c8891a9cf76@suse.com>
+ <axprYApj8Efd694S@intel.com>
+ <0b35bdf9-b804-4394-847f-a84d09cebd5a@linux.intel.com>
+ <ayJDh3AP15TeJgMC@intel.com>
+ <d9a6840f-7955-4de6-9d3a-dec39fe876d3@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d9a6840f-7955-4de6-9d3a-dec39fe876d3@linux.intel.com>
+X-ClientProxiedBy: SJ0PR03CA0122.namprd03.prod.outlook.com
+ (2603:10b6:a03:33c::7) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,151 +151,194 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|SA2PR11MB4809:EE_
+X-MS-Office365-Filtering-Correlation-Id: e0ceb1af-2ed7-43c1-504c-08df64c4a7fe
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|261223233116899003|23010399003|7416014|376014|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: IwoRCcxe1Uhb26SgaYKzAkKVULgQw4L3oX++tA9MQ3vgtgSYpj7dsQuUrgTHm8uxV1XM3pqBm1bcMbm6KT+a/j4jJZgZnnGEhF2ADvs0XIbUy4FzG8O6uxQcQZMunBQnQBrOn6ZfBQu1EVIYLg2BQC8TvNuMhLWR8qz9KogJ+LeD4dvxODFJshNqMnn7aeGrrLNFPaBp7fU7uUJEmQHTL4p9M9lQQuzSnBGqpLFoPuV4Wq/E7zfMnvWtim+qmss1Q7dsZFLpATW01GkbfEqqhdKCWjhTMv81R9NJjD96Tx8tiDgowPYIx4E8RgnUfqbRBiQVYMW2Ad2EfES5KLoF4rWqd6uYGhV12xhTmwK0UwBum20MSYOpGMCTmY+JGuCq354/h9ezbbxNyFT0WZ5lUDA046nzg+KEqvyrFj44xIpBW+vW2BlQT4IA7XsbCm351VY0l2M3KGN404dbKsLfspytmSa34EjapBf0iypYRryvCZImXdhSffKT1gp/IKacwOzYwgqN/XVDWicJ3EJtQgMSlxIsMPMWVVuQToymMhBB31t9B5dJTeTBT8trvJ3Y3Pp+5rrgOVUMp/z2SszDFvi17PKy/gTH73A4QPDk5UZdfclu+bd1HpcevazUg/Cu
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(261223233116899003)(23010399003)(7416014)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L21jUGdweXdEMGt4c3Zqb0N3ek5VNExaMyttMGxjdjQvSnVvOUd1T291TTA3?=
+ =?utf-8?B?K2lrMW5BelBSYmM2U2FsbXR5cjNJbTcrbDJXL2VpcGxvUk5zR2cwMVluZ0s5?=
+ =?utf-8?B?MkpvbVFoaFdqOFJSQTBHNE5oNFVzVWx3QW8zdHBKTWtUSjFVcWR1elpvbUN6?=
+ =?utf-8?B?cmRRdkorUHo4YmZhTGJtZnA3OFRYSWR4K0JqSk8vOE1KWVFJS2o5WnErSnJO?=
+ =?utf-8?B?RGtKUDhsekRKcFRBb0lVZ3NvYmdBN1N1RmlaMW9MQUdpUGtVYlo1TkR6WjVr?=
+ =?utf-8?B?SnFpYVY4SU9TKy9mdFdCczNacDJUZnhEai8rNllFUFRpL2t5L0ZWdUV6ZUJR?=
+ =?utf-8?B?SUVsRFI4cVFKMStOOGRNL0VmRmhxZmllUzJTYmtFc0dJYXIxQVg5b2hmTjlC?=
+ =?utf-8?B?QUtWMlo0eC94RDNqWFVibXlJdzlyVmtUTktxWGN0djg2eDZ6SC9oT2R4VVht?=
+ =?utf-8?B?SHRmRW95YnZpaUtQWng5ZDdDNG05QjUzUExkN0RqbDQrcVJ0QkJrOXJmWVRB?=
+ =?utf-8?B?VkNsQmpHM0JlSDNHUk9ORDUvZGVoNDAzSUNlR1plRENIalYyREN6dlJSanpa?=
+ =?utf-8?B?RlFWVFFRQzJHeDFFTUlHL1FMYmIzdUFLWnhBQkhVSXhCUGV6ZVduMDd0R216?=
+ =?utf-8?B?YzRQTU5YV2Rxd2hoQTJJT2J3cUYzN3RpT2p3QnFnbW9uWlFybldNUktFckoy?=
+ =?utf-8?B?RURBL0lPZS9xdnpJamw4TXRXSEJpZzF3czFkbVUwYnJCemkvbW5LNVA5ek9y?=
+ =?utf-8?B?by83R2Rxck9zS3FGVENNZzR1eW02N2h3SWZJdGx6dmdKN0lteVp3bjB3WjhT?=
+ =?utf-8?B?UEozTm0yU3A2Q0ZIWXhFTmVyUWhFcGRQcXNkWE1uUUEzb2VWTTZZVXQycUlK?=
+ =?utf-8?B?eFJLenVHdk1LVXc3QlE2aUlZekpUSlBBUk9Pam5QVkVyM3BGcHRTSlVKVXp0?=
+ =?utf-8?B?ZVROWlJ4QTVoN2JLWU1LNjIrY3BQMndZSEJZd2pzWU9nTTVnNWlSTWkxK3BF?=
+ =?utf-8?B?cGdJeTJRb1Y0aDJCdkRKdERJektpUWkrYmVnVGFFY3ZIYUtVajc2ZU5pK0ZY?=
+ =?utf-8?B?QWRZTk1RSkVyMVk0RitpNlIzQWlvYkJFejJYU1dKdGdibE1UQ1Q2TTFyaFUr?=
+ =?utf-8?B?MTk1OGhPOEtOdCtoelZ1TUd5VFZSUWQ4TzdOT3BYSTdKQSthNlN4NlBBQ1E3?=
+ =?utf-8?B?ZklFdTJicTR6VHlneWtJTkF1dDhmaEhHQW9hNHZIQnZhV2g2enoxd1B4ay9y?=
+ =?utf-8?B?UjJrYnpDc2N6blNJVXZmN3YxSmVXdzFpNEdSdjhLV01TRk01TVFkTjJ2QWlt?=
+ =?utf-8?B?TE5kRjhrM2dDUC9HMVQ3VlRSS1IyZG5ZSkRGSktwY1J6UHNFUGVWb3pxUEl5?=
+ =?utf-8?B?b3VWMU9RZkxpUmJ3UkZSTldzaGlPWGxHRUo3VUthUytWK1NYVGhiQVd6OUJF?=
+ =?utf-8?B?WW8xaS9RL3NJOGdZRTBnNHRKYXV4TUlqb0hBTU1aRTdVVWlHWjl4YkpWMzVi?=
+ =?utf-8?B?NFUrc214Nm9tb2Z6Wm51TmRUU21NZkNYL1BGRXE2RlluRjhJU1hJSk9tN2Zi?=
+ =?utf-8?B?UStrUldQTDFTbFZUQ3JyanlSVCtlT3MvR3l6a3Y2T3RyUG0xTjlSL2ViQTBr?=
+ =?utf-8?B?SlJXRTRxbS9hdWx4cmR5VlVENVAwUHhndmc3YW1ianRuNmhaR1NDYndmR0c3?=
+ =?utf-8?B?RkpDWmRtZVdzRkxLN0FLbHFPZnFRa1FiaTI1ODVtZVhGb1o1NzlFZHk0YjlI?=
+ =?utf-8?B?MmxHN3crc1BZN2RCZHYxckdMcDRLY1BaM1pSTmZ6WGtVbmJ1bUROV0ZJRzhH?=
+ =?utf-8?B?VmdQTjcrZG9CNVpIWmNHdGFCalVad0FPQXZvNTJsNk5HNkpjb1cyUHlQQVRS?=
+ =?utf-8?B?QmNaWlp1eGVSNTEwcWt3eGFPTHFSTWxCM2lUc1hZTUxlekUyaU1KWXEyU3ZC?=
+ =?utf-8?B?eUtBb1E0OHJkbzJnWnBoSzNRdjQrRXRsaHFVUFp1Y0RWQ2VZc0drQVBDSkNa?=
+ =?utf-8?B?aGl3bXR5SlpJQTFXNkRKY2lxVzFJRnhZS3JLTU10YThoOVhWNURWTXE2RWJE?=
+ =?utf-8?B?ZW41WldSSnhOMUs2RXcyOHUvWm9GaUFCRnJoc05Bd2FGWkgzQUFrblM3QzRs?=
+ =?utf-8?B?d2xkaFErR0pkeHY5WU5GbVJVMlBldlJBcytwSXQ0anFkRHFOWENSazViaFJB?=
+ =?utf-8?B?aUhKYnB2cjVBZlpwQUNwZUVucHNybVBHZzVITjRuOUJYTndZN1Z1OSs3VWVz?=
+ =?utf-8?B?WkZZS0w0U2xKcENqSDZwMUNZdU8wRVcrRWcvcUZRMzhNTlJ4NjRlYzNuTllh?=
+ =?utf-8?B?SVJTc2EvcFk3bG9yTEV6em5Sd1FqMlozeGxaaEdBZVRsN3BjSEdqQT09?=
+X-Exchange-RoutingPolicyChecked: ejvdo81NEoyKUVSTNCHNkPE3qh2HJ1C0nyolGj5zhyNbDBO+ZaiMwUkvUXZpX3Dk2mwwLVRHyL2n8w3ftpT2I5LxuWbfVaTxAJ63Fz7QHmg2eIVWjLoi71lJXCsFnWz2lLREWfTIEO4ckoerR3H+nmxS/WhkyTxYLS54D+IhprR9iWxXEPItsHuQbxInS64WfPKKYTU1kxusSfF0zABbUMgTJrEH4lIq++jdNQ74A+3USuufcrdAcWC+ScG5wDRFcc7d+4fAfI12NMfYIfWQn0gAr5aTsiMVASnoDWZFlh2Pfp1vKvc/Pnvhi6itZWQ+GqSZsvBEQFQx89BUk6VHkQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: e0ceb1af-2ed7-43c1-504c-08df64c4a7fe
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:26:30.6191
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gGurYFbD/HeUS3ugfS0c7CVPtgzAbljkLmfN8eYUzd4JjJl+DtH3Ut/02rIo0l+5KnwcNIczaDesbO7zLH9Scw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB4809
+X-OriginatorOrg: intel.com
 
-Wait for vCPUs in READING_SHADOW_PAGE_TABLES after a successful Hyper-V
-full-range guest-mapping flush when the MMU may have shadow pages.
+On Wed, Dec 16, 2026 at 04:47:07PM +0800, Binbin Wu wrote:
+> > > 
+> > > Chao's [PATCH v6 0/9] TDX: P-SEAMLDR: Support large TDX modules and
+> > > sigstructs has been queued by Dave.
+> > > https://lore.kernel.org/kvm/20261210135704.43196-1-chao.gao@intel.com/
+> > > 
+> > > HPA_LINKED_LIST has essentially the same structure as seamldr_tail_pages.
+> > > Could you check if we can consolidate these two cases, and whether doing so
+> > > improves readability or makes it worse?
+> > 
+> > Thanks for the pointers. Are you suggesting including it in this series
+> > or doing it as a follow-up cleanup? Rick was already opposed to prepping
+> > this struct for migration [1], so I don't think we should add more to
+> > this series.
+> 
+> I think it depends on how much code can actually be reused vs. the cost of
+> working around the differences. If it ends up adding churn rather than
+> simplifying things, I'm fine leaving any consolidation as a follow-up—or
+> skipping it.
 
-kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
-its page table modifications and wait for all vCPUs that were walking
-shadow page tables locklessly in READING_SHADOW_PAGE_TABLES mode before
-it frees the zapped shadow pages.  On x86, kvm_flush_remote_tlbs() skips
-the KVM_REQ_TLB_FLUSH request and its wait whenever
-kvm_arch_flush_remote_tlbs() returns success, i.e. whenever
-kvm_x86_ops.flush_remote_tlbs() reports that it performed the TLB
-invalidation.
+Hi Binbin,
 
-The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
-L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
-bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
-TLB entries via a hypercall, but it does not synchronize with vCPUs in
-READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
-shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
-sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
-page.  The lockless walker then writes to sp->write_flooding_count in
-the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
-184-byte slab object), i.e. a use-after-free.
+Here's a quick sketch of what I had in mind. For the common part:
 
-Fix this in __hv_flush_remote_tlbs_range() by waiting for vCPUs in
-READING_SHADOW_PAGE_TABLES after a successful full flush when
-kvm_memslots_have_rmaps() is true.  Skip range flushes so per-SPTE
-flushes and hugepage recovery do not pay this cost, and skip failed
-flushes because the generic kvm_flush_remote_tlbs() fallback to
-KVM_REQ_TLB_FLUSH already waits for lockless walkers.
-
-Add kvm_wait_for_lockless_walkers() to batch target CPUs in the existing
-per-CPU cpu_kick_mask and wait with one smp_call_function_many().  The
-helper does not kick vCPUs in IN_GUEST_MODE: such vCPUs can only start a
-lockless walk after exiting guest mode, and smp_store_mb() in
-walk_shadow_page_lockless_begin() orders the walk against page table
-modifications.
-
-Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
----
-v7 -> v8:
- - Move the synchronization back into __hv_flush_remote_tlbs_range() as
-   requested by Sean Christopherson; keep kvm_flush_remote_tlbs() and the
-   generic TLB flush path unchanged.
- - Drop kvm_flush_remote_tlbs_sync(); wait only for successful full
-   flushes, since range flushes do not free shadow pages.
- - Clear the per-CPU kick mask only when a lockless walker is found.
-
- arch/x86/kvm/kvm_onhyperv.c |  6 ++++++
- include/linux/kvm_host.h    |  1 +
- virt/kvm/kvm_main.c         | 42 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 49 insertions(+)
-
-diff --git a/arch/x86/kvm/kvm_onhyperv.c b/arch/x86/kvm/kvm_onhyperv.c
-index ee53e75a60cb..efd9ceed3f88 100644
---- a/arch/x86/kvm/kvm_onhyperv.c
-+++ b/arch/x86/kvm/kvm_onhyperv.c
-@@ -9,6 +9,7 @@
+--- a/arch/x86/virt/vmx/tdx/tdx.h
++++ b/arch/x86/virt/vmx/tdx/tdx.h
+@@ -81,6 +81,16 @@
+ 	DECLARE_FLEX_ARRAY(struct tdmr_reserved_area, reserved_areas);
+ } __packed __aligned(TDMR_INFO_ALIGNMENT);
  
- #include "hyperv.h"
- #include "kvm_onhyperv.h"
-+#include "mmu.h"
++#define TDX_HPA_NODE_NR_PAGES	511
++
++struct tdx_hpa_node {
++	u64 pa_list[TDX_HPA_NODE_NR_PAGES];
++	u64 next_pa; /* Points to the next node. */
++};
++
+ /*
+  * Do not put any hardware-defined TDX structure representations below
+  * this comment!
+@@ -104,7 +114,14 @@
+ 	int max_tdmrs;	/* How many 'tdmr_info's are allocated */
+ };
  
- struct kvm_hv_tlb_range {
- 	u64 start_gfn;
-@@ -89,6 +90,11 @@ static int __hv_flush_remote_tlbs_range(struct kvm *kvm,
- 	}
++struct tdx_hpa_node_list {
++	struct tdx_hpa_node *nodes;
++	int nr_pages;
++	u64 *next_pa;
++};
++
+ int tdx_module_shutdown(void);
+ int tdx_module_run_update(void);
++void tdx_hpa_node_list_add(struct tdx_hpa_node_list *list, struct page *page);
  
- 	spin_unlock(&kvm_arch->hv_root_tdp_lock);
-+
-+	/* Wait for lockless shadow page walkers, as the arch flush does not. */
-+	if (!ret && !range && kvm_memslots_have_rmaps(kvm))
-+		kvm_wait_for_lockless_walkers(kvm);
-+
- 	return ret;
- }
- 
-diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-index fe300a22ab0f..ebbc1ac064b1 100644
---- a/include/linux/kvm_host.h
-+++ b/include/linux/kvm_host.h
-@@ -1604,6 +1604,7 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool yield_to_kernel_mode);
- 
- void kvm_flush_remote_tlbs(struct kvm *kvm);
- void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
-+void kvm_wait_for_lockless_walkers(struct kvm *kvm);
- void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
- 				   const struct kvm_memory_slot *memslot);
- 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index be9f4cc6e2ed..d72b58037802 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -298,6 +298,48 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
- 
-+/*
-+ * Wait for vCPUs reading shadow page tables locklessly.  A vCPU keeps IRQs
-+ * disabled during the walk, so an IPI on its current CPU waits for the walk.
-+ * vCPUs in IN_GUEST_MODE can only start a walk after exiting guest mode.
-+ */
-+void kvm_wait_for_lockless_walkers(struct kvm *kvm)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct cpumask *cpus;
-+	unsigned long i;
-+	bool found = false;
-+	int me;
-+
-+	me = get_cpu();
-+	cpus = this_cpu_cpumask_var_ptr(cpu_kick_mask);
-+
-+	/* Publish page table modifications before reading vcpu->mode. */
-+	smp_mb();
-+
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		int cpu;
-+
-+		if (READ_ONCE(vcpu->mode) != READING_SHADOW_PAGE_TABLES)
-+			continue;
-+
-+		if (!found) {
-+			cpumask_clear(cpus);
-+			found = true;
-+		}
-+
-+		cpu = READ_ONCE(vcpu->cpu);
-+		if (cpu >= 0 && cpu != me && cpu_online(cpu))
-+			__cpumask_set_cpu(cpu, cpus);
-+	}
-+
-+	if (found && !cpumask_empty(cpus))
-+		smp_call_function_many(cpus, ack_kick, NULL, true);
-+
-+	put_cpu();
-+}
-+EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_wait_for_lockless_walkers);
-+
- void kvm_flush_remote_tlbs(struct kvm *kvm)
+ #endif
+
+
+The '*next_pa' is a bit unconventional, but it's for handling SEAMLDR's
+first param page ('head page'). With that SEAMLDR would look like this:
+
+--- a/arch/x86/virt/vmx/tdx/seamldr.c
++++ b/arch/x86/virt/vmx/tdx/seamldr.c
+@@ -196,39 +190,26 @@
+ static void populate_module_pa_list(struct seamldr_params *head,
+ 				    struct seamldr_alloc *sl_alloc,
+ 				    const u8 *mod, u32 mod_nr_pages)
  {
- 	++kvm->stat.generic.remote_tlb_flush_requests;
--- 
-2.56.1
++	struct tdx_hpa_node_list list = { .nodes = sl_alloc->tail_pages };
+ 	u32 nr_processed, nr;
+-	u64 *next_pa;
+-	int i;
+ 
+ 	/* Fill in the head page list: */
+ 	nr = min(mod_nr_pages, ARRAY_SIZE(head->module_pages_pa_list));
+ 	populate_pa_list(head->module_pages_pa_list, mod, nr);
+ 	nr_processed = nr;
+ 
+ 	/*
+ 	 * Point at the previous page's 'next_pa' field.
+ 	 * This is filled in later on if a tail page is used.
+ 	 */
+-	next_pa = &head->next_pa;
++	list.next_pa = &head->next_pa;
+ 
+ 	/* Fill in tail pages until all module pages are processed: */
+-	for (i = 0; i < ARRAY_SIZE(sl_alloc->tail_pages); i++) {
+-		struct seamldr_tail_page *cur = &sl_alloc->tail_pages[i];
++	while (nr_processed < mod_nr_pages) {
+ 		const u8 *pos = mod + nr_processed * PAGE_SIZE;
+ 
+-		nr = min(mod_nr_pages - nr_processed,
+-			 ARRAY_SIZE(cur->module_pages_pa_list));
+-
+-		/* All module pages have been processed. */
+-		if (nr == 0)
+-			break;
+-
+-		/* Point the previous page's 'next_pa' to this one. */
+-		*next_pa = __pa(cur);
+-		next_pa  = &cur->next_pa;
+-
+-		populate_pa_list(cur->module_pages_pa_list, pos, nr);
+-		nr_processed += nr;
++		tdx_hpa_node_list_add(&list, vmalloc_to_page(pos));
++		nr_processed++;
+ 	}
+ }
 
+
+And the quoting part can simply do:
+
+	for (int i = 0; i < num_quote_pages; i++)
+		tdx_hpa_node_list_add(&quote_list, quote_pages[i]);
+
+
+The amount of code reduction in seamldr.c seems promising. My concern is
+that it introduces yet another concept ("tdx_hpa_node_list") which has
+this unusual next pointer. Feels like adding unnecessary complexity to
+me, or perhaps I'm missing a simpler pattern. So maybe save this for a
+future series?
+
+> 
+> > Happy to sketch and discuss some patterns if you want to
+> > brainstorm.
+> > 
+> > [1] https://lore.kernel.org/all/1a9d23233a1cd68b65c9ab6fb98165ac53a28eb2.camel@intel.com/
+> > 
+> > > 
+> > 
+> 
