@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414135;
-	b=MSUBO3dnM8ysa048MegIeuE2BFzKZhUnFK5TySmyYkDoqekDtv6NSLn+299ILLXJOAaR
-	 bp83h+kV5wTurca1fu/MEqssE1LcL3zs9J1C8dG12xzIO5Ml8xmpR49mG4Y4b9Uy1ZW9i
-	 UYy7vluqvZNp5OrT6CmPh39kPszc6OrWgq9nNKTR2xK8sGd+uCBarOXMY26hiM8jNHu6U
-	 qtJyVIWLzmm8LcAtWW/EC40cx/x38XamdzszP9hkAtK6ufjcB8kalsn6gb5N9hGL+DXik
-	 WIeM5QPXtkc18sVLU0EZMYbZYvjqc/8bfDGCRQejNwx607FAOfXTa+NWbarCwPiKhRQ==
+	t=1798423806;
+	b=ZAXQ1b6c50DDdQSrPnXTXt8kQuSrtpU64gT9nTi7A/PNxSN2k1TVuqMYvGkVqNa46xWz
+	 IbHIycMfSDfitV2I4E+c9M1x/rRfq1POgrhBIYCLIKWVypNv2aJhQird7FA4cRiZhMVkI
+	 sXVTgo7tHkr6QHS1BtdZ2guaZp6JeANk/Mb4eD+ShgrWnOAmLr4lPSnHzzEMy5XQYTsRs
+	 FFH5XdEMX/JF3JDp/7Zrs6Uq2JO/VKtGVdZed9+D946WFRfXBkOS2W05M0scIZIicSch8
+	 ECUBQcYd69HVJDIBRLV0gt/GnXWzsDLEap+e4IQaP+NxiYHxunJhlRx+rudzNC+XTSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-	b=Z+lwHpA+HPmPauH8ZTcHdJo4e1q1YNrA4FAjF+4rfGLipieNECs9YcGQEgWaUbZ22cRT
-	 074kmK8tEu+xE/A3Mrau3BgmN/Sb5LilyVYOfTm14bM22at4KSacxPxSUlzM5U8yzT4Iq
-	 Znkhgrq+sI4RyxSfiBqe5q+dLcZZObqkVPYBCbmO9DRB3GUSoznRIJc/MOMOBZTNlQtHB
-	 VTlOyqH9vTBj7vLDfwXUdePfijN2PQnqteJlNo3MD86pdnpZ7qg/xxaA3VWOXuf8hbwJ1
-	 TF+nMx1Ev1yYt1SftRIzaiWiabSxrSmUQ7f8dsRf/9uGeNqfq+YzcQ0Hv+olYmTZSQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798423806;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OelJvGZBAig/fcFufPmp62PDnOw1eFtpF13Ge7Wfm9k=;
+	b=ho086Q/Aa1SndZSM6DimEMfAEC8jYvgh5AT/mYsoFB/e4MxO+Pz8Qnyq5nuOiSeoPH2s
+	 Tv5KsrOVtCO3fq3cudHKXkSTDxn9RTuC0ZwlhR44HFDpE72NH2mYVAyX2znQVrW4yfneT
+	 MoFK4thkGuGaf+acgEckmeu/+ISoADD9nVAAlj/Y4FLNjoeLDCPViYZvoWNPaE6qcmDiT
+	 2BrhI1oXpdbpLD3g4m8vsQML7goanHq+uOnbeI+cVRyZYJs422xyuZv4T7DtqiBEkoZ85
+	 ikX3S9dnHe9JFHcgE8pl7zbaZkqV/grtP+v34YcAEl+g95T1E5aD0InO8AraZO8YfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4B8606A331
-	for <kvm@vger.kernel.org>; Sun, 27 Dec 2026 23:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D4B8606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t3WxXIpX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F5A2606A33A;
+	Mon, 28 Dec 2026 02:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5A2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso1241537f8f.3
-        for <kvm@vger.kernel.org>; Sun, 27 Dec 2026 15:28:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798414132; x=1799018932; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-        b=iv0fnDO6nWqlzxf2nJT72xJ8AENP99dVNVb7kDZO4CzcF8SgUXEKO9IgfH0U98BeJE
-         Lq2Gy4eQ0GTHF2T+Ih2sPRUlKniES6i4QzeXeca3P3v5hgSpXc/6pk1nEF+iDzfo2WPX
-         hl0jBalN75q6WeVWG+G7ViDOj69v6tEQVYgR7csMnNYQFWG9MwqNrmmPSCxsYsvxrVVm
-         NyVSHHGbJG/KxccMdiQ/EXIsBEQhcvMvRR3XEXRYxgT7eZerYbi1++h/yAja992llljV
-         /o0+qm6NLwJbYsyLaKLEO8Vw+X2Z6OScfezx4RbA/6yJgRRZB6lqZvGhfbYPkEf3oROP
-         BXEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414132; x=1799018932;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-        b=azdrAVsFfdZlgg1Ekrwo3yZX1McNC7ouEHbDPCPE7jJpz2GX94o2yf5fpmqOeGVFZq
-         uw/1wBKlvGDg3/qYt7izJrW9lKCQpuqm7Y+hI3udgmXJRr7SA7w/8xbIG+wJoUvPWKjx
-         jIreGmpxvl6bhk/ghZDTDr39+LVXj5hTpKhFZ1crfBIMRJCUR3OFtLuBbN5XkFzX/zLd
-         eAHQqn2ZowqGkDdlC3Db6bvpCK9wJPg7AiPFCNQEXB2UNMunDiOKkq2JehHXcIZpfcat
-         +UudiiNaI3Rhs/vdbJ9IAq95sHghacCOQu6w5cefR8GWy1g5BRX2O5zoUIZLEqyHgQoy
-         J2FA==
-X-Forwarded-Encrypted: i=1; AL+hErFUWn216iyAC9Hkm9b3g5pc2vD8ukr3/P8r7WAUt+Qxb+uGwY15c7eFlkU7BpdOVpc4pBg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEy6qGYLbkATUCsQSREsVmE3KHvzIBkQ9KdTgMinDR7FkfWnxpU
-	7kjOR8Igl0SHTTOpg+tBZp20eRUx3o70TytS7DjpEazyxLx8jSvACpUMfs3iYWjsrGU=
-X-Gm-Gg: AZFdTZcYzZbcGRyb2ITTIBR5OxLpElbxWCddmPv3ezOX3AsV3lktDOZ47yRvACOwqYD
-	cYKVm+hWzPz9a9Zdc1LZ9vwnnegmUaDWeYcRwqJWsCCFj0sDrFN595KzXhPXDscmTCQIOrRcOm4
-	6bJ/W2RQ+g3N65TeJ2GsH+MiiMTqF1KSspp76Q+lH+s3lAqX/TUiL9DkTwk5H0df8ek7ji8W754
-	M+Xz9yndRPjqVrW90T3Nd1dZ3IMD2xZ9DzNKhDVxR43VMUCUALwwmgCmfRSjpppbs6YOurYebtF
-	A8dorY9OlW0ozVfBre5UGZSCBTNsnNLkt5W3/2tGCMgBFTMlIjTzGGV7i6KQ4VLgLEEEtTdh38D
-	rNM8btcvO95SXQfvXwEfaoQVVSkRmH5gb5p1DbTyjiTessZLKl6rUHfZf8lDd9QaMvMh6X3A6El
-	LlGtFgqHzwq2tBnDskvU4JCbEv0zxBYzRLiLdHstsPqzfUZriHKKYFWuvPaKFan3DZIr+YereCQ
-	nlSd4L1k9+4h9ylBSwQLi9gAkoziUzvL5XDHaoMo0NNCRfu1Nev+9zH83T5Lv6bW8+H1RWRxndn
-	WjKoiyE8flz6MJvx+ibRovGHpPXXEGl1qOv5nkdMg9tRsfBUREhZaHmh
-X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr321719065e9.17.1798414132459;
-        Sun, 27 Dec 2026 15:28:52 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm679831845e9.7.2026.12.27.15.28.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:28:51 -0800 (PST)
-Date: Mon, 28 Dec 2026 00:28:48 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org, 
-	vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, 
-	iweiny@kernel.org, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
-	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org, 
-	oleksandr_tyshchenko@epam.com, baohua@kernel.org, xiaqinxin@huawei.com, 
-	m.szyprowski@samsung.com, robin.murphy@arm.com, driver-core@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, xen-devel@lists.xenproject.org, 
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-Message-ID: <azGentFhSLAJfC2u@monoceros>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t3WxXIpX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9905C497;
+	Sun, 27 Dec 2026 18:10:01 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 383843F85F;
+	Sun, 27 Dec 2026 18:09:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798423804; bh=wUtk8S1M1nvzd9m2ldiDjgqDz6EnD4WSisCO2w5y1Ow=;
+	h=From:To:Cc:Subject:Date:From;
+	b=t3WxXIpXcbRYAdSoPtr45t/9aNMoeYd6VhYbcK46y6YCT2Nm2/B15GhdTK3EFRESC
+	 bnzXK63DUDinGTyM6qa7vZEw1rbttsfW/EqyrXQ/DdfR4M/MGDn4uhFmpL0vgOsETs
+	 TKf00jM0jJstVbgabD/gJ2TXXsvDDNhd96ZcSqZQ=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	WeiLin.Chang@arm.com,
+	Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] KVM: arm64: nv: Fix ICH_ELRSR_EL2 and add MI status selftest
+Date: Mon, 28 Dec 2026 02:09:43 +0000
+Message-Id: <20261228020945.1175235-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -107,59 +76,47 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j26xmhfaemxtynzb"
-Content-Disposition: inline
-In-Reply-To: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
+Content-Transfer-Encoding: 8bit
+
+KVM reports every invalid list register in ICH_ELRSR_EL2, including
+LRs with HW=0 and EOI=1. Those LRs still have a pending EOI in
+ICH_EISR_EL2. An L1 that picks a free LR from ELRSR before reading
+EISR drops that EOI.
+
+ICH_ELRSR_EL2 is set only when State==00 and (HW==1 or EOI==0)
+(Arm IHI 0069H.c 12.5.6). ICH_MISR_EL2.U counts LRs with State!=00,
+so the empty mask cannot be reused for underflow.
+
+The second patch tests ELRSR, EISR and MISR from EL2.
+
+Changes since v2:
+- Iterate over HW=0 (EOI) and HW=1 ([32, 47] and [544, 559] pINTID
+  ranges) independently using 0b00..0b11 state literals (Marc).
+- Reuse the per-LR encodings for the mixed-state test.
+- Cover State=0b11 and HW=1 invalid LRs at the MISR.U boundary.
+- Use local_irq_disable() and public vGIC/vCPU setup helpers.
+
+v2: https://lore.kernel.org/r/20261224080832.2582690-1-justin.he@arm.com/
+v1: https://lore.kernel.org/r/20261223102653.63935-1-justin.he@arm.com/
+
+Testing:
+Same vgic_v3_nested_mi binary on v7.4-rc7 with emulated VHE and NV2:
+- Unpatched: ICH_ELRSR_EL2, 0xf != 0xe.
+- ELRSR fixed, U still taken from elrsr: ICH_MISR_EL2, 0x1 != 0x3.
+- Patched: hello_el2 and vgic_v3_nested_mi pass.
+
+Jia He (2):
+  KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+  KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+
+ arch/arm64/kvm/vgic/vgic-v3-nested.c          |  15 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
+ 3 files changed, 264 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
 
 
---j26xmhfaemxtynzb
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-MIME-Version: 1.0
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.34.1
 
-Hello Danilo,
-
-On Sun, Dec 27, 2026 at 11:26:24PM +0100, Danilo Krummrich wrote:
-> On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
-> >   driver core: fix allow_driver_override in the workaround comment
-> >   docs: driver-model: document driver_override restrictions
-> >   nvdimm: ramdax: Allow untainted use of driver_override
-> >   gpio: aggregator: Allow untainted use of driver_override
-> >   bus: simple-pm-bus: Allow untainted use of driver_override
-> >   vdpa: Allow untainted use of driver_override
-> >   xen/pciback: Allow untainted use of driver_override
-> >   dma-mapping: benchmark: Allow untainted use of driver_override
-> >   driver core: Add device_driver_override_excludes()
-> >   spi: Fix driver matching for devices created via new_device
->=20
-> I'd like to include this in a -fixes PR to Linus before -rc1, please let =
-me know
-> if there are any concerns.
-
-I didn't review the individual drivers in detail, but on a quick glance
-they all seem reasonable. I wonder how you found those.
-
-Acked-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-
-Thanks for cleaning up behind me
-Uwe
-
---j26xmhfaemxtynzb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxnywACgkQj4D7WH0S
-/k4f1ggAoC9dnuiuePZB2XhwQBFNFsKm/FaQX7PZkLSunESW9i2PY9o4wKRg0CPS
-nv374b3YqjFUiUyfm2G6BGi+C7z7cYwBg+/LrEIE1LS4xPUx3zeXA1Xq81X54zr+
-nvcL4VWl4RickU9PF1RtCbPfKnNSElJBVw/PM2wYZ6rwQyoDhG0Lv27LtFbWDV3e
-kBe/80426VymlyLkYPY7VpCY1blBeDfUxAgPMk5eN9f6L/WCRBjR+wRVvsJraYeG
-ls2sS9Oic2BVgylzcuoTMYp5bItLKARYAN8+2ZTF9HnNTUyNTF7rYiqrB6bcSG6x
-8gq3PmT8eacfRWSbFDWRbMh9MK2g8w==
-=GZ3Q
------END PGP SIGNATURE-----
-
---j26xmhfaemxtynzb--
