@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461180;
-	b=QBOdl08uy1n+PeQNIPyayTxbwkUhL9OjG5JUNvhFvv67kD4jXuKJ8iGuOZE8RETKPOtP
-	 jM5+BD4te1Tj7X9QP28MRjzWNYXLbuWYbfITKIR6lWCAvXyFvdtlCJ3yxfz0AYMOt7qXc
-	 PVVufD4w6DtrmmBm0zIGjHj/ycghbQw2TNr+aNPPcf1NdFS7BJMZqFBPreL487yqkn7P1
-	 6kz6SDIMTacY4bzPGPhVMHRrcnSNCbZNgwfc/5MYo4MQC1Wh2qex4yPQtCA2r36hCRot9
-	 o8mAgn1hvas5toMVicoehe1I5BnJepyK1T6uE46nB1wCOj/o1uHLqBctXeUTrXAx2PQ==
+	t=1798461184;
+	b=aTjuCIIBCXkoNvhrsAPzGYpazzqoeOmHxGvelOvQi2xmvsXGQHhdQDebhila6SlZQhX0
+	 slWJBql6yrEn87K51rbKEpQ34idRL0tGa5Hs093OJrhzxKqDI/J4nu4TO5tsD0/XRAHog
+	 EaCkoxlaoFN4n8z5XnjkGt6oi7WOh+0M8/qPzd+kCeUhMSoDh/m0uIIjmquS04/LX9dMm
+	 3ZsXgcuyYH9MidStmtipaEYkUoIxd9CiOhiu4Q0wlxlSwcq7Uq6tf3enJ4JzQ+wE1Znrh
+	 H5XBKBRe3rF6ti2Gx+ZLaA2HnjWDzR6a+nl031tCGDA/IKYDioYhcq5fCTFRzkvsbnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461184;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dsw8gCfcGjtwNvrVCiU3O2yyitX5YbjbzJBJoI1eigk=;
-	b=d9XihkOtHmwUkZ+Uz7XvpqC727JLTFm4VpNZztmBI8lKxunfoamstMqVkkjaHUsFDvwN
-	 wSUmg+2FMTogYR/ZWVUcS5ZfD8VJZjco7lPUTUT2O7FclQFWjfbo84q2aE1Q66Knmx5HE
-	 IJJsB7GyLE0Q5CVsi7n4p9Ys5U9WMgjqcuU123c+tLWkh/7fS9DYpWUIt00rOC2c4VPVl
-	 Y1MASbk5nGta5yK+VoQIAijR5+3yqPv9wf4vmAkuQuqqB4V1lXjKO58V4zVtlaJDuriyC
-	 8hr2fj4YrKJrRgg8mAfESTnSOQA/688yKdO8rLaNAa40JJiFjOWqZ5fFpiaKnqt8IIQ==
+	bh=b2m8LAVW/JR0PpRYBhQkaToc6CHuoHBWDBMYhTRj22Q=;
+	b=NGuH15SsqyTnF2CKl7ByKzOGRk7GXQff2RftFbMiaqMv1HMdOU0cw9Ax9xHZvv30nacA
+	 hpVVVHhG2j6rixsgeXlImt/KxEdFjrRh16fl68pEnY+1dW9vhDHeSu9Cndo4NyiqQU8iw
+	 hBYvWCJ9+VpmG2ENmTCKCLrml2aW9GODxIuQT59AYGEhNj2gZurj3ahNDSXSAHp3Ltc6D
+	 vU3AuJtVrKIKLgLPdQbGEaduxDnMwmbdBJn3EKZJjCNOvcEYvZtBjZjAfoH1i9iCLVbVW
+	 LonPuGKOjMN9E+vd7QyaRs2O4L6elhC8Yfg1dpeGV8YNptyxqg+Rl0Vamjfq/GIAU1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZXSa6Xu;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uTwMcBBa;
 	arc=none smtp.remote-ip=209.85.128.46
 Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CE9606A31F
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 12:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CE9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2403D606A682
+	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 12:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2403D606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZXSa6Xu
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso4262885e9.0
-        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 04:32:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uTwMcBBa
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so36704735e9.0
+        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 04:33:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798461178; x=1799065978; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798461182; x=1799065982; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dsw8gCfcGjtwNvrVCiU3O2yyitX5YbjbzJBJoI1eigk=;
-        b=lZXSa6XuUL+sR0h31Ex6ewK0UuiU29S/qZmUXKG7Xq9GdKhWhzreYU3xcLORBb0KfC
-         3ZY142cSDj6X1uDOdTdmq+eY7fU4DRsXK4Sr5vpc8Ki+IENP5OejnXcWDp0P8fosqoLu
-         7XlUPAfAjgS7J+bWhOn0SzlClmffKwa89aQiijqFnfV8l4hlu8bzHVKdV8nzWpptE3Yy
-         MZFjgKROuoegS8+0qpzk/lSPLc+lSF11XIIk/C2XOl00WgeADgZQT7NgSyYQBCqcos6X
-         7bilXdopLMmbXZnGOdmySMgBuSNszQT/80SviGrvaC9/EZ+17JAfum4qEe7G5KGRUcFG
-         +h2w==
+        bh=b2m8LAVW/JR0PpRYBhQkaToc6CHuoHBWDBMYhTRj22Q=;
+        b=uTwMcBBadMFVNtmiAdoa03ga+DkhKISrIFp+Ca/e2tH6B4+nW+KcsrTOb8/p7i0cwC
+         KTdllE9Wz1iFoi+ZU0xtK/UiymVdIOuLDfE82ucJbGodDj+NXh4iupXBZmgoiG0buag8
+         BQ7rbOSVMUUIO1MJ88+sPtR/4chLx9U5l7MuDNLENXXvWTSc8k4eRNqICqJj+8PnyLgD
+         verNDcuund5aDsSb9xq/aTAVy2t3YfBPbrSwTDVxDZdMftGb5FhjFDRyC9Hvblzo0k+/
+         FODcJYkNKhsKwL4eKADhTSxk2qWIIrPFYNRiVNpiM6n3SdJ5vcmO+662V2lHoNST8YDF
+         qcBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798461178; x=1799065978;
+        d=1e100.net; s=20260707; t=1798461182; x=1799065982;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dsw8gCfcGjtwNvrVCiU3O2yyitX5YbjbzJBJoI1eigk=;
-        b=OZvcGobDUpxghD94bevk9ydRIwvgcJji1cvdgKoOB9rwRws4kEKPyWRyr86xieFgri
-         eqW87jdZnCkugAOf72FnOvgVSG0+wdfHYYamQ2U1ug+0w/Uyv0Qd33vSxdiL7jVQjUkb
-         SYoLP1UMvpQIwXj7+TLiwMwke7KYbOsVF/xb5yXvC7jFo+q5CjT2V377xiKOS5B5Q1Vw
-         9Hv1hVe7Ao5Fs3lOWfGX7uMdZA4H+MN2hwAXGuC+56Lsmwif04BSu75f0eHnN5mI4MPU
-         33FDLi4q8FfyX/o5Mo96uIL0HPJu/o1HCmAyxkb1YK9ei8Mjil+BgtSfUo+wl7wub6nS
-         iyIw==
-X-Forwarded-Encrypted: i=1; AL+hErGyEmsu2QrarVuTVXkLJq228kXjcUwjj9gVON+kGF7jSCG87zEAMtYLKDujDU6knrv4i0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGunGXvK1NUV6veorTEAXSqNXZxk6yExNs7UV3VreUv1+YmPM1T
-	l63706oFSuledORP1hduEoskkaoV3G3J+w4MKDyK73XIjlSyqYGLWqmq
-X-Gm-Gg: AZFdTZfrbG4DxARnWPY2HQk7g9geLqH1FG0gujILm8XOOIldMSeKRuuv45ssLIy5pW3
-	2QkZW8K0gcyj6QzhOm3WcZWPqx5dz9Cb61aleQZYYu40T4uQpF6xfyfuC+yFELHz2MXUZiQrPv7
-	Ln4tAvnE5cqAsTzxRSj3tb4gwyU+vLNyz00vYtopw27pnwBQsd30YSvEBmVwq0L1zdaJS/EYbYS
-	DYlokcADxIutaiXsnOVelv3QLxsVcLotDovL5SreSPu9Isy+NHr5sKLl035MF2S6+EuBkd0Qgs3
-	HynWm64rQKa6cgffpNS/Z4T2EdPp7JQsYlJLX2oN+yGJvNEhEZh/nhQxkyDPcH6SAQ49Kp9Vrha
-	5R3NbgncFSfCta/CNtJw6ZS9bAvsHIrsG3b8i/eHO9BiYGk/VleucXk8juyCOuaFNJVs2DOFOZZ
-	AX+bCaO1QBDEWdQYI+R/NhzTtMmVb+OrsDJ15YPby2bq5x65uo9qmobbxLd3VznNvzB4aBHlBSh
-	vLoQWDs4P8wUnf7uH+UNCrdp6PMg9Pu26MWzmMy3KG/QjtDHazPPUAWbigunuk2MEATe5rQIbGc
-	iyO9iyBGMCV+yMvadc7mZzuyJ3MR9iIqZ9z8IZgbP4uTjU9B9iOZ5XBwT8nvq8vt7A24Jf/8r4T
-	Xs64xB3jJZ1nizDMRO/CAefriFlNl+K6HEpx0
-X-Received: by 2002:a05:600c:3d90:b0:4bf:3937:aa3 with SMTP id 5b1f17b1804b1-4bf39370cc4mr24430135e9.13.1798461178420;
-        Mon, 28 Dec 2026 04:32:58 -0800 (PST)
+        bh=b2m8LAVW/JR0PpRYBhQkaToc6CHuoHBWDBMYhTRj22Q=;
+        b=Z24Vx1PMOZN5qEruAuG6OX1bIj4GdIIDslwK5c+/YNKrwOIkcV3WLmcfjGiubRZTv1
+         RxhPqU8CVqcYJJCM2fC1LYnBPFrVde/MNJmRIB8vECzabkq3brhPbk2sqwDdVjFO4HA0
+         ReBfCe3T91QlV++KmhFJbtmLAnoCANoKWjUaKZT2WMhnLcc4/ZEerfYHCarnxNkTWt6C
+         MElIvr55O2YGEIgadYpJF/DsHakZcK5qb1K0yKn1dUGQTC4LWolZ0RvNlNYK4ELksJe3
+         V0mBN0vt5AomOMLfrfK+r/fjCfeBHbp2lSMzLybthVu/LaAo4KBpjYp8H8w4Anx44for
+         gyNw==
+X-Forwarded-Encrypted: i=1; AL+hErELLtFdqO+W4SueavhZ6R4UsuAdWSP/vv5P5MKXPQ1Dzu/vUU3UpqFy+dDvyS4FYMsq7jM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDIHI0v93Inqsov1O4/2I0e7tMWznoQmQwzWNExThGWi5Fxtbg
+	pRIU/FZzITbiWbhfSTuBK/hGfBIYksP+teI0usOviIcT8NLDpPmRTOcq
+X-Gm-Gg: AZFdTZe9tGZyTR1eekJg+pCceT5n6JLIsYprciNgRkUekxQDu+aV2YcZ3t9M7hKQagU
+	22HdRKFf1KVJeVLmBruaFGiktdPn+VS2nRh4f9CmLXmMEWMG/DzZO7pMp0uT8Mz53Z0GaoKWKCf
+	IQ0pcLmfMNqidOo0E4CvsYdageZmiDJSHr/6J4KcTofHMrN0yq8ZNoPl4uLSyHE8JTIznSrt3kU
+	OIL0ojPnes/lTUOpWQzADHvcQKe1kOYUoSw9dm5g4IXNcXIqcxS2wck8AY4ByJJp7ONgC8WZz0h
+	KsolXMsITq8bTsss642I0Twzz4G3dHQqfmeIYHl7hf039g8WbyGzTuP5sVZgHkgy/0BKqlIyuXv
+	QavH7dvQT3NtvqW2h3lCZMyolrnxmnz6ANx4IlU06qwyyTGNM1klw+tEyN1EtcZYdwYJ/uldUaj
+	KKUyUNcdUqWZfK/x/2aJx4ioS6R6FEriYqhII+u832OGi7sh4Xpdgu2ZHdDIRXRYSeINXNpf7W1
+	FOQMQ1N0v1VLzLSbQjdh+F5Fru11eCXgglrRCorKvtchVnQadNF7IarFRq+omAslMf/uqfdNBGu
+	4SZ9y5cOI3dArg2R5Dv1pSX5v4mUWj0LaOCfSNUpEKZnMp82fi27cME/1oRygsKZ15H31WStoJ1
+	UFKGCSvW5Ze4Q034=
+X-Received: by 2002:a05:600c:8b82:b0:4bd:c852:6e51 with SMTP id 5b1f17b1804b1-4bdcf8df3e5mr329134585e9.30.1798461182503;
+        Mon, 28 Dec 2026 04:33:02 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([223.123.13.2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm299542675e9.9.2026.12.28.04.32.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm299542675e9.9.2026.12.28.04.32.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:32:57 -0800 (PST)
+        Mon, 28 Dec 2026 04:33:02 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: Peter Maydell <peter.maydell@linaro.org>,
 	qemu-arm@nongnu.org
@@ -92,9 +92,9 @@ Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
 	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
 	qemu-devel@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v4 2/3] hw/arm/virt: Add a vhe option
-Date: Mon, 28 Dec 2026 17:32:42 +0500
-Message-ID: <20261228123243.560011-3-haseebashraf091@gmail.com>
+Subject: [PATCH v4 3/3] tests/functional: Add nVHE-only EL2 tests for aarch64 virt
+Date: Mon, 28 Dec 2026 17:32:43 +0500
+Message-ID: <20261228123243.560011-4-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228123243.560011-1-haseebashraf091@gmail.com>
 References: <20261228123243.560011-1-haseebashraf091@gmail.com>
@@ -111,156 +111,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-Add a tristate vhe machine option, next to virtualization, and pass
-it to the CPUs.  vhe=off gives a guest hypervisor an nVHE-only EL2
-(for instance Xen under KVM), vhe=on requires FEAT_VHE, and the
-default vhe=auto keeps the current behaviour, so no compat property
-is needed.  Setting on or off without virtualization=on is rejected.
-
-The EL2 mode is a property of the virtual machine for HVF, which has
-to know it before the vCPUs are created, so it is a machine option
-like virtualization rather than a user-visible CPU property.
+Run the kvm-unit-tests smoke test with vhe=off, once with the default
+accelerator and once with KVM, and check that the guest kernel
+initialized its hypervisor in nVHE mode.  The KVM test is skipped when
+the host kernel cannot limit EL2 to nVHE.
 
 Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 ---
 v4:
- - The machine option is now a tristate, default auto (Mohamed).
- - Document that auto does not detect what the guest needs.
- - on/off without virtualization=on is rejected instead of ignored.
- - Accelerator checks moved to the CPU (previous patch).
+ - Keep the existing nvhe/vhe tests unchanged, add vhe=off tests for
+   the default accelerator and for KVM, with a dmesg check.
 
- docs/system/arm/virt.rst | 21 +++++++++++++++++++
- hw/arm/virt.c            | 44 ++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/virt.h    |  1 +
- 3 files changed, 66 insertions(+)
+ tests/functional/aarch64/test_kvm.py | 30 ++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
-index 5f6dd1797862..c3672dd729f1 100644
---- a/docs/system/arm/virt.rst
-+++ b/docs/system/arm/virt.rst
-@@ -116,6 +116,27 @@ virtualization
-   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
-   Arm Virtualization Extensions. The default is ``off``.
+diff --git a/tests/functional/aarch64/test_kvm.py b/tests/functional/aarch64/test_kvm.py
+index c977e8c6d2aa..079717b9f214 100755
+--- a/tests/functional/aarch64/test_kvm.py
++++ b/tests/functional/aarch64/test_kvm.py
+@@ -30,7 +30,7 @@ class Aarch64VirtKVMTests(LinuxKernelTest):
+     # base of tests
+     KUT_BASE = "/usr/share/kvm-unit-tests/"
  
-+vhe
-+  Select whether a guest hypervisor can use the Arm Virtualization Host
-+  Extensions (``FEAT_VHE``) when ``virtualization`` is ``on``. Valid values are:
-+
-+  ``auto``
-+    Use whatever EL2 the CPU model and accelerator provide by default. This is
-+    the default. QEMU does not detect which mode the guest hypervisor needs:
-+
-+    - with KVM, EL2 is VHE-only, so guest hypervisors which only support nVHE,
-+      such as Xen, do not boot; use ``vhe=off`` for them
-+    - with TCG, it depends on the CPU model; with ``-cpu max`` the guest can
-+      use either mode
-+    - with HVF, EL2 is currently nVHE-only
-+  ``off``
-+    Hide ``FEAT_VHE`` so that EL2 is nVHE-only (``HCR_EL2.E2H`` is RES0). With
-+    KVM this requires a host kernel which supports ``KVM_CAP_ARM_EL2_E2H0``.
-+    Requires ``virtualization`` to be ``on``.
-+  ``on``
-+    Require ``FEAT_VHE``, and fail if the CPU model or accelerator does not
-+    provide it. Requires ``virtualization`` to be ``on``.
-+
- mte
-   Set ``on``/``off`` to enable/disable emulating a guest CPU which implements the
-   Arm Memory Tagging Extensions. The default is ``off``.
-diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 0b11f7e328cd..0a159f4d59c0 100644
---- a/hw/arm/virt.c
-+++ b/hw/arm/virt.c
-@@ -3025,6 +3025,12 @@ static void machvirt_init(MachineState *machine)
-         exit(1);
-     }
+-    def _launch_guest(self, kvm_mode="nvhe"):
++    def _launch_guest(self, kvm_mode="nvhe", vhe=None, accel=None):
  
-+    if (vms->vhe != ON_OFF_AUTO_AUTO && !vms->virt) {
-+        error_report("mach-virt: vhe=%s requires virtualization=on",
-+                     OnOffAuto_str(vms->vhe));
-+        exit(1);
-+    }
-+
-     if (vms->mte && hvf_enabled()) {
-         error_report("mach-virt: %s does not support providing "
-                      "MTE to the guest CPU",
-@@ -3069,6 +3075,16 @@ static void machvirt_init(MachineState *machine)
-             object_property_set_bool(cpuobj, "has_el2", false, NULL);
-         }
+         self.set_machine('virt')
+         kernel_path = self.ASSET_KVM_TEST_KERNEL.fetch()
+@@ -39,8 +39,13 @@ def _launch_guest(self, kvm_mode="nvhe"):
+         kernel_command_line = (self.KERNEL_COMMON_COMMAND_LINE +
+                                f"console=ttyAMA0 kvm-arm.mode={kvm_mode}")
  
-+        if (vms->vhe != ON_OFF_AUTO_AUTO) {
-+            if (!object_property_find(cpuobj, "x-vhe")) {
-+                error_report("mach-virt: CPU type %s does not support vhe=%s",
-+                             machine->cpu_type, OnOffAuto_str(vms->vhe));
-+                exit(1);
-+            }
-+            object_property_set_str(cpuobj, "x-vhe", OnOffAuto_str(vms->vhe),
-+                                    &error_abort);
-+        }
-+
-         if (vmc->no_kvm_steal_time &&
-             object_property_find(cpuobj, "kvm-steal-time")) {
-             object_property_set_bool(cpuobj, "kvm-steal-time", false, NULL);
-@@ -3592,6 +3608,20 @@ static void virt_set_acpi(Object *obj, int value, Error **errp)
-     vms->acpi = value;
- }
++        if accel:
++            self.vm.add_args("-accel", accel)
+         self.vm.add_args("-cpu", "max")
+-        self.vm.add_args("-machine", "virt,gic-version=3,virtualization=on",
++        machine = "virt,gic-version=3,virtualization=on"
++        if vhe:
++            machine += f",vhe={vhe}"
++        self.vm.add_args("-machine", machine,
+                          '-kernel', kernel_path,
+                          '-append', kernel_command_line)
+         self.vm.add_args("-smp", "2", "-m", "320")
+@@ -50,6 +55,8 @@ def _launch_guest(self, kvm_mode="nvhe"):
+         except VMLaunchFailure as excp:
+             if "does not support providing Virtualization" in excp.output:
+                 self.skipTest("accelerator has no virtualization support")
++            elif "KVM_CAP_ARM_EL2_E2H0" in excp.output:
++                self.skipTest("host KVM cannot limit EL2 to nVHE")
+             else:
+                 self.log.info("unhandled launch failure: %s", excp.output)
+                 raise excp
+@@ -65,6 +72,13 @@ def _smoketest_kvm(self):
+         ec_and_wait(self, f"{self.KUT_BASE}/selftest-vectors-kernel", self.OK_CMD)
+         ec_and_wait(self, f"{self.KUT_BASE}/selftest-vectors-user", self.OK_CMD)
  
-+static int virt_get_vhe(Object *obj, Error **errp)
-+{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
++    # The guest kernel must run its hypervisor in nVHE mode
++    def _check_nvhe_mode(self):
++        ec_and_wait(self, "dmesg | grep -Eq "
++                    "'Hyp (nVHE )?mode initialized successfully' && "
++                    "! dmesg | grep -q ' VHE mode initialized'",
++                    self.OK_CMD)
 +
-+    return vms->vhe;
-+}
-+
-+static void virt_set_vhe(Object *obj, int value, Error **errp)
-+{
-+    VirtMachineState *vms = VIRT_MACHINE(obj);
-+
-+    vms->vhe = value;
-+}
-+
- static bool virt_get_ras(Object *obj, Error **errp)
- {
-     VirtMachineState *vms = VIRT_MACHINE(obj);
-@@ -4235,6 +4265,17 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
-                                           "guest CPU which implements the ARM "
-                                           "Virtualization Extensions");
+     def test_aarch64_nvhe_selftest(self):
+         self._launch_guest("nvhe")
+         self._smoketest_kvm()
+@@ -73,5 +87,17 @@ def test_aarch64_vhe_selftest(self):
+         self._launch_guest("vhe")
+         self._smoketest_kvm()
  
-+    object_class_property_add_enum(oc, "vhe", "OnOffAuto",
-+                                   &OnOffAuto_type_info, virt_get_vhe,
-+                                   virt_set_vhe);
-+    object_class_property_set_description(oc, "vhe",
-+                                          "Set on/off to require/hide the "
-+                                          "ARM Virtualization Host Extensions "
-+                                          "for a guest hypervisor (requires "
-+                                          "virtualization=on), or auto for the "
-+                                          "CPU model and accelerator default "
-+                                          "(the guest is not checked)");
++    def test_aarch64_nvhe_only_selftest(self):
++        self._launch_guest("nvhe", vhe="off")
++        self._check_nvhe_mode()
++        self._smoketest_kvm()
 +
-     object_class_property_add_bool(oc, "highmem", virt_get_highmem,
-                                    virt_set_highmem);
-     object_class_property_set_description(oc, "highmem",
-@@ -4375,6 +4416,9 @@ static void virt_instance_init(Object *obj)
-     /* EL2 is also disabled by default, for similar reasons */
-     vms->virt = false;
- 
-+    /* Keep the VHE default of the CPU model and accelerator */
-+    vms->vhe = ON_OFF_AUTO_AUTO;
++    def test_aarch64_nvhe_only_kvm_selftest(self):
++        # Under KVM, vhe=off makes QEMU request KVM_ARM_VCPU_HAS_EL2_E2H0
++        self.require_accelerator("kvm")
++        self._launch_guest("nvhe", vhe="off", accel="kvm")
++        self._check_nvhe_mode()
++        self._smoketest_kvm()
 +
-     /* High memory is enabled by default */
-     vms->highmem = true;
-     vms->highmem_compact = !vmc->no_highmem_compact;
-diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
-index 22e66d1a113c..e8c0d9ec2194 100644
---- a/include/hw/arm/virt.h
-+++ b/include/hw/arm/virt.h
-@@ -174,6 +174,7 @@ struct VirtMachineState {
-     bool highmem_redists;
-     bool tcg_its;
-     bool virt;
-+    OnOffAuto vhe;
-     bool ras;
-     bool mte;
-     bool dtb_randomness;
+ if __name__ == '__main__':
+     LinuxKernelTest.main()
 -- 
 2.47.3
 
