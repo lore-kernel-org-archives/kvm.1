@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466639;
-	b=w/YDZyj6Cv3lldiOklzFXhvCCOpGHKAmnNsFWhFNOJVdUQYXM5gq+pYu/oui3dlH8+61
-	 3zQFFzH7tnSsiyeNwBiKKdwp99crdP9JubQFZ3qKYlGIzKZNRp7mxxWXbTnXWj5J/pYAO
-	 JbytIDg0hnjKxjIEVoyTrGlVENtYa0GwDMc0fXcnMkYYv/pLXFmw6+JBGLsOhDXnA7wRm
-	 C/OsCAarjtlb4xupHbJgulJi0VPL3u0Ihd6LvY+xRGBGYS0hiHxMQXlZziOBeIPz4c0IY
-	 DdfY0vAnxpSOGHEPNnXyPtJ+RaPP77Vm6P1ilzFdJVC6+4OzqLid9qGZDPVV6v7v7Mw==
+	t=1798474121;
+	b=bb9BZwez5CIqJYN1u5/rvg7v/lhV0DDuZeNYrCYwkhLcgtCYMlzqImtye4K2zSPqzE/v
+	 Q3cwzCF0nCKqmTxMVljMK8PgLd1PIVFZg4O3Ob/zkgraSS6zTSGUPr4x3TBzN1Y3dztm6
+	 4cZLyQqwnUXh8STx+IucB0xDPN3f30P0TWaQRqBT1rBmTeYInq/WzDx4MHy4JiSaMcCzA
+	 Z8ZnCq7+1mt3VRaUG0AZmiCK+B3Jz4Xy6uyOtTyvvA5B+a9KVzp3+tePvtnyZJ4z/7X7u
+	 /BQQ8Dg/rup0jc6+tpwQ/Uf0zwKveH3jnigIdlcPfwc31DjHBx2l/o5FQZ10UDqQgiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UliUyotl4O0PammrttktDIl5P+9L8dLp7tex4JMAAlg=;
-	b=KaNPnpT+k8zwldUQqh6B3uBqWJFTbfjeUTc1ySgtB7I6gup9C+Y9ZOFiMJRsvT2V6VtG
-	 R/aBJQoZRvOZl9bE/48frqfxBZeLZMfMqDUQDKSu3qGAAy73UW53C1WzeQRwsifYoKQfv
-	 5gaPJcmRkuVvlc7CXgCJwo+df4O8ZaJfUp2SE+L3n1rxScSyvv4DJOHODlZ5D51N8uK0v
-	 tZJpzYQMDdEJLMT9fwOpo8atmFwkjVZRFBqMvkeGfXm8wXMyeULAudoaQ94jabscAuOEd
-	 kPJcssHTchZMJ71AHy6vhtliquFsKhEoYU0Y1F8KgZXU1/yzvqMOKiTRZ/nEvMLLhgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474121;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	b=GsZPVZJtXbKwcH8W4mtcsp/JvlO+jmqh4tktcjsBX4mK5TB2RSuCXbAlX+c+SUMmVJeI
+	 ZUA8L0bKh5nFr4gFnx6/mpGylshEfWFJ18d9aDG/7ls3uFLSig4lim2WW9DPSTLHS3R04
+	 3z/+aYlD/hZqSD9R+UNOEkZi3yIVqPKAmSV8HCXcklHJgUePeAM7k3j6JckM1n+HDJTst
+	 aataVwhOiUT9DAjG3dH3DvzefsDMYG6gvuSmM/XUzkUXL02+zTbjvbCOwcxPzPcx8uAJt
+	 MHZv+klAvAinaB7lnIN3DuUlg/cMeSmYG1dQEQIz3TtX6K+xlr+zHTRAjiuK7w5vhdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L38OCnQb;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7F1606A683
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 14:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C7F1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689B606A31F;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L38OCnQb
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso44888415e9.0
-        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 06:03:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466638; x=1799071438; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UliUyotl4O0PammrttktDIl5P+9L8dLp7tex4JMAAlg=;
-        b=L38OCnQb+eXw9Xxdha1Sx2NAwlhX9PU7kRsHJj25aDaVmfwWaDHjHns8+jm00GTZit
-         vT49i5bJ3eroU5RkrDhI4GGrUHvpdim/VSH1z6aoLrixaPlGkU7DJRLBYP8gkzTK2sS6
-         Nuqk/w7+ELBE+CatgA5UB+k3nX0TVEh8PtGqm9ztbaj/7zI5G3+FqMskggOqBW2ZqPcC
-         hp8zPVlvC04ENzPiDhoFPoOO70x/SJYqqavCLuoNJnbz62Nc2CdyhPDniEPIa/EkFODR
-         YEBPVoSScDM2axgg6WgEVagWz23QwOLN+fsexapm50VqCnvw30SqVO5XrdmcTKIr69oU
-         MSag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466638; x=1799071438;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UliUyotl4O0PammrttktDIl5P+9L8dLp7tex4JMAAlg=;
-        b=bETYoo4+HD2k4lJBF4MNWfZ8P8aUkF/PUSO12j1WVXJVC+maHWGvI3L9FJyAULQLj7
-         RMTO3XlZtXeKiDqFSAaZF97Zp77zJYXyuL0B6GwwllpsdX7l6p4Ss8NEBeVj1KO3Ufev
-         xUfol04TsLPQoO0kP7MUbCGhjcnk5yZLs8Byw1RUve6Z3bo2i9P3iTZ82Uzh1QP1TlVS
-         zaAMFaTwzf5+KvQ24C9HLFctsKki9t0OOsncSnX6a1bhE0lJ0BP3SbCii3hdqG7ear5D
-         1KQ2HT4wVnftjryqDVO/ZknuD889DN2cYyHQqy1P3rctiK3EaruiHSe2Zl5n81ExtU51
-         mGCA==
-X-Gm-Message-State: AB4q+uH2ajS9qcFVZYDJWvaRUPz8JJ6Bj/yv+uwzB/IYiiUXZgy6ws66
-	0C1S+wLd9hAkCgHbxhQ1c9g4/NIDjbugV7vLYrN/4ehu5oAfpo8yhW6u
-X-Gm-Gg: AZFdTZdXZhpmaE2HCHS6ROzutuxOY4RX+B2rbfJcPzu2n5VqUjb75J99hcEIlJAC4Tl
-	XoGzONiegC86lSsT6E8fBxsxuQlSmZAMpXcaz0bTzobC1p4aGBgzUyeYQA0SPXJyzDMNy32N4ZF
-	It7nHiafgZtPY7uECXEEG6PvPQ6DVthNyIx2XPR9pqUz56IcTgdx47GgfzV8r4DhQ3NN5I3LI6X
-	kvGPAnlYuxGjDUsj7l4rR4LcQGBuNYrPn0jcPupa632IDQZB+dxmFrodMj3pqPcZ4dm7ybHpsL1
-	Nq8BPjpMcXfiHQgJy5LW8WgNFJ5dz974wLUDzkDqjRs3292uWhN+x3bmZqiL3pWveibuiSe2kOv
-	wzNyl9PYMB930uTEwvhcBHGrSw3GkQD5oSDDGDB0Kd1ES+u8iKzDK+pvWlS1X4PO8k0DHrBrcHi
-	JkgQ+ZfrLhg+9+VaylMucmjkGpfdv9uWa9z0aqUaVlzFlzvOMhAgBa5I/n/kzsBdBJFHdN7JtAa
-	/XIi/Dyukpsbea51lX79FDsfiaC+swGQqGa0AftALY/cvaqTzJOeZF9we26bTL5ENLjVDQQlW77
-	L97t5qKnaA2ea0Rb+2zt0zllOmko46jXAVx8MRZYYTk2lbcP
-X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcf8abc58mr328695165e9.14.1798466637628;
-        Mon, 28 Dec 2026 06:03:57 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm320976525e9.2.2026.12.28.06.03.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:03:56 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
-Date: Mon, 28 Dec 2026 16:51:19 +0300
-Message-ID: <20261228140258.290752-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2471F000D9;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798474121;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dvueAoCV61o+EaX2smXrb3LfYwmbL3ZMXBMoDm9yPGPP6Su2A9EAaRb7eLsRwEVUJ
+	 TaqlIYshOK0vWeM7+0J+oaIGUJhWzpt1d19WG7Jnrh1IlI5O/hfNuzVXrhKK9n99pP
+	 T4tcqwpYWCc/K+r4bKlDSm4fqLdzsy9gm1tsiBadQh5IuFhMTIQAg5lXn3uRwVCTh+
+	 N5WA0O1xzXveSxg097xfaafi03w9g45gjUaOSdAIYoBB+JK5Dkjky31Es5pXL0kxx1
+	 yAh0+H8aQ91rvq2uS5cHNFTJUtWZZTfL9EOMTaJIQGjoOmNFMa4ey1vhgG/MW9M1ky
+	 MIwutVtKy0kQg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xiDH4-0000000Fy0m-2RO9;
+	Mon, 28 Dec 2026 16:08:38 +0000
+Date: Mon, 28 Dec 2026 16:10:54 +0000
+Message-ID: <87pkulmlm9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -96,43 +90,127 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-vhost_net_busy_poll() disables and enables notifications on the paired
-virtqueue without checking that it has a backend. The ring addresses are
-only validated when a backend is set, so vhost can write to a ring that
-is not in use or was never validated.
+On Mon, 28 Dec 2026 07:04:12 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+> 
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> kvm_counter_compute_delta() converts the distance to a guest deadline
+> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
+> 64-bit multiplication can wrap for a far-away deadline, such as an
+> all-ones CVAL. This can produce a short timeout or zero for an unexpired
+> timer. The nanoseconds may also not fit in a ktime_t.
 
-Skip busy polling if the paired virtqueue has no backend.
+Why does it matter that this does not fit ktime_t? Don't you think it
+is valuable to explain it?
 
-Found by Sashiko. Reproduced in QEMU with a backend on
-the TX queue only: used->flags of the idle RX ring is overwritten without
-this patch and stays untouched with it.
+> 
+> Fall back to a wide multiplication when cyc2ns() would overflow, and
+> bound the result so that it is nonzero for an unexpired timer and can
+> be added to the current time. Preserve the existing conversion for
+> ordinary deadlines.
 
-Fixes: 030881372460 ("vhost_net: basic polling support")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
- drivers/vhost/net.c | 5 +++++
- 1 file changed, 5 insertions(+)
+What is ordinary? Do you mean non-overflowing?
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 2adfe3678f76..0be4981a344d 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -566,6 +566,11 @@ static void vhost_net_busy_poll(struct vhost_net *net,
- 	if (!mutex_trylock(&vq->mutex))
- 		return;
- 
-+	if (!vhost_vq_get_backend(vq)) {
-+		mutex_unlock(&vq->mutex);
-+		return;
-+	}
-+
- 	vhost_disable_notify(&net->dev, vq);
- 	sock = vhost_vq_get_backend(rvq);
- 
+> 
+> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
+>  1 file changed, 34 insertions(+), 9 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..da5546f 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
+>  static unsigned int host_ptimer_irq;
+>  static u32 host_vtimer_irq_flags;
+>  static u32 host_ptimer_irq_flags;
+> +static u64 cyc2ns_max_cycles;
+
+So here's a nice global variable...
+
+>  
+>  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
+>  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
+> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
+> +				    u64 cycles, const struct timecounter *tc,
+> +				    u64 max_cycles)
+
+... and here's a seemingly unrelated parameter...
+
+> +{
+> +	const struct cyclecounter *cc = tc->cc;
+> +	u64 ns;
+> +
+> +	if (cycles <= max_cycles) {
+> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
+> +					 &timer_ctx->ns_frac);
+> +	} else {
+> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
+> +
+> +		/*
+> +		 * A far away deadline, for which cyc2ns() would overflow. Do
+> +		 * the multiplication wide instead, once the cycles have been
+> +		 * limited so that the result fits in 64 bits.
+> +		 */
+> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
+> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
+> +	}
+> +
+> +	/* An unexpired timer must not look expired, nor overflow a ktime_t */
+> +	return clamp_t(u64, ns, 1, KTIME_MAX / 2);
+> +}
+> +
+>  static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  				     u64 val)
+>  {
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+> -	if (now < val) {
+> -		u64 ns;
+> -
+> -		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> -					 timecounter->mask,
+> -					 &timer_ctx->ns_frac);
+> -		return ns;
+> -	}
+> +	if (now < val)
+> +		return kvm_counter_cycles_to_ns(timer_ctx, val - now,
+> +						timecounter, cyc2ns_max_cycles);
+
+... and the parameter can only take the global variable...
+
+>
+>  	return 0;
+>  }
+> @@ -1454,6 +1475,10 @@ int __init kvm_timer_hyp_init(bool has_gic)
+>  		return -ENODEV;
+>  	}
+>  
+> +	/* The most cycles that cyc2ns() converts without overflowing */
+> +	cyc2ns_max_cycles = div_u64(U64_MAX - timecounter->mask,
+> +				    timecounter->cc->mult);
+> +
+
+... which takes a single possible value.
+
+This is all in great taste.
+
+	M.
+
 -- 
-2.43.0
-
+Jazz isn't dead. It just smells funny.
