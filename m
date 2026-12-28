@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450395;
-	b=0KnqHaVgUJWZ6g10Hme/IGm1oKcscQldZJ9kLook0obuWQWz8IR1O8WjkKJVpSRA9n9y
-	 FPkEi/mWO0XEXuzghh8j8uNKAkspUj8eXLPraNIKohtYXV9Qb5A/6yLgmz4uzs+zO0xvK
-	 MBDyErxPyGgKf+5WwqoKDJY/et0pgZi9IS0+WdOLL/rrkqqh7r7aUAqdw61YaH2ptzFIk
-	 NPbvRk9XtbcsrlwTPeGR1qARZKMbVEkRpj3INRMycsFVKS6DpcFCsCQXUtvLF71oCXWoV
-	 aKwwj9BTNnhdJmntCTuDrc0x0jW/Por2qnyrEte6w0W0em2CEIVbchQkUWLmUazwZEQ==
+	t=1798450881;
+	b=nRa9k84i3COyCgo+tH+SNiSTsMHZaV63ncSGVMYofF7iccTdg20m4U1ry2yz6yS82L8x
+	 6a4C8IL3W//E9N9rr0nVxifgIHDdppeO07/+DkL2iYZf07IxmmcrWcyKPC2xnmH41O9h8
+	 itqELLtCTboMK+SJ8/qsix1yvbJzCv9QUFe6dLr5YZfYdCj6N13yw71DFI4umX15P+hvS
+	 ttdTtn8euyjOon0fhANmup6EPam6K7uf+TfDh5h4/y8u4wAtTJUjRSkdlJxTbOUH1fuVp
+	 RGhdI7YiIyES+EmhvqgkY52bhn96ONGQG0zghkQa+dupkdUuAZ9K38hMkt0s8ZWzGwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
-	b=ka7bmjg83yR7JfExi//eTM7de2KwxGkPsD/OQtTFgwXn1SxEScYqlw6zgEMfzLCSJ3cQ
-	 gA1mUWZUhE3D7roepDfSz3t566mHiEi3mVkeA7Ok9HDXgYu/RIDWwE65e4DfSdOFVFbdh
-	 84osfInhiwrHonQ4m5qcHGbuoZiDWt63YHQjqlMr/vBlZF7dlDKD0krwEOp5knQfJf7Yu
-	 dyReYXMILt4tCZ34JF46pMDnEbv75siATHIVJ8dMuBN7/WCWXWpvA6HOHZJ9WYZT+LTHl
-	 AFz+2v2kT/wlgHlDuCVuIrvia5ILN+FAp+aG8fvB9OcP0LBhd5w+owxKmPiN7XHBsEA==
+	bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+	b=QtbeDtba0ZQNuGgiJDNjFj4+sIbWwgrH8CevlkWfirfYT09m/mXQeoqKe+bJzIS18Hoh
+	 C7tcd0Hs/8H5X+lear9ZpT5h2JY2t7iC/aRUNscmTQeegOaVshzlWURS+3/g4IgEtSiOF
+	 v7McQytZsbOgdBwS9gz0gVGcLlXYKUXozJM1FqCRf6ZlC7XyoQDQGFcZgP5gTFWyWd6bz
+	 J3hrsfYkVjPCymaus1bSjF8Toh8ftRaOAD1F3dzAKQujcZ0+alUVakxAhXnjRh1MT/rG4
+	 KpJUSNtEw/IO5pL1cVr02hjRKb0W4kl2iD6ESGKvAs0Hn9J6ImObb2w4IHnultFkCiw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjO4U7xk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1193A606A682
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 09:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1193A606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9711606A69E
+	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 09:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9711606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjO4U7xk
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681e3bfaee2so4444249d50.0
-        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 01:33:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450393; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b92735a6a5so36572557b3.1
+        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 01:41:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798450880; cv=none;
         d=google.com; s=arc-20260327;
-        b=R8YBRtt2jXdQ1Ir/mY4vSy4pWHqjZMqiPV5GgxPsrCkk2NKJj0rz9lLiPvDlmKg4Sy
-         HXdyflphPzjN+zGgdUDOcyPKwz8O5pJCrax4ZVSmaWXe5/PLkBkDsQR8AI4+7Pf5tsoe
-         8zmGhrYSQ2BYZlWcChNnRxx+Fcc28zbwME1Km3Z6UFWHvv7tiRG5B7ClQbbfncTL16tn
-         9znrrJ661DtW7H3eqiQycatgjRtI055/6dG3IpzOWGBsm2nSnqBCnwTekSEJ3OqxBECq
-         n/YTTZJOiqkncWMjGH5PFea5thPQpf6BEkFJafWVZsyDqI51IZ/9dFUQevKhBn31pNQg
-         iRpw==
+        b=LQiwknYcgL3J6FfV/z98eIdfjY3uuocM3IBPzE/x1DvZWYemakBWEqZAt85yF9v/Xl
+         4e+LHD1WNAOOWVguQuj7XPgVuPhE9TCd4rclPbH2iv7xzY0YdoUTd5LIVMRvWaeKF2wB
+         2ACp6IdgyT/sreEG+/ZTP21fg3LIj6D80z/Wm4Z0gbMi5astn5caa9Zhw/CC/qxQMZa/
+         dyK0n+C7WcpxRTQPvw65Gin40POPPgQU2iYq05QlOli/CaRzMnxpCkl8v2ADxoxHj93m
+         6KohdwbYIQbtWQz6XxtWKNDFttWO665uK45+MNSBqkcIc5Bv+4tTwGhFFqxdjAzJAJLv
+         wZ2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
-        fh=Vnvu9ZtUhpEp4sPsrGez3IvcmWL5qby5153T7R0lsqc=;
-        b=LRJktCPSVasknDsGnO/oaAqycP+o4IKzP0QMDAMy0XvtaApvqcILvO0fPCTCoKlkEd
-         3b6aVaGbYxbYXDDaVb6oJ1Jo+Mvifcv5jaDBHtfomzgdyydoMyDdArTUOCtLfMP3vzJA
-         CyfjErlD6n9XGUZcWgAI5FXiuAVBbG9LgiLKgMWLl0FF4HykJtpi5HR30CaLo+TtRndQ
-         X/pU5N19YhUJC3hyXXhw6S/Gon35DEuQrc73sqpZtA15l5pNEuBl2CNGhcWLJuRgZY1D
-         ohIryggcYOnofDYgISxRnIyC3NLy0EggaIl68DuezdB4w7Hvrl/7TuqC64M/gT+0k1Tz
-         jOwg==;
+        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+        fh=hhctjh33v1JGOlSpYNkNegxMIZnU75IbSXa47IX+GsM=;
+        b=TZ6CHPPzRlofSOEaVvGDI8hN3NWYksiwNo6G/INl9gzJvq/YNRkJpiKUb+wUdHQxPj
+         Vtcbmn6mcEh3FIxDbl6s7IUmO5DoUrmIuxdB2q6utL2ecstYbnCHYnBgD/HAMXG6oV3K
+         IO1I1nPpD+P1TRaIiDBroyEUOZObDLtT1NIbIaucL9GNdxjqsi8OzxcHISfJHlAb8SKL
+         D5PQwh7UGlx9wEFl1qQRQx/E1Z0u+/fX3FhD8Kdn6L8oOVFUeknQ3GLxOhaM2XZxyNy2
+         m+FuVtE0v5NEiV5xUpy2QAc4yAk1marOAWPfc2zhCNevxqLGw7IyCsbI/0iVXdVkPj70
+         +Waw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450393; x=1799055193; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798450880; x=1799055680; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
-        b=fjO4U7xkC2x29GFfdQCq/vsIwG+tNzEidXrp45Cr0lsZR39QhJXzbhxgVboxo0coPd
-         gUtP3vLh+UXQ57IsUVNzoSz4vJU5dyeWLPyhuCAf8YLTjZ9HrGwE+ihdSxRxU15NzFnw
-         /IqfC7uW4hPDE2r4EHJNR3nU+MOU+QOBDKmmvujsbeGlROoPzd56+E+tRdKPWDzeBw/s
-         yUoEpOzFFpgZaR/vre+K36mXrSADp2z4SP8ohK/fIP47q836og0Su3GVSfBNBisu3fe3
-         cyr2aJ0QmtX6u7nQm3tsp6hLkOCq32je7dzlQJyJPtEZixcUaLfzXJlWRMrWGQhf7gRG
-         Efrw==
+        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+        b=LHxqNFCp9JcgCcpXwb31bsPjiOQt+B4KiREq09Lz3ggloz1OVTqWeevZ8tlBUYBZVm
+         gcg9OFgmzfKs74sJXHKW3Rf238VlFLHljZ8VkskaeFWM9s+GyWiz08cK6I3uBsXJaLmm
+         aQ7TLbTS5/nm7MaMfM2L5N8v7MDyX3cnBj2iO455ViLaZ9OOA/6v0OhsgERFHWBJgXv7
+         1jtFrY289BY3LQUox4s1YKBYvU2JxjB86oYQnbBKvOx+Mcj7iK5zpR3IvaxVucrE1XNC
+         SXvZko9hmXdwY2JqjIw6Lx08bL74hTVeSDSZ6QQUzfaxXz7eogRUPYhxFgbi09wdy/VJ
+         iBvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450393; x=1799055193;
+        d=1e100.net; s=20260707; t=1798450880; x=1799055680;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
-        b=VyLEwbDXeV+XR1ftWkG9imetwOFG3gZcU+9a2tfnEXWTg7mbkEGmo7oc0wP1dLLFMC
-         AZxJN9bnerFACqKWxr038nfngYufVj5wpqAtsahcEPF93mcOEa1iP/F9Db1oJSxVtnsf
-         HAm2VNcMbLgqUaf/5V4KIHHDfeQtaJ1U6Hk8Jc58gdrIcI4Kk0z26jW//UeUfcfBBH3x
-         BUv8Py7Mf+BqJIcYakyTqC8f5SqORJhLBzvyS8i3pP8hQtrrLEz8ePyRMnslnxOmWdGc
-         +EXh7xMAXwyhoh7gdDModAY2HJvXsmeYVlT8EKQt5sq+bnNtNChLqeFlBOq5tpNvQkUs
-         JnoA==
-X-Forwarded-Encrypted: i=1; AL+hErEVbmJeDUvwW2qYD0wAG0VBpMrdbhX8npQevXMl7IHDwXr8ZnwHIFAPMCL5R8qNSsFWkog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFumKooKU3H9K03ujwqI8LQRrr9V59wKfGgEaKthhXKhcPfikio
-	go9dJZD4QdwhUj7HuKTZrQPaYUxe7A6LEvhuIN/+KI/gqWvjxMxhEPyrpxDxlct0XSh+3Bs3GHl
-	zL5t59mL+eoau4Cj5j5PHx29LrU8ILwk=
-X-Gm-Gg: AZFdTZfX53yqReVmJLROSpU7eOuxf9yqCJSONFa0bH5gAhNkdU9zmM4OnKORleJuw1j
-	F7W03NaAWGbx40e317KsIQ26drel3QaJxl9sTdfPnrU2MBEHy52q/tR/PcVh8SHYCeffPI/cKSE
-	dYHPfWX4RIRX0CAQAAN2P9O2gfL98YKMiVyRzCI0aYZBt/jPUvPF8X/3Ob/PAETQ9ZlecTp/m7a
-	0084IvzKIpF+2K8ycpP3nEafYvNKx7mgyE1kUmRuopr/F4BaW5dhMBMAGecu9c0caJnbuRq5hUl
-	vecdf7oAajspsuAHeD00J2JV6/qMZZ1Bs86kjTKEcpbcByCCIszwlTPo07oF27ffsEi8x1BtOLl
-	eZWH135ItP2BEpT1y+WxwXGZZS8W9tVg43/bugPbkVu6oBDmF+jFlhnz1gaWeMB+KY1a//TG2dV
-	LP8u3YiVfMLmA0T/I/qxfTrkV9+X9rR3c2I2vjrP9jAFwAInFAuUlnHJKPSjvO458yMSDX3zES1
-	LDTysb2iOuTJzHJWSDPtSkoGZgyBoi3zg5J9fopJAd8B4L/uwAa3kSXsTtZFQ==
-X-Received: by 2002:a05:690e:1906:b0:682:53ab:c511 with SMTP id
- 956f58d0204a3-68253abdd77mr1629361d50.33.1798450392891; Mon, 28 Dec 2026
- 01:33:12 -0800 (PST)
+        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+        b=k/G7tmXiR653jkErZbDIDltR60THETxryZpquzoEPJkeq4QuqX1FMmT1UtAZdIFeaQ
+         wQdcoVXWVOh2wob910AGPBEWmZSYYfxfT9Vvg4dl4Bl8OGiTyFj/kRTUAI4XJuHA2jBC
+         b1hJoakIpUCScHmf+ACXGQyySBkqJimpFxYSIg8oR0x0ngC7a0xuEXW83dE/WWT/I717
+         BOGxE++obtcib8cNHKmjOvg7pqxS/fTfCSandVBinCb4eKenQFn5SirOWXRdGqSl9yr1
+         qUJZoPif+su9FrNfHsFC4gICq76SSPBoz22KUFuZsFJAwAW59IGMaEZKv4VxEIZvau4l
+         E0IA==
+X-Forwarded-Encrypted: i=1; AL+hErG4S/n2Gi6lh8ImZCyry4dRrtuxp74qlCbrXeBU1hQLlA93JuNX4OWVzi71Dyt3StcNYtI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7hVBAyWd0KbCxDRRxNKjVqUKjoumbbB9ljS+zwCFhiq6JcIGy
+	1KAnhDopvxl/irsgXuDTVkKQh6UtFbUCrR/Yx/oX3PhA+V+PWXaU5e6dJ4PWhjmaGjsM3Dm93UV
+	JLNHUMbg66/BArv77/N6K6XRw/rAcSvM=
+X-Gm-Gg: AZFdTZf/Hv+GJO5TK1cM9gJApHZWoRfGGW0Am/ihMLDJaiys4Zv4+lXJtHDfKedJhgi
+	PAA2NqCUGEab65MaWyKzVFuctQCtwt+MLxcoEDGLctCNrVyB1khFDZ6AxHWgZcBcK95E0/NLKoe
+	CX/lJd6OaosiV9bk6z/uVLY9ggIht5D5dDxANU3t7l5mbT/Me0x7UGno9UnjGuPtTJmRNDY2XEh
+	BuzmZY1jE14Afa6L69rVELw2cKEJKJnAuMf0YL6NYOv6Ont8jI5rM9awn3797ECekpWOwqJq33y
+	yvi1y3mn9P1wUE5AGuQqW4lvKC2t9iLQngi+PO1rbigyi+Qoml1thmUfzewVHbf2ydYihW3IoHL
+	7awKi/UcX+yKIESvzaqry0z3c6VR5qxOhftVf8aVqVLh9xUJMSFVDndTC1KDfyDhuQD8cODn7jQ
+	jcfzHd5Z/Devz5dBoqq60Cnc0PldVhvsvF5hA/KU3pQWixIngKzxT+ihm5pkj9E4+2pjXk3nNTC
+	ez8psNGf40Ilc+Is3GQkZkzrer7buIqxGORmtksel9+910fuEr0fLPVRN5yIw==
+X-Received: by 2002:a05:690e:1201:b0:682:5676:52be with SMTP id
+ 956f58d0204a3-68256766245mr1598495d50.0.1798450879684; Mon, 28 Dec 2026
+ 01:41:19 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,14 +106,13 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-18-be8ce9341ef3@bootlin.com>
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-18-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 From: Jonas Gorski <jonas.gorski@gmail.com>
-Date: Mon, 28 Dec 2026 10:33:02 +0100
-X-Gm-Features: Aa3M54oTfxzAs3nNN7W5yIycZ53ro6lhn64g-uGL-Ize_h5aD8EAlqxs53WE_bo
-Message-ID: <CAOiHx=kHuo8Ls1RL0tYXYhYYY=j=EXR8iP9Mw7qfvWcFvDrhUQ@mail.gmail.com>
-Subject: Re: [PATCH v2 18/33] MIPS: mm: Read the CPU number with interrupts
- off in R4K TLB flushes
+Date: Mon, 28 Dec 2026 10:41:08 +0100
+X-Gm-Features: Aa3M54oP9eXWkfPrjM6pDlfEqyWbMYdC6mL6Y56Lc8VXCAy8v5idQqP1l4_ipb0
+Message-ID: <CAOiHx=nqp=z7capdjDJD38A5ZpA+XfOP6+0E+NpY2eFW2A4Kgg@mail.gmail.com>
+Subject: Re: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
 To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
 Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
@@ -133,81 +132,116 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
 	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
 	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli <f.fainelli@gmail.com>
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Paul Burton <paulburton@kernel.org>, 
+	Kevin Cernekee <cernekee@gmail.com>, stable+noautosel@kernel.org, 
+	Petr Cvek <petrcvekcz@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Justin Chen <justin.chen@broadcom.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+	Lars-Peter Clausen <lars@metafoo.de>, Matthew Wilcox <willy@infradead.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	James Hogan <jhogan@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 7:50=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
+Hi, nice work!
+
+On Thu, Dec 24, 2026 at 7:45=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
 in.com> wrote:
 >
-> From: Florian Fainelli <f.fainelli@gmail.com>
+> Hello all,
 >
-> On UP the flush_tlb_range() and flush_tlb_page() macros call the
-> local helpers directly. Unlike the SMP wrappers, they do not disable
-> preemption first. With DEBUG_PREEMPT, local_flush_tlb_range() calls
-> smp_processor_id() in preemptible context on the MTX-1 during exec
-> and mprotect. local_flush_tlb_page() has the same ordering.
+> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+> They have clocked a few hours~days each, running part time with runtime
+> checks (to detect bugs) and part time without (to measure latency).
 >
-> Move the CPU lookup and the context check into the existing IRQ-off
-> section. Use an irqsave guard so that interrupts are restored on the
-> empty-context path too.
+> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workload
+> was a mix of idle / hackbench / mbw / iperf3 both ways.
 >
-> OpenAI Codex traced the warnings on the MTX-1, prepared the change
-> and tested it with DEBUG_PREEMPT.
+>    # cyclictest -m -S -p90 -i200 -h400 -q -D600
 >
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Please note that a good chunk of this series is not strictly required
+> for *my usecase*. The goal was to make a read-through arch/mips/ and
+> fix glaring issues. Hopefully others can test and report back; I can
+> give pointers to anyone unfamiliar if needed.
+>
+> Below is a list of patches. A star means it is code I can run on my
+> targets. The rest is all theoretical (because platform-specific code).
+>
+>    # Raw spinlocks
+>    mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks       *
+>    MIPS: module: make dbe_lock a raw spinlock                           *
+>    MIPS: sysrq: make show_lock a raw spinlock                           *
+>    MIPS: perf: convert pmuint_rwlock to a raw spinlock
+>    MIPS: BMIPS: make ipi_lock a raw spinlock
+>    MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+>    MIPS: lantiq: irq: fix irq_set_handler API misuse
+>    MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+>    MIPS: lantiq: irq: fix trigger type handling of external interrupts
+>    MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+>    MIPS: Alchemy: make the BCSR locks raw spinlocks
+>    irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
+>    pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
+>
+>    # Atomic context fixes
+>    MIPS: traps: enable interrupts before sending SIGBUS on bus error    *
+>    MIPS: send the ptrace FCSR SIGFPE on return to user mode             *
+>    MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work     *
+>    MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+>    MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes *
+>    MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks       *
+>    MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
+>
+>    # IRQ threading fixes
+>    MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREA=
+D
+>    MIPS: SNI: fix the ISA cascade interrupts with forced threading
+>    MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+>    MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
+>    MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREA=
+D
+>    MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
+>    irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
+>
+>    # KVM
+>    MIPS: KVM: free GPA page tables with free_page()
+>    MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
+>    MIPS: KVM: handle pending work before entering the guest
+>    MIPS: KVM: allocate the wired guest TLB array at vCPU creation
+>
+>    # Config
+>    MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                         *
+>    MIPS: Allow to enable PREEMPT_RT                                     *
+>
+> Note about the first patch: it comes from Vladimir Kondratiev's
+> series [0]. It is here to make sure the series is standalone and we can
+> discuss patches needed for PREEMPT_RT easily, as this one is key.
+>
+> My testing was done with more patches than that:
+>  - some fixes on gpio-nomadik [1], the platform's GPIO controller.
+>  - MIPS hotplug fixes, to be sent soon.
+>  - MACB patches to improve IRQ management, to be sent soon.
+>
+> [0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688=
+f@mobileye.com/
+> [1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369=
+c3@bootlin.com/
+>
 > Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
-> ---
->  arch/mips/mm/tlb-r4k.c | 17 ++++++++---------
->  1 file changed, 8 insertions(+), 9 deletions(-)
->
-> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
-> index dd8d002aed78..608c72c17fc3 100644
-> --- a/arch/mips/mm/tlb-r4k.c
-> +++ b/arch/mips/mm/tlb-r4k.c
-> @@ -111,12 +111,13 @@ void local_flush_tlb_range(struct vm_area_struct *v=
-ma, unsigned long start,
->         unsigned long end)
->  {
->         struct mm_struct *mm =3D vma->vm_mm;
-> -       int cpu =3D smp_processor_id();
-> +       int cpu;
 
-I admit I'm not very versed in preempt, but couldn't you just use
-raw_smp_processor_id()? Now you are always taking the lock even if
-cpu_context() returns 0.
+I have one fix for PREEMPT=3Dy I did while testing BMIPS, which I didn't
+submit because I never got it fully working:
+https://github.com/KanjiMonster/linux/commit/98098aabd43a3a05e192de4908ceb8=
+ebd6505389
+("MIPS: r4kcache: use raw_current_cpu_data instead of
+current_cpu_data").
 
->
-> +       guard(irqsave)();
-> +       cpu =3D smp_processor_id();
->         if (cpu_context(cpu, mm) !=3D 0) {
-> -               unsigned long size, flags;
-> +               unsigned long size;
->
-> -               local_irq_save(flags);
->                 start =3D round_down(start, PAGE_SIZE << 1);
->                 end =3D round_up(end, PAGE_SIZE << 1);
->                 size =3D (end - start) >> (PAGE_SHIFT + 1);
-> @@ -163,7 +164,6 @@ void local_flush_tlb_range(struct vm_area_struct *vma=
-, unsigned long start,
->                         drop_mmu_context(mm);
->                 }
->                 flush_micro_tlb();
-> -               local_irq_restore(flags);
->         }
->  }
->
-> @@ -214,15 +214,15 @@ void local_flush_tlb_kernel_range(unsigned long sta=
-rt, unsigned long end)
->
->  void local_flush_tlb_page(struct vm_area_struct *vma, unsigned long page=
-)
->  {
-> -       int cpu =3D smp_processor_id();
-> +       int cpu;
+Disclamer: I didn't check if this is the correct fix, just that it
+makes the errors go away from the kernel output.
 
-Likewise.
+I'll give the series a test later to check if BMIPS now works stable
+with PREEMPT (it used to start to log "scheduling while atomic"
+warnings, then eventually bug out and reset after a few minutes).
 
 Best regards,
 Jonas
