@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427410;
-	b=hlKVMiU0QM+ER9vUzfeozblQAGrd+CrjSXaNoED64XnlwLcjTGMcUS97Ozxbv7Gb3IN/
-	 aGJpmmeltaNntWaLM/F2mes4O8UrknkLkPxCIeceDGTk6yaapWcSyet48BCDS17gK+0Mp
-	 S/Qzg8/ErmK1Z1CW20gCn7zyFLqNVbJ+pqT4oFcpwciOK/GnSbvKbxyt+AC58/W3KfOmU
-	 6/ADbFzGcBjTBSMixylQNsBwiT5tj/1Ms5a2qrR37nC4aNBJizm68GzJSNB2X1+547dVR
-	 HobaTT//xW/c+vkVEVij13teSEpmGAFQ6iwjNtHfGzqf8tMTwTfesklczunR29btIoQ==
+	t=1798427564;
+	b=4HGtc6Szvt31E+RVGolEKf4Ie+m2PFNrF0b638mWt8WcQ5GXRyd7o4d+bvDWUKUcXNOb
+	 +aknIIo/vN6+IPJrHo38BZpq8FP3/rv3zKzK8BYAQ+BtfJSskMPWRhQU31hhy7wytFKrG
+	 hs/ZR4ZIDHs10MU8Yfl8PnpbfU6u+go83dz6nYfYdi+IGVhsnWQtmkvNXiAvrAGT1f1sh
+	 zlsF+7p4bH1R4Rf2nfkVff95vKkBuez/1mnfkk4PnJeQSLVBoUERRwFrip8biatUeFCmg
+	 5r5ectlkkc88fnymDowoiQqkaAxQIlmt1fiBzkdi41IrTG0LhH4RI5EwiRO7m0BBv1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798427564;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=obdyuwBAb42QX9YLZFZFYJNh7k6daO/CrPlTuYgFA8E=;
-	b=SdpVmi58P3W5zA87FA+NBitafAglGpYg9orAXtHkoOzC0b6HDLLepWmEH5PCd2pGoofL
-	 ECwHO1lxME/b2m/VAGdhbjft3IapTa6zmbXmGcVWZ+gPId50byMV1GaNc+t5xpXY4CPLo
-	 1uAs076pSU5hAwrehkyQZUBAA0YmLPfNoTpHBoQa73fcmOrTT/+ykXPx4UIDmEwJ8guKo
-	 gzaKXhkYbW6Ek64OJ1Xj/VYc3p2otSzSWiWIDMVsBR6Rz9jR+1/SPuA+NbobEvBGidAvt
-	 ea32XkPGTjcD3wRGLFL+6WKifDYjqG4lcY+nzfcRuAzYzxJnkt9/7pE+vRSzjZbm0fA==
+	bh=8s4m7x0Zp9s31ojXNB24/x7hrt7uxJvUdwJ+wl54FJQ=;
+	b=gHGn1qGN53JUOcl/l7dDIwunmqHR7usArh+Q8e39zuFB5kgRYUB97hX7CJei8DGacUyg
+	 5RAzYDGMdmZ4sPLbz1KH1RcWeKld+AZKepEYHiiz6B6BnQAm3WtLLpOlB+yq1AYK3I2jt
+	 kdwDEOlws2rb8ewzGe+w+6VfHuf2CpztT9agmSYRLuREpbW1TDXp8NJ+zNKFqJ7rrccbL
+	 xn3y0r/3qACE4iI3hjntQGCRXMohqzxOAl1/HP6EZONhykXpuRys1FGq1jkcbUE5FwOh7
+	 nKQgnub+WE5N/VfTv+Yqqxm0DV+7qnJKSnA2eMx9KAJ7YDzdK5ZPq7Po6QCB1oWpwow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6SmBPFZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvmAmrFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD203606A31F
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 03:10:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A525606A31F
+	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 03:12:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6SmBPFZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851C31F000D9;
-	Mon, 28 Dec 2026 03:10:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvmAmrFG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98C81F000D9;
+	Mon, 28 Dec 2026 03:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798427410;
-	bh=obdyuwBAb42QX9YLZFZFYJNh7k6daO/CrPlTuYgFA8E=;
+	s=k20260515; t=1798427563;
+	bh=8s4m7x0Zp9s31ojXNB24/x7hrt7uxJvUdwJ+wl54FJQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K6SmBPFZYuTH8dDX1dD0gYgSFHqYh9xEj3I80HsNFJwfipROacf/MP4brGZHHoO6M
-	 uN9TP+ztx2aSssCQS0fUO6lwFyq3nrsBfCrWfB47j7j58b1f1/zrrn3ZLQHT4uq8UH
-	 UIMtOcWajZfPDJhbbIZRu8MwymbywgqUUkOcYc4JNYN7PINtJ2mfgiWpWgnL79TYZ7
-	 E2yKRYcOliaiXM2+kKrnecu5V5OnubR/f1qZByNzmNbx+joCwuZ8gCMkKZlxZ5vdzW
-	 Hc45XNb2Fbn/CiEkd+G76ZtMEZpfgEpOq0Pu7l5d6Tz/uxo1zfdwCxnThzt7qWf0Ar
-	 97Gh5f/QwXIBg==
-Message-ID: <sashiko-outbox-289947@kernel.org>
+	b=WvmAmrFGr0fTi/KFfjuXqdSDNk7C6zsgpeKsXlSip3Rcr151vEaeCcnLYtpvysZob
+	 olCgWjDQJc0dSdBvJ8LmySTFzX7jnBOX/GtmfA1OLJx18IkVXi0S7AUgZJ/bNJDGxw
+	 S2vtO4X0wUq5jpRY+vzPlEXCFnoPz1UT86O6Oaq4IBapRlIslGCqnf7H9Wp8dA7f5L
+	 9sXGdFig+AXphsGJPyr54jVFS0CECukJUikczcpoV3v+gIYrmlyMMRxoqd5Ney+11q
+	 Al8N4HAPMDZ1WbBIXIs69GvVvXmyzr+LYtow/d3WWL2BlnEaaTfpB29XP3NfnA++Fw
+	 19/fSSv31CqJQ==
+Message-ID: <sashiko-outbox-289948@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] riscv: fpu: Skip FP restore when the task still
- owns the registers
+Subject: Re: [PATCH 4/5] riscv: fpu: Record and invalidate the FP register
+ owner
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yunhui Cui" <cuiyunhui@bytedance.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261228024633.96310-6-cuiyunhui@bytedance.com>
+In-Reply-To: <20261228024633.96310-5-cuiyunhui@bytedance.com>
 References: <20261228024633.96310-1-cuiyunhui@bytedance.com>
- <20261228024633.96310-6-cuiyunhui@bytedance.com>
+ <20261228024633.96310-5-cuiyunhui@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,128 +61,233 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 03:10:09 +0000
+Date: Mon, 28 Dec 2026 03:12:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] riscv: suspend_restore_csrs() calls
-  put_task_struct()/call_rcu() in RCU-idle
-- [Medium] riscv: fpu: stale riscv_fstate_owner after reuse pins exited
-  task_struct
-- [Medium] riscv: fpu: missing exit invalidation pins exited task_struct
-  on idle CPU
-- [Medium] riscv: fpu: full-barrier xchg and usage refcount bouncing on
-  FPU miss path
+- [High] riscv: fpu: put_task_struct() in suspend_restore_csrs() runs in
+  RCU-idle
+- [Medium] riscv: fpu: exited tasks remain pinned in per-CPU
+  riscv_fstate_owner
+- [Medium] riscv: fpu: __switch_to_fpu() leaves stale owner on FP-to-FP
+  switches
+- [Medium] riscv: fpu: hot-path atomic refcounting and xchg in
+  fstate_set_owner()
+- [Low] riscv: fpu: fstate_off() ignores task and leaves remote CPU
+  owner on exec
+- [Low] riscv: fpu: start_thread() clobbers FP regs without invalidating
+  owner
 --
 
-commit a50cb4c8d87fffb091a4ef91824061260ad40dfd
+commit 99f266949bca1fe51f0d7a258aa9e1f3f9871fb1
 Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-riscv: fpu: Skip FP restore when the task still owns the registers
+riscv: fpu: Record and invalidate the FP register owner
 
-This commit adds riscv_fpu_restore_or_reuse() and calls it from
-__switch_to_fpu() when switching from an SR_FS_OFF task to an FP-enabled
-task, skipping the hardware FP restore when the incoming task last ran on
-this CPU and still owns the FP registers.
+This commit adds per-CPU tracking of the last task whose FP state was left
+in the hardware registers when switching to an FS-off task, along with
+invalidation hooks for exec, ptrace, kernel/guest FP use, CPU hotplug, and
+suspend resume.
+
+> diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/=
+switch_to.h
+> index 9130dd02956f0..5161d23b96292 100644
+> --- a/arch/riscv/include/asm/switch_to.h
+> +++ b/arch/riscv/include/asm/switch_to.h
+
+[ ... ]
+
+> @@ -35,6 +39,7 @@ static inline void fstate_off(struct task_struct *task,
+>  {
+>  	preempt_disable();
+>  	regs->status =3D (regs->status & ~SR_FS) | SR_FS_OFF;
+> +	riscv_fpu_invalidate_cpu();
+>  	preempt_enable();
+>  }
+
+[Severity: Low]
+Should fstate_off() also call riscv_fpu_invalidate_task(task)?
+
+On SMP, if a task is recorded in CPU0's riscv_fstate_owner, migrates to
+CPU1, and calls execve() before switching out on CPU1, flush_thread() calls
+fstate_off(current, task_pt_regs(current)) while prev_cpu is still 0.
+Invalidating only the current CPU leaves the task pinned in CPU0's
+riscv_fstate_owner, contrary to the commit message's statement that the
+record is dropped on exec.
+
+[ ... ]
+
+> @@ -77,17 +82,24 @@ static inline void __switch_to_fpu(struct task_struct=
+ *prev,
+>  {
+>  	struct pt_regs *prev_regs =3D task_pt_regs(prev);
+>  	struct pt_regs *next_regs =3D task_pt_regs(next);
+> +	unsigned long prev_fs =3D prev_regs->status & SR_FS;
+> +	unsigned long next_fs =3D next_regs->status & SR_FS;
+> +
+> +	if (unlikely(next_fs =3D=3D SR_FS_OFF)) {
+> +		if (prev_fs !=3D SR_FS_OFF)
+> +			riscv_fpu_save_and_record(prev, prev_regs);
+> +		return;
+> +	}
+> =20
+> -	if ((prev_regs->status & SR_FS) =3D=3D SR_FS_DIRTY &&
+> -	    (next_regs->status & SR_FS) !=3D SR_FS_OFF) {
+> +	if (prev_fs =3D=3D SR_FS_DIRTY) {
+>  		__fstate_save_restore(prev, next);
+>  		__fstate_clean(prev_regs);
+>  		__fstate_clean(next_regs);
+>  		return;
+>  	}
+> =20
+> -	fstate_save_preempt_off(prev, prev_regs);
+> -	fstate_restore_preempt_off(next, next_regs);
+> +	__fstate_restore(next);
+> +	__fstate_clean(next_regs);
+>  }
+
+[Severity: Medium]
+Does __switch_to_fpu() leave riscv_fstate_owner stale on FP-to-FP switches?
+
+Both __fstate_save_restore() and __fstate_restore() overwrite the CPU's
+hardware FP registers without clearing riscv_fstate_owner.  If a task that
+was previously recorded as CPU0's owner resumes on CPU0 and then exits
+directly to another FP-enabled task, it bypasses the PF_EXITING check in
+riscv_fpu_save_and_record() and its task_struct stays pinned indefinitely
+while CPU0 continues running FP-enabled tasks.
+
+[Severity: Low]
+Similarly, does fstate_restore_preempt_off() need to invalidate
+riscv_fstate_owner?
+
+During execve(), flush_thread() sets SR_FS_OFF; if the task sleeps during
+ELF loading, another FP-enabled task A can run and switch back to the
+exec'ing task, recording A in riscv_fstate_owner.  When start_thread() then
+sets SR_FS_INITIAL and calls fstate_restore() -> fstate_restore_preempt_off=
+(),
+it overwrites the FP registers with zeros without clearing
+riscv_fstate_owner, leaving A's task_struct pinned on that CPU.
+
+[ ... ]
 
 > diff --git a/arch/riscv/kernel/kernel_mode_fpu.c b/arch/riscv/kernel/kern=
 el_mode_fpu.c
-> index c172d0344ec22..31b7675359b44 100644
+> index e47ed72677b3e..c172d0344ec22 100644
 > --- a/arch/riscv/kernel/kernel_mode_fpu.c
 > +++ b/arch/riscv/kernel/kernel_mode_fpu.c
-> @@ -67,6 +67,18 @@ noinline void riscv_fpu_save_and_record(struct task_st=
-ruct *task,
->  	fstate_set_owner(task->flags & PF_EXITING ? NULL : task);
->  }
 
-[Severity: High]
-Can holding a task_struct reference in riscv_fstate_owner cause
-suspend_restore_csrs() to call put_task_struct() and call_rcu() while
-RCU is offline and architectural CSRs are not yet restored?
+[ ... ]
 
-If task A is recorded in CPU0's riscv_fstate_owner on a switch to idle,
-migrates to another CPU, exits, and is reaped, CPU0 holds the final
-reference to A.  When CPU0 wakes from a non-retentive SBI HSM cpuidle
-state, __cpu_resume_enter() -> relocate_enable_mmu() leaves CSR_TVEC
-pointing at .Lsecondary_park, and cpu_suspend() calls
-suspend_restore_csrs() inside ct_cpuidle_enter() and before cpu_pm_exit():
-
-arch/riscv/kernel/suspend.c:suspend_restore_csrs() {
-	riscv_fpu_invalidate_cpu();
-	riscv_clear_hypervisor_csr();
-
-	csr_write(CSR_SCRATCH, 0);
-	...
-	csr_write(CSR_TVEC, context->tvec);
-}
-
-riscv_fpu_invalidate_cpu() -> fstate_set_owner(NULL) -> put_task_struct()
-then invokes call_rcu() with IRQs disabled before CSR_TVEC, CSR_SCRATCH,
-CSR_ENVCFG, CSR_IE, CSR_STIMECMP, CSR_SATP, or IMSIC state are restored.
-Depending on CONFIG_RCU_DEFER, call_rcu() runs either call_rcu_defer() ->
-irq_work_queue() -> arch_irq_work_raise() -> send_ipi_single() or
-call_rcu_core() -> invoke_rcu_core() in RCU-idle, and any exception or
-warning in that window traps to .Lsecondary_park and hangs the hart.
-
-[Severity: Medium]
-Can a task that migrates away and exits on another CPU remain pinned
-indefinitely by a remote idle CPU's riscv_fstate_owner?
-
-The PF_EXITING check in riscv_fpu_save_and_record() only avoids recording
-on the CPU where the task exits.  There is no exit_thread() hook to clear
-a remote CPU's owner slot, and riscv_fpu_invalidate_task() is only called
-from ptrace and only checks task->thread.prev_cpu, which is already
-overwritten once the task runs elsewhere.
-
-While the original CPU stays in WFI/retentive idle or only runs SR_FS_OFF
-kernel threads, it continues holding the final reference to the exited
-task_struct and its free_task() resources such as vector vstate.datap.
-
-> +noinline void riscv_fpu_restore_or_reuse(struct task_struct *task,
-> +					struct pt_regs *regs)
+> +static void fstate_set_owner(struct task_struct *task)
 > +{
-> +	if (READ_ONCE(*this_cpu_ptr(&riscv_fstate_owner)) =3D=3D task &&
-> +	    fstate_task_cpu(task) =3D=3D smp_processor_id())
-> +		return;
-
-[Severity: Medium]
-Does returning early without clearing riscv_fstate_owner leave a stale
-owner reference across subsequent FP-to-FP context switches?
-
-When task A switches to an SR_FS_OFF task and back to A, this early return
-leaves riscv_fstate_owner pointing at A with its get_task_struct()
-reference held.  If A then switches directly to another FP-enabled task B
-(for example when A exits with PF_EXITING set), __switch_to_fpu()
-overwrites the hardware FP registers without clearing riscv_fstate_owner,
-bypassing the PF_EXITING guard.
-
-A similar stale owner is left behind when an exec'ing task with SR_FS_OFF
-is preempted by an FP task and start_thread() later calls fstate_restore().
-As long as the CPU keeps scheduling FP-enabled user tasks, the stale
-reference keeps the exited task_struct pinned.
-
+> +	struct task_struct **owner =3D this_cpu_ptr(&riscv_fstate_owner);
+> +	struct task_struct *old;
 > +
-> +	fstate_set_owner(NULL);
-> +	__fstate_restore(task);
-> +	__fstate_clean(regs);
+> +	if (READ_ONCE(*owner) =3D=3D task)
+> +		return;
+> +
+> +	if (task)
+> +		get_task_struct(task);
+> +	old =3D xchg(owner, task);
+> +	if (old)
+> +		put_task_struct(old);
 > +}
 
 [Severity: Medium]
-Does calling fstate_set_owner(NULL) on every SR_FS_OFF-to-FP miss add
-expensive atomics and cross-CPU cacheline bouncing to switch_to()?
+Does taking task_struct references and issuing a full-barrier xchg() in
+fstate_set_owner() regress hot paths like context switch, cpuidle, and KVM?
 
-When switching from idle or a kthread to a different FP-enabled task with
-rq->__lock held, fstate_set_owner(NULL) executes xchg() (a full-barrier
-amoswap.d.aqrl) and put_task_struct(old).  Because task_struct::usage
-shares the hot scheduling cacheline with stack, flags, on_cpu, and on_rq,
-dropping the reference bounces a migrated task's cacheline across cores,
-and clearing the owner to NULL forces a second xchg() and
-get_task_struct() on the next FP-to-SR_FS_OFF switch.
+task_struct.usage shares a cacheline with hot scheduler fields (__state,
+on_cpu, on_rq, wake_entry), so put_task_struct(old) on a task that migrated
+to another CPU bounces that cacheline across CPUs.  On non-retentive cpuidle
+cycles, switching to idle and resuming through suspend_restore_csrs() pays
+up to four atomic RMWs and two full barriers per cycle with no restore
+avoidance.
 
-Tracking ownership with a non-refcounted per-CPU pointer paired with a
-task-local CPU or generation field, as x86 and arm64 do, would avoid both
-the switch-path atomics and the task_struct lifetime issues above.
+Could FP ownership use non-owning per-CPU/per-task state (as x86 and arm64
+do) rather than refcounting task_struct with xchg()/cmpxchg()?
+
+[ ... ]
+
+> +void riscv_fpu_invalidate_task(struct task_struct *task)
+> +{
+> +	unsigned int cpu =3D fstate_task_cpu(task);
+> +
+> +	if (cpu < nr_cpu_ids &&
+> +	    cmpxchg(&per_cpu(riscv_fstate_owner, cpu), task, NULL) =3D=3D task)
+> +		put_task_struct(task);
+> +}
+
+[ ... ]
+
+> +noinline void riscv_fpu_save_and_record(struct task_struct *task,
+> +				       struct pt_regs *regs)
+> +{
+> +	fstate_save_preempt_off(task, regs);
+> +	fstate_set_owner(task->flags & PF_EXITING ? NULL : task);
+> +}
+
+[Severity: Medium]
+Can an exited task remain pinned indefinitely in per-CPU riscv_fstate_owner
+slots on previously visited CPUs?
+
+When an FP-enabled task switches to an SR_FS_OFF task on CPU0, CPU0 takes a
+get_task_struct() reference in riscv_fstate_owner.  If the task migrates to
+CPU1, switch_to() overwrites task->thread.prev_cpu with 1 without clearing
+CPU0's slot.  On exit, riscv_fpu_save_and_record() only avoids recording on
+CPU1, there is no exit_thread() teardown, and riscv_fpu_invalidate_task()
+only checks prev_cpu.
+
+Until CPU0 happens to overwrite or invalidate its owner slot, the reaped
+task_struct and its __put_task_struct() resources (signal_struct, cred,
+cgroup, io_uring, and vector state) remain pinned.
+
+[ ... ]
+
+> diff --git a/arch/riscv/kernel/suspend.c b/arch/riscv/kernel/suspend.c
+> index 3d74ac6440491..ca7670ed086bb 100644
+> --- a/arch/riscv/kernel/suspend.c
+> +++ b/arch/riscv/kernel/suspend.c
+
+[ ... ]
+
+> @@ -43,6 +44,7 @@ void suspend_save_csrs(struct suspend_context *context)
+> =20
+>  void suspend_restore_csrs(struct suspend_context *context)
+>  {
+> +	riscv_fpu_invalidate_cpu();
+>  	riscv_clear_hypervisor_csr();
+> =20
+>  	csr_write(CSR_SCRATCH, 0);
+
+[Severity: High]
+Can riscv_fpu_invalidate_cpu() here call put_task_struct() -> call_rcu()
+while RCU is idle and before CPU CSRs are restored?
+
+If a task pinned in CPU0's riscv_fstate_owner migrates, exits, and is reaped
+while CPU0 is in a non-retentive SBI cpuidle state, suspend_restore_csrs()
+runs inside ct_cpuidle_enter()..ct_cpuidle_exit() where rcu_is_watching() is
+false and drops the final task_struct reference:
+
+- With CONFIG_TREE_RCU and CONFIG_RCU_DEFER=3Dn, call_rcu_core() sees
+  !rcu_is_watching() and calls invoke_rcu_core(), triggering scheduler
+  wakeups inside RCU-idle.
+- With CONFIG_RCU_DEFER=3Dy, call_rcu_defer() -> irq_work_queue() executes =
+an
+  RCU tracepoint inside RCU-idle and raises a self-IPI via SBI before
+  CSR_SCRATCH, CSR_ENVCFG, CSR_TVEC, CSR_IE, and CSR_SATP are restored.
+
+Furthermore, relocate_enable_mmu() leaves CSR_TVEC pointing to the infinite
+.Lsecondary_park loop until CSR_TVEC is restored later in
+suspend_restore_csrs(), so any WARN_ON_ONCE or trap during
+riscv_fpu_invalidate_cpu() hangs the hart permanently.  Hibernation resume
+via swsusp_arch_suspend() also calls suspend_restore_csrs() before CSR, TLB,
+and icache restoration.
+
+Using non-owning FP ownership tracking avoids put_task_struct() and
+call_rcu() in resume paths altogether; in any case, invalidation should not
+run before CSR restoration or inside RCU-idle.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228024633.9631=
-0-1-cuiyunhui@bytedance.com?part=3D5
+0-1-cuiyunhui@bytedance.com?part=3D4
