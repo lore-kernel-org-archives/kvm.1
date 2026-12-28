@@ -1,102 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450881;
-	b=nRa9k84i3COyCgo+tH+SNiSTsMHZaV63ncSGVMYofF7iccTdg20m4U1ry2yz6yS82L8x
-	 6a4C8IL3W//E9N9rr0nVxifgIHDdppeO07/+DkL2iYZf07IxmmcrWcyKPC2xnmH41O9h8
-	 itqELLtCTboMK+SJ8/qsix1yvbJzCv9QUFe6dLr5YZfYdCj6N13yw71DFI4umX15P+hvS
-	 ttdTtn8euyjOon0fhANmup6EPam6K7uf+TfDh5h4/y8u4wAtTJUjRSkdlJxTbOUH1fuVp
-	 RGhdI7YiIyES+EmhvqgkY52bhn96ONGQG0zghkQa+dupkdUuAZ9K38hMkt0s8ZWzGwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-	b=QtbeDtba0ZQNuGgiJDNjFj4+sIbWwgrH8CevlkWfirfYT09m/mXQeoqKe+bJzIS18Hoh
-	 C7tcd0Hs/8H5X+lear9ZpT5h2JY2t7iC/aRUNscmTQeegOaVshzlWURS+3/g4IgEtSiOF
-	 v7McQytZsbOgdBwS9gz0gVGcLlXYKUXozJM1FqCRf6ZlC7XyoQDQGFcZgP5gTFWyWd6bz
-	 J3hrsfYkVjPCymaus1bSjF8Toh8ftRaOAD1F3dzAKQujcZ0+alUVakxAhXnjRh1MT/rG4
-	 KpJUSNtEw/IO5pL1cVr02hjRKb0W4kl2iD6ESGKvAs0Hn9J6ImObb2w4IHnultFkCiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798452929;
+	b=v/Ubkv9csjnfitx5DvLhVzI2eKkvw4aSVCzAuE2Ci6WCXCDv83mDZTCSyZTTTX1F7jvI
+	 +M1Wakzio03VHlTS/2aHNK6aB0tiKf3e7bOSqXcdWKMOG0jhuW9LO6YJ59kWUfsgr/vqr
+	 1uyqO1pUFWEap7O9c93t0vvjJ6/klOIXADgwROzHxhkYbwIyG1e5ELl04mZGv3Tjs46df
+	 W+vCqu7bdOc1ItlmbKEWjoBueQ+G1CKdFHbcbWrFU78NM4g/9zIgRj1JYzPZ9D+KD5DfL
+	 YyFmZhzcVzIoQP4uIaiS0x/Lo2VefRkcz1nJd+p2w4lCnnZafK29o6mJL7jcfJPIZSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452929;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Lq1/6x2V/5g8c1XGq9QumZPqTuDqqyfODy/utTVUR8w=;
+	b=km+86V2ZA3jFUcgRe+VMdqpLGKL/cy2l6FGrpDhPRJ7kMKc+nlueXXGrAWoj0YktLPdv
+	 hQpnA+ypDgdgP8HONOWZGTQXg8M/MALi+4uQPNhWGfokfDK0gYMX4MPDXKEkOJpy2fX5Y
+	 CIquPXUPr/Og+RBuk15oggaOq2xxx3D9QqlVGQpakX98p3/EHBOVl9WpZ8WKwyMoksIOW
+	 ofIijsKT+S0sRP/EGfnDbmowtieiJ6Yc8TZ/SdxKmNDvXQqwjmQJtpzfPcac0Z7hnlq7n
+	 LjhKaLbahl7srQZOP5UPKYEXmyeETdJyCm4ZlkqiLqTAqqytiOLrm8Cfwj6qiBLpP7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AM2GitTX;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=INH4UGmW;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9711606A69E
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 09:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9711606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C77606A686
+	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 10:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C77606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b92735a6a5so36572557b3.1
-        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 01:41:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450880; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LQiwknYcgL3J6FfV/z98eIdfjY3uuocM3IBPzE/x1DvZWYemakBWEqZAt85yF9v/Xl
-         4e+LHD1WNAOOWVguQuj7XPgVuPhE9TCd4rclPbH2iv7xzY0YdoUTd5LIVMRvWaeKF2wB
-         2ACp6IdgyT/sreEG+/ZTP21fg3LIj6D80z/Wm4Z0gbMi5astn5caa9Zhw/CC/qxQMZa/
-         dyK0n+C7WcpxRTQPvw65Gin40POPPgQU2iYq05QlOli/CaRzMnxpCkl8v2ADxoxHj93m
-         6KohdwbYIQbtWQz6XxtWKNDFttWO665uK45+MNSBqkcIc5Bv+4tTwGhFFqxdjAzJAJLv
-         wZ2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        fh=hhctjh33v1JGOlSpYNkNegxMIZnU75IbSXa47IX+GsM=;
-        b=TZ6CHPPzRlofSOEaVvGDI8hN3NWYksiwNo6G/INl9gzJvq/YNRkJpiKUb+wUdHQxPj
-         Vtcbmn6mcEh3FIxDbl6s7IUmO5DoUrmIuxdB2q6utL2ecstYbnCHYnBgD/HAMXG6oV3K
-         IO1I1nPpD+P1TRaIiDBroyEUOZObDLtT1NIbIaucL9GNdxjqsi8OzxcHISfJHlAb8SKL
-         D5PQwh7UGlx9wEFl1qQRQx/E1Z0u+/fX3FhD8Kdn6L8oOVFUeknQ3GLxOhaM2XZxyNy2
-         m+FuVtE0v5NEiV5xUpy2QAc4yAk1marOAWPfc2zhCNevxqLGw7IyCsbI/0iVXdVkPj70
-         +Waw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AM2GitTX;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=INH4UGmW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798452927;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Lq1/6x2V/5g8c1XGq9QumZPqTuDqqyfODy/utTVUR8w=;
+	b=AM2GitTX4JT2Au6JlyDZKqtFXyNVlTkw3eF1h2+P7Rgt0MPZyW/5k2AFIZ2HxdPy4bGxzA
+	jyNOLblVqb7ZYy1kOXkn0+Qtkz8L02+scXCr+XohI8T8+ergAC37yS5H0+6LP5wSBdV/+4
+	OGVv4jfYndIK9rOonN7ubylZo66l2d0=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-613-m-sAS1OPOSGP9zT2cSdvXQ-1; Mon, 28 Dec 2026 10:15:25 +0000
+X-MC-Unique: m-sAS1OPOSGP9zT2cSdvXQ-1
+X-Mimecast-MFC-AGG-ID: m-sAS1OPOSGP9zT2cSdvXQ_1798452925
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so44377425e9.0
+        for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 02:15:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450880; x=1799055680; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=redhat.com; s=google; t=1798452924; x=1799057724; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        b=LHxqNFCp9JcgCcpXwb31bsPjiOQt+B4KiREq09Lz3ggloz1OVTqWeevZ8tlBUYBZVm
-         gcg9OFgmzfKs74sJXHKW3Rf238VlFLHljZ8VkskaeFWM9s+GyWiz08cK6I3uBsXJaLmm
-         aQ7TLbTS5/nm7MaMfM2L5N8v7MDyX3cnBj2iO455ViLaZ9OOA/6v0OhsgERFHWBJgXv7
-         1jtFrY289BY3LQUox4s1YKBYvU2JxjB86oYQnbBKvOx+Mcj7iK5zpR3IvaxVucrE1XNC
-         SXvZko9hmXdwY2JqjIw6Lx08bL74hTVeSDSZ6QQUzfaxXz7eogRUPYhxFgbi09wdy/VJ
-         iBvw==
+        bh=Lq1/6x2V/5g8c1XGq9QumZPqTuDqqyfODy/utTVUR8w=;
+        b=INH4UGmWMkf7+KbQ747eYCsaDP0h8bx5mjqGR8gdTKwRqI6j5wFvdzXYkt5yMuFBQF
+         hbe1r68Nz+M/gdpmGigvCLkpTHAIJhCcDg1JFosf2MHfg7rTeH1fjfbkDflGygAPks9g
+         G8voAQiU/zEds93SEIlAI1kUSGMzrLn1CisJyx2yWMjick883AUkYXiIw1DbCMn3u46a
+         9V+Cw2/O54uTEeH9VufQOggAmMAgMkuDgicGTQQfS4k+JlmPXUZv3xQWEk8P40fjjASk
+         0imPgBVjcRpA2b0XEMuVgE6cXMRiOgSnDNZjGKjC8ArCsnqqLwAx+PIf4Vpoiw2sy5xi
+         DCvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450880; x=1799055680;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798452924; x=1799057724;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        b=k/G7tmXiR653jkErZbDIDltR60THETxryZpquzoEPJkeq4QuqX1FMmT1UtAZdIFeaQ
-         wQdcoVXWVOh2wob910AGPBEWmZSYYfxfT9Vvg4dl4Bl8OGiTyFj/kRTUAI4XJuHA2jBC
-         b1hJoakIpUCScHmf+ACXGQyySBkqJimpFxYSIg8oR0x0ngC7a0xuEXW83dE/WWT/I717
-         BOGxE++obtcib8cNHKmjOvg7pqxS/fTfCSandVBinCb4eKenQFn5SirOWXRdGqSl9yr1
-         qUJZoPif+su9FrNfHsFC4gICq76SSPBoz22KUFuZsFJAwAW59IGMaEZKv4VxEIZvau4l
-         E0IA==
-X-Forwarded-Encrypted: i=1; AL+hErG4S/n2Gi6lh8ImZCyry4dRrtuxp74qlCbrXeBU1hQLlA93JuNX4OWVzi71Dyt3StcNYtI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7hVBAyWd0KbCxDRRxNKjVqUKjoumbbB9ljS+zwCFhiq6JcIGy
-	1KAnhDopvxl/irsgXuDTVkKQh6UtFbUCrR/Yx/oX3PhA+V+PWXaU5e6dJ4PWhjmaGjsM3Dm93UV
-	JLNHUMbg66/BArv77/N6K6XRw/rAcSvM=
-X-Gm-Gg: AZFdTZf/Hv+GJO5TK1cM9gJApHZWoRfGGW0Am/ihMLDJaiys4Zv4+lXJtHDfKedJhgi
-	PAA2NqCUGEab65MaWyKzVFuctQCtwt+MLxcoEDGLctCNrVyB1khFDZ6AxHWgZcBcK95E0/NLKoe
-	CX/lJd6OaosiV9bk6z/uVLY9ggIht5D5dDxANU3t7l5mbT/Me0x7UGno9UnjGuPtTJmRNDY2XEh
-	BuzmZY1jE14Afa6L69rVELw2cKEJKJnAuMf0YL6NYOv6Ont8jI5rM9awn3797ECekpWOwqJq33y
-	yvi1y3mn9P1wUE5AGuQqW4lvKC2t9iLQngi+PO1rbigyi+Qoml1thmUfzewVHbf2ydYihW3IoHL
-	7awKi/UcX+yKIESvzaqry0z3c6VR5qxOhftVf8aVqVLh9xUJMSFVDndTC1KDfyDhuQD8cODn7jQ
-	jcfzHd5Z/Devz5dBoqq60Cnc0PldVhvsvF5hA/KU3pQWixIngKzxT+ihm5pkj9E4+2pjXk3nNTC
-	ez8psNGf40Ilc+Is3GQkZkzrer7buIqxGORmtksel9+910fuEr0fLPVRN5yIw==
-X-Received: by 2002:a05:690e:1201:b0:682:5676:52be with SMTP id
- 956f58d0204a3-68256766245mr1598495d50.0.1798450879684; Mon, 28 Dec 2026
- 01:41:19 -0800 (PST)
+        bh=Lq1/6x2V/5g8c1XGq9QumZPqTuDqqyfODy/utTVUR8w=;
+        b=XRHkkF4S2XtRMz7KqkvqOPkpWssEX2XBAzGLEj2kM/wiADEuuaAG2HY8/DGwZBA5pQ
+         p+7xSGnV3FlVJhKBdR9RIRmcYzcyMJpDVtxk+u+Rs/g4sXD/MKUvrNwZhfqxw3XUfKiz
+         V2zSD3nTkybI7il7A7z3B/CUyh1q5izkADGFw4ElX4RgMSZ7vAuhic3c4VINnivVumNm
+         J83QvsHXxa/aEg2oGskhdbdLZ+l7aWTnRFuIrQWZg7dbXkHCEM/ZVYeh/kb2K6czSwBF
+         /M07SEIRr4qdssLsyIo3yUZ1WM3/YcORQgUgoxjgsQKgEfM0k4CYd/RQAMNWQmAp1lkL
+         tiBw==
+X-Gm-Message-State: AB4q+uEuP6BMATxWlukBDT6ImahaLw8SHmJ9UddS6XfmJbCKcJoiYjTt
+	IlQERMt+PefK9bH7zFSsFVqwmggpw10XNu5BJTwffFjokH7Sn7oFCpUo0fPAZx3w7T1H94CXz9O
+	WBuyTs4q8eCnvO2LPU6KkUOBS4FQ1NRUqq5gA/1ZyQOeB0wWMsFXaZw==
+X-Gm-Gg: AZFdTZdVypET0XWNBLd0FLMJvmsM9TBU4bi7NUGMBj99xW22o3MQiqPlH+ycAXoUymH
+	JL4XLirLoKTu4hxva1Jn2oYucNjsZVlXY7zUBmZFuNoJmE673UYBnsgzBhklK2PTw2DFn1vdShe
+	1g74+ZobYkKPdIw1jpdbAi6t/zu2dygiclbzUV+pGi5dC45njFbTWL0StRAJN03iXVtFc+d0rbA
+	tHcLShz21d/2+VcLterQyf9rdg5bUypn5G6WbXB0pFr8NOcF0FcZW1a1HS9shP5M9qYVqsmuJ8N
+	XrYpXbn64uPkYhXTxfFrQZFoj7NxB8FmcPsKUSiwGbUlrsWHrbP7qjiRRDS9M9W7TfK/V/Y9/97
+	dPYw6TOaJwPIotjrCaJAtHOiwGJrCEZ9qpyFBOC2G+PIQwxbu+ot3PA==
+X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr272586285e9.9.1798452924263;
+        Mon, 28 Dec 2026 02:15:24 -0800 (PST)
+X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr272585775e9.9.1798452923555;
+        Mon, 28 Dec 2026 02:15:23 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm747141455e9.13.2026.12.28.02.15.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:15:22 -0800 (PST)
+Date: Mon, 28 Dec 2026 05:15:19 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Guikun Yang <yangguikun19@qq.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] vhost/net: initialize the whole negotiated RX vnet header
+Message-ID: <20261228051338-mutt-send-email-mst@kernel.org>
+References: <tencent_803981983647D9F9444561A4227F138C600A@qq.com>
+ <20261023080824-mutt-send-email-mst@kernel.org>
+ <20261024101101.71420-vhost-yangguikun19@qq.com>
+ <20261024150815.36216-vhost-yangguikun19@qq.com>
+ <tencent_4528029FEDA8E7D49AEFE291032742538F07@qq.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,142 +117,95 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-From: Jonas Gorski <jonas.gorski@gmail.com>
-Date: Mon, 28 Dec 2026 10:41:08 +0100
-X-Gm-Features: Aa3M54oP9eXWkfPrjM6pDlfEqyWbMYdC6mL6Y56Lc8VXCAy8v5idQqP1l4_ipb0
-Message-ID: <CAOiHx=nqp=z7capdjDJD38A5ZpA+XfOP6+0E+NpY2eFW2A4Kgg@mail.gmail.com>
-Subject: Re: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
-To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Paul Burton <paulburton@kernel.org>, 
-	Kevin Cernekee <cernekee@gmail.com>, stable+noautosel@kernel.org, 
-	Petr Cvek <petrcvekcz@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Justin Chen <justin.chen@broadcom.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
-	Lars-Peter Clausen <lars@metafoo.de>, Matthew Wilcox <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
-	James Hogan <jhogan@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_4528029FEDA8E7D49AEFE291032742538F07@qq.com>
 
-Hi, nice work!
+On Sat, Oct 24, 2026 at 03:33:19PM +0800, Guikun Yang wrote:
+> First, a correction to my previous message: the AF_PACKET injection in
+> that run never actually worked.  I took the "ifindex" from the ifreq
+> returned by TUNSETIFF, but TUNSETIFF fills in ifr_flags there (the
+> values 4098/20482 I printed were BROADCAST|MULTICAST|VNET_HDR flag
+> bits), so every sendto failed with ENODEV and no packet was ever
+> injected.  The all-0xAA buffer in that run only shows that no packet
+> was processed at all, and the "payload starts at offset 24" claim was
+> wrong.  Sorry for the noise.
+> 
+> I fixed the injection (SIOCGIFINDEX by name) and re-ran both
+> configurations on 7.3.0-rc7 with a 64-byte broadcast frame injected on
+> the tap.  With IFF_VNET_HDR enabled (plus TUNSETVNETHDRSZ(24)) the
+> result is worse than stale bytes: the packet is consumed from the tun
+> queue and then silently discarded, so the guest sees nothing at all:
+> 
+>   tunnel mode (no IFF_VNET_HDR), sendto 64 bytes ok:
+> 	hdr: 00 00 00 00 00 00 00 00 00 00 01 00
+> 	     aa aa aa aa aa aa aa aa aa aa aa aa   <- stale 12..23
+> 	     ff ff ff ff ff ff 02 02 ...           <- our frame at 24
+> 
+>   tunnel-vnet-hdr mode (IFF_VNET_HDR | TUNSETVNETHDRSZ(24)),
+>   same 64-byte sendto ok:
+> 	hdr: aa aa aa aa ... (all 32 bytes untouched)
+> 
+> The guest buffer is never touched in the second run.  The packet was
+> read out of the tun queue and then dropped.
+> 
+> The reason is a peek/read size disagreement:
+> 
+>   - peek_head_len() returns head->len, i.e. the raw skb->len.  The tun
+>     vnet header is not in the skb; tun_put_user() adds vnet_hdr_sz
+>     bytes at read time.
+>   - With VHOST_NET_F_VIRTIO_NET_HDR negotiated, sock_hlen = 0, so
+>     handle_rx() computes sock_len = peek = skb->len (64) and calls
+>     recvmsg(sock, &msg, 64, ...) with a msg_iter sized for
+>     vhost_len = 64 + vhost_hlen(24) = 88.
+>   - tun_do_read() delivers skb->len + vnet_hdr_sz = 64 + 24 = 88 bytes
+>     and returns 88.
+>   - handle_rx() then sees err (88) != sock_len (64) and takes the
+>     "Discarded rx packet" path: vhost_discard_vq_desc() rolls back the
+>     descriptor, but the skb has already been dequeued from the tun
+>     receive queue.  The frame is gone.
+> 
+> So for a tun backend, the three combinations are:
+> 
+>   VHOST_NET_F_VIRTIO_NET_HDR | IFF_VNET_HDR | result
+>   ---------------------------+--------------+--------------------------
+>   off                        | on           | ok (classic: tun header
+>                              |              | passed through)
+>   on                         | off          | header written by vhost,
+>                              |              | bytes 12..23 stale (the
+>                              |              | patch under discussion)
+>   on                         | on           | every packet consumed and
+>                              |              | dropped, guest RX blackout
+> 
+> VHOST_NET_F_VIRTIO_NET_HDR means "vhost supplies the header, the socket
+> data has none", so it is only consistent with a backend whose
+> vnet_hdr_sz is 0.  When the backend has vnet_hdr_sz > 0 the peek and
+> the read disagree and handle_rx() eats every frame.
+> 
+> Given that, I don't think disabling "vhost + !IFF_VNET_HDR" is the
+> right fix: that is exactly the combination VHOST_NET_F_VIRTIO_NET_HDR
+> is for, and it works apart from the 12 stale bytes my patch addresses.
+> The combination that is plainly broken is "vhost supplies the header"
+> together with a backend that supplies one (IFF_VNET_HDR set), which
+> today results in a silent total RX blackout.
+> 
+> So I'd suggest one of:
+> 
+>   1. Reject VHOST_NET_F_VIRTIO_NET_HDR (or refuse the backend attach)
+>      when the backend's vnet_hdr_sz is nonzero, so both broken
+>      combinations become impossible; keep my patch for the stale bytes
+>      in the remaining valid combination.  The backend header size could
+>      be queried at attach time the same way TUNSETIFF-derived sockets
+>      are handled today.
 
-On Thu, Dec 24, 2026 at 7:45=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
-in.com> wrote:
->
-> Hello all,
->
-> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
-> They have clocked a few hours~days each, running part time with runtime
-> checks (to detect bugs) and part time without (to measure latency).
->
-> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
-> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workload
-> was a mix of idle / hackbench / mbw / iperf3 both ways.
->
->    # cyclictest -m -S -p90 -i200 -h400 -q -D600
->
-> Please note that a good chunk of this series is not strictly required
-> for *my usecase*. The goal was to make a read-through arch/mips/ and
-> fix glaring issues. Hopefully others can test and report back; I can
-> give pointers to anyone unfamiliar if needed.
->
-> Below is a list of patches. A star means it is code I can run on my
-> targets. The rest is all theoretical (because platform-specific code).
->
->    # Raw spinlocks
->    mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks       *
->    MIPS: module: make dbe_lock a raw spinlock                           *
->    MIPS: sysrq: make show_lock a raw spinlock                           *
->    MIPS: perf: convert pmuint_rwlock to a raw spinlock
->    MIPS: BMIPS: make ipi_lock a raw spinlock
->    MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
->    MIPS: lantiq: irq: fix irq_set_handler API misuse
->    MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
->    MIPS: lantiq: irq: fix trigger type handling of external interrupts
->    MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
->    MIPS: Alchemy: make the BCSR locks raw spinlocks
->    irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
->    pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
->
->    # Atomic context fixes
->    MIPS: traps: enable interrupts before sending SIGBUS on bus error    *
->    MIPS: send the ptrace FCSR SIGFPE on return to user mode             *
->    MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work     *
->    MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
->    MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes *
->    MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks       *
->    MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
->
->    # IRQ threading fixes
->    MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREA=
-D
->    MIPS: SNI: fix the ISA cascade interrupts with forced threading
->    MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
->    MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
->    MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREA=
-D
->    MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
->    irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
->
->    # KVM
->    MIPS: KVM: free GPA page tables with free_page()
->    MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
->    MIPS: KVM: handle pending work before entering the guest
->    MIPS: KVM: allocate the wired guest TLB array at vCPU creation
->
->    # Config
->    MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                         *
->    MIPS: Allow to enable PREEMPT_RT                                     *
->
-> Note about the first patch: it comes from Vladimir Kondratiev's
-> series [0]. It is here to make sure the series is standalone and we can
-> discuss patches needed for PREEMPT_RT easily, as this one is key.
->
-> My testing was done with more patches than that:
->  - some fixes on gpio-nomadik [1], the platform's GPIO controller.
->  - MIPS hotplug fixes, to be sent soon.
->  - MACB patches to improve IRQ management, to be sent soon.
->
-> [0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688=
-f@mobileye.com/
-> [1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369=
-c3@bootlin.com/
->
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Seems preferable since 2 will make us support more weird configs
+we never supported, and once we start we can't stop, right?
 
-I have one fix for PREEMPT=3Dy I did while testing BMIPS, which I didn't
-submit because I never got it fully working:
-https://github.com/KanjiMonster/linux/commit/98098aabd43a3a05e192de4908ceb8=
-ebd6505389
-("MIPS: r4kcache: use raw_current_cpu_data instead of
-current_cpu_data").
-
-Disclamer: I didn't check if this is the correct fix, just that it
-makes the errors go away from the kernel output.
-
-I'll give the series a test later to check if BMIPS now works stable
-with PREEMPT (it used to start to log "scheduling while atomic"
-warnings, then eventually bug out and reset after a few minutes).
-
-Best regards,
-Jonas
+>   2. Keep all combinations and fix both symptoms: my patch for the
+>      stale bytes, plus making the peek path account for the backend
+>      header so peek and read agree.
+> 
+> Happy to test whichever you prefer.
+> 
+> Best,
+> Guikun Yang
