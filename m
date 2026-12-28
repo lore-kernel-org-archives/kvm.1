@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426036;
-	b=OFqCVyU+ZVfXzaMG0FVarSz2snWNECJi2IztIDMqk4VFs83fA8LG1Q2wlzT4XoHjsK0i
-	 vSflXQvhn/1n1p4xD8xW03uWZsrTYYeXArDYDsrAXDJDryfoUf1IHdpNXsu7T3lZ4/Sa6
-	 aPFqoMxplu7L1D/KTz8PfkOCNdalOGGcIiqb6I6chO1G6yTgqn+XYu0WB0CLUjz0pN6ww
-	 xP/rNEU74LgcoCbkJpFc8Lct44+2yz82LPmNdU5LjSFy5B84medBPywviY1bCVFKPDdsj
-	 clw4JBPu59c+Hg86C1NCPeAlx3jSw7tswT2NjwdyHmYQsunw46mNoXQ7WEBXm+F1DXw==
+	t=1798427410;
+	b=hlKVMiU0QM+ER9vUzfeozblQAGrd+CrjSXaNoED64XnlwLcjTGMcUS97Ozxbv7Gb3IN/
+	 aGJpmmeltaNntWaLM/F2mes4O8UrknkLkPxCIeceDGTk6yaapWcSyet48BCDS17gK+0Mp
+	 S/Qzg8/ErmK1Z1CW20gCn7zyFLqNVbJ+pqT4oFcpwciOK/GnSbvKbxyt+AC58/W3KfOmU
+	 6/ADbFzGcBjTBSMixylQNsBwiT5tj/1Ms5a2qrR37nC4aNBJizm68GzJSNB2X1+547dVR
+	 HobaTT//xW/c+vkVEVij13teSEpmGAFQ6iwjNtHfGzqf8tMTwTfesklczunR29btIoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jc2zE6M4eg+dhHgS8LgagucLW8NBKfPN5dbZ+CV8fuo=;
-	b=PqstnPMtFQWcox0iTXrNU35L3OROKGXSG/4tRdeGPc5g20+GxD14Tuy9oURXFJG+BKxz
-	 6/yINveApmLi2uXqI/8nJmKbXH7lKjfbSx8LxGjDy+ucR+N0PPM4/MuB9VFaOQjRtYE9K
-	 5/gyCa6Mh1IM32d3n/Jg3UXHtn8aHbR2ZKvpbjoVCagZ7c7wMw3fxKs6Y9Q1lIFlhNfdL
-	 f20siUuVNWvGlW666KnaLFU5lHFgIwhlkZcJTOD+pVioU7LRkpH+lpJRC/gqNV3ePfZU4
-	 5+Q7o6RODNU1J6PmACG2luURPpIwrIJGf2OUW0qO6t9z1KRAx6hNCPpnSwXuz1E+N6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798427410;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=obdyuwBAb42QX9YLZFZFYJNh7k6daO/CrPlTuYgFA8E=;
+	b=SdpVmi58P3W5zA87FA+NBitafAglGpYg9orAXtHkoOzC0b6HDLLepWmEH5PCd2pGoofL
+	 ECwHO1lxME/b2m/VAGdhbjft3IapTa6zmbXmGcVWZ+gPId50byMV1GaNc+t5xpXY4CPLo
+	 1uAs076pSU5hAwrehkyQZUBAA0YmLPfNoTpHBoQa73fcmOrTT/+ykXPx4UIDmEwJ8guKo
+	 gzaKXhkYbW6Ek64OJ1Xj/VYc3p2otSzSWiWIDMVsBR6Rz9jR+1/SPuA+NbobEvBGidAvt
+	 ea32XkPGTjcD3wRGLFL+6WKifDYjqG4lcY+nzfcRuAzYzxJnkt9/7pE+vRSzjZbm0fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Asg4Yndt;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6SmBPFZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF28606A686
-	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 02:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADF28606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD203606A31F
+	for <kvm@vger.kernel.org>; Mon, 28 Dec 2026 03:10:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Asg4Yndt
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7607efdb3so42867895ad.3
-        for <kvm@vger.kernel.org>; Sun, 27 Dec 2026 18:47:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798426035; x=1799030835; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jc2zE6M4eg+dhHgS8LgagucLW8NBKfPN5dbZ+CV8fuo=;
-        b=Asg4Yndt6yvH03FvlFOVBVO6Skkc+TklJT++0rVimThSfh88Sa9NbeFukuP/3Gt4Ew
-         YrpDYTbxL9UtX0mwG+gqCD+1ddrIS6hnxfTlgIlFlP0IN4lLMho45I9s5zOrxLp6LVsa
-         aNk5Ey8UWHBRgwxrzIZxRtpRiPGSGFlz9pnTRazDlmwL46v20ghCYMo1EfSAfTOBYK8K
-         D9kr02qj99n6GRdTj/rX4gc697ck5OqsupIVDZUPa87WyQHMz9pkngzxLPd0tgG3ZdnV
-         qiEJ5oJMGsPwsX37+lUgI0Wyz4KcUZemCM5Kx56qDMu4llAnX9rLKb9QrJ5JDKcJZhfZ
-         5pZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798426035; x=1799030835;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jc2zE6M4eg+dhHgS8LgagucLW8NBKfPN5dbZ+CV8fuo=;
-        b=MnVJiuY7e4QrKYEqceiQr9qaHqINOMuTL2d3KehHMLPRhcnokLO9nyOi7p/Ikp6Zor
-         xCJnCkdIU8IeOEGOsWL9TUHpWfDeDiRaDCJ7/pqliqvmirYgelRoGXt7kUy+O/UuxRy3
-         dZkU0F8rYWvdWz85yCG0/TPpDw4U8sGYmaWize3RYrILS+cUAHNku6jdYmfUQzRKPLrj
-         9tamheIL/Xb32QEbCvu9Yn40GzemW5HtpK2Epd78zihNaf5Am3LDu9E1McGV1ymDSAhq
-         DNKf98KQwGaaKWzLouv2QRIhCH//0c+94LrUPYjHoSr8OqSYrBqr7h4e1MwtSiw8XDCR
-         8mlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiwhDUKhSCgdOCIotc1Txy/EBcmzzKMiVX4h6zCZltd7CuMXJSGUE6dmN6PLOJ2NZ2dAc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0OPTX6C1yelwlSlYGHn2g8yRLFLsXH4sIyjgKZGSOB8N9LfDk
-	BjioiIYji7Z38ASk+c6dG1hsgsmNpm9sdj6yEN+9EEz65LkXm3QA4m6tsocOInz8zOo=
-X-Gm-Gg: AZFdTZdo8zsSFCGfaXDhdjtSKKETZSunB1bmfueewMmas8kejMObTFbj/UJQo42k2ka
-	UBW4QpGXQXErDTt0kobbL8uYvNy7ORDuUFVnGg3dvZ8+xFI6VOpAQReY4A56n5LPsNWRC0mqbnN
-	NR66+vAdBbjelmrq3CwpH7jkkxsx5D+EJS7ngtcNyiK1wVebi60OlmqGrUGPBZf93dzULzstBKT
-	gIY5Y2rXIBOy3yUVyc2fJMfPiG4q/mfJQE+3Os9uGAvXaK/wY+Gg6BKM2A4xb6Pf5Bp6WQpDckb
-	caDP6boVlSK/KPBD9ldsrFx0rkcrgL22zbDuX3GeZFZD6elsY94gC1jl253eYhTMu1mXUXJgaj4
-	i744R1+vJdyglK9EroTGHcyc+ATMkVv4pOtCVo1vGVeBz4GnhvW3EX9fOHCCt01jNKLgYmBYzbB
-	r673WYoHbh1Gpl/O1krCoMlkzxpgbIU4t6hBdAdSjrLsyCBQF4O+n7if4m5eETWQDxVXSW9xxkt
-	w2uFzAnKGhW6POkiZ44H5M47/t8Bn6OtCUbhJGG/bTBTL5Yl+YCluOtlATD9xsqBsDnmR9pLuhO
-	bSQiCHJvW2DrnmOD6OkWFkNiqaasX29zL3Qtf8+jZ+vgbiAP0tIyA1FuFaT/sHdcAvYREaJPQw3
-	/2WWcoUQz18HDk+JqmRkv6fYXk51nUMERrkg=
-X-Received: by 2002:a17:902:d4c3:b0:2f7:296e:9fd8 with SMTP id d9443c01a7336-2f77238452dmr161777825ad.48.1798426034985;
-        Sun, 27 Dec 2026 18:47:14 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7882f4b09sm99686275ad.33.2026.12.27.18.47.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 18:47:14 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu
-Cc: alex@ghiti.fr,
-	anup@brainfault.org,
-	atish.patra@linux.dev,
-	oleg@redhat.com,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH 5/5] riscv: fpu: Skip FP restore when the task still owns the registers
-Date: Mon, 28 Dec 2026 10:46:33 +0800
-Message-Id: <20261228024633.96310-6-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261228024633.96310-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6SmBPFZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851C31F000D9;
+	Mon, 28 Dec 2026 03:10:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798427410;
+	bh=obdyuwBAb42QX9YLZFZFYJNh7k6daO/CrPlTuYgFA8E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=K6SmBPFZYuTH8dDX1dD0gYgSFHqYh9xEj3I80HsNFJwfipROacf/MP4brGZHHoO6M
+	 uN9TP+ztx2aSssCQS0fUO6lwFyq3nrsBfCrWfB47j7j58b1f1/zrrn3ZLQHT4uq8UH
+	 UIMtOcWajZfPDJhbbIZRu8MwymbywgqUUkOcYc4JNYN7PINtJ2mfgiWpWgnL79TYZ7
+	 E2yKRYcOliaiXM2+kKrnecu5V5OnubR/f1qZByNzmNbx+joCwuZ8gCMkKZlxZ5vdzW
+	 Hc45XNb2Fbn/CiEkd+G76ZtMEZpfgEpOq0Pu7l5d6Tz/uxo1zfdwCxnThzt7qWf0Ar
+	 97Gh5f/QwXIBg==
+Message-ID: <sashiko-outbox-289947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/5] riscv: fpu: Skip FP restore when the task still
+ owns the registers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yunhui Cui" <cuiyunhui@bytedance.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261228024633.96310-6-cuiyunhui@bytedance.com>
 References: <20261228024633.96310-1-cuiyunhui@bytedance.com>
+ <20261228024633.96310-6-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -107,77 +61,128 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 03:10:09 +0000
 
-When switching from a task with FS off to one with FP enabled, skip
-the restore if the incoming task last ran on this CPU and still owns
-the registers.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] riscv: suspend_restore_csrs() calls
+  put_task_struct()/call_rcu() in RCU-idle
+- [Medium] riscv: fpu: stale riscv_fstate_owner after reuse pins exited
+  task_struct
+- [Medium] riscv: fpu: missing exit invalidation pins exited task_struct
+  on idle CPU
+- [Medium] riscv: fpu: full-barrier xchg and usage refcount bouncing on
+  FPU miss path
+--
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/riscv/include/asm/switch_to.h  | 18 +++++++++++++-----
- arch/riscv/kernel/kernel_mode_fpu.c | 12 ++++++++++++
- 2 files changed, 25 insertions(+), 5 deletions(-)
+commit a50cb4c8d87fffb091a4ef91824061260ad40dfd
+Author: Yunhui Cui <cuiyunhui@bytedance.com>
 
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 5161d23b96292..7509db44515ba 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -27,6 +27,7 @@ void __fstate_save_restore(struct task_struct *prev,
- 
- void riscv_fpu_invalidate_cpu(void);
- void riscv_fpu_save_and_record(struct task_struct *task, struct pt_regs *regs);
-+void riscv_fpu_restore_or_reuse(struct task_struct *task, struct pt_regs *regs);
- void riscv_fpu_invalidate_task(struct task_struct *task);
- 
- static inline void __fstate_clean(struct pt_regs *regs)
-@@ -91,11 +92,18 @@ static inline void __switch_to_fpu(struct task_struct *prev,
- 		return;
- 	}
- 
--	if (prev_fs == SR_FS_DIRTY) {
--		__fstate_save_restore(prev, next);
--		__fstate_clean(prev_regs);
--		__fstate_clean(next_regs);
--		return;
-+	if (unlikely(prev_fs != SR_FS_CLEAN)) {
-+		if (prev_fs == SR_FS_DIRTY) {
-+			__fstate_save_restore(prev, next);
-+			__fstate_clean(prev_regs);
-+			__fstate_clean(next_regs);
-+			return;
-+		}
-+
-+		if (prev_fs == SR_FS_OFF) {
-+			riscv_fpu_restore_or_reuse(next, next_regs);
-+			return;
-+		}
- 	}
- 
- 	__fstate_restore(next);
-diff --git a/arch/riscv/kernel/kernel_mode_fpu.c b/arch/riscv/kernel/kernel_mode_fpu.c
-index c172d0344ec22..31b7675359b44 100644
---- a/arch/riscv/kernel/kernel_mode_fpu.c
-+++ b/arch/riscv/kernel/kernel_mode_fpu.c
-@@ -67,6 +67,18 @@ noinline void riscv_fpu_save_and_record(struct task_struct *task,
- 	fstate_set_owner(task->flags & PF_EXITING ? NULL : task);
- }
- 
-+noinline void riscv_fpu_restore_or_reuse(struct task_struct *task,
-+					struct pt_regs *regs)
-+{
-+	if (READ_ONCE(*this_cpu_ptr(&riscv_fstate_owner)) == task &&
-+	    fstate_task_cpu(task) == smp_processor_id())
-+		return;
-+
-+	fstate_set_owner(NULL);
-+	__fstate_restore(task);
-+	__fstate_clean(regs);
-+}
-+
- void kernel_fpu_begin(void)
- {
- 	struct pt_regs *regs = task_pt_regs(current);
--- 
-2.39.2 (Apple Git-143)
+riscv: fpu: Skip FP restore when the task still owns the registers
 
+This commit adds riscv_fpu_restore_or_reuse() and calls it from
+__switch_to_fpu() when switching from an SR_FS_OFF task to an FP-enabled
+task, skipping the hardware FP restore when the incoming task last ran on
+this CPU and still owns the FP registers.
+
+> diff --git a/arch/riscv/kernel/kernel_mode_fpu.c b/arch/riscv/kernel/kern=
+el_mode_fpu.c
+> index c172d0344ec22..31b7675359b44 100644
+> --- a/arch/riscv/kernel/kernel_mode_fpu.c
+> +++ b/arch/riscv/kernel/kernel_mode_fpu.c
+> @@ -67,6 +67,18 @@ noinline void riscv_fpu_save_and_record(struct task_st=
+ruct *task,
+>  	fstate_set_owner(task->flags & PF_EXITING ? NULL : task);
+>  }
+
+[Severity: High]
+Can holding a task_struct reference in riscv_fstate_owner cause
+suspend_restore_csrs() to call put_task_struct() and call_rcu() while
+RCU is offline and architectural CSRs are not yet restored?
+
+If task A is recorded in CPU0's riscv_fstate_owner on a switch to idle,
+migrates to another CPU, exits, and is reaped, CPU0 holds the final
+reference to A.  When CPU0 wakes from a non-retentive SBI HSM cpuidle
+state, __cpu_resume_enter() -> relocate_enable_mmu() leaves CSR_TVEC
+pointing at .Lsecondary_park, and cpu_suspend() calls
+suspend_restore_csrs() inside ct_cpuidle_enter() and before cpu_pm_exit():
+
+arch/riscv/kernel/suspend.c:suspend_restore_csrs() {
+	riscv_fpu_invalidate_cpu();
+	riscv_clear_hypervisor_csr();
+
+	csr_write(CSR_SCRATCH, 0);
+	...
+	csr_write(CSR_TVEC, context->tvec);
+}
+
+riscv_fpu_invalidate_cpu() -> fstate_set_owner(NULL) -> put_task_struct()
+then invokes call_rcu() with IRQs disabled before CSR_TVEC, CSR_SCRATCH,
+CSR_ENVCFG, CSR_IE, CSR_STIMECMP, CSR_SATP, or IMSIC state are restored.
+Depending on CONFIG_RCU_DEFER, call_rcu() runs either call_rcu_defer() ->
+irq_work_queue() -> arch_irq_work_raise() -> send_ipi_single() or
+call_rcu_core() -> invoke_rcu_core() in RCU-idle, and any exception or
+warning in that window traps to .Lsecondary_park and hangs the hart.
+
+[Severity: Medium]
+Can a task that migrates away and exits on another CPU remain pinned
+indefinitely by a remote idle CPU's riscv_fstate_owner?
+
+The PF_EXITING check in riscv_fpu_save_and_record() only avoids recording
+on the CPU where the task exits.  There is no exit_thread() hook to clear
+a remote CPU's owner slot, and riscv_fpu_invalidate_task() is only called
+from ptrace and only checks task->thread.prev_cpu, which is already
+overwritten once the task runs elsewhere.
+
+While the original CPU stays in WFI/retentive idle or only runs SR_FS_OFF
+kernel threads, it continues holding the final reference to the exited
+task_struct and its free_task() resources such as vector vstate.datap.
+
+> +noinline void riscv_fpu_restore_or_reuse(struct task_struct *task,
+> +					struct pt_regs *regs)
+> +{
+> +	if (READ_ONCE(*this_cpu_ptr(&riscv_fstate_owner)) =3D=3D task &&
+> +	    fstate_task_cpu(task) =3D=3D smp_processor_id())
+> +		return;
+
+[Severity: Medium]
+Does returning early without clearing riscv_fstate_owner leave a stale
+owner reference across subsequent FP-to-FP context switches?
+
+When task A switches to an SR_FS_OFF task and back to A, this early return
+leaves riscv_fstate_owner pointing at A with its get_task_struct()
+reference held.  If A then switches directly to another FP-enabled task B
+(for example when A exits with PF_EXITING set), __switch_to_fpu()
+overwrites the hardware FP registers without clearing riscv_fstate_owner,
+bypassing the PF_EXITING guard.
+
+A similar stale owner is left behind when an exec'ing task with SR_FS_OFF
+is preempted by an FP task and start_thread() later calls fstate_restore().
+As long as the CPU keeps scheduling FP-enabled user tasks, the stale
+reference keeps the exited task_struct pinned.
+
+> +
+> +	fstate_set_owner(NULL);
+> +	__fstate_restore(task);
+> +	__fstate_clean(regs);
+> +}
+
+[Severity: Medium]
+Does calling fstate_set_owner(NULL) on every SR_FS_OFF-to-FP miss add
+expensive atomics and cross-CPU cacheline bouncing to switch_to()?
+
+When switching from idle or a kthread to a different FP-enabled task with
+rq->__lock held, fstate_set_owner(NULL) executes xchg() (a full-barrier
+amoswap.d.aqrl) and put_task_struct(old).  Because task_struct::usage
+shares the hot scheduling cacheline with stack, flags, on_cpu, and on_rq,
+dropping the reference bounces a migrated task's cacheline across cores,
+and clearing the owner to NULL forces a second xchg() and
+get_task_struct() on the next FP-to-SR_FS_OFF switch.
+
+Tracking ownership with a non-refcounted per-CPU pointer paired with a
+task-local CPU or generation field, as x86 and arm64 do, would avoid both
+the switch-path atomics and the task_struct lifetime issues above.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228024633.9631=
+0-1-cuiyunhui@bytedance.com?part=3D5
