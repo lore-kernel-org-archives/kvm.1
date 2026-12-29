@@ -1,87 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798504295;
-	b=LvzVt7wGgJ5PIrEEpwPWO8/P3+edbRGNaj3WMD9AxBLQuVhMcRB1tZdkxKtR38kAbBxF
-	 Ae5di8/qSy9HhO6F979NvTn0TLK4AV/qLJFrtK39VvyfrMVrTvGana41y9VJbyMM79pho
-	 SDfyR2qUKzSpUwtGHAmiKGSULWq0tUNy/ktHvmHWZAHnSXuDz5DX4dKygoWk8ZDTEby78
-	 ov2Y8q60PW8rJRVGpHFqzuqkVL4usop2AJyPl7qur6QRU670+4wNcuasVOkHeZtd5bx0U
-	 jFAgFf12o1niFvQSgd2oymIMGn3TJAbcMa0iDOb8agFGNky3ESIKncNHyywZRk8DnIw==
+	t=1798507825;
+	b=JlPemR/AUN4wPhv9rFCDJ4f2RLDr6K+2XOuIVl5D0qQ3j9SyOjPsbNoC2gj9m7RHnKEY
+	 qFjoMK/aJp82ycidDctuoLvyV0N9DBz1skVgctXgVg2yTZQqRziGdYpUUsJTvQ5v3Iu4l
+	 fFuPO3Wm2bgW/pSD0uqIejZhASqDjdM7SIQxsptEVD9FfHRixXRPlKFvU6tsAcHaq8ee1
+	 3DeUixMjf7u3xCLAq6W3vOolEsbfMlkGWqoyZ+hmxFNOWojYvB+T8bOL8MKoqU+RYjHdk
+	 E8dZqXlKKUybsJ+WyNPelDG9Q9U70EMVlzXoGFU9F2+49Sriopfzn/PGK1037vPbUrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798504295;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OxR0GNVSlPGA54wBc8y3H2o+VUsAHjNaqkmFtPi3iX4=;
-	b=kvXfZTBtj92bWXt8/F9gRm5MJOHWUavJYHcSsbhsbECXRwBjlCAkRAYvueNKfyOkwPPq
-	 Ieg/uI+KsoemhGIxn1QUIqZbzWM5w260AvzYFb6mQ4i1C+xTudMLWK7249UlXB+I211/0
-	 zLslalK/862lsI9TGU+bQu10fecZPW6zMl9etC9s2evC+fYSpbfmcruKARcnRZTQVBCoD
-	 Sn2tyMgXOc9oNDISmTH8//EkYX/yoDrOAhQTXxjtVmnYLx0DBCEyURxF4ZPIq8fK8ucfX
-	 ntyQ/Ih2S4Y4JjsAGQMtvTfWG7AYA6y7oJhVMRylSc25c4kNnoAsrg1exhbxBavs/yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507825;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HffH8Z5A8+dUIpg3V7zfsYCFpwcgdQDeA3AqiMLRBBY=;
+	b=4TwPuQ6QhXL1yd+XNB5DlKNFp6Sa7UgSibhpwr8+MNkcXJA52UDdq6hUSdgJwEykWICY
+	 nDsucy80W5aRRKrhAUSFJYX7LdH96omLGzxcfvtwGrvjMk7eHXJ4AWFGQsWUwGlnKrLcz
+	 dMLbdBfcE9/SjbqiO1twzMsuKU4lrjJTOcUeDjIvdC05DFO9+mJWancO19v7cI8HG2uS0
+	 ws82eUWffspRaD0L77ybER91Amf/0Zze6IhFG0G37iDx4miDc8G9zLQjiH99lcmu4b7VC
+	 zdxE3FgkC0ezPl3pV22TBHNcod73rQX8chK4f1EqMyEGpW0yRnikrvXk/Idi0MXpczg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gO/EASx8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhNPk9Se;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF883606A330
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 00:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39437606A31F;
+	Tue, 29 Dec 2026 01:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gO/EASx8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD3531F000DA;
-	Tue, 29 Dec 2026 00:31:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhNPk9Se
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EC81F000DA;
+	Tue, 29 Dec 2026 01:30:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798504294;
-	bh=OxR0GNVSlPGA54wBc8y3H2o+VUsAHjNaqkmFtPi3iX4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gO/EASx8pUHHfYzV+rGrfN6xH6HCrIjEBONEQ0JyhJZUpZzpau8kxFfbKMYfQdqxc
-	 7+ZzK02njuIathyXbpc4Tx5MGLYISDOiwfareYtE4xQZHAcBeVjRES7uHJbZg1Hn38
-	 FI4tMdTzXsBvaRQwa/iHq28SzRgsHieXgjF4ZvyNmqVhpoqUJnyfBOXw5FAxQSe6b5
-	 IAt9+VV8iHUG8xrU8NocoAsLSESfgAacFbYQ/B5fjffaQjhIk0fDDgf8XYn0HNOWEH
-	 KUreXob+WQ3/VSRmFodMA63dMlGBRnTbOA1blYchpI3O/I5eL0jIshA5TEqSI+zrZF
-	 CZYSquTX8sjzw==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8D904198003A;
-	Mon, 28 Dec 2026 19:31:29 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 28 Dec 2026 19:31:32 -0500
-X-ME-Sender: <xms:Yf8ya4OgXmV3-z0JBXHUhgarvtVn43JX1UGbAbkFRa0dnIgv-mIqWA>
-    <xme:Yf8ya-OqQB-RbhvFW-bl32ir7YsOEPilIHSehQO4KyEW7wBljzMDNRFYQRR0sOaSZ
-    5jsXVc2r5t2oOtpn0BORPAt-S6sEcLoPiyN-WS8813vKSBNb72W-Hc>
-X-ME-Received: <xmr:Yf8ya7dJtQl5V7SLzaj2cGRgcE8RUEmBTIkJ2TRIo853dE0SRWw_gKx1fw>
-X-ME-Proxy-Cause: dmFkZTETr+6IacOoff49lfWf50QhAOSBiBwD1rg1zTr/wBB/HzEof0hNjCxsRSoAmKJh8w
-    KUnmvI5fZugMSU3ll9nGnDkFB3IYS9qpG7JhNtsOozjxR+dVfwC0EgmVyIhGZPUWqx72Wa
-    2N+3SvuQ/wByigCdYVUjuI6naV5PTlHoS3TpKiWrmka2XC+QUI4ZLP/OaKdYZprXX9/qHJ
-    UyL0hg+G6yn4UhQ4txgOYgFulIOFxaO0K3YpJZ8yhQjCTzJC9wmgPHFO6GSbiIKvEzncfg
-    Orc5pmaccROu/VF4liE5ZKJMRdy9zt1laDaXMcCl5Er9Lmp2qtMRj8ePEVRQrpA9iCvusm
-    f092UxLKimVBWCearrHJy8c7+416w8HwMzN9PhhyqX0L18cVkHrQNecjYIVzbU2zZIrpMp
-    SzyZENKZ80ubO2T9/whGScW0p8oA+cdVqV8TkVTJXtOX0eNCsbZp+6Y7Hus5t1SW5p8Npv
-    lgH8EZ1P4MlAQKwHEsJ/aYTLyAd5ggFzfWmp0h095/HFOS5cE+gsM0WL2mElJ5S39IMlro
-    5dx5zkl/K/wuDcxkIFi3siMyOdovhxOAPQg9CF09vhVEsTRF2AtDQzKgFaJm4ht7NqiO1g
-    TusfqDMJnmOxG22wSpyzCelyVo7EuxbjmIE4THODSCUUFdI2SgIw6XG/2YgA
-X-ME-Proxy: <xmx:Yf8ya7cFEEVFDJ06usJT5zHMgKisIWyIoJF0pIY3jecfoR91mf-JXQ>
-    <xmx:Yf8yazeF7cC_vqfJbkJZbOeOvPD0DoSHL6JY0UMw8qcafVVrxRdXhw>
-    <xmx:Yf8ya0lBxCm-uvkU8isQsh6lygSgQxC1vEUOc9hATO-GCqwdDqUT7w>
-    <xmx:Yf8ya15oNMW2JVRAVZRfu2OyQorsOiDGyf_G838iKbXYpwo32SD2qg>
-    <xmx:Yf8ya8srKDvJQHtgKv93Jp78A9IJq3O1dM52Iqtp506IQHCWXjibGHT3>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 19:31:28 -0500 (EST)
-Date: Mon, 28 Dec 2026 16:31:27 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Binbin Wu <binbin.wu@linux.intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
-	linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	chao.gao@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, 
-	kevin.tian@intel.com
-Subject: Re: [RFC PATCH 0/3] x86/tdx: Consolidate TDCALL wrappers into a
- single __tdcall()
-Message-ID: <azL_E55EmiIR1gWv@shutemov.name>
-References: <20261216085857.342240-1-xiaoyao.li@intel.com>
+	s=k20260515; t=1798507825;
+	bh=HffH8Z5A8+dUIpg3V7zfsYCFpwcgdQDeA3AqiMLRBBY=;
+	h=From:To:Cc:Subject:Date;
+	b=OhNPk9Sey15NrOwdHyvUpeWSRbyqVIU8UGdZVW5+4a0xMRLc0Rf3PDXyFTvB9yx4O
+	 bGr7OpKRoYE0ZK69B+B6yH540HyiiRBpO4qDfI9WXFTbiySqEYw5ziLGag3SnvU+V8
+	 EX2zwx8LfuDuoMRwAcP6gHrFRaKeJ2tePiFLUiVsVrqoyVDEuBTcDFJxKhet/aHyGQ
+	 eENtmX1+c26cK25Ua1kAPCdnwgcfcBrorDsNV7jIutFk3y3P/fvhYjYyLRLR/vcmVw
+	 yqCEctyPEXmqVgjRukdhZheHTs+4Yn4McfsIby0WIb8go5mgGulxdywSfIHQBlMwzp
+	 MFWaDtFrCgczA==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	artem.bityutskiy@linux.intel.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	david@kernel.org,
+	dmatlack@google.com,
+	graf@amazon.com,
+	juri.lelli@redhat.com,
+	kexec@lists.infradead.org,
+	liveupdate@lists.linux.dev,
+	luto@kernel.org,
+	mingo@redhat.com,
+	pbonzini@redhat.com,
+	peterz@infradead.org,
+	pratyush@kernel.org,
+	rafael@kernel.org,
+	seanjc@google.com,
+	ssengar@linux.microsoft.com,
+	tglx@kernel.org,
+	tim.c.chen@linux.intel.com,
+	tony.luck@intel.com,
+	vincent.guittot@linaro.org,
+	vinicius.gomes@intel.com,
+	x86@kernel.org
+Cc: bsegall@google.com,
+	dietmar.eggemann@arm.com,
+	eddie.dong@intel.com,
+	hpa@zytor.com,
+	kprateek.nayak@amd.com,
+	kvm@vger.kernel.org,
+	lenb@kernel.org,
+	liam@infradead.org,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-pm@vger.kernel.org,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	mtosatti@redhat.com,
+	riel@surriel.com,
+	rostedt@goodmis.org,
+	rppt@kernel.org,
+	sheng@linux.intel.com,
+	vbabka@kernel.org,
+	vschneid@redhat.com
+Subject: [PATCH v3 00/19] x86, sched, mm: Speed up CPU hotplug on large systems
+Date: Mon, 28 Dec 2026 20:30:00 -0500
+Message-ID: <20261229013019.4014719-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -91,54 +99,259 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216085857.342240-1-xiaoyao.li@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 08:58:54AM +0000, Xiaoyao Li wrote:
-> Dave, this is not ready for you to look at. I posted it to collect
-> feedback on whether it is an acceptable direction for upstream.
-> 
-> This series is motivated by the discussion in [1], which found that the
-> TDX Connect guest support [2] needs yet another TDCALL wrapper,
-> __tdcall_saved(). Instead of adding another variant, this series
-> unifies the TDCALL wrappers into a single one that works for all TDCALL
-> leafs, so users no longer have to worry about which one to pick.
-> 
-> There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
-> __tdcall_saved_ret() in the kernel. They only differ in which registers
-> in 'struct tdx_module_args' they pass to and copy back from the TDX
-> module. This puts the burden on every caller to know exactly which
-> registers its TDCALL leaf uses for input and output, and to pick the
-> matching wrapper. Picking the wrong one isn't caught at build time, but
-> silently breaks at runtime: __tdcall() drops all output registers, and
-> neither __tdcall() nor __tdcall_ret() loads R12-R15, RBX, RDI or RSI
-> from 'struct tdx_module_args', so the TDX module sees whatever values
-> happen to be in those registers instead. Every new combination of input
-> and output registers, like the __tdcall_saved() that TDX Connect needs,
-> adds yet another assembly stub, declaration and comment, and reviewers
-> have to check each caller's choice of wrapper against the TDX module
-> spec.
-> 
-> All this complexity buys very little. Using a narrower wrapper only
-> saves a few dozen instructions, which is trivial compared to the cost
-> of the TDCALL instruction itself and the work the TDX module performs
-> for each TDCALL.
+For live update we require a fast CPU online and offline capability.
+However, sequentially offlining and onlining all application processors
+on modern high-core-count x86 servers exposes a series of hardware and
+algorithmic bottlenecks across arch/x86, the scheduler topology builder,
+deadline bandwidth accounting, and vmstat.
 
-I am not sure about this.
+This series addresses these bottlenecks, reducing the time to offline and
+online all AP CPUs by 95.5% (22.0x faster) on a 2-socket, 480-CPU Intel
+Xeon 6985P-C and by 55.2% (2.2x faster) on a 2-socket, 512-CPU AMD EPYC
+9B45.
 
-"Only saves a few dozen instructions" needs numbers. Could you measure a
-cheap leaf in a loop, like TDG.VP.INFO, before and after? And the paths
-where it can matter: TDG.VP.VEINFO.GET on #VE and 4K TDG.MEM.PAGE.ACCEPT.
+Benchmark workload (mean of 10 runs per step):
 
-I also don't like that __tdcall() now overwrites @args. Today a caller can
-retry with the same args. It gets worse if the host side follows:
-sc_retry() reuses args on TDX_RND_NO_ENTROPY.
+  # echo 1 > /sys/kernel/rcu_expedited
+  # for i in {1..N}; do echo 0 > /sys/devices/system/cpu/cpu$i/online; done
+  # for i in {1..N}; do echo 1 > /sys/devices/system/cpu/cpu$i/online; done
+  # echo 0 > /sys/kernel/rcu_expedited
 
-Would two wrappers work? Both pass all input registers, __tdcall() leaves
-@args alone and __tdcall_ret() writes the output back. TDX Connect
-doesn't need __tdcall_saved() then, and the only choice left is whether
-the caller needs the output.
+  2-socket, 480-CPU Intel Xeon 6985P-C (N=479):
+    Offline:  39.73 s ->  2.96 s  (-92.6%, 13.4x faster)
+    Online:   66.06 s ->  1.84 s  (-97.2%, 35.9x faster)
+    Total:   105.78 s ->  4.80 s  (-95.5%, 22.0x faster)
 
+  2-socket, 512-CPU AMD EPYC 9B45 (N=511):
+    Offline:   4.46 s ->  2.48 s  (-44.4%,  1.8x faster)
+    Online:    3.82 s ->  1.23 s  (-67.8%,  3.1x faster)
+    Total:     8.29 s ->  3.71 s  (-55.2%,  2.2x faster)
+
+The series is broken down into three parts:
+
+1. Deferred WBINVD preparation (Patches 1-11):
+
+   This is the biggest difference compared to v2. In v2, we skipped
+   WBINVD based on the MWAIT C-state hint, assuming a deep state would
+   flush the core's private caches into the shared LLC. That cannot be
+   relied on: MWAIT only takes a model-specific hint and does not
+   guarantee that the CPU enters that state or flushes its caches -- for
+   example, hardware can auto-demote the request to C1 (observed on Xeon
+   6985P-C with default C1 auto-demotion enabled). Even when a core does
+   enter C6, its lines only drain to the local LLC, so targeted
+   cross-socket flushes can still miss them.
+
+   Instead of guessing, v3 defers WBINVD and runs it on demand whenever
+   a cache flush, suspend, or physical unplug needs it, reusing the
+   MWAIT mailbox pattern kexec already uses to wake parked CPUs into
+   HLT (kept off behind a static key until Patch 12). The rest keeps the
+   play-dead paths uninstrumented so they cannot dirty caches after
+   WBINVD, fixes pre-existing KVM wbinvd_dirty_mask tracking gaps
+   uncovered via Sashiko (Patch 9), and updates KVM so every flush
+   either wakes parked CPUs or inhibits deferral.
+
+2. Performance improvements: x86 WBINVD, CMCI, and MTRR (Patches 12-15):
+
+   On processors with large shared last-level caches (such as the 504 MB
+   L3 per socket on Xeon 6985P-C), CPU hotplug is initially dominated by
+   full coherence-domain cache flushes (WBINVD), each taking tens to
+   over 100 ms per CPU while stalling active cores:
+
+   - Patch 12 enables deferred WBINVD in mwait_play_dead() once
+     intel_idle finishes registering on 64-bit Sandy Bridge / Silvermont
+     and newer Intel platforms (skipping the generic MWAIT fallback and
+     older idle tables so legacy AGP and intel-gtt chipsets stay off),
+     flushing offline caches on demand instead of up front without
+     relying on MWAIT C-state hints. This cuts 479-CPU offline time on
+     Intel from 39.73 s to 10.62 s (-73.3%) and total time from 105.78 s
+     to 76.78 s (-27.4%).
+
+   - Patch 13 removes the obsolete WBINVD from the 64-bit kernel's 16-bit
+     startup trampoline (added in the 1990s for Sequent NUMA-Q, removed
+     in commit b5660ba76b41 ("x86, platforms: Remove NUMAQ")), while
+     keeping WBINVD for ACPI S3 resume, kdump capture kernels, and
+     non-coherent AMD SME via a trampoline header flag (leaving
+     trampoline_32.S untouched). This cuts 479-CPU online time on Intel
+     from 66.16 s to 10.12 s (-84.7%) and total time from 76.78 s to
+     20.64 s (-73.1%).
+
+   - Patch 14 avoids broadcast IPIs in cmci_rediscover() on CPU
+     teardown by tracking disabled banks, skipping banks already owned
+     by the surviving SMT sibling or every remaining online core in the
+     package, and probing the innermost eligible topology peer (falling
+     back to broadcast whenever completeness cannot be guaranteed). This
+     reduces 479-CPU offline time on Intel from 10.52 s to 8.75 s
+     (-16.8%) and total time from 20.64 s to 18.85 s (-8.7%).
+
+   - Patch 15 skips the stop_machine_from_inactive_cpu() rendezvous in
+     cache_ap_online() when the AP's hardware MTRRs already match
+     mtrr_state (skipping disabled variable slots and checking the AMD
+     SYSCFG DRAM modification bit). This cuts online time on Intel from
+     10.10 s to 7.64 s (-24.4%; total 18.85 s -> 16.51 s, -12.4%) and on
+     AMD from 3.82 s to 3.15 s (-17.5%; total 8.37 s -> 7.78 s, -7.1%).
+
+3. Performance improvements: sched and vmstat (Patches 16-19):
+
+   Once the x86 hardware bottlenecks are removed, CPU hotplug on both
+   Intel and AMD is dominated by O(N^2) and O(N^3) work inside
+   partition_sched_domains_locked(), build_sched_domains(), and
+   refresh_zone_stat_thresholds():
+
+   - Patch 16 skips redundant O(N^3) group capacity walks, reuses shared
+     sched_group_capacity instances, caches group weights and core
+     counts in a temporary kvcalloc() array on overlapping NUMA levels,
+     and lazily allocates group, capacity, and shared-domain structures
+     (aligning capacity and shared allocations to SMP_CACHE_BYTES). This
+     cuts total hotplug time on Intel from 16.51 s to 8.73 s (-47.1%)
+     and on AMD from 7.78 s to 5.62 s (-27.8%).
+
+   - Patch 17 eliminates three O(N^2) dl_server bandwidth walks per
+     hotplug step: under CONFIG_CPUSETS, accumulate only total bandwidth
+     in O(1) while attaching CPUs and defer per-CPU extra-bandwidth
+     updates to the single rebuild pass (leaving !CONFIG_CPUSETS
+     unchanged), and convert dl_clear_root_domain() to two linear O(N)
+     passes. This cuts dl_clear_root_domain() at ~500 CPUs from
+     1.8-4.9 ms to 13-70 us, reducing total hotplug time by 31.1% on
+     Intel (8.73 s -> 6.02 s) and 18.1% on AMD (5.62 s -> 4.60 s).
+
+   - Patch 18 skips already-covered group spans in build_sched_groups(),
+     reuses temporary per-CPU domain pointer arrays across rebuilds,
+     reuses precomputed domain/child span weights, and reuses the first
+     verified sibling's cached LLC size. This cuts total hotplug time by
+     11.4% on Intel (6.02 s -> 5.33 s) and 17.2% on AMD (4.60 s ->
+     3.81 s).
+
+   - Patch 19 avoids unconditionally zeroing and rewriting every online
+     CPU's stat_threshold in refresh_zone_stat_thresholds() on every
+     hotplug step, reducing refresh_zone_stat_thresholds() by ~94% on
+     Intel and ~27-54% on AMD, and bringing total hotplug time down to
+     4.80 s on Intel (-10.0%) and 3.71 s on AMD (-2.6%).
+
+Changelog:
+v3:
+- Rebased onto mainline (a79543c10b20) and refreshed all benchmark
+  numbers.
+- Expanded from 8 to 19 patches as a number of issues pointed out by
+  Sashiko were addressed, and reordered as deferred-WBINVD preparation
+  (Patches 1-11) and performance improvements (Patches 12-19).
+- Replaced the MWAIT C-state hint heuristic (formerly Patch 2) with
+  on-demand WBINVD in mwait_cpu_dead under mwait_dead_rwsem (Patches
+  1-12), limited to 64-bit x86 Sandy Bridge / Silvermont and newer
+  CPUs in intel_idle_ids[] (avoiding legacy AGP and intel-gtt chipsets),
+  covering noinstr/GCOV hygiene for mwait_play_dead() and
+  hlt_play_dead(), ACPI/APIC hot-unplug, suspend, kexec, and KVM
+  non-coherent DMA, plus a pre-existing fix for KVM wbinvd_dirty_mask
+  tracking (Patch 9), and a per-vCPU wbinvd_flush_mask for preemptible
+  KVM flushes (Patch 10).
+- Updated the trampoline WBINVD removal (Patch 13) to leave
+  trampoline_32.S untouched and keep flushes for S3 resume, kdump, and
+  non-coherent AMD SME.
+- Hardened CMCI rediscovery (Patch 14) with per-CPU cleared-bank
+  tracking and broadcast fallback, and skipped disabled variable MTRR
+  slots plus checked AMD SYSCFG in cache_ap_online() (Patch 15).
+- Adapted to upstream rdmsrq() and init_sched_domain_shared() changes,
+  moved sched/topology group-weight caching to a temporary kvcalloc()
+  array with SMP_CACHE_BYTES-aligned allocations (Patch 16), and kept
+  O(1) total-bandwidth updates on attach under CONFIG_CPUSETS (Patch
+  17).
+- Collected Tested-by from Saurabh Sengar on Patches 16-18.
+v2:
+- Rebased onto tip/master.
+- Patch 2:
+  - In addition to cpuhp_tasks_frozen, also flush in mwait_play_dead()
+    when the target MWAIT state is C1/C1E/C2, when no online CPU remains
+    in the same package and LLC, or when cache_state_incoherent is set, so
+    shallow C-states and packages offlined at runtime do not retain dirty
+    cache lines across wbinvd_on_all_cpus(), subsequent S3/S4 sleep, or
+    kexec.
+- Patch 5 (Suggested by K Prateek Nayak):
+  - Key sdd->sgc lookup in init_overlap_sched_group() by group_balance_cpu
+    via a new find_group_balance_cpu() helper instead of
+    cpumask_first(sg_span) with a child-span equality check, allowing
+    overlap groups to reuse sched_group_capacity even when the group span
+    differs from the child domain span.
+  - Pass group_balance_cpu into build_balance_mask() and iterate via
+    for_each_cpu_from().
+  - Use atomic_set(&sgc->ref, 1) directly on the init_overlap_sched_group()
+    allocation slow path.
+- Patch 6:
+  - Wire !CONFIG_CPUSETS cpuset_lock(), cpuset_unlock(), and
+    lockdep_assert_cpuset_lock_held() to sched_domains_mutex so concurrent
+    SCHED_DEADLINE sched_setattr() calls are serialized against
+    dl_rebuild_rd_accounting().
+  - Skip TASK_DEAD tasks on inactive CPUs in dl_add_task_root_domain() so
+    their pending 0-lag bandwidth is not leaked on the active root domain
+    when inactive_task_timer() fires on def_root_domain.
+  - Combine the two writes to rq->dl.extra_bw in dl_clear_root_domain()
+    into a single WRITE_ONCE() assignment.
+- Patch 7 (Suggested by Tim Chen):
+  - Add lockdep_assert_cpus_held() to __sdt_free_percpu() and clarify in
+    the commit log that sched_init_numa() / sched_reset_numa() are
+    serialized against domain rebuilds by the CPU hotplug lock.
+  - Add a comment and WARN_ON_ONCE() checks in __sdt_alloc() and
+    __sds_alloc() verifying that reused per-CPU pointer slots in cpu_map
+    are NULL at the start of a domain build.
+Link: https://lore.kernel.org/all/20261019011446.834487-1-pasha.tatashin@soleen.com/ # v2
+Link: https://lore.kernel.org/all/20261015153331.1872641-1-pasha.tatashin@soleen.com/ # v1
+
+Pasha Tatashin (19):
+  x86/smp: Keep mwait_play_dead() and hlt_play_dead() uninstrumented
+  x86/smp: Support on-demand WBINVD in mwait_cpu_dead
+  cpu/hotplug: Add arch hooks around offline and online transitions
+  x86/smp: Serialize deferred WBINVD against CPU hotplug
+  x86/smp: Add helpers to inhibit deferred mwait_play_dead() WBINVD
+  x86/smp: Flush deferred WBINVD before system suspend
+  x86/smp: Handle deferred WBINVD during kexec wakeup
+  x86/smp, acpi: Flush or clear deferred WBINVD on CPU hot-unplug
+  KVM: x86: Keep wbinvd_dirty_mask accurate across loads and flushes
+  KVM: x86: Flush wbinvd_dirty_mask with preemption enabled
+  KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD
+    exit
+  intel_idle, x86/smp: Defer WBINVD in mwait_play_dead() until requested
+  x86/realmode: Remove unnecessary WBINVD from AP startup trampoline
+  x86/mce/intel: Avoid broadcast IPIs in cmci_rediscover()
+  x86/cacheinfo, mtrr: Skip stop_machine rendezvous in cache_ap_online()
+    when MTRRs match
+  sched/topology: Avoid redundant O(N^3) group capacity walks and unused
+    allocations in build_sched_domains()
+  sched/deadline: Avoid O(N^2) dl_server bandwidth walks during
+    root_domain rebuilds
+  sched/topology: Avoid redundant percpu allocations and bitmap walks in
+    build_sched_domains()
+  mm/vmstat: Avoid redundant per-CPU stat_threshold writes in
+    refresh_zone_stat_thresholds()
+
+ arch/x86/include/asm/kvm_host.h      |   2 +
+ arch/x86/include/asm/mtrr.h          |   2 +
+ arch/x86/include/asm/realmode.h      |   2 +
+ arch/x86/include/asm/smp.h           |  20 ++
+ arch/x86/kernel/Makefile             |   2 +
+ arch/x86/kernel/cpu/cacheinfo.c      |   7 +
+ arch/x86/kernel/cpu/mce/intel.c      | 173 ++++++++-
+ arch/x86/kernel/cpu/mtrr/generic.c   |  52 +++
+ arch/x86/kernel/cpu/topology.c       |   1 +
+ arch/x86/kernel/smp.c                |  13 +-
+ arch/x86/kernel/smpboot.c            | 506 +++++++++++++++++++++++++--
+ arch/x86/kvm/x86.c                   |  37 +-
+ arch/x86/lib/cache-smp.c             |  12 +-
+ arch/x86/mm/pat/set_memory.c         |   5 +-
+ arch/x86/realmode/init.c             |  13 +
+ arch/x86/realmode/rm/trampoline_64.S |  11 +-
+ arch/x86/realmode/rm/wakeup_asm.S    |   7 +
+ drivers/acpi/acpi_processor.c        |  52 ++-
+ drivers/idle/intel_idle.c            |  10 +
+ include/linux/cpuhotplug.h           |  39 +++
+ include/linux/sched/deadline.h       |   1 -
+ kernel/cpu.c                         |  60 +++-
+ kernel/sched/deadline.c              |  66 ++--
+ kernel/sched/topology.c              | 444 ++++++++++++++++-------
+ mm/vmstat.c                          |  62 ++--
+ 25 files changed, 1362 insertions(+), 237 deletions(-)
+
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.98.0.rc2.307.g244b56dba8-goog
+
