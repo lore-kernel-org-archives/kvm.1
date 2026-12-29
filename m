@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507825;
-	b=JlPemR/AUN4wPhv9rFCDJ4f2RLDr6K+2XOuIVl5D0qQ3j9SyOjPsbNoC2gj9m7RHnKEY
-	 qFjoMK/aJp82ycidDctuoLvyV0N9DBz1skVgctXgVg2yTZQqRziGdYpUUsJTvQ5v3Iu4l
-	 fFuPO3Wm2bgW/pSD0uqIejZhASqDjdM7SIQxsptEVD9FfHRixXRPlKFvU6tsAcHaq8ee1
-	 3DeUixMjf7u3xCLAq6W3vOolEsbfMlkGWqoyZ+hmxFNOWojYvB+T8bOL8MKoqU+RYjHdk
-	 E8dZqXlKKUybsJ+WyNPelDG9Q9U70EMVlzXoGFU9F2+49Sriopfzn/PGK1037vPbUrg==
+	t=1798507832;
+	b=LLbPe9XRDpB6bevR6Q6OPPaIWMq+OQhJxtL8oKaz4f4V1pR7cPpnbSv4WLHkMB9nNLth
+	 49LgJYCQ6ZfUNFOWE+BOZa8/n1CpNsv3unyeNMUTRo7Mm4HEMlhTKUQQmPuaJWsSgKYY3
+	 FSou6E5aEmPzXlidWGfx/JvxFM71n9MzQUoVqULg1GlMdjye8b+CV+2P6r881GXXhBpVm
+	 V8a5r2EXohg6SGAj+A0LIuGag3q4dLYqY4zdM+yKpHqlbH7N23XpU5rAg8vFl+qy0obsy
+	 kNqaFHnB4DozEtITGR7tLKXihEiJ9QQtZ14KZuWjouMmTR6th7lEW70yyBtMhRpHGng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HffH8Z5A8+dUIpg3V7zfsYCFpwcgdQDeA3AqiMLRBBY=;
-	b=4TwPuQ6QhXL1yd+XNB5DlKNFp6Sa7UgSibhpwr8+MNkcXJA52UDdq6hUSdgJwEykWICY
-	 nDsucy80W5aRRKrhAUSFJYX7LdH96omLGzxcfvtwGrvjMk7eHXJ4AWFGQsWUwGlnKrLcz
-	 dMLbdBfcE9/SjbqiO1twzMsuKU4lrjJTOcUeDjIvdC05DFO9+mJWancO19v7cI8HG2uS0
-	 ws82eUWffspRaD0L77ybER91Amf/0Zze6IhFG0G37iDx4miDc8G9zLQjiH99lcmu4b7VC
-	 zdxE3FgkC0ezPl3pV22TBHNcod73rQX8chK4f1EqMyEGpW0yRnikrvXk/Idi0MXpczg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=M/ulK3ow0/dFH9jD21Ip8qg9q+lV3lx0rPaCeLwWte8=;
+	b=El9TE7kfnUC2bbETQsc5jskaJ6ZdNUAJEfQHiNI/S7u/cSrn/pEDVBBc1W5+qhucLqn/
+	 5fMyNWruZ8owqvMsAGz7z7Y/sclzFfV0CWzU22U08hhNw0cBZS2otNIeOh8yYpiYj6m4U
+	 979+DNcyoRSoX8t2+la2FGOwZNjgQtfVot/qxFkBAmfHHYPMWemvmj7U+CUjNCivw3JO1
+	 5OCqt2CXLMcE+neulyBXD6Qlz0Xzlsk+dDXyCmd+nFXfzOMLn6q8s7ljS0oTPAhZDLMTX
+	 2KXVwZQtCaFAn78mg6IzUdhoYaq8C+5t+FGHZEcOeEgZpJ22SOZAL7TcFfeYpQ8aTwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhNPk9Se;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrHoIZID;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39437606A31F;
-	Tue, 29 Dec 2026 01:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124A7606A31F;
+	Tue, 29 Dec 2026 01:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhNPk9Se
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EC81F000DA;
-	Tue, 29 Dec 2026 01:30:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrHoIZID
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881F61F000E4;
+	Tue, 29 Dec 2026 01:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507825;
-	bh=HffH8Z5A8+dUIpg3V7zfsYCFpwcgdQDeA3AqiMLRBBY=;
-	h=From:To:Cc:Subject:Date;
-	b=OhNPk9Sey15NrOwdHyvUpeWSRbyqVIU8UGdZVW5+4a0xMRLc0Rf3PDXyFTvB9yx4O
-	 bGr7OpKRoYE0ZK69B+B6yH540HyiiRBpO4qDfI9WXFTbiySqEYw5ziLGag3SnvU+V8
-	 EX2zwx8LfuDuoMRwAcP6gHrFRaKeJ2tePiFLUiVsVrqoyVDEuBTcDFJxKhet/aHyGQ
-	 eENtmX1+c26cK25Ua1kAPCdnwgcfcBrorDsNV7jIutFk3y3P/fvhYjYyLRLR/vcmVw
-	 yqCEctyPEXmqVgjRukdhZheHTs+4Yn4McfsIby0WIb8go5mgGulxdywSfIHQBlMwzp
-	 MFWaDtFrCgczA==
+	s=k20260515; t=1798507831;
+	bh=M/ulK3ow0/dFH9jD21Ip8qg9q+lV3lx0rPaCeLwWte8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RrHoIZIDxOIBukA3gn+1HsNPLUvflVQLXGJXGSS2eT/Yzm9ABIiofmpxw6Y6vTAFu
+	 uuzhISdeYHy2V221os4ekU+EBBaAnDbWXLCMoLjg3CLl3RRVFWRvlh6cWZBVFBNbaS
+	 RBFHvLUrGCiEOVXNhhDnr6BfyxXUoenDH5dopTGgORlWxY5njdZU41Xw39D5B9tEnr
+	 ZFDnkP+JdaFVMymBKN+DlLmVidu5Qtz8E2scB2M9dmaXnk3BC+gckrypBQ6YayZZyC
+	 HnwFMeC3bUSZIv8Xf/Xgf1J2G3iSo5NoxS1GAzhLf0DBcJ2cJnShsekVvbzTKIf9ev
+	 lynt4xI3zngAw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,10 +86,12 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 00/19] x86, sched, mm: Speed up CPU hotplug on large systems
-Date: Mon, 28 Dec 2026 20:30:00 -0500
-Message-ID: <20261229013019.4014719-1-tatashin@kernel.org>
+Subject: [PATCH v3 02/19] x86/smp: Support on-demand WBINVD in mwait_cpu_dead
+Date: Mon, 28 Dec 2026 20:30:02 -0500
+Message-ID: <20261229013019.4014719-3-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
+References: <20261229013019.4014719-1-tatashin@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,257 +103,440 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For live update we require a fast CPU online and offline capability.
-However, sequentially offlining and onlining all application processors
-on modern high-core-count x86 servers exposes a series of hardware and
-algorithmic bottlenecks across arch/x86, the scheduler topology builder,
-deadline bandwidth accounting, and vmstat.
+When a CPU goes offline into MWAIT, it runs WBINVD up front so a later
+global cache flush cannot miss dirty lines sitting in its private
+caches. On processors with large shared last-level caches, each WBINVD
+takes tens of milliseconds and stalls the physical core along with any
+online SMT sibling, yet almost every offline CPU comes back online
+without a global cache flush ever happening in between.
 
-This series addresses these bottlenecks, reducing the time to offline and
-online all AP CPUs by 95.5% (22.0x faster) on a 2-socket, 480-CPU Intel
-Xeon 6985P-C and by 55.2% (2.2x faster) on a 2-socket, 512-CPU AMD EPYC
-9B45.
+The MWAIT dead loop already monitors a dedicated per-CPU cache line so
+kexec can wake parked CPUs into HLT. Extend that mailbox with a deferred
+state so an offline CPU can skip the upfront WBINVD, mark its caches
+dirty, and flush only when woken for a request. After running WBINVD on
+demand, the CPU updates only its status field and loops back to flush
+the mailbox line so no unrelated cache lines remain dirty. When deferral
+is not armed, the loop keeps publishing its waiting state before WBINVD
+to preserve existing behavior.
 
-Benchmark workload (mean of 10 runs per step):
+Route x86's global WBINVD/WBNOINVD helpers and cache-flushing PAT
+flushes through a new helper that wakes dirty offline CPUs before
+sending online IPIs and waits afterward under a shared timeout so both
+flushes overlap. On timeout, the dirty flag stays set so a CPU stalled
+behind a long SMI still flushes and still halts on kexec, while a
+separate per-CPU flag keeps later flushes from stalling on it again
+(and still returning -ETIMEDOUT while it remains dirty). The wait loop
+continues checking the remaining CPUs in the mask before returning.
+Single-CPU flushes stay on direct IPIs because callers such as KVM can
+invoke them from non-preemptible paths where sleeping is forbidden and
+the task's IPI wait mask must not be reused.
 
-  # echo 1 > /sys/kernel/rcu_expedited
-  # for i in {1..N}; do echo 0 > /sys/devices/system/cpu/cpu$i/online; done
-  # for i in {1..N}; do echo 1 > /sys/devices/system/cpu/cpu$i/online; done
-  # echo 0 > /sys/kernel/rcu_expedited
+Add smp_mwait_wbinvd_init() to enable deferral on eligible 64-bit
+bare-metal CPUs behind a static key. Nothing arms deferral or enables
+the static key yet; the following patches add hotplug serialization,
+lifecycle handling, and the enablement call.
 
-  2-socket, 480-CPU Intel Xeon 6985P-C (N=479):
-    Offline:  39.73 s ->  2.96 s  (-92.6%, 13.4x faster)
-    Online:   66.06 s ->  1.84 s  (-97.2%, 35.9x faster)
-    Total:   105.78 s ->  4.80 s  (-95.5%, 22.0x faster)
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ arch/x86/include/asm/smp.h   |  14 ++
+ arch/x86/kernel/smpboot.c    | 247 +++++++++++++++++++++++++++++++++--
+ arch/x86/lib/cache-smp.c     |  12 +-
+ arch/x86/mm/pat/set_memory.c |   5 +-
+ 4 files changed, 265 insertions(+), 13 deletions(-)
 
-  2-socket, 512-CPU AMD EPYC 9B45 (N=511):
-    Offline:   4.46 s ->  2.48 s  (-44.4%,  1.8x faster)
-    Online:    3.82 s ->  1.23 s  (-67.8%,  3.1x faster)
-    Total:     8.29 s ->  3.71 s  (-55.2%,  2.2x faster)
-
-The series is broken down into three parts:
-
-1. Deferred WBINVD preparation (Patches 1-11):
-
-   This is the biggest difference compared to v2. In v2, we skipped
-   WBINVD based on the MWAIT C-state hint, assuming a deep state would
-   flush the core's private caches into the shared LLC. That cannot be
-   relied on: MWAIT only takes a model-specific hint and does not
-   guarantee that the CPU enters that state or flushes its caches -- for
-   example, hardware can auto-demote the request to C1 (observed on Xeon
-   6985P-C with default C1 auto-demotion enabled). Even when a core does
-   enter C6, its lines only drain to the local LLC, so targeted
-   cross-socket flushes can still miss them.
-
-   Instead of guessing, v3 defers WBINVD and runs it on demand whenever
-   a cache flush, suspend, or physical unplug needs it, reusing the
-   MWAIT mailbox pattern kexec already uses to wake parked CPUs into
-   HLT (kept off behind a static key until Patch 12). The rest keeps the
-   play-dead paths uninstrumented so they cannot dirty caches after
-   WBINVD, fixes pre-existing KVM wbinvd_dirty_mask tracking gaps
-   uncovered via Sashiko (Patch 9), and updates KVM so every flush
-   either wakes parked CPUs or inhibits deferral.
-
-2. Performance improvements: x86 WBINVD, CMCI, and MTRR (Patches 12-15):
-
-   On processors with large shared last-level caches (such as the 504 MB
-   L3 per socket on Xeon 6985P-C), CPU hotplug is initially dominated by
-   full coherence-domain cache flushes (WBINVD), each taking tens to
-   over 100 ms per CPU while stalling active cores:
-
-   - Patch 12 enables deferred WBINVD in mwait_play_dead() once
-     intel_idle finishes registering on 64-bit Sandy Bridge / Silvermont
-     and newer Intel platforms (skipping the generic MWAIT fallback and
-     older idle tables so legacy AGP and intel-gtt chipsets stay off),
-     flushing offline caches on demand instead of up front without
-     relying on MWAIT C-state hints. This cuts 479-CPU offline time on
-     Intel from 39.73 s to 10.62 s (-73.3%) and total time from 105.78 s
-     to 76.78 s (-27.4%).
-
-   - Patch 13 removes the obsolete WBINVD from the 64-bit kernel's 16-bit
-     startup trampoline (added in the 1990s for Sequent NUMA-Q, removed
-     in commit b5660ba76b41 ("x86, platforms: Remove NUMAQ")), while
-     keeping WBINVD for ACPI S3 resume, kdump capture kernels, and
-     non-coherent AMD SME via a trampoline header flag (leaving
-     trampoline_32.S untouched). This cuts 479-CPU online time on Intel
-     from 66.16 s to 10.12 s (-84.7%) and total time from 76.78 s to
-     20.64 s (-73.1%).
-
-   - Patch 14 avoids broadcast IPIs in cmci_rediscover() on CPU
-     teardown by tracking disabled banks, skipping banks already owned
-     by the surviving SMT sibling or every remaining online core in the
-     package, and probing the innermost eligible topology peer (falling
-     back to broadcast whenever completeness cannot be guaranteed). This
-     reduces 479-CPU offline time on Intel from 10.52 s to 8.75 s
-     (-16.8%) and total time from 20.64 s to 18.85 s (-8.7%).
-
-   - Patch 15 skips the stop_machine_from_inactive_cpu() rendezvous in
-     cache_ap_online() when the AP's hardware MTRRs already match
-     mtrr_state (skipping disabled variable slots and checking the AMD
-     SYSCFG DRAM modification bit). This cuts online time on Intel from
-     10.10 s to 7.64 s (-24.4%; total 18.85 s -> 16.51 s, -12.4%) and on
-     AMD from 3.82 s to 3.15 s (-17.5%; total 8.37 s -> 7.78 s, -7.1%).
-
-3. Performance improvements: sched and vmstat (Patches 16-19):
-
-   Once the x86 hardware bottlenecks are removed, CPU hotplug on both
-   Intel and AMD is dominated by O(N^2) and O(N^3) work inside
-   partition_sched_domains_locked(), build_sched_domains(), and
-   refresh_zone_stat_thresholds():
-
-   - Patch 16 skips redundant O(N^3) group capacity walks, reuses shared
-     sched_group_capacity instances, caches group weights and core
-     counts in a temporary kvcalloc() array on overlapping NUMA levels,
-     and lazily allocates group, capacity, and shared-domain structures
-     (aligning capacity and shared allocations to SMP_CACHE_BYTES). This
-     cuts total hotplug time on Intel from 16.51 s to 8.73 s (-47.1%)
-     and on AMD from 7.78 s to 5.62 s (-27.8%).
-
-   - Patch 17 eliminates three O(N^2) dl_server bandwidth walks per
-     hotplug step: under CONFIG_CPUSETS, accumulate only total bandwidth
-     in O(1) while attaching CPUs and defer per-CPU extra-bandwidth
-     updates to the single rebuild pass (leaving !CONFIG_CPUSETS
-     unchanged), and convert dl_clear_root_domain() to two linear O(N)
-     passes. This cuts dl_clear_root_domain() at ~500 CPUs from
-     1.8-4.9 ms to 13-70 us, reducing total hotplug time by 31.1% on
-     Intel (8.73 s -> 6.02 s) and 18.1% on AMD (5.62 s -> 4.60 s).
-
-   - Patch 18 skips already-covered group spans in build_sched_groups(),
-     reuses temporary per-CPU domain pointer arrays across rebuilds,
-     reuses precomputed domain/child span weights, and reuses the first
-     verified sibling's cached LLC size. This cuts total hotplug time by
-     11.4% on Intel (6.02 s -> 5.33 s) and 17.2% on AMD (4.60 s ->
-     3.81 s).
-
-   - Patch 19 avoids unconditionally zeroing and rewriting every online
-     CPU's stat_threshold in refresh_zone_stat_thresholds() on every
-     hotplug step, reducing refresh_zone_stat_thresholds() by ~94% on
-     Intel and ~27-54% on AMD, and bringing total hotplug time down to
-     4.80 s on Intel (-10.0%) and 3.71 s on AMD (-2.6%).
-
-Changelog:
-v3:
-- Rebased onto mainline (a79543c10b20) and refreshed all benchmark
-  numbers.
-- Expanded from 8 to 19 patches as a number of issues pointed out by
-  Sashiko were addressed, and reordered as deferred-WBINVD preparation
-  (Patches 1-11) and performance improvements (Patches 12-19).
-- Replaced the MWAIT C-state hint heuristic (formerly Patch 2) with
-  on-demand WBINVD in mwait_cpu_dead under mwait_dead_rwsem (Patches
-  1-12), limited to 64-bit x86 Sandy Bridge / Silvermont and newer
-  CPUs in intel_idle_ids[] (avoiding legacy AGP and intel-gtt chipsets),
-  covering noinstr/GCOV hygiene for mwait_play_dead() and
-  hlt_play_dead(), ACPI/APIC hot-unplug, suspend, kexec, and KVM
-  non-coherent DMA, plus a pre-existing fix for KVM wbinvd_dirty_mask
-  tracking (Patch 9), and a per-vCPU wbinvd_flush_mask for preemptible
-  KVM flushes (Patch 10).
-- Updated the trampoline WBINVD removal (Patch 13) to leave
-  trampoline_32.S untouched and keep flushes for S3 resume, kdump, and
-  non-coherent AMD SME.
-- Hardened CMCI rediscovery (Patch 14) with per-CPU cleared-bank
-  tracking and broadcast fallback, and skipped disabled variable MTRR
-  slots plus checked AMD SYSCFG in cache_ap_online() (Patch 15).
-- Adapted to upstream rdmsrq() and init_sched_domain_shared() changes,
-  moved sched/topology group-weight caching to a temporary kvcalloc()
-  array with SMP_CACHE_BYTES-aligned allocations (Patch 16), and kept
-  O(1) total-bandwidth updates on attach under CONFIG_CPUSETS (Patch
-  17).
-- Collected Tested-by from Saurabh Sengar on Patches 16-18.
-v2:
-- Rebased onto tip/master.
-- Patch 2:
-  - In addition to cpuhp_tasks_frozen, also flush in mwait_play_dead()
-    when the target MWAIT state is C1/C1E/C2, when no online CPU remains
-    in the same package and LLC, or when cache_state_incoherent is set, so
-    shallow C-states and packages offlined at runtime do not retain dirty
-    cache lines across wbinvd_on_all_cpus(), subsequent S3/S4 sleep, or
-    kexec.
-- Patch 5 (Suggested by K Prateek Nayak):
-  - Key sdd->sgc lookup in init_overlap_sched_group() by group_balance_cpu
-    via a new find_group_balance_cpu() helper instead of
-    cpumask_first(sg_span) with a child-span equality check, allowing
-    overlap groups to reuse sched_group_capacity even when the group span
-    differs from the child domain span.
-  - Pass group_balance_cpu into build_balance_mask() and iterate via
-    for_each_cpu_from().
-  - Use atomic_set(&sgc->ref, 1) directly on the init_overlap_sched_group()
-    allocation slow path.
-- Patch 6:
-  - Wire !CONFIG_CPUSETS cpuset_lock(), cpuset_unlock(), and
-    lockdep_assert_cpuset_lock_held() to sched_domains_mutex so concurrent
-    SCHED_DEADLINE sched_setattr() calls are serialized against
-    dl_rebuild_rd_accounting().
-  - Skip TASK_DEAD tasks on inactive CPUs in dl_add_task_root_domain() so
-    their pending 0-lag bandwidth is not leaked on the active root domain
-    when inactive_task_timer() fires on def_root_domain.
-  - Combine the two writes to rq->dl.extra_bw in dl_clear_root_domain()
-    into a single WRITE_ONCE() assignment.
-- Patch 7 (Suggested by Tim Chen):
-  - Add lockdep_assert_cpus_held() to __sdt_free_percpu() and clarify in
-    the commit log that sched_init_numa() / sched_reset_numa() are
-    serialized against domain rebuilds by the CPU hotplug lock.
-  - Add a comment and WARN_ON_ONCE() checks in __sdt_alloc() and
-    __sds_alloc() verifying that reused per-CPU pointer slots in cpu_map
-    are NULL at the start of a domain build.
-Link: https://lore.kernel.org/all/20261019011446.834487-1-pasha.tatashin@soleen.com/ # v2
-Link: https://lore.kernel.org/all/20261015153331.1872641-1-pasha.tatashin@soleen.com/ # v1
-
-Pasha Tatashin (19):
-  x86/smp: Keep mwait_play_dead() and hlt_play_dead() uninstrumented
-  x86/smp: Support on-demand WBINVD in mwait_cpu_dead
-  cpu/hotplug: Add arch hooks around offline and online transitions
-  x86/smp: Serialize deferred WBINVD against CPU hotplug
-  x86/smp: Add helpers to inhibit deferred mwait_play_dead() WBINVD
-  x86/smp: Flush deferred WBINVD before system suspend
-  x86/smp: Handle deferred WBINVD during kexec wakeup
-  x86/smp, acpi: Flush or clear deferred WBINVD on CPU hot-unplug
-  KVM: x86: Keep wbinvd_dirty_mask accurate across loads and flushes
-  KVM: x86: Flush wbinvd_dirty_mask with preemption enabled
-  KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD
-    exit
-  intel_idle, x86/smp: Defer WBINVD in mwait_play_dead() until requested
-  x86/realmode: Remove unnecessary WBINVD from AP startup trampoline
-  x86/mce/intel: Avoid broadcast IPIs in cmci_rediscover()
-  x86/cacheinfo, mtrr: Skip stop_machine rendezvous in cache_ap_online()
-    when MTRRs match
-  sched/topology: Avoid redundant O(N^3) group capacity walks and unused
-    allocations in build_sched_domains()
-  sched/deadline: Avoid O(N^2) dl_server bandwidth walks during
-    root_domain rebuilds
-  sched/topology: Avoid redundant percpu allocations and bitmap walks in
-    build_sched_domains()
-  mm/vmstat: Avoid redundant per-CPU stat_threshold writes in
-    refresh_zone_stat_thresholds()
-
- arch/x86/include/asm/kvm_host.h      |   2 +
- arch/x86/include/asm/mtrr.h          |   2 +
- arch/x86/include/asm/realmode.h      |   2 +
- arch/x86/include/asm/smp.h           |  20 ++
- arch/x86/kernel/Makefile             |   2 +
- arch/x86/kernel/cpu/cacheinfo.c      |   7 +
- arch/x86/kernel/cpu/mce/intel.c      | 173 ++++++++-
- arch/x86/kernel/cpu/mtrr/generic.c   |  52 +++
- arch/x86/kernel/cpu/topology.c       |   1 +
- arch/x86/kernel/smp.c                |  13 +-
- arch/x86/kernel/smpboot.c            | 506 +++++++++++++++++++++++++--
- arch/x86/kvm/x86.c                   |  37 +-
- arch/x86/lib/cache-smp.c             |  12 +-
- arch/x86/mm/pat/set_memory.c         |   5 +-
- arch/x86/realmode/init.c             |  13 +
- arch/x86/realmode/rm/trampoline_64.S |  11 +-
- arch/x86/realmode/rm/wakeup_asm.S    |   7 +
- drivers/acpi/acpi_processor.c        |  52 ++-
- drivers/idle/intel_idle.c            |  10 +
- include/linux/cpuhotplug.h           |  39 +++
- include/linux/sched/deadline.h       |   1 -
- kernel/cpu.c                         |  60 +++-
- kernel/sched/deadline.c              |  66 ++--
- kernel/sched/topology.c              | 444 ++++++++++++++++-------
- mm/vmstat.c                          |  62 ++--
- 25 files changed, 1362 insertions(+), 237 deletions(-)
-
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+diff --git a/arch/x86/include/asm/smp.h b/arch/x86/include/asm/smp.h
+index 05d1d479b4cf..316224db2348 100644
+--- a/arch/x86/include/asm/smp.h
++++ b/arch/x86/include/asm/smp.h
+@@ -178,6 +178,20 @@ static inline struct cpumask *cpu_llc_shared_mask(int cpu)
+ static inline void __noreturn mwait_play_dead(unsigned int eax_hint) { BUG(); }
+ #endif /* CONFIG_SMP */
+ 
++#ifdef CONFIG_HOTPLUG_CPU
++void smp_mwait_wbinvd_init(void);
++void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
++				void (*func)(void *), void *info);
++#else
++static inline void smp_mwait_wbinvd_init(void) { }
++#define smp_call_with_mwait_wbinvd(mask, func, info) do {	\
++	const struct cpumask *__m = (mask);			\
++								\
++	on_each_cpu_mask(__m ? __m : cpu_online_mask,		\
++			 (func), (info), 1);			\
++} while (0)
++#endif
++
+ #ifdef CONFIG_DEBUG_NMI_SELFTEST
+ extern void nmi_selftest(void);
+ #else
+diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
+index e42319a1a5e1..e07d2e31a970 100644
+--- a/arch/x86/kernel/smpboot.c
++++ b/arch/x86/kernel/smpboot.c
+@@ -59,8 +59,13 @@
+ #include <linux/overflow.h>
+ #include <linux/stackprotector.h>
+ #include <linux/cpuhotplug.h>
++#include <linux/atomic.h>
++#include <linux/delay.h>
++#include <linux/ktime.h>
++#include <linux/jump_label.h>
+ #include <linux/mc146818rtc.h>
+ #include <linux/acpi.h>
++#include <linux/rwsem.h>
+ 
+ #include <asm/acpi.h>
+ #include <asm/cacheinfo.h>
+@@ -113,6 +118,8 @@ struct mwait_cpu_dead {
+ 
+ #define CPUDEAD_MWAIT_WAIT	0xDEADBEEF
+ #define CPUDEAD_MWAIT_KEXEC_HLT	0x4A17DEAD
++#define CPUDEAD_MWAIT_DEFER	0xDEFEDEAD
++#define CPUDEAD_MWAIT_WBINVD	0x5B1DDEAD
+ 
+ /*
+  * Cache line aligned data for mwait_play_dead(). Separate on purpose so
+@@ -120,6 +127,24 @@ struct mwait_cpu_dead {
+  */
+ static DEFINE_PER_CPU_ALIGNED(struct mwait_cpu_dead, mwait_cpu_dead);
+ 
++#ifdef CONFIG_HOTPLUG_CPU
++/*
++ * Shared wait cap across all offline CPUs waiting on WBINVD (and for a single
++ * AP reaching play_dead()). Large enough to cover hundreds of offline CPUs
++ * serializing WBINVD on a big shared LLC plus SMI latency, without hanging
++ * forever if a CPU is stuck or gone.
++ */
++#define MWAIT_DEAD_TIMEOUT_US	(30 * USEC_PER_SEC)
++
++static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
++/*
++ * Outside mwait_cpu_dead so writes do not wake MWAIT. Cleared under
++ * mwait_dead_rwsem write before arming DEFER; readers only set true.
++ */
++static DEFINE_PER_CPU(bool, mwait_dead_stuck);
++static DECLARE_RWSEM(mwait_dead_rwsem);
++#endif
++
+ /* Maximum number of SMT threads on any online core */
+ int __read_mostly __max_smt_threads = 1;
+ 
+@@ -1412,19 +1437,190 @@ void play_dead_common(void)
+ 	local_irq_disable();
+ }
+ 
++static void mwait_dead_request_wbinvd(struct mwait_cpu_dead *md)
++{
++	unsigned int ctrl = CPUDEAD_MWAIT_WAIT;
++
++	/* Never overwrite CPUDEAD_MWAIT_KEXEC_HLT; avoid repeated RMWs. */
++	if (READ_ONCE(md->control) == ctrl)
++		try_cmpxchg(&md->control, &ctrl, CPUDEAD_MWAIT_WBINVD);
++}
++
++static void mwait_dead_wait_step(ktime_t *start, unsigned int *waited_us)
++{
++	if (preemptible()) {
++		if (!*start)
++			*start = ktime_sub_us(ktime_get(), *waited_us);
++		if (*waited_us < USEC_PER_MSEC)
++			usleep_range(50, 100);
++		else
++			usleep_range(USEC_PER_MSEC, 2 * USEC_PER_MSEC);
++		*waited_us = clamp_t(s64, ktime_us_delta(ktime_get(), *start),
++				     *waited_us, MWAIT_DEAD_TIMEOUT_US);
++		return;
++	}
++	udelay(10);
++	*waited_us += 10;
++	if (!(*waited_us % USEC_PER_MSEC))
++		touch_nmi_watchdog();
++}
++
++static bool mwait_dead_kick_wbinvd(const struct cpumask *mask)
++{
++	bool dirty = false;
++	unsigned int cpu;
++
++	for_each_cpu_and(cpu, mask, cpu_present_mask) {
++		struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
++
++		if (cpu_online(cpu))
++			continue;
++		/* Pairs with smp_store_release() in mwait_play_dead(). */
++		if (smp_load_acquire(&md->status) == CPUDEAD_MWAIT_DEFER) {
++			mwait_dead_request_wbinvd(md);
++			dirty = true;
++		}
++	}
++	return dirty;
++}
++
++static int mwait_dead_wait_wbinvd(const struct cpumask *mask)
++{
++	unsigned int cpu, waited_us = 0;
++	ktime_t start = 0;
++	int ret = 0;
++
++	for_each_cpu_and(cpu, mask, cpu_present_mask) {
++		struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
++
++		if (cpu_online(cpu))
++			continue;
++		/* Pairs with smp_store_release() in mwait_play_dead(). */
++		while (smp_load_acquire(&md->status) == CPUDEAD_MWAIT_DEFER) {
++			if (READ_ONCE(per_cpu(mwait_dead_stuck, cpu))) {
++				ret = -ETIMEDOUT;
++				break;
++			}
++			if (waited_us >= MWAIT_DEAD_TIMEOUT_US) {
++				/*
++				 * Leave DEFER so a late-resuming CPU still
++				 * flushes and kexec still halts it, but skip
++				 * re-waiting on later flushes.
++				 */
++				WRITE_ONCE(per_cpu(mwait_dead_stuck, cpu), true);
++				pr_err_once("CPU%u stuck in mwait_play_dead()\n",
++					    cpu);
++				ret = -ETIMEDOUT;
++				break;
++			}
++			mwait_dead_wait_step(&start, &waited_us);
++		}
++	}
++	return ret;
++}
++
++void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
++				void (*func)(void *), void *info)
++{
++	/*
++	 * Callers must be able to sleep. Atomic and reclaim callers must
++	 * inhibit deferral with smp_mwait_wbinvd_disable() and use
++	 * smp_call_function_single() or on_each_cpu() directly instead.
++	 */
++	bool lock = static_branch_unlikely(&mwait_wbinvd_supported);
++	const struct cpumask *offline_mask = mask ? mask : cpu_present_mask;
++	bool wait = false;
++
++	if (lock) {
++		down_read(&mwait_dead_rwsem);
++		wait = mwait_dead_kick_wbinvd(offline_mask);
++	}
++	if (mask)
++		on_each_cpu_mask(mask, func, info, 1);
++	else
++		on_each_cpu(func, info, 1);
++	/* Callers are void like on_each_cpu(); -ETIMEDOUT is already logged. */
++	if (wait)
++		mwait_dead_wait_wbinvd(offline_mask);
++	if (lock)
++		up_read(&mwait_dead_rwsem);
++}
++
++/* Called only once intel_idle registers (Intel-only, always mwait_play_dead). */
++void __init smp_mwait_wbinvd_init(void)
++{
++	if (!IS_ENABLED(CONFIG_X86_64) ||
++	    IS_ENABLED(CONFIG_CPU_HOTPLUG_STATE_CONTROL) ||
++	    smp_ops.play_dead != native_play_dead ||
++	    smp_ops.kick_ap_alive != native_kick_ap || tboot_enabled() ||
++	    cpu_feature_enabled(X86_FEATURE_HYPERVISOR) ||
++	    boot_cpu_has_bug(X86_BUG_MONITOR) ||
++	    !cpu_feature_enabled(X86_FEATURE_CLFLUSH) ||
++	    !cpu_feature_enabled(X86_FEATURE_SELFSNOOP))
++		return;
++
++	static_branch_enable(&mwait_wbinvd_supported);
++}
++
++static __always_inline void mwait_play_dead_enter(struct mwait_cpu_dead *md)
++{
++	unsigned int ctrl = CPUDEAD_MWAIT_DEFER;
++
++	/*
++	 * 1. Deferral was not armed (feature disabled, inhibited, or already
++	 *    excluded during offline setup). Nothing is waiting on md->status,
++	 *    so publish WAIT before WBINVD so kexec can observe this CPU while
++	 *    WBINVD runs. Pairs with smp_store_release() in
++	 *    arch_cpuhp_offline_lock().
++	 */
++	if (smp_load_acquire(&md->control) != CPUDEAD_MWAIT_DEFER) {
++		WRITE_ONCE(md->control, CPUDEAD_MWAIT_WAIT);
++		/* Avoid clobbering KEXEC_HLT once kexec observes WAIT. */
++		smp_store_release(&md->status, CPUDEAD_MWAIT_WAIT);
++		wbinvd();
++		return;
++	}
++
++	/*
++	 * 2. Deferral was armed, but suspend or local cache incoherence (such
++	 *    as a TDX SEAMCALL) took effect before we got here, or
++	 *    arch_cpuhp_offline_unlock() already timed out and cleared DEFER
++	 *    back to 0. Flush before publishing WAIT so a waiting offline path
++	 *    knows our caches are clean before releasing mwait_dead_rwsem.
++	 */
++	if (cpuhp_tasks_frozen || raw_cpu_read(cache_state_incoherent) ||
++	    !raw_try_cmpxchg(&md->control, &ctrl, CPUDEAD_MWAIT_WAIT)) {
++		wbinvd();
++		WRITE_ONCE(md->control, CPUDEAD_MWAIT_WAIT);
++		/* Finish WBINVD before unlock; avoid clobbering KEXEC_HLT. */
++		smp_store_release(&md->status, CPUDEAD_MWAIT_WAIT);
++		return;
++	}
++
++	/*
++	 * 3. Claimed DEFER -> WAIT atomically, preventing the timeout path
++	 *    from resetting md->control to 0 underneath us. Skip WBINVD and
++	 *    publish DEFER so a later global flush knows to wake us.
++	 */
++	smp_store_release(&md->status, CPUDEAD_MWAIT_DEFER);
++}
++
+ /*
+  * We need to flush the caches before going to sleep, lest we have
+- * dirty data in our caches when we come back up.
++ * dirty data in our caches when we come back up (or during a global
++ * cache flush, suspend, or kexec). When deferral is armed via
++ * CPUDEAD_MWAIT_DEFER, skip the upfront WBINVD and publish
++ * CPUDEAD_MWAIT_DEFER instead; the loop below runs WBINVD on demand
++ * when woken with CPUDEAD_MWAIT_WBINVD, then transitions to
++ * CPUDEAD_MWAIT_WAIT and flushes the mailbox cache line on the next
++ * iteration.
+  */
+ noinstr void __noreturn mwait_play_dead(unsigned int eax_hint)
+ {
+ 	struct mwait_cpu_dead *md = raw_cpu_ptr(&mwait_cpu_dead);
++	unsigned int ctrl;
+ 
+-	/* Set up state for the kexec() hack below */
+-	md->status = CPUDEAD_MWAIT_WAIT;
+-	md->control = CPUDEAD_MWAIT_WAIT;
+-
+-	wbinvd();
++	mwait_play_dead_enter(md);
+ 
+ 	while (1) {
+ 		/*
+@@ -1439,9 +1635,23 @@ noinstr void __noreturn mwait_play_dead(unsigned int eax_hint)
+ 		mb();
+ 		__monitor(md, 0, 0);
+ 		mb();
+-		__mwait(eax_hint, 0);
+ 
+-		if (READ_ONCE(md->control) == CPUDEAD_MWAIT_KEXEC_HLT) {
++		/* Pairs with try_cmpxchg()/WRITE_ONCE() on md->control. */
++		ctrl = smp_load_acquire(&md->control);
++		if (ctrl != CPUDEAD_MWAIT_KEXEC_HLT &&
++		    !(ctrl == CPUDEAD_MWAIT_WBINVD &&
++		      READ_ONCE(md->status) == CPUDEAD_MWAIT_DEFER)) {
++			__mwait(eax_hint, 0);
++			/* Reload after MWAIT wake; pairs with try_cmpxchg(). */
++			ctrl = smp_load_acquire(&md->control);
++		}
++
++		if (ctrl == CPUDEAD_MWAIT_WBINVD &&
++		    READ_ONCE(md->status) == CPUDEAD_MWAIT_DEFER) {
++			wbinvd();
++			/* Order WBINVD before WAIT; next loop runs clflush(md). */
++			smp_store_release(&md->status, CPUDEAD_MWAIT_WAIT);
++		} else if (ctrl == CPUDEAD_MWAIT_KEXEC_HLT) {
+ 			/*
+ 			 * Kexec is about to happen. Don't go back into mwait() as
+ 			 * the kexec kernel might overwrite text and data including
+@@ -1492,9 +1702,30 @@ void smp_kick_mwait_play_dead(void)
+ 
+ noinstr void __noreturn hlt_play_dead(void)
+ {
++	struct mwait_cpu_dead *md = raw_cpu_ptr(&mwait_cpu_dead);
++	unsigned int ctrl = CPUDEAD_MWAIT_DEFER;
++
+ 	if (raw_cpu_read(cpu_info.x86) >= 4)
+ 		wbinvd();
+ 
++	if (READ_ONCE(md->control) == CPUDEAD_MWAIT_DEFER) {
++		if (raw_try_cmpxchg(&md->control, &ctrl, 0)) {
++			/*
++			 * Report HLT only after WBINVD so offline unlock cannot
++			 * drop mwait_dead_rwsem while our caches are still
++			 * dirty, and so kexec skips this already-halting CPU.
++			 */
++			smp_store_release(&md->status, CPUDEAD_MWAIT_KEXEC_HLT);
++		}
++		/*
++		 * Storing status -- or a failed LOCK CMPXCHG write cycle -- can
++		 * leave md dirty after WBINVD, and the HLT loop never flushes
++		 * it again; evict it so no dirty line stays trapped.
++		 */
++		clflush(md);
++		mb(); /* Drain weakly ordered clflush before HLT parks the CPU. */
++	}
++
+ 	while (1)
+ 		native_halt();
+ }
+diff --git a/arch/x86/lib/cache-smp.c b/arch/x86/lib/cache-smp.c
+index 7d3edd6deb6b..1ad1142659ee 100644
+--- a/arch/x86/lib/cache-smp.c
++++ b/arch/x86/lib/cache-smp.c
+@@ -8,6 +8,10 @@ static void __wbinvd(void *dummy)
+ 	wbinvd();
+ }
+ 
++/*
++ * May run from a sched-in notifier, so it must not sleep or reuse the task's
++ * IPI wait mask. Does not flush offline CPUs with deferred WBINVD.
++ */
+ void wbinvd_on_cpu(int cpu)
+ {
+ 	smp_call_function_single(cpu, __wbinvd, NULL, 1);
+@@ -16,13 +20,13 @@ EXPORT_SYMBOL_FOR_KVM(wbinvd_on_cpu);
+ 
+ void wbinvd_on_all_cpus(void)
+ {
+-	on_each_cpu(__wbinvd, NULL, 1);
++	smp_call_with_mwait_wbinvd(NULL, __wbinvd, NULL);
+ }
+ EXPORT_SYMBOL(wbinvd_on_all_cpus);
+ 
+ void wbinvd_on_cpus_mask(struct cpumask *cpus)
+ {
+-	on_each_cpu_mask(cpus, __wbinvd, NULL, 1);
++	smp_call_with_mwait_wbinvd(cpus, __wbinvd, NULL);
+ }
+ EXPORT_SYMBOL_FOR_KVM(wbinvd_on_cpus_mask);
+ 
+@@ -33,12 +37,12 @@ static void __wbnoinvd(void *dummy)
+ 
+ void wbnoinvd_on_all_cpus(void)
+ {
+-	on_each_cpu(__wbnoinvd, NULL, 1);
++	smp_call_with_mwait_wbinvd(NULL, __wbnoinvd, NULL);
+ }
+ EXPORT_SYMBOL_FOR_KVM(wbnoinvd_on_all_cpus);
+ 
+ void wbnoinvd_on_cpus_mask(struct cpumask *cpus)
+ {
+-	on_each_cpu_mask(cpus, __wbnoinvd, NULL, 1);
++	smp_call_with_mwait_wbinvd(cpus, __wbnoinvd, NULL);
+ }
+ EXPORT_SYMBOL_FOR_KVM(wbnoinvd_on_cpus_mask);
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index b14988566056..23d9053dc3a8 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -397,7 +397,10 @@ static void cpa_flush_all(unsigned long cache)
+ {
+ 	BUG_ON(irqs_disabled() && !early_boot_irqs_disabled);
+ 
+-	on_each_cpu(__cpa_flush_all, (void *) cache, 1);
++	if (cache && boot_cpu_data.x86 >= 4)
++		smp_call_with_mwait_wbinvd(NULL, __cpa_flush_all, (void *)cache);
++	else
++		on_each_cpu(__cpa_flush_all, (void *)cache, 1);
+ }
+ 
+ static void __cpa_flush_tlb(void *data)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
