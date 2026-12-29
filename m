@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574108;
-	b=S/VZ0AmcHquo5Yh9uZ7tpDuqvyrTi/FsSrwayWN6uJ4kRX8coUQYSJqarGFQehCOrJeg
-	 aPTCj9aVLK95b58wu4i62cUQ+4+JgXTLRxqzUOqPrZk43LKCAAY4AWNpDFfVRThw6yu96
-	 4z/Safi4RO0/BHWyJP9ITgEd4ZL+tduZdoBoLnuXvec0DDWtL9+LsgEQuPvoXGyttg/hS
-	 yqhIWgD9qYCt7ZnCLG/mQV6fvGGWvz4psGu8RAUzpMKuNp+Mb4SK6NCU0ufAwlE1X26d9
-	 rzpJGeveMtdork/7BFg5yfbArntRS717S0kORkR2d0gCXOw2yKehQGquJ+AVln4WnVA==
+	t=1798574146;
+	b=QgBrJXPasIREfsAQJ+vLRm3MByeMwQm9LK/4bGFuBD7l90/6KbPgv704113i1QNbZSD1
+	 LLeM1hmh5lYQocyI60fOGlQ5+I7EIIfk9PfPQprMmWkpPZYjyfvpSZPr9Ww8Mzw8EJDYm
+	 WVsmZEK0Yo9psirEjP6nGIt90OpQXKO2DpoLpoI1hob1KA1pbGeoImBJyD+ALUuM7Qz8v
+	 Atrz4BdJOrPJG1cq4kPhqqImFUJ5SaGVXQjjNkTsb4u+NMqcMnpe1Q79l6WAQxycX5OkC
+	 S8yq1v9k9LiNgWPiEtZ3l7zhaT4+AeRnAQyudLU8QUEhh88cQQWwlGrCQIe8lkmOaEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574146;
 	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Nhqm91jCidwQ2u4WhwNzttdZX/s1rJlFc5p4wBfQsWE=;
-	b=sagMxVGBwwFZCQgWNGqiHqkCeEPm3LWfubv0tKzjrFNpFcIuNOQpzh9eB6R2sSe4XocO
-	 jXXB7Cm1iv4sezS7PiO0R88+ELm7EqXOVQuad/Qk8es9mknG3WrTkmd+tz9D28tKtz8XD
-	 StHCSp8OuShp/h5ogAsjJPWiAjFSAXn9FQQzEqnOGO9F0lRt/dwHej3JcMjbtUqpOO0jB
-	 02p3WS4r3G/7O/9kxX7NUwpoIaYx6zj7TSXTisbW7ZRZHbPUUy/mQJUTC1CCGgGKnYPkA
-	 WpPr1yHAuuYV///hsUMvrmyoJLz6DFxFJ10N2rpx5KTNk5VatzojAIovy2jbfD4puIw==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CvArNH2uCssNQKYK0QOAEuhkXJ8O+867LB4zhHQCT3k=;
+	b=M4O0mytC+egLKo37EmXMhslssveRTKhNhmVODJZ4tiAUeC/FHx416CT6koIBtg/GPtMC
+	 5K9SSSn6o61saFn3/CqA1H+WRx7rbI5nRifQLuhEeSoo91+UPj8QGZaEtl6a77PFOmsHG
+	 ecBgDADjVvzXaVSTGfCUox0Cf/V62ajVI1Yyii4zIKff4M7yArs8iLFrrd1Pd8+M4Y8Ud
+	 jvnY1Yu5ofQUqTo+cPkzLV2j/AAg79PTek8SsUmfvF7EmVAOD9Wqe16QPlVxyAkf67YbA
+	 2didpmy4IfLztU5OPJaVORc2Zp8WpfsP3Bp0XwJ1RoChhRh19YIIEE2Bm/U4lBwgP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6n0AWfh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJCvzin0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57224606A31F
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:55:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213B6606A335
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6n0AWfh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFD471F000DA
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:55:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJCvzin0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE451F000DB
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798574108;
-	bh=Nhqm91jCidwQ2u4WhwNzttdZX/s1rJlFc5p4wBfQsWE=;
+	s=k20260515; t=1798574145;
+	bh=CvArNH2uCssNQKYK0QOAEuhkXJ8O+867LB4zhHQCT3k=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=A6n0AWfhe++yoS0icb7pNuPrnzfEKPUHyKt0PnSrRVKxnpaN3lm66POKSK91EsXNp
-	 s6E2uWg1vyT5fURqvEC0wPuVKzqMfOwuH0E5AeoFJKy4BlYPCu3AstfIP+RV2Xeq3K
-	 He96Ctn41nKBkwIlnfSiIhWNDirTsgUM+DcNVWgOciPLI52lX0UMNVuCCQaVhaBdzp
-	 SaXQcMaFXjJfUwKYJ1FnOYhAZ/mPQEHKcixTYDO6ITp5X/DcgMyYdpXCD/SK6LOSBb
-	 6CryEGnT63GlFgkWM5pqmt84koXTBDfgRrwy2qeFOr6S60LbujP9UxchKYcd9XMGVj
-	 gbdUXHnI6JXHA==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c525b413cceso1072140466b.1
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 11:55:07 -0800 (PST)
-X-Gm-Message-State: AB4q+uED8y7BKw0cXNeuowFbVAoWZj4t8jHKCQgZTuJEaHnrStrPru7t
-	jP7NDzPBWa0ofgBJT+jLM2SqJv4cuCYlYqr4zc8P9SM4gvuaHGhMl9PQFUrmggzSd4pAyP5Mbll
-	1AnVerCFWCMXxvgunMuQ8g3Nnjx4fXxI=
-X-Received: by 2002:a17:907:3f10:b0:c48:9228:bdcb with SMTP id
- a640c23a62f3a-c59ea5d8943mr1663238366b.3.1798574106916; Tue, 29 Dec 2026
- 11:55:06 -0800 (PST)
+	b=fJCvzin0adYHBF6Vs+3vrnoIIYTrx6PmWLDsviKR4F78hzxWdd8ipqgf8Lb4P7naf
+	 CGaKvsPIE/Yjpv0FIliAiQ1sblykDzw1DJQnU3TB2p63V0hmOVJIpMcgt+ocyzjtXj
+	 Ekb5tCEddXwkNYgYeASkYGiRFeuQC4sHorcxmWtZlchVc9HNMda4cAs/vv9aVli1cd
+	 rMz/4OLeUI9IZ+dRP/u5E2wp62CTwOzjSNVAB89IKyTvM/xNBkmUhpHl7w1YoIpA3G
+	 vW+s8KhTdp5sQ9s1jfKs/9kZOoK2AGdhKeexF7hixz3Bu+e16WT9BDUMv/k0ig0PYM
+	 QJKbUQudka6DQ==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c56c8410f28so1219814466b.0
+        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 11:55:45 -0800 (PST)
+X-Gm-Message-State: AB4q+uGktMX4ulphBzWmSmAfsXcM8rRe8hJay/V0YywmAgbM67NV/QrJ
+	I9OOtKIXQlMD/DgGXwTKNqFvI5jz/+lh33IEhXstIOkj1NAfcZcpDMok4ZhOdU7nci8bmJ2Lcm2
+	7QcZLwVWBlD6aXF4qpRcdZkA+YsWMMqM=
+X-Received: by 2002:a17:906:630c:b0:c42:4557:4532 with SMTP id
+ a640c23a62f3a-c59e126d17amr1539490266b.5.1798574144604; Tue, 29 Dec 2026
+ 11:55:44 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,59 +58,72 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229191644.694646-1-yosry@kernel.org> <20261229191644.694646-14-yosry@kernel.org>
- <sashiko-outbox-292003@kernel.org>
-In-Reply-To: <sashiko-outbox-292003@kernel.org>
+References: <20261229191644.694646-1-yosry@kernel.org> <20261229191644.694646-22-yosry@kernel.org>
+ <sashiko-outbox-292002@kernel.org>
+In-Reply-To: <sashiko-outbox-292002@kernel.org>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 29 Dec 2026 11:54:54 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNAQznvgS=_Yw1R0qs7uBQVqxwJy7eu6juUUYeBa062TQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p9vfHmRf7s47RkQyJ5COsBsN5M6XhKU-Q8cjNyLd_Kvcc8twuJacuvC4g
-Message-ID: <CAO9r8zNAQznvgS=_Yw1R0qs7uBQVqxwJy7eu6juUUYeBa062TQ@mail.gmail.com>
-Subject: Re: [PATCH 13/28] KVM: selftests: Add a test for counting
- instructions retired across VM-Exits
+Date: Tue, 29 Dec 2026 11:55:32 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOdmtyC_H0GtrqNgPFpWe-nsiw+gHsLQUmB+hpDSConEA@mail.gmail.com>
+X-Gm-Features: Aa3M54psQWrLfot2yIWrWLauIvu7Vd_yYWHrQsIhA_odrxMoojxCkvOkju_5Vl0
+Message-ID: <CAO9r8zOdmtyC_H0GtrqNgPFpWe-nsiw+gHsLQUmB+hpDSConEA@mail.gmail.com>
+Subject: Re: [PATCH 21/28] KVM: selftests: Verify userspace writes to reserved
+ GLOBAL_CTRL bits
 To: sashiko-reviews@lists.linux.dev
 Cc: kvm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
- > > diff --git a/tools/testing/selftests/kvm/x86/pmu_exits_test.c
-b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
-> > new file mode 100644
-> > index 0000000000000..f183e556f66ca
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+On Tue, Dec 29, 2026 at 11:27=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: selftests: silent skip of test_global_ctrl_rsvd_bits() with
+>   1 GP counter
+> --
+>
+> commit 228535fc9d67c427452bb6321a84de49079e9927
+> Author: Yosry Ahmed <yosry@kernel.org>
+>
+> KVM: selftests: Verify userspace writes to reserved GLOBAL_CTRL bits
+>
+> This commit adds a subtest in pmu_state_test to verify that userspace wri=
+tes
+> to reserved bits in the PMU global control MSR are rejected on Intel and
+> ignored on AMD by hiding one host GP counter from the vCPU.
+>
+> > diff --git a/tools/testing/selftests/kvm/x86/pmu_state_test.c b/tools/t=
+esting/selftests/kvm/x86/pmu_state_test.c
+> > index 921e04553fe7e..a7e6882b854c0 100644
+> > --- a/tools/testing/selftests/kvm/x86/pmu_state_test.c
+> > +++ b/tools/testing/selftests/kvm/x86/pmu_state_test.c
 >
 > [ ... ]
 >
-> > +static void guest_assert_insns_retired(u32 pmc_msr, u64 expected,
-> > +                                    const char *insn)
-> > +{
-> > +     u64 count = rdmsr(pmc_msr);
-> > +
-> > +     /* Relax precise count check on CPUs that may overcount instructions. */
-> > +     if (this_pmu_has_errata(INSTRUCTIONS_RETIRED_OVERCOUNT))
-> > +             __GUEST_ASSERT(count >= expected,
-> > +                            "%s (MSR 0x%x): expected >= %lu instructions, got %lu",
-> > +                            insn, pmc_msr, expected, count);
-> > +     else
-> > +             __GUEST_ASSERT(count == expected,
-> > +                            "%s (MSR 0x%x): expected %lu instructions, got %lu",
-> > +                            insn, pmc_msr, expected, count);
-> > +}
+> > @@ -184,5 +208,9 @@ int main(int argc, char *argv[])
+> >       if (kvm_cpu_has(X86_FEATURE_PDCM))
+> >               test_live_pmu_state(true);
+> >
+> > +     nr_host_gp_counters =3D kvm_pmu_nr_gp_counters();
+> > +     if (nr_host_gp_counters > 1)
+> > +             test_global_ctrl_rsvd_bits(nr_host_gp_counters - 1);
 >
 > [Severity: Low]
-> Does omitting an upper bound when INSTRUCTIONS_RETIRED_OVERCOUNT is set
-> prevent this test from catching double-counted emulated instructions on AMD?
+> Does this silently skip test_global_ctrl_rsvd_bits() when the host has on=
+ly
+> one GP counter?
 >
-> amd_init_pmu() sets INSTRUCTIONS_RETIRED_OVERCOUNT on all AMD Family 17h+
-> and Hygon CPUs, covering every AMD-compatible CPU that passes TEST_REQUIRE().
-> With only count >= expected, a regression that double-counts emulated CPUID,
-> INVD, or OUT instructions passes silently on all AMD hosts.
+> main() requires kvm_pmu_nr_gp_counters() >=3D 1, and Intel allows a singl=
+e GP
+> counter (intel_pmu_ops.MIN_NR_GP_COUNTERS is 1), so nr_host_gp_counters =
+=3D=3D 1
+> omits the subtest without logging a skip reason.
 >
-> Unlike Intel Atom errata CPUs that can overcount on every VM-Exit/VM-Entry,
-> AMD Zen overcounting is sporadic, so an AMD-specific upper bound (such as
-> count < expected + NUM_LOOPS, similar to assert_pmc_counts() in
-> svm_pmu_host_guest_test.c) would still catch double-counting.
+> test_global_ctrl_rsvd_bits() never runs the vCPU, and setting nr_gp_count=
+ers
+> to 0 on Intel PMU v2+ keeps MSR_CORE_PERF_GLOBAL_CTRL valid with bit 0
+> reserved in intel_pmu_refresh().  Dropping the nr_host_gp_counters > 1 gu=
+ard
+> covers this case, or an explicit skip reason can be logged instead.
 
-IIUC this would require using a separate errata for AMD's overcount
-(e.g. INSTRUCTIONS_RETIRED_OVERCOUNT_RARE), which is doable (and my
-LLM suggested), but I am not sure if it's worth the complexity.
+Realistically I don't think the test will be run with a single GP, but
+I can drop the check if it's indeed useless.
