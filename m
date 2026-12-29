@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571832;
-	b=FEmJWKDVAudGJ2ijknoMMVpfJxEfngwZtvU9YEcygshqWX7WfA0NEMhThO2wW7tWGyx6
-	 AZjaY1x8S/G3V50sy1vFoPZpHo3PTivfaBZoDD+Jg/I+JFC6Hi5nMVTzeT/ta/6eyoyfL
-	 i7xunClDbS2jCmq58vTcrmNyq/EIT6aKxU6yj6X5pc6s25Q8AjmdfoocDQmrrARxV0Cu/
-	 h61JA+ALi4oPW19fKbgEVodG1cLTFX/vKubZwjJfHdtzuutqth3rD+4zS8Gzy4/AeWs1v
-	 ZPmBW+OBzz/sWr7h8pYG4fEFlU3GWfceqKH7rL8vXtBz6cdOxDnkh8njJhIqqhRNVsA==
+	t=1798571833;
+	b=KrWfHU/Yc4vnMc4jjRam1bbu2BBQ+VO5TPyWaftGpxasGFQLvVp0pxUgXdYoEsecHrKe
+	 3bBBRhY7LTHDzPZsznLXBbggJ5vcNrhrcnkA3gK4W52kOkEZ+TT6y4elVfRbWmUF0vvpg
+	 EdRPs2cv3RbcVjb4Jd9kVuy0C0d93bTDhIcqVo1V4FmueECU/Fjw7+/m+OoX03KTeDUOM
+	 AcQsctRBqfZulerqXFLtEQAaDh2CC7hHFY+OkR+aA39Pu/Dy77s2BCUiv0iYLB/WUeMoo
+	 XIuue3F9hvGxrV9yVqqZkhnReRXXJVAG3M+ph2doNj9ONeS+X7INinTscQ2lZjkJY9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SGek6Bjz5eZ4YKVG9svhkSlZ158fTfHYH8GfJrOFXtU=;
-	b=LhcdxRfociSMY66FtqsQ80UANjpsaVu59nBwZjObGQw2dRMXvcTK2T8ulBazAGkYyJMJ
-	 ovx42O/pus6+vzbxa/yhb6cxC7WSpTO8EwSXY56J77kGAfLvWCP+sqQr9EfVucCI1EKIs
-	 K1IgR/ONqcvNNOKt1ENtNrKVrxRQJv+7EdnISjJE2vc2JsLnLKWB/M3BuamtMW9bSEbzE
-	 Ux5Yegsf9V3PhDBR7zHCNCzNEY/5val50PKRU+CYhvBj81TW41Mgq7MrdPfyPlSCfPdRU
-	 JT2r4Eu31fBUHZIeh0p+c2b/Gmw8Vwt1G8YSWElY991zsi98UOuKuaiPfai9/rHU7qw==
+	bh=FJsr70EWMx6MlaGhV/3QaKAlAOTZk+5fu7EW+LM18M4=;
+	b=HRPAIfgz59GNSP/rYo2VOJjIr62xFazWd544gkoYyUzAuumgpvAIU9QYVeKajgqm3BOr
+	 y5bhVEj5cpRRH8tbdRWNGrLmZ/HZEjJHhS0K1iScymzjGWOo8uOzGY0ZQPtYTO1g15bfB
+	 GcQIW0kzA42yyP79DYWMNn0m7/fZow90lwNCa5Vjm6PfeGiNtc71ul3Rk9amwV3LgyELy
+	 JC4lLsa+KwyKROW3fm5EiYUlqBqja3K9FmJ9WsHyWTYoXcWH3Yf0IDV4WUZSjMQ/ong7d
+	 UNpfR/2SnWPAq0NwqoQMog3O3bKyEoS0oaLwjjVUriwS2JDLRT4OL7gq3GY1X79uMNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ0xhOXl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLvJn0es;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3799606A6AE;
-	Tue, 29 Dec 2026 19:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3496B607F6F4;
+	Tue, 29 Dec 2026 19:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ0xhOXl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304F61F000DD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLvJn0es
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90F01F000D9;
 	Tue, 29 Dec 2026 19:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571832;
-	bh=SGek6Bjz5eZ4YKVG9svhkSlZ158fTfHYH8GfJrOFXtU=;
+	s=k20260515; t=1798571833;
+	bh=FJsr70EWMx6MlaGhV/3QaKAlAOTZk+5fu7EW+LM18M4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OQ0xhOXlEXz44OQHw9AvNHjeD0d7fIYLtdS+G67o7uUmfqlROdD+qBMM1Qf/5c718
-	 lGnigM1rcRhRWr5XU9X8z5GQDi2WRS4YR/1VGsowgO/sGRRyPesdyCOhu7YJhDiTrc
-	 Y1CyY4X3Y5bhzRvgm2YDtA9sjrIL3XgeFDFU9uTXhEq5RdMHe2bySZwCvALqjRobzp
-	 7w427nmdRm5mC/+bDIKy0iEoLsediMgAFhDsTSjUSu1OhN5fKI4Tgd/GFUHVTak94d
-	 tPZ3NmE0jDh2BKef8fPcFkniFOQv1CM10cU7DF+9a0/GCqIawVncN9krAsip4B6hBt
-	 7hxI1qKzUNzYw==
+	b=LLvJn0esJMGtcReo+U6afd8EW6VRF8JTHLvb6o7kY43FqbWMEbsLFC94nBdLYUUhC
+	 oajrJFsSikcupejDvxCPe/Mg2Bo4k0C3Jqdb6Z46DzqsJtG0qwQuDH05DTqcYo9YlL
+	 eaQZJPJCGNUjToc5q2JTE8eSNK9fbsVEThZ7O9sghJS4xyX42Xn9/MB605/7cg3COA
+	 iiikkJyD7YWtC9uoYOF0YytnjkdLEQT1WIS/uC4BErwCwf2wAbH2KJKSTenrohpCrt
+	 0izgz4kmmIV1sBGNu3ZkSaw5NOF8j7R5J0PvjuHdbJ4so8KFW53Qz5+WMh6h+bRcDh
+	 mCcHtn+UcddzQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,9 +48,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 17/28] KVM: selftests: Replace kvm_pick_random_cpu() with kvm_pick_random_cpus()
-Date: Tue, 29 Dec 2026 19:16:33 +0000
-Message-ID: <20261229191644.694646-18-yosry@kernel.org>
+Subject: [PATCH 18/28] KVM: selftests: Test vCPU migration across CPUs in pmu_exits_test
+Date: Tue, 29 Dec 2026 19:16:34 +0000
+Message-ID: <20261229191644.694646-19-yosry@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229191644.694646-1-yosry@kernel.org>
 References: <20261229191644.694646-1-yosry@kernel.org>
@@ -65,131 +65,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace kvm_pick_random_cpu() with __kvm_pick_random_cpus(), which picks
-up to @nr_cpus distinct random CPUs from a caller-supplied cpu_set_t
-without mutating it, and kvm_pick_random_cpus(), which picks from the
-current task's allowed CPU mask.
+Extend pmu_exits_test to verify that vCPU migration across physical CPUs
+preserves live guest PMU state across PIO exits, for both mediated and
+legacy vPMUs.
 
-Update pin_task_to_random_cpu() and hardware_disable_test to use the new
-helpers, eliminating open-coded sched_getaffinity()/CPU_CLR() loops.
-Upcoming PMU selftests will also use these helpers.
+Pin the vCPU to alternating CPUs on every PIO exit while guest counters
+are actively counting instructions and branches retired, and verify that
+the guest's counts remain accurate across migrations.  Skip the migration
+subtest if fewer than two online CPUs are available.
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- .../selftests/kvm/hardware_disable_test.c     | 14 +++------
- .../testing/selftests/kvm/include/kvm_util.h  |  9 ++++--
- tools/testing/selftests/kvm/lib/kvm_util.c    | 31 ++++++++++++++++++-
- 3 files changed, 41 insertions(+), 13 deletions(-)
+ .../selftests/kvm/x86/pmu_exits_test.c        | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/kvm/hardware_disable_test.c b/tools/testing/selftests/kvm/hardware_disable_test.c
-index ef004afd74a53..715199e57f538 100644
---- a/tools/testing/selftests/kvm/hardware_disable_test.c
-+++ b/tools/testing/selftests/kvm/hardware_disable_test.c
-@@ -126,20 +126,16 @@ void wait_for_child_setup(pid_t pid)
- 
- int main(int argc, char **argv)
- {
--	cpu_set_t allowed_cpu_set;
--	int s, r, cpu, i;
-+	int cpus[NR_VCPUS];
-+	int s, r, nr_cpus, i;
- 	pid_t pid;
- 
- 	/* PowerPC PAPR L0 cannot guarantee 512 overlapping H_GUEST_CREATE from fork+SIGKILL. */
- 	TEST_REQUIRE(!kvm_is_ppc_pseries_lpar());
- 
--	kvm_sched_getaffinity(0, sizeof(cpu_set_t), &allowed_cpu_set);
--
--	for (i = 0; i < NR_VCPUS && CPU_COUNT(&allowed_cpu_set); i++) {
--		cpu = kvm_pick_random_cpu(&allowed_cpu_set);
--		CPU_CLR(cpu, &allowed_cpu_set);
--		CPU_SET(cpu, &threads_cpu_set);
--	}
-+	nr_cpus = kvm_pick_random_cpus(cpus, NR_VCPUS);
-+	for (i = 0; i < nr_cpus; i++)
-+		CPU_SET(cpus[i], &threads_cpu_set);
- 
- 	sem = sem_open("vm_sem", O_CREAT | O_EXCL, 0644, 0);
- 	sem_unlink("vm_sem");
-diff --git a/tools/testing/selftests/kvm/include/kvm_util.h b/tools/testing/selftests/kvm/include/kvm_util.h
-index 20358e4bf119a..a01ce2cffc1df 100644
---- a/tools/testing/selftests/kvm/include/kvm_util.h
-+++ b/tools/testing/selftests/kvm/include/kvm_util.h
-@@ -1301,7 +1301,9 @@ struct kvm_vcpu *vm_recreate_with_one_vcpu(struct kvm_vm *vm);
- 
- void kvm_set_files_rlimit(u32 nr_vcpus);
- 
--int kvm_pick_random_cpu(cpu_set_t *possible_cpus);
-+int __kvm_pick_random_cpus(const cpu_set_t *possible_cpus, int *cpus,
-+			   int nr_cpus);
-+int kvm_pick_random_cpus(int *cpus, int nr_cpus);
- 
- int __pin_task_to_cpu(pthread_t task, int cpu);
- 
-@@ -1313,11 +1315,12 @@ static inline void pin_task_to_cpu(pthread_t task, int cpu)
- 	TEST_ASSERT(!r, "Failed to set thread affinity to pCPU '%u'", cpu);
- }
- 
--static inline int pin_task_to_random_cpu(pthread_t task, cpu_set_t *possible_cpus)
-+static inline int pin_task_to_random_cpu(pthread_t task,
-+					 const cpu_set_t *possible_cpus)
- {
- 	int cpu;
- 
--	cpu = kvm_pick_random_cpu(possible_cpus);
-+	TEST_ASSERT_EQ(__kvm_pick_random_cpus(possible_cpus, &cpu, 1), 1);
- 	pin_task_to_cpu(task, cpu);
- 	return cpu;
- }
-diff --git a/tools/testing/selftests/kvm/lib/kvm_util.c b/tools/testing/selftests/kvm/lib/kvm_util.c
-index b73a7bfe85312..3e781a95d2c53 100644
---- a/tools/testing/selftests/kvm/lib/kvm_util.c
-+++ b/tools/testing/selftests/kvm/lib/kvm_util.c
-@@ -721,7 +721,7 @@ void kvm_print_vcpu_pinning_help(void)
- 	       "     (default: no pinning)\n", name, name);
- }
- 
--int kvm_pick_random_cpu(cpu_set_t *possible_cpus)
-+static int __kvm_pick_random_cpu(const cpu_set_t *possible_cpus)
- {
- 	int target_idx;
- 	int nr_cpus;
-@@ -740,6 +740,35 @@ int kvm_pick_random_cpu(cpu_set_t *possible_cpus)
- 	return -1;
- }
- 
-+/*
-+ * Pick up to @nr_cpus distinct random CPUs from @possible_cpus into @cpus
-+ * without modifying @possible_cpus, returning the number of CPUs picked.
-+ */
-+int __kvm_pick_random_cpus(const cpu_set_t *possible_cpus, int *cpus,
-+			   int nr_cpus)
-+{
-+	cpu_set_t mask = *possible_cpus;
-+	int i;
+diff --git a/tools/testing/selftests/kvm/x86/pmu_exits_test.c b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+index fb3e52ce3a3fa..cdbd192534f75 100644
+--- a/tools/testing/selftests/kvm/x86/pmu_exits_test.c
++++ b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+@@ -2,6 +2,9 @@
+ /*
+  * Copyright (C) 2026, Google LLC.
+  */
++#include <sched.h>
 +
-+	for (i = 0; i < nr_cpus && CPU_COUNT(&mask); i++) {
-+		cpus[i] = __kvm_pick_random_cpu(&mask);
-+		CPU_CLR(cpus[i], &mask);
++#include "kvm_syscalls.h"
+ #include "kvm_util.h"
+ #include "pmu.h"
+ #include "processor.h"
+@@ -203,7 +206,7 @@ static void guest_code(u8 nr_host_gp_counters)
+ 	GUEST_DONE();
+ }
+ 
+-static void test_pmu_exits(u8 nr_guest_gp_counters)
++static void __test_pmu_exits(u8 nr_guest_gp_counters, const int *cpus)
+ {
+ 	u8 nr_host_gp_counters = kvm_pmu_nr_gp_counters();
+ 	unsigned int nr_pio_exits = 0;
+@@ -215,12 +218,17 @@ static void test_pmu_exits(u8 nr_guest_gp_counters)
+ 	vcpu_set_pmu_nr_gp_counters(vcpu, nr_guest_gp_counters);
+ 	vcpu_args_set(vcpu, 1, nr_host_gp_counters);
+ 
++	if (cpus)
++		pin_self_to_cpu(cpus[0]);
++
+ 	for (;;) {
+ 		vcpu_run(vcpu);
+ 		TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
+ 
+ 		if (vcpu->run->io.port == TEST_PIO_PORT) {
+ 			nr_pio_exits++;
++			if (cpus)
++				pin_self_to_cpu(cpus[nr_pio_exits & 1]);
+ 			continue;
+ 		}
+ 
+@@ -240,6 +248,26 @@ static void test_pmu_exits(u8 nr_guest_gp_counters)
+ 	kvm_vm_free(vm);
+ }
+ 
++static void test_pmu_exits(u8 nr_guest_gp_counters)
++{
++	__test_pmu_exits(nr_guest_gp_counters, NULL);
++}
++
++static void test_pmu_exits_migration(u8 nr_guest_gp_counters)
++{
++	cpu_set_t orig_mask;
++	int cpus[2];
++
++	if (kvm_pick_random_cpus(cpus, 2) < 2) {
++		pr_info("Skipping %s: < 2 online CPUs\n", __func__);
++		return;
 +	}
-+	return i;
++
++	kvm_sched_getaffinity(0, sizeof(orig_mask), &orig_mask);
++	__test_pmu_exits(nr_guest_gp_counters, cpus);
++	kvm_sched_setaffinity(0, sizeof(orig_mask), &orig_mask);
 +}
 +
-+/*
-+ * Pick up to @nr_cpus distinct random CPUs from the task's allowed CPU mask
-+ * into @cpus, returning the number of CPUs picked.
-+ */
-+int kvm_pick_random_cpus(int *cpus, int nr_cpus)
-+{
-+	cpu_set_t mask;
-+
-+	kvm_sched_getaffinity(0, sizeof(mask), &mask);
-+	return __kvm_pick_random_cpus(&mask, cpus, nr_cpus);
-+}
-+
- void kvm_parse_vcpu_pinning(const char *pcpus_string, u32 vcpu_to_pcpu[],
- 			    int nr_vcpus)
+ int main(int argc, char *argv[])
  {
+ 	u8 nr_host_gp_counters;
+@@ -260,5 +288,7 @@ int main(int argc, char *argv[])
+ 	if (nr_host_gp_counters > MIN_GP_COUNTERS)
+ 		test_pmu_exits(MIN_GP_COUNTERS);
+ 
++	test_pmu_exits_migration(nr_host_gp_counters);
++
+ 	return 0;
+ }
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
