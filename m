@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571833;
-	b=KrWfHU/Yc4vnMc4jjRam1bbu2BBQ+VO5TPyWaftGpxasGFQLvVp0pxUgXdYoEsecHrKe
-	 3bBBRhY7LTHDzPZsznLXBbggJ5vcNrhrcnkA3gK4W52kOkEZ+TT6y4elVfRbWmUF0vvpg
-	 EdRPs2cv3RbcVjb4Jd9kVuy0C0d93bTDhIcqVo1V4FmueECU/Fjw7+/m+OoX03KTeDUOM
-	 AcQsctRBqfZulerqXFLtEQAaDh2CC7hHFY+OkR+aA39Pu/Dy77s2BCUiv0iYLB/WUeMoo
-	 XIuue3F9hvGxrV9yVqqZkhnReRXXJVAG3M+ph2doNj9ONeS+X7INinTscQ2lZjkJY9g==
+	t=1798571834;
+	b=zIm8Poc8e6ekqTEvEzsTIQ3M86jZKHem2CRK6wOSJj0c+z5GilZgM7F11tFWLnEHIBUQ
+	 LyVEYc0J2Qjnud06Ur90/8I/ihJBFQtcdWRlUZ25TCIbVPB6Mmmw2wEbIR7WWKnJkhXTM
+	 aguCUiaUl90C9+G7WrgTIs/872Bq7FeYFN+Nprz6+m1LB1RZoGYRyoSqWAPxXpWgZhGZc
+	 TA1MenQsLPtzlyvAz6OWlr6AcvlJy6Kv1oxTR3tfWDkFBLuXdKU9fqoSezGjuZ6PW3jiE
+	 o4hi2k4bDMlKGjJVEa9RpSct7fyZRzg32Ktf4WfsyGnyBWSHD2bry4wLmXkXvZGyVDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571834;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FJsr70EWMx6MlaGhV/3QaKAlAOTZk+5fu7EW+LM18M4=;
-	b=HRPAIfgz59GNSP/rYo2VOJjIr62xFazWd544gkoYyUzAuumgpvAIU9QYVeKajgqm3BOr
-	 y5bhVEj5cpRRH8tbdRWNGrLmZ/HZEjJHhS0K1iScymzjGWOo8uOzGY0ZQPtYTO1g15bfB
-	 GcQIW0kzA42yyP79DYWMNn0m7/fZow90lwNCa5Vjm6PfeGiNtc71ul3Rk9amwV3LgyELy
-	 JC4lLsa+KwyKROW3fm5EiYUlqBqja3K9FmJ9WsHyWTYoXcWH3Yf0IDV4WUZSjMQ/ong7d
-	 UNpfR/2SnWPAq0NwqoQMog3O3bKyEoS0oaLwjjVUriwS2JDLRT4OL7gq3GY1X79uMNg==
+	bh=7OurNkrIS/R0oDght0Jq8zZncVvU+KSw95FOZh43BdY=;
+	b=fOqj5ynN8lIZL63kPY/B/FOVJ4pXe0Hphgf2IG9bMQ12VlKC8b1Ds9v3BXXSgCYfOPnG
+	 gVTzgrp7Fvyj5tllruvYpTHhVEQ3dQeyWb8sDxZiSxGrrBpzEoh6FUsuxFjiEnaFX6RjX
+	 8/3U7FK+OkOsDkoGW9l91Qd/dnGYFfnMgackggh9/YITtKkFnXMZuPwX79LW/h3J6jZfK
+	 XFHIhsCeKwpTz7bbI9zXN1WqcNtNXvKJSMUBz7buB26VhZabigoGuZs7bSyLC77trPGUQ
+	 s2DOdz6aatB191pFWAUW1iGLi0O8bcvoIVBGnigtkKluU/OTluvQY8KE0Ip/rzxVNvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLvJn0es;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7lxEHuN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3496B607F6F4;
-	Tue, 29 Dec 2026 19:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2429F606A6B8;
+	Tue, 29 Dec 2026 19:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLvJn0es
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90F01F000D9;
-	Tue, 29 Dec 2026 19:17:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7lxEHuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63C91F000DD;
+	Tue, 29 Dec 2026 19:17:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571833;
-	bh=FJsr70EWMx6MlaGhV/3QaKAlAOTZk+5fu7EW+LM18M4=;
+	s=k20260515; t=1798571834;
+	bh=7OurNkrIS/R0oDght0Jq8zZncVvU+KSw95FOZh43BdY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LLvJn0esJMGtcReo+U6afd8EW6VRF8JTHLvb6o7kY43FqbWMEbsLFC94nBdLYUUhC
-	 oajrJFsSikcupejDvxCPe/Mg2Bo4k0C3Jqdb6Z46DzqsJtG0qwQuDH05DTqcYo9YlL
-	 eaQZJPJCGNUjToc5q2JTE8eSNK9fbsVEThZ7O9sghJS4xyX42Xn9/MB605/7cg3COA
-	 iiikkJyD7YWtC9uoYOF0YytnjkdLEQT1WIS/uC4BErwCwf2wAbH2KJKSTenrohpCrt
-	 0izgz4kmmIV1sBGNu3ZkSaw5NOF8j7R5J0PvjuHdbJ4so8KFW53Qz5+WMh6h+bRcDh
-	 mCcHtn+UcddzQ==
+	b=Q7lxEHuNSSgIa96oNDtL8h2UJvA/cdbWyMggaPoyN4Z2MMrUqfrry2NXRFL4EY9bX
+	 sEVdnhFerD4FZwFTmKqF6gy+w1STXrNeC6Z7PpiP9Al6ItpFufmHga9qVxegieWVvN
+	 lLesb+bRCFJUUrJnDew0rxTZs57+lSC4GRnzY3ycqUGMKLF82vT8rDygv9rN00oxeL
+	 jBmxwABUormK19CyZvZj4jWiKHyS5u/yGaM4Dqw9xtQ9nMEV1aGU6Oowoz0bhKd++R
+	 /nE4SKIt3Kp+JQFcAXC9qbe8H5tz+dmhbplHoz75fW/OHeziTAxzR8Humj1RmrOcO6
+	 l/NXAfpdaKI4Q==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,9 +48,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 18/28] KVM: selftests: Test vCPU migration across CPUs in pmu_exits_test
-Date: Tue, 29 Dec 2026 19:16:34 +0000
-Message-ID: <20261229191644.694646-19-yosry@kernel.org>
+Subject: [PATCH 20/28] KVM: selftests: Test full-width and legacy PMC writes in pmu_state_test
+Date: Tue, 29 Dec 2026 19:16:36 +0000
+Message-ID: <20261229191644.694646-21-yosry@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229191644.694646-1-yosry@kernel.org>
 References: <20261229191644.694646-1-yosry@kernel.org>
@@ -65,94 +65,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extend pmu_exits_test to verify that vCPU migration across physical CPUs
-preserves live guest PMU state across PIO exits, for both mediated and
-legacy vPMUs.
+Extend pmu_state_test to test both with and without full-width writes on
+Intel, and set upper bits (bits 32 and 33) on the guest-written and
+host-written PMC values to verify full-width vs. legacy behavior.
 
-Pin the vCPU to alternating CPUs on every PIO exit while guest counters
-are actively counting instructions and branches retired, and verify that
-the guest's counts remain accurate across migrations.  Skip the migration
-subtest if fewer than two online CPUs are available.
+Clearing PMU_CAP_FW_WRITES in MSR_IA32_PERF_CAPABILITIES causes the PMC
+MSR helpers to select legacy MSR_IA32_PERFCTR0, while setting it selects
+full-width MSR_IA32_PMC0.  On legacy MSR_IA32_PERFCTR0, guest writes
+ignore bits 63:32 and sign-extend from bit 31, whereas host-initiated
+KVM_SET_MSRS skips sign-extension and writes the full hardware counter
+width (GP_COUNTER_BITS).  Verify that guest writes drop bit 32 on legacy
+MSR_IA32_PERFCTR0 while preserving it on MSR_IA32_PMC0 and AMD, and that
+host KVM_SET_MSRS writes preserve bit 33 through both legacy and
+full-width MSRs.
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- .../selftests/kvm/x86/pmu_exits_test.c        | 32 ++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+ .../selftests/kvm/x86/pmu_state_test.c        | 49 +++++++++++++++----
+ 1 file changed, 39 insertions(+), 10 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/x86/pmu_exits_test.c b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
-index fb3e52ce3a3fa..cdbd192534f75 100644
---- a/tools/testing/selftests/kvm/x86/pmu_exits_test.c
-+++ b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
-@@ -2,6 +2,9 @@
- /*
-  * Copyright (C) 2026, Google LLC.
-  */
-+#include <sched.h>
+diff --git a/tools/testing/selftests/kvm/x86/pmu_state_test.c b/tools/testing/selftests/kvm/x86/pmu_state_test.c
+index 35fc845abd1e0..921e04553fe7e 100644
+--- a/tools/testing/selftests/kvm/x86/pmu_state_test.c
++++ b/tools/testing/selftests/kvm/x86/pmu_state_test.c
+@@ -28,8 +28,13 @@ static void guest_code(void)
+ 	wrmsr(pmu_global_ctrl_msr(), 0);
+ 	wrmsr(pmu_global_status_clr_msr(), rdmsr(pmu_global_status_msr()));
+ 
+-	/* Stage 0: stopped counter with a known guest-written value. */
+-	wrmsr(pmc_msr, GUEST_PMC_MAGIC);
++	/*
++	 * Stage 0: stopped counter with a known guest-written value.  Bit 32 is
++	 * set to test full-width guest writes on MSR_IA32_PMC0 and AMD, while
++	 * legacy MSR_IA32_PERFCTR0 ignores bits 63:32 and sign-extends bit 31
++	 * (which is 0).
++	 */
++	wrmsr(pmc_msr, BIT_ULL(32) | GUEST_PMC_MAGIC);
+ 
+ 	/* Host verifies the stopped counter's guest-written value. */
+ 	GUEST_SYNC(0);
+@@ -39,6 +44,9 @@ static void guest_code(void)
+ 	 * first counted instruction wraps the counter and sets PMC's overflow
+ 	 * bit in GLOBAL_STATUS without generating a PMI (EVENTSEL_INT is
+ 	 * clear), leaving the counter active across GUEST_SYNC(1).
++	 *
++	 * Writing pmu_counter_mask(PMC) works on legacy MSR_IA32_PERFCTR0
++	 * too because bit 31 is set and sign-extends back to all-ones.
+ 	 */
+ 	wrmsr(pmc_msr, pmu_counter_mask(PMC));
+ 	wrmsr(eventsel_msr, active_pmc_eventsel());
+@@ -47,15 +55,15 @@ static void guest_code(void)
+ 
+ 	/*
+ 	 * Host verifies active overflow state, clears controls/status, and
+-	 * writes HOST_PMC_MAGIC.
++	 * writes BIT_ULL(33) | HOST_PMC_MAGIC.
+ 	 */
+ 	GUEST_SYNC(1);
+ 
+ 	GUEST_ASSERT_EQ(rdmsr(pmu_global_ctrl_msr()), 0);
+ 	GUEST_ASSERT_EQ(rdmsr(pmu_global_status_msr()), 0);
+ 	GUEST_ASSERT_EQ(rdmsr(eventsel_msr), 0);
+-	GUEST_ASSERT_EQ(rdmsr(pmc_msr), HOST_PMC_MAGIC);
+-	GUEST_ASSERT_EQ(_rdpmc(PMC), HOST_PMC_MAGIC);
++	GUEST_ASSERT_EQ(rdmsr(pmc_msr), BIT_ULL(33) | HOST_PMC_MAGIC);
++	GUEST_ASSERT_EQ(_rdpmc(PMC), BIT_ULL(33) | HOST_PMC_MAGIC);
+ 
+ 	/*
+ 	 * Stage 2: host sets PMC's overflow bit in GLOBAL_STATUS via
+@@ -75,11 +83,20 @@ static void handle_sync(struct kvm_vcpu *vcpu, int stage)
+ {
+ 	u32 pmc_msr = vcpu_pmc_msr(vcpu, PMC);
+ 	u32 eventsel_msr = vcpu_eventsel_msr(vcpu, PMC);
+-	u64 val;
++	u64 expected_guest_val, val;
+ 
+ 	switch (stage) {
+ 	case 0:
+-		TEST_ASSERT_EQ(vcpu_get_msr(vcpu, pmc_msr), GUEST_PMC_MAGIC);
++		/*
++		 * Guest writes to legacy MSR_IA32_PERFCTR0 ignore bits 63:32
++		 * and sign-extend bit 31 (0 here), so bit 32 must be dropped.
++		 */
++		if (pmc_msr == MSR_IA32_PERFCTR0)
++			expected_guest_val = GUEST_PMC_MAGIC;
++		else
++			expected_guest_val = BIT_ULL(32) | GUEST_PMC_MAGIC;
 +
-+#include "kvm_syscalls.h"
- #include "kvm_util.h"
- #include "pmu.h"
- #include "processor.h"
-@@ -203,7 +206,7 @@ static void guest_code(u8 nr_host_gp_counters)
- 	GUEST_DONE();
++		TEST_ASSERT_EQ(vcpu_get_msr(vcpu, pmc_msr), expected_guest_val);
+ 		break;
+ 	case 1:
+ 		TEST_ASSERT_EQ(vcpu_get_msr(vcpu, eventsel_msr),
+@@ -104,7 +121,12 @@ static void handle_sync(struct kvm_vcpu *vcpu, int stage)
+ 		vcpu_set_msr(vcpu, pmu_global_ctrl_msr(), 0);
+ 		vcpu_set_msr(vcpu, pmu_global_status_msr(), 0);
+ 		vcpu_set_msr(vcpu, eventsel_msr, 0);
+-		vcpu_set_msr(vcpu, pmc_msr, HOST_PMC_MAGIC);
++
++		/*
++		 * Bit 33 verifies host-initiated KVM_SET_MSRS writes full-width
++		 * values even through legacy MSR_IA32_PERFCTR0.
++		 */
++		vcpu_set_msr(vcpu, pmc_msr, BIT_ULL(33) | HOST_PMC_MAGIC);
+ 		break;
+ 	case 2:
+ 		vcpu_set_msr(vcpu, pmu_global_status_msr(), BIT_ULL(PMC));
+@@ -114,7 +136,7 @@ static void handle_sync(struct kvm_vcpu *vcpu, int stage)
+ 	}
  }
  
--static void test_pmu_exits(u8 nr_guest_gp_counters)
-+static void __test_pmu_exits(u8 nr_guest_gp_counters, const int *cpus)
+-static void test_live_pmu_state(void)
++static void test_live_pmu_state(bool fw_writes)
  {
- 	u8 nr_host_gp_counters = kvm_pmu_nr_gp_counters();
- 	unsigned int nr_pio_exits = 0;
-@@ -215,12 +218,17 @@ static void test_pmu_exits(u8 nr_guest_gp_counters)
- 	vcpu_set_pmu_nr_gp_counters(vcpu, nr_guest_gp_counters);
- 	vcpu_args_set(vcpu, 1, nr_host_gp_counters);
+ 	struct kvm_vcpu *vcpu;
+ 	struct kvm_vm *vm;
+@@ -122,6 +144,9 @@ static void test_live_pmu_state(void)
+ 	int stage = 0;
  
-+	if (cpus)
-+		pin_self_to_cpu(cpus[0]);
-+
+ 	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
++	if (kvm_cpu_has(X86_FEATURE_PDCM))
++		vcpu_set_msr(vcpu, MSR_IA32_PERF_CAPABILITIES,
++			     fw_writes ? PMU_CAP_FW_WRITES : 0);
+ 
  	for (;;) {
  		vcpu_run(vcpu);
- 		TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
+@@ -153,7 +178,11 @@ int main(int argc, char *argv[])
+ 	TEST_REQUIRE(kvm_pmu_has_global_ctrl());
+ 	TEST_REQUIRE(kvm_pmu_nr_gp_counters() >= 1);
+ 	TEST_REQUIRE(kvm_pmu_has_insns_retired());
++	TEST_REQUIRE(pmu_info.GP_COUNTER_BITS > 33);
++
++	test_live_pmu_state(false);
++	if (kvm_cpu_has(X86_FEATURE_PDCM))
++		test_live_pmu_state(true);
  
- 		if (vcpu->run->io.port == TEST_PIO_PORT) {
- 			nr_pio_exits++;
-+			if (cpus)
-+				pin_self_to_cpu(cpus[nr_pio_exits & 1]);
- 			continue;
- 		}
- 
-@@ -240,6 +248,26 @@ static void test_pmu_exits(u8 nr_guest_gp_counters)
- 	kvm_vm_free(vm);
- }
- 
-+static void test_pmu_exits(u8 nr_guest_gp_counters)
-+{
-+	__test_pmu_exits(nr_guest_gp_counters, NULL);
-+}
-+
-+static void test_pmu_exits_migration(u8 nr_guest_gp_counters)
-+{
-+	cpu_set_t orig_mask;
-+	int cpus[2];
-+
-+	if (kvm_pick_random_cpus(cpus, 2) < 2) {
-+		pr_info("Skipping %s: < 2 online CPUs\n", __func__);
-+		return;
-+	}
-+
-+	kvm_sched_getaffinity(0, sizeof(orig_mask), &orig_mask);
-+	__test_pmu_exits(nr_guest_gp_counters, cpus);
-+	kvm_sched_setaffinity(0, sizeof(orig_mask), &orig_mask);
-+}
-+
- int main(int argc, char *argv[])
- {
- 	u8 nr_host_gp_counters;
-@@ -260,5 +288,7 @@ int main(int argc, char *argv[])
- 	if (nr_host_gp_counters > MIN_GP_COUNTERS)
- 		test_pmu_exits(MIN_GP_COUNTERS);
- 
-+	test_pmu_exits_migration(nr_host_gp_counters);
-+
+-	test_live_pmu_state();
  	return 0;
  }
 -- 
