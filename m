@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507848;
-	b=FGwIlPpD+8tZDNG0zalCUgXnPRr+F0WU6gUUwRxflidwGIOYgXc5qyKzRBU3O80A7Brh
-	 EyFmMWK5LrflZu1MU9p4bgaowpd9u9fr8ZRozsrUjcOnDLtYvxgoNd5NHPXW1TZ2J+sXh
-	 Evgbf57+Y8Cku7uvCJ7PNdjfTEboaqBuS6mxcXTqkNJHSlDZtlvfPt5DdqstdQrPHZzsg
-	 6SMvTCtzsHClwgpX4ilDYtc90gUqdDbAno2aVQZvyIAU8Y1/XDyt1pbwQBa/CUfA/G3zt
-	 JJT3De7Qu7Xl72tOLCZKDbuaWUUMihWpK9AGAPFpFG3muBf7W2foCQHq/zAeCKOIsHQ==
+	t=1798507861;
+	b=n5wil28mD3xsgvWSAHCsj+GWlD3JC6yIqxmXkLRCPNmnBiAyGvuIozfeIPCjrh87UCBZ
+	 LuKyEFY7MhqU9Obsch4fUj7nAQd91H6FOvK1nD6x+UQqNNjcTEd1t6gfqg1LsJ1G94KW1
+	 f1ZG8jU7uPn+kN3R3Yj/J2qsSKLEMbw0m1VTf0174HmXFWncT9iXAtKAQjwJAbgUVc1ov
+	 UlaamD3vYUNFXsKwSqcGaxN72q24AdJ99Taff3XQqSZToG8qpl9xbEN3UDq0ZwwAqNQSY
+	 k8CGTxRJSjZEnNyd5ODUp1E9wB3aoeN+vzsY2b+bag0tFO2VMniNDFGabRfmoD0BIdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=88ta9qPogMPVY6qcJFA/Fi7taPIHy89/Cdl/cqs6Xf4=;
-	b=wmHYDfsR60mZPeFlI3hWuMz0YteVGgpm6W2CSI2TIseoFV6CyqwSBvqonr+NS0aSyfmX
-	 sfZw+IZfLxmBW7OugCmzjqy1qHr8sasqZyXAAn5/hmiS18YQsSep1UJkPCkxVGk46/act
-	 kPyiupM7Q9hT4+884I3oj8wiIfHTLxKauvTuH3ofbqh49VVSg1W9K1nI8/ljrVItN+cfL
-	 Vx7oxJyRo2hNEA9SKsykTQqnXa/t44yQ8mxiPoEvFP2rvJAe1Yk12NvTWTX9bzjNAnYrU
-	 b+brCdjSqqkiu/L56F8gowyEYYrAVUojsOZM0h/JQi4P5R7TU9oIY7ImhEcCk9Gacmg==
+	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
+	b=b8AB24zm/wnQfo8EjrKSW9oC+Wz8cgq9qpP6WhTfkxGSEdtbThYlxMMhJfs+V+qDss8S
+	 zEl7PzwomcZKdGM8lqrzuDD2MROdl8xuxAsv3JVvVC195UqE0jXAgWIBOnndN316SqnZN
+	 +aaxmJiMP/nMvJuTwx2U72itz3dzMYcqdy7xq6HAMEkqAYV66N4kggHkPsIAWL+nhtSzg
+	 DitCwNX1q6N4ltvKMEW6OMlGCp2HjJkP56YX+yc1F3xF/agQ3c1SZGu63nANDCOt5+z7N
+	 oIL7Beu3Zb17Jsh//2+w3BzrRhwnVIsEwobTIfqFWWH3iUJKMLGlC2lr6hWn6VTUBwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9rPYtEh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E2B606A684;
-	Tue, 29 Dec 2026 01:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259F0606A6A8;
+	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9rPYtEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDA11F000D9;
-	Tue, 29 Dec 2026 01:30:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD641F008B4;
+	Tue, 29 Dec 2026 01:30:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507847;
-	bh=88ta9qPogMPVY6qcJFA/Fi7taPIHy89/Cdl/cqs6Xf4=;
+	s=k20260515; t=1798507861;
+	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a9rPYtEh1tEgyS5oDu8a7lTHufXWzYGz3wh2ZOu4VFt8I2ZaXyFxytiPLYb2Warlh
-	 i1xmEWVnCTVjjLSEjhY5dDT/em5exn8z2VW0y4rf9tw4cIQRURULlszpao032hf3IR
-	 SJHow4kYRMijA6MCKDIxSSXr3Fbw+PdjXRElUhDVNBB4wbYCVxBTB0xejq1RvNsmlT
-	 4DJ6a8hD9qCJV1yzJdBvWPhFZ0J9tr+ZldEnRT8rVaejAo8jLg2BnzSRyhzRLX65r5
-	 qso/Rpxys1IeXarVCVRGJvo2eitKSbZkuMIOKk49fclb+syiXTQR7/NnGuGsYGmDBP
-	 6wBh4IWfJuTFA==
+	b=SGFT9Oc8cUl9dA/21giJEfe5ifrKu3I+gvxgQvyp883FCeSuA6cxuxPhpLdez849x
+	 6Rox3QsULUDIRwj8elYZixD6R3JaXnJYLF+6G1814ZJ4URQak5S/MEOAYzUZU0clZ6
+	 cNTCNWWk3R1AW7oDMCEdIN3lDkASTdYLRqTaAJww0p36RzJy4kdmXZqG2iInOTFCJx
+	 EXN1lCEtaBXy702XKpGb8wlSkT86p8i0c5P7+YO2HLiGDsSpSSi3+T5Q9V+SeYLcSL
+	 2uEPztPnbMurFiaqDJYTwxgSwf/Xp2ctgKt2FWsi4BBIoVp2P41braobwtrf75mRYM
+	 k0aKvg3YDW8IQ==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 07/19] x86/smp: Handle deferred WBINVD during kexec wakeup
-Date: Mon, 28 Dec 2026 20:30:07 -0500
-Message-ID: <20261229013019.4014719-8-tatashin@kernel.org>
+Subject: [PATCH v3 11/19] KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD exit
+Date: Mon, 28 Dec 2026 20:30:11 -0500
+Message-ID: <20261229013019.4014719-12-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,145 +103,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During kexec shutdown, smp_kick_mwait_play_dead() wakes offline CPUs
-parked in MWAIT so they halt before the new kernel overwrites memory.
-Currently it checks only for CPUs waiting with clean caches and waits
-for each one sequentially, which skips CPUs with deferred WBINVD and
-serializes wakeups across hundreds of offline cores.
+Without WBINVD exiting, KVM must flush the previous physical CPU when
+a vCPU with non-coherent DMA migrates. This runs with preemption
+disabled, so wbinvd_on_cpu() uses smp_call_function_single() and cannot
+reach a CPU parked in MWAIT. With WBINVD exiting, KVM can instead flush
+dirty offline CPUs on demand during preemptible WBINVD emulation.
 
-Idle deferred CPUs hold only coherent caches because incoherent CPUs
-never defer, so they can halt directly without running WBINVD, matching
-the online CPUs stopped in stop_this_cpu(). However, calling the wakeup
-before stopping the other online CPUs would let a concurrent flush
-caller observe the halt transition and proceed assuming a deferred CPU
-flushed while kexec is still waiting on another offline CPU. Move the
-wakeup in native_stop_other_cpus() after the other online CPUs have
-stopped so no flush caller remains active and kexec avoids forcing an
-unnecessary WBINVD on every offline core.
+On CPUs without WBINVD exiting, inhibit deferral while a VM has
+non-coherent DMA registered. This flushes any already-dirty offline CPUs
+and ensures that a CPU going offline flushes its caches instead of
+leaving them dirty in MWAIT.
 
-Signal both waiting and deferred CPUs up front in a first pass, then
-wait for them to halt in parallel. Extend the wait to a single shared
-timeout across non-stuck deferred CPUs in case an on-demand WBINVD
-started earlier is still in flight, and touch the NMI watchdog
-periodically while spinning with interrupts disabled.
+When the VM loses its last non-coherent device, wait for an RCU grace
+period if deferral is active so in-flight vCPU loads finish before
+deferral resumes. Keep the wait per VM so re-enabling stays lockless
+without risking a global 1-to-0 ABA race.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/kernel/smp.c     | 13 +++++++---
- arch/x86/kernel/smpboot.c | 54 +++++++++++++++++++++++++++++++--------
- 2 files changed, 53 insertions(+), 14 deletions(-)
+ arch/x86/kvm/x86.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/smp.c b/arch/x86/kernel/smp.c
-index 985103cab16c..90cfda77cfe7 100644
---- a/arch/x86/kernel/smp.c
-+++ b/arch/x86/kernel/smp.c
-@@ -161,10 +161,6 @@ static void native_stop_other_cpus(int wait)
- 	if (!atomic_try_cmpxchg(&stopping_cpu, &old_cpu, this_cpu))
- 		return;
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index 8b07d582e7dc..411fb9c34183 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -10731,14 +10731,24 @@ static void kvm_noncoherent_dma_assignment_start_or_stop(struct kvm *kvm)
  
--	/* For kexec, ensure that offline CPUs are out of MWAIT and in HLT */
--	if (kexec_in_progress)
--		smp_kick_mwait_play_dead();
--
- 	/*
- 	 * 1) Send an IPI on the reboot vector to all other CPUs.
- 	 *
-@@ -230,6 +226,15 @@ static void native_stop_other_cpus(int wait)
- 			udelay(1);
- 	}
- 
-+	/*
-+	 * For kexec, ensure offline CPUs are out of MWAIT and in HLT. Run
-+	 * after stopping other online CPUs so a concurrent flush caller
-+	 * cannot observe the HLT transition and proceed assuming an offline
-+	 * CPU with deferred WBINVD flushed its caches.
-+	 */
-+	if (kexec_in_progress)
-+		smp_kick_mwait_play_dead();
-+
- 	local_irq_save(flags);
- 	disable_local_APIC();
- 	mcheck_cpu_clear(this_cpu_ptr(&cpu_info));
-diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
-index c78eee9cc8b6..e93a967f42c7 100644
---- a/arch/x86/kernel/smpboot.c
-+++ b/arch/x86/kernel/smpboot.c
-@@ -139,6 +139,9 @@ static DEFINE_PER_CPU_ALIGNED(struct mwait_cpu_dead, mwait_cpu_dead);
- #define MWAIT_DEAD_TIMEOUT_US		(30 * USEC_PER_SEC)
- /* Coarse post-timeout poll; avoids hrtimer churn if an AP stays wedged. */
- #define MWAIT_DEAD_STUCK_POLL_MS	20
-+/* Per-CPU poll step and wait budget while kicking MWAIT CPUs on kexec. */
-+#define MWAIT_DEAD_KEXEC_POLL_US	5
-+#define MWAIT_DEAD_KEXEC_WAIT_US	(5 * USEC_PER_MSEC)
- 
- static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
- /*
-@@ -1834,24 +1837,55 @@ noinstr void __noreturn mwait_play_dead(unsigned int eax_hint)
- void smp_kick_mwait_play_dead(void)
+ void kvm_arch_register_noncoherent_dma(struct kvm *kvm)
  {
- 	u32 newstate = CPUDEAD_MWAIT_KEXEC_HLT;
-+	unsigned int cpu, st, waited_us = 0;
- 	struct mwait_cpu_dead *md;
--	unsigned int cpu, i;
- 
- 	for_each_cpu_andnot(cpu, cpu_present_mask, cpu_online_mask) {
- 		md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+		/*
-+		 * Order after the AP's release store so KEXEC_HLT cannot
-+		 * precede and be clobbered by its md->control = WAIT store.
-+		 */
-+		st = smp_load_acquire(&md->status);
-+		if (st == CPUDEAD_MWAIT_WAIT || st == CPUDEAD_MWAIT_DEFER)
-+			WRITE_ONCE(md->control, newstate);
-+	}
- 
--		/* Does it sit in mwait_play_dead() ? */
--		if (READ_ONCE(md->status) != CPUDEAD_MWAIT_WAIT)
--			continue;
-+	for_each_cpu_andnot(cpu, cpu_present_mask, cpu_online_mask) {
-+		unsigned int limit_us = waited_us + MWAIT_DEAD_KEXEC_WAIT_US;
- 
--		/* Wait up to 5ms */
--		for (i = 0; READ_ONCE(md->status) != newstate && i < 1000; i++) {
--			/* Bring it out of mwait */
--			WRITE_ONCE(md->control, newstate);
--			udelay(5);
-+		md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+		for (;;) {
-+			/* Same ordering as above before re-writing control. */
-+			st = smp_load_acquire(&md->status);
-+			if (st != CPUDEAD_MWAIT_WAIT && st != CPUDEAD_MWAIT_DEFER)
-+				break;
-+			/*
-+			 * Catch an AP that published status after the first
-+			 * pass without re-dirtying md while it flushes.
-+			 */
-+			if (READ_ONCE(md->control) != newstate)
-+				WRITE_ONCE(md->control, newstate);
-+			/*
-+			 * Share one timeout across non-stuck deferred CPUs so
-+			 * an in-flight WBINVD can finish without waiting that
-+			 * full timeout on CPUs already marked stuck.
-+			 */
-+			if (st == CPUDEAD_MWAIT_DEFER &&
-+			    !READ_ONCE(per_cpu(mwait_dead_stuck, cpu))) {
-+				limit_us = max_t(unsigned int, limit_us,
-+						 MWAIT_DEAD_TIMEOUT_US);
-+			}
-+			if (waited_us >= limit_us)
-+				break;
-+			/* syscore_shutdown() already ran, so avoid ktime. */
-+			udelay(MWAIT_DEAD_KEXEC_POLL_US);
-+			waited_us += MWAIT_DEAD_KEXEC_POLL_US;
-+			if (!(waited_us % USEC_PER_MSEC))
-+				touch_nmi_watchdog();
- 		}
- 
--		if (READ_ONCE(md->status) != newstate)
-+		if (st == CPUDEAD_MWAIT_WAIT || st == CPUDEAD_MWAIT_DEFER)
- 			pr_err_once("CPU%u is stuck in mwait_play_dead()\n", cpu);
- 	}
++	if (!kvm_x86_call(has_wbinvd_exit)())
++		smp_mwait_wbinvd_disable();
+ 	if (atomic_inc_return(&kvm->arch.noncoherent_dma_count) == 1)
+ 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
  }
+ 
+ void kvm_arch_unregister_noncoherent_dma(struct kvm *kvm)
+ {
+-	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count))
++	bool inhibit = !kvm_x86_call(has_wbinvd_exit)();
++
++	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count)) {
+ 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
++		/* Drain per-VM; lockless global 1->0 grace periods race ABA. */
++		if (inhibit && smp_mwait_wbinvd_active())
++			synchronize_rcu();
++	}
++	if (inhibit)
++		smp_mwait_wbinvd_enable();
+ }
+ 
+ bool kvm_arch_has_noncoherent_dma(struct kvm *kvm)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
