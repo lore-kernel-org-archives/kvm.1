@@ -1,46 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=138.2.182.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798530393;
-	b=mIijU6PItEb5qKdB3CyjYGtCHJHn/kacBj2MogsXMlnZ08Qsh1NCdwQiXtFZWQLbol8k
-	 NDq3pbKFnisZVbDpoa8RmYukqjJl5fWfVU5JOyCcyjARvBoR4bCP/64rT0geUQRq91s5F
-	 STcbaub/mi/wZhxburDOJC/+oWoKmwHHNx5+2wGHeeaPUX2MPgfhATYd4jvRbHzROTaur
-	 ztqd9T5eC4NCp6ZLzo2paXwoS+N1A8U8SAqOCKc2/5/4W3xhAyOQ4QiaovH90AtVukVtA
-	 1MiFVvPtPAEjKK+7yyItUPeqZoRpsmLKGs/O9k+AWj8bA5nQsij3prXXLU700MW3JkA==
+	t=1798532243;
+	b=qMgZpXlBmKRIMDgAhOOxrXr8XCEunL778/AFLZqJYdd3m7owu2EqPPCB1V9yZ3rw6XLT
+	 8FBg2lbfuSfoE3o1GqwA6sNuu5XrpcuuDlrE7urcxLta4Bsp7wUphfW9leJMYkRB9Dit9
+	 xzLuXlCM4kG3lBGDwWS/nznutMlEq5X8jwojA6yW230fhWx8pYOpPYc3FsGE4lDGjvBi5
+	 4jV4nBGAG1bZ/u52yqFDcIVFc32FZSnqzfOuQsREunJVigFyn4lcFZSi7VX2zGwkc7mRp
+	 07JJQX6eM/weK/sA7Ra6wYbhiteCy6pVbnpSLjCHk+215h2aZn1MWcuCY66fPo3Xe/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530393;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=O3pnskEcRVDXla8NQB3quu9zgsO5f7DHCjaXH2RCo5c=;
-	b=jP0NofGn+TqN/8RlN7pj2X9zCf7ml1jwi4vK1DE9v0BtVM7Se28bHFK7Vggc9QJ0Nx9r
-	 O3ELFMm97G3NrhvG9NFxkYW8cRxGghlhXUck9jHcG5ilEU3bjrDDwNU1bO1P/YgCyXqxI
-	 1A8gGQ78dcSEL2djd4YIn3ChzDpp8PMdp6ROErE5bLhr4GFZqXNWivj+YHnsMJTOLU2Yj
-	 7b5llTUpBgbrbmJVpl+W9sZ1wH1lqdni5qaQ0oEwNr44KUGdhekEhPqi6CsK8Uovx+WtY
-	 MD0uGT7C1BiAvx1KUVq4g9QGwNP0mjXDcvDn1MIL8I4nADIdv6TlAS3XVmjIS4LJw0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R6Iy5TIz8+mBxwPQIHWCU3kmkNDwBwKpZMXQNoC88zc=;
+	b=AIyCsuXbMZQYCZh40eHmkTIU72Sk40xk8dJwZjcrJTgSm2A0/RifFy7ai4yw7T53s2xh
+	 gawmZ3YbgJZnTxNIBNTI1m7GE+I3Pm6T3/UUfGYON6qxOwLc72qOK02gWvFeTYE5byP6B
+	 5LxLDlmPSVWR8dq/n1h2R4EqUH196PlTFdbnPsKeSLicl/qu0CHz9Yrgn/DW909pV0e61
+	 9eO2xKylIHx5bIx8aop2f0pmjXKivsrjDBG2ZmBuCr1of7Dxt+lNf6BTS1l9EIvfC7lVW
+	 quo5QQY8RWfcLR3DMffts/hYqyQ5IygvnsmAR4d5x2Zh/ObpE6Xo3Dnkngd9RVVEycw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ncti-gba.cn;
-	spf=pass smtp.mailfrom=ncti-gba.cn;
-	arc=none smtp.remote-ip=138.2.182.238
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [138.2.182.238])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 667C3606A31F;
-	Tue, 29 Dec 2026 07:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667C3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
-Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
-	by ud-1 (Coremail) with UTF8SMTPA id MgGowECGj+tAZTNrn1k1AA--.63959S2;
-	Tue, 29 Dec 2026 15:46:20 +0800 (CST)
-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
-To: dmatlack@google.com,
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMnV+gFs;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC645606A31F
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 08:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC645606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMnV+gFs
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38adaf3b69aso6407622eec.0
+        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 00:17:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798532242; x=1799137042; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R6Iy5TIz8+mBxwPQIHWCU3kmkNDwBwKpZMXQNoC88zc=;
+        b=rMnV+gFsfV16blsJlUPYjRyjI3y23y2LBX1sBc0wpApij7g1Ch/jnoNQvH7dqRkApo
+         1NK2xnU70eaqOSVMjjdyEu4Yiek8/9a2tRAbWDYarW/WAxRM/Dd8BRXqSIbQ+zCML8iP
+         0gm6Cehnzbo3f0pkq2Ff1CB+8kAU5gbOX/XtM0z5/LMv5Zv3H1+9DZn7XnS6cCuLE3vy
+         hK+d5CG/dROvf1augxY9HaBhSBrt2lyVbIpb3hYe7wnmd4TVurCjS5dlwsco2aZgXEvo
+         7e76LbbJfN8N33uncTaidvzbiKsYQeti2NuZwAeWX43nzOd9zp14yNHo3zPKYzZf+64b
+         foMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798532242; x=1799137042;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R6Iy5TIz8+mBxwPQIHWCU3kmkNDwBwKpZMXQNoC88zc=;
+        b=iKTii6DDgV8Yrs3S09//MB8N6M3fp0gb35aGdtQmgMwjP30sZ1DIagq6QYzn1y2b1K
+         wZ5hCmh8fR8DObkPRfdTHTMK/CiMu1J1SqgHJcRZ97BW4KBkBM1mo2KE/X96r+9RTpEj
+         d0vANR9lt/r0VTiMa9VGRgr3Z0R1MPz/Gg/dRpazZknJ0/zVd6buQd9RG3NTOXgwU8OM
+         RXUPvl/TEx0kMFEsO75DIJQlHfjjcNobl1tMH1/t0JFaE2KK3hiwlgRWHfbTKyT+XgN5
+         uLny9lD7Ny/eQb9RvtqQMHkYnTzM1KwhCUzJaPXHnmxhNQmHT2C8pVc3yWel7y1+Ux8C
+         6qrA==
+X-Forwarded-Encrypted: i=1; AL+hErFDwtBAR8KvdIx6upyhJ176/Wl3L0fahRy9a/x3nhvN2/25lctcfyGIi2VBDQR8rQFGqrY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxAx0slnR4XbX0fhDp/AQBMCgAhGb6uJI6nF4IgtcWKDzHvolt
+	7RQ8bWLrWk51la6uq31twNbgbK8Czg41mkObgwkbraI3KDTl4ClnXMiN
+X-Gm-Gg: AZFdTZeJGRyIij6bcpKYfkqTluDOm0Q6sd+fwBUn5pASjK8/zoEJ77xDtTN95pDKYMY
+	DdUUquFv8ZThoZ/nsT7Nz80Xm79FvSBnGkrRVt9h+/kc3yvO2u8WeRVY5DHhnrY/xBjmBkgKCiB
+	ei68gbuZTRNpG1xcMuShYh+hieQnJwx/fPkwJmibB4MnwaewoWX8+pkE4L2UZsT2w/vXKaGmhim
+	ihpxBsCySwgqy0cPjoGjHHumCFj1bo71sZ0GpaN7sUpScX/u6d/C5U6PQGqaOYY/iEz1y1LMZQB
+	sQkfTPoJhVEM5Fzw41M2gaj1BnYOrlq30Pv8LjCrMIvL8es+dmrs73ARt+m7+eozs48Lsx/1sWr
+	Ll+dCK/TvFXCNBf4/OGPfDsFp4Q3g5apAzEe66LyzYLt+i2QNeIMBZhSZPQMowUAUUj1ADSMeNX
+	WB6TapMbnXtwnE5qqzBVQ/oZe6RKoR5KpQRalhutoMTEQhy+9ukuDMj7GoUJh5Sjuyx7pejTnGo
+	9PGGOuBGb+oEtj33F+Yg3HCQzBHp4oqbPdfb7BhntirCoBXFxrqW4Oy3hkTmH/O3B0QWUWHH5Jo
+	RN0Xrk07iefc2sg1fgeSYTS3fAvX6b72ozYuvKviJXh+WPb+JQAYtC4FXHqrZb4ByA==
+X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38b277f529amr32505603eec.32.1798532241563;
+        Tue, 29 Dec 2026 00:17:21 -0800 (PST)
+Received: from localhost.localdomain ([156.239.40.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm73208510eec.3.2026.12.29.00.17.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 00:17:21 -0800 (PST)
+From: Dailin Guo <dailin.guo.dev@gmail.com>
+To: Yihan Yang <yihany5@illinois.edu>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
 	kvm@vger.kernel.org
-Cc: alex@shazbot.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	jrhilke@google.com
-Subject: [PATCH] vfio: selftests: Continue setup after an already configured device
-Date: Tue, 29 Dec 2026 15:46:06 +0800
-Message-Id: <20261229074606.1905234-1-zengwenzheng@ncti-gba.cn>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH] KVM: Flush the pending dirty ring batch when bailing on a signal
+Date: Tue, 29 Dec 2026 16:17:12 +0800
+Message-ID: <20261229081712.99057-1-dailin.guo.dev@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261224-k262-v1-1-ea98a5ce3d37@illinois.edu>
+References: <20261224-k262-v1-1-ea98a5ce3d37@illinois.edu>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -51,62 +99,65 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:MgGowECGj+tAZTNrn1k1AA--.63959S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxGryrGw18Cr15Ar1UJrb_yoW8Xr1kp3
-	4ru3sY9rn7WF1xK3Wj9r4rCFW5Krs7AF1rC3yDGrnFgr1vqrWftrWaya1DA343Gay8AF15
-	A342ya4F9rWUGaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
-	MxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
-	14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyT
-	uYvjxUyK0mUUUUU
-X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMSAmszYmwCAgAAsG
 
-When setup.sh encounters a device that has already been set up, it
-exits successfully without processing the remaining devices. For
-example, with two initially unbound devices, running
+Hi Yihan,
 
-  bash setup.sh 0000:00:05.0
-  bash setup.sh 0000:00:05.0 0000:00:06.0
+I tested this patch in a nested Intel VMX L1 guest (on an Intel Core
+i7-8550U KVM L0 host) on top of kvm-x86/next (692aec42b449).
 
-leaves 0000:00:06.0 unbound and missing from the list used by run.sh.
+Using a standalone /dev/kvm reproducer with KVM_CAP_DIRTY_LOG_RING
+(4096 entries) and 512 4 KiB pages, the guest writes a monotonic pass
+counter to every page (tested with stride=1 and stride=65), and the
+host verifies guest memory contents on every pass (mem_verify_errors=0
+across all runs).  During each reset phase, a helper thread delivers
+SIGUSR1 (sa_flags=0) while the main thread loops
+ioctl(KVM_RESET_DIRTY_RINGS).
 
-Skip only the current device so that subsequent devices are still
-bound to vfio-pci. Keep the initial validation of all devices intact.
+Results across all three Intel MMU/PML modes (L1 QEMU -enable-kvm
+-cpu host -smp 4 -m 2G):
 
-Developed with assistance from OpenAI Codex.
+- Control (no signals): 0 missed pages on both base and patched in all
+  three modes (ept=1/pml=1, ept=1/pml=0, ept=0).
 
-Fixes: fa246a1d06d7 ("vfio: selftests: Split run.sh into separate scripts")
-Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
----
- tools/testing/selftests/vfio/scripts/setup.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Base with signals (all three modes permanently lost 512/512 unique
+  GFNs):
+  * ept=1, pml=1, stride=1:  90 interrupted resets, 468205 missed
+    passes (first miss on pass 2 after 13 interrupted resets, dropping
+    a 63-GFN batch).
+  * ept=1, pml=1, stride=65: 504 interrupted resets, 362570 missed
+    passes (first miss on pass 1 after 84 interrupted resets).
+  * ept=1, pml=0, stride=1:  55 interrupted resets, 254265 missed
+    passes (first miss on pass 2 after 4 interrupted resets).
+  * ept=1, pml=0, stride=65: 500 interrupted resets, 248427 missed
+    passes (first miss on pass 1 after 33 interrupted resets).
+  * ept=0, pml=0, stride=1:  48 interrupted resets, 597372 missed
+    passes (first miss on pass 2 after 5 interrupted resets).
+  * ept=0, pml=0, stride=65: 497 interrupted resets, 381667 missed
+    passes (first miss on pass 1 after 7 interrupted resets).
 
-diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
-index 7eacd301f0c7..3847e84cf6cb 100755
---- a/tools/testing/selftests/vfio/scripts/setup.sh
-+++ b/tools/testing/selftests/vfio/scripts/setup.sh
-@@ -54,8 +54,8 @@ function main() {
- 	for device_bdf in "${device_bdfs[@]}"; do
- 		device_dir=${DEVICES_DIR}/${device_bdf}
- 		if [ -d "${device_dir}" ]; then
--			echo "${device_bdf} has already been set up, exiting."
--			exit 0
-+			echo "${device_bdf} has already been set up, skipping."
-+			continue
- 		fi
- 
- 		mkdir -p ${device_dir}
+- Patched with signals (0 missed pages, 0/512 unique missed GFNs,
+  555716 interrupted resets total):
+  * ept=1, pml=1, stride=1:  240765 interrupted resets, 0 missed.
+  * ept=1, pml=1, stride=65: 169947 interrupted resets, 0 missed.
+  * ept=1, pml=0, stride=1:  19081 interrupted resets, 0 missed.
+  * ept=1, pml=0, stride=65: 62176 interrupted resets, 0 missed.
+  * ept=0, pml=0, stride=1:  19142 interrupted resets, 0 missed.
+  * ept=0, pml=0, stride=65: 44605 interrupted resets, 0 missed.
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.34.1
+Note: as mentioned in the commit message, this test loop retries
+KVM_RESET_DIRTY_RINGS until the full harvested count is cleared; the
+artificial tight signal rate only exercises the batch-drop window.
 
+On the patched kernel (ept=1, pml=1), upstream KVM selftests
+dirty_log_test (including -M dirty-ring) and
+dirty_log_perf_test -b 64M -v 2 -i 2 passed.  dmesg was clean across
+all runs.
+
+Tool note: the standalone C reproducer harness used above was written
+with AI assistance; all kernel builds and nested-VMX hardware runs were
+executed directly on the system above.
+
+Tested-by: Dailin Guo <dailin.guo.dev@gmail.com>
+
+Thanks,
+Dailin
