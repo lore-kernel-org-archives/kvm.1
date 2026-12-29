@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507835;
-	b=jV2cz/6ohkl1azP4BQpLvNC9TdEURuJq93CyvS2YPyagR1mk+5rHzvnJcjYEaOpHYi2w
-	 91l3BiKyS/FMX11MksOGsqGknmcpSW4o4eIgvT89jGU+IRrwHTYRWNXfy5oB2CC+gBWKi
-	 lqh30OImfMHdzZCH1DAIfficTepm1Oh9G9FqOPfF2pZpYmTxV8YWXhVdU5GSDmSWPfMzI
-	 S0+euJhfwm3ZaH35JSeXggIh4GlT8DBkrf1Pv+ReCM+LODEPtEZ4ziGN3H+EWVRZAy+sn
-	 lqH99gH4pSFJ0TpeYpwfif06Jv0LPp7Fwbt4PGpH8GgbT3Jl4lo6AvRTTEpMXT6VMhw==
+	t=1798507841;
+	b=bZQSNNOm4a908Oc9RQF3bDt28TvobNX5wkaMGjsuLPFj8aiAsbMlMSmb27oyCOfDxW+h
+	 CbwcnK5Hvg9lrQ5q9UI2rFCzx5VqF3I1nhiiitTo46CJFqOvovu2irfKnztRXaL3Wlm74
+	 j5YArY8qjlNvWU+K1R04TRmIx7xFUDUKGj4rx8wMyf9XxsRtOZuKJrNDnpfHiq11QxIpY
+	 jbipoH9higdLLHMiYbKY4cHcZykMSHJANucErefFazZYL6GPtVlVYStsbrSERYciY7itr
+	 cP0lL+8QcyUMvLrQaBAa6ylrFh9r85oKN5pesuLGWkr4iuFgwmZkXSg2OtHGxw6dxRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i32c0122rMnERa1ln3DFm4oqEPdmtRfWmg3gUnFF4QU=;
-	b=n9Y/IO3pYOnyjGwApY5NXDzlEZhUNzOdVZoA3z+7MlrvVqZ7RpuuLb9hSqHCmZe9pPqm
-	 QQ3enGcD54ku9BFgX6W9RiysmxLQjqofpDNFqu5RfTVYzha99dyON1EwS9gWzRC/bHjrj
-	 Y0jEg9tjp5gQefWPoBqK+njZilWWKEZ7PxcnT20pwO9HyPoIFf5E0YMv8f9qTalBoFUe1
-	 YKSt/8q8Hn9g4PWikpTcwVTXZznrOOPgUP73AfUZ4popkmoPrV2e90i8RXRjsOBPMxT9M
-	 gvsCLnpfRyO5JHPct3O8eUGOXbLi42dASRjQ8Ilnyg4b9tI7nDEL/uZxWpnQni6deYg==
+	bh=4fh7bIWlyfUo/KK6Iq7yApQSkaAEJAvleIRSnEoiaVc=;
+	b=5rmWh+xQ6IkHsHwYahd3ZPESX+u7GLlruE2iIYMAjSuCSStmhemzT0I6Rq+MsUwRZ27t
+	 rulMM3aUbWwVdPI3EvZ1OsaBs4Ds3RA4OUnLYmbTYppR6UW6rUwqybhICg4udOJoCnmhK
+	 SIGGiqZIlrKQo+mOjca8zubILs6707B+s4mbN3rjUcmAq3ASLmsTeBWAU61vNn7+C34A3
+	 9WooH7a92mX5qZEyXyoSW+UIt9E3DvxBtlcQXZZXT63oeu+MlyCJ/TiGgI+XUBlUAjF3n
+	 1NC51pBzIpvQeD+CvH9vh3wgU80NMT/TedSQV5x30LOhlCYPsayUGFhtK0Bqlg6Q1jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxG3Pce2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCnsBlJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC31606A335;
-	Tue, 29 Dec 2026 01:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4B3606A330;
+	Tue, 29 Dec 2026 01:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxG3Pce2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54171F00AEC;
-	Tue, 29 Dec 2026 01:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCnsBlJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D461F000E4;
+	Tue, 29 Dec 2026 01:30:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507834;
-	bh=i32c0122rMnERa1ln3DFm4oqEPdmtRfWmg3gUnFF4QU=;
+	s=k20260515; t=1798507841;
+	bh=4fh7bIWlyfUo/KK6Iq7yApQSkaAEJAvleIRSnEoiaVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NxG3Pce2T+2xoGUUf5SCcfjN5UnmYxj7bnpnL81V1tRhqHBxwlWV7bwer8mI3ujEu
-	 ATScLKbi28m0bJ7Hb3JU5xatu/6XMY24ZdmIfID5JB9kqd2kyHPM/2LDb8VGWKrEsR
-	 0yf34slJjGz9lgty64A2MmblFYSeYQxNBI4DrJYCNUr8gYRtf22EMBhYIM2T8b5uDA
-	 RH5+1SgTwAIaiXV1FO0fINBlf1fIGlMABLSOqkFbhk9QuoGune6lnHZQP+ns+9yPH1
-	 bxW7yb+Vy+5h7jTtvjI5DJPnHGrDBwfi7HiwRW+8GxbSJqNXf6veZY1e4bhu1OaX09
-	 Y+Gn880UFBQPw==
+	b=FCnsBlJz9aknFmPuMNJfTP4nuw69/6mIbZD9scUl/MwPJ8hYA7npQTakBGQk+WARO
+	 nUyKfYBTq5x8yu1c1GwN4DKRV8DAIk0lhFh82K7iTgZvbmbfHbf4kH8WNZAyGLe4R+
+	 SxwSpZdDCA7S0BPjydDrLfWGqIgoMSo/yMGhz2T3Zz+/qWrq+97UGc2ra0SetsmPos
+	 9VtBIJpfVyWU4oxrAP6VhADOgHUbk566CWd9yua509GWdRB5YxDPrssbJu/RLhmDzG
+	 5aSd204uiQSU0YQ2ArWY9IJKBRdoLO5oc5iaiSUK5XyYHsnMSHETB7eT9MaafQfNtk
+	 bZQjj+f6aQDrg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 03/19] cpu/hotplug: Add arch hooks around offline and online transitions
-Date: Mon, 28 Dec 2026 20:30:03 -0500
-Message-ID: <20261229013019.4014719-4-tatashin@kernel.org>
+Subject: [PATCH v3 05/19] x86/smp: Add helpers to inhibit deferred mwait_play_dead() WBINVD
+Date: Mon, 28 Dec 2026 20:30:05 -0500
+Message-ID: <20261229013019.4014719-6-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,211 +103,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Deferring WBINVD on offline x86 CPUs leaves a race against global cache
-flushes while a CPU is mid-transition, after leaving or before joining
-the online mask and outside the parked MWAIT loop. Architectures need a
-way to serialize those narrow windows against concurrent flushers
-without holding a lock across unrelated startup callbacks.
+Global cache flushers serialize against deferred WBINVD by taking
+mwait_dead_rwsem for read, which requires sleeping context. Atomic and
+reclaim callers, such as KVM on CPUs without WBINVD exiting, must send
+direct IPIs instead and therefore need a guarantee that no offline CPU
+is sitting in MWAIT with unflushed dirty caches.
 
-Add weak offline and online lock and unlock hooks around CPU teardown
-and single-phase bringup, leaving them as no-ops unless an architecture
-overrides them. Both lock hooks return true only when a lock was taken,
-and their matching unlock hook is called strictly once, tracking the
-online lock state in struct cpuhp_cpu_state so early unlock after
-bringup and fallback unlock on early failure never double-unlock.
-
-On teardown, the hooks bracket the transition from before stopping the
-CPU through completion or rollback on failure. On single-phase bringup,
-they start just before kicking the AP and release once it is safely
-online or if startup fails early. Two-phase bringup stopping at
-CPUHP_BP_KICK_AP, such as boot-time parallel bringup or manual stepping
-under CONFIG_CPU_HOTPLUG_STATE_CONTROL, skips the online lock so it is
-never held across separate bringup calls. Document the locking and sleep
-contract alongside the hook declarations.
+Add helpers to check whether deferral is active, inhibit it by flushing
+all dirty offline CPUs under mwait_dead_rwsem before incrementing a
+reference count, and re-enable it afterward. Re-enabling drops the count
+locklessly so teardown paths cannot invert against mwait_dead_rwsem,
+and offline transitions fall back to an immediate WBINVD whenever the
+inhibit count is non-zero.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- include/linux/cpuhotplug.h | 18 ++++++++++++
- kernel/cpu.c               | 57 ++++++++++++++++++++++++++++++++++----
- 2 files changed, 70 insertions(+), 5 deletions(-)
+ arch/x86/include/asm/smp.h |  6 +++++
+ arch/x86/kernel/smpboot.c  | 55 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 60 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 1b6dba159bb2..5b77f3d21874 100644
---- a/include/linux/cpuhotplug.h
-+++ b/include/linux/cpuhotplug.h
-@@ -516,4 +516,22 @@ static inline void cpuhp_ap_report_dead(void) { }
- static inline void arch_cpuhp_cleanup_dead_cpu(unsigned int cpu) { }
+diff --git a/arch/x86/include/asm/smp.h b/arch/x86/include/asm/smp.h
+index 316224db2348..c25c4560ed13 100644
+--- a/arch/x86/include/asm/smp.h
++++ b/arch/x86/include/asm/smp.h
+@@ -182,6 +182,9 @@ static inline void __noreturn mwait_play_dead(unsigned int eax_hint) { BUG(); }
+ void smp_mwait_wbinvd_init(void);
+ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 				void (*func)(void *), void *info);
++bool smp_mwait_wbinvd_active(void);
++void smp_mwait_wbinvd_disable(void);
++void smp_mwait_wbinvd_enable(void);
+ #else
+ static inline void smp_mwait_wbinvd_init(void) { }
+ #define smp_call_with_mwait_wbinvd(mask, func, info) do {	\
+@@ -190,6 +193,9 @@ static inline void smp_mwait_wbinvd_init(void) { }
+ 	on_each_cpu_mask(__m ? __m : cpu_online_mask,		\
+ 			 (func), (info), 1);			\
+ } while (0)
++static inline bool smp_mwait_wbinvd_active(void) { return false; }
++static inline void smp_mwait_wbinvd_disable(void) { }
++static inline void smp_mwait_wbinvd_enable(void) { }
  #endif
  
-+/*
-+ * Optional architecture hooks bracketing CPU teardown and single-phase
-+ * bringup (target >= CPUHP_BRINGUP_CPU). All four run under
-+ * cpu_add_remove_lock and cpu_hotplug_lock (write); the bracketed regions
-+ * sleep and acquire sparse_irq_lock, so any lock taken must be sleepable
-+ * and ordered between cpu_hotplug_lock and sparse_irq_lock.
-+ *
-+ * Each *_lock() hook returns true only when it acquired a lock, in which
-+ * case its matching *_unlock() hook is called exactly once (with @dead
-+ * true after teardown completed and false on rollback). Two-phase bringup
-+ * stopping at CPUHP_BP_KICK_AP (such as boot-time parallel bringup or
-+ * CONFIG_CPU_HOTPLUG_STATE_CONTROL) skips arch_cpuhp_online_lock().
-+ */
-+bool arch_cpuhp_offline_lock(unsigned int cpu);
-+void arch_cpuhp_offline_unlock(unsigned int cpu, bool dead);
-+bool arch_cpuhp_online_lock(unsigned int cpu);
-+void arch_cpuhp_online_unlock(unsigned int cpu);
-+
+ #ifdef CONFIG_DEBUG_NMI_SELFTEST
+diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
+index 41f8b79ad150..aff74511d019 100644
+--- a/arch/x86/kernel/smpboot.c
++++ b/arch/x86/kernel/smpboot.c
+@@ -62,6 +62,7 @@
+ #include <linux/atomic.h>
+ #include <linux/delay.h>
+ #include <linux/ktime.h>
++#include <linux/kvm_types.h>
+ #include <linux/jump_label.h>
+ #include <linux/mc146818rtc.h>
+ #include <linux/acpi.h>
+@@ -145,6 +146,7 @@ static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
+  */
+ static DEFINE_PER_CPU(bool, mwait_dead_stuck);
+ static DECLARE_RWSEM(mwait_dead_rwsem);
++static atomic_t mwait_wbinvd_inhibit;
  #endif
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index cb08b1784f54..2126d3f4f9ef 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -54,6 +54,7 @@
-  * @rollback:	Perform a rollback
-  * @single:	Single callback invocation
-  * @bringup:	Single callback bringup or teardown selector
-+ * @arch_online_locked:	arch_cpuhp_online_lock() is currently held
-  * @node:	Remote CPU node; for multi-instance, do a
-  *		single entry callback for install/remove
-  * @last:	For multi-instance rollback, remember how far we got
-@@ -73,6 +74,7 @@ struct cpuhp_cpu_state {
- 	bool			rollback;
- 	bool			single;
- 	bool			bringup;
-+	bool			arch_online_locked;
- 	struct hlist_node	*node;
- 	struct hlist_node	*last;
- 	enum cpuhp_state	cb_state;
-@@ -459,6 +461,11 @@ static DEFINE_MUTEX(cpu_add_remove_lock);
- bool cpuhp_tasks_frozen;
- EXPORT_SYMBOL_GPL(cpuhp_tasks_frozen);
  
-+bool __weak arch_cpuhp_offline_lock(unsigned int cpu) { return false; }
-+void __weak arch_cpuhp_offline_unlock(unsigned int cpu, bool dead) { }
-+bool __weak arch_cpuhp_online_lock(unsigned int cpu) { return false; }
-+void __weak arch_cpuhp_online_unlock(unsigned int cpu) { }
-+
- /*
-  * The following two APIs (cpu_maps_update_begin/done) must be used when
-  * attempting to serialize the updates to cpu_online_mask & cpu_present_mask.
-@@ -819,6 +826,15 @@ static int bringup_wait_for_ap_online(unsigned int cpu)
- 	return 0;
+ /* Maximum number of SMT threads on any online core */
+@@ -1521,6 +1523,15 @@ static int mwait_dead_wait_wbinvd(const struct cpumask *mask)
+ 	return ret;
  }
  
-+static inline void cpuhp_arch_online_unlock(unsigned int cpu,
-+					    struct cpuhp_cpu_state *st)
++static int __smp_wbinvd_mwait_play_dead(const struct cpumask *mask)
 +{
-+	if (st->arch_online_locked) {
-+		st->arch_online_locked = false;
-+		arch_cpuhp_online_unlock(cpu);
-+	}
++	if (!mask)
++		mask = cpu_present_mask;
++	if (!mwait_dead_kick_wbinvd(mask))
++		return 0;
++	return mwait_dead_wait_wbinvd(mask);
 +}
 +
- #ifdef CONFIG_HOTPLUG_SPLIT_STARTUP
- static int cpuhp_kick_ap_alive(unsigned int cpu)
+ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 				void (*func)(void *), void *info)
  {
-@@ -849,6 +865,7 @@ static int cpuhp_bringup_ap(unsigned int cpu)
- 		goto out_unlock;
- 
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 
- 	if (st->target <= CPUHP_AP_ONLINE_IDLE)
- 		return 0;
-@@ -857,6 +874,7 @@ static int cpuhp_bringup_ap(unsigned int cpu)
- 
- out_unlock:
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 	return ret;
- }
- #else
-@@ -893,6 +911,7 @@ static int bringup_cpu(unsigned int cpu)
- 		goto out_unlock;
- 
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 
- 	if (st->target <= CPUHP_AP_ONLINE_IDLE)
- 		return 0;
-@@ -901,6 +920,7 @@ static int bringup_cpu(unsigned int cpu)
- 
- out_unlock:
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 	return ret;
- }
- #endif
-@@ -988,12 +1008,33 @@ static int __cpuhp_invoke_callback_range(bool bringup,
- 	return ret;
+@@ -1548,6 +1559,48 @@ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 		up_read(&mwait_dead_rwsem);
  }
  
--static inline int cpuhp_invoke_callback_range(bool bringup,
--					      unsigned int cpu,
--					      struct cpuhp_cpu_state *st,
--					      enum cpuhp_state target)
-+static int cpuhp_invoke_callback_range(bool bringup,
-+				       unsigned int cpu,
-+				       struct cpuhp_cpu_state *st,
-+				       enum cpuhp_state target)
- {
--	return __cpuhp_invoke_callback_range(bringup, cpu, st, target, false);
-+	enum cpuhp_state kick = IS_ENABLED(CONFIG_HOTPLUG_SPLIT_STARTUP) ?
-+				CPUHP_BP_KICK_AP : CPUHP_BRINGUP_CPU;
-+	int ret;
++/* True if deferred WBINVD was enabled at boot, even while inhibited. */
++bool smp_mwait_wbinvd_active(void)
++{
++	return static_branch_unlikely(&mwait_wbinvd_supported);
++}
++EXPORT_SYMBOL_FOR_KVM(smp_mwait_wbinvd_active);
 +
++/*
++ * May sleep (takes mwait_dead_rwsem inside cpu_hotplug_lock and outside
++ * sparse_irq_lock). Pair 1:1 with smp_mwait_wbinvd_enable().
++ */
++void smp_mwait_wbinvd_disable(void)
++{
++	might_sleep();
++	if (atomic_inc_not_zero(&mwait_wbinvd_inhibit))
++		return;
++	down_write(&mwait_dead_rwsem);
 +	/*
-+	 * Skip two-phase bringup that stops at CPUHP_BP_KICK_AP (boot-time
-+	 * parallel bringup or CONFIG_CPU_HOTPLUG_STATE_CONTROL) so the arch
-+	 * lock is never held across separate cpu_up() calls.
++	 * Ignore -ETIMEDOUT (already logged) and still increment below:
++	 * callers are infallible and future offlines must flush immediately.
++	 * Pairs with smp_mb__before_atomic() in smp_mwait_wbinvd_enable().
 +	 */
-+	if (!bringup || st->state >= kick || target < CPUHP_BRINGUP_CPU)
-+		return __cpuhp_invoke_callback_range(bringup, cpu, st, target,
-+						     false);
++	if (!atomic_read_acquire(&mwait_wbinvd_inhibit) &&
++	    static_branch_unlikely(&mwait_wbinvd_supported))
++		__smp_wbinvd_mwait_play_dead(NULL);
++	/*
++	 * Publish after flushing so concurrent disable() callers cannot take
++	 * the atomic_inc_not_zero() fast path before DEFER CPUs finish.
++	 */
++	atomic_inc_return_release(&mwait_wbinvd_inhibit);
++	up_write(&mwait_dead_rwsem);
++}
++EXPORT_SYMBOL_FOR_KVM(smp_mwait_wbinvd_disable);
 +
-+	ret = __cpuhp_invoke_callback_range(true, cpu, st, kick - 1, false);
-+	if (!ret) {
-+		st->arch_online_locked = arch_cpuhp_online_lock(cpu);
-+		ret = __cpuhp_invoke_callback_range(true, cpu, st, target,
-+						    false);
-+		/* Also unlocks if kick or bringup exited before unlocking. */
-+		cpuhp_arch_online_unlock(cpu, st);
-+	}
-+	return ret;
- }
- 
- static inline void cpuhp_invoke_callback_range_nofail(bool bringup,
-@@ -1302,10 +1343,12 @@ static int take_cpu_down(void *_param)
- static int takedown_cpu(unsigned int cpu)
++void smp_mwait_wbinvd_enable(void)
++{
++	/* Lockless so teardown paths cannot invert against mwait_dead_rwsem. */
++	smp_mb__before_atomic();
++	atomic_dec(&mwait_wbinvd_inhibit);
++}
++EXPORT_SYMBOL_FOR_KVM(smp_mwait_wbinvd_enable);
++
+ bool arch_cpuhp_offline_lock(unsigned int cpu)
  {
- 	struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
-+	bool arch_locked;
- 	int err;
- 
- 	/* Park the smpboot threads */
- 	kthread_park(st->thread);
-+	arch_locked = arch_cpuhp_offline_lock(cpu);
- 
- 	/*
- 	 * Prevent irq alloc/free while the dying cpu reorganizes the
-@@ -1317,6 +1360,8 @@ static int takedown_cpu(unsigned int cpu)
- 	if (err) {
- 		/* CPU refused to die */
- 		irq_unlock_sparse();
-+		if (arch_locked)
-+			arch_cpuhp_offline_unlock(cpu, false);
- 		/* Unpark the hotplug thread so we can rollback there */
- 		kthread_unpark(st->thread);
- 		return err;
-@@ -1341,6 +1386,8 @@ static int takedown_cpu(unsigned int cpu)
- 	__cpu_die(cpu);
- 
- 	cpuhp_bp_sync_dead(cpu);
-+	if (arch_locked)
-+		arch_cpuhp_offline_unlock(cpu, true);
- 
- 	lockdep_cleanup_dead_cpu(cpu, idle_thread_get(cpu));
- 
+ 	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
+@@ -1555,7 +1608,7 @@ bool arch_cpuhp_offline_lock(unsigned int cpu)
+ 	if (!static_branch_unlikely(&mwait_wbinvd_supported))
+ 		return false;
+ 	down_write(&mwait_dead_rwsem);
+-	if (cpuhp_tasks_frozen ||
++	if (cpuhp_tasks_frozen || atomic_read_acquire(&mwait_wbinvd_inhibit) ||
+ 	    READ_ONCE(per_cpu(cache_state_incoherent, cpu))) {
+ 		up_write(&mwait_dead_rwsem);
+ 		return false;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
