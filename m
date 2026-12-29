@@ -1,91 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555614;
-	b=Ba2sxvdOU2aekJ90qW22sx708FC+87PhzYQ2vnroJImD6NdRMis+9u9JKNGiDKr0FKFl
-	 GZ5rF54p4M+AiyTcbvTIoVLoIDTi174OM1SpbUU11chqO1vJ0rER7eq47a/KqlWY7RlCi
-	 pbgVntWn8dP1XogVXEI8nQu+V2UR7QkFwNwydZmfJECqqqCV7CcTdv1m6IibPLBBo2Mi4
-	 c+Sg2S4zy9IuMvV/79LCDKG1u0+CLPwgP3nlMC9fM8mONTQZixx0em1dfVTZAhLrlJjUZ
-	 cATcKyk8LCNS+HjuN0DArCIGBc1yltRLtjOqEQr1XueBgsAAk/0IS0JZd+E5XVJbl7Q==
+	t=1798561603;
+	b=tjLr7OjmJf/IA2FfLj1T4yGF9qsy7ONykNoGjZeFPxQfFKoNdKNxMZgG5YOp7Ox6Jv4H
+	 4UFsMFiW9bzV+GKg43I0/E9Z7RYeOEr24Jx+O5vbtMzvj9L5p+xKax3unPL/O9UqQm10v
+	 i1GpvNd4cjZk7T4hNOo9W6qQerh/Zi7KwIOXo3/WiX4i+1Z42pZk9UsEY3J6ngwDP8kMv
+	 d1kS4yJbxtS0jI7JnxBYQiaIO4dmo/aVhfuC0vkMPXPIKQnaPN+gtNbRGI/I+oE15QccS
+	 G9X0ObN39Hxun57Aktw97Z4hH/wKMcpfb92THAiiTWVXpSLTS7Prv1EO++CFreDT5nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561603;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XSqdvqHIZ3e4hfcVaqGHTLXoOyOlwS3JyZVYHhakNz4=;
-	b=bj9ryMDz+yqms431cuYYXrJrl4it8dtuVAfXf0QkZVAxHU3ldKj70jn+VJz7rE5k4P9Y
-	 0J5cQ5jlWoPffp/ZvKhB8HJ9CE1XLA7ybRRmVjT1TR414WTd1ixU2k9l3lS0ERImdSThF
-	 D2LQPrGE9Wen8aWd7m2dS8V95+3zHKqQNI+UjCzcYIg5d4xPt+neWrCt7HRSqsm414FiS
-	 PUy/q5b0M1msJzttyoShSvwXPY0XCNBQVkaqUvh+QAFGLRX8qMBgdiyA8t97qBvvUS3U5
-	 wSgbyjfVY4SFoxAZr0hG2ut0UTmo5jT58/qNOytOXE/8+vvqz4k8VS2cZCCT6yjWfGQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=27iKiRa58nbfPYdgCxI/mwcyYoeGGaX5diKoP/8Y844=;
+	b=xPd3v9DrDFnmyLjzpQmg3BHdMr8KEihki2+K5JO/JLb+A3s1FT1TryUZn/6LJ4r6pH5H
+	 GYOmtsqppkrVipC5WWJGdFF89vOhjzacWJdH9EoSY/cdCNXBK3TwwDu/TV1VEsA96/mfC
+	 pEktNFCDH7k4QRpPjK1uOkoja436kLdfFY6EWCSkm94T52j82vDKAjU3WGvhNBSkhv7rv
+	 B3fq6M4Yo3SQQY/8KIJJVAJsTqhdxJT4s1951ibgVQz94PnBZRCRs1TM3vQAp+VlRS2Gn
+	 DwXgKQDb5nI8uFvaZ4d8O+V8nSAADRBVut/R0UbjADb2D+RDZK/zsT4i2L+SU1/Ublw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KMmCjcmn;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGf7as0M;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A5A606A31F
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 14:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A5A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D177D606A682
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 16:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D177D606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KMmCjcmn
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c567aacc198so912596266b.3
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 06:46:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGf7as0M
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so12057939eec.1
+        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 08:26:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798555613; x=1799160413; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798561602; x=1799166402; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XSqdvqHIZ3e4hfcVaqGHTLXoOyOlwS3JyZVYHhakNz4=;
-        b=KMmCjcmnIvm1tsmt/WWbQQIlJgdWp9DrukAd4nypinQpejfONmdaH5YKxwqU1B60Bz
-         tidQyGnUwPsT88UqN/sz++wb9c4UbP4X3XxlHjhfppiKSVmUc9lKCQPJcgc/iRSefkJe
-         IWQmoVWBseXYFY2BXYRWXc3wiN638PHdSaMXq1F69OuifbXYxgui2LolTTM0zrX1w0XR
-         ax/n/X1KLVIyY0hc3VtrmX4zxmWRVrQpOYU+e57gRjvfP7EUf50S+VXV1IOI85S6w4RV
-         y3lJLEgo9tVuvQRDDiwH02MVZmGZYw3v5zfuBVYxEzyxROFQLVB+KTAb4u7ywnedZrT2
-         BGsA==
+        bh=27iKiRa58nbfPYdgCxI/mwcyYoeGGaX5diKoP/8Y844=;
+        b=gGf7as0MFUgHv+M478J13aCqBbe6yze9n2qOo/CF661Wp1j0N712EbrXxORzs1nuF9
+         rnnfWMLkfD2HFCVA6kE54RdI34MEXCqpYPWICH+70p3JrQJwTr2j2lIyPIPqYsPGwA84
+         mOF49D4OxcvL5pRD09DfWj1Wy1ifQEEQgHOTKssJXJH199W1IYhwOYZ2Kj5ZhQiGoHv4
+         f3s2BilaHM4D+HXhOY4ELZrxi//oWYMrMmduHuWM6yu9l+cqhzHVCL272m0n4aeiC1QN
+         QPuP2TjIaRFB5XkBI0WksVeHDJgVfh4SB0poDE2SdclzUCqn9fvkidUcWl9hKVM504t0
+         LsJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798555613; x=1799160413;
+        d=1e100.net; s=20260707; t=1798561602; x=1799166402;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XSqdvqHIZ3e4hfcVaqGHTLXoOyOlwS3JyZVYHhakNz4=;
-        b=U29u47ace4S3JLq1CpLXct5FiWFycM//kQOW144aMaIUC/vDouRQUvTA1Bb7jeUYde
-         yzy/zfGHCgpLpzF4MWDQSW9z4S0uxTguX+0nxi5JqwUtbM7NNgLAnWWf6aVkZIf8XBTv
-         5zdRGtjE/RFnIDklgZsJmsGUSLYBxWzE0DW6+fKZ7InOA6JGipXoWO4B/m7+tWwBv2W8
-         v2Ud4/H8r+cvYZEPuVZrq+1UTPnBJ/QUVJUwExPLiBUtEEGBNxS1ZxVTMaH2bLKzcWtH
-         rhQDvbVKic8MFXPj5RKTM7U7LM96XusmzxYQQWuk1US6anWZ6vwxJRQ89jafzuUbBgxK
-         pPDQ==
-X-Gm-Message-State: AB4q+uEU78eaVhZHZk9kgiB1wkyDJwQVHr8+xVflFpPM4C7wqs+dvlwT
-	/Z60Idc++/691fPIKxb3OW1uJI2D9cDY7MdpqKooeG9/4+qmWkozBdekL4O/q3gtZv0=
-X-Gm-Gg: AZFdTZfLRMbFtp5+s8KEebOHOMD8AdtLxTd7sTbrxLvoQr8tujw141Dx+wJK8+vS1eB
-	71TV0OzZeo6tenRG6iBSXKmVG/3AlRGimu8MGQBDPQxnz+8/MP5SvDjRPdAEUoNG/H+TZks3OPu
-	MyUGskXEGPLU9cvvo0AmqKONdsj/bXdhoJRHuwheohkiwDAa7rDYpN6P+EWJELIHlYYEjn0s4Y1
-	urL+X1ZfgDgUPiph/Ur1NqPKN7Lu4fiuHKWNyO93ZMbboUH9+8h6pY9m30/jmd7v5j4kCvNN+cS
-	yDjP4TUoGL3gh20LFXrlboTuL6PIKhm8pEos1gmeQBVB/M3bwTTvMfkDy6hJ32KuElhad73Y8qt
-	LSCAoDBdOz2gOU5XnsD9tNJjQDhnbtKBbMf+lykyXQZzuDJpFBcIzUKioi1YhDaaLLK1eU7HDBi
-	tq9bWaDAgj/gziC0PQvWjR9LNebsaO/78o6QIAvAJFbNhi9BD2xuvcSXUp0EI/gCJ95ndQG8Xyb
-	EZDxAHi23VdV6ve3RqG9X1iGczL/AIHsifpVs+58JzI8Uul0HrfpL/2eIZ+xr5exU665FQXiTGU
-	H7dw+/Jp6mEW5rBD+DT0e9enpUaB/MbmcK2caEO09RmlmUg/XUTsJwUr2pxwjCvzm7L5z8nVUZt
-	DYA7bMX/cMFmBqHuBqyOSlZpHBRXgQCD5swIgO8dEsrQ31cF6P+9yEq1bTbzVjUaXCJhNztnjQx
-	sKSUN58zmL58uvnuIcGNw0ZWmM9hbNP4KBdJQrzqhaDW1PwjGZqhWFddYMPuqFUQ==
-X-Received: by 2002:a17:907:180a:b0:c55:4b52:67ac with SMTP id a640c23a62f3a-c59ea82575emr1345014466b.42.1798555612338;
-        Tue, 29 Dec 2026 06:46:52 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de1bsm869748166b.81.2026.12.29.06.46.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:46:51 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: kvm@vger.kernel.org
-Cc: pbonzini@redhat.com,
-	Utku Erol <utkuerol71@gmail.com>,
-	"Claude Opus 4 . 8" <noreply@anthropic.com>
-Subject: [kvm-unit-tests PATCH] x86: emulator: add compat-mode PUSHA/PUSHAW coverage
-Date: Tue, 29 Dec 2026 17:46:46 +0300
-Message-Id: <20261229144646.927149-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        bh=27iKiRa58nbfPYdgCxI/mwcyYoeGGaX5diKoP/8Y844=;
+        b=1Wu6CBfC1FDbMc95xqsBvV790R8QWl3abnREbam+yb63FfoovZcNydwTyTNS/7k+bG
+         Mi1QXXCJJM0ME+HophJBDPWoDfCV07mT9JYbrhEe8k6oXxeh2j4G7e805YwfI7d+9Rez
+         VnSm/2fRHaby6VwSlj1m8n1Pg32ns/XZ7CvgreUozjYG+KQlzPtMM2Lmay1s7G0eGYTi
+         XIZ1XSXjhEsJBZm3xWhr+qIAidUW8HWiaLDApJcc+WQVB+2tkmLgdSNX86TMhb3Es/jt
+         W7wViKZTxJd31O610BvgeDeEz9xv0dX0766zMrJDwv06eKWow48aXu8cQyJ/F8O843YS
+         Cycg==
+X-Forwarded-Encrypted: i=1; AL+hErEPPJ1kjcpVvCWDI2AoPd7qJc2BJZrzInEirDOlziCiJ+8wACTh3cEHvMRxyjDkY0yDe20=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjlrDjENl+6nCEsP+IScNTXvKoffxFscla7mDUNrz70276avRn
+	PKNEHjG+LTFmOdlkdprblxKOcJUyV+sQXpRcaaUcQtB9UAE5MvUysjM8
+X-Gm-Gg: AZFdTZfd3CJVz20JUSRQctCpDByrmVh409Vx3ww7z2tKboV/+R9EHYv62/yLHtaTaYw
+	7TOtZt1iImY+GRnlgueWAUbfPzn3qGoAr70WPYv9f1hLexVXbgYrb3RmBuKj0GqQSjOvkQD2VXR
+	TPIqgBNidz5kKgenEpSQrqe3dZv3ewr8j7SqH4zcgYsXYVO2586hF1LOURQxU0nAJ+GnFCZz7ZV
+	UcCw3qvBrl3lVonuwcpDwfpdPvI/7uFX566lvxwxbyOYec8YGEGxHYSWd8doYvx5pzIPZOPzKVH
+	QIfRRh4UKNYsDUu4lZVB/2aSp5SC9cJwB3vla1qDgD8yhIS4CU6P3v65XmJtydu9E7kphgH5yrF
+	/262v1X+mfoizC4KwWoNtejWmWiz6mBYogVJnNvUzewTDZNr4ViqiQ61cJ15Nu+wlRA03+5v17x
+	/i6mYDEg0t2v1RPQ01ITF1dadkty4Xj9Z8LYhcOu7uuSX8vfsJqafbMGcba6cmwNuiMgTqfTudF
+	RAqXQFyPM9pMMdzm0bwd4ZviHNPog+uf147NSo/KzCtGdwK9uCBAbzROOMo5ywScpOeLeWkNmV6
+	RoTY0Kn6hZFT5l/sh1+sFVh/c3yJbnJHfHaGm6nxdKBrUtrwsDkrootYxqS0sMlwRcuLsSwd+01
+	SIagOn66tUIOQDGATsoIvSQV/8xE=
+X-Received: by 2002:a05:693c:88c2:20b0:38d:539e:c21b with SMTP id 5a478bee46e88-38d539eca03mr8153304eec.7.1798561601696;
+        Tue, 29 Dec 2026 08:26:41 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm74965021eec.0.2026.12.29.08.26.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 08:26:39 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>,
+	Ackerley Tng <ackerleytng@google.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: guest_memfd: Invalidate shared and private GFNs for gmem-only slots
+Date: Wed, 30 Dec 2026 00:26:29 +0800
+Message-Id: <20261229162629.60049-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,208 +101,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PUSHA/PUSHAD/PUSHAW are illegal in 64-bit mode (#UD), so KVM's em_pusha()
-emulation path is not reachable from the existing 64-bit emulator tests.
-Add coverage that drops to 32-bit compatibility mode via a far jump to a
-CS with L=0/D=1 (leaving paging/LME/PAE untouched, same mode-switch idea
-as x86/svm_tests.c), runs PUSHA (32-bit) and PUSHAW (16-bit) against a
-static .bss stack, and jumps back to 64-bit mode.
+Invalidate both shared and private mappings in
+kvm_gmem_get_all_gfns_filter() whenever a guest_memfd inode is the sole
+backing store for the associated memslots, i.e. when
+gmem_in_place_conversion is enabled or GUEST_MEMFD_FLAG_MMAP is set.
+Factor the shared predicate into kvm_gmem_is_sole_backing() and use the
+helper in both kvm_gmem_get_all_gfns_filter() and
+kvm_gmem_prepare_memory_region() so invalidation filtering cannot drift
+from KVM_MEMSLOT_GMEM_ONLY.
 
-Each variant is run natively and, when force_emulation_prefix is
-available, under forced emulation; the emulated result must match the
-native one byte-for-byte, with exactly the expected number of bytes
-written and the pushed (E)SP slot holding the on-entry (E)SP (truncated
-to 16 bits for PUSHAW).
+When gmem_in_place_conversion is disabled (CONFIG_KVM_PRIVATE_MEMATTR_VM=y
+default), kvm_gmem_get_supported_flags() still allows GUEST_MEMFD_FLAG_MMAP
+without GUEST_MEMFD_FLAG_INIT_SHARED on VMs with private memory such as
+TDX.  Binding such a guest_memfd sets KVM_MEMSLOT_GMEM_ONLY on the
+memslot, so shared guest faults (matching the per-VM attribute default of
+shared) are serviced from guest_memfd via kvm_gmem_get_pfn() and installed
+into the shared/direct TDP root (KVM_DIRECT_ROOTS).
 
-Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+However, kvm_gmem_get_all_gfns_filter() previously checked only
+gmem_in_place_conversion and GUEST_MEMFD_FLAG_INIT_SHARED, returning
+KVM_FILTER_PRIVATE for a GUEST_MEMFD_FLAG_MMAP-only inode.  On VMs with
+mirrored TDP (TDX), kvm_gfn_range_filter_to_root_types() translates
+KVM_FILTER_PRIVATE to KVM_MIRROR_ROOTS only and skips KVM_DIRECT_ROOTS.
+Consequently:
+
+ - kvm_gmem_punch_hole() can leave live shared SPTEs pointing at
+   physical pages that have been freed (use-after-free).
+ - kvm_gmem_release() leaves shared SPTEs intact for the closing file's
+   bindings before final inode teardown frees the backing pages.
+ - kvm_gmem_error_folio() leaves shared SPTEs mapped to hwpoisoned pages.
+
+For GUEST_MEMFD_FLAG_MMAP | GUEST_MEMFD_FLAG_INIT_SHARED with in-place
+conversion disabled, widen the filter from KVM_FILTER_SHARED to
+KVM_FILTER_SHARED | KVM_FILTER_PRIVATE; VM configurations that currently
+allow that combination ignore attr_filter during unmap, and zapping both
+is safe because KVM_MEMSLOT_GMEM_ONLY guarantees the memslot's shared
+mappings belong to the guest_memfd inode rather than a separate VMA.
+
+Fixes: 44c6cb9fe988 ("KVM: guest_memfd: Allow mmap() on guest_memfd for x86 VMs with private memory")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 ---
- x86/emulator.c | 165 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 164 insertions(+), 1 deletion(-)
+Testing:
+- Built arch/x86/kvm/ with W=1 and CONFIG_KVM_WERROR=y using GCC 15.2.0
+  and Clang 21.1.8 across 5 configs (KVM=m/y, KVM_INTEL=m/y, KVM_AMD=m/y,
+  KVM_INTEL_TDX=y, KVM_AMD_SEV=y, KVM_SMM=y, KVM_XEN=y, PROVE_LOCKING=y,
+  and both CONFIG_KVM_PRIVATE_MEMATTR_VM=y and =n): 0 warnings.
+- Ran KVM selftest guest_memfd_test in QEMU on the patched kernel with
+  kvm.gmem_in_place_conversion=0, kvm.gmem_in_place_conversion=1, and
+  kvm.tdp_mmu=0: all passed.  KVM-unit-tests was not run (not packaged
+  in the nested L1 QEMU test initramfs).
+- No Intel TDX host hardware is available locally.  A local
+  kvm_has_mirrored_tdp() test mock reported stale shared reads in 3/3
+  runs before the fix and 0/3 after the fix with -smp 1.  The mock
+  triggers the expected warning at arch/x86/kvm/mmu/mmu.c:6097 (unset
+  mirror_root_level) in both kernels.
 
-diff --git a/x86/emulator.c b/x86/emulator.c
-index 6d945d8..80f0efb 100644
---- a/x86/emulator.c
-+++ b/x86/emulator.c
-@@ -697,6 +697,168 @@ static void test_simplealu(u32 *mem)
- 	report(*mem == 0x8400, "test");
+Notes:
+- Per Documentation/process/security-bugs.rst, this issue was identified
+  with AI assistance and is posted publicly without an accompanying
+  reproducer; a minimal mock-based reproducer is available privately to
+  maintainers upon request.
+- For backports to trees predating in-place conversion, return both
+  filter bits when kvm_gmem_supports_mmap() is true.
+- Keeping KVM_MEMSLOT_GMEM_ONLY tied to GUEST_MEMFD_FLAG_MMAP preserves
+  the documented ABI in Documentation/virt/kvm/api.rst and arm64's
+  memslot check; whether CoCo VMs with !gmem_in_place_conversion should
+  revisit KVM_MEMSLOT_GMEM_ONLY or kvm_arch_gmem_make_private() handling
+  is left separate.
+
+ virt/kvm/guest_memfd.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
+index 3e02acf88..52f28b713 100644
+--- a/virt/kvm/guest_memfd.c
++++ b/virt/kvm/guest_memfd.c
+@@ -158,9 +158,20 @@ static struct folio *kvm_gmem_get_folio(struct inode *inode, pgoff_t index)
+ 	return folio;
  }
  
-+static u8 compat_stk[512] __attribute__((aligned(64)));
-+static volatile int compat_rt_flag;
-+/*
-+ * Compatibility-mode (32-bit) PUSHA / PUSHAW emulation coverage.
-+ *
-+ * PUSHA/PUSHAD/PUSHAW are illegal in 64-bit mode (#UD), so exercising the
-+ * emulator's em_pusha() requires compatibility mode.  Drop from 64-bit long
-+ * mode to 32-bit compat mode by far-jumping to a CS with L=0/D=1, leaving
-+ * paging/LME/PAE untouched (same mode-switch idea as x86/svm_tests.c), run
-+ * the instruction, then far-jump back.  RSP is stashed in R15 (not
-+ * addressable in compat mode, so preserved); the stack is a static .bss
-+ * buffer whose address is below 4G so a 32-bit ESP can reach it.  Selectors
-+ * 0x20/0x08/0x10 are KERNEL_CS32/KERNEL_CS64/KERNEL_DS from lib/x86/desc.h.
-+ *
-+ * Each variant runs natively and, when force_emulation_prefix is available,
-+ * under forced emulation; the emulated result must match native byte-for-byte
-+ * with exactly the expected number of bytes written.
-+ */#define COMPAT_PUSHAL_BODY(PFX)						\
-+	int i;								\
-+	for (i = 0; i < 512; i++) compat_stk[i] = 0xA5;			\
-+	asm volatile(							\
-+		"	pushq %%rbp\n"				\
-+		"	movq %%rsp, %%r15\n"				\
-+		"	cli\n"					\
-+		"	ljmp *1f\n"					\
-+		"1:	.long 2f\n	.long 0x20\n"			\
-+		".code32\n"						\
-+		"2:	movw $0x10, %%ax\n"				\
-+		"	movw %%ax, %%ds\n	movw %%ax, %%es\n	movw %%ax, %%ss\n" \
-+		"	movl $0x11110001, %%eax\n"			\
-+		"	movl $0x22220002, %%ecx\n"			\
-+		"	movl $0x33330003, %%edx\n"			\
-+		"	movl $0x44440004, %%ebx\n"			\
-+		"	movl $0x66660006, %%ebp\n"			\
-+		"	movl $0x77770007, %%esi\n"			\
-+		"	movl $0x88880008, %%edi\n"			\
-+		"	movl $%c[top], %%esp\n"			\
-+		PFX "pushal\n"					\
-+		"	ljmp *3f\n"					\
-+		"3:	.long 4f\n	.long 0x08\n"			\
-+		".code64\n"						\
-+		"4:	movq %%r15, %%rsp\n"				\
-+		"	popq %%rbp\n"				\
-+		"	sti\n"					\
-+		: : [top] "i"(compat_stk + 256)				\
-+		: "rax", "rbx", "rcx", "rdx", "rsi", "rdi", "r15", "memory")
-+static void compat_pushal_native(void) { COMPAT_PUSHAL_BODY(""); }
-+static void compat_pushal_fep(void) { COMPAT_PUSHAL_BODY(KVM_FEP); }
-+
-+/* 16-bit PUSHA (PUSHAW): 8 words; pushed SP slot is ESP truncated to 16 bits. */
-+#define COMPAT_PUSHAW_BODY(PFX)						\
-+	int i;								\
-+	for (i = 0; i < 512; i++) compat_stk[i] = 0xA5;			\
-+	asm volatile(							\
-+		"	pushq %%rbp\n	movq %%rsp, %%r15\n	cli\n"	\
-+		"	ljmp *1f\n"					\
-+		"1:	.long 2f\n	.long 0x20\n"			\
-+		".code32\n"						\
-+		"2:	movw $0x10, %%ax\n"				\
-+		"	movw %%ax, %%ds\n	movw %%ax, %%es\n	movw %%ax, %%ss\n" \
-+		"	movl $0x1111eeee, %%eax\n"			\
-+		"	movl $0x2222dddd, %%ecx\n"			\
-+		"	movl $0x3333cccc, %%edx\n"			\
-+		"	movl $0x4444bbbb, %%ebx\n"			\
-+		"	movl $0x6666aaaa, %%ebp\n"			\
-+		"	movl $0x77779999, %%esi\n"			\
-+		"	movl $0x88880000, %%edi\n"			\
-+		"	movl $%c[top], %%esp\n"			\
-+		PFX "pushaw\n"					\
-+		"	ljmp *3f\n"					\
-+		"3:	.long 4f\n	.long 0x08\n"			\
-+		".code64\n"						\
-+		"4:	movq %%r15, %%rsp\n	popq %%rbp\n	sti\n"	\
-+		: : [top] "i"(compat_stk + 256)				\
-+		: "rax","rbx","rcx","rdx","rsi","rdi","r15","memory")
-+static void compat_pushaw_native(void) { COMPAT_PUSHAW_BODY(""); }
-+static void compat_pushaw_fep(void) { COMPAT_PUSHAW_BODY(KVM_FEP); }
-+
-+
-+static void test_compat_pusha(void)
++static bool kvm_gmem_supports_mmap(struct inode *inode)
 +{
-+	u32 nat[8], emu[8];
-+	u16 wn[8], we[8];
-+	int i, order_ok, same, noover, wsame;
-+
-+	/* NATIVE (CPU) pushal - always available in compat mode */
-+	compat_pushal_native();
-+	for (i = 0; i < 8; i++) nat[i] = *(volatile u32 *)(compat_stk + 256 - 4 * (i + 1));
-+	order_ok = (nat[0] == 0x11110001 && nat[1] == 0x22220002 && nat[2] == 0x33330003 &&
-+		    nat[3] == 0x44440004 && nat[4] == (u32)(uintptr_t)(compat_stk + 256) &&
-+		    nat[5] == 0x66660006 && nat[6] == 0x77770007 && nat[7] == 0x88880008);
-+	report(order_ok, "native PUSHA (32-bit): register order and values (esp slot=%08x)", nat[4]);
-+	noover = (compat_stk[256] == 0xA5 && compat_stk[256 - 33] == 0xA5);
-+	report(noover, "native PUSHA (32-bit): no stray writes (above=%02x below=%02x)",
-+	       compat_stk[256], compat_stk[256 - 33]);
-+
-+	compat_pushaw_native();
-+	for (i = 0; i < 8; i++) wn[i] = *(volatile u16 *)(compat_stk + 256 - 2 * (i + 1));
-+	report(wn[0] == 0xeeee && wn[4] == ((u16)(uintptr_t)(compat_stk + 256)) && wn[7] == 0x0000 &&
-+	       compat_stk[256] == 0xA5 && compat_stk[256 - 17] == 0xA5,
-+	       "native PUSHAW (16-bit): SP truncated to %04x, no stray writes (above=%02x)", wn[4], compat_stk[256]);
-+
-+	/* FEP (em_pusha) - only if forced-emulation is available on this KVM */
-+	if (!is_fep_available) {
-+		report_skip("forced-emulation PUSHA (needs force_emulation_prefix)");
-+		return;
-+	}
-+	compat_pushal_fep();
-+	for (i = 0; i < 8; i++) emu[i] = *(volatile u32 *)(compat_stk + 256 - 4 * (i + 1));
-+	same = 1;
-+	for (i = 0; i < 8; i++) if (nat[i] != emu[i]) same = 0;
-+	report(same, "forced-emulation PUSHA (32-bit) matches native (emu: %08x %08x %08x %08x %08x %08x %08x %08x)",
-+	       emu[0], emu[1], emu[2], emu[3], emu[4], emu[5], emu[6], emu[7]);
-+	report(compat_stk[256] == 0xA5 && compat_stk[256 - 33] == 0xA5,
-+	       "forced-emulation PUSHA (32-bit): no stray writes (above=%02x below=%02x)",
-+	       compat_stk[256], compat_stk[256 - 33]);
-+
-+	compat_pushaw_fep();
-+	for (i = 0; i < 8; i++) we[i] = *(volatile u16 *)(compat_stk + 256 - 2 * (i + 1));
-+	wsame = 1;
-+	for (i = 0; i < 8; i++) if (wn[i] != we[i]) wsame = 0;
-+	report(wsame, "forced-emulation PUSHAW (16-bit) matches native, SP slot=%04x (ax=%04x di=%04x)",
-+	       we[4], we[0], we[7]);
-+	report(compat_stk[256] == 0xA5 && compat_stk[256 - 17] == 0xA5,
-+	       "forced-emulation PUSHAW (16-bit): no stray writes (above=%02x below=%02x)",
-+	       compat_stk[256], compat_stk[256 - 17]);
++	return GMEM_I(inode)->flags & GUEST_MEMFD_FLAG_MMAP;
 +}
 +
-+static void test_compat_roundtrip(void)
++static bool kvm_gmem_is_sole_backing(struct inode *inode)
 +{
-+	compat_rt_flag = 0;
-+	asm volatile(
-+		"	cli\n"
-+		"	ljmp *1f\n"            /* 64-bit -> 32-bit compat */
-+		"1:\n"
-+		"	.long 2f\n"            /* offset (label 2, <4G) */
-+		"	.long 0x20\n"          /* KERNEL_CS32 (L=0,D=1) */
-+		".code32\n"
-+		"2:\n"
-+		"	movw $0x10, %%ax\n"    /* KERNEL_DS */
-+		"	movw %%ax, %%ds\n"
-+		"	movw %%ax, %%es\n"
-+		"	movw %%ax, %%ss\n"
-+		"	nop\n"
-+		"	ljmp *3f\n"            /* 32-bit compat -> 64-bit */
-+		"3:\n"
-+		"	.long 4f\n"
-+		"	.long 0x08\n"          /* KERNEL_CS64 */
-+		".code64\n"
-+		"4:\n"
-+		"	sti\n"
-+		: : : "rax", "memory");
-+	compat_rt_flag = 1;
-+	report(compat_rt_flag == 1, "compat-mode trampoline 64->32->64 round-trip");
++	return gmem_in_place_conversion || kvm_gmem_supports_mmap(inode);
 +}
 +
-+static void test_compat_stack(void)
-+{
-+	test_compat_roundtrip();
-+	test_compat_pusha();
-+}
-+
- static void test_illegal_movbe(void)
+ static enum kvm_gfn_range_filter kvm_gmem_get_all_gfns_filter(struct inode *inode)
  {
- 	unsigned int vector;
-@@ -848,6 +1010,7 @@ int main(void)
+-	if (gmem_in_place_conversion)
++	/* Invalidate shared GFNs too; gmem-only slots back shared faults. */
++	if (kvm_gmem_is_sole_backing(inode))
+ 		return KVM_FILTER_SHARED | KVM_FILTER_PRIVATE;
  
- #ifdef __x86_64__
- 	test_emulator_64(mmio);
-+	test_compat_stack();
- #endif
- 	return report_summary();
+ 	if (GMEM_I(inode)->flags & GUEST_MEMFD_FLAG_INIT_SHARED)
+@@ -437,11 +448,6 @@ static inline struct file *kvm_gmem_get_file(struct kvm_memory_slot *slot)
+ DEFINE_CLASS(gmem_get_file, struct file *, if (_T) fput(_T),
+ 	     kvm_gmem_get_file(slot), struct kvm_memory_slot *slot);
+ 
+-static bool kvm_gmem_supports_mmap(struct inode *inode)
+-{
+-	return GMEM_I(inode)->flags & GUEST_MEMFD_FLAG_MMAP;
 -}
-+}
-\ No newline at end of file
+-
+ static vm_fault_t kvm_gmem_fault_user_mapping(struct vm_fault *vmf)
+ {
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
+@@ -1051,7 +1057,7 @@ int kvm_gmem_prepare_memory_region(struct kvm *kvm, struct kvm_memory_slot *slot
+ 	 */
+ 	slot->gmem.file = file;
+ 	slot->gmem.pgoff = offset >> PAGE_SHIFT;
+-	if (gmem_in_place_conversion || kvm_gmem_supports_mmap(inode))
++	if (kvm_gmem_is_sole_backing(inode))
+ 		slot->flags |= KVM_MEMSLOT_GMEM_ONLY;
+ 
+ 	/*
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.34.1
+2.53.0
 
