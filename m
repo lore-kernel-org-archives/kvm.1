@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571206;
-	b=E67WmWtZGJqlPg+PGq7+bvDV2qSzonaN7NcggHcKR8m+eqLJNKXW9Fj71iy4LZZi4aqb
-	 wUCdjsWhtPCDBogiR2OukeVrUDYdEvPa2fhrrEDzwQrWMmEF1QAVtw4WVfacNkwpfmHgh
-	 g+YBBtfGzeIknaXy3xT3b543yYHO6rIEscmmKSy1IyESqET6Y7C1J1yYNDGJ+nAIDlMri
-	 eWzvae4rPspNw7piTMgHJIo+xFOndXtEMsWVPDL+djEcehz8tvQFplN2RkLdXX0j9nyly
-	 tfUMQ4+Z7uctIDwBcV8mjG9khwdM1cmi4tiy4+f9SmmrCQgqwHG4ZGCfvfiBv30E9Rw==
+	t=1798571824;
+	b=ftvQwQmhiY0ukHf0JEcBrMF7y6Iq/knOsSPc5/IRgqhE+EAmXk8hdAT7bCCbCv9dEY6r
+	 AzPt5PDXCVuiYqWRdQK9cLjq7L0X3Ie8s3hYsJyhIs2fhlgZ0d5Cj0Cs3QY8MzQ7qw/GV
+	 BcTe7//NdWxYD4X+TksTrG1vUuSq2ClN+zqcbjAB7gArPOc76cxFs664hSDT5W5DUFKCT
+	 IfExfdnAkA0T9CMKlizm8Vd5RBVOKRbgOaEgNugRCWjgVlo2kkKPJyvtcHERL8sRZ6MZn
+	 O9w3OzjEqUcFgugUjZWE5GfJhvh7s/azw+JCd6UmnfNmFA/IVYmNJ2eiIMOUZfUYK1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571206;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zK5mmv5wljJeIRZ5IPtcP16eWaJ5JryED5BZhHOJdY4=;
-	b=N6vh9iuSQWcnmy5SWRWaHu3hZ0P1bPKJ3b0sWZ43VeWdAsw7jG6n+1A1iok3YQN2WhCv
-	 s9EQC8/M0AbA76V+QiGcAdI71qmA34p58f0TFXiU3Csn0lVfg4Cb/0DI7zUL7OKYOqeZe
-	 VWgJQ+l0EYT/dUvPX2gV6kAkulL7qoBBxvDlsutSvZx0LmfMzvnGi3uXjAIN4T9bZ0zjy
-	 BxncW1Us6dReJBdYfRS+ZMbN7USyASVAV9JsT2uyfnkL8q3+pexP3pdC+ZwHaBRMZH++d
-	 tmFQem8WtsJUWaJXswFKW3CCIFfb27FHl9CjsP/9kETFIQL0QMOejT2PQ4FhMvODDkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571824;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=khMC429f69GTbORvKVhkvPy9J0VU9Mo4vdHcixL5Eso=;
+	b=nFzfR5HYChYDcB1wkmt/lV+GBBpUP2lPmgjeZTvDzvAbUk0J74DtYeCOJMQiDrdIxowA
+	 nZbzZjFftZTwuAqkfZMZl2soR0ZSQGROBvlWc2n8r2FxMxnzaY2ffr4Pi5lo2XDw2Q1nt
+	 j6wUqAv0m+kInucfqM5bnCm23Pg/7SQiON5fognIGbFWjk1QzwoZhp63X5s89AwN7SOwd
+	 VgFvS5ZtKFaE3UHZslyFyHiqnzdRWv7ECwu7b3IxtWd/j2PtoQJ1FxzmTn2nW9pJ9MViG
+	 JZx3HF9lpRJq4I8TmbZPOF1UaA6NOWzjhtqHNr8AYndyqua5o4OHHS6OArxFuYnJ7VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Vq3oYkML;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec4GXwDJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B40606A335
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B40606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F69606A683;
+	Tue, 29 Dec 2026 19:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Vq3oYkML
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so2895316b3a.3
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 11:06:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798571206; x=1799176006; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zK5mmv5wljJeIRZ5IPtcP16eWaJ5JryED5BZhHOJdY4=;
-        b=Vq3oYkMLzeSSY3FS6AgD7Guj9tm5OYE+w6HflknewD8Y0EIJ7ghqb2ePQ+KP2K0QtV
-         lgkt6NDybI3S/KeBlG0ocFMNl+ri6Dioh2F2ZkDdP4+3A4VULs+Mg9bqGzjQSXzy17Oq
-         FdxGIKB1SottE0KmCZv565qq5HwiKC4npyomI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571206; x=1799176006;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zK5mmv5wljJeIRZ5IPtcP16eWaJ5JryED5BZhHOJdY4=;
-        b=ks+4LkCFG6xQVEtDVLb5vcbzIXeQBMebJkoS+YT0UiNloItxRWkpm+prdH/MJjDTKK
-         Vzz0umCK+FBQXAU1ncfs5YdQAI5A/G4C9LXBlzeIfOFtIre/1la1jfeGzVLkzB8Sj/GU
-         X3hXgmEJIiuDSYy8BAJm5bcl/KmZ9qB8ir0cIa/574NrqmV0CrrO8pld7NFMLYDEYD/a
-         8893LpJ8IBFqPf4P8dbp5ZAfQ0HaFrD0xln0Ak8V78TMERH/CDttncMJsuVGZQZy2f7a
-         8lZXUDm+bSyoJVl8GLcD3X4GAg+02QkNqnXqC7aR1QE0M3SeOUT9SMpBdYyppG+TcCwG
-         +GaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpL/sZW6JUmAWEhjPLu01eCinUxcPxuR48cNILNVnl+MMjPo+1ppYmWBacp+kxqNm/o9w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZTDbmT4ythV1bIKrRJLCh9k+fsD9HzuRUfadPyVnBSWyeCQKy
-	U0IMDHIleelZabrsYkmJG5xMFNvqqAA3yYfi4UUcoy5MwGGQGhBzHmdggwmNmKrXLA==
-X-Gm-Gg: AZFdTZf0Wp1ajk1mQ3xV0pqviVe3Fq/370O3embUrED4s8BmEprxvaX4MY2pW5nWz/y
-	oXocWR1J+8UJnefa9LnH8n0DhVh4bFBfZdZ20H7f51p3BvoJkoyfR7YGPhXkVgwHl454rHhNcz9
-	Y79bPGTeh6q2WSxSTgW5XvtPw3CbOAiXGnJcxWf3otSZOOvP7kN0Vz5iZEpYd+4o4qiW8hOlSuN
-	96FZ5Urk+XZK6TkcLGUoM6Gc8Y6Y3bac3TClc4pRetFx0iMTBz/ajKJchuGa8vRPuMQnzvQNvVt
-	0nfP00YpL9dKxbPJNb6a6u4npka8Zo/kfSeOaEWGSJk8eznbX1ZDFCPmooZ1kcE6GXQ+bRcyb2D
-	l8Rlv9TvT/kJX3UaS6we76wATyVwJ4zbqGRkGV7TwdNRJ9XfhrdsQRlxqV0DR/OGJLUdxliBP0V
-	f/ndx53v/ELHkTngbGbA9ImYI51PTv+XLaoXdPUjT1z+eR8/LLvmGW3W7tpjyqlE1k2J8981X/B
-	4cSM8QPtQpN0l4QEB9lKY00ddi/Nbdn89PkuEWMUYa7BbDoQBdup0dn14PbjAwy4KwpfTNIQxca
-	fKvhm4htF8YjMKQDN3afVkR7l1/yVrdyJXlFsUClzqKj6fl9U/UjOb3miiAY6ZZRBT2wBbniVTq
-	AC3K9HJryuPXT/Ry0ihu4fvFt0TL7SP/Ubtngq/jySK3OVQ==
-X-Received: by 2002:a17:90b:3803:b0:3bc:e1de:f548 with SMTP id 98e67ed59e1d1-3bce1def966mr873425a91.34.1798571205716;
-        Tue, 29 Dec 2026 11:06:45 -0800 (PST)
-Received: from ubiquity (c-67-182-156-18.hsd1.wa.comcast.net. [67.182.156.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcad1da1bfsm3848857a91.3.2026.12.29.11.06.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:06:45 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:06:43 +0000
-From: Venkatesh Srinivas <venkateshs@chromium.org>
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
-	iommu@lists.linux.dev, joro@8bytes.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mingo@redhat.com, pbonzini@redhat.com,
-	robin.murphy@arm.com, seanjc@google.com,
-	suravee.suthikulpanit@amd.com, tglx@kernel.org,
-	vasant.hegde@amd.com, will@kernel.org, x86@kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: SVM: Wake vCPUs with pending IRQs when the
- GA log overflows
-Message-ID: <azQEw7cpGwQR9Z9M@ubiquity>
-References: <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-1-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-3-guanghuifeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec4GXwDJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C24811F000DB;
+	Tue, 29 Dec 2026 19:17:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798571824;
+	bh=khMC429f69GTbORvKVhkvPy9J0VU9Mo4vdHcixL5Eso=;
+	h=From:To:Cc:Subject:Date;
+	b=Ec4GXwDJg6vDaZlW5ZQtUF6bOSXoEmaXPB8enUAUpWF3sXOWscwUd4LebGcCQuyD3
+	 dHbbv463eWJ7vsqhdQgOR/VV0ERR+b7zSXUS8pJbc3oUq4a6ibfqeRBFl1aNYFz+cj
+	 O5mRXN/pwkwA6V3+PSvudu6Q4aY5GfMDyLmSjBPekX8k9jkIGrBWdUf7r5yc1iSZGy
+	 avCVs6ivOUwXNtwGL4tX2ztopdG/pN6D1jzeywVU1IhdJ+MMsCt4zzJJkQXBRdfAuR
+	 Td/GqfNbqpDCngplFUoOMr4bytl7zuJS40KH0QgXd9hock4rZ3lxL6UST15/I3+fXr
+	 MocNQWfReP4Dw==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Jim Mattson <jmattson@google.com>,
+	Zide Chen <zide.chen@intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH 00/28] KVM: selftests: Expand x86 PMU and mediated vPMU coverage
+Date: Tue, 29 Dec 2026 19:16:16 +0000
+Message-ID: <20261229191644.694646-1-yosry@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,37 +61,125 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224080719.180959-3-guanghuifeng@linux.alibaba.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 04:07:19PM +0800, Guanghui Feng wrote:
-> Register the GA log overflow notifier exported by the AMD IOMMU driver
-> to compensate for wakeup notifications discarded on overflow, a gap
-> left by commit af47b0a24058 ("iommu/amd: Handle GALog overflows").  A
-> single delayed work item on system_dfl_long_wq coalesces overflow
-> bursts, and scans are rate-limited to a minimum interval of 100ms
-> between admissions under kvm_lock.  That interval separates the starts
-> of two granted scans, not an end-to-end bound on wakeup latency.
-> 
-> The scan walks vm_list under kvm_lock for its whole duration, with no
-> allocation and no VM references, and reads the IRR backing page
-> directly to wake vCPUs with pending interrupts.  It does not filter on
-> blocking state or APICv activation: both checks are racy and a hard
-> filter could skip the wakeup this scan exists to recover.  GA log
-> overflows are rare, so the long lock hold is acceptable; cond_resched()
-> between VMs yields the CPU but not kvm_lock.
-> 
-> On teardown, unregister the notifier and wait for synchronize_rcu()
-> before cancel_delayed_work_sync() so no new work can be queued.
->
+Add cross-vendor (Intel and AMD) KVM x86 PMU selftests covering counting
+across VM-Exits, live userspace PMU state accesses, PMI delivery, and
+coexistence with host perf events, while cleaning up and extending
+existing PMU selftests along the way.
 
-FYI - we've hit this bug internally and were cooking a similar patch
-patch series [1] to fix it.
+All new tests run on both Intel and AMD (requiring PMU v2 / PerfMonV2)
+and exercise both mediated and legacy vPMUs where applicable, with only
+the host perf coexistence / RDPMC leak test gated on mediated vPMU
+support.
 
-Tested your series w/ our internal repro (uses XHCI), it at least does
-avoid this problem. Reviewing the patches now.
+Patches 1-5 fix minor pre-existing issues and refactor x86 PMU library
+code into vendor-specific files backed by struct x86_pmu_info, renaming
+pmu_counters_test to vmx_pmu_counters_test to reflect its VMX-only
+scope.
 
-Thanks,
---
-[1]: https://linux-review.googlesource.com/c/linux/kernel/git/torvalds/linux/+/31402
+Patches 6-12 simplify pmu_event_filter_test by unifying its Intel and
+AMD guest code, add emulated-instruction coverage to both
+pmu_event_filter_test and svm_pmu_host_guest_test, tighten
+svm_pmu_host_guest_test bounds, and allow bounded overcounting on AMD
+Zen CPUs.
+
+Patches 13-18 add pmu_exits_test to verify accurate instruction and
+branch counting across hardware-executed instructions, KVM emulated
+instructions (both fastpath and slowpath), as well as userspace exits.
+
+Patches 19-21 add pmu_state_test to verify userspace reads and writes
+of stopped and live/overflowed PMU state, full-width vs legacy 32-bit
+sign-extending PMC writes, etc.
+
+Patches 22-25 add pmu_pmi_test to verify hardware and KVM-emulated PMI
+delivery on GP and fixed counters, LVTPC auto-masking, explicit LVTPC
+masking, local APIC software disable, etc.
+
+Patches 26-28 add pmu_host_events_test to verify coexistence between a
+mediated vPMU and host perf events (per-task, CPU-wide, and NMI
+sampling), as well as verifying that guest PMCs are scrubbed before
+returning to host userspace (via RDPMC).
+
+Testing:
+Ran all modified and new PMU selftests with both mediated and legacy
+vPMUs on Intel (Skylake, Ice Lake, Sapphire Rapids, Emerald Rapids,
+Granite Rapids) and AMD (Genoa, Turin), with zero failures and zero
+kernel warnings.
+
+Note: AI was used to create and test this series, but I spent more time
+reshaping and reworking it (also using AI!) than I would have if I wrote
+it from scratch. It's all about the journey though, right?
+
+Yosry Ahmed (28):
+  KVM: selftests: Check max CPUID leaf in this_cpu_has()
+  KVM: selftests: Run test_without_filter() before test_amd_deny_list()
+  KVM: selftests: Rename pmu_counters_test to vmx_pmu_counters_test
+  KVM: selftests: Split vendor-specific PMU code into separate files
+  KVM: selftests: Introduce x86_pmu_info for vendor-specific PMU init
+  KVM: selftests: Add a helper to get a PMC's MSR in guest code
+  KVM: selftests: Program GP counters once in PMU event filter guest
+    code
+  KVM: selftests: Unify Intel and AMD guest code in PMU event filter
+    test
+  KVM: selftests: Test emulated instructions in PMU event filter test
+  KVM: selftests: Tighten instruction count assertion in
+    svm_pmu_host_guest_test
+  KVM: selftests: Test emulated instructions in svm_pmu_host_guest_test
+  KVM: selftests: Allow overcounting instructions retired on AMD Zen
+    CPUs
+  KVM: selftests: Add a test for counting instructions retired across
+    VM-Exits
+  KVM: selftests: Verify user-only PMCs don't count at CPL0 across
+    VM-Exits
+  KVM: selftests: Test PMU exits with an intercepted global control MSR
+  KVM: selftests: Verify guest writes to reserved GLOBAL_CTRL bits
+  KVM: selftests: Replace kvm_pick_random_cpu() with
+    kvm_pick_random_cpus()
+  KVM: selftests: Test vCPU migration across CPUs in pmu_exits_test
+  KVM: selftests: Add a test for userspace accesses to live PMU state
+  KVM: selftests: Test full-width and legacy PMC writes in
+    pmu_state_test
+  KVM: selftests: Verify userspace writes to reserved GLOBAL_CTRL bits
+  KVM: selftests: Add a test for PMI delivery
+  KVM: selftests: Verify emulated PMIs arrive right after the WRMSR
+  KVM: selftests: Verify LVTPC masking behavior on PMI delivery
+  KVM: selftests: Test PMIs with intercepted global status/ctrl MSRs
+  KVM: selftests: Add a test for host perf events with a mediated vPMU
+  KVM: selftests: Test adding host perf events while the vCPU is running
+  KVM: selftests: Verify guest PMCs aren't leaked to userspace on
+    VM-Exit
+
+ tools/testing/selftests/kvm/Makefile.kvm      |   8 +-
+ .../selftests/kvm/hardware_disable_test.c     |  14 +-
+ .../selftests/kvm/include/kvm_syscalls.h      |  26 +
+ .../testing/selftests/kvm/include/kvm_util.h  |   9 +-
+ .../testing/selftests/kvm/include/x86/apic.h  |   1 +
+ tools/testing/selftests/kvm/include/x86/pmu.h | 146 ++++-
+ .../selftests/kvm/include/x86/processor.h     |  29 +-
+ tools/testing/selftests/kvm/lib/kvm_util.c    |  31 +-
+ tools/testing/selftests/kvm/lib/x86/pmu.c     |  89 +---
+ tools/testing/selftests/kvm/lib/x86/pmu_amd.c | 103 ++++
+ .../testing/selftests/kvm/lib/x86/pmu_intel.c | 154 ++++++
+ .../testing/selftests/kvm/lib/x86/processor.c |   3 +-
+ .../selftests/kvm/x86/pmu_event_filter_test.c |  87 ++-
+ .../selftests/kvm/x86/pmu_exits_test.c        | 294 ++++++++++
+ .../selftests/kvm/x86/pmu_host_events_test.c  | 502 ++++++++++++++++++
+ .../testing/selftests/kvm/x86/pmu_pmi_test.c  | 328 ++++++++++++
+ .../selftests/kvm/x86/pmu_state_test.c        | 216 ++++++++
+ .../kvm/x86/svm_pmu_host_guest_test.c         |  70 ++-
+ ...ounters_test.c => vmx_pmu_counters_test.c} |  24 +-
+ 19 files changed, 1972 insertions(+), 162 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/lib/x86/pmu_amd.c
+ create mode 100644 tools/testing/selftests/kvm/lib/x86/pmu_intel.c
+ create mode 100644 tools/testing/selftests/kvm/x86/pmu_exits_test.c
+ create mode 100644 tools/testing/selftests/kvm/x86/pmu_host_events_test.c
+ create mode 100644 tools/testing/selftests/kvm/x86/pmu_pmi_test.c
+ create mode 100644 tools/testing/selftests/kvm/x86/pmu_state_test.c
+ rename tools/testing/selftests/kvm/x86/{pmu_counters_test.c => vmx_pmu_counters_test.c} (97%)
+
+
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
