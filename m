@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553052;
-	b=BajHK1WCynY8wwn9s02MgDWvtf2CojTqgonDL3x5QSLJ7krvVvbTmC+gvfMDFXuFRE3A
-	 jLm15HQ3DiFTTRHZx720SZ5PKWLzscjtqsYh9VQSxpJ7WvzGbZIT1qCnW9sU0qt+NP9kF
-	 IcJ61OMhAxPTeyQHh8szU6qb/JcEUtq0hDWn3ao3nq3a5Lzfp95Hxm1wxityoXJGrugaI
-	 6jp8FDaBZhf6osGIeZjMStXNg7b2270RkEsTXO6fzNtmmbmLBo/sk7tqfuDe6/x8Er4yl
-	 32JI4ZlGjbEyFqorlEVX/zvRXu+5oIK2N1iojTflqMA2aE5p5wL4joZ44LN5lj7TbuA==
+	t=1798553460;
+	b=PEg2zQcglMSEho6QIsaspj2fdzeTysOk0goz/OqaOudontX4sBdGbFqAnadYknlKuR+6
+	 e+k8roWy7HqNWzepbgqVwsvnjYTJI47EvaQg6uFGFk2nibVyFIrgC/dUJ/jvE08M/On6I
+	 WuPp66K3b5dOgxJb/pxjkB3dM0/t/JtcXQgivQSOvRUAxSXokrKiIflmFeZmLz++yh+mS
+	 kuBmauigXFjjhOcAa91bTNpxqVLspFoAUTVGAz6Q1sdtWbW2G2MZPEneh34jD28GEeTwd
+	 3dARFjkUniWEc3djMuQA4mQhftNKmVytxrRCK2uXvpptCeD3WJTgHSilaZI1TPKQOfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553052;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OcCfkJDS9sh6Vr0SUJ2MYoxJK/Rc6qnUUJE6k5jx0Do=;
-	b=ZHzZOmIFF6ihgo7N32saWqdjn5SxahClZjQ3lUNIZfmeAKjRQEwN73ufFq1pS4t9NGMu
-	 0mLcDCXQCCyg7gfnFTKl6yaQmKQ0Sfcug6DFiRL0sp7WCHDqwPhPflpi/xbDxZfw7lKe2
-	 fw6/QEeStMCU9pnB4qsj/CC4E5N2rgd2O6Qg2by4GiPOvQ1ymGdWjOIx/32oHgc42w2k/
-	 QX3ng7iOMSWYskh9saYI08MahXB+bCi3AARZRzj8YCC+CA4MeV0Ymi+Z4oC559HzDQwa+
-	 kB1AEWxzipoVg1mq4HBtA3Af48UvCUP+44EuKptw2nzHmgTLahTiYvhQ/Wn/IYVXU8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553460;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
+	b=4q6nRTb9HCS7jFVDgrr0/GucO2d/ztpjXdfS2LIxLObXq/xv4lLieO02iz6Ab4Nvdk96
+	 eS+0G/a9yTaHtO3JlxJHaq+3rnuLT8zMit7Spd0y7ETNzw6UMFe7+itQysekpNEdW/pA7
+	 aqM/VibwrzWqUjiecUOsYFWSdn3Gc1w2uY5NSOt5Cl6ghOAbLumsu1X1ksiYyhrpaTGGJ
+	 eh4yd8s/ZrXlw4/8hNdINc2gpKc3Pt3pdbmrcMjyuu2WlTEN52Glr8JkttRk6a0tI1hlP
+	 WuAFFPsHMGb7XCH+N1WMbuNfEIyZbVxQgN1Th2ssLHfWzAW4deIgmahFC1KVl+dz82g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY0R+myT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGtZPiUY;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6C5606A31F;
-	Tue, 29 Dec 2026 14:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F33606A682
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 14:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F33606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY0R+myT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7873F1F000D9;
-	Tue, 29 Dec 2026 14:04:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798553051;
-	bh=OcCfkJDS9sh6Vr0SUJ2MYoxJK/Rc6qnUUJE6k5jx0Do=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JY0R+myTVRa2QjxpPq8ioTwdvl5wnlNhJb2OkuJ8aSJ0jw36jnLpbTQcRN267zX9P
-	 lYmpaxklYLdA07e7Z6iOP3+xPXS7WYlscSQXJ8X25H/aHcJy+CvX9zaegnotpeVCgf
-	 vfLQmvoVsid9le6HfcPsOkButxRmQV6WFxDM0iBsDgxqg9mo+2cxkW48iXtMmbp3sP
-	 3dwsUr+oaQVyIJxnrAkwt4LZ7bPkzNKkQYT4g4MZSWOWwRNH9ihklIndaRwDRU87AH
-	 nUMFQNf9D1QqgREGM+pS1a3wmIsd+uTCCShNtPv0Bj/4f8nn5HunNcHIcE6cyn+n4N
-	 yl/aI27gAmrsQ==
-Message-ID: <sashiko-outbox-291617@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a
- backend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228140258.290752-1-omermetekaya0@gmail.com>
-References: <20261228140258.290752-1-omermetekaya0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGtZPiUY
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so43602355e9.0
+        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 06:10:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798553458; x=1799158258; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
+        b=RGtZPiUYBGIeEMOESfPrYzf45fQTnmmZteW2dVHmQX7J45znP0m983GZ4ThQA0BO2e
+         lSLI9xDjItW3bAyQlVD+BR5eSBnj8ena0uFlhyVMkMka9uL8OH5Yg/ROUeR6vmlo9IqC
+         mPxjyDw4J7ktgmfmCIA3TcHF/1tLvZ/LebJCAj8XCGZBqtj03GrHU8/zXyLRMsYqp52S
+         0b2P0BbB6jBImjUf2wDlDgF9LMGR6csc1KIFQKFge/NRIGdy1Z0wfflBNq0P+5gUkhpZ
+         G13dDbn49Nt8tzDMfopZUibjCqr3IAFpmYx7gas9GQ+apwu3D741goZNDnKC2pEZEOvj
+         eP3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798553458; x=1799158258;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
+        b=hMLD1sfHYXpnOf+wCGzV8++HKdbu1ACwmlOkxC/HXfNp6iX6+XVOGvZq7V4k6XdLxg
+         eQPh8c4CS3LE5OUDPEqknk7ZsTdEmkCKT2z5zlyoopmuW3gexMVJyD/dYFlEuSFfDyDl
+         8UOG5cBZagcQx025GrcdaRyvJ8ki03lYeLYdqH1kVXCqMcIAvnl/+/OOsItOYAOeqln+
+         qA17W/x6dOJertRnuNDI8mQzFfVreMMh9rDgXXRZDkUFuWHuXa/PhFXyippW+1EBYJ0C
+         52CM+nYDp/WnfivCXgSPv7GV85htfV4NBPW1OanjKzc5KUIO627PUxB7WLyqTXOq3UEo
+         PueA==
+X-Forwarded-Encrypted: i=1; AL+hErF3svu46Edflu8/Zot/W+EQW3uH0KYVhBkTwYcbqVmL3udLCQ+rei5xebV8sNo7a9r7uJY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9YpnsLGK4X4SLYryeL42BoUt4ZFPVwU2kG7M8bMv6b04UNbNo
+	U8sgnfkjjFDtpAdwmqG6mNL9xhAThnolg6N9sflcbMhO3+AvxWps5vkI
+X-Gm-Gg: AZFdTZfIvLks+zied2pFA87kzbTtX7tQGQOo1iGijfWWO83+D8wPOmTWFQ1/xf5BtzR
+	Y45qSV9m2wyYMxIs2SwEyiO/1Y5yvVCQB5W91m97DRo6ME5OX37vgFxsJVtOMIUINFKGtZ+Hxb0
+	P1CLj3OOdJoM/CyKXP3X3HWO7KpI8KJiBzmBzQ5OCy0qqzqTcsKDyMrBzZDNmQHPcdwHiPGYBlV
+	E4SM9GiwKPDCD+VUgwEJcliR379RgltafjfYuokx+NziQ7LVmX2zeUwo4cSeAV+tVJXmelfQcPZ
+	h6JdjnJ84nptoOSFWaZoK699yIq8CoMOon25GQdX2lsGhTqLvcUm6CYzjgE+QDo2VS77MlLzk88
+	Y0voJjcMx+SG431TpPinnLmyOTNRYxgIfARhStmJOTi57ACsuQcdszJi9xbe2N+8CJl7j2r5CHp
+	18EEs0Rn7U8nc53Bo5Yxlz4axWPk2gTYpPLcBlT40sPWtiVT3eRb6hwLuhrBx1hYtnFf2+pX5jD
+	+J4DFyoGMmYATSdN9PZxib5xLC8ipiaum9tx+aEBusJBiMmpTmuiin8zaj56ryPYx5lvfbOAfag
+	JJ40yjX3Hgprk7LdGSRzBBWm788dV6xvbmKwpQ8Nr4m01/0i7vc5fK/4nx1E
+X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id 5b1f17b1804b1-4bdcf8cd934mr274955165e9.22.1798553458026;
+        Tue, 29 Dec 2026 06:10:58 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm391774205e9.9.2026.12.29.06.10.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 06:10:57 -0800 (PST)
+Message-ID: <69986266-09e2-4114-951c-865ba9814156@gmail.com>
+Date: Tue, 29 Dec 2026 17:10:56 +0300
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,53 +92,29 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 14:04:11 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a
+ backend
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org
+References: <20261228140258.290752-1-omermetekaya0@gmail.com>
+ <20261228145114.299232ff@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <20261228145114.299232ff@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] vhost_net: vhost_net_busy_poll() breaks active vq polling in
-  single-vq mode
---
 
-commit 74ada4655d2f10ea41b0060fe8397fdd6eb3aa74
-Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-vhost_net: do not busy poll a virtqueue without a backend
+On 12/29/26 01:51, Jakub Kicinski wrote:
+> On Mon, 28 Dec 2026 16:51:19 +0300 Ömer Mete Kaya wrote:
+>> Subject: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
+> 
+> Please don't tag vhost changes as [net] unless you specify a reason why
+> they should go via netdev and not virtio tree.
 
-This commit adds a backend check on the paired virtqueue in
-vhost_net_busy_poll() and returns early if no backend is attached,
-preventing notification updates on an unvalidated ring.
-
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 2adfe3678f764..0be4981a344d2 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -566,6 +566,11 @@ static void vhost_net_busy_poll(struct vhost_net *ne=
-t,
->  	if (!mutex_trylock(&vq->mutex))
->  		return;
-> =20
-> +	if (!vhost_vq_get_backend(vq)) {
-> +		mutex_unlock(&vq->mutex);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Does returning early here also disable busy polling on the active
-virtqueue?
-
-When only tvq has a backend and busyloop_timeout configured,
-vhost_net_tx_get_vq_desc() flushes batched packets via vhost_tx_batch()
-and calls vhost_net_busy_poll().  Returning early skips polling tvq as
-well, leaving the NULL check in sock_has_rx_data() as dead code.
-
-As a result, unidirectional workloads fall back to interrupt wakeups on
-every drain while still paying the batch-flush, mutex trylock, and
-descriptor re-check overhead.
-
-Instead of returning early, could vhost_net_busy_poll() unlock the paired
-virtqueue and skip touching it, while still polling the active virtqueue?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228140258.2907=
-52-1-omermetekaya0@gmail.com?part=3D1
+Okay I thought net.c should go to net like virtio_net.c, thanks for the
+info.
