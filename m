@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566467;
-	b=PJX7Go2NExhtJE+XqfMsZIhhImL9LDcoSYmp4Z4n/jIdhGePJJym3CGyRPEgvK219c4u
-	 euxmikJyLnK2KpV/gIOvIvXVKs9ZshNuREJifPfafWH843fY3nmyy/IYHG+edt9dbK1Rb
-	 gF4+NE5Afi5az8POnCUJympj9z7xNa2p2JNsegpawh8zvNP3Kn8w5ClISqWomPIVBPIFY
-	 avFQwlOcPVPTKrPSQBcYnnRXw+dnzTvzXLR0VoW1RkQYsMGcbIXYlRrhG+yTI1SQ0boKU
-	 THY98n04rA/u6Bncz6Es47BPvPesCwWV14xlBBk6f6P0k5hEXcvXjB8iZmfGcGkigUw==
+	t=1798567278;
+	b=EiHRrhS5UqBNqJJM9kIlZ+io8Nk1Y2xcvAKEbjYvktg4zQUls4FieED7NYw78Om1WLQe
+	 TBp1rU3C6ISwzjxD2//TyrTRX6Hgl/uT6n66cYGlYOUQauqUTL5ukT/uBPdD8aOT1aFNj
+	 zQRkAm1eBjZuiQboPd1Ojd5tMDmX5iz/+ovjJXWN1bp2sOZ6qmuk1CXMOic+JgUK9MR3W
+	 2yqfb9B/YtDqJvRfelxwb7LsdeZL94YfeEb7kjhwmGmI6VA5mD8Yelqv9eTshJx09HQVy
+	 iE83kpWGQDeuzmSofsOcuKJkkmnbk90VJEIKZuT0ormwyEleo4xQKHkU85FvYn9EuSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566467;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567278;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6n+tePUPA2ARIkkecjHqPQfRc7CghCCjvR9lQOdYef0=;
-	b=5DJWD1ROBPQUFe5WgNxAlQCd/cgHkfz5zP1+PRILdcx4Vm20S2kuXTpRqxD3PQopTVVU
-	 nKYuzqIaTkGP4fMnaZ+aHQr+3Ce7Dy9X9Xv0GVv5RB6FG3soWOO1l/dwrWNhzm1FXZ6/F
-	 4PC0Sa4+FANuGNw0BVu/pttVdhnjN6tpV7lSnZG1iqTL+0a9dD/BQiDaBlQiHHT5MUkjs
-	 v49oPIDimVeA3CvQdSwUbVYmSlPJ9MYHRit7++nKJCpPs3xXfNNQK/QLa0YR0KgiEghmg
-	 kPxNrapeZWfeh/xyB3nRTmvJYPROer5HOEOAxH6NQe/0y7/32dJh4GSeVP9hpBDvGZQ==
+	bh=eIZFvLK458PpW+EWTQxQJhsrlGWnUJwe5rd+3H29ptg=;
+	b=2q16TykQR98XX9Gw0L4yHahYdSLj9f4kHFyAyJmvvpxODaxe7uR2bgEtRH2E2wVmObhx
+	 BTiViJSe5f+UFXL+hZcOdJC+IbrD/pd6WLeTa0exJt1VdY0SSWrgumOX9EHfj4oFm/Kuz
+	 vIN0Xrn0yd3wtfrPN1WoMqE0VLKRy62iBGyF59SXPtW8hBg272MMPa4gJUKJKmlWEyHBr
+	 wpIg7HpXgWhCZNT86KfECw7DtLuVOxukuaCf2GDOTrNkfNqBEzdCzS8TyRcmEkuypCzZ/
+	 ZMJKiJmjHBZCODephtc0deIZruwsm45I9LRQ5Tbdzg/NAZT1f7wJpycakVIiRZ86o7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MF8+eqhy;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3Vr5Nq9;
+	arc=none smtp.remote-ip=91.218.175.38
+Received: from out-38.mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320A0606A31F
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 17:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320A0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C8E606A683
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 18:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C8E606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MF8+eqhy
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso45757675e9.0
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 09:47:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798566464; x=1799171264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6n+tePUPA2ARIkkecjHqPQfRc7CghCCjvR9lQOdYef0=;
-        b=MF8+eqhyI78fU7tiP86Tiwi1gdzYFxB3JMuuV5MT+gzrxvbNpLhB2URQxW7uLlMHs4
-         aRGtaXi0g10+WmR8NnSfZqFqYEhiagk+U9lrGqoMjGun5AujJ3RTSs8tjrmB4w7boBM/
-         lRLSPasmkkYApQLXP4kCuqE6AyEz0LzN1ZpLQw/0Q3C0Co3L9Hv9pLnwUYeoGdwmiEfw
-         nonjCb0zg51xhsp7S0gkziZGeyHG3NcT97iGikrBUhgPQTlx6yFJ4/14zKBD4IC6yTVT
-         cY3o+JuSHWDcDLM/YT5G03nlBL+8Z1zIvntZQ5NMue6lvonePuP23t5vC2kZoQYO/1fI
-         f61g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798566464; x=1799171264;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6n+tePUPA2ARIkkecjHqPQfRc7CghCCjvR9lQOdYef0=;
-        b=w2xphpxHkrJW2l4qLoYx2fvxV9cqPfmiWV6AUSNCam9CYdkrlbEL6NzzjFaouDIt4j
-         XGxiOm/5I+HxUfVvfgoRx4qNuNuWh9LkStas96IW/yTEDj6AHwBEgHbzk0QfWrfRQQ5x
-         XcQBQlhElpWnNy9zRafG6krcNMxTROWGC/LtEjkyoOVwlQW9oi0gfS/P965U0VyD2o60
-         G7FJVGw0xDGynEkI8Q3qBgqAIYieBSVnBvUUG0q/MeZ/MSYgsx1ky4oAtRMVR9Cj91mS
-         WdF6n21A6+QWkwQHvWPFGXYO4iDjHbNjQrSzf07943ZrwLoxJ3nxMjS93BWpb+fiR3Rx
-         O8DQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3BSH1tIpfIXUHr7E4R4oEHjIXc5lskoj9dwEaBaYSz8OW2d6GBmPkwGuDPG/5+sNUqEI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1umRwlH7xSrcLQNsq7xCFC3IEGdjxz2He7fcjt61Sc0YkcLni
-	oy1G0FC7uIBmszv1FMPMLA0Jaesy8RlInLYPvz9vFai3P6Tl5DXjMNXq
-X-Gm-Gg: AZFdTZeyAmFf4fYLHsXPf8SFKkxvHrGheccnsNK2Bfa/Pt5c6puqjNDAu+nxiz7f3AK
-	3PhHw2I0yckUHBUz8DObE3N70TC2yrAEBj8e+TbCEugB0b+9PTWVYaIFaiJ3DlyEuAt2DLmaZfY
-	PwoFfwH4KwhTDDXxHTwwO6Fb6Zi9QBa85gLptDNgLyrUNuDj83ksiYBuMvd5/bkydjdFULeomOk
-	MMWieN4IjIy7m4uiJE9Y56QGaqw6Hx72ThOZlEUSZm8MA6NduMtqv0oheYK4SAaSHpTEJUpuL0O
-	AHc9aT/K668Oc+oP4rCFfCySXd512NDrjLkPeDLDeOYIVPggvyQEVCWw+7DlZiWsWm8yx9JOV2E
-	zt+VeayT4FFXH8NIfwHi4/Suk+3of2JgY/AOCWM9AQUjvBj/amL9lpDFB5dlan6ktpHP3aaXjKP
-	2y6DoRoO1rFcyLN4mTL78xPV6VdFSNZ75lxjUbADX1n8UFDdGG8Qy/lnf9Vpz7x5OKxq+XYHDMC
-	fPmZB2xMS+Ym0AykIrWAGW7Og7CQUOEFlDJ/Qw0gOqPkdoqN2lIaSgjF4X+18n36jaWOWXJZN/f
-	dq4t4Kafvl8LHu4s7K4mp+NxmXI1Df3lLg8JFb8wOg2JrR/lok9PZK/UN949
-X-Received: by 2002:a05:600c:64c8:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bdcf85bf2amr349745945e9.1.1798566464523;
-        Tue, 29 Dec 2026 09:47:44 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm495078125e9.0.2026.12.29.09.47.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:47:44 -0800 (PST)
-Message-ID: <21547b5c-995c-491e-8a30-f2f204b0cbcc@gmail.com>
-Date: Tue, 29 Dec 2026 20:47:41 +0300
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3Vr5Nq9
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4E17x7O6XqKPZKGUcGI5fHOxncDlk5vrqsKTxVyjkLo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567275; v=1; x=1799172075;
+ b=w3Vr5Nq9V5rvmeq0TSB0iGHG7eVE9r1TG4Zt2xVnFHGMhpbF+CtEFYJYW53NYidWar6QCgg1
+ HSqTN6xL3TTaEOVl0Bnw/coCP8IJgBkKLPAjoVZ3z31h0VsmQxkligRWkBBVY/0HaVfsDVUCkx4
+ iY9mPfJAOjN9mf9ss/xCdYrQ=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 7caa1a5e61bea27a;
+	Tue, 29 Dec 2026 18:01:14 +0000
+X-Mizu-Trace-ID: 7caa1a5e61bea27a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios except hugetlb
+Date: Tue, 29 Dec 2026 10:01:06 -0800
+Message-ID: <20261229180107.906818-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+References: 
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,75 +112,136 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a
- backend
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org
-References: <20261228140258.290752-1-omermetekaya0@gmail.com>
- <OS3PR01MB102518CC4E72478B7D38C38DCE722A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <OS3PR01MB102518CC4E72478B7D38C38DCE722A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-
-On 12/28/26 21:05, Jiaming Fan wrote:
->> vhost_net_busy_poll() disables and enables notifications on the paired
->> virtqueue without checking that it has a backend. The ring addresses are
->> only validated when a backend is set, so vhost can write to a ring that
->> is not in use or was never validated.
->>
->> Skip busy polling if the paired virtqueue has no backend.
+> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+> not set to keep the code separate from normal rmap code.
 > 
-> Does this mean that when the paired queue has no backend, we also skip busy polling the current queue?
+> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+> since PG_folio is only set at folio allocation/initialization time and
+> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+> confusion.
 > 
-> Is this an intentional trade-off? It could potentially increase latency for certain workloads.
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: David Hildenbrand <david@kernel.org>
+> To: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>  mm/huge_memory.c           |  1 +
+>  mm/internal.h              | 11 +++++++++--
+>  3 files changed, 31 insertions(+), 3 deletions(-)
 > 
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..0abc933fdb45b 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -101,7 +101,7 @@ enum pageflags {
+>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>  	PG_arch_1,
+>  	PG_reserved,
+> -	PG_folio,		/* Do not use: reserved for folio identification */
+> +	PG_folio,		/* Page belongs to an rmappable folio */
+>  	PG_private_2,		/* If pagecache, has fs aux data */
+>  	PG_reclaim,		/* To be reclaimed asap */
+>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  
+> +/*
+> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+> + * allocation/initialization and cleared when freed to buddy allocator.
+> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+> + */
+> +static __always_inline bool PageFolio(const struct page *page)
+> +{
+> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+> +}
+> +
+> +static __always_inline void __SetPageFolio(struct page *page)
+> +{
+> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+> +}
+> +
+> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+> +{
+> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+> +}
+> +
+>  /*
+>   * Private page markings that may be used by the filesystem that owns the page
+>   * for its own purposes.
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		 */
+>  		new_flags.f |= data_race(folio->flags.f) &
+>  				((1L << PG_referenced) |
+> +				 (1L << PG_folio) |
+>  				 (1L << PG_swapbacked) |
+>  				 (1L << PG_swapcache) |
+>  				 (1L << PG_mlocked) |
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)page;
+>  
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i = 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
 
-Not intentional. With only a TX backend, v1 stops polling the TX queue
-aswell. v2 only leaves the paired virtqueue alone and keeps polling. I
-did not carry your Reviewed-by over because the logic changed.
+Hello Zi!
 
-Thanks for the review!
+Do we need this on tail pages already? As far as I can see, the functional
+checks all use folio_test_rmappable(), which only looks at the head page.
+Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+pages. Could marking just the head avoid the +47% on unzeroed order-9
+alloc+put, and the second set of vmemmap templates in patch 16?
+The DEBUG_VM checks would then have to test only the head instead of the
+first and last mapped page, and fsdax could mark all pages at memmap init,
+as you already plan.
 
-v2:
-https://lore.kernel.org/all/20261229174537.576145-1-omermetekaya0@gmail.com/
+Thanks,
+Usama
 
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
+>  
 > 
->> Found by Sashiko. Reproduced in QEMU with a backend on
->> the TX queue only: used->flags of the idle RX ring is overwritten without
->> this patch and stays untouched with it.
->>
->> Fixes: 030881372460 ("vhost_net: basic polling support")
->> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
->> ---
->>  drivers/vhost/net.c | 5 +++++
->>  1 file changed, 5 insertions(+)
->>
->> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
->> index 2adfe3678f76..0be4981a344d 100644
->> --- a/drivers/vhost/net.c
->> +++ b/drivers/vhost/net.c
->> @@ -566,6 +566,11 @@ static void vhost_net_busy_poll(struct vhost_net *net,
->>  	if (!mutex_trylock(&vq->mutex))
->>  		return;
->>  
->> +	if (!vhost_vq_get_backend(vq)) {
->> +		mutex_unlock(&vq->mutex);
->> +		return;
->> +	}
->> +
->>  	vhost_disable_notify(&net->dev, vq);
->>  	sock = vhost_vq_get_backend(rvq);
->>  
->> -- 
->> 2.43.0
->>
->>
-
+> -- 
+> 2.53.0
+> 
+> 
