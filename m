@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572698;
-	b=s5+Lj0Yntr9Jw+C4iq4YYsahLP3b58S9YG42zpuOSXmQGZFuSaxo2lVMrWFw5p41hSQb
-	 uHSs5+1WLVDsBWx69fSP4dcT1VAHKdygPdSO5j6rLVr6Xp8/zEqr5z0PdebhG8WVb4Ok7
-	 aSTkWeDgZBnX2SpA7RnL6z5rh3r0XzdGmPSSB9Ujx5UDFxIB8JmP4Vp6isao35lw+f402
-	 KVGJRUgS6r8Xh7i8k20CdLSq4+/4NUiCNR2vwzSm4Hp7gTTPGEqsLy5rj8b8YkORFpZGv
-	 Wsn93pPwq23BD7sZbrhqdo9toJ9EwSBYRKGXwEsO1pRule4N5KuD2at3Rwbf6BOPLHA==
+	t=1798574108;
+	b=S/VZ0AmcHquo5Yh9uZ7tpDuqvyrTi/FsSrwayWN6uJ4kRX8coUQYSJqarGFQehCOrJeg
+	 aPTCj9aVLK95b58wu4i62cUQ+4+JgXTLRxqzUOqPrZk43LKCAAY4AWNpDFfVRThw6yu96
+	 4z/Safi4RO0/BHWyJP9ITgEd4ZL+tduZdoBoLnuXvec0DDWtL9+LsgEQuPvoXGyttg/hS
+	 yqhIWgD9qYCt7ZnCLG/mQV6fvGGWvz4psGu8RAUzpMKuNp+Mb4SK6NCU0ufAwlE1X26d9
+	 rzpJGeveMtdork/7BFg5yfbArntRS717S0kORkR2d0gCXOw2yKehQGquJ+AVln4WnVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572698;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VANfvlpDwDg2q6l8Ujio33oj1txTfNxE9oRxELM0klI=;
-	b=QU60NvQ0ZvPMbM59sJoWklRPow8obrOGCX2z+/z52NaqaJ/dNvB/KA46hXCnG7/JXTEI
-	 UHETo++QTVC28URjD5xUnWZHQbkfG1zO/VK9GgQzHhF7SX+SibX9IQuGb6af5MZ3P2ZE/
-	 5TY3UefAGcmrnjxfOaIOsMGXmbsSRqNjbTR4vbnFlKw9ivaZ792pATfq8LTNU+1G9gysk
-	 pHXUhYJuTnRrvf+m3FI89O6ElQH7DspmLhTtwEJB8CEp+/uouq9uK73U7BzA5Ds8mkiNX
-	 s2rklWC4Q0EkmEWEq3+15ezG4M45w+VyRUe07NuNBELI2n6BCPKG4T9hB5OubAkSXbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574108;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Nhqm91jCidwQ2u4WhwNzttdZX/s1rJlFc5p4wBfQsWE=;
+	b=sagMxVGBwwFZCQgWNGqiHqkCeEPm3LWfubv0tKzjrFNpFcIuNOQpzh9eB6R2sSe4XocO
+	 jXXB7Cm1iv4sezS7PiO0R88+ELm7EqXOVQuad/Qk8es9mknG3WrTkmd+tz9D28tKtz8XD
+	 StHCSp8OuShp/h5ogAsjJPWiAjFSAXn9FQQzEqnOGO9F0lRt/dwHej3JcMjbtUqpOO0jB
+	 02p3WS4r3G/7O/9kxX7NUwpoIaYx6zj7TSXTisbW7ZRZHbPUUy/mQJUTC1CCGgGKnYPkA
+	 WpPr1yHAuuYV///hsUMvrmyoJLz6DFxFJ10N2rpx5KTNk5VatzojAIovy2jbfD4puIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWoY9J7a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6n0AWfh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC97606A31F
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57224606A31F
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWoY9J7a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFEC1F000D9;
-	Tue, 29 Dec 2026 19:31:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6n0AWfh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFD471F000DA
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:55:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798572697;
-	bh=VANfvlpDwDg2q6l8Ujio33oj1txTfNxE9oRxELM0klI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IWoY9J7a5FVyVq4I7fcXvPXm7B2e2iBJByx1n/lb2/V00gjEBzoBO0WRCb0MrdWOm
-	 DU6M5rIEqW4l1mdxju6djyS9WfoB/ID9WGagnRNmfxfJkB4FycP+YV1kba/Q/v3gPd
-	 wjJlQYA4EOU67vOzFlCDm3hZmGZ65PHhWBpRhtH//h54DBltMYf3kzlYlrQ+w78kgT
-	 9LuOCN0nEeLlYV/p8OcyKwCHwceSXJDEPM2s0TlC2DrMTz427ztSRmM4UzOfZTKMn2
-	 EPvIrfJUi9sGjaWcf5W0iA1F5hYzA/7LXBcC3kH3v/hjUqcUUHGcxiyUNxchIBSMA9
-	 rCxXgDN3e6tBA==
-Message-ID: <sashiko-outbox-292011@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 22/28] KVM: selftests: Add a test for PMI delivery
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yosry Ahmed" <yosry@kernel.org>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261229191644.694646-23-yosry@kernel.org>
-References: <20261229191644.694646-1-yosry@kernel.org>
- <20261229191644.694646-23-yosry@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798574108;
+	bh=Nhqm91jCidwQ2u4WhwNzttdZX/s1rJlFc5p4wBfQsWE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=A6n0AWfhe++yoS0icb7pNuPrnzfEKPUHyKt0PnSrRVKxnpaN3lm66POKSK91EsXNp
+	 s6E2uWg1vyT5fURqvEC0wPuVKzqMfOwuH0E5AeoFJKy4BlYPCu3AstfIP+RV2Xeq3K
+	 He96Ctn41nKBkwIlnfSiIhWNDirTsgUM+DcNVWgOciPLI52lX0UMNVuCCQaVhaBdzp
+	 SaXQcMaFXjJfUwKYJ1FnOYhAZ/mPQEHKcixTYDO6ITp5X/DcgMyYdpXCD/SK6LOSBb
+	 6CryEGnT63GlFgkWM5pqmt84koXTBDfgRrwy2qeFOr6S60LbujP9UxchKYcd9XMGVj
+	 gbdUXHnI6JXHA==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c525b413cceso1072140466b.1
+        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 11:55:07 -0800 (PST)
+X-Gm-Message-State: AB4q+uED8y7BKw0cXNeuowFbVAoWZj4t8jHKCQgZTuJEaHnrStrPru7t
+	jP7NDzPBWa0ofgBJT+jLM2SqJv4cuCYlYqr4zc8P9SM4gvuaHGhMl9PQFUrmggzSd4pAyP5Mbll
+	1AnVerCFWCMXxvgunMuQ8g3Nnjx4fXxI=
+X-Received: by 2002:a17:907:3f10:b0:c48:9228:bdcb with SMTP id
+ a640c23a62f3a-c59ea5d8943mr1663238366b.3.1798574106916; Tue, 29 Dec 2026
+ 11:55:06 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,56 +58,59 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:31:35 +0000
+References: <20261229191644.694646-1-yosry@kernel.org> <20261229191644.694646-14-yosry@kernel.org>
+ <sashiko-outbox-292003@kernel.org>
+In-Reply-To: <sashiko-outbox-292003@kernel.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 29 Dec 2026 11:54:54 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNAQznvgS=_Yw1R0qs7uBQVqxwJy7eu6juUUYeBa062TQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p9vfHmRf7s47RkQyJ5COsBsN5M6XhKU-Q8cjNyLd_Kvcc8twuJacuvC4g
+Message-ID: <CAO9r8zNAQznvgS=_Yw1R0qs7uBQVqxwJy7eu6juUUYeBa062TQ@mail.gmail.com>
+Subject: Re: [PATCH 13/28] KVM: selftests: Add a test for counting
+ instructions retired across VM-Exits
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: selftests: HW_PMI before EMUL_PMI warms pmc->intr and
-  masks KVM bug
---
+ > > diff --git a/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+> > new file mode 100644
+> > index 0000000000000..f183e556f66ca
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+>
+> [ ... ]
+>
+> > +static void guest_assert_insns_retired(u32 pmc_msr, u64 expected,
+> > +                                    const char *insn)
+> > +{
+> > +     u64 count = rdmsr(pmc_msr);
+> > +
+> > +     /* Relax precise count check on CPUs that may overcount instructions. */
+> > +     if (this_pmu_has_errata(INSTRUCTIONS_RETIRED_OVERCOUNT))
+> > +             __GUEST_ASSERT(count >= expected,
+> > +                            "%s (MSR 0x%x): expected >= %lu instructions, got %lu",
+> > +                            insn, pmc_msr, expected, count);
+> > +     else
+> > +             __GUEST_ASSERT(count == expected,
+> > +                            "%s (MSR 0x%x): expected %lu instructions, got %lu",
+> > +                            insn, pmc_msr, expected, count);
+> > +}
+>
+> [Severity: Low]
+> Does omitting an upper bound when INSTRUCTIONS_RETIRED_OVERCOUNT is set
+> prevent this test from catching double-counted emulated instructions on AMD?
+>
+> amd_init_pmu() sets INSTRUCTIONS_RETIRED_OVERCOUNT on all AMD Family 17h+
+> and Hygon CPUs, covering every AMD-compatible CPU that passes TEST_REQUIRE().
+> With only count >= expected, a regression that double-counts emulated CPUID,
+> INVD, or OUT instructions passes silently on all AMD hosts.
+>
+> Unlike Intel Atom errata CPUs that can overcount on every VM-Exit/VM-Entry,
+> AMD Zen overcounting is sporadic, so an AMD-specific upper bound (such as
+> count < expected + NUM_LOOPS, similar to assert_pmc_counts() in
+> svm_pmu_host_guest_test.c) would still catch double-counting.
 
-commit 714a29dcfe7857550500ae29ea1baf1e59e3ce8f
-Author: Yosry Ahmed <yosry@kernel.org>
-
-KVM: selftests: Add a test for PMI delivery
-
-This commit adds a KVM selftest to verify PMI delivery on Intel and AMD for
-GP and fixed counters, covering both hardware overflows (HW_PMI) and
-KVM-emulated WRMSR overflows (EMUL_PMI).
-
-> diff --git a/tools/testing/selftests/kvm/x86/pmu_pmi_test.c b/tools/testi=
-ng/selftests/kvm/x86/pmu_pmi_test.c
-> new file mode 100644
-> index 0000000000000..b60d6034c4ceb
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/pmu_pmi_test.c
-> @@ -0,0 +1,204 @@
-
-[ ... ]
-
-> +static void guest_test_pmis_for_counter(u32 pmc)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < NR_PMI_TYPES; i++)
-> +		guest_test_pmis(pmc, i);
-> +}
-
-[Severity: Medium]
-Does running HW_PMI before EMUL_PMI on the same counter mask a KVM bug on
-perf-based vPMUs?
-
-In guest_code(), GLOBAL_CTRL is cleared before guest_enable_pmc(), so
-reprogram_counter() returns early without calling pmc_reprogram_counter()
-and pmc->intr remains false.  Running HW_PMI first enables GLOBAL_CTRL while
-the counter is enabled, warming pmc->intr to true.
-
-When EMUL_PMI runs next, __guest_trigger_emul_pmi() disables the counter
-without clearing pmc->intr, so the emulated overflow passes only because
-HW_PMI left pmc->intr set.  Running EMUL_PMI before HW_PMI (or on a fresh
-counter) would hit the stale pmc->intr =3D=3D false bug in KVM's
-reprogram_counter() instead of silently passing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229191644.6946=
-46-1-yosry@kernel.org?part=3D22
+IIUC this would require using a separate errata for AMD's overcount
+(e.g. INSTRUCTIONS_RETIRED_OVERCOUNT_RARE), which is doable (and my
+LLM suggested), but I am not sure if it's worth the complexity.
