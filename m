@@ -1,116 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543405;
-	b=nFU6baU648UHT8R8HHrf9jNXojjEHV95HHDYVP4xAHNy++5Kn7nOrllI3e1P2KJRU6fS
-	 sJvHhCkZqj9mWPf1ongddijAPaCl9BtuOGEDmU1izF26FW0if1GlDQRKa0g4xMehhfIja
-	 mSGjUk5bYvba7iSaR9Jd4iOvexnjhlVRbocVzEqrqjDml5gi7agf5dSoe3GnS4SOp6Cq+
-	 icovd/wmonLg+FXL7CxEQWr5YV70PYvZ/wXPjSmTdbHPHNLOOY8T540kg62N4kF8f/ikI
-	 FjljPayHPxLSyt6Ewpu+12ucB8d3bIEXlteYHBT5xRFsF3NszJ9nwkj0+hIYsrRTbFQ==
+	t=1798544197;
+	b=Vzkhn6m4X01MM4YZpApoVoX5MNwnEjOFHUB54hfD89lRok4nTOEXRmwCbUQdRdaXQrdU
+	 0EFxtlVf48MWambFYgB7HmcXhwWJE85EvtZjT3EcU4LteOKaZXzUT10zAYCfjX5esKEDP
+	 5CuERqCrtiKN+M+AH1ElVo+JMGhKb28+kZl5hhdxhRX4dkzINuoDCTIqnBMFCJpp9htqW
+	 8Nl+Nzw1kyquYwoXpKSQ9qfCJC3zcRbX0oaG2hXwaOzAzT3goDc4tWQNiqap206q17PWj
+	 SCux1unxM/jFubOhRAhBDJL1Neznuq9hMj96KAfwwbCJDftl4qZghthTjk0VWz4b8KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mK1BJEjZHeJhfjidQPX51/cP04mL/MgCS2As9wHuJDA=;
-	b=I4BTBd2ujlM2S/7/eyoT8oVHRUpJ0EuqyEnUllPPYii7ofq9Cj+EbjVPt+lo9C6+nsN6
-	 vwRQaW5noSPdHVNYB6tcQvYzlaGhcGMnZchDRW7M0xnCY3nzWfUT8UW3A/q0DFopUH+J2
-	 XAHNDT2l3+r7poWC8sCAA1szMOl/YT/jFD1rfqFQuZjP2b5kDksbPW7wHm2l/de6HvCZg
-	 NxlTAqjA3QHupgPL2k7uJPKAVaqPev0/ihp5zUsxkd3s35SGMrPMWeEm2Js7cDDoZt/N/
-	 C6cGmVZv0+bYNslu74/BPP4cqwe+FhtN3THKBW9gLnTz65YVnOgY0kRbP4uUoOlOZnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544197;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3GPFWGQrPsR94aK41ApbAXmgqKz3SiXspEgKdE7zrj8=;
+	b=1/mM2sFMBh49GlX/bqVQxzpDUqUIbQULcKA7qvRPqTdM93zIjtoF/qOYein24T7mgDVu
+	 nz5G3vVKemDhPnob0Mmkj6YKYdAtE8pvvq+xu/aEeUNrKEiVdQWFj4bc1YkqDFwo5pAVs
+	 LzOGOhV+ZOG2GKBEpfzqsRJ85CBy3TTGOWszY+HVzIAUbWOSOLrNNuiWlPHBBBlWzakhl
+	 cO4ZDMyXcC4f+vhyVQ8pgAGio3QnGKWr/vEPyCi1pNQzmw/Eeb32XOFkITiSBUmmxv5kH
+	 5MWu/7SRaRHcmzStolbzJTOx8oHZukZ7bX108i09oQxDQc9UiVOm5B9ZQnGFIKVQIFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UryzZgLf;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mut+uGvM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9E6606A335
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 11:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D9E6606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B859606A31F;
+	Tue, 29 Dec 2026 11:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UryzZgLf
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso3702697f8f.2
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 03:23:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798543403; x=1799148203; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mK1BJEjZHeJhfjidQPX51/cP04mL/MgCS2As9wHuJDA=;
-        b=UryzZgLf1e+vsEmFtzQEGm+TENOs38ot8pZUrKx33sAj321dCY0qWk6/MHsbxGmHzz
-         6HO/cTg+xg4BDDSdTnB0epb08ZlMxfwgoXjOwZdblI/hjYTeF0aK1zxW0HSm5qohgWaR
-         Tqv1S12QQ7cVnxzRJvWlk6GA7bzi9TdTUTQmYWzkBCBBwsgGu3Sv+jgE82k3gn/9G7Sb
-         voNKVfXIy6dfO7lgdjYztvGUPBFBm+AJ6BWrEehcxSDxkzkI4Vj0JsVXAZCS5GEUuCFn
-         5yaj5ZLxyq7I1Q88bVBUa3eL5L0v/RrzWI5xzyFSuv7H2w4TbH8W9SrcdPhkSl/uJ7Il
-         CSrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798543403; x=1799148203;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mK1BJEjZHeJhfjidQPX51/cP04mL/MgCS2As9wHuJDA=;
-        b=WWQgBg8ehCdEbw2pc/PYlVY8mup2hSQ5EVRxGZ2BA+F7Fe+hrBsM0OH+MjDQm2h1pV
-         +yt+EazTcbS/nBxKLF6IzRJWo68I137dOVTNoZDrMEF92/ZdmbQARBpyRkTYBcn06wM9
-         bbNNvuC3kpShOz5NSwR7TqaNDeOuNRY4vU01Cfu13noKKBYl7NprLqAiVo41Kb/w0kJq
-         PIy6Fb6UUed3vz91UjkhwLsAUgeqhFvBfz5YrbRV3a9bCE9UquoAM1r+AlD1p38e1ywS
-         5E3ig2JrwzC4Gc7sTNW4g3zaLeZgPD3+3Rapp5lNWPlkS3sqe+rmCe84T8/YPGxGXThO
-         O2nQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFKeUPjaHeaLOSCGBqwXMNMrmkppKGYayn+SKihBQkgtakggDFt3LdZyZDZ9VBSju7n8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvb1D9GGXPC9JWyj22A+4De4+f5sAu8dK6WycGmsH+K+BrUWai
-	thsy7hJa9VQ7JgVSNDNGMyjfh+lNVzUYVcVg2jYIkQJCf2TLunkd80CH
-X-Gm-Gg: AZFdTZeVSKKvHm5G+A0Q5Uj9wbpCJrmgKilH72tnShHFr6hGlsoU8nOv/UjdIPsVe3y
-	m/hTXIejngGLDSgAWxcr5HsoX5XM0MAICt2OxdktDWUiIx1gQ2zCsUuJF0NRAb4B4LXetf5bXNq
-	+8lWy3bipqo5d43IvNh6L9DBiYXKXp3xLixJ65an73s0uyRd0y51LlNTtrBMuySvU5uy2xxiJXd
-	xZ0znPFcXCpGD7x+J8FqrynNnY2DDokC87JYK5YJZQiQnWjHEipXKsvepvfVwUDImSyFplWybsl
-	VmdV+AlgyGEdnt7lAqU09OjglHZU2hQ4EW28EGXpG2nEYc5onwpJNQIs8lW/zJuvmOKHmjtmEvu
-	sGKFM0Y/7rFYtHpj2Q18zHipywyjdNxs9qNg3OZvWFwU+nPUWtzW33BdwWJPQ9UNCAMVHa7tb3X
-	n9MeakwkprskBM1DvNBvRfrBnekKGOiPMExj1v/8fSExRdEsv81G0ulXB70asSgGsSUKzbinqyc
-	TFpZn3OJOOA7HVug2bVnp35NKr2vA/8eZYW2dqnz6fdPeiVCCL/iVgtvDv/KQqoq5IoPFkSwCoV
-	jX7EiSQB+Sz57NqiRL2K4OgNSLg4T3m1QXNufifpjtWT3bpnsRziUcGOcFN1chdYcYMJndDEmfz
-	TXaEuM3SLrcrhvQ==
-X-Received: by 2002:a05:6000:25c7:b0:4f1:61be:3931 with SMTP id ffacd0b85a97d-4f161be53cbmr14729184f8f.34.1798543403074;
-        Tue, 29 Dec 2026 03:23:23 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.57.171])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm11330416f8f.22.2026.12.29.03.23.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:23:22 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Joey Gouly <joey.gouly@arm.com>,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
-Date: Tue, 29 Dec 2026 16:23:14 +0500
-Message-ID: <20261229112314.369596-1-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <87jyksmpdf.wl-maz@kernel.org>
-References: <87jyksmpdf.wl-maz@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mut+uGvM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558531F000D9;
+	Tue, 29 Dec 2026 11:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798544196;
+	bh=3GPFWGQrPsR94aK41ApbAXmgqKz3SiXspEgKdE7zrj8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Mut+uGvMqVvStS241gbe9r7KoI9DShl7GSX3TIW06HcA27Q/lkjHKVqup59HzVur5
+	 ymD9J7eTQuGuhAIMFJb+e+esTEWZvvgyyqnGMh5OxhqxgiXOB7PPTbcmClNCQ7nTcS
+	 pYfCbQT1lKPfunM8thPeJBDr91LyrkD/Ty9T3PuABT381nJosX1G72w+A1c09lJcp2
+	 WxcfJ7QkEynbylWl4sPIUteNOSLxCmNe3ytddNpcDNQtTqyh1wi4L+HW2y9YXMqjub
+	 45vEsT6hOhd0kXlVP4UA0XQ6TPLeLfTWBrRM3bZbKhJ1z2ICbb6R8DbF4ADfBRUFfH
+	 2YGtraIx5UYkw==
+Message-ID: <sashiko-outbox-291424@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/6] KVM: arm64: selftests: Test PMU counter restarts in
+ vpmu_counter_access
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Evangelos Petrongonas" <epetron@amazon.de>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261229111841.1900768-7-epetron@amazon.de>
+References: <20261229111841.1900768-1-epetron@amazon.de>
+ <20261229111841.1900768-7-epetron@amazon.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,82 +62,88 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 11:36:35 +0000
 
-> What do "early" and "late" mean here?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] KVM: arm64: selftests: running-counter same-type write misses
+  event reuse
+- [Low] KVM: arm64: selftests: pmccntr_el0 > val check without delay
+  loop
+--
 
-Relative to the deadline of the guest timer. The host hrtimer is armed
-for the ns returned by kvm_counter_compute_delta(). If that is shorter
-than the time really left, the hrtimer expires before the guest's
-deadline: early. If it is longer, the deadline is missed: late. A
-wrapped result can only be shorter than the real one, so the hrtimer
-can be early but never late, and kvm_hrtimer_expire() and
-kvm_bg_timer_expire() already deal with early by checking the deadline
-again and rearming the timer.
+commit 989610f01aef2d4b80f157c28c64db0508d44dbb
+Author: Evangelos Petrongonas <epetron@amazon.de>
 
-> The wrap period of the 1GHz counter is in *years*, as per the
-> architecture. How do you end-up with a 31 bit counter?
+KVM: arm64: selftests: Test PMU counter restarts in vpmu_counter_access
 
-Sorry, here I did not mean the counter. The 36.7 minutes is the wrap
-of the 64-bit product: (cycles * mult) in cyclecounter_cyc2ns(), not
-the counter.
+This commit adds test_cycle_counter_restart() to the arm64 KVM
+vpmu_counter_access selftest to exercise cycle counter restarts, writes
+to a running counter, same-type filter writes, and exception-level
+filtering.
 
-At 1GHz, clocks_calc_mult_shift() gives mult = 2^23 and shift = 23,
-so cyc2ns() computes (cycles * 2^23) >> 23. The product reaches 2^64
-at cycles = 2^41, which is 2^41 ns at 1ns per cycle (~36.7 minutes).
-Any deadline further away than that wraps, not only an all-ones CVAL.
+> diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/to=
+ols/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> index e898cf4f5c36c..3b46dc45600f0 100644
+> --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> @@ -685,6 +685,59 @@ static void test_cycle_counter_overflow(enum overflo=
+w_wait wait)
 
-> Not sure I get what you mean here. A timer that is sometimes wrong is
-> always wrong, so if you think anything needs fixing, please say so.
+[ ... ]
 
-The bug is that kvm_counter_compute_delta() can return 0 for a timer
-that has not expired, because the 64-bit product in cyc2ns() wraps for
-a deadline more than ~36.7 minutes away (at 1GHz). 0 is taken for
-"expired" by:
+> +		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
+> +		wait_for_overflow(wait, CYCLE_COUNTER);
+> +		/* The counter has wrapped by the time of its interrupt. */
+> +		GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
+> +	}
+> +
+> +	/* Writing the same type leaves a running counter alone. */
+> +	val =3D read_sysreg(pmccntr_el0);
+> +	write_sysreg(type, pmccfiltr_el0);
+> +	isb();
+> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
+> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
 
-- kvm_hrtimer_expire(), which then calls
-  kvm_timer_update_irq(vcpu, true, ctx) without looking at
-  kvm_timer_pending();
-- read_timer_ctl(), which then sets ISTATUS, so the guest sees
-  ISTATUS=1 on an unexpired timer;
-- kvm_bg_timer_expire() and WFIT, which only wake the vCPU (harmless).
+[Severity: Low]
+Does this same-type write to pmccfiltr_el0 miss the perf-event reuse
+path added by commit "KVM: arm64: PMU: Reuse the perf event on counter
+and event type writes"?
 
-At 1GHz, with an all-ones CVAL, the result is 0 when the counter is
-2^41 - 1 (and every 2^41 ticks after that), i.e. for one tick every 36.7
-minutes. Any evaluation that lands on it gets it wrong. That is about 1
-in 2^41 for an evaluation at a random time. I dismissed it previously,
-based on these odds of occurrence.
+Right after the overflow loop, pmccntr_el0 is a small value (< 2^63).
+With PMCR_EL0.LC set, compute_period() yields a period with bit 63 set,
+which _perf_event_period() rejects with -EINVAL, so
+kvm_pmu_resume_perf_event() always falls back to recreating the event.
 
-But the hrtimer recheck is not at a random time. The hrtimer is armed
-for the wrapped value, so it fires when a multiple of 2^41 ticks is
-left, which is exactly where the result is 0. For example, with
-2 * 2^41 + 1000 ticks left, cyc2ns() returns 1000; after 1000 ns there
-are 2 * 2^41 ticks left, and the recheck gives 0.
+Writing a value with bit 63 set (and headroom before overflow) to
+pmccntr_el0 before writing type to pmccfiltr_el0 would exercise the
+running-counter reuse path.
 
-What decides it is the distance left at the recheck, 2 * 2^41 + delta.
-A late hrtimer (delta < 0, the usual case) gives just under a period.
-The result is 0 only if delta is less than one tick after that point.
-That is rare, but much likelier than 1 in 2^41.
+[ ... ]
 
-This can be fixed with the smallest change that restores the contract
-of the function (0 only for an expired timer), such as by the following
-diff:
+> +	/* The counter stops when its filter excludes the guest's exception lev=
+el. */
+> +	write_sysreg(ARMV8_PMU_EXCLUDE_EL1, pmccfiltr_el0);
+> +	isb();
+> +	val =3D read_sysreg(pmccntr_el0);
+> +	for (i =3D 0; i < 10000; i++)
+> +		cpu_relax();
+> +	GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), val);
+> +	write_sysreg(type, pmccfiltr_el0);
+> +	isb();
+> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
 
-@@ -251,7 +251,13 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
- 					 val - now,
- 					 timecounter->mask,
- 					 &timer_ctx->ns_frac);
--		return ns;
-+
-+		/*
-+		 * 0 means expired. The conversion wraps for a far away
-+		 * deadline, which only makes the result too short: the
-+		 * callers check again. It must not make it 0.
-+		 */
-+		return max_t(u64, ns, 1);
- 	}
- 
- 	return 0;
+[Severity: Low]
+Can a compliant PMUv3 implementation or virtualized PMU count zero
+guest cycles across just isb() and the trapping mrs of pmccntr_el0 when
+KVM traps PMU accesses via MDCR_EL2_TPM and excludes host/EL2 cycles on
+the backing perf event?
 
-Regards,
-Haseeb
+This rests on an ARM64 PMUv3 architectural detail that could not be
+confirmed from the kernel source.  If so, both this assertion and the
+earlier GUEST_ASSERT(read_sysreg(pmccntr_el0) > val) can fail
+spuriously without a cpu_relax() spin loop first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111841.1900=
+768-1-epetron@amazon.de?part=3D6
