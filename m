@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572540;
-	b=Mm+78IdPaiY04SI5JMOcbm1MyKOliPfMOQdVhMQsqB5bioeFOHw81zbejYSuHQKD04SH
-	 32BoQLyWXOECratmhmuE1I6iwVTaj6/lwEh6hkaz/0gSA+iY9eHxfo50u1qi3d2D/IuwN
-	 3RbC0Hn1Nuzffvwv77TdX6HdXC58iphZyLnOOA8DzVDwhR4EElLQ6JWF5tDYkDdN+x32U
-	 dPohUDAlXK0kWuAvpU5mD0LzeZLiBxHUCezLUf3O+bOeaVTCVpH4e4SjHNPcJs1HXkAxi
-	 cvp5aN2AtJeRtB3GZit69t03ZKORBygwukyNt8sYgA53ofzgoV5PIVP7Es/IRtelAHw==
+	t=1798572698;
+	b=s5+Lj0Yntr9Jw+C4iq4YYsahLP3b58S9YG42zpuOSXmQGZFuSaxo2lVMrWFw5p41hSQb
+	 uHSs5+1WLVDsBWx69fSP4dcT1VAHKdygPdSO5j6rLVr6Xp8/zEqr5z0PdebhG8WVb4Ok7
+	 aSTkWeDgZBnX2SpA7RnL6z5rh3r0XzdGmPSSB9Ujx5UDFxIB8JmP4Vp6isao35lw+f402
+	 KVGJRUgS6r8Xh7i8k20CdLSq4+/4NUiCNR2vwzSm4Hp7gTTPGEqsLy5rj8b8YkORFpZGv
+	 Wsn93pPwq23BD7sZbrhqdo9toJ9EwSBYRKGXwEsO1pRule4N5KuD2at3Rwbf6BOPLHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572698;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FFCeidlxes00oc3EktjAVGLhTZ68QAXcpoC5d8PsCIA=;
-	b=ZnuEWC4o/9ZvRVhgrQ+rHbM0AWHAe1SJ+lbvbmW2dwalm2DNXQoysULpjGKLUnBz7yJf
-	 /flRzbKOUwH7mMTwqgvWYLnUXe6afv2Pq6fMljY4bxzIKNOJ3JEg9DajRTuS6mWJHTR92
-	 cAc5+TVnibLMLQC/Xxyaijb5yFbZo8v9dwPk4JfituWhjhDsqrd2t1iyrOKEOdp45F3o7
-	 FKOsJpG9ivYxkMK8HNi/ynDn4J1/5raVPQB4HpTaQ5NwRSjcSo3AfSPdkH0GqvTgrWId4
-	 d4oT/ZZPgiD3EJBeClHzLDxge6dPzy5Hwz1obU2pXxwfXqZGykXYpyVOsaifjIDx3CQ==
+	bh=VANfvlpDwDg2q6l8Ujio33oj1txTfNxE9oRxELM0klI=;
+	b=QU60NvQ0ZvPMbM59sJoWklRPow8obrOGCX2z+/z52NaqaJ/dNvB/KA46hXCnG7/JXTEI
+	 UHETo++QTVC28URjD5xUnWZHQbkfG1zO/VK9GgQzHhF7SX+SibX9IQuGb6af5MZ3P2ZE/
+	 5TY3UefAGcmrnjxfOaIOsMGXmbsSRqNjbTR4vbnFlKw9ivaZ792pATfq8LTNU+1G9gysk
+	 pHXUhYJuTnRrvf+m3FI89O6ElQH7DspmLhTtwEJB8CEp+/uouq9uK73U7BzA5Ds8mkiNX
+	 s2rklWC4Q0EkmEWEq3+15ezG4M45w+VyRUe07NuNBELI2n6BCPKG4T9hB5OubAkSXbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdPH8nAT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWoY9J7a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B453606A31F
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC97606A31F
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdPH8nAT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230691F000DA;
-	Tue, 29 Dec 2026 19:28:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWoY9J7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFEC1F000D9;
+	Tue, 29 Dec 2026 19:31:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798572540;
-	bh=FFCeidlxes00oc3EktjAVGLhTZ68QAXcpoC5d8PsCIA=;
+	s=k20260515; t=1798572697;
+	bh=VANfvlpDwDg2q6l8Ujio33oj1txTfNxE9oRxELM0klI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NdPH8nATU+Japn+1UYigQ4vyYKJMpxGiOMAFNDfvr4RbqcYL4nwkla/iFidvaZ1IO
-	 vipZTLsUw3KimksrOHdSt7MVaMvFem9vmEfkcErK3636GHkJXIc4ikrhFCVgu/I31g
-	 4JMqa5hE+KFEuZP9Ihbl6UujBUImu50gNMXzPdwco7zh8SP4p2FPZ+8ql5TzKVzW/V
-	 fP2nCjocZB/yQow9R7jngBeZwAfnDvIHntJ+7bYrhOV04B9VJIeo66MXP7Vw4IbGWv
-	 V9CCvHcsueSCncUjG39Z4gpIhzs80pU0krFZ4vzDZHJD/4szuhLSfyAkVWhzM4rRFK
-	 T9iBaWq6vSHFQ==
-Message-ID: <sashiko-outbox-292003@kernel.org>
+	b=IWoY9J7a5FVyVq4I7fcXvPXm7B2e2iBJByx1n/lb2/V00gjEBzoBO0WRCb0MrdWOm
+	 DU6M5rIEqW4l1mdxju6djyS9WfoB/ID9WGagnRNmfxfJkB4FycP+YV1kba/Q/v3gPd
+	 wjJlQYA4EOU67vOzFlCDm3hZmGZ65PHhWBpRhtH//h54DBltMYf3kzlYlrQ+w78kgT
+	 9LuOCN0nEeLlYV/p8OcyKwCHwceSXJDEPM2s0TlC2DrMTz427ztSRmM4UzOfZTKMn2
+	 EPvIrfJUi9sGjaWcf5W0iA1F5hYzA/7LXBcC3kH3v/hjUqcUUHGcxiyUNxchIBSMA9
+	 rCxXgDN3e6tBA==
+Message-ID: <sashiko-outbox-292011@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/28] KVM: selftests: Add a test for counting
- instructions retired across VM-Exits
+Subject: Re: [PATCH 22/28] KVM: selftests: Add a test for PMI delivery
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yosry Ahmed" <yosry@kernel.org>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261229191644.694646-14-yosry@kernel.org>
+In-Reply-To: <20261229191644.694646-23-yosry@kernel.org>
 References: <20261229191644.694646-1-yosry@kernel.org>
- <20261229191644.694646-14-yosry@kernel.org>
+ <20261229191644.694646-23-yosry@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,123 +60,56 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:28:59 +0000
+Date: Tue, 29 Dec 2026 19:31:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] KVM: selftests: guest_assert_insns_retired() lacks upper bound
-  on AMD
-- [Low] KVM: selftests: kvm_cpu_has_p() lacks default case for runtime
-  property
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: selftests: HW_PMI before EMUL_PMI warms pmc->intr and
+  masks KVM bug
 --
 
-commit 751abe3918e6027def6345c3584e72a449d1caf9
+commit 714a29dcfe7857550500ae29ea1baf1e59e3ce8f
 Author: Yosry Ahmed <yosry@kernel.org>
 
-KVM: selftests: Add a test for counting instructions retired across VM-Exits
+KVM: selftests: Add a test for PMI delivery
 
-This commit adds pmu_exits_test to verify that instructions and branches
-retired are counted accurately across VM-Exits handled in KVM and userspace
-on both Intel and AMD, along with supporting x86_pmu_info helpers.
+This commit adds a KVM selftest to verify PMI delivery on Intel and AMD for
+GP and fixed counters, covering both hardware overflows (HW_PMI) and
+KVM-emulated WRMSR overflows (EMUL_PMI).
 
-> diff --git a/tools/testing/selftests/kvm/include/x86/pmu.h b/tools/testin=
-g/selftests/kvm/include/x86/pmu.h
-> index c9da0702d7ca0..2e283c6e30391 100644
-> --- a/tools/testing/selftests/kvm/include/x86/pmu.h
-> +++ b/tools/testing/selftests/kvm/include/x86/pmu.h
-
-[ ... ]
-
-> @@ -169,4 +177,36 @@ static inline u32 guest_eventsel_msr(u32 pmc)
->  	return pmu_info.guest_eventsel_msr(pmc);
->  }
-> =20
-> +static inline u32 pmu_global_ctrl_msr(void)
-> +{
-> +	return pmu_info.PERF_GLOBAL_CTRL;
-> +}
-> +
-> +/*
-> + * On AMD, leaf 0x80000022 only exists with PerfMonV2.  Pre-PerfMonV2 CP=
-Us
-> + * aren't supported here as no current tests need it (they also require
-> + * PERF_GLOBAL_CTRL), so assert that the property is present.
-> + */
-> +static inline u8 kvm_pmu_nr_gp_counters(void)
-> +{
-> +	TEST_ASSERT(kvm_cpu_has_p(pmu_info.nr_gp_counters_prop),
-> +		    "GP counter count CPUID property unavailable");
-> +	return kvm_cpu_property(pmu_info.nr_gp_counters_prop);
-> +}
-
-[Severity: Low]
-Can passing a non-constant property to kvm_cpu_has_p() trigger an
-uninitialized variable warning on max_leaf?
-
-Every other caller passes a compile-time constant X86_PROPERTY_* macro,
-allowing the compiler to constant-fold the switch.  With a runtime property,
-kvm_cpu_has_p() in include/x86/processor.h leaves max_leaf uninitialized and
-omits a default branch:
-
-tools/testing/selftests/kvm/include/x86/processor.h:kvm_cpu_has_p() {
-	u32 max_leaf;
-
-	switch (property.function & 0xc0000000) {
-	...
-	case 0xc0000000:
-		max_leaf =3D kvm_cpu_property(X86_PROPERTY_MAX_CENTAUR_LEAF);
-	}
-	return max_leaf >=3D property.function;
-}
-
-Since Makefile.kvm builds with -Wall -Wuninitialized, Clang
-(-Wsometimes-uninitialized) or GCC can warn on max_leaf and break -Werror
-builds.  Adding a trailing break and default: BUG(); to match
-this_cpu_has_leaf() would avoid the warning.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/kvm/x86/pmu_exits_test.c b/tools/tes=
-ting/selftests/kvm/x86/pmu_exits_test.c
+> diff --git a/tools/testing/selftests/kvm/x86/pmu_pmi_test.c b/tools/testi=
+ng/selftests/kvm/x86/pmu_pmi_test.c
 > new file mode 100644
-> index 0000000000000..f183e556f66ca
+> index 0000000000000..b60d6034c4ceb
 > --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+> +++ b/tools/testing/selftests/kvm/x86/pmu_pmi_test.c
+> @@ -0,0 +1,204 @@
 
 [ ... ]
 
-> +static void guest_assert_insns_retired(u32 pmc_msr, u64 expected,
-> +				       const char *insn)
+> +static void guest_test_pmis_for_counter(u32 pmc)
 > +{
-> +	u64 count =3D rdmsr(pmc_msr);
+> +	unsigned int i;
 > +
-> +	/* Relax precise count check on CPUs that may overcount instructions. */
-> +	if (this_pmu_has_errata(INSTRUCTIONS_RETIRED_OVERCOUNT))
-> +		__GUEST_ASSERT(count >=3D expected,
-> +			       "%s (MSR 0x%x): expected >=3D %lu instructions, got %lu",
-> +			       insn, pmc_msr, expected, count);
-> +	else
-> +		__GUEST_ASSERT(count =3D=3D expected,
-> +			       "%s (MSR 0x%x): expected %lu instructions, got %lu",
-> +			       insn, pmc_msr, expected, count);
+> +	for (i =3D 0; i < NR_PMI_TYPES; i++)
+> +		guest_test_pmis(pmc, i);
 > +}
 
-[Severity: Low]
-Does omitting an upper bound when INSTRUCTIONS_RETIRED_OVERCOUNT is set
-prevent this test from catching double-counted emulated instructions on AMD?
+[Severity: Medium]
+Does running HW_PMI before EMUL_PMI on the same counter mask a KVM bug on
+perf-based vPMUs?
 
-amd_init_pmu() sets INSTRUCTIONS_RETIRED_OVERCOUNT on all AMD Family 17h+
-and Hygon CPUs, covering every AMD-compatible CPU that passes TEST_REQUIRE(=
-).
-With only count >=3D expected, a regression that double-counts emulated CPU=
-ID,
-INVD, or OUT instructions passes silently on all AMD hosts.
+In guest_code(), GLOBAL_CTRL is cleared before guest_enable_pmc(), so
+reprogram_counter() returns early without calling pmc_reprogram_counter()
+and pmc->intr remains false.  Running HW_PMI first enables GLOBAL_CTRL while
+the counter is enabled, warming pmc->intr to true.
 
-Unlike Intel Atom errata CPUs that can overcount on every VM-Exit/VM-Entry,
-AMD Zen overcounting is sporadic, so an AMD-specific upper bound (such as
-count < expected + NUM_LOOPS, similar to assert_pmc_counts() in
-svm_pmu_host_guest_test.c) would still catch double-counting.
+When EMUL_PMI runs next, __guest_trigger_emul_pmi() disables the counter
+without clearing pmc->intr, so the emulated overflow passes only because
+HW_PMI left pmc->intr set.  Running EMUL_PMI before HW_PMI (or on a fresh
+counter) would hit the stale pmc->intr =3D=3D false bug in KVM's
+reprogram_counter() instead of silently passing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229191644.6946=
-46-1-yosry@kernel.org?part=3D13
+46-1-yosry@kernel.org?part=3D22
