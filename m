@@ -1,95 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561603;
-	b=tjLr7OjmJf/IA2FfLj1T4yGF9qsy7ONykNoGjZeFPxQfFKoNdKNxMZgG5YOp7Ox6Jv4H
-	 4UFsMFiW9bzV+GKg43I0/E9Z7RYeOEr24Jx+O5vbtMzvj9L5p+xKax3unPL/O9UqQm10v
-	 i1GpvNd4cjZk7T4hNOo9W6qQerh/Zi7KwIOXo3/WiX4i+1Z42pZk9UsEY3J6ngwDP8kMv
-	 d1kS4yJbxtS0jI7JnxBYQiaIO4dmo/aVhfuC0vkMPXPIKQnaPN+gtNbRGI/I+oE15QccS
-	 G9X0ObN39Hxun57Aktw97Z4hH/wKMcpfb92THAiiTWVXpSLTS7Prv1EO++CFreDT5nA==
+	t=1798566358;
+	b=qtED2cnM01JExXcEbr6cCNcbGG1ejorfTxbXl9x50jGTVWDH3WG54xeU+cxSnJvmXNfH
+	 +tDJHWH43QNXjfHXSta8XeZlW9KXY/a8qpLQZpjx1NFF8KuDm3skdBjgY7nI9zXDqmnlP
+	 bw9EpwccSgWQhWRbtMOAaUM3T7cgworeyxNn6kl/2SqMbaS4zAoXnG8dy5COwCVj/987w
+	 LJF+SXVRtmug7w1K4RfN1MFPmS/2WCpYX/HSuW1qWJKcmbbd9FywImtZJpYqXL2Q/fuN7
+	 j2uTsIeQFPZQ5lLPMxsSsqrdbYgh7GaHqX0HKGefjHZkZVrEa89gtVKxJ0fBKpn0vQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566358;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=27iKiRa58nbfPYdgCxI/mwcyYoeGGaX5diKoP/8Y844=;
-	b=xPd3v9DrDFnmyLjzpQmg3BHdMr8KEihki2+K5JO/JLb+A3s1FT1TryUZn/6LJ4r6pH5H
-	 GYOmtsqppkrVipC5WWJGdFF89vOhjzacWJdH9EoSY/cdCNXBK3TwwDu/TV1VEsA96/mfC
-	 pEktNFCDH7k4QRpPjK1uOkoja436kLdfFY6EWCSkm94T52j82vDKAjU3WGvhNBSkhv7rv
-	 B3fq6M4Yo3SQQY/8KIJJVAJsTqhdxJT4s1951ibgVQz94PnBZRCRs1TM3vQAp+VlRS2Gn
-	 DwXgKQDb5nI8uFvaZ4d8O+V8nSAADRBVut/R0UbjADb2D+RDZK/zsT4i2L+SU1/Ublw==
+	bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
+	b=utSWkzHUKctEtM13KZyEwZ4aYkDAMcIeTJ28HtwJ4IUUvbgtF8hIVVUGs1/eaCERv28e
+	 l7qKHC6huofWArFbPn0oyCM1s1o9Zt6hJ7MWxZYxP5pa3Z/UtkSQD8Ve0HojaC8d1eBjd
+	 iaZLzPLWpgX57cVb72oGCUH7q8v2/8ALlt5DJ72wCz3XUgk6iUFZ8m0UnuHZCT2L8w+P/
+	 +HZy3H0xUfz7C4K6PIPTaIq1ESkIBY8Y91+CZMUZLJzD3oObEhkt+cymLWll+M06Ew9Mt
+	 Frk2McDcDHG/LcpX0oxEhB1nPYSoifQtUjadjA60D9D5xyPRwZ3pWlAtSde7XqRPpRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGf7as0M;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnhaKMM1;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D177D606A682
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 16:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D177D606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F913606A682
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 17:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F913606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGf7as0M
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so12057939eec.1
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 08:26:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnhaKMM1
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so5122274f8f.3
+        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 09:45:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798561602; x=1799166402; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=27iKiRa58nbfPYdgCxI/mwcyYoeGGaX5diKoP/8Y844=;
-        b=gGf7as0MFUgHv+M478J13aCqBbe6yze9n2qOo/CF661Wp1j0N712EbrXxORzs1nuF9
-         rnnfWMLkfD2HFCVA6kE54RdI34MEXCqpYPWICH+70p3JrQJwTr2j2lIyPIPqYsPGwA84
-         mOF49D4OxcvL5pRD09DfWj1Wy1ifQEEQgHOTKssJXJH199W1IYhwOYZ2Kj5ZhQiGoHv4
-         f3s2BilaHM4D+HXhOY4ELZrxi//oWYMrMmduHuWM6yu9l+cqhzHVCL272m0n4aeiC1QN
-         QPuP2TjIaRFB5XkBI0WksVeHDJgVfh4SB0poDE2SdclzUCqn9fvkidUcWl9hKVM504t0
-         LsJA==
+        d=gmail.com; s=20260707; t=1798566357; x=1799171157; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
+        b=xnhaKMM1iiShB7y0yjoAqQRM+P+2jBtUyeCdp7UKDs5spD9y4XNAv+D7N0kk6GKwQ7
+         4uy/YuMf9lcvI28xFE4G3QzZJPOOP8smmWwqdvkXHxgtU7qALXpyNPM17003MpNB2Q0+
+         4ctk+maChz6nrbjowlg9/KZXTz1euPlYSelZZaC2E7jdA5Lcv4vf+TXV+1Dg/3T+winC
+         LMDyx9gGLA1WpKDC95CzUREv8icLbm/BtjVq+5HVxxPZ5QS9csYISxXWux92im8H5KAo
+         TzEQAwqPI3zZExAYzTAOTyyKw6nslMMW6sDdJd1JeChMBKKgEBZgt160d1SLUpADXtFP
+         HbdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561602; x=1799166402;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=27iKiRa58nbfPYdgCxI/mwcyYoeGGaX5diKoP/8Y844=;
-        b=1Wu6CBfC1FDbMc95xqsBvV790R8QWl3abnREbam+yb63FfoovZcNydwTyTNS/7k+bG
-         Mi1QXXCJJM0ME+HophJBDPWoDfCV07mT9JYbrhEe8k6oXxeh2j4G7e805YwfI7d+9Rez
-         VnSm/2fRHaby6VwSlj1m8n1Pg32ns/XZ7CvgreUozjYG+KQlzPtMM2Lmay1s7G0eGYTi
-         XIZ1XSXjhEsJBZm3xWhr+qIAidUW8HWiaLDApJcc+WQVB+2tkmLgdSNX86TMhb3Es/jt
-         W7wViKZTxJd31O610BvgeDeEz9xv0dX0766zMrJDwv06eKWow48aXu8cQyJ/F8O843YS
-         Cycg==
-X-Forwarded-Encrypted: i=1; AL+hErEPPJ1kjcpVvCWDI2AoPd7qJc2BJZrzInEirDOlziCiJ+8wACTh3cEHvMRxyjDkY0yDe20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjlrDjENl+6nCEsP+IScNTXvKoffxFscla7mDUNrz70276avRn
-	PKNEHjG+LTFmOdlkdprblxKOcJUyV+sQXpRcaaUcQtB9UAE5MvUysjM8
-X-Gm-Gg: AZFdTZfd3CJVz20JUSRQctCpDByrmVh409Vx3ww7z2tKboV/+R9EHYv62/yLHtaTaYw
-	7TOtZt1iImY+GRnlgueWAUbfPzn3qGoAr70WPYv9f1hLexVXbgYrb3RmBuKj0GqQSjOvkQD2VXR
-	TPIqgBNidz5kKgenEpSQrqe3dZv3ewr8j7SqH4zcgYsXYVO2586hF1LOURQxU0nAJ+GnFCZz7ZV
-	UcCw3qvBrl3lVonuwcpDwfpdPvI/7uFX566lvxwxbyOYec8YGEGxHYSWd8doYvx5pzIPZOPzKVH
-	QIfRRh4UKNYsDUu4lZVB/2aSp5SC9cJwB3vla1qDgD8yhIS4CU6P3v65XmJtydu9E7kphgH5yrF
-	/262v1X+mfoizC4KwWoNtejWmWiz6mBYogVJnNvUzewTDZNr4ViqiQ61cJ15Nu+wlRA03+5v17x
-	/i6mYDEg0t2v1RPQ01ITF1dadkty4Xj9Z8LYhcOu7uuSX8vfsJqafbMGcba6cmwNuiMgTqfTudF
-	RAqXQFyPM9pMMdzm0bwd4ZviHNPog+uf147NSo/KzCtGdwK9uCBAbzROOMo5ywScpOeLeWkNmV6
-	RoTY0Kn6hZFT5l/sh1+sFVh/c3yJbnJHfHaGm6nxdKBrUtrwsDkrootYxqS0sMlwRcuLsSwd+01
-	SIagOn66tUIOQDGATsoIvSQV/8xE=
-X-Received: by 2002:a05:693c:88c2:20b0:38d:539e:c21b with SMTP id 5a478bee46e88-38d539eca03mr8153304eec.7.1798561601696;
-        Tue, 29 Dec 2026 08:26:41 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm74965021eec.0.2026.12.29.08.26.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 08:26:39 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: David Hildenbrand <david@kernel.org>,
-	Ackerley Tng <ackerleytng@google.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: guest_memfd: Invalidate shared and private GFNs for gmem-only slots
-Date: Wed, 30 Dec 2026 00:26:29 +0800
-Message-Id: <20261229162629.60049-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+        d=1e100.net; s=20260707; t=1798566357; x=1799171157;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
+        b=IzXZTQ869J12O15dbOJXEa3CiUw9QZiOJPuhjyHI8oW5AeUntp0U8I6rDxhvB0u/+d
+         M0tt9dIItA8/Kcnbis6QZ9ujppS4NVcvAD6/1Ao2ds/u+m+mKTgvzm+LIft9vsJ1p1CV
+         TfNIDpebzWh2G5OXuMfzdXvJ5fAKyXcA6FTHi54CmF1aE/F3VvOAKnD1uWxI75KZdFaZ
+         lxMDs7/FG4gOi66aBed0iSuxl5CQB4NER9yLn0Pgpc2bu7sRgkR5BXaCgwC/2se0FQV0
+         bO88VhlvIwVvmbHNzbUFYnd+HX5a8KCRCsTgzt0oQ72X34Cs1abUlMaM6jPP9FP8r6Vr
+         Kv4Q==
+X-Gm-Message-State: AB4q+uGVJlEzSuS0N34dymFw/WgYSMOiZ7JfH6pOzBTlElX26bQ8ySE3
+	1dxX6m2/2k6IKaSKrWJgqKwZEWfZCcXI9Wzuo1I1rlRTzpptqVSz2pie
+X-Gm-Gg: AZFdTZdm0YCpSvqbeYothl6reM0nFH0X4Mc2ScqAV1smZGf9dxExXPPbjBW7HZUwir+
+	Na6QXqg8ejkECg0pHQleixd/ZOihVzb6Ht6lk/d/Q3CR73pz5J4SpcZxDkWq11YAVyLn5MKAw6N
+	CQWla6apzhfinIHXWIr1sZwVBYb19gdqY2GEwZDVYTeAWqRgwD/J8Qc6HeMoHX0y2k5KesM6t2I
+	It6IreFFTI2SI/+ZylrZEEYNJNCJGFAs1FRuBchjz2pGRAp/xSd9HRBmxFCBqjLtSpqG9U9572q
+	zomuJOYB3fpRmjHy6KlWKUdcMLdLUbjLVn/447+HTinHIiH3I6gS0L/EWOhpEUpjG6dLQq04MMH
+	ixW63e+bKe3DZVD6ap8cEhUUTZ7ZFdgwZipM+25j0eWbXXA4d4tO+xnreatLto+ygfzMxrLUGz9
+	FYlfd/QyJXH8q+9BAU5d5DoshC6mRPWwGJyL8QwnpcZK1VQzldDa7c811cNUsMLF0Jyl6F9E55B
+	8XIEMEE9qMZo7gNZrUlmHf1oE7aPdFSJC5pLEaRt6jVWyNEKPOlCFEaJGFJe+s+RkCOIR3XszMH
+	rcJGBYDxDk8dhtRI3o32T6beT2o3zoX5r1ehfSTVPm0MmTEf
+X-Received: by 2002:a05:6000:240f:b0:4f1:5b83:6e2e with SMTP id ffacd0b85a97d-4f15b8370e1mr22112499f8f.6.1798566356547;
+        Tue, 29 Dec 2026 09:45:56 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm50055262f8f.48.2026.12.29.09.45.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 09:45:56 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH v2] vhost_net: do not busy poll a virtqueue without a backend
+Date: Tue, 29 Dec 2026 20:41:41 +0300
+Message-ID: <20261229174537.576145-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -99,129 +97,85 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Invalidate both shared and private mappings in
-kvm_gmem_get_all_gfns_filter() whenever a guest_memfd inode is the sole
-backing store for the associated memslots, i.e. when
-gmem_in_place_conversion is enabled or GUEST_MEMFD_FLAG_MMAP is set.
-Factor the shared predicate into kvm_gmem_is_sole_backing() and use the
-helper in both kvm_gmem_get_all_gfns_filter() and
-kvm_gmem_prepare_memory_region() so invalidation filtering cannot drift
-from KVM_MEMSLOT_GMEM_ONLY.
+vhost_net_busy_poll() disables and enables notifications on the paired
+virtqueue without checking that it has a backend. When polling from the RX
+path it also reads the avail ring of the TX virtqueue. The ring addresses
+are only validated when a backend is set, so vhost can access a ring that
+is not in use or was never validated.
 
-When gmem_in_place_conversion is disabled (CONFIG_KVM_PRIVATE_MEMATTR_VM=y
-default), kvm_gmem_get_supported_flags() still allows GUEST_MEMFD_FLAG_MMAP
-without GUEST_MEMFD_FLAG_INIT_SHARED on VMs with private memory such as
-TDX.  Binding such a guest_memfd sets KVM_MEMSLOT_GMEM_ONLY on the
-memslot, so shared guest faults (matching the per-VM attribute default of
-shared) are serviced from guest_memfd via kvm_gmem_get_pfn() and installed
-into the shared/direct TDP root (KVM_DIRECT_ROOTS).
+Leave the paired virtqueue alone if it has no backend and keep polling the
+active one.
 
-However, kvm_gmem_get_all_gfns_filter() previously checked only
-gmem_in_place_conversion and GUEST_MEMFD_FLAG_INIT_SHARED, returning
-KVM_FILTER_PRIVATE for a GUEST_MEMFD_FLAG_MMAP-only inode.  On VMs with
-mirrored TDP (TDX), kvm_gfn_range_filter_to_root_types() translates
-KVM_FILTER_PRIVATE to KVM_MIRROR_ROOTS only and skips KVM_DIRECT_ROOTS.
-Consequently:
+Found by Sashiko. Tested in QEMU with a backend on
+one queue only, in both directions. used->flags of the idle ring is
+overwritten in 30 of 30 runs without this patch and in none with it. With
+only a TX backend, busy polling still picks up a descriptor that was
+queued without a kick.
 
- - kvm_gmem_punch_hole() can leave live shared SPTEs pointing at
-   physical pages that have been freed (use-after-free).
- - kvm_gmem_release() leaves shared SPTEs intact for the closing file's
-   bindings before final inode teardown frees the backing pages.
- - kvm_gmem_error_folio() leaves shared SPTEs mapped to hwpoisoned pages.
-
-For GUEST_MEMFD_FLAG_MMAP | GUEST_MEMFD_FLAG_INIT_SHARED with in-place
-conversion disabled, widen the filter from KVM_FILTER_SHARED to
-KVM_FILTER_SHARED | KVM_FILTER_PRIVATE; VM configurations that currently
-allow that combination ignore attr_filter during unmap, and zapping both
-is safe because KVM_MEMSLOT_GMEM_ONLY guarantees the memslot's shared
-mappings belong to the guest_memfd inode rather than a separate VMA.
-
-Fixes: 44c6cb9fe988 ("KVM: guest_memfd: Allow mmap() on guest_memfd for x86 VMs with private memory")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+Fixes: 030881372460 ("vhost_net: basic polling support")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
-Testing:
-- Built arch/x86/kvm/ with W=1 and CONFIG_KVM_WERROR=y using GCC 15.2.0
-  and Clang 21.1.8 across 5 configs (KVM=m/y, KVM_INTEL=m/y, KVM_AMD=m/y,
-  KVM_INTEL_TDX=y, KVM_AMD_SEV=y, KVM_SMM=y, KVM_XEN=y, PROVE_LOCKING=y,
-  and both CONFIG_KVM_PRIVATE_MEMATTR_VM=y and =n): 0 warnings.
-- Ran KVM selftest guest_memfd_test in QEMU on the patched kernel with
-  kvm.gmem_in_place_conversion=0, kvm.gmem_in_place_conversion=1, and
-  kvm.tdp_mmu=0: all passed.  KVM-unit-tests was not run (not packaged
-  in the nested L1 QEMU test initramfs).
-- No Intel TDX host hardware is available locally.  A local
-  kvm_has_mirrored_tdp() test mock reported stale shared reads in 3/3
-  runs before the fix and 0/3 after the fix with -smp 1.  The mock
-  triggers the expected warning at arch/x86/kvm/mmu/mmu.c:6097 (unset
-  mirror_root_level) in both kernels.
+Changes in v2:
+- Keep polling the active virtqueue when the paired one has no backend,
+  v1 returned early (Suggested by Jiaming Fan)
 
-Notes:
-- Per Documentation/process/security-bugs.rst, this issue was identified
-  with AI assistance and is posted publicly without an accompanying
-  reproducer; a minimal mock-based reproducer is available privately to
-  maintainers upon request.
-- For backports to trees predating in-place conversion, return both
-  filter bits when kvm_gmem_supports_mmap() is true.
-- Keeping KVM_MEMSLOT_GMEM_ONLY tied to GUEST_MEMFD_FLAG_MMAP preserves
-  the documented ABI in Documentation/virt/kvm/api.rst and arm64's
-  memslot check; whether CoCo VMs with !gmem_in_place_conversion should
-  revisit KVM_MEMSLOT_GMEM_ONLY or kvm_arch_gmem_make_private() handling
-  is left separate.
+ drivers/vhost/net.c |   16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
- virt/kvm/guest_memfd.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
-
-diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
-index 3e02acf88..52f28b713 100644
---- a/virt/kvm/guest_memfd.c
-+++ b/virt/kvm/guest_memfd.c
-@@ -158,9 +158,20 @@ static struct folio *kvm_gmem_get_folio(struct inode *inode, pgoff_t index)
- 	return folio;
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 2adfe3678f..7c09dac23d 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -558,6 +558,7 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 	unsigned long endtime;
+ 	struct socket *sock;
+ 	struct vhost_virtqueue *vq = poll_rx ? tvq : rvq;
++	bool has_backend;
+ 
+ 	/* Try to hold the vq mutex of the paired virtqueue. We can't
+ 	 * use mutex_lock() here since we could not guarantee a
+@@ -566,7 +567,12 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 	if (!mutex_trylock(&vq->mutex))
+ 		return;
+ 
+-	vhost_disable_notify(&net->dev, vq);
++	/* The ring of the paired virtqueue is only validated when a backend
++	 * is attached. Without one, poll the active virtqueue alone.
++	 */
++	has_backend = vhost_vq_get_backend(vq);
++	if (has_backend)
++		vhost_disable_notify(&net->dev, vq);
+ 	sock = vhost_vq_get_backend(rvq);
+ 
+ 	busyloop_timeout = poll_rx ? rvq->busyloop_timeout:
+@@ -583,7 +589,8 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 
+ 		if ((sock_has_rx_data(sock) &&
+ 		     !vhost_vq_avail_empty(&net->dev, rvq)) ||
+-		    !vhost_vq_avail_empty(&net->dev, tvq))
++		    ((!poll_rx || has_backend) &&
++		     !vhost_vq_avail_empty(&net->dev, tvq)))
+ 			break;
+ 
+ 		cpu_relax();
+@@ -591,11 +598,14 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+ 
+ 	migrate_enable();
+ 
++	if (!has_backend)
++		goto out;
++
+ 	if (poll_rx || sock_has_rx_data(sock))
+ 		vhost_net_busy_poll_try_queue(net, vq);
+ 	else if (!poll_rx) /* On tx here, sock has no rx data. */
+ 		vhost_enable_notify(&net->dev, rvq);
+-
++out:
+ 	mutex_unlock(&vq->mutex);
  }
  
-+static bool kvm_gmem_supports_mmap(struct inode *inode)
-+{
-+	return GMEM_I(inode)->flags & GUEST_MEMFD_FLAG_MMAP;
-+}
-+
-+static bool kvm_gmem_is_sole_backing(struct inode *inode)
-+{
-+	return gmem_in_place_conversion || kvm_gmem_supports_mmap(inode);
-+}
-+
- static enum kvm_gfn_range_filter kvm_gmem_get_all_gfns_filter(struct inode *inode)
- {
--	if (gmem_in_place_conversion)
-+	/* Invalidate shared GFNs too; gmem-only slots back shared faults. */
-+	if (kvm_gmem_is_sole_backing(inode))
- 		return KVM_FILTER_SHARED | KVM_FILTER_PRIVATE;
- 
- 	if (GMEM_I(inode)->flags & GUEST_MEMFD_FLAG_INIT_SHARED)
-@@ -437,11 +448,6 @@ static inline struct file *kvm_gmem_get_file(struct kvm_memory_slot *slot)
- DEFINE_CLASS(gmem_get_file, struct file *, if (_T) fput(_T),
- 	     kvm_gmem_get_file(slot), struct kvm_memory_slot *slot);
- 
--static bool kvm_gmem_supports_mmap(struct inode *inode)
--{
--	return GMEM_I(inode)->flags & GUEST_MEMFD_FLAG_MMAP;
--}
--
- static vm_fault_t kvm_gmem_fault_user_mapping(struct vm_fault *vmf)
- {
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
-@@ -1051,7 +1057,7 @@ int kvm_gmem_prepare_memory_region(struct kvm *kvm, struct kvm_memory_slot *slot
- 	 */
- 	slot->gmem.file = file;
- 	slot->gmem.pgoff = offset >> PAGE_SHIFT;
--	if (gmem_in_place_conversion || kvm_gmem_supports_mmap(inode))
-+	if (kvm_gmem_is_sole_backing(inode))
- 		slot->flags |= KVM_MEMSLOT_GMEM_ONLY;
- 
- 	/*
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.53.0
-
+2.43.0
