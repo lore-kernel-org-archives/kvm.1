@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502816;
-	b=NiZkuUMexg+8gaMkeNZCamIAMeLEt/D4YPw/aCzZ1DH4B2bCwMCA+JgxSNDt6Vdc5fsR
-	 w2VP5KJPabAlTbSEwVvt3brHgxeH5WwYqVE5vtmi45gAYmCWmK5s1Llny1CjjcT/A9geG
-	 1hMeJAnZitvFz5DmMSWH2e2b2fMAoSFkVnpMTRnLTt4hOhpzVdKpjKKikOaQBTkY5tpoR
-	 hSj45xfhxboy6XJH9yDVNaWpcJdFLIPzrbExTo+cY2cdL+2XZnXx9SGprNDWY0KNLOV2a
-	 ykUYlHDjYZ7e3vvCZKZImOOqvsMbE2OQ+sVdVBzujISWtYVXSjWCHxRRmM+an/T+EPg==
+	t=1798502872;
+	b=DGllzJ/Byc0+60FKwtADC3fqQ8JILkObiAiZeOFJsWCU2Ubp+Bi4Ou4PDOdsJFau/sQk
+	 Sz/IUG+wMQiBBahH6A0nK129cY/OTHsd8PcD+at9/vG3d0d590ifj0kdyvoEmIUj6ucoZ
+	 WRldZ9TdVCHlRMzgiLfvXyP9VHOHUeGLGBnn+E/XPvCBUW6rG73T/HGvSZSbKCOn+ymyf
+	 M2s2IhDFLaAvffD7SAlc7K3Y5uviuDF91ePj5zLOEToAWqRi9hXpmYV4eszGmgDe0CO2i
+	 w6+dBi5csexHrRgTFl2lVRa6z6bMuwZOsHWgie2k7hTTz4YvL49EZWrtgVb/Z6q+neA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798502872;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=A5JvCg8E4+UfR0mzktfhNZzhdCQBM6c9h0052mV5rDc=;
-	b=MyJxM0S14x3N2+2Qnd6YlabCpoWiJLVTy+9dfKEV6T0Hgv4k55RJasYpUXb8PMW3SVz7
-	 8PqhDu+KGArCoKYaTnlMMzrc6JDQSnYvpTegs8+yjDrYUIa8MNfd1NbeaF9G+EAjt/jt4
-	 bh8TFot0adKJ69nhTcQC0JGMHwyJA4KuuOUvVk6n/SfodN+yRfkW7LS72GNhm0VYJqz8M
-	 QlnnRpfQHomtugKzv48p2CKAPuLGyDmTwK7LIVhCh1KlEhCofgKV11kQhPFCvezvw1nXU
-	 ZMI2l9Cu4P98hyck9l2RIMqMTMBarkPAZ//kBkw2cVEGzcYqQxJu2gjOtaalmncdNiQ==
+	bh=HMjK8k/p3a13NLw2WXbzQ8mAOXDOTGRQZ5xiOxo6aqI=;
+	b=PqLYW/apfYeCEqab9jAM9kC3c20wVOiv+Ds4vKt7R7j5+zIsXW/aHboToikIOTejFaJ7
+	 aBhw3HLdCEIauFiBKJiymYdb6ZFQM5bNcI3deug7w2M8uedGJ33K6XhAojM9xoOnOdeTd
+	 BDyvQwNDHcTQuZP71BvW4waKxLqQeeJzVIpSpkqSHJBv6M8wIsmybubd42CQ00xgXzsd6
+	 IpipELDv1UMqoAb8NwG6XxJLmx+sWTX7FXAB2ZEODuEjdjC/Ejlm73BsQivyqsfPd3Mey
+	 KTc/smzxDE+VSapsYADVVSML0Xjz7pEM2A8vprAY+O0yxNBskIQ1DDlMK9GX0VNSQeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlS+fz1x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEt9Nx+e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC3A606A687
-	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 00:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC207606A31F
+	for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 00:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlS+fz1x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63DDC1F000DB;
-	Tue, 29 Dec 2026 00:06:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEt9Nx+e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D49E1F000DC;
+	Tue, 29 Dec 2026 00:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798502815;
-	bh=A5JvCg8E4+UfR0mzktfhNZzhdCQBM6c9h0052mV5rDc=;
+	s=k20260515; t=1798502872;
+	bh=HMjK8k/p3a13NLw2WXbzQ8mAOXDOTGRQZ5xiOxo6aqI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MlS+fz1xoFABwBYKoWal8vZLQOb/cYg9KVFH8L+i6DlsWs01E57I6BGkJBbca5GYx
-	 2XWsuZsc5ZKd8F8aOu3zQUruYArvraJ+dpZ/bGpIy2henCP1Ipc+eVWDPmx7f1Idci
-	 ngUiJsnXXryM3XEcLOOliFvh1TVaiTNXzMkX3PhUTy7EuAfQXLTn3YuLTGh/FHjpkW
-	 VUm7jKe3t1O5os7nPJ75dFv2riTQKsZ6XDVPyHrE/UNNVMxNtu0morgR7djojZ/B3j
-	 UNh0Hp0lxcA/M78Qmipa10a9b5vEmPRalxQisEU/6ZpTxsWcngcMqPpwufE8FjXPJD
-	 V6Kz3eyN/88RQ==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.ams.internal (Postfix) with ESMTP id C516A198003A;
-	Mon, 28 Dec 2026 19:06:49 -0500 (EST)
+	b=aEt9Nx+e9Xov7+u1Jxiqu2hVmxIUFDJdp5MGFduvGNw4qK12+DSnww4iFaOJVSxqD
+	 7oMWusMkKg2PT5D/bpx0zxLrkm/Fxbp0YBxpmywFdCFqLUMC0zBELtac9EIXtwlHSK
+	 KP/JecZHa0FOvxIjb727z4X9muf+j4DlXFc/TwGe6mTmt2E+C05Nuksec2vnrHUpag
+	 ffwCC92WrdnVJefqVXd0ro5mYteYprWUbfyZaAg/oJ09Eg5f/fry2awoFuCe1ZLoco
+	 Y3mrSRC46Vj8hA8G+9hwaJAZcs2aiOAOXH8Qbew1cwwZJjkiFXgonEIxGQ/aOMU0ue
+	 E7dN/5+1khj4g==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 05C6C198003A;
+	Mon, 28 Dec 2026 19:07:46 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 28 Dec 2026 19:06:53 -0500
-X-ME-Sender: <xms:mfkya2vzKkidNrHBxq7qCdMhTsPwUDWUITdbsMt9RAdIWzdxYIwL_w>
-    <xme:mfkya3pyRGTiW6G9E2ljL7f1vT6eEhFE-kMjIm-4gYdXyC75j7ryN4LmctH77C0Cn
-    A_NaVS9vlfrxlVtoAUrLz2lUSxqdFLsGlH4oCHvqkO86wZHCR4_eBQ>
-X-ME-Received: <xmr:mfkya47ARonraKcIEBtp5AibnlxaT8iRRQsW1Df3GRkFGgu8ECY5zIDXCw>
-X-ME-Proxy-Cause: dmFkZTFDmIPjjYBDr3EpqZOEnIPPq8TUjmPjqmqI34w8QfwFMnqbiTm510Reypxo1BBaJz
-    foqTU7voGy1Pb6uOG8Vz4mgKNMxCEX9uAfRoa+repLCmT8nNp78W6klK0V24nP0GyjPUnb
-    IibmKC0tEFQpdYXDTbGy642niGYiF6xUWdTwu3e3Gu/9Ra8LjdXChaBxVuEcH45cWn7y56
-    K1RTvydmfwBT1GAIS/YtGu1jMzMds+OmftTYrixVnElST9c6UcR+1tVQajn2iRhsjZQ9LJ
-    8cSwYPEyLSIt6DK+qqmKQhVMbg6eOsW2OIcfMlJ2RQDGwUQCOtNHbwSvRdeDtCdkKkR3Cd
-    jyL5YnQkWU8oSLuuQyzPhV5/6KSe8bZIeRdugk0uZTknePXpGUfW4zYTjKHlQVCoFDsp8X
-    5wERlkMEy8gXvpBs6yIckoPCaTCbCPDy2TphsIxC/2A39/EBmppRAzgkZuofLbYTstCjH8
-    fa67xq5Qg5bEyAhOeNAFaP/DXxJ3tMVSGaTCPEQC2C1s0pM+ApSLWEE3RhNoQ+K1F877Ui
-    61gNujD2cQy2X6b0cPZOrvvOirEttVMA+OpaiL6t+k8nO3iLbk8i4EsWxev+48zXXr52Yl
-    Nn5xlnQNYI9NNImQhVnx5S04kTO2cb6sWFk6QoQgZyLL7GuF3Zwr+b3Z6guA
-X-ME-Proxy: <xmx:mfkya8zykplcg9XifByhc44ToIyo_kjkqpBQ2t4NAj9IxEYhXjZZkw>
-    <xmx:mfkya4RIOAfkRCDw_hZtxLCrMcD7vqfItm4LGNlKYbG7akd_qxF4bw>
-    <xmx:mfkya-9Niie9sjZJHG-sN-Qjm1ZUbB3KE4E7nZ8R1AEvipwUg61q1g>
-    <xmx:mfkya6EbKc8DIJY_rXLAqjLvyJLHWlCclNYcEkVwNy-5U7Odr0i6uw>
-    <xmx:mfkyaxxsJ0mk-tmpmnBtlr6sa7cFzBs7uKhCyC-WD2fcnGgXeoRvv5gX>
+  by phl-compute-05.internal (MEProxy); Mon, 28 Dec 2026 19:07:50 -0500
+X-ME-Sender: <xms:0vkya12maKaUcMRnMpZyjVvFYGiB04KDYpz1bbeoNHt8sg6MLAUjLg>
+    <xme:0vkyazXKkuhb9CFUCPipFYygUs0yQB3oY2c-6Tta6hS7rBax7zHFoliVDgcJjIlXr
+    BgW1oBkSlJVfIticaI1RffU2mcI88_34LyDRVHAOGYnUtrBJ0SA7Mk>
+X-ME-Received: <xmr:0vkya-cYkzUDqL99npxsGzzMDvNEBOWgheKavMhxuUnWhUVJPNWBJnOn2A>
+X-ME-Proxy-Cause: dmFkZTEd97SGspsNHbxkS69vr5n4HHGTu3NqAirMhbm5mwE/sltJdXQnuxhXUijmFH3cnk
+    ue2uDqvGCdOmE4J6Vi0a2Rq7DLPXBeYi5xQ+Oppkcc8zsxPwAd7sKVjeeP90Dx3l5aQHi3
+    LblLzCPaGKhlj4mAKGqMKOYcPsSZ5Dg2Lo23rsjjpH7nkbEPlMSAgMoGgQW4CMXF20LCDc
+    sfQFzTs6LveVNhxaUBvOKtk+8jEjG0Y3I8ESbvW/YlZGJ2jbr7MPUZ64F6FHVaXqCVLGSO
+    2FZum0nFw8SHt9qsAVe1OVRVhuP54OOtLD3k5Ihe61i7jn7c34QBZuHUim870wJu2zTugT
+    35zYGZrWzRzk6e/28BgdY3hiy01BYQftm3KwbUbEQr05o60I+DNJi0a+UoDEcrK+53RlkW
+    ZPwuRagG0+mxwxY7J+fIwlMuXD9XMFhrFOXT/PAlZg/DiU3a0YGR1Sr5g+SUgwFQ/t0cmU
+    O5l6OsB141HNkXtvsaEYCTEfY3MtQZ1Muu0U0AeC+SiBPNDAtAMBn+337aXrwPzxCZRLT+
+    DY1q2A95YCD8UJ0xjHS9j2lImO1W9EaUH1Xj/vFSMgw3IYNDfcES1IItAo25mlJJFug3A1
+    i7Yi+GEGQMlEBki+rcqcIM8wASC4Rg6xBBwdxcW6fTn4QyrVGCYMpTG/i4Dw
+X-ME-Proxy: <xmx:0vkyawPEaCB7uHDkPuEhwKNF8ZNxg8r6aT7RjzwjD-VP3knFyLNT6A>
+    <xmx:0vkyawL9NmuZKLLiKkWGKx26puVe1YDFwepx2ExaJqS36v4UB8K2Jw>
+    <xmx:0vkya7i4fqSpI31Y55ieTnc8UiHSMKmrgL4rMT2zSZxDvip1S14oDA>
+    <xmx:0vkya-f48czoT_6ypxibOLCAT6CFMjWUBEmxNS4FLJYNk3uxpKTZzg>
+    <xmx:0vkyaz67yT1AmCeKYK9DwHFGaYXij8vVUL3AxOjifAIFmW0oGhRELhEl>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 19:06:48 -0500 (EST)
-Date: Mon, 28 Dec 2026 16:06:47 -0800
+ 28 Dec 2026 19:07:45 -0500 (EST)
+Date: Mon, 28 Dec 2026 16:07:45 -0800
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: Xu Yilun <yilun.xu@linux.intel.com>
 Cc: x86@kernel.org, linux-coco@lists.linux.dev, 
@@ -78,11 +78,11 @@ Cc: x86@kernel.org, linux-coco@lists.linux.dev,
 	kishen.maloor@intel.com, tony.lindgren@linux.intel.com, peter.fang@intel.com, 
 	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com, 
 	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
-Subject: Re: [PATCH v7 4/7] x86/virt/tdx: Don't enable any add-on feature
- when DPAMT is on
-Message-ID: <azL5Jp9sQObwZknZ@shutemov.name>
+Subject: Re: [PATCH v7 7/7] Documentation/x86: Align DPAMT docs with TDX
+ module extensions
+Message-ID: <azL5trFNm9NNKZ9Q@shutemov.name>
 References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
- <20261222-tdx-module-ext-v7-4-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-7-712075981c3c@linux.intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,34 +94,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222-tdx-module-ext-v7-4-712075981c3c@linux.intel.com>
+In-Reply-To: <20261222-tdx-module-ext-v7-7-712075981c3c@linux.intel.com>
 
-On Tue, Dec 22, 2026 at 12:26:14AM +0800, Xu Yilun wrote:
-> Like other memory handed to the TDX module at runtime, the TDX module
-> tracks extension memory with the PAMT. This means when Dynamic PAMT
-> (DPAMT) is enabled, the kernel needs to provide DPAMT backing memory to
-> cover the extension memory it gives to the module.
+On Tue, Dec 22, 2026 at 12:26:17AM +0800, Xu Yilun wrote:
+> The changes for TDX module extensions indicate more "add-on features" to
+> come. This makes some DPAMT docs no longer accurate:
 > 
-> Simplify the initial implementation of extensions by skipping that DPAMT
-> maintenance work. When DPAMT is in use, just don't enable any TDX
-> extensions so that the TDX module will not request any memory of this
-> type, avoiding DPAMT-missing errors and TDX initialization failure. For
-> simplicity, force the supported add-on feature list to zero in that
-> case.
+> - The docs currently identify DPAMT as an add-on feature, but it is
+>   configured differently from other new add-ons. To easily refer to
+>   both, exclude DPAMT from the "add-on" terminology.
 > 
-> Don't worry about bisectability because the extensions can't be enabled
-> yet until some subsequent kernel change enables a feature that uses
-> them.
+> - Some add-on features consume extension memory or metadata pages that
+>   require PAMT backing. DPAMT also saves memory when these features are
+>   not in use. Since add-ons can't be configured by users yet, don't list
+>   them in docs, just make the current description more accurate.
 > 
 > Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-> Reviewed-by: Chao Gao <chao.gao@intel.com>
-> Link: https://lore.kernel.org/all/20261126005417.976523-1-rick.p.edgecombe@intel.com/ # [1]
 
-This [1] is no longer referenced in the commit message.
-
-Otherwise:
-
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
 -- 
   Kiryl Shutsemau / Kirill A. Shutemov
