@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634287;
-	b=BCQd+XK5QQF77D9ndUpl53n4MLEZlzABaVMpffnJ+5JIzkApFRp62SbOnGTCWUq8n+1x
-	 PCNNtQMlJp1SBVY4H7zlsD2JTY2mbA+NlO9npJYjKuhinDV2fYgTPOQDZFeqcmOEGudut
-	 x3fSaQmWdM9pkko78YQx/Vj6bvX0ciwql9bVvalZ3baxyUY1Yhd6UhdeBYXZIANJMBWYX
-	 QMYhZAKdq7TgGdLl27LP9xZJLYjxyiTM3Fe6odzT8ELERNmlQy7CMbe3TrMOO+O0gn3y/
-	 lRAf39ZwxotOuX2CTCPjYB0RiYqKvbCE13Ey5urIgjTN0YQgqnpAHJCO1ULRJa79GCw==
+	t=1798635470;
+	b=YM6lYkhKGM9MNMjMpChQavLWSVP78ipVTvaF8zy68GiOtIc2txONnruwVuvgNFJoBJrc
+	 bl2lDdlhzaDPZBrmz+7e6RRMKv3ek79wpS90B9xzymPdIifDHKj5xCqiG+ISHpDwEHbhB
+	 /mVr3T1S1yf8yEnEAyTmi0JitxSRzOmkny6zMaV5A/KMIz5+u0UqiDZsRf71Oq2q40UAv
+	 o7tiA8B00d9BBiNn+GbnWNE3xfQHFMssuTnvaHdlXgs2+sa7YsWPa0eryIa2f2FmfOl+L
+	 izKsmO1IdzA91DYxW4ma0K4/o6XF/tT7S/SGHgUj1Ka0B1Coq75vToERiX0Ky/xvZCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nTw7uh/ysu8D4/oLcp0wrBaZZhdeXNKkFO8jXnmtsQ8=;
-	b=4iTiEqpvSlhF+5kgIekJo3zE+OhBXm3oiPWGYu1UcIw6esPC16bsomC5TEST0C8mw8si
-	 R+YqJzBFW2tqZwoefjeKjwBW30p64/awlLhUd6OIEhq1jISwNwBWPbjnRBeC6TMx9fyqc
-	 c52IULOHQme7jPrN8su6z5jKKceMUZ2W58AmtefnTDRxLLRuANuqOEdRSHLE2STC7MUhd
-	 nMKuEl2Jr8glJY2oLMtlUFC/IwcDWDd3+dYqxdnjNtzzYxi52765uSPhzmUEedEtlBSGH
-	 AxJsTaaA2frCzsiFsV0R/CIG2g1UlbQEo9SVqeSSEX69nXqqsuIdX1y+DqsVZmzAaJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635470;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=huGuYrXi2/1XQvkKJfuZY6fKPstMyMZnO6geE/gugJw=;
+	b=jCvbdQ+Wdbt61rjOXCm6Mqjfc0nI2LO9vKDWpBt5GnFNXdHZXBj1xcp8rw2G7pREy4Iu
+	 ++T1zOi+K92bKRvZeGZvdBBJeKJz+qXLP368rgYZpHx/0bHWFQZPakjgYu+ExLJwB9T03
+	 tGMq9XP3cR9T3kK3VtExBjGq4CsoTK4AC9JPQQ3/wqB/f0TqokvQa5Cb6LN+1lryfaQvO
+	 HEJPB0cpsIdpmyWHmUIXFkdsvSVD0UPRzWxZhgpNCM8qLACggx7xM1W2FvOdE1V46y0it
+	 a198QupgXoNWkxxrPZ/5E5EC6QtAVoU8lETcW4d+79Ql4HegGwDWNNn0BwT+rqYirQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7W+N9Sk;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhn4U8+W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DBB606A691
-	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 12:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33DBB606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BD5606A31F
+	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 12:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7W+N9Sk
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc758830601so5136554a12.2
-        for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 04:38:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798634286; x=1799239086; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nTw7uh/ysu8D4/oLcp0wrBaZZhdeXNKkFO8jXnmtsQ8=;
-        b=D7W+N9Sk3eSZND+weygRXjQf2DMNNeOZmpofdYw5A4ZGbqfruvK1SYHwhBlKD4aVN6
-         ma0P5X+Az+YJzcjb4UNISAZfLic7ys/1qNe8jCMDCyIIiOo1Jrj0GM0EdMr8wxQG1Cfj
-         panGy9+12mnlD1nmJs41LtBu3kw3a2fGim+hXciwf6vFVcAqW82mlnxkcIRuUQ+JQlh2
-         JX/PQ7/cZFAM6qlGtdAptHmutcpEp+Cafe1NMUfDHvnUKge44INfZYB0cBMA9RXD5MEY
-         5tOy47kM2yQzKfAalWaZjALvEdK5hM3eVBO1+8cFBNB9ZgwgEKGuTfXpdRLR0U2Q3oYj
-         h7Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798634286; x=1799239086;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nTw7uh/ysu8D4/oLcp0wrBaZZhdeXNKkFO8jXnmtsQ8=;
-        b=RRhi3lzdCAXL/PHUVkg5nLPeDbWx1v2lAOqPqK0ajHT07EADXktJ9S7TIhPET0Zzi3
-         i4E/w9PodFgI//v6dGe+7y5g21Y71mqOsTg++IYT3TEvyubKZw78fdXAepq8HW34dFwd
-         SSt/CopxvgtY8sQKjHArpuvPoOh1OyehLNygmzLUsxQ3TiQy/55kqW1EwPEwQsYqR7N3
-         e5KctnF0hbrD3g98VwV/g5BYnXOsUcW8veXDkJ+kcntUEQ3et8hEBNAe6f8zDQ4qiTP7
-         zORUw9SOAB8LWp+9N7p8tPbo1Frr/GWnVqE+QlsLFanBLzZye/mTkkIoUANDplIUA8S2
-         c/sw==
-X-Gm-Message-State: AB4q+uE/CeZJ5Gf2x4MC6tpM1FFvplxdt+ay6tpXGtAbtDXqK0Y7y4FW
-	rNa99m1/zzBFSz6PzpFT/LdedYmimANNd9zDKlmNc4DSh52daxb+fDGP
-X-Gm-Gg: AZFdTZedokNfeeO/GYcfgnVUXmnRzkOyLul5C43aWabMs100hoqOI1Zsl7XfllzHcaf
-	PrLXO+tvrUp0c+dG3l6HzjSvC/w/pa4EmIDn0lPLINIarK0O7SEUl0xshQOzBAQZxFaLpa2rISm
-	pdGcer7CbP68KtK1VxHAwrMx0YCWp+leyO08OVSQQ7jtyTuGZzP2k1Dq5+OwuEV8BI0VXLF/AYm
-	+ElWt5xU45ZmOC60XEM1LCGj1NdRS4qt1drtRCLHnNhJF1Y0U10oWvHJSB7a2fPj1nyTJtLIUT1
-	y6U1GBbq+U7lSy1eeHHkYza/rpu+6xnmbfGFw1rAG5f2930N7+ymI4alDsY8Zva8XT3Eru09gVI
-	/4Z0mQLbyXR/YlGpOB0loZhLCZmi+nX6adWdiFJ+7frctu8DeAUmZVVr/0+F/zRxkhPlSzv971Z
-	Osckl795hys/sBS6cSZdYo9NueEMKIqLRkrJJnj1ELTVrAYO8FU7QeQyBBe3bkcnH7tu3zwZ7pt
-	L1hsfsdgsYb80dYdG/cD7EdtvC+31UsTzz9EcjzfpEWa+NjcotHiOjBOZq59cTMeTGG4kOZsrCc
-	+2Rr06266esc5KNrwmQ2P0OTEQpkFE3TXxr4zdlFHFd+NBCv144LteDQcmqGM7zpMptCrXyocTA
-	HZ0V9DM+k/WBitoTi903hAHbomqX0gP6oTERb8g==
-X-Received: by 2002:a17:903:384f:b0:2f5:9f13:3da5 with SMTP id d9443c01a7336-2f77237b26emr210172115ad.43.1798634286529;
-        Wed, 30 Dec 2026 04:38:06 -0800 (PST)
-Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ced1ae2esm111970425ad.6.2026.12.30.04.38.05
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 04:38:06 -0800 (PST)
-From: Peng Hao <flyingpenghao@gmail.com>
-X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
-To: pbonzini@redhat.com,
-	seanjc@google.com
-Cc: kvm@vger.kernel.org
-Subject: [PATCH 3/3] KVM: x86/mmu: Drop the unused head field from struct rmap_iterator
-Date: Wed, 30 Dec 2026 20:37:59 +0800
-Message-ID: <20261230123759.18158-3-flyingpeng@tencent.com>
-X-Mailer: git-send-email 2.47.0
-In-Reply-To: <20261230123759.18158-1-flyingpeng@tencent.com>
-References: <20261230123759.18158-1-flyingpeng@tencent.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhn4U8+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C6B1F000DA;
+	Wed, 30 Dec 2026 12:57:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798635470;
+	bh=huGuYrXi2/1XQvkKJfuZY6fKPstMyMZnO6geE/gugJw=;
+	h=From:Date:Subject:To:Cc;
+	b=Dhn4U8+WOfvqQckNtTlCcd9aBCF/CllDuraGt0EnwOsBel1VGA7tHPD4JaFI7JVOW
+	 apJ+maGSqWBtPZJVNCxlbuWXj1kF3Ee+EhR//B0qXpIr+SqAgeP1d8z0Hj6mTXZ0wF
+	 LrMIRmf4BKD7Cj1oVH6GOpa//k/k70BjHggfy4pnt7Qo2HtoVZRlmklx/7bRtYTDHt
+	 PB9w8MFoNX29ZOuKNPKErt5CUxC3ycP4JjFG2ufjYtsflrZlXjdJPeRjUYOkTSAKOT
+	 w3rALzo7UcSFEoADxpz8TTRjE3zgNIjS8z5b4gtM3Qlp9azReRfLia26xjHF5o2COD
+	 txOGeMMjIF06w==
+From: "GUO Ren (XuanTie)" <guoren@kernel.org>
+Date: Wed, 30 Dec 2026 20:57:38 +0800
+Subject: [PATCH v2] RISC-V: KVM: Check VS-file locality before accessing
+ HGEIE and HGEIP
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,32 +53,130 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261230-aia_imsic_put_fixup-v2-1-f3ce03d0cb90@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAMH/NGsC/32NUQ6CMBBEr0L225puFWL88h6ENKWssFFb0kKjI
+ b27lQP4+WYybzaIFJgiXKsNAiWO7F0BdajATsaNJHgoDEqqBpU6C8NG8yuy1fO66Du/11n0KHt
+ E6uVgaijLOVApdmvbFZ44Lj589pOEv/S/L6FAYaW9YHNCKVV9e1Bw9Dz6MEKXc/4C6rMKILcAA
+ AA=
+X-Change-ID: 20261224-aia_imsic_put_fixup-b10b11eb0da5
+To: Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Nutty Liu <liujingqi@lanxincomputing.com>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Andrew Jones <andrew.jones@linux.dev>, 
+ Fangyu Yu <fangyu.yu@linux.alibaba.com>, Guo Ren <guoren@kernel.org>
+Cc: Anup Patel <apatel@ventanamicro.com>, kvm@vger.kernel.org, 
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org
+X-Mailer: b4 0.14.3
 
-rmap_iterator.head is never set or read.  Its type, struct rmap_head,
-doesn't exist either (the real one is struct kvm_rmap_head), and it only
-compiles because it's a pointer to an incomplete type.
+HGEI numbers are local to each hart. The IMSIC put path uses the
+HGEI number saved for a blocking vCPU without checking which hart
+owns its VS-file. If the vCPU migrates in kvm_vcpu_block(), its
+VS-file can stay on the old hart until the next guest entry.
 
-No functional change intended.
+  Hart A                            Hart B
+  HGEI 3 belongs to vCPU X          HGEI 3 belongs to vCPU Y
 
-Fixes: 9fb13ba6b5ff ("KVM: x86/mmu: Refactor low level rmap helpers to prep for walking w/o mmu_lock")
-Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+  X traps on WFI
+    prepare_to_rcuwait()
+    HGEIP[3] is clear
+  X is preempted before schedule()
+    put(X) sets HGEIE[3] for X
+          |
+          +----- X migrates ------> load(X)
+                                    X calls schedule()
+                                      put(X) sets HGEIE[3] for Y
+
+kvm_vcpu_is_blocking(X) remains true until finish_rcuwait(). The
+second put therefore enables wakeups for Y. A pending interrupt in
+Y's VS-file can now cause an unnecessary SGEI on B and a kick to Y.
+
+Set HGEIE only if vsfile_cpu matches smp_processor_id(). At this
+point kvm_arch_vcpu_put() has already set vcpu->cpu to -1.
+
+There is no need to send an IPI to arm wakeups on A. In the case
+above, the sched-out notifier on A has already set HGEIE[3] for X.
+If X migrates before the check, the change in commit 873f10cf8e4d
+("RISC-V: KVM: Read HGEIP CSR on the correct cpu") lets X leave the
+wait loop. With VSIE.SEIE set, the IMSIC pending interrupt check
+returns true for a remote VS-file.
+
+The HGEIP read also needs to check the hart executing the CSR
+access. During directed yield, X can check whether Y is runnable
+while Y is being scheduled out. Assume the same HGEI assignments
+as above and that Y has VSIE.SEIE set.
+
+  Hart A (vCPU X)                   Hart B (vCPU Y)
+                                    Y enters kvm_vcpu_block()
+                                      prepare_to_rcuwait()
+                                    Y is preempted
+                                      kvm_sched_out()
+                                        Y->ready = true
+  kvm_vcpu_on_spin(X, ...)
+    vcpu_dy_runnable(Y)
+      kvm_arch_dy_runnable(Y)
+        kvm_arch_vcpu_runnable(Y)
+          ...
+          imsic_has_interrupt(Y)
+            vsfile_cpu == Y->cpu (B)
+            read HGEIP[3] on A
+
+X reads its own HGEIP[3] while checking Y. Compare vsfile_cpu with
+smp_processor_id() so that X recognizes Y's VS-file as remote and
+returns true without reading HGEIP.
+
+Fixes: 873f10cf8e4d ("RISC-V: KVM: Read HGEIP CSR on the correct cpu")
+Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c | 1 -
- 1 file changed, 1 deletion(-)
+Changes in v2:
+- Check vsfile_cpu against smp_processor_id() before setting HGEIE.
+  This leaves kvm_arch_vcpu_put() unchanged.
+- Apply the same check before reading HGEIP. During directed yield,
+  kvm_vcpu_on_spin() can query another vCPU whose vcpu->cpu differs
+  from the hart reading the CSR.
+- Both paths hold locks that prevent migration. Using
+  smp_processor_id() preserves the CONFIG_DEBUG_PREEMPT check.
+- Explain why WFI wakeups are preserved when a vCPU migrates before
+  or after the HGEIP check in kvm_vcpu_block().
+- Update the Fixes tag to 873f10cf8e4d, which introduced the
+  comparison with vcpu->cpu in the HGEIP path.
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 51573219cba2..c3dd844a5e25 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1273,7 +1273,6 @@ static void rmap_remove(struct kvm *kvm, u64 *spte)
-  */
- struct rmap_iterator {
- 	/* private fields */
--	struct rmap_head *head;
- 	struct pte_list_desc *desc;	/* holds the sptep if not NULL */
- 	int pos;			/* index of the sptep */
- };
+v1: https://lore.kernel.org/r/20261224-aia_imsic_put_fixup-v1-1-c0c816310025@kernel.org
+---
+ arch/riscv/kvm/aia_imsic.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/riscv/kvm/aia_imsic.c b/arch/riscv/kvm/aia_imsic.c
+index 302938972aa0..5206b129dcb1 100644
+--- a/arch/riscv/kvm/aia_imsic.c
++++ b/arch/riscv/kvm/aia_imsic.c
+@@ -616,7 +616,7 @@ bool kvm_riscv_vcpu_aia_imsic_has_interrupt(struct kvm_vcpu *vcpu)
+ 		 * does not match the imsic->vsfile_cpu hence this function
+ 		 * must check imsic->vsfile_cpu before accessing HGEIP CSR.
+ 		 */
+-		if (imsic->vsfile_cpu != vcpu->cpu)
++		if (imsic->vsfile_cpu != smp_processor_id())
+ 			ret = true;
+ 		else
+ 			ret = !!(csr_read(CSR_HGEIP) & BIT(imsic->vsfile_hgei));
+@@ -647,7 +647,7 @@ void kvm_riscv_vcpu_aia_imsic_put(struct kvm_vcpu *vcpu)
+ 		return;
+ 
+ 	raw_spin_lock_irqsave(&imsic->vsfile_hgei_lock, flags);
+-	if (imsic->vsfile_cpu > -1)
++	if (imsic->vsfile_cpu == smp_processor_id())
+ 		csr_set(CSR_HGEIE, BIT(imsic->vsfile_hgei));
+ 	raw_spin_unlock_irqrestore(&imsic->vsfile_hgei_lock, flags);
+ }
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261224-aia_imsic_put_fixup-b10b11eb0da5
+
+Best regards,
 -- 
-2.43.7
+GUO Ren (XuanTie) <guoren@kernel.org>
 
