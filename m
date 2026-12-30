@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798623218;
-	b=Tr54d8ZRVBH1fIlWVgtBZRnuRiCgvDKlyq35IXEoKIQFX4faptzjqnMktxA9KXJyaeEo
-	 /bXTi69cnGdaNoc69OV/k6ZHGDQ8W2eA2Gg8nqYGyz0JcLNIa3EWiNo3G/k6j2sHkhr9N
-	 EmeBG715jCrwGrV53kUXpMNBoQFD/s7iEAPfnWpqz4LTFSn+BKwHdJTUDF7uklPZ+quEz
-	 PWKo8dczwvaROK5OQSJrb6fTYWrm10gCFOkGimJ2KfQWwsFIKVW0ZVP4+nrk6Xpcc//xW
-	 eJJS040DoqMSqSvijdGCOieR3eMP2UPKR/fyEYVIYzNeXquEJ/QRKQ2Avak36iitseQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798623218;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+eO8e6oOh+GBAcie/osCUSJ8Hrqlh4+9RNqE3v5K0pA=;
-	b=ECQ6607/Py63WhhzmjRdQzMD/UqaYaWqOgxbg03c4mKUBOQbXEg4nNcAcMvmsJNIz2iA
-	 uosHfRQ4BBsYI/YCychAROFNq0In9v0AeDju3sqCeLVc6XJ2Qg8m6cJSdOG1+5Y4atAQT
-	 0UEtRIG3vgi5P8D/umUOxZXVx8Ksolq7p3nXpym3bz0bB/lp4dh2YtLPhhdGckRQi0p//
-	 cyx4Om6fTEF3Av9Se0MqfpSJBrs585GHZdLOzcix5qgrBS1wsTg5PIx2W5rRvf7Bz3t2R
-	 JQ3ddUAFzFFuoixvrkZJGi4KpTwYT6ODMJS5ch4Ex7k/dUpvBNmYAlKjg8beEHQdPDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9CYB6VS;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798628499;
+	b=flTkXMRgNHNCOS5rI6Fskjh+ySCgk+4I/wbw/YJX3D0wg3UUbQI72jptYhtW/H2YHwJR
+	 ErwVu94keddRc7MtGlYslfdGJjV7qC9yCiSCzbUUE19TrXS6/9A4vIbMNcVx/tQW80Inm
+	 6LPdGoOqgZh4zJxpVdZkvSGl1ZoW1PP0zrwejrKXnucDGdudAmYiwHn+iIMw5F8aoP6vm
+	 /0/7uNyRomwjljmKgFMgtCp3A7Tib5hWKlCL9rBLta6Uq/xd+/2jkcaayBjSreSBe7/Wh
+	 ZFWvrNnoCRlqOTCreG4bzWp/ArmAbHKfW07/zB3wwlcq/kEKvDrJOljeInlrFvOy3/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628499;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8ikfkjvApg2/DN7XRXeO2pE2KFC8I2J9eDOQUF8jqTc=;
+	b=q/iWg6NIDC/ooNxnOJhZqmZi2dkKtkcGilCiQod1tBgkbyB2LKRbC4XY6W2bT+0FchuO
+	 GjhA+xMg07pGMq7riHRg6NxWxSim2gJLWFuJC6RFYqk/AaG959xA5NQvlSciQ3fT+Ii7I
+	 fLFRO8Fxnb5Tp4aJZNVrOkrScc+9O596Pj23j9gbDxs77dJ+qd5KT/JvM9yzW/NTTe3Do
+	 345kLXiKhe7kI45BzJH66ucABdw3t3ld/DMOImeLwo/6iuaPZV2otPp7AU+mhdDhq2lu7
+	 YefO2FYGP3S7dYrK7QmSyerA5vExMRMH01sPcFzI++xTrIDHL+PUeI+FywizOi6VXiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INVcsib3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69670606A31F;
-	Wed, 30 Dec 2026 09:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19B9606A31F;
+	Wed, 30 Dec 2026 11:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9CYB6VS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74C11F000DB;
-	Wed, 30 Dec 2026 09:33:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INVcsib3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798628497;
+	b=M/dsmpxTJWSIdnDyckwGoL1whGa72R3wbkd5AwVOvyUZYiOc5DlDkImaJqkF3SyTobkn
+	 r6nFc7P2wcXOdcmUjeHTiqQlTjfo5knu+gSRMPXOqJRqqaouuVtKmJ7rXp4yxkGYBDSmY
+	 8sV1Bpsq/5yji7C7EG7Kclvxr7SRoxY1xyrn04uYQwpqS4DjxF/wdgL197LA+7KLKeA7s
+	 uneIUM1yM4oqya/Mj3K5z4G1vYvXHcdE1BLAWe/AYEicQXHUepEOyQBOsrxdEgfvOU3y3
+	 oBWdHY3aeBh0S3JpOXIRK15gP6WVIn60z0JqL7asisEND337CqY5SVXwlWxIY8m4q0w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798628497;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8ikfkjvApg2/DN7XRXeO2pE2KFC8I2J9eDOQUF8jqTc=;
+	b=LMzbmr/v1lLquuFipNkQdkyBpbSDFANdVMuPJ6n+beNozS0EGcx9La5Kz6Fk2fWS4Y5V
+	 +dUyexFWxToKMhyayElUmZpkxn9N2nac7Qze1zCXckkL2c9qFbPBcxOVT+LHQ7owDPxQD
+	 KJnxSvy6kGZOTMW//GhpxFdDqj/GNzIij0Ie+j1eHysAgVjPbPFwZZlghzV+N5hxxnmgh
+	 HT+MBNyif7zIm1d6bBWjFM69knx/w1ljakzs9dFNp1TeRx/49m45WKBs2sMwHr4O6UgYw
+	 X5Av9hgileWAZy9rDBfglpYAgIUArqVtA4St78RwoAT767NJOWrDPJvbooNQTfeOveA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 176111F000DA;
+	Wed, 30 Dec 2026 11:01:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798623218;
-	bh=+eO8e6oOh+GBAcie/osCUSJ8Hrqlh4+9RNqE3v5K0pA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E9CYB6VSe8vsubFudZFInUVcGY8TgAEzan1KQyuYV/8gbTjqOpEy592dU+VSLsSRv
-	 qTELAfUF7Q/SQwSqXW/Y9xJ4nCG6TOtYEJq3M4xat/8hMdciHYWVOAJxZhEXJern2J
-	 +RmMB9KipSHm15f8D9wHAmdu4P6UDFqGAsETxhsNK++28uguKm0CDpDoBMWQDHq113
-	 IUcGZiKGkGC6ah7Pgo91emE459jDN0fXVNCazYyYhCrWzE4gx2N2ANULOaTrGQp10C
-	 vQ7R5kpEXiqHhzFVBsW6q1YgyesQfhlPv6IU3rbg6nv+B+8P0Xla3O8wy31ZFGy8n+
-	 5ZDplieAG7vhQ==
-Message-ID: <sashiko-outbox-292613@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] KVM: arm64: Work around AmpereOne timer erratum
- AC04_CPU_14
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haseeb Ashraf" <haseebashraf091@gmail.com>, kvmarm@lists.linux.dev
-Cc: kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261230091347.346701-3-haseebashraf091@gmail.com>
-References: <20261230091347.346701-1-haseebashraf091@gmail.com>
- <20261230091347.346701-3-haseebashraf091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798628497;
+	bh=8ikfkjvApg2/DN7XRXeO2pE2KFC8I2J9eDOQUF8jqTc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=INVcsib31Qp1C+C+5wFqNYk/vTww8cdou12FmqiT0NKZiGOEKzGKp1n5uC19sVh0G
+	 mbefPoTrltE6nIOKZ7JfhngJxSMBwH//va1I7YCx9Mk45gIcwNZ3AT1olbYpcz1B1N
+	 tflLOA9tkjpEQDk+wK3H+Ca2WmKEExaexXfbCWD5gMJYTG7Dfxe+gPLun9ylb6vxdj
+	 Lm8Y6ctbQbk0iFe9Xw8Ex0B8+Kc860xAuFUvr4uUl6xef1Ho2TFrMtGnat1rJnLyJG
+	 2D02/rpjMTakJyfpEwylZWZErftChbp5zjDhmfMTUVYsD7L7h4j6uUraGeeLCl/nt8
+	 gAespt3ZLoNKg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6BDD658AAD;
+	Wed, 30 Dec 2026 11:01:36 +0000 (UTC)
+From: zengwenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
+Date: Wed, 30 Dec 2026 19:01:33 +0800
+Subject: [PATCH v2] vfio: selftests: Restore driver_override after
+ rebinding devices
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,214 +83,185 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:33:37 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-vfio-override-v2-1-96f690e6c599@ncti-gba.cn>
+X-B4-Tracking: v=1; b=H4sIAIzkNGsC/y2OwQ6CMBBEf4X0bAktaMGT/2E4tGWha+LWtIgK4
+ d+l6GnyJjszu7AIASGyc7awABNG9LSBPGTMOk0DcOw2ZrKQJyHLgk89eu4nCAE74FVVdapTWpk
+ a2JZ5BOjxvfdd2x/Hp7mBHVNJujA6AjdBk3XJumukZDuMow+f/Y9JpPh/UjZFLerqmIumUFKUX
+ PAZaHgBzW7TC9kR+WB0bom167p+AWXdqzPSAAAA
+X-Change-ID: 20261230-vfio-override-444d7d7a7b8e
+To: kvm@vger.kernel.org, dmatlack@google.com
+Cc: jrhilke@google.com, alex@shazbot.org, shuah@kernel.org, 
+ linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798628495; l=5584;
+ i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
+ bh=yizr8O/IDmGboQbh+JniZM2Tg0wsG4HVZmeP638duOU=;
+ b=IVz+2Dn1b2v4NGgEC67pmIo91DNXQoux94zAhNBWRaA1vy9SLunyOh4dri29AkewhLKWh1BSJ
+ ZP5IdoEBODlCKGb9hamwGVT9SufJ8bP7CsyxPHFai9wy6E39hAkcwm+
+X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
+ pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
+X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
+ with auth_id=2044
+X-Original-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Reply-To: zengwenzheng@ncti-gba.cn
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Low] KVM: arm64: double timer_get_offset() read races in timer trap
-  setup
-- [Low] KVM: arm64: 64-bit overflow in timer_apply_offset() under
-  AC04_CPU_14
-- [Low] KVM: arm64: Does CNTHCTL_EL1TVT trap unhandled AArch32 CNTV_* on
-  AC04?
-- [Low] KVM: arm64: Does CNTHCTL_EL1TVT trap EL0 vtimer access ahead of
-  EL1?
-- [Low] KVM: arm64: AC04_CPU_14 timer trap comments contradict
-  broken_cntvoff_key
-- [Low] KVM: arm64: AC04_CPU_14 sets CNTHCTL_EL1TVT/TVCT without E2H=3D1
-  or ECV check
---
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-commit bbef83c05f2372734f352ef0f09b6f9a7d24310b
-Author: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+Clearing driver_override before rebinding a device that needs the
+override to match vfio-pci makes bind fail with ENODEV. Conversely,
+the saved override need not match the original driver, since writing
+driver_override does not change an existing binding.
 
-KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Keep the temporary vfio-pci override when rebinding vfio-pci and
+clear it for normal PCI ID matching when rebinding other drivers.
+Restore the saved override after binding, or directly if the device
+was originally unbound. Record it only after setup changes it.
 
-This commit adds a KVM workaround for AmpereOne erratum AC04_CPU_14, where
-the generic timer can invert its condition when the compare value is 2^63
-or more counts from the counter.  It traps guest timer register accesses
-and limits the hardware compare value distance in timer_apply_offset().
+Use printf and quote the value to preserve whitespace and strings
+such as "-n". Keep the saved state if rebinding fails and remove
+the temporary binding marker once unbound so cleanup can retry.
 
-[ ... ]
+Developed with assistance from OpenAI Codex.
 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index f18c0f1b4c71b..67afbccf8fbd5 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
+Fixes: fd134b0f2f8e ("vfio: selftests: Add a script to help with running VFIO selftests")
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+---
+Changes in v2:
+- Restore driver_override after rebinding. The saved value can differ
+  from the bound driver, as pointed out in the review of v1.
+- Save the override marker only after the sysfs write succeeds.
+- Keep the recovery state and report failure if rebinding fails.
 
-[ ... ]
+I reproduced the ENODEV failures with pci-serial and vfio-pci in QEMU
+by writing "none" to driver_override while each driver was bound.
+Both bindings and overrides were restored with v2. I also injected
+setup and bind failures in the guest to check rollback and retry.
 
-> @@ -840,16 +841,23 @@ static void timer_set_traps(struct kvm_vcpu *vcpu, =
-struct timer_map *map)
->  	 * - or neither of these condition apply:
->  	 *   we trap accesses to the HW, but still use it
->  	 *   after correcting the physical offset
-> +	 *
-> +	 * AC04_CPU_14 also traps the registers, with a zero offset too.
->  	 */
-> +	if (ptimer_cval_translated(timer_get_offset(map->direct_ptimer)))
-> +		tpt =3D true;
->  	if (!has_cntpoff() && timer_get_offset(map->direct_ptimer))
-> -		tpt =3D tpc =3D true;
-> +		tpc =3D true;
+Link to v1: https://lore.kernel.org/r/20261229081845.1907213-1-zengwenzheng@ncti-gba.cn/
 
-[Severity: Low]
-Can calling timer_get_offset() twice here race with a concurrent offset
-update and leave timer and counter traps mismatched?
+Review: https://lore.kernel.org/r/sashiko-outbox-291275@kernel.org/
+---
+ tools/testing/selftests/vfio/scripts/cleanup.sh | 29 ++++++++++++++++++++-----
+ tools/testing/selftests/vfio/scripts/lib.sh     | 10 +++------
+ tools/testing/selftests/vfio/scripts/setup.sh   |  9 +++++++-
+ 3 files changed, 34 insertions(+), 14 deletions(-)
 
-When KVM_ARCH_FLAG_VM_COUNTER_OFFSET is not set, another vCPU running
-KVM_SET_ONE_REG on SYS_CNTPCT_EL0 or SYS_CNTVCT_EL0 calls
-arch_timer_set_user() -> timer_set_offset(), which updates the shared VM
-offset with WRITE_ONCE() while holding only its own vcpu->mutex.  At the
-same time, a running vCPU reads that offset in timer_get_offset() without
-READ_ONCE():
+diff --git a/tools/testing/selftests/vfio/scripts/cleanup.sh b/tools/testing/selftests/vfio/scripts/cleanup.sh
+index 69c922d8aafb..a97532976d9f 100755
+--- a/tools/testing/selftests/vfio/scripts/cleanup.sh
++++ b/tools/testing/selftests/vfio/scripts/cleanup.sh
+@@ -6,4 +6,6 @@ function cleanup_devices() {
+ 	local device_bdf
+ 	local device_dir
++	local driver
++	local ret=0
+ 
+ 	for device_bdf in "$@"; do
+@@ -11,13 +13,27 @@ function cleanup_devices() {
+ 
+ 		if [ -f ${device_dir}/vfio-pci ]; then
+-			unbind ${device_bdf} vfio-pci
++			if ! unbind ${device_bdf} vfio-pci; then
++				ret=1
++				continue
++			fi
++			rm "${device_dir}/vfio-pci" || return 1
+ 		fi
+ 
+-		if [ -f ${device_dir}/driver_override ]; then
+-			clear_driver_override ${device_bdf}
++		if [ -f ${device_dir}/driver ]; then
++			driver=$(cat "${device_dir}/driver")
++			# Keep the temporary override for vfio-pci, but let
++			# other drivers match their normal PCI IDs.
++			if [ -f "${device_dir}/driver_override" ] && [ "$driver" != vfio-pci ]; then
++				set_driver_override ${device_bdf} ""
++			fi
++			# Keep the saved state so a failed bind can be retried.
++			if ! bind ${device_bdf} "${driver}"; then
++				ret=1
++				continue
++			fi
+ 		fi
+ 
+-		if [ -f ${device_dir}/driver ]; then
+-			bind ${device_bdf} $(cat ${device_dir}/driver)
++		if [ -f ${device_dir}/driver_override ]; then
++			set_driver_override ${device_bdf} "$(cat "${device_dir}/driver_override")"
+ 		fi
+ 
+@@ -28,9 +44,10 @@ function cleanup_devices() {
+ 		rm -rf ${device_dir}
+ 	done
++	return "${ret}"
+ }
+ 
+ function main() {
+ 	if [ $# = 0 ]; then
+-		cleanup_devices $(ls ${DEVICES_DIR})
++		cleanup_devices $(ls ${DEVICES_DIR}) || return 1
+ 		rmdir ${DEVICES_DIR}
+ 	else
+diff --git a/tools/testing/selftests/vfio/scripts/lib.sh b/tools/testing/selftests/vfio/scripts/lib.sh
+index 9f05f29c7b86..557d8d9e6b75 100755
+--- a/tools/testing/selftests/vfio/scripts/lib.sh
++++ b/tools/testing/selftests/vfio/scripts/lib.sh
+@@ -6,6 +6,6 @@ function write_to() {
+ 	# Unfortunately set -x does not show redirects so use echo to manually
+ 	# tell the user what commands are being run.
+-	echo "+ echo \"${2}\" > ${1}"
+-	echo "${2}" > ${1}
++	echo "+ printf '%s\\n' \"${2}\" > ${1}"
++	printf '%s\n' "${2}" > ${1}
+ }
+ 
+@@ -35,8 +35,4 @@ function get_sriov_numvfs() {
+ 
+ function set_driver_override() {
+-	write_to /sys/bus/pci/devices/${1}/driver_override ${2}
+-}
+-
+-function clear_driver_override() {
+-	set_driver_override ${1} ""
++	write_to /sys/bus/pci/devices/${1}/driver_override "${2}"
+ }
+diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
+index 7eacd301f0c7..5a5f68c5cd26 100755
+--- a/tools/testing/selftests/vfio/scripts/setup.sh
++++ b/tools/testing/selftests/vfio/scripts/setup.sh
+@@ -21,4 +21,5 @@ function main() {
+ 	local numvfs
+ 	local driver
++	local driver_override
+ 	local opt
+ 
+@@ -59,4 +60,10 @@ function main() {
+ 		fi
+ 
++		# sysfs reports an unset driver_override as "(null)".
++		IFS= read -r driver_override < /sys/bus/pci/devices/${device_bdf}/driver_override
++		if [ "${driver_override}" = "(null)" ]; then
++			driver_override=""
++		fi
++
+ 		mkdir -p ${device_dir}
+ 
+@@ -74,5 +81,5 @@ function main() {
+ 
+ 		set_driver_override ${device_bdf} vfio-pci
+-		touch ${device_dir}/driver_override
++		printf '%s\n' "${driver_override}" > "${device_dir}/driver_override"
+ 
+ 		bind ${device_bdf} vfio-pci
 
-CPU0 (KVM_RUN)                      CPU1 (KVM_SET_ONE_REG)
-timer_set_traps()
-  timer_get_offset() -> 0
-    (tpt stays false)
-                                    arch_timer_set_user()
-                                      timer_set_offset(..., non-zero)
-  timer_get_offset() -> non-zero
-    tpc =3D true                      <-- counter trapped, timer not
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-vfio-override-444d7d7a7b8e
 
-On a host where has_broken_timer_cval() is false (such as one without
-CNTPOFF_EL2 or with broken CNTVOFF_EL2), this programs CNTHCTL_EL2 with
-inconsistent timer and counter trap bits.  The same split lookup appears
-for direct_vtimer below and in __timer_enable_traps().  Caching
-timer_get_offset() in a local variable and using READ_ONCE() inside
-timer_get_offset() avoids the mismatch.
+Best regards,
+--  
+zengwenzheng <zengwenzheng@ncti-gba.cn>
 
->  	/*
->  	 * For the poor sods that could not correctly subtract one value
->  	 * from another, trap the full virtual timer and counter.
-> +	 * AC04_CPU_14 traps the timer registers only, with any offset.
->  	 */
-> +	if (vtimer_cval_translated(timer_get_offset(map->direct_vtimer)))
-> +		tvt =3D true;
 
-[Severity: Low]
-This rests on architecture and hardware details I could not confirm from
-the kernel source: does CNTHCTL_EL2.EL1TVT trap AArch32 CP15 accesses to
-CNTV_TVAL, CNTV_CTL, and CNTV_CVAL, and does AmpereOne AC04 / AC04_1 r0p0
-implement AArch32 at EL0 or EL1?
-
-If both are true, enabling CNTHCTL_EL1TVT unconditionally here and in
-__timer_enable_traps() will inject an undefined instruction exception into
-AArch32 guests or compat EL0 tasks accessing those registers, because
-cp15_regs[], cp15_64_regs[], and access_arch_timer() in
-arch/arm64/kvm/sys_regs.c have no handlers for AArch32 CNTV_* timer
-registers.
-
-[Severity: Low]
-This also rests on an architecture detail I could not confirm from the
-kernel source: when CNTHCTL_EL2.EL1TVT is 1 and guest CNTKCTL_EL1.EL0VTEN
-is 0, can an EL0 MRS or MSR access to CNTV_TVAL_EL0, CNTV_CTL_EL0, or
-CNTV_CVAL_EL0 trap to EL2 ahead of trapping to guest EL1?
-
-If so, enabling CNTHCTL_EL1TVT here and in __timer_enable_traps() lets
-unprivileged guest EL0 userspace read, reprogram, or disable the guest
-kernel's virtual timer, because access_arch_timer() in
-arch/arm64/kvm/sys_regs.c emulates the access without checking
-vcpu_mode_priv(vcpu) or guest CNTKCTL_EL1.EL0VTEN.
-
->  	if (has_broken_cntvoff() && timer_get_offset(map->direct_vtimer))
-> -		tvt =3D tvc =3D true;
-> +		tvc =3D true;
-
-[Severity: Low]
-Does the new comment above contradict the code here?
-
-Because kvm_timer_handle_errata() enables broken_cntvoff_key on
-AC04_CPU_14, has_broken_cntvoff() is true and tvc is also set whenever the
-virtual offset is non-zero (the default for non-protected VMs).  AC04_CPU_14
-traps only the timer registers strictly when the offset is zero, not with
-any offset; the same comment appears in __timer_enable_traps(), and the
-AMPERE_ERRATUM_AC04_CPU_14 Kconfig help text similarly omits that counter
-reads also trap on non-zero offsets.
-
-[ ... ]
-
-> @@ -1454,6 +1462,19 @@ static void kvm_timer_handle_errata(void)
->  		static_branch_enable(&broken_cntvoff_key);
->  		kvm_info("Broken CNTVOFF_EL2, trapping virtual timer\n");
->  	}
-> +
-> +	/*
-> +	 * AC04_CPU_14 is mitigated with the same emulation, even though
-> +	 * CNTVOFF_EL2 works on these CPUs. The capability only matches where L0
-> +	 * has to mitigate it, so there is nothing else to check here.
-> +	 */
-> +	if (has_broken_timer_cval()) {
-> +		static_branch_enable(&broken_cntvoff_key);
-> +		kvm_info("AmpereOne AC04_CPU_14, trapping the timers\n");
-
-[Severity: Low]
-This rests on architecture details I could not confirm from the kernel
-source: are CNTHCTL_EL1TVT and CNTHCTL_EL1TVCT RES0 or inactive when
-HCR_EL2.E2H is 0 or when ID_AA64MMFR0_EL1.ECV is 0?
-
-Unlike the Oryon check directly above, has_ampere_ac04_cpu_14() reads raw
-SYS_ID_AA64MMFR1_EL1 without checking ECV, and kvm_timer_handle_errata()
-enables broken_cntvoff_key without checking (has_vhe() || has_hvhe()) or
-ID_AA64MMFR0_EL1.ECV.  Booting an affected host with kvm_arm.mode=3Dnvhe
-runs EL2 with HCR_EL2.E2H =3D=3D 0 while raw ID_AA64MMFR1_EL1.VH remains
-non-zero, so __timer_enable_traps() sets CNTHCTL_EL1TVT and CNTHCTL_EL1TVCT
-while timer_restore_state() zeroes CNTVOFF_EL2 and timer_save_state() skips
-reading back SYS_CNTV_CVAL.  If those bits do not trap under E2H =3D=3D 0 or
-ECV =3D=3D 0, guest virtual CVAL writes are silently lost across save/resto=
-re
-and CNTVCT_EL0 reads observe offset 0.
-
-[ ... ]
-
-> diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-> index 80f96ea59f1ae..97f776835768b 100644
-> --- a/include/kvm/arm_arch_timer.h
-> +++ b/include/kvm/arm_arch_timer.h
-
-[ ... ]
-
-> @@ -199,14 +230,36 @@ static inline void timer_set_offset(struct arch_tim=
-er_context *ctxt, u64 offset)
-
-[ ... ]
-
->  static inline u64 timer_apply_offset(u64 cval, u64 offset, u64 now)
->  {
-> -	u64 hw =3D cval + offset;
-> +	bool expired =3D now - offset >=3D cval;
-> +	u64 hw;
-> =20
-> -	if (now - offset >=3D cval)
-> +	if (has_broken_timer_cval()) {
-> +		if (expired)
-> +			return now;
-> +
-> +		return now + min_t(u64, cval - (now - offset), S64_MAX);
-> +	}
-> +
-> +	if (expired)
->  		return 0;
-> =20
-> +	hw =3D cval + offset;
-> +
->  	return hw > now ? hw : U64_MAX;
->  }
-
-[Severity: Low]
-Can the addition in the has_broken_timer_cval() branch overflow 64 bits?
-
-If firmware initializes the physical counter with bit 63 set (now >=3D
-2^63 + 1) and the guest programs a deadline more than U64_MAX - now counts
-ahead (such as CNTV_CVAL_EL0 =3D U64_MAX with a non-zero offset), now +
-min_t(u64, cval - (now - offset), S64_MAX) wraps below now at a distance
-of at least 2^63 counts.  That violates the contract that a deadline past
-wrap never fires and re-enters the AC04_CPU_14 condition-inversion window.
-Saturating to U64_MAX on wrap (hw > now ? hw : U64_MAX), as in the
-non-AC04 path right below, keeps the hardware compare value within 2^63 - 1
-counts ahead of now.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230091347.3467=
-01-1-haseebashraf091@gmail.com?part=3D2
