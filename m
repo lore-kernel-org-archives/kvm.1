@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639778;
-	b=i31kRw1o9/235gR/YpCX4wmCH+0ZWqoAFpdDq4QNEzI8X3YwW15HGZe6lklc2gVdHN76
-	 s8M8jLyQkHXMpnOp5IocDZ1APIGjvHWQz5yoroqj+67B7OotASX9Ulie/5bUdP9IvL7Hp
-	 1UVDQZqpyvclUShwkaa/YrT/ZulMP1mMmV1hJGXpCYqrLNYWznmsUaG559CYe0UlvJZlW
-	 bGZttwoROOJvhGpiFB9wBJiub1PZGAD8fSSxl1LakPE0LBkCQHO+M7ZT6UEleyJqeu9gL
-	 ZlptqezeexIHIkgtvdsp9Q/zNM8b9/98NRacmHNsBaiG+slgBs0dRDgTf6LU0Qd3l4g==
+	t=1798641700;
+	b=pyLQu3uYwGzV1+o11W3gPtrl3f3AT9RhYSkPBipULtYkOxJxJeig6eG1SPe4MU7YGqJv
+	 UaRVgilmqm5+4PWqhXx4/ix19ivR3SJpDHoZTtJ70QbslMe5cYoUqNIkGa95P/mBa4W2Z
+	 aiDjBbUuyk8oO1d+XvrSCHa23POCrD7v6OtBxFrykTTbzSMXxMKhtfq+V2IqLotP6G2vj
+	 irHLRz8gP490vfZ7vFmK1eQ+alsS8PmJVR7itOsnv2Rxbf9UiJatLgydvNOQiCATqnBP+
+	 WvHh++xwk1p7atTdjU8/riEyyMVud0nSUAMIYceugvkoduJMKHpicqVH1uOctQcB5Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639778;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WDMsaFAnk3JC3Q3kjlH/SqC5RzcEXA/BsTUev8DtIDA=;
-	b=kmn+nNOTFyp53ASV4R5bJmm0kmPV2nPF3nfJAvORcWL3ZtdBflNoA2vLtDoQtePplLgw
-	 uD609ci+uUnWD0lSvVED3RkYKwIfhX40atm2q/6udOcQ9potm6ZznOqvMXWc1VPsjhand
-	 Mt8yvYzciGOp7dPsYE0rThVPx9u1SRefWto+p1jTN/PTONnbSjlUGbMqEsrX8VZyjfAZY
-	 EASI+kUCDV0KvPtDiXsVjCLsIVJ64uivNVaRJckOFr4BrPlVocyOBwQwMVfbUK4ekD7eY
-	 aUC3sU+nrlfn3BbPYlI30Jbu5x7B/DFhfhYkzt5exDV5uLTxvq8QxR28ocWdHleKzfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641700;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:X-Mutt-Fcc;
+	bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+	b=yeqnrqFqJBvO5ehDk7G/FlCejglrBMIbHKfqEQExieqYja3878lHwwrGnfptFsrWIdWQ
+	 xD5jfkDpGYG3k38UuvGI4ZHlUT97own+qDqbTMJ+v3ReLFfawRhPIWJqDj+7KbVvwnYcO
+	 F8dB7ih3ykuP0X2+L3uZUVuux3ep0qqApwi6CB2hf6e+/7RD86esTcPzoR3KFpiZs+4vh
+	 ppB4nCiwugt5yDtHVstMkDHcuMblZNJxzlZmK+civxH8trzRvQ+T2iqaJeRqWJ2riS45c
+	 n1Q6OJzDgNHBAD0dNJESfn/rgSdXI2UD0ffdeulqPISGopB91Ks5DRQLy7gThf1YVnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ZIzZ0pyj;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XZrIpUVE;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="nTTT+Wu/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CE5606A335
-	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 14:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CE5606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0F606A684
+	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 14:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA0F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ZIzZ0pyj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798639775; x=1798898975;
-	bh=WDMsaFAnk3JC3Q3kjlH/SqC5RzcEXA/BsTUev8DtIDA=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ZIzZ0pyj1T+ewxlhHzxtGrSCJ6KU8Ca0rozUYUFm7oEnpNuUSnh2Agi8I2EgFgX9x
-	 iYP4KqxXsVyMGS2a+uBr6Epv9UU6Lbl97j94V82hFATKK1PfyS1vSU97Ko1RRtQDEh
-	 HY1cNrcHpCyiS2F+5DpkcOoVCFuEjGGSyZIhRL4JNf7SjBUQiNxMmGMbTAe/zx5qyW
-	 tCkuxq3PWKtCLIIOGoWUsOQeimd5K39smIWqD8Ewjta2OL96MzuEOMqC1W66tzQ/X5
-	 pMQd3k+t6OYWjQYeBC/+KIAk0OkSo8j3F7tNmnOYZIYvjvLJCk9HfxtzzuKIlALSn8
-	 SQNbXFgkc4ITQ==
-Date: Wed, 30 Dec 2026 14:09:28 +0000
-To: "seanjc@google.com" <seanjc@google.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>
-From: Yuma Kurogome <yuma.kurogome@proton.me>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] KVM: x86/mmu: Read parent SPTE under tdp_mmu_pages_lock in NX recovery
-Message-ID: <5D4knzm_P1TDAci8fMV8iNl67s_e7GHODF7zUfcpZCrqE_8lFKVNeMbir8Dky_444i8sNJJrSxnO-OkMxdA69b1sjz6dmkX15Z6DuJB0hw4=@proton.me>
-Feedback-ID: 204489101:user:proton
-X-Pm-Message-ID: 8b597fe7529d64424ca519791217adccc83b1c07
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XZrIpUVE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nTTT+Wu/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798641698;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+	b=XZrIpUVEhq+U9l98onNrR6V55ydA0ncTGSRbH+pPPFTmJbaEzD35gnlKT+swfwqyesp6ei
+	dtAvX9NLinfGBIIwpToyeaIpMl2qvBH2SANEBzgXIMMTLwSRigfJJTnKfImgkKoLSYfTJF
+	TUg8OMVgtSY6SRX2zyzPjPPrT2SlJrg=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-196-RgWiXRYbO6qU4MRWC3BlhQ-1; Wed, 30 Dec 2026 14:41:36 +0000
+X-MC-Unique: RgWiXRYbO6qU4MRWC3BlhQ-1
+X-Mimecast-MFC-AGG-ID: RgWiXRYbO6qU4MRWC3BlhQ_1798641695
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4eff9cc69d2so5367602f8f.3
+        for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 06:41:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798641695; x=1799246495; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+        b=nTTT+Wu/DkE/3XdPdI2JGa4na5n+o/l9f6jm5ZuNYOj3bN1J8xt5wyFhz4pguNYpYM
+         Lx8R71Nj1NJNA4Je6pRlOmTwOomb1tL+G69uVP7ndSXRe3gSp5yvNAChUyZcIolFXgLJ
+         t8atPKDxf5n32Oh0Be/0HdbvLatmKWgCtGrJhbIMk8hNtdBzobSSe4zL1TGk1HNjaCHb
+         kVy8nonZi1nh/1zIDEppXluAlN0tMtir68HX7jf4trgiS+wVqtxspLWNtfqaDvnFd/cE
+         6Npnqv9k9BLuhdwSD7Bt63RgMzsfgNFmHZnk4uDAvugXo7DHhIxAt1ir4Q4tWv8LWBzV
+         5EZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798641695; x=1799246495;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QIZT3SekrWHe3pGR0rXEBmBBaZaAzVxO4WOzckdQJcQ=;
+        b=1Ar/1rpmDRvdt8Ba4A2FxvIMIL1uwkbqD7D4Be5CTPsmrSqAWe7LSYe7sNHOT1ugOG
+         NNfe/lqDkbdvRbK7DZGyVZpMQoakXVAhkOD6ddTe7Wi90fp6AAA5gIrfSAmI/neA2tVi
+         E4QY/IOdBs79Y+e2NzXw1APtJlt61JN8ms934wxxY1H0cjMS8uYdgJ/BAwYMSAWeZ/Ab
+         iBq0+BQVyJjkv6GQRFnom70ypGm+R3SHL5QyNpC7ewk1d3gLvRFXm7fJbYp+wKf1ojHb
+         E8ERps/8px17ojDhZjEx0Ct2SWEyJCYrhIb0n7Gycmr0g3eG5qpyduGSFFdRzzePu3ue
+         Wg7Q==
+X-Gm-Message-State: AB4q+uHJo88kPYzCy+SJMuKMnUl8ot8VXhcnavjuEIs1ypbvuxLlGeAh
+	1kl45FUL3glsAsIwTjjuQY7d1/nNkWJAr46Hspd2D63W7Z8lgTO+44TC54hCrQgxeZPs35qDfIs
+	IZSdpGtHpasIBfrXIx5AFuPRrQVgbS2Tsar8viteyNp/n/4lK6IkGAA==
+X-Gm-Gg: AZFdTZdPDiyEli2NklA41LuOWY/aba22R6jPhEceWx6iv/fhJwAptnjnNzWrODUnZWf
+	p/AzgchP29ryAtg7N+TCMos67SSiGkGY78zUWeeQPWsNAlZs5IT+sIWT7KOsxXxRkOgy29N7h7V
+	yk9+I/5wWLynRuO9wW0/3bVrIVm21x4TIQ6uxtBVGx7VHm5kuZaj73O/l2/40Nr9pabYbRXYkPB
+	MF94Tncw0l34FuUQl1Qn0KRmaNWzZ30Rx2T43lMKk4BLYC7OYyyZT27BJHuPIhY07ny+F9s1Mok
+	SOpi0p3TBnDwRYAxeSbaRCqCOHsfW4Loix2MzmN81LnIBC6Qq+DWSvf/uahvPJZHJWlAHiH31UA
+	kiNu1kpfIW8FHaPb9dxYxCttVqdg71FYv4bNWSmQv2xkuF6/BeZ8a
+X-Received: by 2002:a05:6000:200f:b0:4ec:a5aa:87f2 with SMTP id ffacd0b85a97d-4f14f74de26mr32723632f8f.17.1798641694849;
+        Wed, 30 Dec 2026 06:41:34 -0800 (PST)
+X-Received: by 2002:a05:6000:200f:b0:4ec:a5aa:87f2 with SMTP id ffacd0b85a97d-4f14f74de26mr32723585f8f.17.1798641694248;
+        Wed, 30 Dec 2026 06:41:34 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm50185853f8f.32.2026.12.30.06.41.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:41:33 -0800 (PST)
+Date: Wed, 30 Dec 2026 09:41:31 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
+	flyingpeng@tencent.com, mst@redhat.com, oss.patchbox@gmail.com,
+	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
+	stjepan.poljak@gmail.com, yangguikun19@qq.com,
+	yhlee@isslab.korea.ac.kr
+Subject: [GIT PULL] vhost,virtio: fixes, memcg accounting
+Message-ID: <20261230094131-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,163 +115,67 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mutt-Fcc: =sent
 
-When recovering a TDP MMU NX huge page, read the parent SPTE before the
-shadow page is taken off the list of possible NX huge pages, i.e. while
-holding tdp_mmu_pages_lock, instead of after dropping the lock.
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-A task that zaps the parent SPTE of a shadow page on the list then takes
-tdp_mmu_pages_lock to remove the shadow page from the list, all in the
-RCU critical section in which it reached the parent page table. If the
-parent is itself on the list, the recovery worker can zap the parent in
-between, at which point the child is still on the list. If the worker
-then reschedules, and thus starts a new RCU critical section, that
-section doesn't protect the parent, and reading the child's sp->ptep is
-a use-after-free.
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
 
-While a shadow page is on the list, its parent can't have been freed. If
-the parent SPTE still points at the shadow page, the parent hasn't been
-handed to call_rcu() yet, i.e. the worker's RCU critical section also
-keeps it alive for the subsequent CMPXCHG. If the parent SPTE was
-zapped, the zapping task is still in the RCU critical section in which
-it reached the parent.
+are available in the Git repository at:
 
-A parent page table can be on the list only if the host maps the memory
-with a 1GiB page.
+  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-  BUG: KASAN: use-after-free in kvm_tdp_mmu_zap_possible_nx_huge_page+0xf0/=
-0x290
-  Read of size 8 at addr ffff888103545000 by task kvm-nx-lpage-re/81
-  Call Trace:
-   kvm_tdp_mmu_zap_possible_nx_huge_page+0xf0/0x290
-   kvm_recover_nx_huge_pages+0x765/0xa30
-   kvm_nx_huge_page_recovery_worker+0xe6/0x140
-   vhost_task_fn+0x161/0x330
+for you to fetch changes up to 0951f79f835e75d03762da1576904f139428b098:
 
-The splat was obtained with added delays to widen the race.
+  virtio_blk: validate zone append sector from device (2026-12-28 05:27:12 -0500)
 
-Fixes: a57750909580 ("KVM: x86/mmu: Recover TDP MMU NX huge pages using MMU=
- read lock")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yuma Kurogome <yuma.kurogome@proton.me>
----
- arch/x86/kvm/mmu/mmu.c     | 19 ++++++++++++++++++-
- arch/x86/kvm/mmu/tdp_mmu.c | 13 +++++++++++--
- arch/x86/kvm/mmu/tdp_mmu.h |  3 ++-
- 3 files changed, 31 insertions(+), 4 deletions(-)
+----------------------------------------------------------------
+vhost,virtio: fixes, memcg accounting
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 9a5c13e..3e32640 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -20,6 +20,7 @@
- #include "ioapic.h"
- #include "mmu.h"
- #include "mmu_internal.h"
-+#include "tdp_iter.h"
- #include "tdp_mmu.h"
- #include "x86.h"
- #include "regs.h"
-@@ -8120,6 +8121,7 @@ static void kvm_recover_nx_huge_pages(struct kvm *kvm=
-,
- =09struct list_head *nx_huge_pages;
- =09struct kvm_mmu_page *sp;
- =09LIST_HEAD(invalid_list);
-+=09u64 parent_spte =3D 0;
- =09bool flush =3D false;
- =09int rcu_idx;
-=20
-@@ -8161,6 +8163,20 @@ static void kvm_recover_nx_huge_pages(struct kvm *kv=
-m,
- =09=09WARN_ON_ONCE(!sp->nx_huge_page_disallowed);
- =09=09WARN_ON_ONCE(!sp->role.direct);
-=20
-+=09=09/*
-+=09=09 * Read the parent SPTE before dropping tdp_mmu_pages_lock, as
-+=09=09 * the parent page table can't be freed while the SP is on the
-+=09=09 * list.  If a different task zapped the parent SPTE, that task
-+=09=09 * must take the lock to remove the SP from the list before it
-+=09=09 * exits the RCU critical section in which it reached the parent
-+=09=09 * page table.  Once the lock is dropped, sp->ptep can be used if
-+=09=09 * and only if the SPTE pointed at the SP, in which case the
-+=09=09 * parent page table hasn't been handed to call_rcu() yet and is
-+=09=09 * protected by this task's RCU critical section.
-+=09=09 */
-+=09=09if (is_tdp_mmu)
-+=09=09=09parent_spte =3D sp->ptep ? kvm_tdp_mmu_read_spte(sp->ptep) : 0;
-+
- =09=09unaccount_nx_huge_page(kvm, sp, mmu_type);
-=20
- =09=09if (is_tdp_mmu)
-@@ -8175,7 +8191,8 @@ static void kvm_recover_nx_huge_pages(struct kvm *kvm=
-,
- =09=09=09 */
- =09=09if (is_tdp_mmu)
--=09=09=09flush |=3D kvm_tdp_mmu_zap_possible_nx_huge_page(kvm, sp);
-+=09=09=09flush |=3D kvm_tdp_mmu_zap_possible_nx_huge_page(kvm, sp,
-+=09=09=09=09=09=09=09=09       parent_spte);
- =09=09else
- =09=09=09kvm_mmu_prepare_zap_page(kvm, sp, &invalid_list);
-=20
+We now correctly account the vhost kernel memory allocations to memcg,
+which is the right thing to do, but of course there's always a
+small risk of some misconfigured userspace somewhere breaking.
 
-diff --git a/arch/x86/kvm/mmu/tdp_mmu.c b/arch/x86/kvm/mmu/tdp_mmu.c
-index 97c9d3e..d7938c2 100644
---- a/arch/x86/kvm/mmu/tdp_mmu.c
-+++ b/arch/x86/kvm/mmu/tdp_mmu.c
-@@ -866,11 +866,17 @@ static void tdp_mmu_zap_root(struct kvm *kvm, struct =
-kvm_mmu_page *root,
- =09rcu_read_unlock();
- }
-=20
-+/*
-+ * @parent_spte must have been read from @sp->ptep while holding
-+ * tdp_mmu_pages_lock, with @sp still on the list of possible NX huge page=
-s, and
-+ * in the current RCU critical section.  See kvm_recover_nx_huge_pages().
-+ */
- bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *kvm,
--=09=09=09=09=09   struct kvm_mmu_page *sp)
-+=09=09=09=09=09   struct kvm_mmu_page *sp,
-+=09=09=09=09=09   u64 parent_spte)
- {
- =09struct tdp_iter iter =3D {
--=09=09.old_spte =3D sp->ptep ? kvm_tdp_mmu_read_spte(sp->ptep) : 0,
-+=09=09.old_spte =3D parent_spte,
- =09=09.sptep =3D sp->ptep,
- =09=09.level =3D sp->role.level + 1,
- =09=09.gfn =3D sp->gfn,
-@@ -896,6 +902,9 @@ bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *=
-kvm,
- =09 * sufficient, e.g. the SPTE could be replaced by a leaf SPTE, or even
- =09 * another SP. Note, spte_to_child_pt() also checks that the SPTE is
- =09 * shadow-present, i.e. guards against zapping a frozen SPTE.
-+=09 *
-+=09 * Do not dereference sp->ptep before this check.  If the SPTE doesn't
-+=09 * point at the SP, the parent page table may already have been freed.
- =09 */
- =09if ((tdp_ptep_t)sp->spt !=3D spte_to_child_pt(iter.old_spte, iter.level=
-))
- =09=09return false;
-diff --git a/arch/x86/kvm/mmu/tdp_mmu.h b/arch/x86/kvm/mmu/tdp_mmu.h
-index bd62977..2ae481f 100644
---- a/arch/x86/kvm/mmu/tdp_mmu.h
-+++ b/arch/x86/kvm/mmu/tdp_mmu.h
-@@ -65,7 +65,8 @@ static inline struct kvm_mmu_page *tdp_mmu_get_root(struc=
-t kvm_vcpu *vcpu,
-=20
- bool kvm_tdp_mmu_zap_leafs(struct kvm *kvm, gfn_t start, gfn_t end, bool f=
-lush);
- bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *kvm,
--=09=09=09=09=09   struct kvm_mmu_page *sp);
-+=09=09=09=09=09   struct kvm_mmu_page *sp,
-+=09=09=09=09=09   u64 parent_spte);
- void kvm_tdp_mmu_zap_all(struct kvm *kvm);
- void kvm_tdp_mmu_invalidate_roots(struct kvm *kvm,
- =09=09=09=09  enum kvm_tdp_mmu_root_types root_types);
+Besides, just a bunch of small fixes all over the place.  Nothing stands
+out much.
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
---=20
-2.52.0.windows.1
+Testing a bunch more.
+
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+
+----------------------------------------------------------------
+Guikun Yang (1):
+      vhost/net: initialize the whole negotiated RX vnet header
+
+Hyokyung Kim (1):
+      virtio_blk: validate zone append sector from device
+
+Jia Jia (1):
+      virtio: console: fix use-after-free after failed restore
+
+Peng Hao (2):
+      vhost-net: free the zerocopy ubufs reference when a vq is reset
+      vhost-net: return the descriptors of a failed TX batch
+
+Stjepan Poljak (1):
+      virtio: Remove debugfs entries when device_add() fails
+
+Tao Cui (1):
+      vhost: account the per-device kernel allocations to memcg
+
+Yehyeong Lee (1):
+      iommu/virtio: bound the probe-property walk to the probe buffer
+
+Yuho Choi (1):
+      vhost-scsi: do not validate vrings during endpoint teardown
+
+ drivers/block/virtio_blk.c    | 65 +++++++++++++++++++++++++++++++++----------
+ drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++------
+ drivers/iommu/virtio-iommu.c  | 13 +++++----
+ drivers/vhost/net.c           | 35 +++++++++++++++++------
+ drivers/vhost/scsi.c          | 32 ++++++++++-----------
+ drivers/vhost/vdpa.c          | 14 ++++++----
+ drivers/virtio/virtio.c       |  5 ++--
+ 7 files changed, 151 insertions(+), 63 deletions(-)
