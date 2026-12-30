@@ -1,109 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602311;
-	b=0zOcvoDkOSP5aSinbFrAYVOmzGMnj0c+ACMcc5EvsH46LaE4Grd9lkW8vyQvHpJ4UryQ
-	 5AyJ6CorF15kLqPbjM03GFSjnUSUze3uakl5wckzeTSzZ8CBAo3mrGxtYbGMrRl3Fd4kW
-	 IrDcShwLhaEZXYOPArAdewXJXxoDoaYJJk1mQgYpDuzDtzA2UttZoPtEtFn/+Vpo4BMw4
-	 yaVB+xpGmr/IcJVorgAUhayIvrITYWm7HqHODtNOHiwmO1N9+ABRh3sZg/soEV0SFXAJl
-	 iUlOtWMYuNmq3pikkDDl3VghYpJq5yJgAD9HQiDlBpmZJT2NNbC6237vNV780J2tGwQ==
+	t=1798611364;
+	b=ABT/1aYkndXSW9+VNHvBW5j6yzKSkqHxxxH2OanKDMj0ONoisUEHKSMO9ZOhTEwbiwj4
+	 973FwMioBYU0/il/+79wnHSRy7zpAG9X9tW73L6ftd4ZNL8zDA+THWjdpmqpSHV7ouSGn
+	 9Fpf3rtnLor21vHWPr+jt8Hby4Nh3BGH3YhbPc9WaBSysRlDwjvCe/vSgpFWL/hkyXDpm
+	 xurA9hf4uAJerzyE5XcqvUet3aCgts3sEMnagHsVJNL+uFECGW/EJSVL4vPylc6byGAt1
+	 y/q5VI0J85F6jQTs6CQN/vVIcBHcg2o03LxeDA60SFnHcvSlQVtXAUaad0Oj+YU9VRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dEEAXl/XX+lz3I24jrO1daTUj6/JpQ4U/gRbh85xJcE=;
-	b=tbv7S4COjAaqOeqyqhrYVOEygvJ1qW9tyTva3ACg2KzKqB0WNxxZpIcdO3y6Fi3STVwr
-	 WtUBLDO2xCj9PCJ8z30ulGdZYmE79irlJupwSYvdRH+IVNNKmKAPP6rRIQo4jdaVCm4o1
-	 lSjb6mKjG0I2N+GFmJVGv7UENkvkxcLxgAtfH19ppgcj35WjprFUVjHQBDt52AROmnJsh
-	 4KrEf4iSue6Moiv/cOwGLTAtdLcW5v40sMLpXVh+tAXjbasvgpInySpyVt7rYjkHR//Cm
-	 ZeYq+OfRLQHSla8A2nhmAHPe0uu1t/l13hMG/bIM9AmjaJkJ71Gs/ZAk1OlZN3Lf5vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611364;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=/z7iJQgO0c2resId5rEx8DB7sHo2Nm0Yg+Gbd8ynBBs=;
+	b=ey2EHVy0S80Mk/MwfPSz7t9OGFhDf9MNmCHynZ1r7X7CjmTGbxgkAeNLgGAS+NJLcIOY
+	 uz5LUY065P53b/ssY1yTv5RStsZ3BFSLg8gSbcydt5t2XSQzNnMv2hSpJl+urW1/dU/SC
+	 00IicLLG3C4Kwp19VtcuwJ0AHbyV7V40VHG8JJX10eOxIyBVx2zlRadzEbkhdxlTWWvoW
+	 di4JWyFz8NZlzKGx4hM2h54h2HuHK83dUNj7hourR33121tvtWP8ozSIYoxfHaVkUt2vC
+	 BQXrwKdIeQT5G/dY3KkY44R9NgPqoNrFAgDALT+fbxPSO6IhY8rpKLhJsHjfbKRQmKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chalk.ai;
-	spf=pass smtp.mailfrom=chalk.ai;
-	dkim=pass header.d=chalk.ai header.i=@chalk.ai header.a=rsa-sha256 header.s=google header.b=jfnnwF0E;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E695606A682
-	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 03:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E695606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chalk.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chalk.ai
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=chalk.ai header.i=@chalk.ai header.a=rsa-sha256 header.s=google header.b=jfnnwF0E
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-952e66f8555so836635385a.1
-        for <kvm@vger.kernel.org>; Tue, 29 Dec 2026 19:45:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chalk.ai; s=google; t=1798602310; x=1799207110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dEEAXl/XX+lz3I24jrO1daTUj6/JpQ4U/gRbh85xJcE=;
-        b=jfnnwF0E0HwWG9ZeBz7LE6v0lbxtDDTRsoeRPmYFNOt35IJuOY9Gxcb3A1tfsTsDk2
-         a6jie+ARIC2rd4PeNqEgOZzc5PUsqKI3FLYdtjYSMwJrXJO77u11ogqCF3iG1HxhNqex
-         m51Q2C0dp1VNZWvNckR/F1V4VlBnQTybT5AWbnUYYmgNV3fsM9qrayB0v91XiWMGEjsr
-         v/AJn+2PFG3zUDnkKSqYBGhG7hh4Jzh+ycLKR9vrliqAX3zhEgDqV/jG8rFSmZ7XvS/i
-         yRn4xMdSzs5Diy7nTPQpz6hpPtpgYZlU6r1Cbkq1Ir08lU3hq2g4K6pnc1bsdo8TSSXQ
-         XVpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798602310; x=1799207110;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dEEAXl/XX+lz3I24jrO1daTUj6/JpQ4U/gRbh85xJcE=;
-        b=06CGqP05cYtMObdYTZ2ez872v5fQJfqrIm0Ka43mMDdxb/N7fYVzJP4qqECOdXnc2i
-         Y5D5ZblWyL7IoP398SEAM22xfo1t+kauSC7zrispFWgVQPF2jFH7sZ1eqpO0WnBscGuN
-         2MDIemKMs+liE2V7AZTeyG3Iu6fsLQOL4JEEatqSMxuxThVGWi+1931VuzxKkwTv8m9C
-         k3VkkNIhGB9/yPhO36MCmGEWwXXF4UNSOnyXLNwtzcmPvYzDvhiXrgT69BR32Ox7gRqz
-         1bWeElLAj6YNCAoo4AeBJhXhmqKLyYqvWnszLBzgUCxP/A5Y15fvHVCdo5TtuL2zUbbQ
-         tiTQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3XhlrNaiMZI4tS19Uju4nnKDf/lfVOKu6OxvLDpk/dd4Qq+KC8nme/djOXQJrzJwWdx0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7x3J7oX1FwVlSrqAH0iSgRf/L+cJrzCgMDdHAyNCibXdwVm29
-	1RnA0DhoX5WgcRtF6kaGaMXy64C51pOQgMJECuNwlmjynvJJqRlpH1RyRrQmNEJQv60=
-X-Gm-Gg: AZFdTZevgbS1h8cZi+uhcHp4ryZfgAyZShyVPDAEjEcuxLbBcINJuaKP13LCNZ5pMJn
-	e9HjyeVwPHp+jY+eoxQoUayv+K2DnR4KtgU7mLbA3KigwfZx62JdAQlTXpzirJi6ZxCcFDUKq27
-	KLrR59797TgFZLljkLze0CgBNtHl8WFSDHYrpcOxnowdWSyrEBi/7ubNGi5ETqAVSqD9N4P+LfH
-	alaEGWDFDFI1wcMxEmkdXDLA52WkQWQqtQZ7gZYZtj0TxGrfmbRyGSfD/i62fZN8vc8v0U2jcsP
-	ULf6UtXa591uplFqAI79Fcj2ZvritxF+wjjx+cZITSpA9zz6Ffp4pvJxgjRM1RSk+KqD1cEtD0W
-	gj81Ck0e61bvokt5pySnQxVtzn8/ojp2p1Mz8tLCZ8MnjSSx8agB0h++1Cx/vsfD8PBmH6acBID
-	18ltMWsh5pfqxAv7lq5mdgl+AE1eDCSACM0G2R8eIF/kMEwBYNu3U1a117WxfORvQScmrNHO7sa
-	wqfugkO+jKEqn1LE9K9Ws1fE5RrM8IqIiHVf8ErpIU2DBYBeNFDKyqJAariDT19hGAi3ebEmYx4
-	pxq7vVS54yu4sys1yQIqyd1VvPngrpyK6AgNZuP0rc8w9ZwEBOc7FMLqH8tOWyg7BoVqo9posTG
-	b6vrLx0TorLzV90bueU/83v9VpWqiXNo76ze8AOPmBMYJN7qrUxqU5myoTMUNKS729eLt
-X-Received: by 2002:a05:620a:28d4:b0:953:d461:f2bd with SMTP id af79cd13be357-955a15b8954mr4429252185a.9.1798602310229;
-        Tue, 29 Dec 2026 19:45:10 -0800 (PST)
-Received: from dmitrys-MacBook-Pro-14-inch-M5-Max.tail0de09.ts.net ([2600:4041:423c:2700:ec8a:62cf:618f:c351])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dffe2adasm2473802385a.35.2026.12.29.19.45.09
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 19:45:09 -0800 (PST)
-From: Dmitry Spikhalsky <dmitry@chalk.ai>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vishal Annapurve <vannapurve@google.com>,
-	Xiaoyao Li <xiaoyao.li@intel.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Nikolay Borisov <nik.borisov@suse.com>,
-	Yan Y Zhao <yan.y.zhao@intel.com>,
-	Kai Huang <kai.huang@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Chao Gao <chao.gao@intel.com>
-Subject: Re: [PATCH 5/5] KVM: TDX: Add sub-ioctl KVM_TDX_TERMINATE_VM
-Date: Tue, 29 Dec 2026 22:44:11 -0500
-Message-ID: <20261230034411.54529-1-dmitry@chalk.ai>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <aIzu4q_7yBmCIOWK@google.com>
-References: <20250729193341.621487-1-seanjc@google.com> <20250729193341.621487-6-seanjc@google.com> <b27f807e-b04f-487d-be13-74a8b0a61b42@intel.com> <aIzu4q_7yBmCIOWK@google.com>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FC1D606A684
+	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 06:16:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC1D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8CxQNGfoTRrnnQtAA--.16268S3;
+	Wed, 30 Dec 2026 14:16:00 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJBx77KfoTRrm6kAAA--.38S2;
+	Wed, 30 Dec 2026 14:15:59 +0800 (CST)
+Subject: Re: [PATCH v3 5/5] LoongArch: KVM: Free page table immediately in
+ kvm_arch_flush_shadow_all()
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+References: <20261229081811.3406003-1-maobibo@loongson.cn>
+ <20261229081811.3406003-6-maobibo@loongson.cn>
+ <sashiko-outbox-291279@kernel.org>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <edac3a73-60e5-ff63-52d6-2009379c5e86@loongson.cn>
+Date: Wed, 30 Dec 2026 14:17:06 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,36 +55,113 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <sashiko-outbox-291279@kernel.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJBx77KfoTRrm6kAAA--.38S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxuryDZw4fXr4xAF47GFyDJwc_yoW5Zw4fpF
+	W3AFnxtFWrJrs5KFnFvFn8WanIqr47JFWxuF1YkFyjyFnxZa12vFyfWFyfXF1rXr1rWF4I
+	qF45K3s5uF4ktacCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1wL05UU
+	UUU==
 
-On Fri, Aug 01, 2025, Sean Christopherson wrote:
-> So I'm leaning toward keeping "KVM: Reject ioctls only if the VM is bugged, not
-> simply marked dead" (with a different shortlog+changelog), but keeping vm_dead
-> (and not introducing kvm_tdx.vm_terminated).
->
-> Thoughts?
 
-Is this still the plan? Adrian and Chao were both fine with it, and
-patch 1 has since landed as commit 8cd280282d12 ("KVM: Never clear
-KVM_REQ_VM_DEAD from a vCPU's requests"), but I couldn't find a newer
-version of the KVM_TDX_TERMINATE_VM patch.
 
-We're evaluating TDX for GPU-backed confidential VMs, and slow teardown
-is a real problem for us. Two shutdowns with QEMU 10.2.1 on a 7.0-based
-distro kernel:
+On 2026/12/29 下午4:31, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: LoongArch: undisclosed smp_wmb() in kvm_ptw_leaf() and
+>    kvm_ptw_dir()
+> --
+> 
+> commit d1cd377ec71d0bd0f420212c31d679be06ca44a9
+> Author: Bibo Mao <maobibo@loongson.cn>
+> 
+> LoongArch: KVM: Free page table immediately in kvm_arch_flush_shadow_all()
+> 
+> This commit adds the _KVM_FLUSH_LOCKLESS flag so that
+> kvm_arch_flush_shadow_all() frees page table pages directly in
+> kvm_ptw_leaf() and kvm_ptw_dir() instead of deferring them through
+> ctx.list.
+> 
+>> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+>> index 144c5757d95d7..57a31486bf8d8 100644
+>> --- a/arch/loongarch/kvm/mmu.c
+>> +++ b/arch/loongarch/kvm/mmu.c
+>> @@ -203,9 +203,15 @@ static int kvm_ptw_leaf(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_p
+>>   	if (kvm_need_flush(ctx)) {
+>>   		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
+>>   		if (start + size == end) {
+>> -			list = (struct list_head *)child;
+>> -			list_add_tail(list, &ctx->list);
+>> +			/* Clear page pte entries before dir entry */
+>> +			smp_wmb();
+>>   			*dir = ctx->invalid_ptes[ctx->level + 1];
+>> +
+>> +			if (!kvm_flush_lockless(ctx)) {
+>> +				list = (struct list_head *)child;
+>> +				list_add_tail(list, &ctx->list);
+>> +			} else
+>> +				free_page((unsigned long)child);
+>>   		}
+>>   	}
+>>   
+>> @@ -247,9 +253,15 @@ static int kvm_ptw_dir(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
+>>   	if (kvm_need_flush(ctx)) {
+>>   		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
+>>   		if (start + size == end) {
+>> -			list = (struct list_head *)child;
+>> -			list_add_tail(list, &ctx->list);
+>> +			/* Clear page sub-dir entries before dir entry */
+>> +			smp_wmb();
+>>   			*dir = ctx->invalid_ptes[ctx->level + 1];
+>> +
+>> +			if (!kvm_flush_lockless(ctx)) {
+>> +				list = (struct list_head *)child;
+>> +				list_add_tail(list, &ctx->list);
+>> +			} else
+>> +				free_page((unsigned long)child);
+>>   		}
+>>   	}
+> 
+> [Severity: Low]
+> Should the smp_wmb() and reordered *dir write be part of this commit?
+After thoughts of one day, smp_wmb() is not necessary here. 
+kvm_ptw_dir() is clear PTE entry of old dir, and then set old dir entry 
+with new invalid dir entry. The sub-dir entries of new dir page is set 
+at boot state already, so  smp_wmb() is not necessary.
 
-  VM memory (cgroup peak)    time to stop
-  613 GiB                    22m06s
-  687 GiB                    24m20s
+Will keep the minimal modification and remove smp_wmb() in next patch.
 
-The replacement VM needs the same GPUs, so it has to wait until the old
-QEMU process has exited. The use case is simple: the old VM is destroyed
-and the new one gets fresh guest_memfds. The VMM only needs to be able
-to finish its cleanup after terminating the VM.
+Regards
+Bibo Mao
+> 
+> The commit message only mentions freeing page tables directly in
+> kvm_arch_flush_shadow_all(), yet both kvm_ptw_leaf() and kvm_ptw_dir()
+> add smp_wmb() and move *dir invalidation before list_add_tail() for all
+> _KVM_FLUSH_PGTABLE callers.
+> 
+> Because kvm_flush_range() also uses _KVM_FLUSH_PGTABLE, this silently
+> changes store ordering and adds a write barrier per freed table page on
+> the live kvm_arch_flush_shadow_memslot() path.
+> 
+> On the detached _KVM_FLUSH_LOCKLESS path in kvm_arch_flush_shadow_all(),
+> kvm->arch.pgd is already cleared under mmu_lock, so neither smp_wmb() nor
+> clearing *dir is needed before free_page().  If the ordering change is
+> needed for kvm_flush_range(), it should be split into its own commit.
+> 
 
-If you have a branch, or plan to respin this, I can test it on the same
-host and report teardown times with and without the ioctl.
-
-Thanks,
-Dmitry
