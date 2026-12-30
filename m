@@ -1,122 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798623118;
-	b=UsfS9omA/FfUSec+Smx165zctILIDtmO+Po2LQF4FvqQt9SBavSsnK9sMQvP8DbD62X8
-	 5JGDjOqsF7s9rJwLtQvUIaT8iK3gaac/D2w7AkD982ijhhojc4EfwyMaVKovVpZYTYVZ6
-	 //+AbuDPlwZcHDmJRiBg6WUMvE9t/ifGaRMoqJrtNQgRf+bInWlckQYE35RqGBvYNFtRU
-	 lSZaDo4811bb62JJDdM8hVN+w7lVPCfH6dLEJPzhB1hhNng4PT6oGNb980qClQXe8QZSg
-	 WA5CUX/q2/vJ6hAJbGYPVUFvsdMAHeozkpJxMR0COwzKYhASwE62zREdYXBVBa/aCpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798623118;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Y/STDOiNIYKF2pkLVZ4kBEQ9hMKVybgLfPvW8UxJPt8=;
-	b=Vi6iS/2USBxTsAU/w2wWlMF7H+KQ5zwdkwjJbuDXjQR52zf+YiZHf4Jl0V98NZjcJdup
-	 nbiTjVzOKiSa4BYHnNtifpBntMFDsJ0z1sq0RbE74tcgBMAgCd8ZC1pkIJu/Rr0ma4QHE
-	 exzzTGWsEkLjj0gogIT1JdV0CR9nn87OfItdXndOlpOAfoWw+UOpz+f4BRxvGZOpbSCjV
-	 by3eHANgS1RIVrbeh18AZW1ZNLwsP5MLsJheEktDJkNHKR6eE2ZPpDSnmHi/O0JN+DNTV
-	 Pqq9cQmHYNbBetQ/VEzHeaEA96mRVIa6aXhO8mJpI2MMldgFpWNWTVlxT/ictoZ24YA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sganJ4vA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.40
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011040.outbound.protection.outlook.com [40.93.194.40])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798623218;
+	b=Tr54d8ZRVBH1fIlWVgtBZRnuRiCgvDKlyq35IXEoKIQFX4faptzjqnMktxA9KXJyaeEo
+	 /bXTi69cnGdaNoc69OV/k6ZHGDQ8W2eA2Gg8nqYGyz0JcLNIa3EWiNo3G/k6j2sHkhr9N
+	 EmeBG715jCrwGrV53kUXpMNBoQFD/s7iEAPfnWpqz4LTFSn+BKwHdJTUDF7uklPZ+quEz
+	 PWKo8dczwvaROK5OQSJrb6fTYWrm10gCFOkGimJ2KfQWwsFIKVW0ZVP4+nrk6Xpcc//xW
+	 eJJS040DoqMSqSvijdGCOieR3eMP2UPKR/fyEYVIYzNeXquEJ/QRKQ2Avak36iitseQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623218;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+eO8e6oOh+GBAcie/osCUSJ8Hrqlh4+9RNqE3v5K0pA=;
+	b=ECQ6607/Py63WhhzmjRdQzMD/UqaYaWqOgxbg03c4mKUBOQbXEg4nNcAcMvmsJNIz2iA
+	 uosHfRQ4BBsYI/YCychAROFNq0In9v0AeDju3sqCeLVc6XJ2Qg8m6cJSdOG1+5Y4atAQT
+	 0UEtRIG3vgi5P8D/umUOxZXVx8Ksolq7p3nXpym3bz0bB/lp4dh2YtLPhhdGckRQi0p//
+	 cyx4Om6fTEF3Av9Se0MqfpSJBrs585GHZdLOzcix5qgrBS1wsTg5PIx2W5rRvf7Bz3t2R
+	 JQ3ddUAFzFFuoixvrkZJGi4KpTwYT6ODMJS5ch4Ex7k/dUpvBNmYAlKjg8beEHQdPDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9CYB6VS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D70606A696;
-	Wed, 30 Dec 2026 09:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D70606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69670606A31F;
+	Wed, 30 Dec 2026 09:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sganJ4vA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ptn9mMkhe/kxw7TKZEYqkkNoJ3S8Zl6Zr5uHh35DOovuEM4TNS1wFsSnBNia+ha+Ia0O+lfUmYMgWW54ft+PBf1yaOq3+uWsqgY1D3+PdgOCgfwbXsMv8mjP/GBrvRtC9H6pNbjjwYUtpgv5o7TZTIV6C3mtYFhchACWnI1EQBgbobAH6cqwiQTT7QiH9G7+bdTfUTAZJ89BnJLsdd9r8OW3Po9eAeqRFN067CyrkfFyAhTyZZpzNmtqlbaX1Ig73iDxWbw+V1XeY5TR5chMt42SAjQCA3Yv1o3+6a3ESHEssUDgNjNHkqpKIiUytiEIF9Ss4UARGMntHj62/IxqcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Y/STDOiNIYKF2pkLVZ4kBEQ9hMKVybgLfPvW8UxJPt8=;
- b=wcSsSBkA12G1VjDkQ6jin9KHgDeMKdkyvwB90o4fIbs7wqObfwLpfKL43xgU85bbwixiE/fVAS6zu1dsUClrcWQSQLZYXWDShfJLSAVQA19HqrvU5nwdLDWX+elR+QLempZlLGIH7GIVbsMtQyNYoSyPtEH36TUjdyi9L0wFRwlpNU0GRZ6ZIQS8J/DRcx/awkkIGpga5tu2abLPmft5JYkesnEHxohoPb8EYjEAP6zUhNxt09bJtjr6Y2zdF3FoKy50ksRVNkHCRyi94vd3PdJeUjqkPv6HxyQQ6HIIK5bKKDbO7Yp7H1IPVyE7JWLiDkvXUUj+nhRL2z7NVRYFrA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Y/STDOiNIYKF2pkLVZ4kBEQ9hMKVybgLfPvW8UxJPt8=;
- b=sganJ4vABe0NMlg+VHR7gO3sHt6YIhb5rgQSYMe3dSeb3AIm5TSu2Hq8GzRJKI0VD3s59KpeA3IAB5iQA+nGptDxCWg7QuoPHU0274/pT67Jc1/14qhZD6T87SlMpx8lA5hsrUmuGHr2pzW0JEUbelTD0OYid7Fs2U3JKBvkSCcuvV31KixXPkbyhkwYLuy4yB1i2Up3js2PQCEiKcv7yIambui/y92vCa/myJczCUkpBsx375xbGF2NnNJJenNcF+/MLdo8CcrmERWnhUBlPooteG+Z4wT7T/VZOINshvZogys+dROlith5W7ngqdSHMXNkEo6Rd9CFQEL3qIsk7A==
-Received: from BN0PR07CA0006.namprd07.prod.outlook.com (2603:10b6:408:141::23)
- by MW3PR12MB4474.namprd12.prod.outlook.com (2603:10b6:303:2e::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
- 2026 09:31:51 +0000
-Received: from BN1PEPF0001854B.namprd05.prod.outlook.com
- (2603:10b6:408:141:cafe::43) by BN0PR07CA0006.outlook.office365.com
- (2603:10b6:408:141::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
- Dec 2026 09:31:50 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BN1PEPF0001854B.mail.protection.outlook.com (10.167.248.10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 09:31:50 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
- 2026 01:31:35 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 01:31:23 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v6 1/1] gpu: nova-core: add fwctl driver for firmware control interface
-Date: Wed, 30 Dec 2026 15:00:56 +0530
-Message-ID: <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798620169.git.alkumar@nvidia.com>
-References: <cover.1798620169.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9CYB6VS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74C11F000DB;
+	Wed, 30 Dec 2026 09:33:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798623218;
+	bh=+eO8e6oOh+GBAcie/osCUSJ8Hrqlh4+9RNqE3v5K0pA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E9CYB6VSe8vsubFudZFInUVcGY8TgAEzan1KQyuYV/8gbTjqOpEy592dU+VSLsSRv
+	 qTELAfUF7Q/SQwSqXW/Y9xJ4nCG6TOtYEJq3M4xat/8hMdciHYWVOAJxZhEXJern2J
+	 +RmMB9KipSHm15f8D9wHAmdu4P6UDFqGAsETxhsNK++28uguKm0CDpDoBMWQDHq113
+	 IUcGZiKGkGC6ah7Pgo91emE459jDN0fXVNCazYyYhCrWzE4gx2N2ANULOaTrGQp10C
+	 vQ7R5kpEXiqHhzFVBsW6q1YgyesQfhlPv6IU3rbg6nv+B+8P0Xla3O8wy31ZFGy8n+
+	 5ZDplieAG7vhQ==
+Message-ID: <sashiko-outbox-292613@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/4] KVM: arm64: Work around AmpereOne timer erratum
+ AC04_CPU_14
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haseeb Ashraf" <haseebashraf091@gmail.com>, kvmarm@lists.linux.dev
+Cc: kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261230091347.346701-3-haseebashraf091@gmail.com>
+References: <20261230091347.346701-1-haseebashraf091@gmail.com>
+ <20261230091347.346701-3-haseebashraf091@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -126,452 +61,214 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF0001854B:EE_|MW3PR12MB4474:EE_
-X-MS-Office365-Filtering-Correlation-Id: a438d582-a1b6-47de-7fe0-08df6657bbb6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|261223233116899003|1800799024|23010399003|11063799006|56012099006|6133799003|3023799007|13003099007|22082099003|18002099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|261022113327099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	vlzBaVWpk0qRh6WvLDppNiiGJcfwXygxEnMVgwbv/AbTV0tgPoG1YBcK5ubuwGlvKU7A9F0+gbDe7lv+lsIse6c5VzdIU5eX+cnQErW94AZbWtxe+Hs5BauSvvRnxi8Qh/zhYF1bT9JAqyCDFTGtehfR1t8DXG3EIEEag28N9Gy22M+/gwlzyRnylKAsLlAnKO6GJiu9aSB415xi4WQEx2pwwxJI6WDZzWEe9ocLYEcZ1Y+UND5cLiiteBYbqIGYg8yv3QiPPYz4wbUvfIN2yseqahUBXqAluSQ/nvvsZhHQDB6G3ip6V8damByaBLmAdEdNaHANp2x2V/LX8q9C2mLcw2sOl7WPtKIbvKIjDXSE7W56ImKcBxak2GW52iiG3cvoaa9PwImQlz2JLUvul3qyo7WlXasLHVsw3DNiofG+4JkHmdiKoFLnx9pBm9SDppyZbtsWUTJTrG5HR0NAuHcvkFhcEIDt3y7j/BJepUS+ygr3oz+6wMswSL//sEXnXDy8lJ9bAeABqFi6Sqx2vEB+ThraAk2Vrumr8yex9pqdFhrlmC8mwdPzUzW1EKLcrJsfHkHiOkKqVjwefO87AtbtqasP2Hlas12G9So7yDb2hi0QZaSGiNQqpoDJh895ilf6ipLpOg2+wHc5/cEGZwSICxXFujr03lMf1Uf8tnCc5mPBVcRf+sG1XshBb0IFgQNKD5Lw1fvX1jDFSIFZ9A==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(261223233116899003)(1800799024)(23010399003)(11063799006)(56012099006)(6133799003)(3023799007)(13003099007)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	tXMg3qMQ//+VOLsl4oRlExAqEwh9OxO1nOM72hCRL/kbGT49rdZh2a2WzTxE143dBHgRm4coblxF35dnYX+xJ6ukWCy27mw9EzkP3TTGwf7vbLFS8baN46fQEx3j/0qYxqqWjEA5H1RGy0Q0B4za97SJdgr/TyUB5YZsPUzNVUEme30cRpy53RGAzmCtR9RGeYXRuMqYj1FrbxrOiQBrcYUbLA0WpLY3+B/nigHfiupuQW9eiL+kgPpolkDdmIw7nSlK4JZ7YgBaSoMpm8Swd8sf/oYJzANvmkPuXuV9U3V8qh+ngMfW4di01FBvoUmll/AOyr28nbJyItGOtdawOa0gzv8DtU8mOHSQfYoPr7giX+WA/NrfMpkdNwqVvm7TRCRpZOrOIgFBfcnXgnxvO8Dbvm/+eL7ZnwfUeUVCzKlubphs+QoeOmAQK9sh2W1k
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:31:50.6025
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a438d582-a1b6-47de-7fe0-08df6657bbb6
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN1PEPF0001854B.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4474
+Date: Wed, 30 Dec 2026 09:33:37 +0000
 
-From: Zhi Wang <zhiw@nvidia.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Low] KVM: arm64: double timer_get_offset() read races in timer trap
+  setup
+- [Low] KVM: arm64: 64-bit overflow in timer_apply_offset() under
+  AC04_CPU_14
+- [Low] KVM: arm64: Does CNTHCTL_EL1TVT trap unhandled AArch32 CNTV_* on
+  AC04?
+- [Low] KVM: arm64: Does CNTHCTL_EL1TVT trap EL0 vtimer access ahead of
+  EL1?
+- [Low] KVM: arm64: AC04_CPU_14 timer trap comments contradict
+  broken_cntvoff_key
+- [Low] KVM: arm64: AC04_CPU_14 sets CNTHCTL_EL1TVT/TVCT without E2H=3D1
+  or ECV check
+--
 
-Add a fwctl driver that provides an interface for userspace to issue
-GMC API commands to the GSP. Userspace supplies the command ID and
-payload while the transport headers remain internal to the kernel.
+commit bbef83c05f2372734f352ef0f09b6f9a7d24310b
+Author: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-Allow the seven vGPU management commands in the configuration scope.
-Reject all other commands and scopes.
+KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
 
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
----
- MAINTAINERS                        |   1 +
- drivers/gpu/nova-core/Kconfig      |  12 ++
- drivers/gpu/nova-core/driver.rs    |  28 +++++
- drivers/gpu/nova-core/fwctl.rs     | 181 +++++++++++++++++++++++++++++
- drivers/gpu/nova-core/gsp/fw.rs    |   5 +
- drivers/gpu/nova-core/nova_core.rs |   3 +
- include/uapi/fwctl/fwctl.h         |   1 +
- include/uapi/fwctl/nova-core.h     |  36 ++++++
- rust/kernel/fwctl.rs               |   2 +
- rust/uapi/uapi_helper.h            |   2 +
- 10 files changed, 271 insertions(+)
- create mode 100644 drivers/gpu/nova-core/fwctl.rs
- create mode 100644 include/uapi/fwctl/nova-core.h
+This commit adds a KVM workaround for AmpereOne erratum AC04_CPU_14, where
+the generic timer can invert its condition when the compare value is 2^63
+or more counts from the counter.  It traps guest timer register accesses
+and limits the hardware compare value distance in timer_apply_offset().
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 49b3d2d26e97..84bfc3ef2ae0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8583,6 +8583,7 @@ C:	irc://irc.oftc.net/nouveau
- T:	git https://gitlab.freedesktop.org/drm/rust/kernel.git drm-rust-next
- F:	Documentation/gpu/nova/
- F:	drivers/gpu/nova-core/
-+F:	include/uapi/fwctl/nova-core.h
- 
- DRM DRIVER FOR NVIDIA GPUS [RUST]
- M:	Danilo Krummrich <dakr@kernel.org>
-diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfig
-index 2e11e46c99c7..457e0213bd05 100644
---- a/drivers/gpu/nova-core/Kconfig
-+++ b/drivers/gpu/nova-core/Kconfig
-@@ -17,6 +17,18 @@ config NOVA_CORE
- 
- 	  If M is selected, the module will be called nova-core.
- 
-+config NOVA_CORE_FWCTL
-+	bool "Firmware control for Nova Core"
-+	depends on NOVA_CORE && FWCTL=y
-+	select RUST_FWCTL_ABSTRACTIONS
-+	default y
-+	help
-+	  Enable a firmware control device for each Nova GPU. Userspace tools
-+	  can use it to query supported vGPU types and manage their assignments.
-+	  The FWCTL framework must be built into the kernel.
-+
-+	  Say N to omit the firmware control endpoint.
-+
- config NOVA_CORE_SELFTESTS
- 	bool "Nova Core driver self-tests"
- 	depends on NOVA_CORE
-diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
-index bc32f7c48fd6..3100407cc1c9 100644
---- a/drivers/gpu/nova-core/driver.rs
-+++ b/drivers/gpu/nova-core/driver.rs
-@@ -19,6 +19,14 @@
-     types::ForLt,
- };
- 
-+#[cfg(CONFIG_NOVA_CORE_FWCTL)]
-+use kernel::fwctl;
-+
-+#[cfg(CONFIG_NOVA_CORE_FWCTL)]
-+use crate::fwctl::{
-+    NovaCoreFwCtl,
-+    NovaCoreFwCtlData, //
-+};
- use crate::{
-     api::NovaCoreApi,
-     gpu::Gpu, //
-@@ -32,6 +40,10 @@ pub(crate) struct NovaCore<'bound> {
-     #[allow(clippy::type_complexity)]
-     #[uses('gpu: invariant)]
-     _reg: auxiliary::Registration<'gpu, ForLt!(NovaCoreApi<'_>)>,
-+    /// Unregisters fwctl and drains its callbacks before GPU resources are dropped.
-+    #[cfg(CONFIG_NOVA_CORE_FWCTL)]
-+    #[uses('gpu: invariant)]
-+    _fwctl: fwctl::Registration<'gpu, NovaCoreFwCtl>,
-     #[pin]
-     #[uses('bar1)]
-     pub(crate) gpu: Gpu<'bar>,
-@@ -178,6 +190,22 @@ fn probe<'bound>(
-                     NovaCoreApi::new(pdev, gpu),
-                 )?
-             },
-+
-+            #[cfg(CONFIG_NOVA_CORE_FWCTL)]
-+            _fwctl: {
-+                let fwctl_dev = fwctl::Device::<NovaCoreFwCtl>::new(pdev.as_ref())?;
-+
-+                // SAFETY: The device is newly allocated, unregistered, and parented to `pdev`.
-+                // The self-referential borrow keeps `gpu` alive until fwctl is unregistered
-+                // and its callbacks are drained. `NovaCore` is dropped before `pdev` unbinds.
-+                unsafe {
-+                    fwctl::Registration::new(
-+                        pdev.as_ref(),
-+                        &fwctl_dev,
-+                        NovaCoreFwCtlData::new(gpu.get_ref().cmdq()),
-+                    )?
-+                }
-+            },
-         })
-     }
- }
-diff --git a/drivers/gpu/nova-core/fwctl.rs b/drivers/gpu/nova-core/fwctl.rs
-new file mode 100644
-index 000000000000..ebb64915e6a1
---- /dev/null
-+++ b/drivers/gpu/nova-core/fwctl.rs
-@@ -0,0 +1,181 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! fwctl driver for nova-core GMC API pass-through.
-+
-+use core::convert::Infallible;
-+
-+use kernel::{
-+    fwctl::{
-+        self,
-+        DeviceType,
-+        FwRpcResponse,
-+        RpcScope, //
-+    },
-+    prelude::*,
-+    transmute::{
-+        AsBytes,
-+        FromBytes, //
-+    },
-+    uapi, //
-+};
-+
-+use crate::gsp::{
-+    cmdq::{
-+        gmc::{
-+            CommandPayload,
-+            CommandToGsp,
-+            MessageFromGsp,
-+            MessagePayload, //
-+        },
-+        Cmdq,
-+    },
-+    GmcCommandId,
-+};
-+
-+/// Resources used by fwctl callbacks while the GPU is bound.
-+#[pin_data]
-+pub(crate) struct NovaCoreFwCtlData<'a> {
-+    cmdq: &'a Cmdq<'a>,
-+}
-+
-+impl<'a> NovaCoreFwCtlData<'a> {
-+    pub(crate) fn new(cmdq: &'a Cmdq<'a>) -> impl PinInit<Self, Error> {
-+        try_pin_init!(Self { cmdq })
-+    }
-+}
-+
-+/// Per-file fwctl context for nova-core.
-+#[pin_data]
-+pub(crate) struct NovaCoreFwCtl {}
-+
-+impl fwctl::Operations for NovaCoreFwCtl {
-+    type RegistrationData<'a> = NovaCoreFwCtlData<'a>;
-+
-+    const DEVICE_TYPE: DeviceType = DeviceType::NovaCore;
-+
-+    fn open<'a>(
-+        _device: &fwctl::Device<Self>,
-+        _reg_data: &Self::RegistrationData<'a>,
-+    ) -> impl PinInit<Self, Error> {
-+        try_pin_init!(Self {})
-+    }
-+
-+    fn fw_rpc<'a>(
-+        _this: Pin<&Self>,
-+        _device: &fwctl::Device<Self>,
-+        reg_data: &Self::RegistrationData<'a>,
-+        scope: RpcScope,
-+        rpc_buf: &mut [u8],
-+        _max_output_len: usize,
-+    ) -> Result<FwRpcResponse, Error> {
-+        let (mut header, payload) = RpcHeader::from_bytes_copy_prefix(rpc_buf).ok_or(EINVAL)?;
-+        let command_id = header.0.command_id;
-+
-+        if header.0.status != 0 {
-+            return Err(EINVAL);
-+        }
-+        if !matches!(scope, RpcScope::Configuration) {
-+            return Err(EPERM);
-+        }
-+
-+        let header_len = size_of::<RpcHeader>();
-+        match send_command(reg_data.cmdq, command_id, payload)? {
-+            Ok(Response(mut out)) => {
-+                out[..header_len].copy_from_slice(header.as_bytes());
-+                Ok(FwRpcResponse::NewBuffer(out))
-+            }
-+            Err(status) => {
-+                header.0.status = status;
-+                rpc_buf[..header_len].copy_from_slice(header.as_bytes());
-+                Ok(FwRpcResponse::InPlace(header_len))
-+            }
-+        }
-+    }
-+}
-+
-+/// UAPI request/response header copied independently of the input buffer's alignment.
-+#[repr(transparent)]
-+struct RpcHeader(uapi::fwctl_rpc_nova_core);
-+
-+// SAFETY: The UAPI structure only contains two `u32` fields, so all bit patterns are valid
-+// and it has no interior mutability.
-+unsafe impl FromBytes for RpcHeader {}
-+
-+// SAFETY: The UAPI structure is `repr(C)` with two consecutive `u32` fields and no padding.
-+// The wrapper is transparent and contains no kernel pointers or interior mutability.
-+unsafe impl AsBytes for RpcHeader {}
-+
-+const GSP_GMC_MAX_RESPONSE_SIZE: usize = 16_384;
-+
-+/// FWCTL output buffer with space for the header followed by the firmware reply.
-+struct Response(KVVec<u8>);
-+
-+impl MessageFromGsp for Response {
-+    type InitError = Error;
-+
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
-+        let reply_len = payload.len();
-+        if reply_len > GSP_GMC_MAX_RESPONSE_SIZE {
-+            return Err(EMSGSIZE);
-+        }
-+
-+        let header_len = size_of::<RpcHeader>();
-+        let mut out = KVVec::zeroed(header_len + reply_len, GFP_KERNEL)?;
-+        payload.read_exact(&mut out[header_len..])?;
-+        Ok(Self(out))
-+    }
-+}
-+
-+// Define typed requests and the exact command allowlist together.
-+macro_rules! fwctl_commands {
-+    ($($command:ident),+ $(,)?) => {
-+        $(
-+            struct $command<'a>(&'a [u8]);
-+
-+            impl CommandToGsp for $command<'_> {
-+                const COMMAND: GmcCommandId = GmcCommandId::$command;
-+                type Command = ();
-+                type Reply = Response;
-+                const MAX_REPLY_SIZE: u32 = cv!(GSP_GMC_MAX_RESPONSE_SIZE);
-+                type InitError = Infallible;
-+
-+                fn init(&self) -> impl Init<Self::Command, Self::InitError> {
-+                    pin_init::init_zeroed()
-+                }
-+
-+                fn variable_payload_len(&self) -> usize {
-+                    self.0.len()
-+                }
-+
-+                fn init_variable_payload(&self, dst: &mut CommandPayload<'_>) -> Result {
-+                    dst.write_all(self.0)
-+                }
-+            }
-+        )+
-+
-+        fn send_command(
-+            cmdq: &Cmdq<'_>,
-+            command_id: u32,
-+            payload: &[u8],
-+        ) -> Result<Result<Response, u32>> {
-+            // CAST: `GmcCommandId` is `repr(u32)`, so these casts are lossless.
-+            match command_id {
-+                $(
-+                    id if id == GmcCommandId::$command as u32 => cmdq
-+                        .send_gmc_command($command(payload), |_| Ok(())),
-+                )+
-+                _ => Err(EPERM),
-+            }
-+        }
-+    };
-+}
-+
-+fwctl_commands! {
-+    AddVgpuType,
-+    QuerySupportedVgpuTypes,
-+    QueryCreatableVgpuTypes,
-+    AssignVgpuType,
-+    DeassignVgpuType,
-+    QueryVgpuProperties,
-+    QueryAssignedVfVgpuType,
-+}
-diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index c811f0e91be0..0130309e3f29 100644
---- a/drivers/gpu/nova-core/gsp/fw.rs
-+++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -658,6 +658,11 @@ pub(crate) enum GmcCommandId with TryFrom<Bounded<u32, 24>> {
-         ExecGenericBootloader = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER,
-         ExecHsBinary = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_HS_BINARY,
-         GspSuspend = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_SUSPEND,
-+        AddVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_ADD_VGPU_TYPE,
-+        QuerySupportedVgpuTypes = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_SUPPORTED_VGPU_TYPES,
-+        QueryCreatableVgpuTypes = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_CREATABLE_VGPU_TYPES,
-+        AssignVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_ASSIGN_VGPU_TYPE,
-+        DeassignVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_DEASSIGN_VGPU_TYPE,
-         QueryVgpuProperties = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_VGPU_PROPERTIES,
-         QueryAssignedVfVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_ASSIGNED_VF_VGPU_TYPE,
-         BootloadGspVgpuPluginTask =
-diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
-index 4c82eb86aa9f..bcc0f8f523be 100644
---- a/drivers/gpu/nova-core/nova_core.rs
-+++ b/drivers/gpu/nova-core/nova_core.rs
-@@ -18,6 +18,8 @@
- mod fb;
- mod firmware;
- mod fsp;
-+#[cfg(CONFIG_NOVA_CORE_FWCTL)]
-+mod fwctl;
- mod gpu;
- mod gsp;
- mod irq;
-@@ -120,6 +122,7 @@ fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
-     description: "Nova Core GPU driver",
-     license: "GPL v2",
-     firmware: [],
-+    imports_ns: ["FWCTL"],
-     params: {
-         gsp_keep_logs: bool {
-             default: false,
-diff --git a/include/uapi/fwctl/fwctl.h b/include/uapi/fwctl/fwctl.h
-index 2d6d4049c205..c14ec722a8a3 100644
---- a/include/uapi/fwctl/fwctl.h
-+++ b/include/uapi/fwctl/fwctl.h
-@@ -46,6 +46,7 @@ enum fwctl_device_type {
- 	FWCTL_DEVICE_TYPE_CXL = 2,
- 	FWCTL_DEVICE_TYPE_BNXT = 3,
- 	FWCTL_DEVICE_TYPE_PDS = 4,
-+	FWCTL_DEVICE_TYPE_NOVA_CORE = 5,
- };
- 
- /**
-diff --git a/include/uapi/fwctl/nova-core.h b/include/uapi/fwctl/nova-core.h
-new file mode 100644
-index 000000000000..4cddbc995c46
---- /dev/null
-+++ b/include/uapi/fwctl/nova-core.h
-@@ -0,0 +1,36 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+/*
-+ * Copyright (c) 2025-2026, NVIDIA CORPORATION & AFFILIATES
-+ *
-+ * NVIDIA nova-core fwctl interface. All fwctl traffic uses the GMC API
-+ * transport. User-space supplies a command_id and optional payload; the
-+ * kernel constructs the GMC transport headers, validates the command_id
-+ * against the permitted set for the requested scope, and returns the
-+ * firmware status and any response payload.
-+ *
-+ * The device_type for this file is FWCTL_DEVICE_TYPE_NOVA_CORE.
-+ */
-+#ifndef _UAPI_FWCTL_NOVA_CORE_H
-+#define _UAPI_FWCTL_NOVA_CORE_H
-+
-+#include <linux/types.h>
-+
-+/**
-+ * struct fwctl_rpc_nova_core - ioctl(FWCTL_RPC) in/out buffer format
-+ * @command_id: GMC API command identifier (from GMCAPI_COMMANDS).
-+ * @status: Must be zero on input. On output, the firmware NV_STATUS
-+ *          (zero on success).
-+ *
-+ * The request buffer passed to FWCTL_RPC begins with this header,
-+ * followed by the command-specific payload bytes (if any).
-+ *
-+ * The response buffer returned by FWCTL_RPC begins with this header,
-+ * echoing the command_id. If status is zero, the response payload (if any)
-+ * follows the header. A nonzero status returns the header alone.
-+ */
-+struct fwctl_rpc_nova_core {
-+	__u32 command_id;
-+	__u32 status;
-+};
-+
-+#endif
-diff --git a/rust/kernel/fwctl.rs b/rust/kernel/fwctl.rs
-index b7778e4d5ee0..92e1cdf6da2d 100644
---- a/rust/kernel/fwctl.rs
-+++ b/rust/kernel/fwctl.rs
-@@ -44,6 +44,8 @@ pub enum DeviceType {
-     Pds = bindings::fwctl_device_type_FWCTL_DEVICE_TYPE_PDS,
-     /// Broadcom NetXtreme (bnxt) device.
-     Bnxt = bindings::fwctl_device_type_FWCTL_DEVICE_TYPE_BNXT,
-+    /// NVIDIA nova-core GPU device.
-+    NovaCore = bindings::fwctl_device_type_FWCTL_DEVICE_TYPE_NOVA_CORE,
- }
- 
- /// Scope of access for an RPC request.
-diff --git a/rust/uapi/uapi_helper.h b/rust/uapi/uapi_helper.h
-index 44fb6203c0ad..428a756a9b5c 100644
---- a/rust/uapi/uapi_helper.h
-+++ b/rust/uapi/uapi_helper.h
-@@ -11,6 +11,8 @@
- #include <uapi/drm/drm.h>
- #include <uapi/drm/nova_drm.h>
- #include <uapi/drm/panthor_drm.h>
-+#include <uapi/fwctl/fwctl.h>
-+#include <uapi/fwctl/nova-core.h>
- #include <uapi/linux/android/binder.h>
- #include <uapi/linux/android/binder_netlink.h>
- #include <uapi/linux/ioctl.h>
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index f18c0f1b4c71b..67afbccf8fbd5 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+
+[ ... ]
+
+> @@ -840,16 +841,23 @@ static void timer_set_traps(struct kvm_vcpu *vcpu, =
+struct timer_map *map)
+>  	 * - or neither of these condition apply:
+>  	 *   we trap accesses to the HW, but still use it
+>  	 *   after correcting the physical offset
+> +	 *
+> +	 * AC04_CPU_14 also traps the registers, with a zero offset too.
+>  	 */
+> +	if (ptimer_cval_translated(timer_get_offset(map->direct_ptimer)))
+> +		tpt =3D true;
+>  	if (!has_cntpoff() && timer_get_offset(map->direct_ptimer))
+> -		tpt =3D tpc =3D true;
+> +		tpc =3D true;
+
+[Severity: Low]
+Can calling timer_get_offset() twice here race with a concurrent offset
+update and leave timer and counter traps mismatched?
+
+When KVM_ARCH_FLAG_VM_COUNTER_OFFSET is not set, another vCPU running
+KVM_SET_ONE_REG on SYS_CNTPCT_EL0 or SYS_CNTVCT_EL0 calls
+arch_timer_set_user() -> timer_set_offset(), which updates the shared VM
+offset with WRITE_ONCE() while holding only its own vcpu->mutex.  At the
+same time, a running vCPU reads that offset in timer_get_offset() without
+READ_ONCE():
+
+CPU0 (KVM_RUN)                      CPU1 (KVM_SET_ONE_REG)
+timer_set_traps()
+  timer_get_offset() -> 0
+    (tpt stays false)
+                                    arch_timer_set_user()
+                                      timer_set_offset(..., non-zero)
+  timer_get_offset() -> non-zero
+    tpc =3D true                      <-- counter trapped, timer not
+
+On a host where has_broken_timer_cval() is false (such as one without
+CNTPOFF_EL2 or with broken CNTVOFF_EL2), this programs CNTHCTL_EL2 with
+inconsistent timer and counter trap bits.  The same split lookup appears
+for direct_vtimer below and in __timer_enable_traps().  Caching
+timer_get_offset() in a local variable and using READ_ONCE() inside
+timer_get_offset() avoids the mismatch.
+
+>  	/*
+>  	 * For the poor sods that could not correctly subtract one value
+>  	 * from another, trap the full virtual timer and counter.
+> +	 * AC04_CPU_14 traps the timer registers only, with any offset.
+>  	 */
+> +	if (vtimer_cval_translated(timer_get_offset(map->direct_vtimer)))
+> +		tvt =3D true;
+
+[Severity: Low]
+This rests on architecture and hardware details I could not confirm from
+the kernel source: does CNTHCTL_EL2.EL1TVT trap AArch32 CP15 accesses to
+CNTV_TVAL, CNTV_CTL, and CNTV_CVAL, and does AmpereOne AC04 / AC04_1 r0p0
+implement AArch32 at EL0 or EL1?
+
+If both are true, enabling CNTHCTL_EL1TVT unconditionally here and in
+__timer_enable_traps() will inject an undefined instruction exception into
+AArch32 guests or compat EL0 tasks accessing those registers, because
+cp15_regs[], cp15_64_regs[], and access_arch_timer() in
+arch/arm64/kvm/sys_regs.c have no handlers for AArch32 CNTV_* timer
+registers.
+
+[Severity: Low]
+This also rests on an architecture detail I could not confirm from the
+kernel source: when CNTHCTL_EL2.EL1TVT is 1 and guest CNTKCTL_EL1.EL0VTEN
+is 0, can an EL0 MRS or MSR access to CNTV_TVAL_EL0, CNTV_CTL_EL0, or
+CNTV_CVAL_EL0 trap to EL2 ahead of trapping to guest EL1?
+
+If so, enabling CNTHCTL_EL1TVT here and in __timer_enable_traps() lets
+unprivileged guest EL0 userspace read, reprogram, or disable the guest
+kernel's virtual timer, because access_arch_timer() in
+arch/arm64/kvm/sys_regs.c emulates the access without checking
+vcpu_mode_priv(vcpu) or guest CNTKCTL_EL1.EL0VTEN.
+
+>  	if (has_broken_cntvoff() && timer_get_offset(map->direct_vtimer))
+> -		tvt =3D tvc =3D true;
+> +		tvc =3D true;
+
+[Severity: Low]
+Does the new comment above contradict the code here?
+
+Because kvm_timer_handle_errata() enables broken_cntvoff_key on
+AC04_CPU_14, has_broken_cntvoff() is true and tvc is also set whenever the
+virtual offset is non-zero (the default for non-protected VMs).  AC04_CPU_14
+traps only the timer registers strictly when the offset is zero, not with
+any offset; the same comment appears in __timer_enable_traps(), and the
+AMPERE_ERRATUM_AC04_CPU_14 Kconfig help text similarly omits that counter
+reads also trap on non-zero offsets.
+
+[ ... ]
+
+> @@ -1454,6 +1462,19 @@ static void kvm_timer_handle_errata(void)
+>  		static_branch_enable(&broken_cntvoff_key);
+>  		kvm_info("Broken CNTVOFF_EL2, trapping virtual timer\n");
+>  	}
+> +
+> +	/*
+> +	 * AC04_CPU_14 is mitigated with the same emulation, even though
+> +	 * CNTVOFF_EL2 works on these CPUs. The capability only matches where L0
+> +	 * has to mitigate it, so there is nothing else to check here.
+> +	 */
+> +	if (has_broken_timer_cval()) {
+> +		static_branch_enable(&broken_cntvoff_key);
+> +		kvm_info("AmpereOne AC04_CPU_14, trapping the timers\n");
+
+[Severity: Low]
+This rests on architecture details I could not confirm from the kernel
+source: are CNTHCTL_EL1TVT and CNTHCTL_EL1TVCT RES0 or inactive when
+HCR_EL2.E2H is 0 or when ID_AA64MMFR0_EL1.ECV is 0?
+
+Unlike the Oryon check directly above, has_ampere_ac04_cpu_14() reads raw
+SYS_ID_AA64MMFR1_EL1 without checking ECV, and kvm_timer_handle_errata()
+enables broken_cntvoff_key without checking (has_vhe() || has_hvhe()) or
+ID_AA64MMFR0_EL1.ECV.  Booting an affected host with kvm_arm.mode=3Dnvhe
+runs EL2 with HCR_EL2.E2H =3D=3D 0 while raw ID_AA64MMFR1_EL1.VH remains
+non-zero, so __timer_enable_traps() sets CNTHCTL_EL1TVT and CNTHCTL_EL1TVCT
+while timer_restore_state() zeroes CNTVOFF_EL2 and timer_save_state() skips
+reading back SYS_CNTV_CVAL.  If those bits do not trap under E2H =3D=3D 0 or
+ECV =3D=3D 0, guest virtual CVAL writes are silently lost across save/resto=
+re
+and CNTVCT_EL0 reads observe offset 0.
+
+[ ... ]
+
+> diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+> index 80f96ea59f1ae..97f776835768b 100644
+> --- a/include/kvm/arm_arch_timer.h
+> +++ b/include/kvm/arm_arch_timer.h
+
+[ ... ]
+
+> @@ -199,14 +230,36 @@ static inline void timer_set_offset(struct arch_tim=
+er_context *ctxt, u64 offset)
+
+[ ... ]
+
+>  static inline u64 timer_apply_offset(u64 cval, u64 offset, u64 now)
+>  {
+> -	u64 hw =3D cval + offset;
+> +	bool expired =3D now - offset >=3D cval;
+> +	u64 hw;
+> =20
+> -	if (now - offset >=3D cval)
+> +	if (has_broken_timer_cval()) {
+> +		if (expired)
+> +			return now;
+> +
+> +		return now + min_t(u64, cval - (now - offset), S64_MAX);
+> +	}
+> +
+> +	if (expired)
+>  		return 0;
+> =20
+> +	hw =3D cval + offset;
+> +
+>  	return hw > now ? hw : U64_MAX;
+>  }
+
+[Severity: Low]
+Can the addition in the has_broken_timer_cval() branch overflow 64 bits?
+
+If firmware initializes the physical counter with bit 63 set (now >=3D
+2^63 + 1) and the guest programs a deadline more than U64_MAX - now counts
+ahead (such as CNTV_CVAL_EL0 =3D U64_MAX with a non-zero offset), now +
+min_t(u64, cval - (now - offset), S64_MAX) wraps below now at a distance
+of at least 2^63 counts.  That violates the contract that a deadline past
+wrap never fires and re-enters the AC04_CPU_14 condition-inversion window.
+Saturating to U64_MAX on wrap (hw > now ? hw : U64_MAX), as in the
+non-AC04 path right below, keeps the hardware compare value within 2^63 - 1
+counts ahead of now.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230091347.3467=
+01-1-haseebashraf091@gmail.com?part=3D2
