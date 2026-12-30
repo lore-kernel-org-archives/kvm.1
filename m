@@ -1,116 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622065;
-	b=3+auBUJezfXi9c4jHq+TlQB7y2+r/MstqwfmAiTR8ELTNJoLB8SNaDh/LDq4UKlgu5ID
-	 F7Rn95v5Y5MFMzGDyZ7Lnx1hOB9Ywx1yJCTZYnVJNNbP689+SuvVu8V0izE8JxMfUHwdh
-	 w894QTHhuSICCVNJRZ8TCg3Z/ztX0XXpmpk9ITbGzqOcEpRYR+biZiahqptPXexVHXyK0
-	 y51DqKNgw9bN/bPYD1u4oLBSKdeUccp1lEaSvnxd3GFQOVu+ls6mWHeQOBXrmG2EAza13
-	 mdN24zaYlLuq8KI3SLHhSIw4uWX0VK5KWSSPdCJ0XQbMhMwxZbX15N6r5BOXT6LF3Fw==
+	t=1798622172;
+	b=GKg1/moEZE6f1ijBEDbK4tffCeiXIGjaxD1usP3qh5Cire9tghrpeKZI8b7KfH7tiW7V
+	 8k/OdxALjMmHEEknS2B/EHwJhEliJ0dp9ZkmwfJlJXcvoF+Dour/R51tQpOzNdUw/JHKS
+	 GQ+GOkqoIc4r/oBu+98gj2uRfsnmk8Nkk2P89SvUNTDYov+vLI6LnokQ8qMyWRedEV1y1
+	 mXxKmzKQ6vFongQyBKwdIFlPxPbESUX+GeoXATiNdi7f6SwXPM+1O9T6DCbO6cH2DxU34
+	 9yWcDRRaAIQvD1ZTymOX1Wz0WfZybkEFKBqxp4BPufUQ+ocBj4BzLEWgkqi00UcWk+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
-	b=Q3J03S8KHkENvKAOJb83G48Z/XweHI83ZVlzdKiXkVpKCD+9rxs6mtIOBFFwqy1tc6I+
-	 Oz4l0z53nR5sidDTiO7UQqEGeXOLb9hd0LkHl5vHk3U7h64PKEN9klr2sFoDfnohgbtRp
-	 PpN5K3eT1+AAKkDHLZaq3tj4wpuXQnfLE7omiQ/1caRAF618N7dpErIYX8mJaz+Lw4Ufo
-	 uqsfaBF1tYWHy2lMK7MniIHMO+fZap7u5OshgAisqf+X3i5JULAOuKzWGGZZD8nPjH9CD
-	 cS41+VZFTcPvTDjzXqrmUqvkGWOzUZOu1Cz5jfb7yT1Bu+Zb5oE3ypddyq5LDHMOR0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622172;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nCZrscYFlGY2Wpelm+LMbBwuEQvYZ18xyRPNSJB751Q=;
+	b=uIthhCcwaOgC7tfXCNw4+01vRvMtuOl5/oK093Tai77TEApX6JLbRsRlgcVcZzfne8U9
+	 AYlgPq43h6GBkg6YYrU0yIqFdo86EAtzXuUzlJmjkX3YSVqh0aDi4D0WmwmXK2Go+mayn
+	 e4aD4BU/8NZjES4Sij3hnU/3+c3FQNvJaZ3VaHj+W13aCFGWc0V54bj+PPKJGLG5XyzoU
+	 Vr+jQ0wjFeaTYRtf9nhrIZBCVSTZktGdcMJiLEnwFTb7UShldP/T4rIJYHFotf42m5mY1
+	 RUxMzs9iBtOHiSp007EsK3VDJtl8/uaC5ABSiSJSiOSs9kVeBgSjVJvtgM8d56Iwnxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t1bP5lFz;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkRqnsSe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81324606A31F
-	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 09:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81324606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7A8606A335;
+	Wed, 30 Dec 2026 09:16:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t1bP5lFz
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so36690775e9.1
-        for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 01:14:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622064; x=1799226864; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
-        b=t1bP5lFzpa2tsSJO/ITm8OaYx4MBuTWj7spkmWwvW/bXTBRiDxa4vvIF9z2PiRjFCt
-         f6eMgm1G/ea78RvOYSALsaFx/G1Jcz8HaTx1OZGRi7pk19v8rLceNbVRLSyWxg04qKAQ
-         rjhzwMZ6zQrjST3JfR/bq1zgU+JSX1X2wXnGKOdcAno40j5aGsIK7NUJNEuXCOZQ2rAR
-         RxNt7iewQX+gDpiovhlivzyaWE8cwEmUPzaRHl895X26Mj5PEoxxXBCknuNSEYU0Nrlb
-         xypw3B3+BBzlMeFGQQ4o15FwbSlOT71bzxn/rcpejkoi3T0BX6LCyYjopeIWuoqlMK+V
-         ZZlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622064; x=1799226864;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
-        b=UgA02Rs8GNWWSu+91qJ+u2+Zpvfctr9vGBCPGTo8r84nht7o97Qt4LtZWmfne7DsXW
-         WXWsVBYmKB66x6PLkUPkbKrHTpxicctQyK4mV4+Ca65siFWKdMG9Jp6PrAAKK38x18fN
-         EtF76d8qq54mNE1QSIBDZAEo4XH+jDeJsfwJ067jrpuwpucTphq2xVXTktue1bV2la+M
-         OUuoaanTPKVS7kuTn59Dno+CRheZKdOcgqA2fnwInyIvr75rW5rn6v6kQRhUi2iXBVcN
-         sAvpGcUBP8DRtuYRbFeAmu72kbgJxTqM79wlsWM7mzrn4R8DrYGQm8II1ina7N4ZDBXG
-         xV6w==
-X-Forwarded-Encrypted: i=1; AL+hErHmVc59CAkpNSB2olxG1B/SBUCHeKTEXQMWOyg+bf3PXwkVsAhT/X24Hg7bYx0kCMvF5vg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn0MKq7rd+nB3dCMt6VqgYUOCZjmeCBfuZ7GjpIa008qiHaOcl
-	P1CwxKKhuXNUfMpcwbkzfMRIDdugP0ikonGnLc6SeZBJPuTr1jRDuXn8
-X-Gm-Gg: AZFdTZfxXBNzisqvzOCk4JjezMqL5xFoaZsrHk4TJXtJQ+u8bw+uR5M8T7c3oTE20lh
-	uPOTjdvckqY4X8WFRAKVB1mKppUkd4aq2+r+8NFFoRW9yQTTpWhk6ezJJLqVc0gv9rgPv7cif8O
-	f/Hh9KFt5hfRvuLWyto6h4Ey8cPHdJicwpDBbQDFcQDLZVB/1wyfKo07BFN+dDv31K93w0z5MPN
-	yr1Mzss7RyVBsqOmu4vCu3eONBpV9qHCeHhudrI59GrKkzAe/D2J6BL4AMpHD8iFdb8vCdQlYdk
-	E1vGjSuceWcgZSLOYurVv/Hny0EgBm6DuSgHCuniJUpn80dOVxraLCrFcEr/5bECxTVlVlOP+71
-	HRRK2diDY+CK9ZNz1zkWLRc07hgOsEJrHy6jJ02CgSh+ig0IRZQc3kQAcrvwmfosH+BloyDVXBC
-	IQ+oWngVGOhAbbxqJIhDXWOsaavh2C+Iw9Uy6NNgl+NdM15xevImh7ytv8Dvv/g3hjR8ZOm+qFu
-	hG1X+I5VA3W/szRW7ubTetd2O4JA63EvMZRftmQap97CxaxEVLe6tYrMTbiVHIPjUX0wkKd+47f
-	gL+6HQcVkOR1B89iu4stJLh9muuY/pa7r1wmpICGuYulWIYhEMWZLU7WpZUqYEUnBuuwzqHNNuC
-	8gyVAN3kB1ysfaZU=
-X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr386911975e9.20.1798622063920;
-        Wed, 30 Dec 2026 01:14:23 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.39.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm346351305e9.0.2026.12.30.01.14.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:14:22 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v3 4/4] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-Date: Wed, 30 Dec 2026 14:13:47 +0500
-Message-ID: <20261230091347.346701-5-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230091347.346701-1-haseebashraf091@gmail.com>
-References: <20261230091347.346701-1-haseebashraf091@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkRqnsSe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A145B1F000DA;
+	Wed, 30 Dec 2026 09:16:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798622172;
+	bh=nCZrscYFlGY2Wpelm+LMbBwuEQvYZ18xyRPNSJB751Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CkRqnsSe6FYcgJ0GdbOL17fu1pL3E67iRvUF6j3Ysi14nxn2YA1wZ4TJIU/ZYwDeW
+	 NuJJeS3XOakouCG0Ngyb4+pe8QItC45fLt0Coy7ULxoZfYpyOs8jI5Bq0D/ThGz7lg
+	 FFGrAwf/fpJxqRgOtma2iEUQCX/zwNtc9rw75PYvYdeH2UzZ1j7OT0VNBt/ER7cVBY
+	 4IXdPPQ4Uy0vLjLhtwre0J2cvMO1y8DLO/pE0AgrT5LkqIXjEYKbZy/jWVoypN+QIN
+	 M/Noeacf3QkBPSpR3ZqfxMvRLUaDiypXIK9YvAtiB36+FSrcIn7FSVD6yDkRc4TfjO
+	 pgG7E/m7e2eAw==
+Message-ID: <sashiko-outbox-292574@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/9] PCI: Retain slot and bus references during
+ resets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <0d42ad72b260bcad500cd9ed903fdf85b9c27b04.1798619407.git.jiangtianfeng@linux.alibaba.com>
+References: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
+ <0d42ad72b260bcad500cd9ed903fdf85b9c27b04.1798619407.git.jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,107 +63,236 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 09:16:11 +0000
 
-From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] pci: dropping pci_slot_mutex in pci_reset_bridge() can leak
+  device_lock
+- [Medium] pci: pci_reset_bridge() returns unhandled -EAGAIN on dying
+  slot
+- [Medium] pci: get_slot() returns unhandled ERR_PTR(-EAGAIN) on dying
+  slot
+- [Low] pci: pci_probe_reset_dev_slot() lacks pci_slot_put() and
+  kernel-doc
+- [Low] pci: redundant pci_slot_mutex locking and duplicate cleanup in
+  pci.c
+--
 
-CVAL is compared with the counter as an unsigned 64-bit value, so a
-deadline is not met before the counter reaches it, however far away it
-is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
-2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
-at once.
+commit e4908350eea86fe04db2afa727ebc6c026aeefd1
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-Program enabled, unmasked timers just below and above 2^63 counts ahead
-and at all ones, with the counter at 0 and at 2^55. Check that CVAL
-reads back, that ISTATUS stays clear, and that no interrupt is taken
-when the vCPU is migrated to another physical CPU and reloaded. The
-condition is evaluated as soon as the timer is enabled, so the test
-does not wait.
+PCI: Retain slot and bus references during resets
 
-When the host supports NV, the selftest library runs the guest at EL2,
-so this also covers the timers of a guest hypervisor.
+This commit holds slot kobject references and subordinate bus references
+across PCI slot and bridge reset paths, and adds device-based slot reset
+probing helpers.
 
-Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
----
- .../kvm/arm64/arch_timer_edge_cases.c         | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index 7c6f2aba81443..8cfa8003565c3 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
 
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799f..0681e8d 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -605,6 +605,63 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
- 	local_irq_enable();
- }
- 
-+/* Enable the timer with 'cval', which must not be met, and check it holds */
-+static void check_cval_unmet(enum arch_timer timer, u64 cval)
-+{
-+	set_cval_irq(timer, cval, CTL_ENABLE);
-+	isb();
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+
-+	/*
-+	 * Exit and reload the timer on another physical CPU. A HW timer that
-+	 * wrongly fired is injected on the way back, and taken as soon as IRQs
-+	 * are unmasked.
-+	 */
-+	local_irq_enable();
-+	userspace_migrate_vcpu();
-+	isb();
-+	assert_irqs_handled(0);
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+	timer_set_ctl(timer, CTL_IMASK);
-+}
-+
-+/*
-+ * CVAL is compared with the counter as an unsigned 64-bit value, so a
-+ * deadline is not met before the counter reaches it, however far away it
-+ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-+ * 2^63 or more counts ahead. That is visible as soon as the timer is
-+ * enabled, so nothing needs to wait here.
-+ */
-+static void test_timers_far_ahead(enum arch_timer timer)
-+{
-+	u64 margin = msec_to_cycles(1000);
-+	/* Valid counter values for any counter width */
-+	u64 cnts[] = { 0, BIT_ULL(55) };
-+	u64 cval;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		/* Just below 2^63 counts ahead */
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		cval = timer_get_cntct(timer) + BIT_ULL(63) - margin;
-+		check_cval_unmet(timer, cval);
-+
-+		/* Just above */
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		cval = timer_get_cntct(timer) + BIT_ULL(63) + margin;
-+		check_cval_unmet(timer, cval);
-+
-+		/* All ones */
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		check_cval_unmet(timer, UINT64_MAX);
-+	}
-+}
-+
- /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
- static void test_timers_above_tval_max(enum arch_timer timer)
- {
-@@ -831,6 +888,7 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timers_sanity_checks(timer);
- 
- 	test_timers_past_counter_wrap(timer);
-+	test_timers_far_ahead(timer);
- 	test_timers_above_tval_max(timer);
- 	test_timers_in_the_past(timer);
- 
--- 
-2.43.0
+[ ... ]
 
+> +/* The caller owns and must put every non-NULL @slotp reference. */
+> +int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slo=
+tp)
+> +{
+> +	struct pci_slot *slot;
+> +
+> +	*slotp =3D NULL;
+> +	mutex_lock(&pci_slot_mutex);
+> +	slot =3D pdev->slot;
+> +	if (slot && !kobject_get_unless_zero(&slot->kobj))
+> +		slot =3D NULL;
+> +	mutex_unlock(&pci_slot_mutex);
+> +	*slotp =3D slot;
+> +	return pci_probe_reset_slot(slot);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
+
+[Severity: Low]
+Should this provide an exported pci_slot_put() helper instead of exposing
+pci_slot_mutex in include/linux/pci.h?
+
+Because pci_slot_release() calls list_del(&slot->list) without taking
+pci_slot_mutex, any caller dropping *slotp with a bare kobject_put() will
+corrupt bus->slots.  Exposing pci_slot_mutex in include/linux/pci.h
+(duplicating the internal declaration in drivers/pci/pci.h) forces callers
+to reach into internal locking and slot->kobj directly instead of calling a
+paired put helper.
+
+Neither pci_probe_reset_dev() nor pci_probe_reset_dev_slot() has kernel-doc
+comments documenting parameters, return values, or the release contract,
+even though Documentation/driver-api/pci/pci.rst includes exported symbols
+from drivers/pci/pci.c.
+
+[ ... ]
+
+> +static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool tr=
+y_reset)
+> +{
+> +	int rc;
+> +
+> +	mutex_lock(&pci_slot_mutex);
+> +	if (slot && !kobject_get_unless_zero(&slot->kobj))
+> +		slot =3D NULL;
+> +	mutex_unlock(&pci_slot_mutex);
+> +	if (try_reset)
+> +		rc =3D pci_try_reset_slot(slot);
+> +	else
+> +		rc =3D pci_slot_reset(slot, probe);
+> +	if (slot) {
+> +		mutex_lock(&pci_slot_mutex);
+> +		kobject_put(&slot->kobj);
+> +		mutex_unlock(&pci_slot_mutex);
+> +	}
+> +	return rc;
+> +}
+
+[Severity: Low]
+Is pci_slot_reset_ref() redundant, along with the extra pci_slot_mutex
+round-trips in the other reset helpers?
+
+Both callers of pci_slot_reset_ref() (pci_reset_bridge() and
+pci_reset_bus()) already hold a reference on slot->kobj, and probe is
+ignored whenever try_reset is true.
+
+pci_probe_reset_dev() and pci_probe_reset_dev_slot() similarly call
+pci_probe_reset_slot() while already holding a reference, and
+pci_probe_reset_slot() locks pci_slot_mutex even when slot is NULL.
+pci_dev_reset_slot_function() also acquires pci_slot_mutex before checking
+dev->subordinate and PCI_DEV_FLAGS_NO_BUS_RESET.
+
+Finally, the locked kobject_put(&slot->kobj) sequence is open-coded across
+six functions in drivers/pci/pci.c, and pci_reset_bridge() duplicates the
+slot-array release and kfree(slots) block verbatim at out_fallback.
+
+[ ... ]
+
+> +	i =3D 0;
+>  	list_for_each_entry(slot, &bus->slots, list) {
+> +		if (!kobject_get_unless_zero(&slot->kobj))
+> +			break;
+> +		slots[i++] =3D slot;
+> +	}
+> +	if (i !=3D nr_slots) {
+> +		while (i)
+> +			kobject_put(&slots[--i]->kobj);
+> +		mutex_unlock(&pci_slot_mutex);
+> +		kfree(slots);
+> +		ret =3D -EAGAIN;
+> +		goto out_bus;
+> +	}
+
+[Severity: Medium]
+Can returning -EAGAIN here cause AER or root-port error recovery to
+permanently disconnect the PCIe hierarchy?
+
+If a dying kref =3D=3D 0 slot is still linked on bus->slots (for example du=
+ring
+the delayed-cleanup window under CONFIG_DEBUG_KOBJECT_RELEASE),
+kobject_get_unless_zero(&slot->kobj) fails and pci_reset_bridge() aborts
+with -EAGAIN.  Callers such as aer_root_reset() do not retry -EAGAIN and
+turn any non-zero return into PCI_ERS_RESULT_DISCONNECT.
+
+Skipping dying slots during the snapshot or falling back to bus_reset would
+avoid failing error recovery.
+
+> +	mutex_unlock(&pci_slot_mutex);
+> +
+> +	for (i =3D 0; i < nr_slots; i++) {
+> +		ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_PROBE, false);
+> +		if (ret)
+> +			goto out_fallback;
+> +	}
+> +	for (i =3D 0; i < nr_slots; i++) {
+>  		if (restore)
+> -			ret =3D pci_try_reset_slot(slot);
+> +			ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
+> +						 true);
+>  		else
+> -			ret =3D pci_slot_reset(slot, PCI_RESET_DO_RESET);
+> -
+> +			ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
+> +						 false);
+>  		if (ret)
+>  			break;
+>  	}
+
+[Severity: Medium]
+Can dropping pci_slot_mutex before pci_slot_reset_ref() leak device_lock
+and pci_cfg_access_lock on the restore =3D=3D false path?
+
+Previously pci_reset_bridge() held pci_slot_mutex across pci_slot_reset(),
+preventing pci_create_slot() and pci_slot_release() from changing dev->slot
+between pci_slot_lock() and pci_slot_unlock().  Those slot paths only take
+pci_slot_mutex and down_read(&pci_bus_sem), not pci_rescan_remove_lock, and
+overlapping slots on the same bus (such as a per-device ACPI slot and a
+bus-wide pciehp slot) both match pci_dev_matches_slot().
+
+CPU0                              CPU1
+pci_bus_error_reset()
+  pci_reset_bridge(..., false)
+    mutex_unlock(&pci_slot_mutex)
+    pci_slot_reset(slot1, false)
+      pci_slot_lock(slot1)
+        __pci_bus_lock()
+          pci_dev_lock(dev)
+                                  pci_slot_release(slot2)
+                                    down_read(&pci_bus_sem)
+                                    dev->slot =3D NULL
+                                    up_read(&pci_bus_sem)
+      pci_slot_unlock(slot1)
+        __pci_bus_unlock()
+          /* dev->slot !=3D slot1 */
+          /* skips unlock */  <-- leaks device_lock
+
+Because __pci_bus_unlock() re-evaluates dev->slot =3D=3D slot1, clearing or
+overwriting dev->slot mid-reset permanently leaks device_lock(&dev->dev)
+and pci_cfg_access_lock(dev), deadlocking any later driver, PM, or reset
+operation on that device.  Conversely, if dev->slot is newly assigned to
+slot1 mid-reset, __pci_bus_unlock() unlocks an unlocked device.
+
+> diff --git a/drivers/pci/slot.c b/drivers/pci/slot.c
+> index 897223f01f6ac..a07680a37eece 100644
+> --- a/drivers/pci/slot.c
+> +++ b/drivers/pci/slot.c
+> @@ -215,7 +215,8 @@ static struct pci_slot *get_slot(struct pci_bus *pare=
+nt, int slot_nr)
+>  	/* We already hold pci_slot_mutex */
+>  	list_for_each_entry(slot, &parent->slots, list)
+>  		if (slot->number =3D=3D slot_nr) {
+> -			kobject_get(&slot->kobj);
+> +			if (!kobject_get_unless_zero(&slot->kobj))
+> +				return ERR_PTR(-EAGAIN);
+>  			return slot;
+>  		}
+> =20
+> @@ -291,6 +292,10 @@ struct pci_slot *pci_create_slot(struct pci_bus *par=
+ent, int slot_nr,
+>  	 * but only if not already claimed.
+>  	 */
+>  	slot =3D get_slot(parent, slot_nr);
+> +	if (IS_ERR(slot)) {
+> +		err =3D PTR_ERR(slot);
+> +		goto err;
+> +	}
+>  	if (slot) {
+
+[Severity: Medium]
+Can returning ERR_PTR(-EAGAIN) here permanently break hotplug slot
+registration?
+
+If a slot is recreated while a dying kref =3D=3D 0 slot with the same numbe=
+r is
+still linked on parent->slots (for example during the delayed-cleanup
+window under CONFIG_DEBUG_KOBJECT_RELEASE), pci_create_slot() propagates
+-EAGAIN directly to its caller.  None of the pci_create_slot() callers
+retry -EAGAIN, so __pci_hp_initialize() fails pciehp_probe() permanently
+instead of registering the slot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798619407.gi=
+t.jiangtianfeng@linux.alibaba.com?part=3D2
