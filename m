@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798660807;
-	b=5Zcfayv73uyqgr9LSHXrgsUhsMxmB4ngRLshWn4RzTVkp8Hr5M9P5H7a22C7abIPVSrK
-	 d+qGD7bB3fJziT1Jr5oFqg8tY2V7pnvGexwsiKsmSIsItwK3x+EpusAoEenY5EdSpSy/p
-	 uV43bJ8EcS65c+JtslCPTL4QTR5z7pmIN6tA1bKbvRffZ601Zuvk57zdIfGzAY20rK5XI
-	 vU0EZxHIQncQFqqigN19Cq+LiYGyMgc30yeF48b/mzaUCX4lBWXJnGvxc/cOIyHYokhwG
-	 mfrQDoxOn/JxDnrw198or5g/FiJayFeHzFRcU17tVj1SQDoEwU5d8pClAMXa+ADCAHQ==
+	b=vLABhJ0OQIkAMqJ7dbvDPbz5X/KOPKmeuavszGggVJ6hK66v9KWJgiByQpBce6WAyRo0
+	 0LswtFfjGlkW0c3H4tslkMMk/xGyVGCChuRxKSBwKKuX2SaDsYfPIYG8WXtsIWzxOZW3q
+	 dDts9Px0oqR2ZinM3nLVjCgHKJ/wREIKkuiQhyBOsJErvBTXB2du46V6KvNuA4FTJ5Gw8
+	 PADlJBBJ5qCbU+4YqWYHP9DsWKEpDfRKOA7aGjx/f1b0SntrO837mbnD5u1vwUKxsFdd0
+	 sZz3VUSMyaLWpGuD1zRlXZdINCQkinNKv5Op8cNbDet9TzXubf6vLG1OXC8JBvIQxVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798660807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=R0zqv9GOk9vBOwc+YOsOsRVcSPlF+o7+PnF4NPXOluU=;
-	b=w6PQFGXdQQgjtxG1b7yXHCbuj5ori1EO6p1j4RVXwLk890clJrg4vC2SUd3j6m/ysv3r
-	 tBR0I/gkcFUWha25st9bg9ZEEJ+4KPzW3v9tkHbxbg16/CsOLg980NShjMJnW0HSAmgHA
-	 n8yOKEeTIL3gftlq2FXaoNpy48SFfpHt6YnRLXVdaQyiyuauGu45TBBYkaVzG3EAKLPym
-	 jC7qTC4lPuV5LY4UKaIT18rDvinFYgmk+bUBdcFbo5556z8a41O+TUdyWaauOAOKJaQSo
-	 BcbvNAjgDWID/r7dPXKsPdvtYxZY8sisUgLJTPYTSSo9a69lZpej0P+FeFSeA7nazkQ==
+	bh=1fiJwfMeLjlZ+CfggXfY4FempB/BGbXieg0DV0Fzh88=;
+	b=XZjs8xjfItaWbuQ3YqBVozq9HG9dZR2OP3rm1UZZaJKtRPJ/BkRbd2zE44EQVtTTCs8F
+	 SQqMCztrs6EBfp+iMd+KuGs87xM7apjczVp5TdcVrSGxbXFw1K1/uZmNs3A8nlRV70iic
+	 mphK3AE4yVenziGPq0Cgc1LSqNoxKzpY6i1OsHK0YQKJdKsnl+5hDYIoSWo1tZWrSKLcL
+	 ASrUIrRRU0swD9s7GF4CsV0rwGWsoF36Tece+3kdtNkyywwvwuvN9Q4w2TyWI0aZhgAuc
+	 XERh6bK68DYXvJ61AckQ/0qacxhdJMOd4HEyFVt2CKyMSiTGJiuZst6BRL4WuifuDgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACHBVZ55;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=af+ka9Yp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFA8606A6A2;
-	Wed, 30 Dec 2026 20:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8252D606A6A1;
+	Wed, 30 Dec 2026 20:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACHBVZ55
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAFF1F000E4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=af+ka9Yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7DD31F000E8;
 	Wed, 30 Dec 2026 20:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660806;
-	bh=R0zqv9GOk9vBOwc+YOsOsRVcSPlF+o7+PnF4NPXOluU=;
+	s=k20260515; t=1798660807;
+	bh=1fiJwfMeLjlZ+CfggXfY4FempB/BGbXieg0DV0Fzh88=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ACHBVZ55rIYvLR1p3Xmjy3+o58Ch3XsbpZmhWQNw7aCXb0w4vLAX0ZU1A+Hbwk2Kb
-	 Dgj5rn3eZ1jcAWJYGXRa8HMn89LuGdEb09RkGDENR5yFckc+w/TSBQcTCgNNMpj4mW
-	 DXkkRShyraLoN//B44Fb1uZnFdlJp0TYBMe2pLgfHofzst2Li7OSLvzr+Xo6X9Pn75
-	 +EgC/5mbMbGjjaQjPcig1sJ2JROeuHsmlgAi1kLsErUd0ubZq5Pl+teP1ljYAKSz1N
-	 1HHmEV3PVsVltcsZgSAb5w9Rx0AEj3alGoGcefZeWOAie0TywKLYVYkIK/nz/QLeDV
-	 8cdWrATwR9MzQ==
+	b=af+ka9Ypu7Z8iJS6T00YQd5rx3dv4fXESNUeiMHymLQX9Poay1DC4ml1N4jR0k7Dk
+	 I13S4zAaiccRU2f/ggO3gPVZKvg5RrWzf9PBDB1u6kxf+9cPqF0dAp2RJjfQMAMF7K
+	 KFdOPP2yS0nFu8GcIE+YbrEZcjGAykOQGQTzC41DFGOT95qijXUc7OB1AT6RlerwzS
+	 1c8QRs+NfakTq1ayJ9boPv4S6rW2CsHBJDhqTZY0Gnhw/TdJfV9a+9UG1+uPAPUNpE
+	 3zoSih4SLxcdOQfxSeRxwvr5i8UKR6z4WEki2rgfaxs8oNDkcxu4v0qyQF/JGr4xOU
+	 766I6JjH8jzFg==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -50,9 +50,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] KVM: nVMX: Load PERF_GLOBAL_CTRL from vmcs12 only on VM-Enter
-Date: Wed, 30 Dec 2026 19:59:52 +0000
-Message-ID: <20261230195953.608478-3-yosry@kernel.org>
+Subject: [PATCH 3/3] KVM: nVMX: Restore PERF_GLOBAL_CTRL on late hardware VM-Fail
+Date: Wed, 30 Dec 2026 19:59:53 +0000
+Message-ID: <20261230195953.608478-4-yosry@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261230195953.608478-1-yosry@kernel.org>
 References: <20261230195953.608478-1-yosry@kernel.org>
@@ -67,61 +67,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Load PERF_GLOBAL_CTRL from vmcs12 in prepare_vmcs02() only on an
-emulated nested VM-Enter, when from_vmentry is true.
+Stash L1's global_ctrl before entering L2 and restore it in
+nested_vmx_restore_host_state() if hardware detects a VM-Fail
+consistency check that KVM missed.
 
-On KVM_SET_NESTED_STATE, L2's PERF_GLOBAL_CTRL is saved and restored via
-KVM_{GET,SET}_MSRS.  Because KVM does not sync L2's MSR writes back to
-vmcs12, vmcs12->guest_ia32_perf_global_ctrl can be stale and loading it
-unconditionally overwrites L2's restored value if userspace restores
-MSRs before nested state.  Skipping it when from_vmentry is false also
-ensures a mediated vPMU falls through and propagates global_ctrl into
-vmcs02.
+When the guest vPMU exposes PERF_GLOBAL_CTRL, nested VM-Enter may
+update global_ctrl before entering vmcs02, either from vmcs12's guest
+field or via the VM-Entry MSR-load list.  If hardware then fails
+VM-Enter on vmcs02 with VM-Fail, nested_vmx_restore_host_state()
+unwinds KVM's software model back to L1's pre-VM-Enter state, but
+currently leaves global_ctrl clobbered with L2's value.
 
-Unlike PAT, DEBUGCTL, BNDCFGS, and CET state, which check
-nested_run_pending, gate PERF_GLOBAL_CTRL on from_vmentry to match
-nested_vmx_load_msr().  On state restore, KVM_SET_MSRS already carries
-L2's post-VM-Enter value, including any override from vmcs12's VM-Entry
-MSR-load list, which is skipped when from_vmentry is false.  Gating on
-nested_run_pending would clobber that value when
-KVM_STATE_NESTED_RUN_PENDING is set.  Those fields have the same
-theoretical issue and are left untouched here.
+Unlike PAT, PERF_GLOBAL_CTRL in vmcs01 does not track L1's value without
+a mediated vPMU; for an emulated vPMU, it holds host perf's mask rather
+than the guest's global_ctrl.  Stash L1's global_ctrl before entering L2
+and restore it after the MSR-load-list loop whenever the guest vPMU
+exposes PERF_GLOBAL_CTRL, rather than gating on
+VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL.  This avoids duplicating the
+control check and also unwinds modifications from the VM-Entry MSR-load
+list.
 
-Note that on SMI in L2 (vmx_enter_smm()) or in-place KVM_SET_NESTED_STATE
-while already in L2 (vmx_leave_nested()), KVM forces a synthetic nested
-VM-Exit that loads vmcs12's host PERF_GLOBAL_CTRL before re-entering L2
-with from_vmentry=false.  Previously, reloading vmcs12's guest value
-masked that overwrite whenever L2 had not modified PERF_GLOBAL_CTRL;
-skipping the load leaves L2 with vmcs12's host value instead.  This
-brings PERF_GLOBAL_CTRL in line with DEBUGCTL and BNDCFGS (see the TODO
-in vmx_enter_smm()).
+While updating the comment for pre_vmenter_cr3 in struct nested_vmx,
+also fix its inaccurate "vmcs01.HOST_CR3" reference to "vmcs12's host
+state".
 
 Fixes: 71f7347025bf ("KVM: nVMX: Load GUEST_IA32_PERF_GLOBAL_CTRL MSR on VM-Entry")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/vmx/nested.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ arch/x86/kvm/vmx/nested.c | 26 ++++++++++++++++++++------
+ arch/x86/kvm/vmx/vmx.h    |  8 +++++---
+ 2 files changed, 25 insertions(+), 9 deletions(-)
 
 diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 5349ab95d360f..fbb1182be8b18 100644
+index fbb1182be8b18..27b29e8770328 100644
 --- a/arch/x86/kvm/vmx/nested.c
 +++ b/arch/x86/kvm/vmx/nested.c
-@@ -2839,7 +2839,13 @@ static int prepare_vmcs02(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
- 		vmcs_write64(GUEST_PDPTR3, vmcs12->guest_pdptr3);
+@@ -3630,14 +3630,15 @@ enum nvmx_vmentry_status nested_vmx_enter_non_root_mode(struct kvm_vcpu *vcpu,
+ 				    &vmx->nested.pre_vmenter_ssp_tbl);
+ 
+ 	/*
+-	 * Stash L1's CR3, so that in the event of a "late" VM-Fail, i.e. a
+-	 * VM-Fail detected by hardware but not KVM, KVM can unwind its
+-	 * software model to the pre-VM-Entry host state.  When EPT is
+-	 * disabled, GUEST_CR3 holds KVM's shadow CR3, not L1's "real" CR3,
+-	 * and so simply restoring from vmcs01.GUEST_CR3 would corrupt
+-	 * vcpu->arch.cr3.
++	 * Stash L1's CR3 and PERF_GLOBAL_CTRL, so that in the event of a
++	 * "late" VM-Fail, i.e. a VM-Fail detected by hardware but not KVM, KVM
++	 * can unwind the vCPU's software model to the pre-VM-Entry host state.
++	 * When EPT is disabled, vmcs01.GUEST_CR3 holds KVM's shadow CR3, not
++	 * L1's "real" CR3, and without a mediated vPMU,
++	 * vmcs01.GUEST_IA32_PERF_GLOBAL_CTRL does not track L1's MSR value.
+ 	 */
+ 	vmx->nested.pre_vmenter_cr3 = kvm_read_cr3(vcpu);
++	vmx->nested.pre_vmenter_perf_global_ctrl = vcpu_to_pmu(vcpu)->global_ctrl;
+ 
+ 	vmx_switch_vmcs(vcpu, &vmx->nested.vmcs02);
+ 
+@@ -4943,6 +4944,7 @@ static void nested_vmx_restore_host_state(struct kvm_vcpu *vcpu)
+ 	struct vmx_msr_entry g, h;
+ 	gpa_t gpa;
+ 	u32 i, j;
++	int r;
+ 
+ 	vcpu->arch.pat = vmcs_read64(GUEST_IA32_PAT);
+ 
+@@ -5038,6 +5040,18 @@ static void nested_vmx_restore_host_state(struct kvm_vcpu *vcpu)
+ 		}
  	}
  
--	if ((vmcs12->vm_entry_controls & VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL) &&
 +	/*
-+	 * Load vmcs12's PERF_GLOBAL_CTRL only on an actual nested VM-Enter
-+	 * (matching nested_vmx_load_msr()), as on state restore KVM_SET_MSRS
-+	 * already restores L2's current value.
++	 * Unconditionally restore L1's stashed PERF_GLOBAL_CTRL after the
++	 * MSR-load-list loop so L1's pre-VM-Enter value is recovered whether
++	 * PERF_GLOBAL_CTRL was loaded via vmcs12's guest field or the
++	 * VM-Entry MSR-load list.
 +	 */
-+	if (from_vmentry &&
-+	    (vmcs12->vm_entry_controls & VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL) &&
- 	    kvm_pmu_has_perf_global_ctrl(pmu)) {
- 		r = __kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
- 					    vmcs12->guest_ia32_perf_global_ctrl);
++	if (kvm_pmu_has_perf_global_ctrl(vcpu_to_pmu(vcpu))) {
++		r = __kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
++					    vmx->nested.pre_vmenter_perf_global_ctrl);
++		WARN_ON_ONCE(r);
++	}
++
+ 	return;
+ 
+ vmabort:
+diff --git a/arch/x86/kvm/vmx/vmx.h b/arch/x86/kvm/vmx/vmx.h
+index 144ccf31be619..43f12ed0abe62 100644
+--- a/arch/x86/kvm/vmx/vmx.h
++++ b/arch/x86/kvm/vmx/vmx.h
+@@ -160,11 +160,13 @@ struct nested_vmx {
+ 	bool preemption_timer_expired;
+ 
+ 	/*
+-	 * Used to restore L1's CR3 if hardware detects a VM-Fail Consistency
+-	 * Check that KVM does not, in which case KVM needs to unwind CR3 back
+-	 * to its pre-VM-Enter state, NOT to vmcs01.HOST_CR3.
++	 * Used to restore L1's CR3 and PERF_GLOBAL_CTRL if hardware detects a
++	 * VM-Fail Consistency Check that KVM does not, in which case KVM needs
++	 * to unwind CR3 and PERF_GLOBAL_CTRL back to L1's pre-VM-Enter state,
++	 * NOT to vmcs12's host state.
+ 	 */
+ 	unsigned long pre_vmenter_cr3;
++	u64 pre_vmenter_perf_global_ctrl;
+ 
+ 	/*
+ 	 * Used to snapshot MSRs that are conditionally loaded on VM-Enter in
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
