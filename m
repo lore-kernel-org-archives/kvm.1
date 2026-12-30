@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589938;
-	b=A89Sb33fxDN/v1K8cvR21fStztdzVaF1kMPcVtN3K/+codHOXwScJDnW0TfBF2ULhcWL
-	 /qOVqrtaiHfrWFlTECO/0jG6zr8Ww9e8db67c/PgKEn3BPb9z0IdM8/gHQ8JfQhtnwR9N
-	 8Ju2Zez7tZrxxvjU1N0SMwwOskiw837HMy6f2CGrE/nD1y1JRv2h/1nl+KsSWyMNVNAvE
-	 LB6gXoLtBrykXgBe1GBG4MUCfmwkMcD+ushjFKtUmKN122scXbE+bzYx5OnlMVnghKCqB
-	 9rQQU7wGPIT1mKBzexthXOXbXZPJI4MLRS9UGTr/ang9D7BDdwy750VQJpoQ1PZOgOg==
+	t=1798590122;
+	b=qJQT6+juKPs5jEv/9Xx8XV706gisJTJmYvkB7OyPliNKXEa17NtzGGpo8cCPUSAw9aK4
+	 7zChcGML6/8ttoCm1HvJ5/K5SYTZEM4I6XO79CgaICMkGizJI2NRp+/pNHY/l9Jrgosh2
+	 t1CSO1pJVSPva4W77wUc1800i0u1yl+DExnbCMx+gq4wELNUwxq8aq4SeABk6dt0JP+9f
+	 ryIHA1C1o18TitoE8n3Ugi0KmOS+64dmLzg/wo9ki84KaHSHtgFhO/6p/S3FTz7rFoWUk
+	 RzodZ1tOPqhTR4R6CyiSO5XxY9EvtJDRv2iix0GJh6tM6bVWg+kHqg8mad4ZO9hDcmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590122;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=A3rBt3vjnG5Dw+rxFoS9Tri3be7MMis6dIi6uxtvphg=;
-	b=cGqMNtKbEqUe1SkSyDgOB10WMcwERvFYBkjNqgtU5c7mLiY6MkUjlb/RYoQfyuGb3X5Z
-	 pkCCgy1XtIKAbyyCkNNCruCViMrF4erXWMFLo7+Uh2VqkfhHtw8Hff3FlWX4huFtV4eEa
-	 IuL46kdacd4N+qA5dh8RfB8ogEOvlrZiqtJOY58biWk/DmvS2LhT5Y5pr9hGQTeiSu757
-	 db0V5PsLVhSQDpx9a3YaWeJ66lLIPY4+mOMSeVUHd6L3dBL6nVQzVmszim558MT/z0On3
-	 kP4kuB8np9ArK4thOLXaZsokxlO7ClrFx0zxa4cFa0bziU+3XHkAxdAtd5WBijCD0Sg==
+	bh=idk+bIyfLnULZiLUPXCuJaS4BsIE3dW8BAdLr5E1dK8=;
+	b=b1UT9bUevrayFMwP+bOktZ1QfVj2Jv87kPwGUpiQnQQBkZdbx2j0F38FY/CjXVykARQ8
+	 JfWH8UWbDToCgvyyjLUXJbUxjg9RJ9OSbW4sZaju2zUsyDtKHTHL01vPH/3W1dEfUNBpy
+	 fp0d9+4KUlaVVlECNmpokpzMjdfzKYWA166y05nYSxDIrEmB3Qi/Nrjl7gNp1/NIR6AYg
+	 3l7UyNUEbV6Yg3Z2mmBe/MBhx90JxnMbo8T334gzdfMBDZxCq2uz2H27bTakRiQYaAehA
+	 gZsMfX8jWAFLi8no4igKKwj8MdVrj0Q3CCv/LiuPJ4MaRbGC0sN3HCAlQ4p6ipcQ6ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIiGEHCF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d32UG0Qq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73794606A31F
-	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 00:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1C1606A31F
+	for <kvm@vger.kernel.org>; Wed, 30 Dec 2026 00:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIiGEHCF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1E971F000D9;
-	Wed, 30 Dec 2026 00:18:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d32UG0Qq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47FF21F000D9;
+	Wed, 30 Dec 2026 00:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589938;
-	bh=A3rBt3vjnG5Dw+rxFoS9Tri3be7MMis6dIi6uxtvphg=;
+	s=k20260515; t=1798590122;
+	bh=idk+bIyfLnULZiLUPXCuJaS4BsIE3dW8BAdLr5E1dK8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MIiGEHCFo7yI/xUq5+KowKR5T8NesGYh+7sf0Uv3+WL8xxp2jFg9THrLqzV2wIANm
-	 1RJuZPJjWeahdDrYg7Jwy4aOeyO+9BJThqgao5tdIREjHlCxPxZdjx/xNoRlQuQFGN
-	 KddOFzjlymlzjEVlvIJ4bPQ+/R0AKozv6IAMl1NH/yVoF6QGD4zLVvPe6GqV4BLbMk
-	 gqPJDbTBuRhixwxt2eNMiibIrSc8/z7j4S8eYMzCvM+hRDfSRxn8qOoflenoZ/mtzc
-	 /7hCnonz9eIfNgL4MgJtwQcf/OMd+Xp4T9xAjhwgzyxQvxWW1VtxLVAGZy8doVTENn
-	 Q91QSt7qlusEA==
-Message-ID: <sashiko-outbox-292189@kernel.org>
+	b=d32UG0QqxG4sJVHuakKrXlydPeEbqmjNpMz6TtGtKqydTRhyjUqZkI9dZasbFjwCS
+	 CrxHg2GCG8D5KklUA6bu3V6Jt2yoSWOZFhglcgjeKo3XSeCuJT1etfLJB9/3ut9QRD
+	 8+lgpCrJyb/i9LGyiJeaCsoSpWUOvcwsDVCTBk9h1+druEuBzxtY3Sbvo24xA0hRBS
+	 6EkFO8jKLtzNdPEiLH8AZ45ZmDi/7zlfS0L6lvUQMzIgFGeuI68SWcRyy/KRF7zIFY
+	 C6izz8ht6XMUkQvdTKJzq9PiCUkohMRcuLQP+Uy3UBQdh7y9BgY25zwWaJv89/8yBM
+	 2alRKg9ZLcEng==
+Message-ID: <sashiko-outbox-292192@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: selftests: Test restoring an already expired
- VMX-preemption timer
+Subject: Re: [PATCH 1/2] KVM: nVMX: Expire a VMX-preemption timer whose
+ deadline has passed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Eva Kurchatova" <eva.kurchatova@virtuozzo.com>, x86@kernel.org
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261230001043.484219-3-eva.kurchatova@virtuozzo.com>
+In-Reply-To: <20261230001043.484219-2-eva.kurchatova@virtuozzo.com>
 References: <20261230001043.484219-1-eva.kurchatova@virtuozzo.com>
- <20261230001043.484219-3-eva.kurchatova@virtuozzo.com>
+ <20261230001043.484219-2-eva.kurchatova@virtuozzo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,58 +61,42 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 00:18:57 +0000
+Date: Wed, 30 Dec 2026 00:22:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] KVM: selftests: missing Signed-off-by trailer in commit message
-- [Low] KVM: selftests: new standalone test instead of extending
-  existing test
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] KVM: nVMX: missing mandatory Signed-off-by trailer in commit
+  message
 --
 
-commit 783fb5260b0ef158bb5379e64541cb5cb9bc3993
+commit 02c211fd4ab191925a841fdb62779f9267ee5f3a
 Author: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-> KVM: selftests: Test restoring an already expired VMX-preemption timer
+> KVM: nVMX: Expire a VMX-preemption timer whose deadline has passed
 >
-> Add a test that runs L2 with the VMX-preemption timer set to its maximum
-> value, uses KVM_SET_NESTED_STATE to move the saved deadline back to L2's
-> VM-Enter, i.e. into the past, and verifies that L1 gets a
-> VMX-preemption timer exit with L2's RIP unchanged, i.e. before L2
-> executes another instruction.
+> Return '0' from vmx_calc_preemption_timer_value() if L1's TSC is already
+> past the deadline of the emulated VMX-preemption timer, so that the timer
+> expires before L2 runs, instead of returning a wrapped timeout. Commit
+> 850448f35aaf ("KVM: nVMX: Fix VMX preemption timer migration") added the
+> function with this check, and commit 8d7fbf01f9af ("KVM: selftests: VMX
+> preemption timer migration test") dropped it.
 >
-> Without "KVM: nVMX: Expire a VMX-preemption timer whose deadline has
-> passed", KVM arms the hrtimer with a bogus timeout of up to an hour or
-> more and L2 runs on, which the test reports as a guest failure.
+> The deadline is kept across a nested VM-Enter that is not a VMLAUNCH or
+> VMRESUME by L1: on RSM back to L2, and when KVM_SET_NESTED_STATE restores
+> it. If L1's TSC has passed the deadline by then, e.g. because the timer
+> ran out while the vCPU was in SMM, the subtraction wraps and
+> vmx_start_preemption_timer() arms the hrtimer with a bogus timeout of up
+> to an hour or more instead of forcing a VM-Exit to L1 at once.
+>
+> Fixes: 8d7fbf01f9af ("KVM: selftests: VMX preemption timer migration test=
+")
+> Cc: stable@vger.kernel.org
 
 [Severity: High]
-This commit is missing a Signed-off-by trailer, which is required by the
-Developer Certificate of Origin before a patch can be merged.
-
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/sel=
-ftests/kvm/Makefile.kvm
-> index 68da5c6cdc438..2a30ceeba55c0 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -128,6 +128,7 @@ TEST_GEN_PROGS_x86 +=3D x86/smaller_maxphyaddr_emulat=
-ion_test
->  TEST_GEN_PROGS_x86 +=3D x86/smm_test
->  TEST_GEN_PROGS_x86 +=3D x86/state_test
->  TEST_GEN_PROGS_x86 +=3D x86/vmx_preemption_timer_test
-> +TEST_GEN_PROGS_x86 +=3D x86/vmx_preemption_timer_expired_test
->  TEST_GEN_PROGS_x86 +=3D x86/svm_vmcall_test
->  TEST_GEN_PROGS_x86 +=3D x86/svm_int_ctl_test
->  TEST_GEN_PROGS_x86 +=3D x86/svm_nested_efer_test
-
-[Severity: Low]
-Should this testcase be folded into the existing
-tools/testing/selftests/kvm/x86/vmx_preemption_timer_test.c instead of
-adding a new standalone binary?
-
-vmx_preemption_timer_test.c already tests the VMX-preemption timer across
-KVM_CAP_NESTED_STATE save and restore, so adding a case there would avoid
-duplicating the VMX setup and ucall boilerplate for a single variant.
+This commit is missing a Signed-off-by: trailer, which is required for
+acceptance into the kernel tree to certify the Developer Certificate of
+Origin.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230001043.4842=
-19-1-eva.kurchatova@virtuozzo.com?part=3D2
+19-1-eva.kurchatova@virtuozzo.com?part=3D1
