@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.91.131.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676383;
-	b=OkWugOBbEaGReG0HGJ7OA9FS2PAplDAEvh1P5mPE7CAKrdjDqKG2NmDOkbEnOhxyspDh
-	 +FiHvoLO6fl5EZRv8cDdBh9jNgdsHQmGMyglR7Q4G7Ge+Xa3a36UhO2YzbaeLjWj5tf1P
-	 TbIZXERP91xs2/+3HUi+tS1oe5yBphF6jjS+y8jGqJj2eQ59Xr1GpjhqT+mDO0x1By5xf
-	 Ez3UKIvVPXVBIHsuP6QUR9mJoNVKso+owZcpTqqC6CWewwiXb17roai7CHvHnE4Hg0QGz
-	 qUPGDstzxLFv28Bs9k8QwQ1U/J4DUNuAcbwQp2xswyJUR169+2aFVRuLoDSSmzzFr8g==
+	t=1798682782;
+	b=zTwK0AsQwCRykb0vHy3PTH/saZgDtaDdVrGQ7oDGXGzkOXS/5VmZueXA3Vw7STwWhcM3
+	 wkPgaeUM0/1wR1Y5hpPF7YHWaxLAPScexnQdhBcrNtsJKhuJPruzwNm3yiYSA655jZeDA
+	 BDr9JWfXg/ShFh9zeGL19BsoG9p1pr6X+Mu4roubZ0ctsFfwGjBlrtm2wvZt22CdzoJ9W
+	 fdn8iPUMsKYwpvArPvlTdWB0n+shiDSvHeEtdCWQicq6qCF7vBz53AszEk687QiobVdnJ
+	 IZP4xug1zHYuCNSMAlJ2/0oROSDS8CyV7zhoGz1fypowq2qBqME/Defizvaq9Q3NsUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676383;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uaLE+EFdNvR1qlnJI7zamIbhRHg5QQjUVgaBBOBrROY=;
-	b=V+EgMwRFXiVM0vgnX95zLJ5laBe2QGw3pVkVxDpssI38A94ZOgS/nPxYPhaiWLWntlHW
-	 BJKYGnzjkRL59U6TARPu63LXsvTVLyjDntaPz3UBCCUFNMZ4dVIL735dq1hlOpS9XC6kv
-	 xjY9P2OV2fyvP7szWv/ngnw4VyPkV22SLyh5GAapTDGwfAgjWr0qsWX9+oGcIpKWs2X6W
-	 tZ0Z/a6Nhm8mL/w6+7cOADzRaZp716YrndGZDJD9LcbSDG8OnDwyKLZN3l76Hpzd6QpOK
-	 D6YS/He76KSWXkCGXFplIUnMnpfRZ1gd44wde40PWw0ch/pje6aqhHnjhG9fxToV5+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682782;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9fzeukiVavjNVO27wYzhNhMTWvwSCkuVR7jnosBELkU=;
+	b=VDXQRGhsW0e3+lcdFJfS6Uxko/+KQ3iRGQVdeprHCV7NJA+xo64p8MYRKcDM3flnWGS6
+	 qnBz+e95IcxdAIU4xtxl9b8TDcf/0Bl0z/a6zSA4SSCU3pTcVJnDMFpZ+4MUkdsrymVUV
+	 ncWytMrRhXGnsZeDiaeeURlEKCliYnj6utUN1ZrtGWOzIy0tO/kFyBesbDUoGAdgf7bf6
+	 8BBh43qo8BmTUZz4Q2TvEoY04GGjQ5lRsZNV6GN3U6DtNy77wawRX1F/id6XjvZOEpdlR
+	 xn2KvNFHoYU0/bLRNlMzzsxwN5vpvpS3o4ioGZqe6hfi64fgE9ztqPxUQhVsmnkWWgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxo/ljdS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tls.msk.ru;
+	spf=pass smtp.mailfrom=tls.msk.ru;
+	dkim=pass header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=daWUmEjf;
+	arc=none smtp.remote-ip=195.91.131.166
+Received: from gate-dom.corpit.ru (gate-dom.corpit.ru [195.91.131.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC74E606A31F;
-	Thu, 31 Dec 2026 00:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DC3606A31F
+	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 02:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DC3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tls.msk.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tls.msk.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxo/ljdS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01971F000DC;
-	Thu, 31 Dec 2026 00:19:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676382;
-	bh=uaLE+EFdNvR1qlnJI7zamIbhRHg5QQjUVgaBBOBrROY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxo/ljdScbKdfFrluvehzn+U9sEPrUl1tnWKm6yFM3dMThcleMHwiPIxwYSHtzPnz
-	 PqD0iqeIKUgRrrSVTl7NmSe8JJeePC13c1qoVRnG2V/Bs9hk1R0PgidEMmqRgptCFw
-	 od8+DNsocjHP19Pp3QZwzGFfe6SLiNfEQ/VIWIyAtzcdGd12nMWH6Ws5Cu0pT+ChYY
-	 BWGVvjgofADcECSY3gPrUiCE1flZneENK9kBN229NXagGFi6HEwxoKv/eERCfAfSQR
-	 s9uAcb25cZe8fGV9QX5Oyg5Rn9Ih1VQpWJJ5EmIy0TD5Vne62TMwURNzPyyDu+Xfk/
-	 hPB1DCqqkEyUw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	johan@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	broonie@kernel.org,
-	geert+renesas@glider.be,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	vishal.l.verma@intel.com,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	iweiny@kernel.org,
-	mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com,
-	jgross@suse.com,
-	sstabellini@kernel.org,
-	oleksandr_tyshchenko@epam.com,
-	baohua@kernel.org,
-	xiaqinxin@huawei.com,
-	m.szyprowski@samsung.com,
-	robin.murphy@arm.com,
-	u.kleine-koenig@baylibre.com,
-	driver-core@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	nvdimm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-Date: Thu, 31 Dec 2026 01:19:32 +0100
-Message-ID: <20261231001932.2318970-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
-X-Patch-Reply: applied
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=daWUmEjf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+	t=1798682771; bh=9dHmq8dOsJ+Nos21d+Psi1KKAeMbNVseuWRnSH9sMTs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=daWUmEjftECUfJglKoyKXEONit+oQ1U44TU7Z0hsHWGiaqJgodn24iJagAB0gERNA
+	 GjXjJl7+UKvjZ9C7T6AkJUEf33QatZHl5xhLKQVY+AbVr4nARZn1Sc/i2NXkBHShhB
+	 LaKLRYbNV+Xcc0WG/is75aTWxmKaTcK1s6R9eFfidnFWkdq530kp6vghsg0QwCOS3J
+	 +V+mEUcvz9cnv8tlmWl07AxWpQ5oUJmBCz5vNoDue8nK7nsYCz7+lKql5reuULvoeC
+	 Xi83K5NckHIxJDcJgiY2/mVzrpls319aWkaiQ5Wf3xWsCq/S+DmRL3HWcGzncQuu55
+	 jiacq1E7aYpyg==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+	by isrv.corpit.ru (Postfix) with ESMTP id 323FE1F8474;
+	Thu, 31 Dec 2026 05:06:11 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+	by tsrv.corpit.ru (Postfix) with ESMTP id 13CD64822E0;
+	Thu, 31 Dec 2026 05:06:11 +0300 (MSK)
+Message-ID: <aa63b212-e6ee-4f12-917a-8e321fafe068@tls.msk.ru>
+Date: Thu, 31 Dec 2026 05:06:10 +0300
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,40 +59,94 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH stable-10.0] hide unsupported CET features
+To: koazy <koazy271@gmail.com>, qemu-devel@nongnu.org
+Cc: qemu-stable@nongnu.org, pbonzini@redhat.com, mtosatti@redhat.com,
+ zhao1.liu@intel.com, kvm@vger.kernel.org
+References: <179859765290.16416.14577085476427611956@gmail.com>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <179859765290.16416.14577085476427611956@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 00:15:44 +0100, Danilo Krummrich wrote:
-> [PATCH 00/10] driver core: Follow-up fixes for driver_override
+On 12/30/26 05:27, koazy wrote:
+> With -cpu host,migratable=off, stock v10.0.16 exposed SHSTK
+> (CPUID.7.0:ECX[7]) and XSAVES, but did not enumerate CET_USER.
+> CPUID.0xD.1:ECX[11] was clear and CPUID.0xD.11:EAX was zero.
+> 
+> The proposed fix does not add CET state support. In
+> kvm_arch_get_supported_cpuid() it masks off the SHSTK and IBT bits
+> for CPUID leaf 7 subleaf 0.
+> 
+> This deliberately disables guest CET protection (both SHSTK and
+> IBT). It avoids new migration state, but still changes guest-visible
+> CPU features, which may itself affect migration between hosts or
+> versions.
+> 
+> Verification so far is limited to build and synthetic checks.
+> The patched QEMU 10.0.17 builds for x86_64 KVM, all 42 existing
+> cases in test-x86-cpuid-compat passed, and a 5,276-vector CPUID
+> check confirms that only the SHSTK and IBT bits change.
 
-Applied, thanks!
+It feels fine for the stable series.  But I really want a note
+from other maintainers about this one.
 
-  Branch: driver-core-linus
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+Thank you!
 
-[1/10] driver core: fix allow_driver_override in the workaround comment
-      commit: 3a9abc0857d2
-[2/10] docs: driver-model: document driver_override restrictions
-      commit: dc7080be850d
-[3/10] nvdimm: ramdax: Allow untainted use of driver_override
-      commit: 7b99e1a53afb
-[4/10] gpio: aggregator: Allow untainted use of driver_override
-      commit: 6126861e7144
-[5/10] bus: simple-pm-bus: Allow untainted use of driver_override
-      commit: 66348918af27
-[6/10] vdpa: Allow untainted use of driver_override
-      commit: 7d765b8c520a
-[7/10] xen/pciback: Allow untainted use of driver_override
-      commit: 6231549185b5
-[8/10] dma-mapping: benchmark: Allow untainted use of driver_override
-      commit: b8abacb23b6a
-[9/10] driver core: Add device_driver_override_excludes()
-      commit: 45be613bdec4
-[10/10] spi: Fix driver matching for devices created via new_device
-      commit: c773cf0e4928
+/mjt
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+> AI-used-for: code
+> Signed-off-by: koazy <koazy271@gmail.com>
+> ---
+>   target/i386/cpu.h     | 4 ++++
+>   target/i386/kvm/kvm.c | 6 ++++++
+>   2 files changed, 10 insertions(+)
+> 
+> diff --git a/target/i386/cpu.h b/target/i386/cpu.h
+> index d5484f0..a884ee7 100644
+> --- a/target/i386/cpu.h
+> +++ b/target/i386/cpu.h
+> @@ -887,6 +887,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
+>   #define CPUID_7_0_ECX_WAITPKG           (1U << 5)
+>   /* Additional AVX-512 Vector Byte Manipulation Instruction */
+>   #define CPUID_7_0_ECX_AVX512_VBMI2      (1U << 6)
+> +/* CET shadow stack */
+> +#define CPUID_7_0_ECX_CET_SHSTK         (1U << 7)
+>   /* Galois Field New Instructions */
+>   #define CPUID_7_0_ECX_GFNI              (1U << 8)
+>   /* Vector AES Instructions */
+> @@ -930,6 +932,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
+>   #define CPUID_7_0_EDX_TSX_LDTRK         (1U << 16)
+>   /* Architectural LBRs */
+>   #define CPUID_7_0_EDX_ARCH_LBR          (1U << 19)
+> +/* CET indirect branch tracking */
+> +#define CPUID_7_0_EDX_CET_IBT           (1U << 20)
+>   /* AMX_BF16 instruction */
+>   #define CPUID_7_0_EDX_AMX_BF16          (1U << 22)
+>   /* AVX512_FP16 instruction */
+> diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+> index 3896b12..7ebd9d8 100644
+> --- a/target/i386/kvm/kvm.c
+> +++ b/target/i386/kvm/kvm.c
+> @@ -490,12 +490,18 @@ uint32_t kvm_arch_get_supported_cpuid(KVMState *s, uint32_t function,
+>           if (host_tsx_broken()) {
+>               ret &= ~(CPUID_7_0_EBX_RTM | CPUID_7_0_EBX_HLE);
+>           }
+> +    } else if (function == 7 && index == 0 && reg == R_ECX) {
+> +        /* QEMU lacks the CET state needed for shadow stacks. */
+> +        ret &= ~CPUID_7_0_ECX_CET_SHSTK;
+>       } else if (function == 7 && index == 0 && reg == R_EDX) {
+>           /* Not new instructions, just an optimization.  */
+>           uint32_t edx;
+>           host_cpuid(7, 0, &unused, &unused, &unused, &edx);
+>           ret |= edx & CPUID_7_0_EDX_FSRM;
+>   
+> +        /* IBT also requires the CET control registers. */
+> +        ret &= ~CPUID_7_0_EDX_CET_IBT;
+> +
+>           /*
+>            * Linux v4.17-v4.20 incorrectly return ARCH_CAPABILITIES on SVM hosts.
+>            * We can detect the bug by checking if MSR_IA32_ARCH_CAPABILITIES is
 
-The patches are queued up for Linus's tree and should land in the next -rc
-release.
