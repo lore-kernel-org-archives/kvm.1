@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798750626;
-	b=gMuzqNlqTuo+MuHPx5W9+KC85eYvf/dZhyVJTS+jzaSmfNXbLAnqVWJUp6pPn7+xqfVE
-	 tqrXf0EEtiL9LUdspqN/J77Cx0CP2q9u7VROQsOYwp1VaRs5FoE2OzlLZ+Yrf8FQhPNPA
-	 rHpgQkrX5O+vcDycn6LSjhMd7aJAiAbPUTxYa4NgUGXFIeGlXMNC8YCaGNSoA87yRe/CE
-	 iDBJm49pudCdEx2yjbIUWiFq7sge6Um2cJbYHeIF16/G23Tg0eatMoDGNi3TjKTTxVn4a
-	 o87LaU7EPvQ8Yj2gwaiV7Cfe3JvczWGYwPSQmFiXE+nK19RQtMm4orSAtGJk5TPvllw==
+	t=1798750646;
+	b=eXGcQAhhmhk+tMyBhde1TxkVEg7zq7GbTh1fX+vBlv3rv01kEWqCmdrccwb7/oBYjqRn
+	 sBa2Tqb4hOVBM3aXIUNOi6eSlbb2lvmFY46jNmOIeTCFkIgFBdIX+6SlN+n+CtKwOgtjE
+	 utf+P80HxRxTBqRIQ14Y4dOqEAUUDvpZZji6UGtsh+QK2WaU92PovxzT6/qReOyJf92zh
+	 wf/VYmnEaOPxaSLsGIc1J/OTjs80JYhxk3t3cF62v7SQ2VDtjtZX+34jVLAoqmizNNrXp
+	 +aUMHCukOCcQgKCpbWISuh4iek61F3EXv2jjmNPSWmDtAapBXMhx02q9boqh1yMo+jA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798750626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798750646;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=lu0ESmoEirAGPTKwgpLfwGWdXaYghPzLiSl4J7RZpoY=;
-	b=aAgFnq075TfM0aSqGF8Km7x5mlYdBFys0172FsccN9SyOR+0TAEry9jLjIE5V4KnNSeN
-	 1AfMPBpKoEK0U0eQ4J+PSrFy1SvYdx73g+5kknX81OYGuh1FqyYf7PQmFzbB2+bCKKAJS
-	 8KTACuW8jTTDSrQ8xTFwNg0PhxPzzGRYp3Lz8cIKbteX69z6JzOE10OO7tMMaEQYrBV6j
-	 BC8426FVoefVB3eiXYCqSiYO0lYPNE8LsNyU5dDwj/MV16+ybdP95ydDol0FlslzWcaQO
-	 iMqfj8FAQmlDPjvNOm9H7gLpJtwdV30GDh30nk7/HXzJJEjsFjauTdN6NpO1VZfG/dg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:
+	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
+	b=egok1ZMROmQnvKnwYSZLlqkm0sq0WtGFeS1lsyS32GA8jxVERBrzWxtE/9T028vv3AhQ
+	 xkJg23jy0rTxngLGESZcRBd6+6NowyvqDojgXZlUHWXVa18s+cpZfoqwGbSk6A3zUUHzE
+	 fQKgnizPw9CINx5FbDpJzLpJ9e2o3T9SjRRpvpwrT7Wo1Z9aoFHyuwwHv+/YcAGiwghsu
+	 N91A2psNR27SLBo1qMbAqAQjoZoFERmYoC9z1ZS0TDVMNLO5K8hzf2gaXaJ+q/vMYal+y
+	 II+FhUuIVSE1127LuW/b9g0MonJld804G50C4a1cG41uNtYdQ0aUTHFM0MBhA8/NvpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WAShTmqg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmNr+aAR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E775606A685
-	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 20:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E775606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067DB606A684
+	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 20:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 067DB606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WAShTmqg
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7d0db49c8so71148027b3.0
-        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 12:57:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798750625; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmNr+aAR
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681ea3db2b7so6776936d50.3
+        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 12:57:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798750645; cv=none;
         d=google.com; s=arc-20260327;
-        b=pYqjrXAysmh0tcCTijeKZ6TM7347/0r2mNxDF2aX5ClcfssC96SMFYf9ubyuKWqkD2
-         WQHALsP23B5EiwiZnee+wdPRkcTssK10WsiAp4iz7ZlXaHBIuLmk3SIpMycKQACvPfqi
-         p1UIsnupA7e0bfprRqkfWpZqmjayTkn7HDQ/Zm4KiWUnOWcoiVND5GHcZVu2zqqcrbXA
-         nUhJdUv8UihlKaUfZp61L8CmL3Zus3YoWC6weGKepwBje8Y51uJbLCRXH5Gwd/wC/y02
-         wah74eqJ/dudMrp1Xbw6emcMC6hT59flCLiHH3pWNGpgxIAt32D94E5Uc8TcfJxQF5D9
-         r94Q==
+        b=PIlSZIcldy1reFH1QtLwZt/AXIAA3Nw1VN6i75w1VjIc+Wk+TOdMfjuxHtJVAY85V4
+         o3X0yW7UmqdRwbXjXXmHKmcRIBPxV6wYaohED+e0NxDGJd9dNNTlMWSv6+f5uULLkj9Z
+         CBdQR13c4eBntQAApae53TX3tV1hBuyp+4W6W2GKKX7fH0zKkCkA21Un0Cgnnf9Op9Gf
+         J0hK9lTfziqrcZhd9LAjWoHu5ZpvNxGD5VXZiJQqfKhoz1HtgYE+uHZ34f+Oe0wxSyAa
+         Biof/QOLGgf0dimvwR7m8WM55RRFDKLn1EA+/atE1TjZuCJr/OfdUZdHeTpm7qthpgno
+         Odzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=lu0ESmoEirAGPTKwgpLfwGWdXaYghPzLiSl4J7RZpoY=;
+        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
+         :from:dkim-signature;
+        bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
         fh=/wri4R/0U8hg/jjThLb/OkiSRgXx69Qk3HFHqOox+wA=;
-        b=Nz8y+ODbxIidsRYnNAbsw5UIdy6RPb64MVQ8rJgqx2RoVNbgpzVgMBD4wpyboGJdVa
-         aoZ54z5Ee5qSsjAls0RZIueN2qmCY6CEpSoJByxzq4U6ziAXUp56WjEttT4l8nE7/K3N
-         U2J0fk0QQhlark7Xz7HLKhNyELsE++zqGbtg4AeKacwb3/63nhhB4Lwvss+hEC5Oyvf1
-         U4VbKfJyxvNH02M9KSLVFOJ10bBV3Wfy7JhBgJxm8rUSUbtmbQa7Lr8J9ZkQmHjtd6HV
-         FUKB/rEmIJ1lulJDPncOKqavDqqz+6K5ZISIQ8lisjiD5d/T3pca44RrjqWmwI1Th9Wn
-         hP4w==;
+        b=NfxOE6C3Cw/IQl7vR3crbOsjrphHpO31n7Yojdga5mRKDhMHr4YNvHVnIKRmnfj7Bb
+         BhNMukcxWhxw65v9vGDAP5bdJD9d4scilKiwUraKOJbGxoYcSw4LRsxvvGeVsBOCccVk
+         kpvYqP/d6XtB1au/CLOp9ws11QH9tt4nJTYvg4Of1D6frtJeVO3RQwAMjAWqVLBe1cYw
+         QGNoI6CxEgRUvfgnDC8O2GOgdIGuySP2qIKcdcqe+XDKhDG90cT1+XlDoTFPC235gzZL
+         CRgmETNHOWKBZDFoMkUZD9tUncz93tvg1QO9ETAjSIOw3FXnybtX1FRvT16vS7unpgtc
+         S/WQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798750625; x=1799355425; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lu0ESmoEirAGPTKwgpLfwGWdXaYghPzLiSl4J7RZpoY=;
-        b=WAShTmqg+MBET4dwRFTqUWkXLunUiat6V1n/gQ/ZlLJmLZJf2KUNnKFMO/fgNVER8p
-         i6qnm5oGyC7NsRNt6kYpAANNiugGC+BbvHWEzRQFK15be2zWIBNJJ/T5vHaGq5Ugfl/f
-         x7tRmxH2PAeGgAYax2i33wnk1iQ54xApK1atqxZQ7OUQotvLuuRsvm/i+kfbzEsGdDYP
-         o/qox/Oi+Z167CJM05FmLFGYdmnNZv7G8V9LQKprZb6v1maRy5Ql/8IDqU1B2qrsX+HA
-         le7g4jG+8i3cdl5r+UjcjO46i3lCabn+FxpkkxWCcxhSdJJREyFuQyyags690ii4Awhv
-         sQcQ==
+        d=gmail.com; s=20260707; t=1798750645; x=1799355445; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
+        b=PmNr+aARSUh4unrVI5RQFEwqYYV3tNB65NbZVjoKz0QWJdEX7JZ33qQPDnPg8m/PQm
+         kLkhq4NEJ5sX59kuJfkk4yQC/yvOKIApPXILq5hhGmuhycY7fE9jUkdR4OJ1aG2iNQm5
+         2dqJFTK9yyj6TJ77PXwu/9KXd5mBnzR1HO1K0NiRMaD8fMXgHlOtUO0fzMYf6IA4HWD7
+         FmANpdKaXC/stGP1uSp+51h+pTfON8yZwxftJPAHDKBMR5Qd1gaPNt3oVGPxTomBO0la
+         tj4uQFApEtrrKTsXK42LBbwAG5uLZyeLlXc6Q/iwvJGnRHPZ3J8ppaNJ67aaCZ79yeuu
+         7Wpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750625; x=1799355425;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lu0ESmoEirAGPTKwgpLfwGWdXaYghPzLiSl4J7RZpoY=;
-        b=DMgzzl+zzLjZsxtsG5dKN+A4GTHzv0xLj4rjmSzcFxdtLzhJcJyW44XiCi3ypcDoMv
-         C/hUDy8CP7vhp36nOxlD850t0o2mR84V5NCOV5RNG3IbRJXE8PVGgRZtKkbQ51nnlS3z
-         aHYBDCTe5yNcdyKZiX7C40N7InDZXGi5RPgUP1sqhNqEruNxN/ebw7EAw5PAon7MapJ8
-         epih3+rhCL22rAerPYeR5M1d0w5m9DPEUw/IPGnw1BlSk7MocPSeh4IUQcFmzaHkHJJw
-         QCXRepoKHOj7HMhZ9wKCfUG7/wBtOyOWBO731aLKfwdxAy+UOha/DIGZD3P4p7O141r5
-         LqEQ==
-X-Gm-Message-State: AB4q+uE/0ydwB83/vB1feu8oyUg0DGb0TGR0nJgfE85xao1CBx7blyTU
-	mwoxu10abNMKwpMXU3Rtj7pjK8rddBRnWTW1SC9kgNA01Hf2zG8kymbWhPbBnUcPJlFXdeQXU/z
-	G+/Nl6wCM/ZRgBocoNVl5V0CDkG2zXm8=
-X-Gm-Gg: AZFdTZeab5ec3ogvN7HDF/R/0XkajmOgFk/b2utGG3k0V4vmB5iXIziflXv/GpShn24
-	XZ/ZtTRxmbNLtlzkCLaV6hlmT0mInZ3EpGfh351IHX5CBXDynePOUyNQ0zlxAK+f0RGivPjfj0+
-	kxhcAIvxh8785tN6TKkiYbqzpyNkZS1CGWP6VdhTpW7/RM3gIkQWQcChJUG/XfWX20/F+mzWAJk
-	vRApr2lvYvIuqWNFNIxyH0Bcn/FzxsoT1H3Ja930yhhiPlNtnG/n9qPl/Qe2rCrbmbefXZ9WiFf
-	wTqryyK3h9464CwOofGO4mzbu+JsRgCmhSEUs6l2+ZMBoHcHAukvDCwbViTBXwjhieakaAuyUrk
-	KLu7E7Fo8+mx6t4MFRODv1b+TYgTVKiaCg1WtoY7JelgRILkvTEjVkPNOzZxA4LW6mpEE580D6L
-	DJqyvsimL/upgRr/kH+/E5PSXn1frLTGsStdBEhYpvnT4mr1nMAX7GfpO/HVLNGw/bvFPRdYKQo
-	qudT4aiiTzQNr8sovtm2lSZ+JRSdiHhMBg=
-X-Received: by 2002:a05:690e:1489:b0:681:e6d2:be0b with SMTP id
- 956f58d0204a3-6820eb89680mr7899089d50.116.1798750625036; Thu, 31 Dec 2026
- 12:57:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798750645; x=1799355445;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
+        b=1d5y5xKZnze6SsWWfbPRwIliOIH+Mqn9g0oMLvyRgxZOL2YCCSanHLbBczzKoY6u+o
+         Edbwmkv8C8b2dL36ssqvsnQ+cacL+XMWHjGAoXP0lmASfznsaw7ffttgICVP9ZNB2VD5
+         mXPhja1U2nunSdUvf5q3KrXVgF/s4eukM9w7vx4O+y8Ud7Y8F4Tn1bs/YwUZsJsx3Qxy
+         w3lAuOe7qI3+Oe9Mcnf3yaCN2kMDa7DMb9LWqYlK+1c9xHohYG5XMreNTLWAb/WzTxw5
+         TXUISgNnyy2koCWJku/KgBc89HXmPA0YePHSuBqjCixPGoFrClpUViAO6WtvQt29l5m+
+         dVBw==
+X-Gm-Message-State: AB4q+uG9OgvgV4IBAzk1PXv0jpEzqwwf49kZ+GUCjOu90auHUkXCzgkn
+	RBCDL1bKuK7VPUI8fmbffQkq4toOslDYjg5AjssnWGZLNGDIzVgVCsAB5oC/1jr9dqkVTnZeDPI
+	DqT7vafE6KZuEiSxFK9igU/9jxNVlKDQ=
+X-Gm-Gg: AZFdTZcdtvnqjG1SD6Dyr1UV8EipM1as3kVdwFtL8zPaEZetGIKb/OpS35sd5JO/ui1
+	6wA6+yjx5Wx3khtKN4brnyDjJtajp56hfmvmdxWHK42ZEGaRqle9LZPd7uNyxmcJg8yPeuCMyna
+	jw9g+xYIPF+YolzKonV6+HcKncTOBkK+4qjnNG0njHAAYTifKtYZ2vmgNKUsV/3apO4ASgr+22h
+	GeyAl9/OSwgnTHIg8FZSPoPImnORjODJhC55OWaUCiK1LlZifs86YeTRQ6eP549TUitghbqxyKO
+	ZEiTzR5mwnE/SJj17UCE8xSbOgB+WbABG2+zYtag4TkSIFrTNVhQfwVJEW3Od8BYppc/d/c+J98
+	pHYdnWhMYG/q7HxrMdC8M5C1zjqbs6EBGi3hqJKyobcHDWHM8LJQHfDPC4iSz63NIaqHmAmymt7
+	TaX1oU5bgTYjn7vu+YurIX+3pWqZvsHHiBHrLyNOhuGyF4rmNqe1paKL7iU3RIkgFOorCR05f0t
+	SSR7o15WsK+uZQL7YSGysUwrgdhj4BTS30=
+X-Received: by 2002:a05:690e:80f:20b0:67c:1268:ca92 with SMTP id
+ 956f58d0204a3-6820e9a15cbmr4551918d50.2.1798750644825; Thu, 31 Dec 2026
+ 12:57:24 -0800 (PST)
 Received: from 797543243927 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 14:57:04 -0600
+ HTTPREST; Thu, 31 Dec 2026 14:57:23 -0600
 From: EJ Campbell <ej.campbell@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -104,11 +107,12 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 14:57:04 -0600
-X-Gm-Features: Aa3M54pR29dd_9ARI8rU1lwmTeqJYVFOsQYUSRIwNibQu89OQeI6cEvaetyPeHc
-Message-ID: <CABXAF11EZz-DpuSU1Va5ZcSMVAWO+VT1MkeQsabvPV+5qEnWkg@mail.gmail.com>
-Subject: [PATCH 1/2] KVM: x86: Keep a pending PV kick across an async
- page-ready completion
+In-Reply-To: <CABXAF11EZz-DpuSU1Va5ZcSMVAWO+VT1MkeQsabvPV+5qEnWkg@mail.gmail.com>
+References: <CABXAF11EZz-DpuSU1Va5ZcSMVAWO+VT1MkeQsabvPV+5qEnWkg@mail.gmail.com>
+Date: Thu, 31 Dec 2026 14:57:23 -0600
+X-Gm-Features: Aa3M54qTThKmy22g09pKodj_DcArFVHJLx5wm_GMMxpJTs4--cgZbc_pBUYrwVc
+Message-ID: <CABXAF11ewUhLkPQtzJ4WQGH99ZJSPANvju0NX6q9FQ4cKnEAiw@mail.gmail.com>
+Subject: [PATCH 2/2] KVM: selftests: Test that a PV kick survives an async page-ready
 To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, x86@kernel.org, 
@@ -117,95 +121,215 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Jim Mattson <jmattson@google.com>, Shuah Khan <shuah@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-Don't call kvm_set_mp_state() from kvm_arch_async_page_present() if the
-vCPU is already runnable. The call also clears pv_unhalted, which drops a
-PV kick (KVM_HC_KICK_CPU) that the vCPU has not used yet.
+Kick a vCPU while a page it touched is missing in the host, and then
+provide the page. The vCPU then executes HLT with interrupts disabled,
+and the kick must keep that HLT from blocking.
 
-A PV spinlock waiter checks the lock and then executes HLT. If the lock
-holder kicks it in between, pv_unhalted remembers the kick and the HLT
-does not block.
+The bug only shows if KVM handles the completion before the vCPU executes
+HLT, so the test tries 100 pages to hit that order.
 
-If KVM handles the completion of an async page fault after the kick but
-before the HLT, it clears pv_unhalted and the HLT blocks. With interrupts
-disabled, the waiter can't be woken by a maskable interrupt, and a CPU
-that waits for it to handle an IPI can spin forever.
+Without the previous patch, the vCPU stays halted at the first or second
+page in each of ten runs on an Intel Xeon Platinum 8259CL. With it, all ten
+runs pass.
 
-This also affects guests that have not enabled async page faults. KVM
-blocks their vCPU through apf.halted while the page is missing, with
-mp_state still RUNNABLE, and handles the completion in the same function.
-
-During KVM_RUN, the vCPU is always runnable at this point, so the call
-only clears pv_unhalted. Keep it for a write to MSR_KVM_ASYNC_PF_ACK from
-userspace, which can find a vCPU that isn't runnable.
-
-This happened on an oversubscribed host, with guests restored from a
-snapshot through userfaultfd. They take many async page faults right after
-the restore, and 26 of 900 guests with two vCPUs hung. This is the trace of
-a guest that hung:
-
-  vcpu0 kvm_hypercall       nr 0x5 a0 0x0 a1 0x1      (KVM_HC_KICK_CPU)
-  vcpu0 kvm_apic_accept_irq apicid 1 vec 0 (Res3|edge)
-  vcpu1 kvm_async_pf_ready  token 0xe9001 gva 0x4e4cd20
-  vcpu1 kvm_exit            reason HLT
-  (no kvm_vcpu_wakeup for vcpu1)
-
-The next patch adds a selftest, which fails without this change.
-
-A kick now stays pending until the next HLT, as it did before the commit
-below. Until then, KVM retries an access to a missing page instead of
-blocking the vCPU.
-
-Fixes: e9cb61055fee ("KVM: x86: Clear pv_unhalted on all transitions
-to KVM_MP_STATE_RUNNABLE")
-Cc: stable@vger.kernel.org
 Signed-off-by: EJ Campbell <ej.campbell@gmail.com>
 ---
-Claude found the cause, and wrote and tested this patch. I reviewed all of
-it.
+Claude wrote this test. I reviewed all of it.
 
-I tested the series on bare metal, on an Intel Xeon Platinum 8259CL running
-the kernel it applies to, with and without the patch:
-- The selftest in 2/2 fails 10/10 without the patch and passes 10/10 with
-  it.
-- I restored 900 guests with two vCPUs, 100 at a time, while all 96 CPUs
-  were busy. Without the patch, 26 of them hung. With it, none did.
-- The 114 other KVM selftests I ran give the same results with and without
-  the patch: 90 pass and 24 are skipped.
-- KVM-unit-tests also gives the same results: 64 pass and 24 are skipped.
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/x86/pv_kick_async_pf_test.c | 165 ++++++++++++++++++
+ 2 files changed, 166 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
 
-With NUMA balancing on, mmu_stress_test took longer than the 2 minutes I
-gave it, with and without the patch, and it held up the tests after it. I
-ran those tests again with NUMA balancing off, and all of them passed. The
-numbers above include that.
-
-I also tested an earlier version of the series on an AMD EPYC 9R45 with
-Ubuntu's 7.0.0-1021-aws kernel. The new selftest fails 10/10 without the
-patch and passes 10/10 with it. The 114 other KVM selftests and
-KVM-unit-tests give the same results with and without the patch.
-
- arch/x86/kvm/x86.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 8633f92d4d64..10ba5be5bd5c 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -10675,7 +10675,13 @@ void kvm_arch_async_page_present(struct kvm_vcpu *vcpu,
- 	}
-
- 	vcpu->arch.apf.halted = false;
--	kvm_set_mp_state(vcpu, KVM_MP_STATE_RUNNABLE);
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm
+b/tools/testing/selftests/kvm/Makefile.kvm
+index 68da5c6cdc43..29bc4f935520 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -121,6 +121,7 @@ TEST_GEN_PROGS_x86 += x86/pmu_counters_test
+ TEST_GEN_PROGS_x86 += x86/pmu_event_filter_test
+ TEST_GEN_PROGS_x86 += x86/private_mem_conversions_test
+ TEST_GEN_PROGS_x86 += x86/private_mem_kvm_exits_test
++TEST_GEN_PROGS_x86 += x86/pv_kick_async_pf_test
+ TEST_GEN_PROGS_x86 += x86/save_restore_pf_stress_test
+ TEST_GEN_PROGS_x86 += x86/set_boot_cpu_id
+ TEST_GEN_PROGS_x86 += x86/set_sregs_test
+diff --git a/tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
+b/tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
+new file mode 100644
+index 000000000000..8755e643babf
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
+@@ -0,0 +1,165 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Completing an async page fault must not clear a pending PV kick.
++ *
++ * The waiter touches a page that is missing in the host, and the kicker kicks
++ * it before the page arrives.  The waiter then halts with interrupts disabled,
++ * and the kick must keep that HLT from blocking.
++ *
++ * The waiter can also reach HLT before KVM handles the completion.  That HLT
++ * consumes the kick and nothing is lost, so try with many pages.
++ */
++#include <errno.h>
++#include <fcntl.h>
++#include <linux/kvm_para.h>
++#include <linux/userfaultfd.h>
++#include <pthread.h>
++#include <semaphore.h>
++#include <sys/ioctl.h>
++#include <sys/syscall.h>
++#include <time.h>
++#include <unistd.h>
 +
-+	/*
-+	 * Don't touch an already runnable vCPU: kvm_set_mp_state() would clear
-+	 * pv_unhalted and drop a PV kick meant for the vCPU's next HLT.
-+	 */
-+	if (vcpu->arch.mp_state != KVM_MP_STATE_RUNNABLE)
-+		kvm_set_mp_state(vcpu, KVM_MP_STATE_RUNNABLE);
- }
-
- void kvm_arch_async_page_present_queued(struct kvm_vcpu *vcpu)
-
-base-commit: 692aec42b44998269c8c70b6160b127308bc9114
++#include "kvm_syscalls.h"
++#include "kvm_util.h"
++#include "processor.h"
++#include "test_util.h"
++#include "ucall_common.h"
++#include "userfaultfd_util.h"
++
++#define MISSING_GPA		0xc0000000ul
++#define MISSING_SLOT		1
++#define NR_PAGES		100
++#define TIMEOUT_SEC		30
++
++static sem_t fault_pending, kicked, waiter_done;
++
++static void guest_waiter(void)
++{
++	int i;
++
++	for (i = 0; i < NR_PAGES; i++) {
++		/* KVM only does async page faults if interrupts are enabled. */
++		sti_nop();
++		READ_ONCE(*(u64 *)(MISSING_GPA + i * PAGE_SIZE));
++		cli();
++		asm volatile("hlt");
++	}
++	GUEST_DONE();
++}
++
++static void guest_kicker(u64 apic_id)
++{
++	for (;;) {
++		GUEST_ASSERT_EQ(kvm_hypercall(KVM_HC_KICK_CPU, 0, apic_id, 0, 0), 0);
++		GUEST_SYNC(0);
++	}
++}
++
++static int provide_page_after_kick(int uffd_mode, int uffd, struct
+uffd_msg *msg)
++{
++	static char page[PAGE_SIZE] __aligned(PAGE_SIZE);
++	struct uffdio_copy copy = {
++		.dst = msg->arg.pagefault.address,
++		.src = (unsigned long)page,
++		.len = PAGE_SIZE,
++	};
++
++	sem_post(&fault_pending);
++	while (sem_wait(&kicked))
++		TEST_ASSERT(errno == EINTR, "sem_wait() failed, errno = %d", errno);
++	TEST_ASSERT(!ioctl(uffd, UFFDIO_COPY, &copy), "UFFDIO_COPY failed,
+errno = %d", errno);
++	return 0;
++}
++
++static void run_to_ucall(struct kvm_vcpu *vcpu, u64 expected)
++{
++	struct ucall uc;
++	u64 cmd;
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++	cmd = get_ucall(vcpu, &uc);
++	if (cmd == UCALL_ABORT)
++		REPORT_GUEST_ASSERT(uc);
++	TEST_ASSERT_EQ(cmd, expected);
++}
++
++static void *waiter_thread(void *vcpu)
++{
++	run_to_ucall(vcpu, UCALL_DONE);
++	sem_post(&waiter_done);
++	return NULL;
++}
++
++/* Wait for something that the waiter only does if its last HLT returned. */
++static void wait_for_waiter(sem_t *sem, int nr_halts)
++{
++	struct timespec deadline;
++	int r;
++
++	clock_gettime(CLOCK_REALTIME, &deadline);
++	deadline.tv_sec += TIMEOUT_SEC;
++	do {
++		r = sem_timedwait(sem, &deadline);
++	} while (r && errno == EINTR);
++
++	TEST_ASSERT(!r || errno == ETIMEDOUT, "sem_timedwait() failed, errno
+= %d", errno);
++	TEST_ASSERT(!r || nr_halts, "No fault on the first page after %d s",
+TIMEOUT_SEC);
++	TEST_ASSERT(!r, "No progress after kick %d for %d s",
++		    nr_halts, TIMEOUT_SEC);
++}
++
++/* KVM resolves async page faults in a worker, so user mode only
+isn't enough. */
++static void require_uffd_for_kernel_faults(void)
++{
++	int uffd = syscall(__NR_userfaultfd, O_CLOEXEC | O_NONBLOCK);
++
++	__TEST_REQUIRE(uffd >= 0 || (errno != EPERM && errno != ENOSYS),
++		       "userfaultfd isn't available for kernel faults, errno = %d", errno);
++	if (uffd >= 0)
++		close(uffd);
++}
++
++int main(void)
++{
++	struct kvm_vcpu *vcpus[2], *waiter, *kicker;
++	struct uffd_desc *uffd;
++	pthread_t thread;
++	struct kvm_vm *vm;
++	int i;
++
++	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_KVM_PV_UNHALT));
++	require_uffd_for_kernel_faults();
++
++	vm = vm_create_with_vcpus(2, guest_waiter, vcpus);
++	waiter = vcpus[0];
++	kicker = vcpus[1];
++	vcpu_arch_set_entry_point(kicker, guest_kicker);
++	vcpu_args_set(kicker, 1, (u64)waiter->id);
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, MISSING_GPA,
++				    MISSING_SLOT, NR_PAGES, 0);
++	virt_map(vm, MISSING_GPA, MISSING_GPA, NR_PAGES);
++
++	sem_init(&fault_pending, 0, 0);
++	sem_init(&kicked, 0, 0);
++	sem_init(&waiter_done, 0, 0);
++	uffd = uffd_setup_demand_paging(UFFDIO_REGISTER_MODE_MISSING, 0,
++					addr_gpa2hva(vm, MISSING_GPA),
++					NR_PAGES * PAGE_SIZE, 1,
++					provide_page_after_kick);
++
++	kvm_pthread_create(&thread, NULL, waiter_thread, waiter);
++	for (i = 0; i < NR_PAGES; i++) {
++		wait_for_waiter(&fault_pending, i);
++		run_to_ucall(kicker, UCALL_SYNC);
++		sem_post(&kicked);
++	}
++	wait_for_waiter(&waiter_done, NR_PAGES);
++
++	kvm_pthread_join(thread, NULL);
++	uffd_stop_demand_paging(uffd);
++	kvm_vm_free(vm);
++	return 0;
++}
 -- 
 2.43.0
