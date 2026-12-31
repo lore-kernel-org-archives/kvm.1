@@ -1,93 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798715600;
-	b=bROfcy5MD2Wd+kyoHLo1MMyn6a3TVicNn3o+k/y08+7481jmI8mHpAPRnHNeg5SdJTdj
-	 53R5c44RrG9tzpdrGj9yGQmcgipNXyDL+IY0bkoH2G+5UaUgDxj2tET7XPusTfCASLtGW
-	 /Kj30DR1xrmv2dLbBauIMM4ECxFLCCxl/Eb9AoCjmBOFnMTlj4rFHg3teqMsCZDDKPQUS
-	 wb+xJs34O2jFLXmSmNNTzIqx4loUMeN3KxYTyAEt/DJ5KYPe/EPiWtc24iN+upA0L4dD/
-	 vGJOfwMroLBZBUPg32GAv41BX3JiTr3ZUb5FOJ5aJ2fyw0/2tjrBNfphwEyY1mQIcEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798715600;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YcrktZtIMV9FTy8/hS5oHlcoNSfZwag4wZFESCMQ8d8=;
-	b=nEBEaWazmXXbqf2VuU2MJjLrkvU5yitzax+xQqrnUoUk9wNqTuT0syeTLVzpZIthIsOH
-	 KiwQ0fnYcOFsrsB6fpR0JtRC6rZRQu7QxucA1JPK9sf1dcSH87W2bB/eeahKQ3GNAvPdS
-	 E08eXLDV7yOQfwj09EE2G8c1j+8NL6nA/0LmCAFo02tHPEjhYOBwWsGWzaUbDujZehB4p
-	 cx+zrhWKAcWP1MOEMLSAJmN5OoSI9B2XuxSQpLIHy/BiDmcGaJGJPjHhCNpbJ4LjYnPbJ
-	 c76M3LP/06DBxnZw0IAEUh4BqB764Ngc2dk35gmy++0KJaG3l3jZDbKKoSYbanVbX1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=B4caWO6+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.25
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011025.outbound.protection.outlook.com [52.103.43.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798716113;
+	b=WgmLYkpLqioz/D+zL1oan1PRvbixh8P7Q4K+k2fD+c1/1n9gNBlEUIpDs0Tq+x3PPMy3
+	 7EdYs6fTBD8aPfEKw92YZnPZQXxPFx0XIkBHt1zXuZ7KaM2WTf12sdHz7MSqbPyJnVTS5
+	 Zl6/FIxPmPIKkzeHbQiXF0sEgzFSqL1e18PJrC0QDKMZQlBJ0nqDTe2X//THYkuZoDiRU
+	 5Io2tvzBq4Zs4bA2SfCCK1b0wUeyHTiRn9pOa3wptmtJadn8XBKYVB/xBlA9QYghfoiAK
+	 jrIZGPP3zBvh/fw4DgQM/EaazV7SKH3kbKnmic8PvXPj9gLaajoC62cgPwxrt7UUoKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716113;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=T5+DYX4UpAkaBF9FdwshqAsDOynfIDF8DvCMyEB+hKw=;
+	b=1qv6GS68X4L7zvJzmowY21sfhrO5PZk2fIhcXPv3oOra7n7MNVkpIcRMBx5FQgA5e/dS
+	 aR3VxAV1XqgOgT9xI66wjoJ2zlq8w6WJ0eBqfHAwXONAB+iaBdVML8YEW9eSePxIsCNqG
+	 t96Y7zMbe1m9D/bhgrTUU7OHz9Ez1Jjw0dZwwicFV+JrPP+eZaI0AOg/b/F/iWc3A3Y28
+	 HLaG1xGfZ/n9LR7amLPtRLxtbgxZ889/A/lwBUY/YBI3Q9BMmxMFiKcUqgjgjrwzEVYj/
+	 I1DIwo2E7g8RByWfTZEun+teo6igRqk/d9mrXiYrgQdwOr+jKmLdA8XwDqqOmuGnpIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPI5yGXi;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3835D606A31F;
-	Thu, 31 Dec 2026 11:13:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3835D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABE4606A31F
+	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 11:21:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EABE4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=B4caWO6+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iYoSm/3a4UfM7SkOZamJLsXMk4vb58mk2ObIjBMJDgXvsazE6Wc+R2tsgXbsbx+huFACt+XydFuvRA88nu91VB88Mr47wlpB2+jYSeYsx9fcgmE4uSUokK31ink7D3RddsDcR77DbfxZHm+5QXmvdIlQNHKRaTMCWOc1mr/L0IXyUPjToLvFKL1eFFQoFwYtLrZWhaMY/34LftXTtnSfOu/Sll044Lgk/Bb10PfcjIQH0oCxCEWFIEMnl3y++hssAa6+X3ThmWrqCJhOR8nshPUnJAoava4tFJg2cZEHBtkCSfXXoKOqyoUyOqLq5o2r8InBBn8VTkt+EiZ7S3f+vA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YcrktZtIMV9FTy8/hS5oHlcoNSfZwag4wZFESCMQ8d8=;
- b=mGGKQTK64t/fqFIc1PKO+PvLLaLaeZlDo7aFzAEoHgoGLUU8SOzt4YjX0I7EiUONUz7O2eLYuHPc544rXHYeXM7nranSgj/GHF/+PNitXR/2DYYHyDqqsbua6CsoagIrMzbGXRbSWsJ/IyAKPcA22TBFdOa0zfvO+e77C6lZ+41F+3flCQfq+mAKvxPtvRti994lRMMZUGkPY46vtJyNL7AYyH/AjgGYmbx7Y+HQtUXt0i7V6XgZUXVMN/E97CtsKeiamlsSneApSCmrKznWwVQWramxlk/gFhxzfdM0yzoHv8kr5gdFILxlm+It0PzvOdmrBaTMUpCUV1u+vTmcCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YcrktZtIMV9FTy8/hS5oHlcoNSfZwag4wZFESCMQ8d8=;
- b=B4caWO6+YZuw+Ytsszi6OMdNzQU4VCUW919s1xfOkYDUQ0nVu4zqvZFQIfBoEmMbp6rg8+9NVSh7OYcCiWpdFYsT+tzZc76PPW7xJbZug3z/YNbH3CS/vycGs2E8N0xGmdThqKGO5ii6ZlbkgeiSVQEqIbLT5szDyWLVcINkYRWd4i3qcbU8BoAgcsDY2Rev0mzpO20xnk6wxPCrtuB3GwyE0gCd4D/UULNPWhaRpIdaojTaL2JLj/o0NrvRGGDeb1TBOVmHDPnKSh29Fc10RdGBPhgogcyWLIhtQxWj2Q8mcXjSrsXLFzty1CYz/eotxtPPXRBdFE90DjKNwLmrig==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TYCPR01MB8294.jpnprd01.prod.outlook.com (2603:1096:400:15a::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 11:13:16 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0779.010; Thu, 31 Dec 2026
- 11:13:16 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH v3] vhost_net: do not busy poll a virtqueue without a backend
-Message-ID:
- <OS3PR01MB10251BE22A23870BF6C6A8092E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "=?utf-8?Q?=C3=96mer_Mete_Kaya?=" <omermetekaya0@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	<netdev@vger.kernel.org>
-In-Reply-To: <20261231093431.296805-1-omermetekaya0@gmail.com>
-References: <20261231093431.296805-1-omermetekaya0@gmail.com>
-Date: Thu, 31 Dec 2026 11:13:11 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0041.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:4::7)
- To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <fa7c9e9c-2ef3-4edd-93c3-7b96ddd1dcf7@milk.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPI5yGXi
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so53548945e9.3
+        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 03:21:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798716111; x=1799320911; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T5+DYX4UpAkaBF9FdwshqAsDOynfIDF8DvCMyEB+hKw=;
+        b=lPI5yGXihlnRhii0LRqmIw5uj3zOnhiUTBmP7GMUt5u5sFsAYYViFO7X4ilZRMIqkH
+         oqZEMz2qQJiwSZLrhcB9TPHuX3wqUHLAIdKPH9USGbwLGasy787GPz5xbdO7dvz4GNF3
+         Ks/Tzsbav5bL9F9oL2g9gFJ+C5hRXAg3PkMArknbCmS3bDptqB21LBGMX5r2MywnOJWB
+         qmDLNYTd8vZ5cEZxSOidFeh2z2rB29rlNZdoKjrkxaezhq1yRsxh+RA4xbOHUor5k8oi
+         rdVe5ywnFuJnC8ox0Hs4xxv3rncYNbLI0CcjLPONaRLynKVwSLAcfAeMfWTRGOC3LyuL
+         xXag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798716111; x=1799320911;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T5+DYX4UpAkaBF9FdwshqAsDOynfIDF8DvCMyEB+hKw=;
+        b=zpzLv7Xv/RzQAmpkKSEemNnSqVAAMZXXGRiM/aYquMj5752iolNBW8ZpRdQJUjISbL
+         zyGVy9a6dO98fps4zsp2vJcT9q2l1/2npuPfBkzQA5ZuGDHr9HyjwQqTzFsV6RHwkgFa
+         ND/A4r5RzvpQInDbU3rl1VUokIh6JE8qJtzrEojMNvtdvklKLMM2a30UkRXWAaOavxxx
+         eqOv6ioeWlppGI/yxioMO42mSvZj/9V52YdGvYjEoGUjMozbUPdJR+2VN15lRkN6ivX0
+         vR94u4OtOJcF3NPb4BkJ3tDuN3L342Xdu7enQkbjexXr8VmW4D+kGlo8Ng35bgF5ZhXz
+         aMDw==
+X-Forwarded-Encrypted: i=1; AL+hErEpOPdFSaXImXZGbINRbLpOvwGjIDrAVlS8XMYrZBTxj+tTmbI1BaLLA/iTT3mssvjSlgM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFkcpbW0d9YZcngr0LcbwUl5s+nJwl1ihwPrA+OuFW3tvplZuT
+	gscSIDDHbGKxXlSAbXYWN4PLVV3bwZ6FW8vMIQ+WO571uUt4/rdI5D8L
+X-Gm-Gg: AZFdTZexdMcQjLQ5DqBzgYe5pzxv3AFk57M/qzoopRkQ98v6ZI+vra/1r3+cWC6eIKV
+	yh1gt/K6ULR5U3QpCGE+E0w/oGW8anhS6wzGGw9+nE7zcmHhZsAarUoWvwjhxFDkrJBt44w3bhv
+	5lQc3ixqchDvXqJXSNbfDlbQnzKAYcLyXVvMkwfORujtJow5jBlo3Fjl6KnjSYQ4dKORhXVEAJM
+	x4/VkkyRbVySVDF0ZacGU8szbVp0MO3v++3BAqVaMZt8tT+u03eW0pPIi/HxT3rPXOpOJnD6sn9
+	R+yNFbkE4KIKjNqAI8sTzr5OnpAF1t2i693j6PjXJ52Y10QrTYIFLFs6CWFaXIkjjB+9by6FQer
+	6AOddN+OV5J+tVyPFecfhyqEW9tvy3gUFfIz9/loE+MR/Mfw8hqKIIQHNgqYwCaJ3OY5eHY59Cl
+	dTaaAP6WWRTAkGI1qQvQPY348aYb88bZbpthUaC9KCynsq1nDxBk8zEL93aVbphqlByPuFGHtHk
+	DqbFJSGVMvTBDfOrvfu5WkbxZ2t4j5I90CFaXrgkO6G4A5rZZ0JzyclODMwO70hI9WU/97z7lJ9
+	y19l/0XSSATTsK782doMf+ahWu6CLFN8+A4VOcOTMn56EYUAnzEKm6a7IaIH
+X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdcf8b89fdmr477436715e9.29.1798716111228;
+        Thu, 31 Dec 2026 03:21:51 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm612500255e9.3.2026.12.31.03.21.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 03:21:50 -0800 (PST)
+Message-ID: <cd487c8e-79a8-4bb1-97e2-268e5088859a@gmail.com>
+Date: Thu, 31 Dec 2026 14:21:49 +0300
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,186 +92,124 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYCPR01MB8294:EE_
-X-MS-Office365-Filtering-Correlation-Id: 36b8ee60-e06f-4e75-7380-08df672f1116
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|41001999006|15080799012|12121999013|25010399006|51005399006|23021999003|13031999006|261223233016899003|8060799015|25031999004|5072599009|6090799003|22091999003|24121999003|19110799012|24021099003|55001999006|1602099012|40105399003|4302099013|3412199025|10035399007|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?Rno4Y05XZGQzZVl6NHhDWjJ3V2xoaGdhWUpFZEpSQ0ZFSXF6ZXhIblNYbVVp?=
- =?utf-8?B?VE9HSnRBOXQxVU9PbjVJUm9YV1BhQm1oeGJzdlVFdHY4T29UM1VRMnNLRlZL?=
- =?utf-8?B?bXEyZFVHR0c1Zk9TZUZkR2dhUXd2ckRyZituVXIwTXZnOTdDaGZLNFNjb05U?=
- =?utf-8?B?Q0VEUEF5WG5XSkRjMmNjcnBUZjk3cms3RjBsczh0NlY3aUJJMG1WRTNRQldI?=
- =?utf-8?B?OEQxSzl5WUJURHZIVDcrYWlxbkhIN0hhUGFjd3BrN1E2M283NjZ6eDVvL1VO?=
- =?utf-8?B?RGpDcG40MWFqWFZHcklHdzBhNGN0OXFDVjRIMXFyYi9jbm9VdXNBaU9JN21J?=
- =?utf-8?B?bUFvdlNFYzJ4ZjFBZ2UxRnF0NlRTWTNFZGtUMGR2YjRybzRpMXdpbXBHa1M0?=
- =?utf-8?B?aU14a002UGQzM05kZjJiQ1gxWkREbmt5UHV5UXVkeW9XNXBQNklGZk53MVVr?=
- =?utf-8?B?bUtabm1FeXFkcjZPc1N4MzRJRVFGSUF4MVJKWGV6Z0ZaUGxtZVJtYVFSRVlI?=
- =?utf-8?B?dzljYTFlVUt4WGlsL21QdXdjYVhCbFlYVzN3Q0M3ZDlYSFFvQTVtd2ZyYlJB?=
- =?utf-8?B?UU1yTjFvME9zSVg3RlFSaExGZ09YMXRwU2djUDRjSlkyTkxoSzA4L203VkFt?=
- =?utf-8?B?ZzNOYlNNajZvdkFxdVhLN3Q3V0RkZUpiN1IzSUkyeDA2N0RwbHh5NkJ4cGRD?=
- =?utf-8?B?VFg0NHFUeklvUjVOQnpMRnZSeTV1RUdpaUhiWUduLzlmaWMrVk5VYzNwSkxD?=
- =?utf-8?B?K2dvdmxZR3M0aVZ6NjNFRUMzVUYxTlAzUFZpSWlOK0d6YkVKaDA0T29wY0ZL?=
- =?utf-8?B?bFdxekxZNld0TnlCZkh2UlhXMGxncDVKUjJwc1Q2Wk9qeE95ZGNtYjhZM05o?=
- =?utf-8?B?R00wY1ZQOXNXR3lFR0xFcmRCNENsWCtna0JmR0UzWUFkYjZEdmxzTnVya29h?=
- =?utf-8?B?aXdFazc1RW1Bcy9XaFRLTE9XcFl6UG80dTRtU2lseDBCV0JsUUk1R1hBVXNv?=
- =?utf-8?B?SmE4ODROMVh1bjFLS2ZOUE54d00wem1lb2o1U3ZiQ2hJTHM5eUlqOEJPZEhv?=
- =?utf-8?B?NzRadDhlbUk3d1hzTTlvUTI4RnZocGZhdHJYdVV1T3NwV3YrdHR5dFF1OG9N?=
- =?utf-8?B?cUM1VjBjVlp3ZFhENWwyTUx2cXpsL21acEtxZUdvaHpzQjFqR2l6WFgvY0Vr?=
- =?utf-8?B?eUZzdTlxdTQ3Q3RocGx2ck9xMGd0UndDMWZpbXVoK2UzY0dOYmRsSVptZFBh?=
- =?utf-8?B?c1puZlJRR1JCK2l1bjdFb0lqK3Zlc090VWVqMXlGQWc4czFPVXBybURHVVdh?=
- =?utf-8?B?LzM4MCs1TXhoMFhCNys1UTZlbUlIaE1ScnA3RU9EYWp0WGlZdHNORG9wMFFW?=
- =?utf-8?B?dGgrdDFkZmdRczBDN3FDczJCZVRHS0tRWWRpbDB1bnNjRFE1T2xyd0NobGFG?=
- =?utf-8?B?Q1FTTGxoMWl4a2Urb25kK004SUhsaTYwbW03N0xqNHVRQlNwWkZQQWZoTlJj?=
- =?utf-8?B?ZlYzcXVNdUVER25OVTJlTDlpV1FWT2JoNllud2RFNHZTYjZBTmxmQzMwSUtB?=
- =?utf-8?B?eG5TNVpmMHNKaStVYXF3RG5NTHl5OHVlYVlxeVJqOWcwY21LYnhMZFNnRVVY?=
- =?utf-8?Q?pucXtL/3n4/kY29WXbG1x+239KWEp8cN92RMcJnvDoX4=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ODlGdGR1aG9oV1o5ZEU4b2U3dFJ5Sy9GTktvT3RDejRITDdPY29UQUlVcHZx?=
- =?utf-8?B?MWFXSW5jUmhESFZIOVZRSkMrQThia2xMRVhGaXJCc1dHMTcyT0FUd1EwNmEw?=
- =?utf-8?B?a0tmRVpyRnVRMHJONzlhaHhmMHYySVVqQlpHcHhpVDRXUFNOZXJoak1JSWor?=
- =?utf-8?B?dzRscVJtbllDK29WSGVTdFN1V2pFMnNpRG1Zc2hEMTM1SnlmdmtZVEh1TFd6?=
- =?utf-8?B?b1RoYy80NlJ2UUxGSlR4eVNaRlVYWFkvTHNZOUZlWURjOXc0ZXFCdTV0SWZP?=
- =?utf-8?B?U2JTRWxGYks5VmsraXE1WFpyT0RaSkh0NWJBUkhrejlVem9Ca0h3ZWdDQVQy?=
- =?utf-8?B?bVdhZVc3TThQQUNDZ1hWSU9TK29Yd3ZmQm4wejdZMTJLZ0NDOSt0NVFqakxD?=
- =?utf-8?B?Rlk4dHV1Ym1GdUd2dGpsb3g3NklEcVN6YzNXMDN2Z25uZlNxeCtiakwvNGM3?=
- =?utf-8?B?Y0NuUTFuWXg2NXhLWFRTL3VnMmFFd21kTitDYmFVYTBQdTZUVEFScWp2WERj?=
- =?utf-8?B?U2pJVVJOelhCL0dkYXJTUWxRTnhpbzZCMWdjaGdnR0ZnZnpwbnkwQUJIbGZr?=
- =?utf-8?B?RFJCSjhQZytpMG13V2NKd1JEa29QZWJUeFNtL0l1Y2dndlZWbVNkMTY0V3dl?=
- =?utf-8?B?cCsyUnlwRjdiZE9EYWVqYTFEeUJOMi9HOGF0Z3k2bmNKWnA0NVoyU21zMUo2?=
- =?utf-8?B?MlVLN3p6S1R1dUJIL3ZVL1RuZjFIZHJtT0xRUllzOWtubnZKS0RtM3RISUpI?=
- =?utf-8?B?V0NrVm5OL0JqUWtla1dCMXpjaTZtdVNlZndJZmFBRjNpWXJMZHNwbDRRMDc5?=
- =?utf-8?B?NklQb2IxUFEvV3VZS1AvTXV2OXJGKy8yTzdXSFN4SnhHdUVVYkxTS3RkRzhr?=
- =?utf-8?B?VUxHNWRjYnRBc3JEbS94SEJScXBHRnZIS2ZOVG15SFdDaHJFL1NOUGdwWFJV?=
- =?utf-8?B?aGJNcVUyenQxd2E2cFV2Rnp0QmtKNWdkWmVLZkh6N0dhY2NpVTNOdXNkNkZa?=
- =?utf-8?B?Nmw0NkUyUW5YeU1BT3FoM0tzUmc5ekFuN2I2SXZTUDRaYUtpeUlJc0pMQzY0?=
- =?utf-8?B?L3o3OEFNVlQxOXdIdkdDWFI4bFdLcUU5Q1NIVEFEalVPOXlFbkJkSWtzT1Vz?=
- =?utf-8?B?djZQK2pCRlVld0VkS1U2cU14QUQ3eGhOSE1IMis3UWd1S2ZCbVRYMUJxTE9G?=
- =?utf-8?B?S1BKZnl4NjRjcHhOMlJFNkFaNmxUMmtnOWZhMkx1dHdTMno0MDYvOW9iUU8z?=
- =?utf-8?B?N2t2RGQ4NCtMZldyTjlSTmg5UXc5K1RCVjlZcllOYS91T1VLYU1KcHNBaGV3?=
- =?utf-8?B?cjUxbXNVQm5DTkNkMnBGdzY4T0QzM0xSdXFtdDR2ZHg0MEcrTnRDRUtnOEZu?=
- =?utf-8?B?OHJiOXJkVDhKZjdXVDZ2Z1ZJZzlPMHZFM2Z1MVQ5ZjJxc3EvM1QrbkJmbUUv?=
- =?utf-8?B?dG9hV09oMFVSUnhtQ3JZdFIxL0RoSjVQMGUrK2FnSHcyQXFiUWhhQitBb25o?=
- =?utf-8?B?Ym41NFNNbFVDRjlXSnhzb0FSQW1jVngvMnhrMFBid0NadGo3d21uOEVyeHBS?=
- =?utf-8?B?NWMxM3p1Q3grb0x4WmVhQ0xCeE16MjNNb3pEN2E0VEcrV2FVbUtkQmpGbFkr?=
- =?utf-8?B?VzN1RXgyZGZlMHMraGNJdHBWQmxhYkVyMHlrVnpLY0w5QzYxSW5hdjVMaEMz?=
- =?utf-8?B?UlQzSW9lNnJ2UFg4QlF4OHQxdmlzQmNpc3pDT1lnUzNidyszRmlvUFltNFZW?=
- =?utf-8?B?NHc4dGsyUDZURkFuOHdHRGhlbmxmaVovREptc0x0UEFlYkwvODUvbzZVL0Nk?=
- =?utf-8?B?cFRKM0pEc2Zub25FYlV6bGkrR1JvR0V2TU91RlJmQ3QrczRoV2NVdUxURzlD?=
- =?utf-8?B?a0FDanYrODV1YkpTa2xiN3ZFL0s4SGN5dE5zZUFZN1ExMnlRY2REUnhNVFk2?=
- =?utf-8?Q?KN/WttKgF3TL7rEMNiQ1wZ+dkrSoL2wy?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36b8ee60-e06f-4e75-7380-08df672f1116
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 11:13:16.0307
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB8294
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] vhost_net: do not busy poll a virtqueue without a
+ backend
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org
+References: <20261231093431.296805-1-omermetekaya0@gmail.com>
+ <OS3PR01MB10251BE22A23870BF6C6A8092E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <OS3PR01MB10251BE22A23870BF6C6A8092E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> vhost_net_busy_poll() disables and enables notifications on the paired
-> virtqueue without checking that its ring can be used. When polling from
-> the RX path it also reads the avail ring of the TX virtqueue.
->
-> The ring addresses are only validated when a backend is set, so vhost can
-> access a ring that is not in use or was never validated. A backend alone
-> is not enough either: VHOST_SET_FEATURES can clear the ring addresses whe=
-n
-> VIRTIO_F_ACCESS_PLATFORM changes, and with an IOTLB the metadata has to b=
-e
-> prefetched first, as handle_rx() and handle_tx() do for their own ring.
->
-> Leave the paired virtqueue alone in these cases and keep polling the
-> active one.
->
-> Found by Sashiko. Tested in QEMU, 30 runs each:
->
-> - backend on one queue only, both directions: used->flags of the idle rin=
-g
->   is overwritten in all runs without this patch and in none with it
-> - both backends set, ring addresses of the RX queue cleared by enabling
->   VIRTIO_F_ACCESS_PLATFORM: GIOVA 0 is overwritten in all runs without
->   this patch and in none with it
->
-> Busy polling of the active queue still works in all cases.
->
-> Fixes: 030881372460 ("vhost_net: basic polling support")
-I replied to v2 by mistake, the Cc: stable comment applies to v3 too:
-https://lore.kernel.org/all/OS3PR01MB1025169B28D8DE0157E19E476E72FA@OS3PR01=
-MB10251.jpnprd01.prod.outlook.com/
-> Signed-off-by: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
-> ---
-> Changes in v3:
-> - Also check vq_meta_prefetch() on the paired virtqueue, and do not read
->   its avail ring in either direction if it is not usable
->
->  drivers/vhost/net.c |   18 ++++++++++++++----
->  1 file changed, 14 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 2adfe3678f..cc92391525 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -558,6 +558,7 @@ static void vhost_net_busy_poll(struct vhost_net *net=
-,
->  	unsigned long endtime;
->  	struct socket *sock;
->  	struct vhost_virtqueue *vq =3D poll_rx ? tvq : rvq;
-> +	bool ring_ok;
-> =20
->  	/* Try to hold the vq mutex of the paired virtqueue. We can't
->  	 * use mutex_lock() here since we could not guarantee a
-> @@ -566,7 +567,12 @@ static void vhost_net_busy_poll(struct vhost_net *ne=
-t,
->  	if (!mutex_trylock(&vq->mutex))
->  		return;
-> =20
-> -	vhost_disable_notify(&net->dev, vq);
-> +	/* The paired ring may have no backend, or its addresses may have been
-> +	 * invalidated. Only poll the active virtqueue then.
-> +	 */
-> +	ring_ok =3D vhost_vq_get_backend(vq) && vq_meta_prefetch(vq);
-> +	if (ring_ok)
-> +		vhost_disable_notify(&net->dev, vq);
->  	sock =3D vhost_vq_get_backend(rvq);
-> =20
->  	busyloop_timeout =3D poll_rx ? rvq->busyloop_timeout:
-> @@ -581,9 +587,10 @@ static void vhost_net_busy_poll(struct vhost_net *ne=
-t,
->  			break;
->  		}
-> =20
-> -		if ((sock_has_rx_data(sock) &&
-> +		if (((poll_rx || ring_ok) && sock_has_rx_data(sock) &&
->  		     !vhost_vq_avail_empty(&net->dev, rvq)) ||
-> -		    !vhost_vq_avail_empty(&net->dev, tvq))
-> +		    ((!poll_rx || ring_ok) &&
-> +		     !vhost_vq_avail_empty(&net->dev, tvq)))
->  			break;
-> =20
->  		cpu_relax();
-> @@ -591,11 +598,14 @@ static void vhost_net_busy_poll(struct vhost_net *n=
-et,
-> =20
->  	migrate_enable();
-> =20
-> +	if (!ring_ok)
-> +		goto out;
-> +
->  	if (poll_rx || sock_has_rx_data(sock))
->  		vhost_net_busy_poll_try_queue(net, vq);
->  	else if (!poll_rx) /* On tx here, sock has no rx data. */
->  		vhost_enable_notify(&net->dev, rvq);
-> -
-> +out:
->  	mutex_unlock(&vq->mutex);
->  }
-> =20
-> --=20
-> 2.43.0
->
+
+
+On 12/31/26 14:13, Jiaming Fan wrote:
+>> vhost_net_busy_poll() disables and enables notifications on the paired
+>> virtqueue without checking that its ring can be used. When polling from
+>> the RX path it also reads the avail ring of the TX virtqueue.
+>>
+>> The ring addresses are only validated when a backend is set, so vhost can
+>> access a ring that is not in use or was never validated. A backend alone
+>> is not enough either: VHOST_SET_FEATURES can clear the ring addresses when
+>> VIRTIO_F_ACCESS_PLATFORM changes, and with an IOTLB the metadata has to be
+>> prefetched first, as handle_rx() and handle_tx() do for their own ring.
+>>
+>> Leave the paired virtqueue alone in these cases and keep polling the
+>> active one.
+>>
+>> Found by Sashiko. Tested in QEMU, 30 runs each:
+>>
+>> - backend on one queue only, both directions: used->flags of the idle ring
+>>   is overwritten in all runs without this patch and in none with it
+>> - both backends set, ring addresses of the RX queue cleared by enabling
+>>   VIRTIO_F_ACCESS_PLATFORM: GIOVA 0 is overwritten in all runs without
+>>   this patch and in none with it
+>>
+>> Busy polling of the active queue still works in all cases.
+>>
+>> Fixes: 030881372460 ("vhost_net: basic polling support")
+> I replied to v2 by mistake, the Cc: stable comment applies to v3 too:
+> https://lore.kernel.org/all/OS3PR01MB1025169B28D8DE0157E19E476E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com/
+You are right, but they still do backport when I dont Cc: stable, and
+when I did put that for once they told me its overkill, I am not exactly
+sure when to put it or not so... Looks like some bots/automation handles
+it. But yeah I should still add it when it is an "important" fix so I
+can put that and resend after 24h if its not applied yet, thanks for
+reminding.
+
+Cheers.
+
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>> Changes in v3:
+>> - Also check vq_meta_prefetch() on the paired virtqueue, and do not read
+>>   its avail ring in either direction if it is not usable
+>>
+>>  drivers/vhost/net.c |   18 ++++++++++++++----
+>>  1 file changed, 14 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+>> index 2adfe3678f..cc92391525 100644
+>> --- a/drivers/vhost/net.c
+>> +++ b/drivers/vhost/net.c
+>> @@ -558,6 +558,7 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+>>  	unsigned long endtime;
+>>  	struct socket *sock;
+>>  	struct vhost_virtqueue *vq = poll_rx ? tvq : rvq;
+>> +	bool ring_ok;
+>>  
+>>  	/* Try to hold the vq mutex of the paired virtqueue. We can't
+>>  	 * use mutex_lock() here since we could not guarantee a
+>> @@ -566,7 +567,12 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+>>  	if (!mutex_trylock(&vq->mutex))
+>>  		return;
+>>  
+>> -	vhost_disable_notify(&net->dev, vq);
+>> +	/* The paired ring may have no backend, or its addresses may have been
+>> +	 * invalidated. Only poll the active virtqueue then.
+>> +	 */
+>> +	ring_ok = vhost_vq_get_backend(vq) && vq_meta_prefetch(vq);
+>> +	if (ring_ok)
+>> +		vhost_disable_notify(&net->dev, vq);
+>>  	sock = vhost_vq_get_backend(rvq);
+>>  
+>>  	busyloop_timeout = poll_rx ? rvq->busyloop_timeout:
+>> @@ -581,9 +587,10 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+>>  			break;
+>>  		}
+>>  
+>> -		if ((sock_has_rx_data(sock) &&
+>> +		if (((poll_rx || ring_ok) && sock_has_rx_data(sock) &&
+>>  		     !vhost_vq_avail_empty(&net->dev, rvq)) ||
+>> -		    !vhost_vq_avail_empty(&net->dev, tvq))
+>> +		    ((!poll_rx || ring_ok) &&
+>> +		     !vhost_vq_avail_empty(&net->dev, tvq)))
+>>  			break;
+>>  
+>>  		cpu_relax();
+>> @@ -591,11 +598,14 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+>>  
+>>  	migrate_enable();
+>>  
+>> +	if (!ring_ok)
+>> +		goto out;
+>> +
+>>  	if (poll_rx || sock_has_rx_data(sock))
+>>  		vhost_net_busy_poll_try_queue(net, vq);
+>>  	else if (!poll_rx) /* On tx here, sock has no rx data. */
+>>  		vhost_enable_notify(&net->dev, rvq);
+>> -
+>> +out:
+>>  	mutex_unlock(&vq->mutex);
+>>  }
+>>  
+>> -- 
+>> 2.43.0
+>>
+
