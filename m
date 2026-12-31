@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798739740;
-	b=oFvCDCQQVerpBpL7Rh4Vd/CgJgkF81mM2DigJvRc9SgWux0coEHBnmhwJ7Z8+Pf+oP3Z
-	 4+ZRe4bHvMP7KfajKlsXgI+wg5afeuKds3HUBxoQ5r9r/1GZ7wA0OjpBQqt8L4h6sqjYy
-	 T/BPD/ew/JrL+rXdKg+VoXWQhOy9YDss8tTpIp2tx0dV6XdqlR7Iq1s10BB+gXsuwsaO2
-	 mtxV5rb1nUcKSpAn4QcbuQRWFsgeeWsPEsWbq9KxtYgt8CKdthEotAQ9pUyTMr/9/BT1O
-	 La2BKPwK7o/55uSp1w6/Jt2EDUMWrEA7MRgEJkBQKK97wh8gfYeP13CfRfqNPsXwUaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5/uu272YW7Q5Ht4w9N8upiEjxf9A25zkNl6tGakiLJE=;
-	b=2Yk69/ISmnvH7I4wVWjsCuNMmg94TXJZgsPGYMhyNrNpGJXADoo4K1sD185n6m/hcUcp
-	 YZVa+KekeNOmnZn5bMHZH+DNOC5br5gjSyvXOoraUJVjWMfr++3gd+wF0KkeqpIzFGoK/
-	 SgNaejufqUiI+akJauOw/0EI/ZqQrtG0H4e44h32o+BoXJeHqzpYhXtqRp1Zq6X14mPlz
-	 b20OF4sZdmzTEhgSvetLYS7fVqcFGcx2gKKFhN4oaGQ+mbiWS6TBBjg0Vf5xX6Jt5/BiX
-	 Do/4cCwXEGb+rHQIEBQoUmQJg0SYhTjqEKFhQx4wG35hzkIFj38GKtGyUQiYGxeNnHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nnhASFLN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798740459;
+	b=L8My9WHgnx7od3S8a1yKYTY59obxpaGA3mQJR07CgdlEZ5VTvVzvpEWBY3c4asOQEEvM
+	 f72jFSces1oW1tStJVqDQQfZQ2rrZ/juG4jpED9tFg8iJiggsdnLat14P+ocZAksLvGkk
+	 jvikkjzT674fzYsh13NdUuxvU3fMsfjsCrA9WXyp8NXJfri0beOd5r5BJulW+9hzIJHUZ
+	 gGpxiRsgZ5A3XBwy6mOPMn5IAJ1LtxeZmhl9InDJgSv8gExN5mrB9ey8waBlpMryK8lOJ
+	 9TFeYm/vRa+MNBPbIaUxa/+nlUmLSslheKevDFLZ25zraN1YTgW23bcuQLRmAOpXI5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740459;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
+	b=yNPHPB4sxViVXluI35G4eYaLUFNuAls/x2SgH8dTrJ54zMrMN0RU1gpbNY5Nkf5GDAZJ
+	 Nn0SS1TI4KHKY4huC5zwOJ2XTh9354eKYScTnbbRzrBMvZuqrIO6xlDbOG3S0wnpy5aa3
+	 scPI677eQX4elvUWwOzxniVhV1DKmLj4wwVDp831IyzAaZsL9wpACdLMrxLaBahMOo7vl
+	 XHqzRHahbC2AhC4GUwzQj+rOkJobAeKwr2KI6EOQj3lIPOZ3XQmpHRbaXV2WyEZiqVFk5
+	 UZFyoAZD0CB7jwBaRflpbtyBEwWH/0KRz/GFqv3+Cr/KoHfAVcv2UVPDEJ4F3niD87w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C613E606A68B
-	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 17:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C613E606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F37606A683;
+	Thu, 31 Dec 2026 18:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F37606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nnhASFLN
-Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-681dae74a85so3069931d50.1
-        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 09:55:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798739739; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bS5blpd4ruet5O1/w/ruAA3RNT0cyq4JTjPUrGna3AF98+ohCvY34/vrYHMZjt+BLE
-         V/lDvkExNyeqHiCmoqUg1Ibzr4fWyDgCXYcHKMWwWTMLJZE2US+/1PGvwlqzXvyP3Fdm
-         c+0l0IYu1UsBxEYK0r/gpBahM/27IYDFFOF6FAWJdZ1d4rnXrvkAmBsrTWWfOLd6gXWM
-         L+7IW7Lf1x8wdMzwvdcgrqf35+Dl7faN5zcNaJAIaph0JKqg6BRlHfZjvOMW0/xC6Nan
-         /YbasY8hJ8sfnCg2KzJdyWxbjqMxD8KwsUrqroMDufCArBOG5VLVVzeF5skVLMTgNBfj
-         WODg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5/uu272YW7Q5Ht4w9N8upiEjxf9A25zkNl6tGakiLJE=;
-        fh=44gyLKc39o0jVL1oljs/awI0m0f4XWg2UiKVby+dnWc=;
-        b=U7QUE4U/gVMIbtMZCe3SW0aqYLz4xYCZI3swoDyjqyfxuPOgoguIBGmHf5FKDq5ySM
-         QHLSDsTDWAbzuZiInTgvd1SenC8wnQq3PgBul/t6+xLFgrj5tKW6aN4uIOhPKl0Ck9cs
-         ldzOHKPUkRHrlgHRcHgjGqV1FLhOjTZE9vW4VILpU88PNjJ3kZ/7iE0JvXx63+YiANGF
-         3aqIPJDVKvaMVQ10vl4JD4GgCqph5umedWuHR9MJkwC9aZmY5UJcS70XK/FneGteC3e1
-         azYmxqJeiPuXniWcvzEDFNWcfTQBYIjcViv03u3wbHtrdsIPijFQSOq55439V7R3mgZ6
-         XIrQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739739; x=1799344539; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5/uu272YW7Q5Ht4w9N8upiEjxf9A25zkNl6tGakiLJE=;
-        b=nnhASFLNpJ1rOcZe7UOz8iHWHV02g3ol+3Rr7/kdr31zT0Oe1PDBSGETHxFiH3nnrp
-         Cl0akzpEXPbjeaovcLQx2PqSm2ZZpSv2brKJ6qG1rXohW1etd6hOlaCsdk83rxNAWXaE
-         hpeeV+3rO+vS0jZHKiSsrML1kXqG9iX77SZVDQKt7+9dNqr2VwuAm2bpraYGxsHBDpF8
-         AQ1J+boSwPUw8xzykZufRIpRMb+jNvYVBwAKbw+2twzC3Sqgnln3rCWhHjSjaW6P2u89
-         3XKy91beT66toJZiwhcwZAMzy0qVgsppFkKHVj9gQcUsPNZr+lGigGXx1wiMgXT8ieug
-         9PGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739739; x=1799344539;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5/uu272YW7Q5Ht4w9N8upiEjxf9A25zkNl6tGakiLJE=;
-        b=tm/qsEk9Cf1/vLiEByl3aFSxrTJR/0b7+70Kuytm/IQyG/j9XYZSD5yMG948QLe4DZ
-         yeKekjc/OOye5Mo35OmmNyqeDaPkoBvEIJbwteRp6OvmOSnOzIzhmPdysfrh3YtI9tPk
-         38DWRCoCQYEKvyTAJ4CE+pI3ZQV5mIo7Nc0YFk+Wptr4DUN7HWhJ0QeA3F3XIHN5yiIV
-         ON3W5woA20OA5RgIoQgrkcL/d4Oxzv3pmaFSZhobs7P5S+Rf3hfVgJeX6oFNG4PwzY6A
-         h6cy+eCR5MvvtuK/8BAz32NuEdNblyK9PqRypBR7V7Q1cPywPo3ZM8bHqOHICZhbBJwk
-         T3OA==
-X-Forwarded-Encrypted: i=1; AL+hErFe8uuP+5EbajFqzv7Sxds65X+kSDEAHwoeevKDuwz/P9vnqS5Jknm9wg+LI0hNPsxZT6M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfEJgp1OjpfmEp9L2cYWy/SE4ubn9SxKmXl6+laNpYIHPCzYM1
-	BTUC4GbcWobNLwAxlaqeOeCfc90RTnRFEiF3Nq0UdMztLQxrNgA8kQimIqqRXJhaz89R+t6hrvz
-	7RNUvqedjIBbonojnKrBSQ6M0yc5IBks=
-X-Gm-Gg: AZFdTZc5icQQoogWh4foE+jETlJj1hRNlBvbxHF6Raw/Y+klCaAo7r4KD85HcvoltId
-	j78qt9cuRtrsOd+Io2mHEYzGx8tdLl83BO4DdfbfmBDHdSibUoFRIx8UdlSMEnN2HFguVINnnnl
-	IXHLbiXjgwMXFT9+U+96Qrmq1TxmAtps3NagnCpNt5zMbQrTyaINkCbXRgRNy1Ot0Q3hyPDGeUB
-	23WDNEUxVAW5MviL7Bx0/hUtRaw4q2PspDsfuKoGXfEw/SZycTBMLOvjJZWdGUfeWdqetXXkJvp
-	9KeI9BaN6CmOYuuIW+w6qoEmO+Ca2aTQsZM9vCSMemdxtZVuqxSlipdPhGj7HLdde9JLqhRpkI7
-	KOpgi+5md3k4RNoKNmDp0CnJsgl5rp9rK1x1c8hd7G4Izfm5J09eq5is=
-X-Received: by 2002:a05:690e:4006:b0:681:f9b0:30c7 with SMTP id
- 956f58d0204a3-6820eb72bc5mr10525330d50.65.1798739738779; Thu, 31 Dec 2026
- 09:55:38 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
+	s=mail; t=1798740447;
+	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=xxuFU27ugeKHEgNI3PesTVH5ZucyQPaobHZqpxluEs4MmT4Y+BTP/Ra59X1TrkGQN
+	 HhM0ltCzQ6m6759DuCdGOwIIPP0Xwb37pr7PLMJFtZyRYpHmiAKqDfsKeZ1hFrdtmt
+	 +er5xwnkMJn/wpVQy9AjMTE1tjjOZkdJKRbKvxY8=
+Message-ID: <5ee553db5681163417aeaa7b93f5c0131a76f1e1.camel@crapouillou.net>
+Subject: Re: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
+ interrupt registers
+From: Paul Cercueil <paul@crapouillou.net>
+To: =?ISO-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams	 <clrkwllms@kernel.org>, Steven
+ Rostedt <rostedt@goodmis.org>, Peter Zijlstra	 <peterz@infradead.org>, Ingo
+ Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland	 <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,  Jiri Olsa
+ <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+ <adrian.hunter@intel.com>,  James Clark <james.clark@linaro.org>, Florian
+ Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
+ list <bcm-kernel-feedback-list@broadcom.com>, John Crispin
+ <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,  Huacai Chen
+ <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Thomas
+ Gleixner <tglx@kernel.org>,  Radu Rendec <radu@rendec.net>, Linus Walleij
+ <linusw@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, Vladimir Kondratiev	
+ <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT	
+ <gregory.clement@bootlin.com>, =?ISO-8859-1?Q?Beno=EEt?= Monin	
+ <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli
+ <f.fainelli@gmail.com>
+Date: Thu, 31 Dec 2026 19:07:20 +0100
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+	 <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
+ keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
+ LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
+ FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
+ z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
+ +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
+ 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
+ 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
+ 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
+ dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
+ 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
+ rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
+ lBwgAhlGy6nqP7O3u7q23hRU=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,97 +95,50 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230-kvm-pae-root-v1-1-ryingp@gmail.com> <sashiko-outbox-293609@kernel.org>
-In-Reply-To: <sashiko-outbox-293609@kernel.org>
-From: "R. A. Yin" <ryingp@gmail.com>
-Date: Thu, 31 Dec 2026 09:55:26 -0800
-X-Gm-Features: Aa3M54qmIWLEMg3rVabGxHpwmA7Btr5Rk4NLxO0Ze8tODbUtyxDJnBP7K_cXF4E
-Message-ID: <CAJZZNz17XrC2VBvCszV3pde+TGYn5Rr+Vjx7a25TRUxk0jZZBA@mail.gmail.com>
-Subject: Re: [PATCH] KVM: x86/mmu: Don't reuse a root if the new MMU context
- needs PAE roots
-To: sashiko-reviews@lists.linux.dev
-Cc: x86@kernel.org, kvm@vger.kernel.org, 
-	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 9:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: x86/mmu: inaccurate comment on 32-bit nested NPT root role
-> --
->
-> commit 6dcecf5ec029d241552639446f9af72b1d8846dd
-> Author: R. A. Yin <ryingp@gmail.com>
->
-> KVM: x86/mmu: Don't reuse a root if the new MMU context needs PAE roots
->
-> This commit updates fast_pgd_switch() to free the current root and skip
-> searching cached roots when the new MMU context needs a special root
-> (PAE or 32-bit paging), preventing a 4-level nested NPT root from being
-> reused for a PAE L1 without allocating pae_root.
->
-> > diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-> > index a0d608e3fceb1..a45651e04dfa5 100644
-> > --- a/arch/x86/kvm/mmu/mmu.c
-> > +++ b/arch/x86/kvm/mmu/mmu.c
-> > @@ -5339,13 +5339,23 @@ static bool cached_root_find_without_current(st=
-ruct kvm *kvm, struct kvm_mmu *mm
-> >  static bool fast_pgd_switch(struct kvm *kvm, struct kvm_mmu *mmu,
-> >                           gpa_t new_pgd, union kvm_mmu_page_role new_ro=
-le)
-> >  {
-> > +     bool special_root =3D !new_role.direct &&
-> > +                         mmu->w->cpu_role.base.level < PT64_ROOT_4LEVE=
-L;
-> > +
-> >       /*
-> >        * Limit reuse to 64-bit hosts+VMs without "special" roots in ord=
-er to
-> > -      * avoid having to deal with PDPTEs and other complexities.
-> > +      * avoid having to deal with PDPTEs and other complexities.  Chec=
-k both
-> > +      * the current root and the new MMU context, as the root role is =
-the
-> > +      * same for nested NPT with 4-level and with PAE (or 32-bit) NPTs=
-, i.e.
-> > +      * can't be used to detect that a special root is needed.
-> >        */
->
-> [Severity: Low]
-> Is the comment accurate about 32-bit nested NPT having the same root
-> role as 4-level nested NPT?
->
-> kvm_calc_cpu_role() sets role.base.has_4_byte_gpte =3D !____is_cr4_pae(re=
-gs),
-> which kvm_init_shadow_npt_mmu() copies into root_role.  Only
-> root_role.level is shared across 4-level, PAE, and 32-bit nested NPT;
-> 32-bit nested NPT has has_4_byte_gpte set, so its full root_role differs
-> from 4-level and PAE nested NPT.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-kvm-pae-=
-root-v1-1-ryingp@gmail.com?part=3D1
+Hi Th=C3=A9o,
 
-The review is right, the comment is wrong about 32-bit nested NPT because
-its root role has has_4_byte_gpte set.
+Le jeudi 24 d=C3=A9cembre 2026 =C3=A0 19:45 +0100, Th=C3=A9o Lebrun a =C3=
+=A9crit=C2=A0:
+> From: Florian Fainelli <f.fainelli@gmail.com>
+>=20
+> With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
+> type reports an invalid wait context. __setup_irq() holds the raw
+> IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
+> state. The MMIO regmap then tries to acquire a sleeping spinlock.
+>=20
+> The GPIO mask, acknowledge and interrupt dispatch paths also access
+> the register map in atomic context. Use a raw spinlock so these
+> operations remain safe with forced interrupt threading.
+>=20
+> OpenAI Codex identified the lock nesting from the CI20 boot trace,
+> prepared the fix and tested it on the board.
+>=20
+> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-It is also not exact for 4-level NPT.  On a host with 5-level paging, a
-4-level L1 has passthrough set in the root role, and it is the 5-level L1
-that has the same root role as a PAE L1.
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
-The code does not depend on this, as it checks the level in cpu_role.  I
-will correct the comment and the changelog in v2:
+Cheers,
+-Paul
 
-  * Limit reuse to 64-bit hosts+VMs without "special" roots in order to
-  * avoid having to deal with PDPTEs and other complexities.  Check both
-  * the current root and the new MMU context, as the root role can't be
-  * used to detect that a special root is needed, e.g. it can be the same
-  * for nested NPT with 64-bit and with PAE NPTs.
-
-I will wait for other comments before sending it.
-
-This reply was prepared with the help of an AI (Claude).
-
-R. A. Yin
+> ---
+> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
+> =C2=A01 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/pinctrl/pinctrl-ingenic.c
+> b/drivers/pinctrl/pinctrl-ingenic.c
+> index e2c3ac8c1242..fbb9975db400 100644
+> --- a/drivers/pinctrl/pinctrl-ingenic.c
+> +++ b/drivers/pinctrl/pinctrl-ingenic.c
+> @@ -4389,6 +4389,7 @@ static const struct regmap_config
+> ingenic_pinctrl_regmap_config =3D {
+> =C2=A0=09.reg_bits =3D 32,
+> =C2=A0=09.val_bits =3D 32,
+> =C2=A0=09.reg_stride =3D 4,
+> +=09.use_raw_spinlock =3D true,
+> =C2=A0};
+> =C2=A0
+> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[]
+> __initconst =3D {
