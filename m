@@ -1,88 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717559;
-	b=F6JwgzWBauf3hYA+qIbgkQCEM5CCoPgxZPtRVo032UQvqXUZ7QWK8ZCWzzH7L79gjiKO
-	 jsBeOM9jPZpxCgkKZY4V4q7VTnrMHg12kKIELXz6sOgcIIwDlTxdqq6R+ojgIiLs/0/4f
-	 EcDDfxpmWtcNAlTWWiiJyh/crJa1Xnbnxl/cSw8n3JJ1gbu8DxBCQ0JL9XcpL3hvhATF9
-	 Xb3zFoFSPbUe8UZbQbM/hlMhUsKUENaA7rc2vTapyKLkWsjwdLAu4tn5otrWQDJA+HmYg
-	 OHfFGiSj/YxPORDFuZVkzgaW+b/wB5ZH5/qINy6wgb/0DS5nvE9P04KEDDkz9zfQHTQ==
+	t=1798728227;
+	b=aHCox6bspKIz8OTIjStXoAQ4X9sIdcIEBmEZl+nZ2+L7j5klHE8lUxZalps9X5hRz+LQ
+	 jKRfBt+F5lqAfs30RAb17QQqWRCJihbrzFmsc2zG0DaebWgKQoskXSPlGsBfkJcKisLuc
+	 XwBeArl88z5AhqzczrukRuD3WdimZbqaXFadGRjWlqI4YHfxP8Dk5m5WFCUCCP3209+Ce
+	 epdv2Ll0XRTK3NSKB1780R3VzfMBVgq7XvXKSXuvyi4sBAFvB2mo2x+D/BLgFgB+AdFjw
+	 FRnIOTNR2vS0i8T6JEssPFVu1LtHbK90YZk3MBUVcSZfA0W0fbGxnGoU5wToKpswEhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728227;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kO4wNsaR8ZvPdkmniIPbalgalyS9hOuY7U4qKMyXhGg=;
-	b=yC4uSSgn5XHxdyIpPsYGHIDAZmbTXpRnigLD/F/QsfihZjUR/19nDFU0ynYLw9iqCYFL
-	 gcK6/wOh021JvrtJUqCKvsYc4GJgQvKcxnT6BMgyJAY3MxXAD5GyQbaMgfPS1Lj1sX8yP
-	 bxoCHYnHb3wkHBd1j3v7AiiDFCUMxdKjYsd/jIyiU6ZkNQakZ7CKB5Yc6nn0v2zftMUKJ
-	 cKM62yyv0Qw2SGz3iyse1l2jmc9DV9sRvU3SMzII2CkqVl4dJnnHlmf2YJGDQ8Q9M2Jt3
-	 H506Or7PT3yl60/J87ddVbbBLFWz0F9nsr/Hdq+jSbBWiP+qIml7KpEjoXatMBw+HGA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aNbtNNqfVqeyDe1h3wWk8Nfd8nmyi40BnxVu9QZk0rM=;
+	b=VULPUe4kEe2VjayI74uUqcWh1bXqZd37r28ip+FghWO0IeY1FoFFGwaI+I/eyPsw3B62
+	 Xl2rwImgEaZBuPwCuYWNwosUthwgGV8dPJ6qKTrbvfoSBmgOocA2gwLIciwAm6R5jKj8r
+	 rkFdvKhO2DKAQyiPoiZVQEcCycY6rUJ138KM6d0+UNoHch/pJEgoYg97Yr7fqr0zQJrvO
+	 oPPlKR1+J6emvVU0xgm9+veiHxUrjzFTkYMWUw2QgRMA5z8r9Qo60emWs2ntlP5dEJDb6
+	 kjCr9oNaA5TomRZpl3I0L5ujVx4IeEN9Q46+Z25WI4KsuVjQeCI++BaSctn90II2OzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9h3vDGc;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaSDQ66X;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8185B606A68B
-	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 11:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8185B606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D374A606A685
+	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 14:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D374A606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9h3vDGc
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so65666425e9.2
-        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 03:45:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaSDQ66X
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f2468a852dso3520731b3a.3
+        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 06:43:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798717558; x=1799322358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kO4wNsaR8ZvPdkmniIPbalgalyS9hOuY7U4qKMyXhGg=;
-        b=h9h3vDGcfczen0UXBT38InE/8/hOaFNMpZDHRxtKHZFUqjNASG6DzSVGZVbNMJY9mh
-         Ca6DYGZehyh4FLVN2Di95qVXHBD6BjbDWlfQR2tHoSLh0iDAvZ3atCRQgQxBGtDVXNDV
-         2/tA5XUkBuS8YL28M78Z+PUNtYbJLNWDDEqRY9eja62I62Pk+B42bMvs/BDKO1GJApow
-         1mxQVziYu3WoaThywcatmv6PRaCvSlNZHPyYnMpy7Qr7Ftt7Exm76da+tBr4YkNHmGol
-         yyDE51eguCXxoaUTo3cvmkeWS7V7oKlTrMWTR1iWvgQHpJ3RXuYENKnwse0LzL5q9PPz
-         y8oA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798717558; x=1799322358;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798728226; x=1799333026; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kO4wNsaR8ZvPdkmniIPbalgalyS9hOuY7U4qKMyXhGg=;
-        b=r71i5jnMKLRT3e4F0X4CIdIthG1z++KWXHIl4fknjng+nNWTGHTbyl/zynEzmzQp5S
-         nxFd4mcfiUvoJqLPZ77eYgRcl0qN6XWFKqveYMkAZBey3vZDQpHiiIc1rjqQIMW9axIc
-         xcwBHxDIaf+9YVbOCnrQhDU97PFCnvkwEM1Z/PCUPi20Fl8xaKdrefpJkXtKS0rtOESj
-         SQ015vcFMcV1MfQE//gwHIhe+DoCm4tpiB7v1TnhkHYQFCoowrgaTvCt96af/eM9sDpf
-         QUa2gJM7jJHKkR8TdUmNmrYnG7p3wZamE52nEOU/19hirJMPiXlcSuF2pWRXJo+BZNxJ
-         1XbA==
-X-Forwarded-Encrypted: i=1; AL+hErHQ24fxrU2eHNImNPA1woRMqL6al62BEHp+TrfZKU3G1aZzI8lWWCqKVto1chYNYFe6Cko=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIVe4InbF4LVU+C883wenkkTwY4PgGVtiIzbSGiIhpxJSZgDmj
-	Aw5J4QX6KVMD5x+gupOZsNpi9gN8zQp5UUq73AhOTYr66wVYHx2/DEXx
-X-Gm-Gg: AZFdTZfULI0He4nFgDeXzMdJDaerj3GQ3gfklpB1T/jNl5kC4ek5v6+BqBWa3tE0mRH
-	JMMRExOFu7OvPzDD9bWqcDpHHlQ/SZbNOqTjadWaoW1s1kN3cb6DGg3SYSSyxK5MQL1XprlRAfg
-	mjU5aRdlCRH5i1QPZLqYQoCS86C5Rh9qfCe4Uhyw4/sa5KbLjsDkWzCIm+1iE4/AFveuF6UbGgd
-	7I+2bZXkt5QD3e2LaFU7mprsgPZdeQ8TsneNcjwMdjXjIJoITgfTj/KZHGtMUW5RhQoNroD8yxy
-	MLu+UEV4vcYPKwwD5bKDmqUEyRjPxvAEvfHYSlsoKhwuaVyspdchsR09KJrMYkn54m425lrGowk
-	IJjGRXJW049afFVOzHdVTVIubc7fM53kPdVyGJZ9SYZbSpo7xwGUHGiI+ZFUtPvxSUNn2Zz/eMM
-	ZVDfvKeJ/6c+aj4D9u+Qpv5ZNOrRhla8DCx7PxtGDYlWp/j0MHA4sx4E6M3VxvpOv+ZNJ6JO5If
-	VR9OZWStJeStiu0+ykcDEtKFeg9CLrTqf7hP6EpZXrqRfevcaaMOjt0/zZXhyz3ps7bTd9Pw4wv
-	6p2bFeU/eTKt9mJ37C7bjvirNv+KTOoOOvHTBelXHtUKBJ1erkcMDSyWca31
-X-Received: by 2002:a05:600c:8b85:b0:4bf:320e:f87 with SMTP id 5b1f17b1804b1-4bf320e1018mr247593125e9.11.1798717557797;
-        Thu, 31 Dec 2026 03:45:57 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1718a4862sm15507001f8f.46.2026.12.31.03.45.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 03:45:57 -0800 (PST)
-Message-ID: <2b4432c7-f492-413c-adbb-fd630fc35bff@gmail.com>
-Date: Thu, 31 Dec 2026 14:45:55 +0300
+        bh=aNbtNNqfVqeyDe1h3wWk8Nfd8nmyi40BnxVu9QZk0rM=;
+        b=XaSDQ66XthZKUQs9+cVX19h1aZHOnvbDB4n3uElyBbGyrrmNJAFyNv+4jBY6GvsMA7
+         mgL9Ez+oAea8fdzrIMxuzpBZK2BGNI7pLmvAZVRWIjWP38q06+vIFMlsuXwRzqc7or9m
+         tbyjgXjYedJ56k0ZF9UDWT+IvnVgr9dGWHuJxIvXkj09ywOVRDPP8cl9PiPyEQyF/5pu
+         vppf2PcLuFhOR2AiHeR3ErK7DWCbVNpBxPhGjsIwg58RZAivPdpw1UzBBL6xA3M0IS2Y
+         ETkHKc+b9bf/7HlGSafw11uU1c2M8jA9iSjhyR6SJKEUtzPb+VgUqkgv6X5vd4Uqu5DC
+         +NFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798728226; x=1799333026;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aNbtNNqfVqeyDe1h3wWk8Nfd8nmyi40BnxVu9QZk0rM=;
+        b=zS5wjLbFA4UtJylOqzDcrxlDYFs/rnSkxZrMxtrsUtGMz/3KP66/iiafc+f2kY83rN
+         3gFY1/LErKufMDmcWOxzp66WskJ883RRqq2Jemu8LrWFFywrCMoiPM5vkyiOony7t8yz
+         43LgjhXvAhvSE1YWaTQRQ/TOoZ5I9H5dqJzT9Hzo22H4W7NzhOwNre39tbK234JsX5T3
+         yvlGHzROFe7OX7wCFE6FJfrdXlIY7z4QADszUQk1+kxaUbSksPRqgtvgCcHsVHFb0ppV
+         9+Mnjl5g2wsP+pVG203mqN2+GcOpAQk68UMDwuzxsdTexpb4mgnvICD+xkBJHdzZ3VyG
+         zZCg==
+X-Forwarded-Encrypted: i=1; AL+hErGlELBJ99jXrOIBTAtITBOl1IOUK61ZVoMUgMgfiVl8DhTbbrl4UX9D2JvpHQknuLU4VYk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5CW1fNV+cDtuVpMDMP85hEOrH/CczkL7H/YZNXuAA/FoZd02G
+	g0ISiYOQhJ72+wVbAfisCkKNLy7uuzpkEnj9+yEPUf8GM+P4q04zwb8l
+X-Gm-Gg: AZFdTZeoTfGhkpushAOtWaWcEMtGZS/9nfuTv+v9OuBuXeI7VIYppwYpG4HbqqQeMJ/
+	evS9Up3V6iIXptAUBz7uLNw6Ok71Y0o9R7fwXr1VY/5Onh1u+zACob1gM3uuWwEGW3FRoTWqEc+
+	RykdxG0WwpJSP6k/ovpvzFNNgLUGAQJp/G5Tllzk2xbr2ikCHdjnauKC7SpYO3A+AFbuoNfyeG4
+	3UOxpzkF7QXcF2NoMgFJa3jv2g7Qcth4z2Nc7oHMlEAX9xrUuz07pnqrBXtllFM5uffdZ52o+F/
+	ejPjVyF8F7sd92NdN8FhiNX8C2s/i9HWe0F4pomGon0lAcUiXvezCRivMwiH+lfQ/7/uOrP1ClJ
+	bKDqYZQpe3vgDNyu3ibpOGjakfng/N09jqUS2Qarala8IGBuaDVqFxiBRyaFipAZ6Xh9Wc/SQhk
+	gst5COvk/3cD/LrrGYroCsoRxzK6G8Rs0M63f2mzxrRfaWGHH6FUqDwgV2q4FsjJqPlWmpnsOSJ
+	xRKDXR90ogDv0hNSd6YgGHVHr8GcUI3RWsyzMVZUcrCFbUXBknGSTVzsU5kNe4tEEk2JxgSGcm3
+	Z8k//AzbIPIz6eD65j/ehV2b0ToCjtYzY50n+sBRY4INxqPXfHTCz/YmsUdMpap0yEj+cK8rE61
+	ta9MMkKUA
+X-Received: by 2002:a05:6a00:f97:b0:8e0:89a7:201e with SMTP id d2e1a72fcca58-8f274e29aa7mr27236017b3a.52.1798728226125;
+        Thu, 31 Dec 2026 06:43:46 -0800 (PST)
+Received: from DaejunLaptop.localdomain ([112.150.6.156])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm27501477b3a.44.2026.12.31.06.43.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:43:45 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: houwenlong.hwl@antgroup.com
+Cc: seanjc@google.com,
+	pbonzini@redhat.com,
+	mingo@redhat.com,
+	mtosatti@redhat.com,
+	avi@redhat.com,
+	vgoyal@redhat.com,
+	borntraeger@linux.ibm.com,
+	frankja@linux.ibm.com,
+	imbrenda@linux.ibm.com,
+	seiden@linux.ibm.com,
+	gra@linux.ibm.com,
+	hca@linux.ibm.com,
+	gor@linux.ibm.com,
+	agordeev@linux.ibm.com,
+	svens@linux.ibm.com,
+	nsg@linux.ibm.com,
+	freimuth@linux.ibm.com,
+	maz@kernel.org,
+	david@kernel.org,
+	tglx@kernel.org,
+	x86@kernel.org,
+	shuah@kernel.org,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	dingel@linux.vnet.ibm.com,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	zyr_ms@outlook.com,
+	daejun7.park@samsung.com
+Subject: Re: [PATCH 0/3] KVM: Don't treat guest reads as writes in the async #PF worker
+Date: Thu, 31 Dec 2026 23:43:35 +0900
+Message-ID: <20261231144336.444400-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261231035628.GA98324@k08j02272.eu95sqa>
+References: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com> <20261231035628.GA98324@k08j02272.eu95sqa>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,138 +128,33 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] vhost_net: do not busy poll a virtqueue without a
- backend
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org
-References: <20261231093431.296805-1-omermetekaya0@gmail.com>
- <OS3PR01MB10251BE22A23870BF6C6A8092E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <cd487c8e-79a8-4bb1-97e2-268e5088859a@gmail.com>
- <OS3PR01MB1025151175E87349AF5D0F934E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <OS3PR01MB1025151175E87349AF5D0F934E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Resending as plain text, the lists rejected the HTML version. Sorry for
+the noise. The question about a Fixes tag is new.
 
+On Thu, Dec 31, 2026 at 11:56:28AM +0800, Hou Wenlong wrote:
+> For a read-only memslot, kvm_vcpu_gfn_to_hva() always
+> requests write access and thus returns KVM_HVA_ERR_RO_BAD even for a
+> read. As a result, KVM falls back to synchronous GUP before it can
+> queue the async page fault.
 
-On 12/31/26 14:38, Jiaming Fan wrote:
->>
->>
->> On 12/31/26 14:13, Jiaming Fan wrote:
->>>> vhost_net_busy_poll() disables and enables notifications on the paired
->>>> virtqueue without checking that its ring can be used. When polling from
->>>> the RX path it also reads the avail ring of the TX virtqueue.
->>>>
->>>> The ring addresses are only validated when a backend is set, so vhost can
->>>> access a ring that is not in use or was never validated. A backend alone
->>>> is not enough either: VHOST_SET_FEATURES can clear the ring addresses when
->>>> VIRTIO_F_ACCESS_PLATFORM changes, and with an IOTLB the metadata has to be
->>>> prefetched first, as handle_rx() and handle_tx() do for their own ring.
->>>>
->>>> Leave the paired virtqueue alone in these cases and keep polling the
->>>> active one.
->>>>
->>>> Found by Sashiko. Tested in QEMU, 30 runs each:
->>>>
->>>> - backend on one queue only, both directions: used->flags of the idle ring
->>>>   is overwritten in all runs without this patch and in none with it
->>>> - both backends set, ring addresses of the RX queue cleared by enabling
->>>>   VIRTIO_F_ACCESS_PLATFORM: GIOVA 0 is overwritten in all runs without
->>>>   this patch and in none with it
->>>>
->>>> Busy polling of the active queue still works in all cases.
->>>>
->>>> Fixes: 030881372460 ("vhost_net: basic polling support")
->>> I replied to v2 by mistake, the Cc: stable comment applies to v3 too:
->>> https://lore.kernel.org/all/OS3PR01MB1025169B28D8DE0157E19E476E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com/
->> You are right, but they still do backport when I dont Cc: stable, and
->> when I did put that for once they told me its overkill, I am not exactly
->> sure when to put it or not so... 
-> I remembered that rst: `fix a real bug that bothers people`, this is a mem corruption by normal user setup with poll-us set
-> 
-> I think the "ethtool -G" example can be included in the commit message, so that maintainers can understand the reason for backport。
+Thanks for catching this. You are right, the series misses that case.
 
-Makes sense, I will do that. Thanks!
+> If you're planning to post a v2, could you include it in the series?
+> Alternatively, I can post the fix separately first if you prefer.
 
->> Looks like some bots/automation handles
->> it. But yeah I should still add it when it is an "important" fix so I
->> can put that and resend after 24h if its not applied yet, thanks for
->> reminding.
->>
->> Cheers.
->>
->>>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
->>>> ---
->>>> Changes in v3:
->>>> - Also check vq_meta_prefetch() on the paired virtqueue, and do not read
->>>>   its avail ring in either direction if it is not usable
->>>>
->>>>  drivers/vhost/net.c |   18 ++++++++++++++----
->>>>  1 file changed, 14 insertions(+), 4 deletions(-)
->>>>
->>>> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
->>>> index 2adfe3678f..cc92391525 100644
->>>> --- a/drivers/vhost/net.c
->>>> +++ b/drivers/vhost/net.c
->>>> @@ -558,6 +558,7 @@ static void vhost_net_busy_poll(struct vhost_net *net,
->>>>  	unsigned long endtime;
->>>>  	struct socket *sock;
->>>>  	struct vhost_virtqueue *vq = poll_rx ? tvq : rvq;
->>>> +	bool ring_ok;
->>>>  
->>>>  	/* Try to hold the vq mutex of the paired virtqueue. We can't
->>>>  	 * use mutex_lock() here since we could not guarantee a
->>>> @@ -566,7 +567,12 @@ static void vhost_net_busy_poll(struct vhost_net *net,
->>>>  	if (!mutex_trylock(&vq->mutex))
->>>>  		return;
->>>>  
->>>> -	vhost_disable_notify(&net->dev, vq);
->>>> +	/* The paired ring may have no backend, or its addresses may have been
->>>> +	 * invalidated. Only poll the active virtqueue then.
->>>> +	 */
->>>> +	ring_ok = vhost_vq_get_backend(vq) && vq_meta_prefetch(vq);
->>>> +	if (ring_ok)
->>>> +		vhost_disable_notify(&net->dev, vq);
->>>>  	sock = vhost_vq_get_backend(rvq);
->>>>  
->>>>  	busyloop_timeout = poll_rx ? rvq->busyloop_timeout:
->>>> @@ -581,9 +587,10 @@ static void vhost_net_busy_poll(struct vhost_net *net,
->>>>  			break;
->>>>  		}
->>>>  
->>>> -		if ((sock_has_rx_data(sock) &&
->>>> +		if (((poll_rx || ring_ok) && sock_has_rx_data(sock) &&
->>>>  		     !vhost_vq_avail_empty(&net->dev, rvq)) ||
->>>> -		    !vhost_vq_avail_empty(&net->dev, tvq))
->>>> +		    ((!poll_rx || ring_ok) &&
->>>> +		     !vhost_vq_avail_empty(&net->dev, tvq)))
->>>>  			break;
->>>>  
->>>>  		cpu_relax();
->>>> @@ -591,11 +598,14 @@ static void vhost_net_busy_poll(struct vhost_net *net,
->>>>  
->>>>  	migrate_enable();
->>>>  
->>>> +	if (!ring_ok)
->>>> +		goto out;
->>>> +
->>>>  	if (poll_rx || sock_has_rx_data(sock))
->>>>  		vhost_net_busy_poll_try_queue(net, vq);
->>>>  	else if (!poll_rx) /* On tx here, sock has no rx data. */
->>>>  		vhost_enable_notify(&net->dev, rvq);
->>>> -
->>>> +out:
->>>>  	mutex_unlock(&vq->mutex);
->>>>  }
->>>>  
->>>> -- 
->>>> 2.43.0
->>>>
->>
->>
+I will include it in v2 as patch 4, with you as the author. It changes
+the same kvm_setup_async_pf() arguments as patch 1, so it is easier to
+keep them together.
 
+I would also like to add this tag to your patch, if that is fine with
+you:
+
+Fixes: 4d8b81abc47b ("KVM: introduce readonly memslot")
+
+Have you had a chance to test it on x86? If so, I would be happy to
+mention that in v2.
+
+Best regards,
+Daejun
