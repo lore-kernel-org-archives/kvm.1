@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.91.131.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682782;
-	b=zTwK0AsQwCRykb0vHy3PTH/saZgDtaDdVrGQ7oDGXGzkOXS/5VmZueXA3Vw7STwWhcM3
-	 wkPgaeUM0/1wR1Y5hpPF7YHWaxLAPScexnQdhBcrNtsJKhuJPruzwNm3yiYSA655jZeDA
-	 BDr9JWfXg/ShFh9zeGL19BsoG9p1pr6X+Mu4roubZ0ctsFfwGjBlrtm2wvZt22CdzoJ9W
-	 fdn8iPUMsKYwpvArPvlTdWB0n+shiDSvHeEtdCWQicq6qCF7vBz53AszEk687QiobVdnJ
-	 IZP4xug1zHYuCNSMAlJ2/0oROSDS8CyV7zhoGz1fypowq2qBqME/Defizvaq9Q3NsUA==
+	t=1798683978;
+	b=hQn/JFkhiwgdu6wZvRxjsq+NIA5H2XaL/oz1fX4SiLTgf8oo8xhARYRo24osfExMZ1KG
+	 ajJNoULpUN8qrIuR7Q8UgOBi9GKuTj+d506zqPCw/005sytjndZI90pYJwIvQFBSaMVw9
+	 VJebKwwNvJuvJib9/0UC5215/Smpp7R2LJiE0IP+NJhFJPqvtaaifEezlOfs0WaJAIUj6
+	 zNZunh9HVpYGZt7udqeidq1RTnd/R/A0roZHJluzyds4/wN+DvoNENZ+5J+nVSLu9IKWk
+	 cQP3kP/EEa/N0GIYk3qaJ+RGBT/MnlQgSOHQORUOwP9aMahc8Hq7L9LUcWJ33Biag6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682782;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9fzeukiVavjNVO27wYzhNhMTWvwSCkuVR7jnosBELkU=;
-	b=VDXQRGhsW0e3+lcdFJfS6Uxko/+KQ3iRGQVdeprHCV7NJA+xo64p8MYRKcDM3flnWGS6
-	 qnBz+e95IcxdAIU4xtxl9b8TDcf/0Bl0z/a6zSA4SSCU3pTcVJnDMFpZ+4MUkdsrymVUV
-	 ncWytMrRhXGnsZeDiaeeURlEKCliYnj6utUN1ZrtGWOzIy0tO/kFyBesbDUoGAdgf7bf6
-	 8BBh43qo8BmTUZz4Q2TvEoY04GGjQ5lRsZNV6GN3U6DtNy77wawRX1F/id6XjvZOEpdlR
-	 xn2KvNFHoYU0/bLRNlMzzsxwN5vpvpS3o4ioGZqe6hfi64fgE9ztqPxUQhVsmnkWWgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683978;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=bgIs+8z+9d7pDIkcodn7UhcY0rKHjjFOke6nu74n10I=;
+	b=YYi9uK4zO8LdiMZQF1cSC8IG4vuTjthC0L4BUlnmsfgL+1h5kY8Zw0JyMTw3VEvw4QUf
+	 eVdxyRggYZljUD5eRS5f3yjrhA4KT8BTKPAcBERdZGjfcBhOzc5NudBilEKiMeZ3u0x8/
+	 yOTchjDWg7fo4X+d9x//60gxAouqb9VJ83r0M5+yPh88zdKwL/07YX8WYzTQ+MgXAhZdv
+	 bOLg6Eo2haCOVg/eehghifRIeR6AQFhB9LxNAuxsRbR0/uXUuKwkoWD2LpMJ3ZyG9Unda
+	 2nwgkq5Zw+omSPVUfQRJNh7dR2BPVrAGSwYi6YT0yfbw1pAt20oVwozGn2GglzuLULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tls.msk.ru;
-	spf=pass smtp.mailfrom=tls.msk.ru;
-	dkim=pass header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=daWUmEjf;
-	arc=none smtp.remote-ip=195.91.131.166
-Received: from gate-dom.corpit.ru (gate-dom.corpit.ru [195.91.131.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="J6/b2uSZ";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DC3606A31F
-	for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 02:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DC3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tls.msk.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tls.msk.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7618F606A31F;
+	Thu, 31 Dec 2026 02:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7618F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=daWUmEjf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
-	t=1798682771; bh=9dHmq8dOsJ+Nos21d+Psi1KKAeMbNVseuWRnSH9sMTs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=daWUmEjftECUfJglKoyKXEONit+oQ1U44TU7Z0hsHWGiaqJgodn24iJagAB0gERNA
-	 GjXjJl7+UKvjZ9C7T6AkJUEf33QatZHl5xhLKQVY+AbVr4nARZn1Sc/i2NXkBHShhB
-	 LaKLRYbNV+Xcc0WG/is75aTWxmKaTcK1s6R9eFfidnFWkdq530kp6vghsg0QwCOS3J
-	 +V+mEUcvz9cnv8tlmWl07AxWpQ5oUJmBCz5vNoDue8nK7nsYCz7+lKql5reuULvoeC
-	 Xi83K5NckHIxJDcJgiY2/mVzrpls319aWkaiQ5Wf3xWsCq/S+DmRL3HWcGzncQuu55
-	 jiacq1E7aYpyg==
-Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
-	by isrv.corpit.ru (Postfix) with ESMTP id 323FE1F8474;
-	Thu, 31 Dec 2026 05:06:11 +0300 (MSK)
-Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
-	by tsrv.corpit.ru (Postfix) with ESMTP id 13CD64822E0;
-	Thu, 31 Dec 2026 05:06:11 +0300 (MSK)
-Message-ID: <aa63b212-e6ee-4f12-917a-8e321fafe068@tls.msk.ru>
-Date: Thu, 31 Dec 2026 05:06:10 +0300
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J6/b2uSZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798683977; x=1830219977;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=bgIs+8z+9d7pDIkcodn7UhcY0rKHjjFOke6nu74n10I=;
+  b=J6/b2uSZGUhL1iyJyxb0ZkK4A4XLtgjHM6MTUwijJPxMk1b22Q8yS2AU
+   5IxP3sVgHhGAkdqVlAVeNqErbI4aE6CdH1vFx6gIFZqt92XvjG/VYAfHV
+   5Y62tJbtetxRiE6fD8ST8z3BYCqjh/FykBfjptA393UjCijqGpxrjxwny
+   La7lJHzkcaOV3hubMo/ESPw5UJ+wpvLMPEHbBj2ibsGOUo7w+D611rMX3
+   shVR19jy9moMWGztimdJEwkKhG5uthtfn4OSY6GZY8baVCwAIO7k2qxMu
+   jcxGeTdmqvNSS0KAm4Pwu9h8rA0+17RBuw7N1/Kw91lhQPNbVpbTL7cLO
+   g==;
+X-CSE-ConnectionGUID: ++q7UYneSWSrfxaFUG3SYw==
+X-CSE-MsgGUID: 5CoPhCllTS6MMf3XURgcag==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7601818"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7601818"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:26:17 -0800
+X-CSE-ConnectionGUID: tvOCV2x+Tua3fLMZHKh4lg==
+X-CSE-MsgGUID: 21A76Z6pQqKzGJo+Yc8Uqg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20676513"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:26:16 -0800
+Date: Thu, 31 Dec 2026 10:26:12 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [linus:master] [KVM]  288395b4d6:  stress-ng.kvm.ops_per_sec 169.8%
+ improvement
+Message-ID: <20261231031947.9dd543a6-lkp@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,94 +79,69 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH stable-10.0] hide unsupported CET features
-To: koazy <koazy271@gmail.com>, qemu-devel@nongnu.org
-Cc: qemu-stable@nongnu.org, pbonzini@redhat.com, mtosatti@redhat.com,
- zhao1.liu@intel.com, kvm@vger.kernel.org
-References: <179859765290.16416.14577085476427611956@gmail.com>
-Content-Language: en-US, ru-RU
-From: Michael Tokarev <mjt@tls.msk.ru>
-In-Reply-To: <179859765290.16416.14577085476427611956@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On 12/30/26 05:27, koazy wrote:
-> With -cpu host,migratable=off, stock v10.0.16 exposed SHSTK
-> (CPUID.7.0:ECX[7]) and XSAVES, but did not enumerate CET_USER.
-> CPUID.0xD.1:ECX[11] was clear and CPUID.0xD.11:EAX was zero.
-> 
-> The proposed fix does not add CET state support. In
-> kvm_arch_get_supported_cpuid() it masks off the SHSTK and IBT bits
-> for CPUID leaf 7 subleaf 0.
-> 
-> This deliberately disables guest CET protection (both SHSTK and
-> IBT). It avoids new migration state, but still changes guest-visible
-> CPU features, which may itself affect migration between hosts or
-> versions.
-> 
-> Verification so far is limited to build and synthetic checks.
-> The patched QEMU 10.0.17 builds for x86_64 KVM, all 42 existing
-> cases in test-x86-cpuid-compat passed, and a 5,276-vector CPUID
-> check confirms that only the SHSTK and IBT bits change.
 
-It feels fine for the stable series.  But I really want a note
-from other maintainers about this one.
 
-Thank you!
+Hello,
 
-/mjt
+kernel test robot noticed a 169.8% improvement of stress-ng.kvm.ops_per_sec on:
 
-> AI-used-for: code
-> Signed-off-by: koazy <koazy271@gmail.com>
-> ---
->   target/i386/cpu.h     | 4 ++++
->   target/i386/kvm/kvm.c | 6 ++++++
->   2 files changed, 10 insertions(+)
-> 
-> diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-> index d5484f0..a884ee7 100644
-> --- a/target/i386/cpu.h
-> +++ b/target/i386/cpu.h
-> @@ -887,6 +887,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
->   #define CPUID_7_0_ECX_WAITPKG           (1U << 5)
->   /* Additional AVX-512 Vector Byte Manipulation Instruction */
->   #define CPUID_7_0_ECX_AVX512_VBMI2      (1U << 6)
-> +/* CET shadow stack */
-> +#define CPUID_7_0_ECX_CET_SHSTK         (1U << 7)
->   /* Galois Field New Instructions */
->   #define CPUID_7_0_ECX_GFNI              (1U << 8)
->   /* Vector AES Instructions */
-> @@ -930,6 +932,8 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
->   #define CPUID_7_0_EDX_TSX_LDTRK         (1U << 16)
->   /* Architectural LBRs */
->   #define CPUID_7_0_EDX_ARCH_LBR          (1U << 19)
-> +/* CET indirect branch tracking */
-> +#define CPUID_7_0_EDX_CET_IBT           (1U << 20)
->   /* AMX_BF16 instruction */
->   #define CPUID_7_0_EDX_AMX_BF16          (1U << 22)
->   /* AVX512_FP16 instruction */
-> diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
-> index 3896b12..7ebd9d8 100644
-> --- a/target/i386/kvm/kvm.c
-> +++ b/target/i386/kvm/kvm.c
-> @@ -490,12 +490,18 @@ uint32_t kvm_arch_get_supported_cpuid(KVMState *s, uint32_t function,
->           if (host_tsx_broken()) {
->               ret &= ~(CPUID_7_0_EBX_RTM | CPUID_7_0_EBX_HLE);
->           }
-> +    } else if (function == 7 && index == 0 && reg == R_ECX) {
-> +        /* QEMU lacks the CET state needed for shadow stacks. */
-> +        ret &= ~CPUID_7_0_ECX_CET_SHSTK;
->       } else if (function == 7 && index == 0 && reg == R_EDX) {
->           /* Not new instructions, just an optimization.  */
->           uint32_t edx;
->           host_cpuid(7, 0, &unused, &unused, &unused, &edx);
->           ret |= edx & CPUID_7_0_EDX_FSRM;
->   
-> +        /* IBT also requires the CET control registers. */
-> +        ret &= ~CPUID_7_0_EDX_CET_IBT;
-> +
->           /*
->            * Linux v4.17-v4.20 incorrectly return ARCH_CAPABILITIES on SVM hosts.
->            * We can detect the bug by checking if MSR_IA32_ARCH_CAPABILITIES is
+
+commit: 288395b4d6b8bbc779e0b2cc5a7bf57054bb1391 ("KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches")
+https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+
+testcase: stress-ng
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 192 threads 2 sockets Intel(R) Xeon(R) 6740E  CPU @ 2.4GHz (Sierra Forest) with 256G memory
+parameters:
+
+	nr_threads: 100%
+	testtime: 60s
+	test: kvm
+	cpufreq_governor: performance
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261231/20261231031947.9dd543a6-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-srf-2sp2/kvm/stress-ng/60s
+
+commit: 
+  94b5cb50ab ("KVM: x86/mmu: WARN and flush TLBs if TDP MMU replaces present SPTE with MMIO SPTE")
+  288395b4d6 ("KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches")
+
+94b5cb50abece622 288395b4d6b8bbc779e0b2cc5a7 
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+    207180          +169.7%     558666        stress-ng.kvm.ops
+      3453          +169.8%       9316        stress-ng.kvm.ops_per_sec
+     29425 ±  5%   +1095.1%     351672 ±  3%  stress-ng.time.involuntary_context_switches
+    859100          +162.6%    2256074        stress-ng.time.minor_page_faults
+      3550          +208.6%      10956 ±  2%  stress-ng.time.percent_of_cpu_this_job_got
+      1871          +214.0%       5878 ±  3%  stress-ng.time.system_time
+    264.12          +168.2%     708.41        stress-ng.time.user_time
+   1060169          +159.9%    2755188 ±  2%  stress-ng.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
 
