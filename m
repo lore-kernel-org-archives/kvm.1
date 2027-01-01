@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798841385;
-	b=VWK8BvL/sUa55xv+/7MX7SNiouBAMQ4jwCGmfTkOQzkrgL1YUOovdK7rnNXxnkVVbnAu
-	 vKV9+SFbK0HHYGQojyYsgmVd12SbwKJ950iTJhlN67ixbjIbj3noFz+wjbXgkftcrObUH
-	 RVdDSZKc07qs9nnkFY83Bo5ZP2p4Hcp9faVXvNBZWjtNk/3Yl+J2oKjwJv7qF2HCErsv6
-	 4CkhXSrSLWT8hOfIgNDqdK+vhAq4sYKjfsJxDyMPaxeB24ZHIneUwtPZxNB4FlA1nFcIl
-	 Zla7fDoVjvSfiwEz1zJinK01NWIJGYYKOS/azPWUsPTKquMOoNEB1DmGrW9Rn8Wjmcw==
+	t=1798843670;
+	b=ZjtyUBd0fHN688o+PZ0nylyzZ7AQNqO2NKozE66/q5NShqMqUQIvkQ7tKf74H4ASMiaN
+	 jIKIp2klbkI84npUndFDEsh28nMbC5K9dCbRVFeTOS4X/P2JQL1SEadKSNiUCkoTJvZqO
+	 IS8FUAzlkxaL8+CCOwUe/1Fz6bhWto9q36X1ODfaAdH+VFUHH4tvbCrrDACe58G9q2E3w
+	 w7tT8AZOhmhDC9AK7I7MVUzr48R1cOD5OKsgaXQycfx0gNQblu82Nr6iu6s+EixvCTsjV
+	 jASIZ9+RkdCKY5aG8aCFmiWgsZ37VB19p3CKpWEEUXEjeEK9Uw7tOMDounMe+DeCU1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798841385;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LjLe6a/a8iFkw76qVuyh/9kbmtTYiyOuN9qzIEYeg/4=;
-	b=qXMt+UT0mSumiBcIlj0JIx1Hg6BC6yq5fha/fXHIppTXvt9hjl7vpmgNX5zsylb6dxKW
-	 ULvTSOieafT6u3tY5KSlurENs0EQ3wGLV3qjVYiV4BBqvJf3304VcY5RCa1Oy18Qf44mR
-	 t127L/lnvkWoCSqQQTOWNsV3EZvOWfxkJJ/N1ta7pAES8e+M5KA7fkzSLXM60+3qTeXmz
-	 0wl/YduRnVwgmNn40aHFJkQkVOCLkoCpsrV1VF78+DErLWB9kEDT+Aef6REgHAUbvboZj
-	 KkvBrwwnzSUkW1S/t76v08YXhyL6x0LkXmzaRy30cL9ZC7I4VfDUo4xAiEsfBovjx2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843670;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=U8s3/rjN2QpI95XDxinuzdAtE9DnSToIIu5BUYL2o3k=;
+	b=Stk553voeW2NlFBkTWU57lO2kRcpT2iHBjzKoSBGUOQk1AEMBHsm+okqvosCNDIlrmcl
+	 QUxt3lzXhC3rdeRVTCeqh4HGzxxzk0Wu/DAlZaT1qm5u+Yo57aZfDsuuJlKgQ1ZfjvneA
+	 PNG7gK3OV664ehoAOCDURYoFvn2/+qNoeFB4rN6gW621hezgcarhfzldPQyKGz4ittimH
+	 CkUMeFdLh5sFqyQm8lCwJ4s+kOl8MtUuRNavaRCEbH1krmykyn/Kiucl7PXL9enb7weL0
+	 jIvBGs55zD1ag0ASnYrGtUuU7XWE21rqODHLjDadaia7rqJMH4yT96jGw3295LUGFrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/mvUs5R";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zamaudio.com;
+	spf=pass smtp.mailfrom=zamaudio.com;
+	dkim=pass header.d=zamaudio.com header.i=@zamaudio.com header.a=rsa-sha256 header.s=protonmail header.b=FPrQ32+X;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC47606A683
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 22:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBA1606A31F
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 22:47:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBA1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zamaudio.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zamaudio.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/mvUs5R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FC8F1F000C4;
-	Fri,  1 Jan 2027 22:09:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798841385;
-	bh=LjLe6a/a8iFkw76qVuyh/9kbmtTYiyOuN9qzIEYeg/4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C/mvUs5RNgW9Ik3XUA2CvGpmfuKLwW3vitVLQEnKUFE/eVvCh3ZKNUWL5aKP265EJ
-	 Z8x0BtVPCGWmAWYS0JBN0C7e1svfySa+nIjvjBJJvlkVMOS08h5zPio1UvWRHKBOds
-	 O4tfineVZAumrGAFsDlB02I7esDtlAHJIu1WbN4JdwfZMj55IwWripVKdK/Pk5dqae
-	 s2+CBUhbNYx9F91aW3bNWhv8QB336uofujHgBsYoyxuKiEr5zotGqTS1jsb4DTHBqi
-	 UVoUpshlSgLIs0NydLXQiS+DBQVpagGTuadv/FgxmhQOIs28Mtc6qzmCpT49mUYpqa
-	 9gYYv50zIGSsQ==
-Message-ID: <sashiko-outbox-295055@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] x86/kvm/i8254: Fix kvm pit one-shot mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damien Zammit" <damien@zamaudio.com>
-Cc: kvm@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=zamaudio.com header.i=@zamaudio.com header.a=rsa-sha256 header.s=protonmail header.b=FPrQ32+X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zamaudio.com;
+	s=protonmail; t=1798843668; x=1799102868;
+	bh=U8s3/rjN2QpI95XDxinuzdAtE9DnSToIIu5BUYL2o3k=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=FPrQ32+XoYXQoXA6qnzeKNrguVEBekpSuxh5FV9yX4I4CB+/pSmKw5W9EnUACtOZy
+	 e40g8AWbycMgfli4wv7PBq5V9sh8L9tJNQfhkn8M2tab3Vf46t3E76b6WdaiTLTzzQ
+	 GF88s/DcABgNxsluuI9srEkSeaBC92SLVvPe0CwKb+zvlcYdbpfZ4bnDqbj0CF4LdQ
+	 6PFFmj5nIOWi12+sgaB2bihxIqI51pE0imoh7u1fAY4OEf5vZvqRJELCFJHZT6ZNKb
+	 zSG2hGrj6rQ3zO+HZNDmCSBIsLBVHlCRT8NnR3fHsa+VO2X11EVM5kKHu+YpFIhGQm
+	 uHNbqKTAYn41A==
+Date: Fri, 01 Jan 2027 22:47:42 +0000
+To: damien@zamaudio.com
+From: Damien Zammit <damien@zamaudio.com>
+Cc: kvm@vger.kernel.org, pbonzini@redhat.com, seanjc@google.com
+Subject: RE: [PATCH v2] x86/kvm/i8254: Fix kvm pit one-shot mode
+Message-ID: <20270101224710.284482-1-damien@zamaudio.com>
 In-Reply-To: <20270101215357.283295-1-damien@zamaudio.com>
-References: <20261229073325.230206-1-damien@zamaudio.com>
- <20270101215357.283295-1-damien@zamaudio.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261229073325.230206-1-damien@zamaudio.com> <20270101215357.283295-1-damien@zamaudio.com>
+Feedback-ID: 43209410:user:proton
+X-Pm-Message-ID: b8dadc6cb0b22826e3e52ef004101f2b3a1aae90
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,161 +64,24 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 22:09:44 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] x86/kvm: overloading count_load_time =3D 0 breaks PIT restore
-  and reads
-- [Medium] x86/kvm: pit_load_count() aborts active Mode 1 one-shot on
-  count reload
-- [Medium] x86/kvm: pit_ioport_write() leaves OUT low on Mode 1 control
-  word write
-- [Low] x86/kvm: inaccurate Mode 5 comment in pit_load_count()
-- [Low] x86/kvm: missing Fixes trailer for commit 7837699fa6d7
-- [Low] KVM: x86: pit_get_out() returns LOW for channel 0 mode 1 when
-  period is zero
---
+Hi,
 
-commit 5130c213d9c3a57dbcf1f7b564de41c840bcc6df
-Author: Damien Zammit <damien@zamaudio.com>
+Clearly, my naive attempts at fixing one-shot PIT have exposed
+serious malfunction in current state:
 
-> x86/kvm/i8254: Fix kvm pit one-shot mode
->
-> According to the original 8254 spec (1987), the one-shot
-> output transitions from low to high at the end of the countdown.
-> That is, while counting, the output should be low.
-> This output logic is the same as for mode 0, so should be computed as suc=
-h.
->
-> Also, in one-shot mode, loading the timer value should not initiate the
-> countdown until the gate has a rising edge.  Therefore, in mode 1,
-> setting the .count_load_time to the start of boot (0) during pit_load_cou=
-nt()
-> has the desired effect of computing output for a pre-expired timer until =
-gate
-> triggers a countdown to start.
->
-> Signed-off-by: Damien Zammit <damien@zamaudio.com>
+Original patch fixes the wrong polarity of one-shot PIT output.
 
-[Severity: Low]
-This is a bug fix for the in-kernel PIT one-shot mode.  Should it include:
+Second patch (v2) attempted to fix the countdown not waiting
+for gate trigger.  There seems to be no way currently to track
+if gate rising edge has been triggered for a one-shot timer.
+Also, this exposed a similar problem with mode 5.
 
-  Fixes: 7837699fa6d7 ("KVM: In kernel PIT model")
+Can someone with more experience in kvm please suggest a proper fix
+that will work across PIT restore and reads?
 
-> diff --git a/arch/x86/kvm/i8254.c b/arch/x86/kvm/i8254.c
-> index 1982b0077ddda..332850ebaeecf 100644
-> --- a/arch/x86/kvm/i8254.c
-> +++ b/arch/x86/kvm/i8254.c
-> @@ -151,10 +151,8 @@ static int pit_get_out(struct kvm_pit *pit, int chan=
-nel)
->  	switch (c->mode) {
->  	default:
->  	case 0:
-> -		out =3D (d >=3D c->count);
-> -		break;
->  	case 1:
-> -		out =3D (d < c->count);
-> +		out =3D (d >=3D c->count);
->  		break;
+Thanks,
+Damien
 
-[Severity: Medium]
-Can flipping case 1 here leave the output low after a mode 1 control word
-write?
-
-Per the 8254 spec, writing a mode 1 control word to port 0x43 must drive the
-output high immediately, before the count bytes are written.  In
-pit_ioport_write(), switching s->mode to 1 leaves s->count_load_time
-untouched, and pit_load_count() is not called until the full count write
-completes.  Right after kvm_pit_reset() (which sets count =3D 0x10000 and
-count_load_time =3D ktime_get()) or a recent timer run, polling the output =
-via
-port 0x61 bit 5 or Read-Back status in that window now sees d < c->count and
-returns 0 instead of 1.
-
-[Severity: Low]
-What happens for channel 0 in mode 1 when ps->period is zero?
-
-For channel 0, kpit_elapsed() calls __kpit_elapsed() instead of reading
-count_load_time, and __kpit_elapsed() returns 0 whenever !ps->period (such =
-as
-after reset before a channel 0 timer is armed, or when
-KVM_PIT_FLAGS_HPET_LEGACY makes create_pit_timer() return early).  Because
-c->count is at least 1, pit_get_out(pit, 0) now evaluates 0 >=3D c->count a=
-nd
-returns 0 (low) instead of 1 (high) on Read-Back status.
-
-[ ... ]
-
-> @@ -378,7 +376,19 @@ static void pit_load_count(struct kvm_pit *pit, int =
-channel, u32 val)
->  	ps->channels[channel].count =3D val;
-> =20
->  	if (channel !=3D 0) {
-> -		ps->channels[channel].count_load_time =3D ktime_get();
-> +		if (ps->channels[channel].mode =3D=3D 1) {
-> +			/*
-> +			 * Don't start counting immediately for one-shot.
-> +			 * Set the initial count_load_time to 0 so the output is computed on
-> +			 * a pre-expired timer until the gate triggers it to start counting.
-> +			 */
-> +			ps->channels[channel].count_load_time =3D 0;
-
-[Severity: Medium]
-Does overloading count_load_time =3D 0 break PIT state restoration and coun=
-ter
-reads?
-
-kvm_vm_ioctl_set_pit() and kvm_vm_ioctl_set_pit2() unconditionally call
-kvm_pit_load_count() for all three channels.  Restoring a VM while channel 1
-or 2 has an active mode 1 countdown now resets count_load_time to 0 and
-immediately expires the timer, flipping the output high since gate is alrea=
-dy
-high.
-
-There are three related issues with using 0 as a sentinel in count_load_tim=
-e:
-
-- kvm_vm_ioctl_get_pit() and kvm_vm_ioctl_get_pit2() copy count_load_time
-  directly to userspace, where a synthetic 0 breaks VMMs expecting a
-  CLOCK_MONOTONIC timestamp.
-- kpit_elapsed() subtracts count_load_time from ktime_get() without checking
-  for 0, so pit_get_out() returns 0 instead of 1 when host uptime is shorter
-  than the programmed count (the first ~55 ms after boot for 0x10000, or up
-  to ~1 hour for an unclamped u32 count from KVM_SET_PIT2).
-- pit_get_count() uses the same kpit_elapsed(), so an untriggered mode 1
-  channel appears to count down from host boot time and exposes the low 16
-  bits of host monotonic PIT ticks to the guest.
-
-Tracking whether a mode 1 channel is awaiting a gate trigger in separate
-internal state, while preserving active countdowns across state restore,
-would avoid these problems.
-
-[Severity: Medium]
-Will writing a new count while a mode 1 one-shot is running abort the active
-pulse?
-
-Per the 8254 spec, loading a new count during an active mode 1 countdown
-must not disturb the current low pulse; the new count takes effect on the
-next rising edge of gate.  Here, a guest write to port 0x41 or 0x42 reaches
-pit_ioport_write() -> pit_load_count(), which overwrites count and zeroes
-count_load_time, causing pit_get_out() to immediately flip the output high.
-
-> +		} else {
-> +			/*
-> +			 * All other timer modes start counting immediately.
-> +			 */
-> +			ps->channels[channel].count_load_time =3D ktime_get();
-> +		}
-
-[Severity: Low]
-This comment is inaccurate for mode 5 (hardware-triggered strobe), which al=
-so
-waits for a rising edge on gate per the 8254 spec and is already grouped wi=
-th
-mode 1 in pit_set_gate().  Modes 0, 2, 3, and 4 likewise only count while
-gate is high.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101215357.2832=
-95-1-damien@zamaudio.com?part=3D1
