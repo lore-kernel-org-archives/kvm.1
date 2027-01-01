@@ -1,170 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.17
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798778207;
-	b=O0Has6JhANRs8klfIR4+wrIZYoysT6gJp5qGW1r6RBUP+KvvZovK7NYGS5k23jjAHL8p
-	 khaCjUKNNlPlHQDnj0+H37xRkcjnkU7JY0hRA6bCZuyVLSgCirnE5Ck3JI3xzrFw2/mJL
-	 4eFUftVivY/mke4DblVClJq4kjtOu8vTQxOEBXO37wYbnMSs6U0nQ+kh9Pa5SfNtNkzO/
-	 qR0Mv1QUeXl5NScYt07s7lnYIdKjUHKLe2Zba8PnpjLSAFdVwq7MUtN4wVI74ZGKP9uqf
-	 uLqaCtsRMv/r0OrZTvXYedct1nFlmSO5Ux85m7PxoF2hv1kbpyx02acvN2jbSN932xw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798778207;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
-	b=TeKUhDC2f2yO9oYUpyXVSJJrDw0dXEFpLGEjTWAMIX00gLkNIK8IQt1i6JvaTqI+DuEV
-	 lIvoO6r33bX1v36C2WI1d9e2qJyjvX0aPD0lfkiQNOZzjlKahiinGA9pXbuBHi7WOLvXt
-	 zrYA8zaKzB70HvF3olDWoVGPKH6LB/HaOOhwySohUlX2QIA1oL5fN0nhZC2upE/JlOn3Q
-	 +i9auk7qSKDKs7TDNYH5xL7xSN1vYqgTWctfmpiLY+G2ppGfT5tMX1NvbmxiMetySeqzu
-	 jFN7439hzwlX9gFusLve1cQveAnNZFOcjQcokg7pXQjKuc3U2zJsNv2VA6Greokrvaw==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.17
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010017.outbound.protection.outlook.com [52.101.69.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798786152;
+	b=14mNCDyqomRad/U1ZxnW99/a4L5ETdNKDtm1shNTd6NbiYQYzn/Bwg3ZIlq3xjvan67l
+	 aiEyx7tXv4kt1n97j8dmieu90Y0jw+uzlPzIvmri/2VWdsdX3IBIlBnfTxWxjei5aBMFt
+	 zTxyEqCKZ41bo4q8HT28ehIaLMbOIoA0F2vC3RbJBWsBryAA6hpKZIh3QG/kUyP7BF+UZ
+	 OvVZTQd72lZpIo76bUeXWbOeelC6YuXkfcv5dArdhzqwlPCZYxruSiKyocLrkNaJrTuOR
+	 Uf9psxqNI0SzUKHe6Ygop3nKl7Xqm5aNN6SKvzmc8NxUWek2cB88DZFBf5oEc6v2E1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786152;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EWs0QAWmI2uebuPuEWVco4n2hHaKfsCbamUVem0vpFc=;
+	b=TLJb+CWsF5XqvQgerv4scRJQuTpHUpGpd6XKs9nhTanQbsRAmmn6PgeaSiute6BqFGZr
+	 KOY4f54yfH04uFUBv4oYNQmuA1jUGnz1FdKxNLLc2Eg8xyaHFwIzpGyaUcOfBME8fa1EH
+	 MJyuTN3GGZHA96DWITuseX3JN7HXt74ZMmFtRvStTDGux1iuhA0+9hV/MNAtuRBbFCR9b
+	 jT0kuOX63hztK4GY+AfmJIAXzbYlBrNk6EmAX0dkdgPY5NrAhogiFhMfKZQtyp3uIzYP5
+	 7y3swU8Hbhh8L5Z5EoO+kiTWtiwkOqAg/qaWXwO4XBrfwgyANJkfamT/abVR0IxRrRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XB6bz+hr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF982606A31F;
-	Fri,  1 Jan 2027 04:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF982606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9BB606A31F;
+	Fri,  1 Jan 2027 06:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=HqrAtQSo26tNfeMSXyfSYE46BvN4KIElPz8EdMGPQuD5weIil0FJ/UIm97dUCNhYRMhKgKLoQPJtbuaKLLNUBNUubTkyDkFiD/DNv18YeDiQFf5MnwLmSByAMGE5TuRLtRQ+GbRSJ+ajYCK6L6VRbCB8zPORGIs3THkI2lssOm/pjazHgFOzgWgmxHh93gMHpQ+8dVBoAeHnBkXxM8etpVdrCGYbungPclG1IgVZC5Kf/V8IasPKPPs+YKbp/7S7H1vppraD6g4/Nk1ZU1G33uUi8b6/vY2L9vVXzX80Y13rUiCtfs4or+kpeCwOrkahZ5kwtbzfqZCdaXLvdrYxXQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=wGWS8PQPWX0XYy96En/ZZRBtuIKLVo2NNBESlAhSvlhfIY79LHthGyxMkX86PPmiBaO0DpYU3kSeh7vYuswjyqj6oSu3E/Kud6DQSEld/gq/qAdcjXZJiUXe9I6+AHtLo75wEXkMWSqD+rSxIHfwt9P5i7hWYAHVytydaPawJaPCAWiJHeo5Ou30vpxQxmY2bK7ARPcpsqhYBpo1OHQMuQI8xyoAThs61wvxsCJ6+9HTmkuCipoqzDKnluQIejyIY9RafeyW8g+Nc3Jwmt/zbq1NyY00vWURBrET4zqH792eLIjZUKnGwiO7p3kZ5l5AriIcE8voDiXQsOS0YY5EiQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=RpImSVfoXqf2juHYWLB53X4LyjucayJmlctX/Cvg9buRrqO/HWWBcI0Gxh+Er5ZDdugZZDPW/5GNNtJBGSREepwkwCsWQMYiNSpi6+jEFszMu1YeTo62BxnA3POonO6V66ap/2YudKYAcYDYWcn0u2S/Pg9HxC6mexuUFUimAnk=
-Received: from MI1PEPF00001598.ITAP293.PROD.OUTLOOK.COM (2603:10a6:298:1::629)
- by VI0PR08MB11019.eurprd08.prod.outlook.com (2603:10a6:800:255::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Fri, 1 Jan 2027
- 04:36:38 +0000
-Received: from MI3PEPF00008552.eurprd05.prod.outlook.com (2603:10a6:298:1::86)
- by MI1PEPF00001598.outlook.office365.com (2603:10a6:298:1::629) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.779.10 via Frontend Transport; Fri, 1 Jan 2027 04:36:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF00008552.mail.protection.outlook.com (10.167.240.6) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.804.2
- via Frontend Transport; Fri, 1 Jan 2027 04:36:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iQRuDqnjl0uQuWk0VT54mKQ1CIsF44wjFi4BB/tzWk/uF3ZLGbIEM88QmiWOsJtR+pzV2GDZ2DehS8AWFeNffN6shnhSPjJQvt6xfIX/Lny05dQcKOe33c9AS62aUTlN/OAwDMSFRJ9He26lAehnD6LiqHPQgyu5fQuUWWWJprCfbVPtGhjv6stPK7f8ZVju11c2rv1GQTkxHWadqPhjZSFddOM2utfpx0bELxufWJIKNXOB3pF+Fzs9/UR/g1Kwart72z/Qoa/S7UdpENSjP9xXX9P+MfKOWwWnLm/kRPUQYhQ58XjftJ+nQAD6HRrIsMfZTW0iZXCXlrcLrJIc9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=Gc3Bg4cePQ2958IPAQxtf4c15aEE/xN+xNZROLHuz7NiXWwYPWGcUxOtcJe/vvOlKSza1Su0usCqYd5s+sZIdBVHzNcJGyUX9sr78/VTDSo64DMbh7fSXs+UeHjCc4KmkHRgSJn2sSDAZTX8DCiHzU6lXtgD+kfkkKcNG42oq7psNO03jHJy9/x1Um0QhL06/nmxSXl/mL/2IOxONthvdUyjyRnZQmfejGksJ2v9uuVX4q6+P1z1qal/cIRRQeZY7nvw6aAg3uEc35GXOCswb5Ky4F6mGh4/7p5ulb95/o1kwwcct0i0m502y35mhtrewM0EQXdTjTHC4KYzOWe9fg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=RpImSVfoXqf2juHYWLB53X4LyjucayJmlctX/Cvg9buRrqO/HWWBcI0Gxh+Er5ZDdugZZDPW/5GNNtJBGSREepwkwCsWQMYiNSpi6+jEFszMu1YeTo62BxnA3POonO6V66ap/2YudKYAcYDYWcn0u2S/Pg9HxC6mexuUFUimAnk=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by DU2PR08MB9961.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 1 Jan 2027
- 04:36:01 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
- 04:36:01 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Wei Lin Chang
-	<WeiLin.Chang@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly
-	<Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, Suzuki Poulose
-	<Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas
-	<Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
-	<Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
- Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kselftest@vger.kernel.org"
-	<linux-kselftest@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3
- ELRSR/EISR/MISR emulation
-Thread-Topic: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3
- ELRSR/EISR/MISR emulation
-Thread-Index: AQHdlnCa80xQ9FlLdkaPgM0LjDf8n7d3Y5+AgADB2eA=
-Date: Fri, 1 Jan 2027 04:36:00 +0000
-Message-ID:
- <AS2PR08MB978695A26029700560E2658AF72EA@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261228020945.1175235-1-justin.he@arm.com>
-	<20261228020945.1175235-3-justin.he@arm.com> <87mrplfkte.wl-maz@kernel.org>
-In-Reply-To: <87mrplfkte.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|DU2PR08MB9961:EE_|MI3PEPF00008552:EE_|VI0PR08MB11019:EE_
-client-request-id: 6df2a241-9940-40e2-8017-7f6fea667e7b
-request-id: 4ffaceb9-90e7-48aa-6a88-08df67c0bcdd
-X-MS-Office365-Filtering-Correlation-Id: 8b748972-6506-4ad2-5281-08df67c0d2c8
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|261223233116899003|22082099003|18002099003|38070700021|261028144727099003|10067099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261009223027099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info-Original:
- yF6NTCU2fyrnuwJdSPTX2UuwDewhQUOH4dOZ6LPzPzdyg1l4nYyZCcBff4BPxI6z2xEbEna1SPbbKiYW6UfRcAuDkaO7F3kpAiNdgb1oGtFgStcDGbCeZS2Sh75kH2fNRpxySEK1NCYFzwAR0lNq8mkbFupqpl21QS1YADu39QhyDCZFfmQLTY6dlFcNGmoGjBOhfwWZfBRXuTYuZee6/VrzXypJ89/lg85bidaz3mIUGO96aHMUZ6W8++vNXmidb1w7fnIzl9Fp8z+CzpkyTUO5KjpNMT714N9wL2qcTre+B1CNRso9F1hakSUc5m22lPWk1JKQw4DsBK+0mVXdKLTnpF3RnV+BJzFRjUP4bMqDphM4g4EH3eiNwcGAq/td+/cSfBN6BRGvWSCbaoGJI5ku7YBoKXL7DLojSSa0A1jjw34TBwWy97jPMtqFOlvyxVWKdq+Q8TRfRK0PmVGpAucjOT65iBkfe6Tp0Ix+lOYrwdiVVoXIYfzVSMe/10Z43j7XzIISuZbaRHXX7uFoxFftH9tAs6Kjl9ZP0kAPXgJquLTU4VtFq2NYuUCsK+0R/fuv44fcATYtaQqjZzQo+FNMWPdpBrUOFC/UO3DqduLx63IRQGt1uoHPDZ/13i/pvSUbzosBs+iPxA1uRXwV+15FSVqjPAT9Y2BbEf13L5vtlhFVH+0ASzdQII1yfMuu0wnQnBzi8vq3DPbGc8MfhXyLVAPlc2t3kO9MbEQ2nfI=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(38070700021)(261028144727099003)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XB6bz+hr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798786151;
+	b=AOkSCnKwFTtaXggALwJlWKpIvsoWY+kY9qZAFk/Ku/eKoPYmE8igfoQrL4NIPuzwrsdk
+	 vjXR8Rq5yVqyoXDnIjM/Rd44ZUn/1PWyF0srVTXIA+WLzebplFNHvdsCurYfWOySSMmRZ
+	 LGjfm4TT+nGMYjtwwrq67vmy4OSG18QvVoX20WINm2jEynSWiiDa42dIwMEgy08ZemvF1
+	 HCulUMKshy44RtOjxB2O63nHuGRjNIDBz1Cj1NDvJzzmAY6jH4fhUpzk3Q8unjb0nKaGu
+	 +GAfsSrf+t/IvFm+qRfq8Wnt3lVBKP2NkV1pEdviSbP2AoyyPEHRBds7ONIN/gz5IUQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798786151;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EWs0QAWmI2uebuPuEWVco4n2hHaKfsCbamUVem0vpFc=;
+	b=o3i7mlrRyauxr9ZsaVhdEYfqMkPf3RTkLGBL4plAPcnYHZFy0dzst+b3K3Wo5q08nHNV
+	 XjINI6qhqdBr5bawtIePrEiLoA79xNnmqMujrG2by0fWztiH4AE6wi8EueztzbPvSrqd/
+	 gDY2k/+5xx7K+DzdCIo2JVJEZ0Ny0CSuKifKCqVfsuBaImHABSINDNhg2b3yCAX5SYl8C
+	 S2y96Jkp4GAaTb8nTiIOCwxZ1fokjAxsbMW9OaZUTSdXpaL0auZvkasED/fvOe3nCbPND
+	 CtXkBEy5mIYEotQg9pzeuG7n9jyN5BZwLKrYQ8gbw58Ml5Y9qzE1FFDn9BYj5cKHlrg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D95FA1F000C4;
+	Fri,  1 Jan 2027 06:49:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798786151;
+	bh=EWs0QAWmI2uebuPuEWVco4n2hHaKfsCbamUVem0vpFc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XB6bz+hr2KRbQy5gqKJVk7z2plWZUJhO6QNApzOeKvDwC5TXdd8Ipp/kqnbsnk685
+	 tUWzyQjcMRLiNWF+3Dn2U3o3sJAyXRbLRZFCcyGuBJOhPxg5InRe6wLt4tIzsaGQeu
+	 vfnDYCCpU7z9u7k6TomK3pMYbPKYUnH3zMY99zscM4MmMwJ0NIz50uoJZq9OUim/aW
+	 T2WH5mhrsVyDIe9lAfvxYAL6/XWy6/pdMX+JArc6mUyxHpFaUN7wwHDiIZX+lI4ouh
+	 QOi3XgOgxJbVD0KsONK5W/4HzmTI5sD1XcVVyG3PsgSY8fhQmA57DWCZU5cFEM/J7N
+	 D3PKbU8TVBGSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 38D5854FF9;
+	Fri,  1 Jan 2027 06:49:10 +0000 (UTC)
+From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 12:19:08 +0530
+Subject: [PATCH net] vsock/virtio: don't wait for more data than the peer
+ can send
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -174,85 +83,122 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- mo9bJMoJSHah/U6467R7ehytfWeFApkCIUAfzUJbum0elDTgBkNqEMVHUoFyJ4Iy28gsSTjNRpLDbfPDNUKLbA9c4+2b0R+ZuKqUopW2hoWgjH+BGKG/NM5eW5XoywAUpUx7u34m9yu3y3PsVsf5l1xK4vfg9mP1CoT0y9TNiUIid8OdKU8aAy5NdRlNJ3tkeo7FjRy+8zMfqWbj3VWJTfH+4uxnWKSQ5+ik9gx3CthzAMvsPu98hMQeCyc9btQBRgXJeqrWWFl5Diict+W4EEs2PWRVbilDXgvpiE/uAEfobMJT0D+bbkyKd0LFujlttd6mK31qsvJLqAgB8a6tIg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR08MB9961
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF00008552.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	4ffaceb9-90e7-48aa-6a88-08df67c0bcdd
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|14060799003|82310400026|261223233116899003|23010399003|7416014|376014|1800799024|35042699022|36860700016|11063799006|56012099006|4143699003|6133799003|18002099003|22082099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	0fxdB9NfzjuO7AXhNlTiM3KCe6LxAM7ehf/BjTzXAxtw6ulMIDOUBhFIt8Lf7HYP/cS/W2J2HZGjo12S9jHPZz64vJ+PSWsMGR2cuDKiPPZt9OUwZbWQ3pPCReoEd6QIbT98Y5ITQMeXrPQ3ixIjz4d4YHGitK8S6o2BgEXXpLb7oDQq0W9FSU7piKk4R3+EfYDCoWJDVccsXVNh2LG3XMFHBA+6v0+rLYBl7w9l99WGm68XpinjAM0O6tQ2Dok8uBKO8ejFWCoCyYcMPTqxncR3cfr3LkoiWBVmA5tOl9SPjjAPRIjXb+tt9rgsO9avbFeW/faX4G8sSgaaIQuf/2Q4VFvpgm1s06fWTrSmGB5a1jBEDGPFfcU6nO0UCx/NCOLVxGGy/Wl7q+WLZgbfo/DTwP1sPOczg4FXZgwat4Dft4fcFS+gjGkKCEUMx7R4F7oZ4jOq03Ainizvs/eh/vTzPg/lIOBAEbk713H+p+hd1fEcqkunWB8Nk8EMSFOGQDHN9lnuK1wTcA1H3GNfGiypvCSgXNdTaaHL5haX1OjpFfwr7awC3PM8k4QBWQ9Q8Uqc9DMbOZrFhn92bMaaRq/zsGLQcy0Hybrh7S0L7WEHG8T5fxqKuJdZXG8JZBqiG0/JeSyaBcPYoSgM5S5oMv6YtOnsDxlbEA/uUALb12JmtKee0/DXtk4oqZZkBhPypPVFU3/2ruXXhdR5NQh+nw==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(14060799003)(82310400026)(261223233116899003)(23010399003)(7416014)(376014)(1800799024)(35042699022)(36860700016)(11063799006)(56012099006)(4143699003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Ex0HhxOPbrBr1hLt/H05faHwEYQco8quP/c+rs/b970dpLmXTMk4SyCzSXi2PyUOgyKF4ghRnLOinxukuXK4MWyweyCX4iYpLSrdXLLtJeplKPhshSpHrysefjhGoIo0HshBoZwHcr3b6OvwU5rE4P9UlDWQt6g2CvrS8AATO3dpmNZ8h04SyoRyOtfXm3WmntPBU81Ghr9G7l3XHM0e0ukybjqtIrrWmXwg7gw6rzDZCIxfvFOpqYbpyYZu1OpAwVm6m5d4+vMKToTFkUu2foFAIOk2UVnRuys7WR1L1HowYzzVKvTeIZOSVfXd8U7oIs6Kj1X0mLdKS3PNfadX33quAhNWnatGI8Id5vHXNvGeoOqLJ8iiZUQDmLknxomDzE4nUYuh1g/QVo4EfTcOBonI0xcpYMS9qoO/3dkJv3vQrTwIHZgh0o/m5p1Cm2gc
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 04:36:37.5888
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b748972-6506-4ad2-5281-08df67c0d2c8
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008552.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR08MB11019
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-gift-53-0101-121718-v1-1-3484b5297c75@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vchc3aT7hoEfRXjodQF10M1bTEmh
+ Hen4vGbZP4FWZNpxqVZkPRj2V6xgg8NwsPHScnu1RAnnWPHNNlYqD3SDhbuuKfgRPuzDN6fFPX
+ 5Tjrad69eEbXg9h/zPDw1lF8P67oBpzK+v3wAAAA=
+X-Change-ID: 20270101-gift-53-0101-121718-c02e892baa6e
+To: Stefan Hajnoczi <stefanha@redhat.com>, 
+ Stefano Garzarella <sgarzare@osdev.it>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, 
+ netdev@vger.kernel.org, stable@vger.kernel.org, 
+ Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798786149; l=3065;
+ i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
+ bh=jhd4S3di8y0dil6smV7DjWoiOgifhe3GEsmWvZ/tP+g=;
+ b=pslgvXnipK63NbRARTsbNfcoPda71J//F9CVr8dk+04kf6QYKk4pF8PwrvQcXGvNObarNnxsa
+ 3Ac0/23UxtjCb1EFdu7A9LoWt5MaJ3gx7rNT9DvwsrHY+GigpNkUbMG
+X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
+ pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
+X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
+ with auth_id=970
+X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Reply-To: learn.rahul.rai@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Marc,
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-> -----Original Message-----
-[...]
-> > +#include "test_util.h"
-> > +#include "ucall.h"
-> > +#include "vgic.h"
-> > +
-> > +#include <asm/sysreg.h>
-> > +#include <linux/bitfield.h>
-> > +#include <linux/bits.h>
-> > +
-> > +#define MAX_LRS			16
-> > +#define HCR_IE_MASK		GENMASK_ULL(7, 1)
->=20
-> nit: it'd be (again) far more readable to build this mask by ORing the
-> individual enable bits. Other than that:
->=20
-> Acked-by: Marc Zyngier <maz@kernel.org>
->=20
+Since commit 8ee784fdf006 ("vsock/virtio: cap TX credit to local buffer
+size"), the sender stops at its own buffer size. If SO_RCVLOWAT of the
+receiver is larger than that, both sides get stuck: the receiver waits for
+data in poll(), the sender waits for credit.
 
-Thanks for the Ack and happy new year. Here is the diff on top of v3 2/2
-if you want to fold it in when applying:
+Fix this by treating the socket as readable when the peer can't send more
+without a credit update, as tcp_epollin_ready() does.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/=
-testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-index 47f99cd44bbf..e6f98f4d2c1b 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-@@ -12,7 +12,13 @@
- #include <linux/bits.h>
-=20
- #define MAX_LRS			16
--#define HCR_IE_MASK		GENMASK_ULL(7, 1)
-+#define HCR_IE_MASK		(ICH_HCR_EL2_UIE |		\
-+				 ICH_HCR_EL2_LRENPIE |		\
-+				 ICH_HCR_EL2_NPIE |		\
-+				 ICH_HCR_EL2_VGrp0EIE |		\
-+				 ICH_HCR_EL2_VGrp0DIE |		\
-+				 ICH_HCR_EL2_VGrp1EIE |		\
-+				 ICH_HCR_EL2_VGrp1DIE)
- #define VMCR_GROUPS		(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
-=20
- #define LOW_PINTID_BASE		MIN_SPI
+Reproduced on v6.18.71 and v7.4, but not on v6.18, over vsock_loopback with
+a 1M buffer and SO_RCVLOWAT 512K on the receiver and the default buffer on
+the sender. With this patch the receiver wakes up. vsock_test passes.
 
+Found and written with an AI assistant (Claude Code).
 
+Fixes: 8ee784fdf006 ("vsock/virtio: cap TX credit to local buffer size")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+---
+This is separate from the SEQPACKET regression I reported on 31 December.
 
-___=A0
-Best Regards,
-Jia He (Justin)
+I can share the reproducer, or turn it into a vsock_test case.
+
+"vsock: wait for EOM before reporting SEQPACKET readable" touches the same
+lines. I can rebase on top of it.
+---
+ net/vmw_vsock/virtio_transport_common.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index bd2d43ff1213..9e0aa6abc9e2 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -974,6 +974,22 @@ static u32 virtio_transport_tx_buf_size(struct virtio_vsock_sock *vvs)
+ 	return min(vvs->peer_buf_alloc, vvs->buf_alloc);
+ }
+ 
++/* The peer may have a smaller buffer and stop before SO_RCVLOWAT is reached.
++ * Don't wait for more than it can send without a credit update.
++ */
++static bool virtio_transport_is_readable(struct vsock_sock *vsk, size_t target)
++{
++	struct virtio_vsock_sock *vvs = vsk->trans;
++	s64 data = vsock_stream_has_data(vsk);
++	size_t window;
++
++	spin_lock_bh(&vvs->tx_lock);
++	window = virtio_transport_tx_buf_size(vvs);
++	spin_unlock_bh(&vvs->tx_lock);
++
++	return data > 0 && data >= min(target, window);
++}
++
+ int
+ virtio_transport_seqpacket_enqueue(struct vsock_sock *vsk,
+ 				   struct msghdr *msg,
+@@ -1107,7 +1123,7 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+ 				size_t target,
+ 				bool *data_ready_now)
+ {
+-	*data_ready_now = vsock_stream_has_data(vsk) >= target;
++	*data_ready_now = virtio_transport_is_readable(vsk, target);
+ 
+ 	return 0;
+ }
+@@ -1602,7 +1618,9 @@ virtio_transport_recv_connected(struct sock *sk,
+ 			vsock_remove_sock(vsk);
+ 			break;
+ 		}
+-		vsock_data_ready(sk);
++		if (virtio_transport_is_readable(vsk, sk->sk_rcvlowat) ||
++		    sock_flag(sk, SOCK_DONE))
++			sk->sk_data_ready(sk);
+ 		return err;
+ 	case VIRTIO_VSOCK_OP_CREDIT_REQUEST:
+ 		virtio_transport_send_credit_update(vsk);
+
+---
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+change-id: 20270101-gift-53-0101-121718-c02e892baa6e
+
+Best regards,
+--  
+Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
 
