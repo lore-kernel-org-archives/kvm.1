@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832828;
-	b=AG7WhBj9ivqJ/Kl5J0pvYc2evVoZa2pHb8nRnD6XlNSEJDzLRXo4gJnX2s82gMJp3atF
-	 0Pqsmoxv5Ro98qKbVJsm7X/F60s6b3pt8ImNDN14PoQcuNTX+/KbirWnNavMC1osoh/yF
-	 UjjUyNLN6vdvmv2e9Z6mdq0onqzFvud2qdL6HtRbIUQl1kNiSgRCIi7bvauIPLafO98yJ
-	 eOW9Rfh2rPagVUL6QwUHwEc0EA+YZz8YQcrbwmJXPFNavWPs/bjIbP1IaxD+dnNaxmMPO
-	 l/zsaFZmwteuN4MUBbOnLpxa9IuttO/4V7f1E+aZEEawtXBUoCYEjUNRATv9kwDb4nw==
+	t=1798832829;
+	b=4epHAvWrUejUjdanZmNbdi8OJxLbtKCJRSruVpz0PYtpJpVPm+JhNTiKdzs9RHO7wk04
+	 mHlc5mW7ytXAul3jynX4aq/pSSoGOvnD1Wte48DPEJ/KwbbwV6hjxbK4UHCsmNz7H02TO
+	 SgYPqP6BSrrpZrheB8IUgdsFOstd9nCGqJEtUCg7X8WT3fdv6qSqarjfjSn1I/oqMaNjk
+	 JTSGg/LSTOic3enMojDB1t3Q60gBmWakwDIJN+QtrnTvGgEGGLqFoJ73PRbW3c/I9Grav
+	 5iRWImDZ2HzDlKX1ZJtljMLtQG6eBCELgIWN9TlaSfKQZz9JaKd01BXzUXj9YOW0hGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NvdbDQ6Sgh7ftS+tyk3REspB6gskrPQE9PP8+0K5lX8=;
-	b=QA4HWBrZg6hMCOWNXTW58B+F/hzYEqVxUfAqjvl5jUtyFiJXidPrmRPX3wEkZyR9bPrd
-	 1lPs/pd6dh4hNKMFNYPhqWyA3sQeqPbgIanmTTz9WF2Bs+ETvBUv2I32kBPO3sR77q/E+
-	 92LNeAsltsOALy4Y/90lY6+WTLL7iV6RZ6OwuI/Cfz66n0D07AuJ620WzguIs698z1kIh
-	 boWRG02WOTuCSD7oKdqQ9DDM4O/1uOpjtWCfps4F79HTKBj8i0R2SRahEhVhO+Ciy+HFE
-	 +ibtdEHgoPahjlE+yektX1Uog68ZLHlAZWN479mKxTJroMDCcH74azfYSfN5UIj4ctg==
+	bh=XrhC2xEMRoAwvJrxWRL5v4HXgjNcmNAWMaYuizZ2ijA=;
+	b=iYajdbm3DkpC4DS5smKM6YrQj8OVCc6k50DlrVGhhRTTgEr6E5iONVGXsWUypPkI/53Y
+	 LC4dT2j6wBVXD2mtbGIMYXPxxgk+F+f52zTgwbRfT+njOsRNRY+3qKfkQn6lFw/kVygzt
+	 xgSeaNDI1Jpc/pe4TbQhmqclVZ9OXgRG6Piqd1zeWpDExSWVpLcezNVY41JrmZzSCuMTb
+	 l6ERIolFiZcK0RjI5dLXTTfYGYPF1E8xMLymdrld4YImiGlud871kv1pm5R8kGztLlLNv
+	 jVV/Ku95z2LDpTdYxMYUuNXVPYFFJKGNP2ltd+xpfDm43kKGugaHOQSp5l/nBp72D5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hq9Tk/5s";
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lQ5se0LM;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614C9606A691
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614C9606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833CF606A69A
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 833CF606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hq9Tk/5s
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3c31b235ab3so75244971fa.0
-        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:47:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lQ5se0LM
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c568849c81so5690023e87.0
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:47:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832825; x=1799437625; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798832828; x=1799437628; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NvdbDQ6Sgh7ftS+tyk3REspB6gskrPQE9PP8+0K5lX8=;
-        b=Hq9Tk/5sW90BExiChfMAR4R/rgnEt2PMsiBacKWjmHmbZR2hp8XqUuzQbxg5fvTIKY
-         21X8rvMnMOXuvCfRWeRQfkNBfudUw7awzGnZV8k1mMTlna1X3mEmKJjGCDOkTEBtW9dC
-         VEMs5blekOOv1mdJM0uEc4yVdEdZEiU/160cRBZ4pCb2xcVbIhLb1B4FQhyfmdzuZBNm
-         Z+8O/XiAwRX6SPpJetCvMkmaAcp23cqLuCXZn5uan46AwVSlUGSIfa2WrVkQRuPFlGjW
-         2pFQ7qUDGwEpOcX6jJiWwk0L9flovYGQ/dyQM7W4reIwBklnCtheglqeVOw6YnxrsIWj
-         refg==
+        bh=XrhC2xEMRoAwvJrxWRL5v4HXgjNcmNAWMaYuizZ2ijA=;
+        b=lQ5se0LMhMhHSjFEZfaOBhC8K3Pkw8ZgxrUXUAQ0yyRRm4H+n3TyskNuhJvvxhTaOv
+         n2PrJngrJ4WSCMDcVUq6xuLOhjKRsfd9iAWP5DF3gFNqMhoQMcl+DZv17qoGp1oHO+xF
+         CJe6+byEcPaqbFXdKKlbfys0jyxXAfZw0CDX98G10SkIaWi2zmeTPfJQWAyovDVanpjG
+         RAG0EI+xWsGrwTKBDDW1t0kVLN9fGy5ghAekjuP8sc+Qp+S+bj/RZJbITXh1sELuBhcs
+         F6zzb8CKj4oHJp/vKT21AoM8JkZnpR2neAqro1qaV+ud6Qf7+H/wBD4SQKZJVBkJIBMN
+         E1AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832825; x=1799437625;
+        d=1e100.net; s=20260707; t=1798832828; x=1799437628;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NvdbDQ6Sgh7ftS+tyk3REspB6gskrPQE9PP8+0K5lX8=;
-        b=BRUVHiMZKJspWpJ4TRuX6RbhjfERhTuv4hUU3HsTxooy4BX58XLGhB05zDDXA0mTS0
-         Kr5x3OFASXx+8xzKl8yrMnmvuyJlbgMeZMv4y6cq1wYTrZzjnGAgO51nU40U7xR2a7Wy
-         GDmpHZmTLs+eOVJy9mIEPaITRfOxC6pNB/5/GyL+RpQq+Sd4sk+ksOUiLqeijrMY8HQx
-         /txmdaRGZj/gh8ZN4S6MOGovYNPVkLE9oa3in04W4kaxDMLDD0tLv/qYt2TzMn2OG1NK
-         LJotkNgiz+H9IpM2tlDc6UXpBZxf2L4B6QYVJ/S60ZUrAsUuBNVtMogH6gaT+Dodp4jQ
-         T73Q==
-X-Forwarded-Encrypted: i=1; AL+hErHJrImspLrNHObuVw7LJgOH6DtSDcH7tw6wxUQdWiKFWGtolnsD4Ars4bQknBrQ3u5FxMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9OnL0vX0grFdhAo7jo9zTeAVi/C4dSd3uz6T5tukJ4qiZs3Ik
-	cmBX7OnCUueUlPoUkdnkurY/KA11AhEz1dtPDA/oEeqBXXK2hOZdTMl9
-X-Gm-Gg: AZFdTZcyDj+GVH2lpmkj9cDBjuI2tXCz5tK5gzverzbv/a83Z/Dg5DaFnA3UI9XdMmZ
-	3p2EzOs+pUBg+7n0fDMDaaLFCoMwZM2e4TEq29670XKCqebvXSbGzdxD7KC0nP9tqt/LqTssqVy
-	bXBMG26vFNzjXjwGf6fslylFcdVCHrry7MIvh+r3B+PfI5ditIkgO1VNJQdRVS20zNqX3HhdTL8
-	fgD7j4cWvo9tMvifEnIP1228yfecnCkCCsn9Z6V35b3EcWu3zg7i/IG9qol43H4QPSonfAEi6ea
-	wHuvE5OgH2mIpXVkNbo7ykbkBgkcsQ72q+K8aXSgLY03fow+LhulgoVbp2DnFhTRMVzfTthsw83
-	JLK77PEI0l8YPm8R/pdJQMQSa3COLJX2qOp98JQwLNgCmrOrMzYULIaZZ/8y3jRL3/6aDPPXUEq
-	ttP1H7S5UrGa8ocT/VAbd0gYVZOuak5WIkR/gReZ+B1dE+hJL9utkXw2G/DYbSjWDfKnrbR6Ke2
-	+nA2QpEJKaeg44jkp9gC779FTrDIUk4Yoi/B+LgKr0WC0AhqH9M0Mnku//KxWHkzL7NJYHd5VFb
-	KsVnjETOLh86Vk3QLYSUu++/+xjiq33fyoXpoQ8RlvuPPt7+oVLqrtzahM8OIF9o7OWq8GSzNOI
-	jAKiEC340DT4y+P8AYZwbc3wjSGFNrCDsl7vaibCZF0QjGzWPm2/MRb0YQPgGXxxZ2b4=
-X-Received: by 2002:a05:6512:3c9f:b0:5c5:1eb8:6f56 with SMTP id 2adb3069b0e04-5c59ec0e467mr6832068e87.12.1798832825194;
-        Fri, 01 Jan 2027 11:47:05 -0800 (PST)
+        bh=XrhC2xEMRoAwvJrxWRL5v4HXgjNcmNAWMaYuizZ2ijA=;
+        b=GYpMLp4HxcD4R13CydcIyJkOSTfKgMGjhxbbAOvmR56erAajFC5zUJDFj03fQyoLfs
+         JcZ9OeSARvckA/5BZVyAGEwye1Os4wzt/VGzSBvfUwVA1R2qNxVbeNjphc5X8MBSZ6Rd
+         TUd1xE4JlOealEe1q7j0MVdIW2za1cQ6lXkPZAG9e9ykLya4jEjaZ/dNijJiDuzp1TlC
+         uJifciVna5VCTQMy5vLP24IYpw/xi0cM3K8x+z1bqDuYcey8/j4xxcKecK9Ta6sWaVnJ
+         sZjUWfklX52JygYRrIS6KmYjbUhU5u/6JMiW5p+Nv8chK+3hDN7McCIPoWipCVc8jBPV
+         jo5A==
+X-Forwarded-Encrypted: i=1; AL+hErHdO85t6cH9Z7gSGIhX6FffodQ4cioGw8eK+6K4j9xZHgwICovqHcpO3Ao+bzlC3NnAANc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEglWl4E5j/abY1KZP7HbYQvPx2qZOvH9RTDrA5ExuD8D/NqrkY
+	2A4uUmsY4T0A4D+4iiLD5gU334BpXXt3qbU5wqWUaSApcG0jmwYMrdWv
+X-Gm-Gg: AZFdTZfkhsDmO3GL++90tSsCIGsQZkczAlSp8/RAPtp8ADYG5XbH3Mkh6WAC4Z3jZKu
+	IOM7ZkSzw5gLHzpwrCL+SDCvHA63I7pZhzqKQaP/r3vAyKDofUwsEucL8Z/t6k+inF0HubICa1R
+	A/vOB8FrEY6I79UkNe+meLq8uvGUsoHu/rHFKdSrbyp6GkMXi6WLia1N/7meO448Z5QNz4ZHdHO
+	TOno+gpNCiKg3h9k8vcigeNHzAw54X97hsKqB6brm763bUbD0XeC4utY1VTWSPFgjLbPh0ADZf/
+	sXIZ8Ii2PUZxhN32DrS7yeFKpYOu05bAL4nZL51VVOMFHB7MNkp/exxjv/pDPNNFQ35AhTRxEAg
+	fUxq6cvpXHa0lRq0hNkz00UwU+FEcob8FTBMSIrpJSRukVOdkOIz26ysoziYxK1Zei2Azf4tG66
+	GjFM967qBXgRjS2Ea8jLukFizkoN+qbfhi/Yd3OPQIPj0ABm9gslvd7iJYpJDK3CVK1eVxPyrG4
+	foR5qkDHHfwBG0zFfBtx6D2ZDjo5LBlM3Zcg6lAXYDEtccS5gF/vKX+Kpz3J7bpz6WxPWYmEzrX
+	XtkjPA5gF2rls2Qseu7cpN3Mdsgub3yDrHFWqDkQ5kUlyHWpInkA3VKT60ONf/Ns+JKlX8BS11R
+	9rvC+DekztDtg7XFfME6XAnkzhg35IKSTmjOnnjn7eKDs4Oz/sYHt1tUYG4xjriEfu+E=
+X-Received: by 2002:a05:6512:68d:b0:5c3:5fb0:8511 with SMTP id 2adb3069b0e04-5c5a401388cmr9961109e87.60.1798832827537;
+        Fri, 01 Jan 2027 11:47:07 -0800 (PST)
 Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.47.02
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.47.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:47:03 -0800 (PST)
+        Fri, 01 Jan 2027 11:47:06 -0800 (PST)
 From: Janis Edvarts Lacis <janislacis06@gmail.com>
 To: netdev@vger.kernel.org
 Cc: willemdebruijn.kernel@gmail.com,
@@ -102,9 +102,9 @@ Cc: willemdebruijn.kernel@gmail.com,
 	kvm@vger.kernel.org,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org
-Subject: [RFC PATCH net-next 6/8] tun: retry XSK TX when ring space becomes available
-Date: Fri,  1 Jan 2027 21:45:36 +0200
-Message-ID: <20270101194538.934666-7-janislacis06@gmail.com>
+Subject: [RFC PATCH net-next 7/8] vhost_net: drop xdp descriptors on pool disable
+Date: Fri,  1 Jan 2027 21:45:37 +0200
+Message-ID: <20270101194538.934666-8-janislacis06@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101194538.934666-1-janislacis06@gmail.com>
 References: <20270101194538.934666-1-janislacis06@gmail.com>
@@ -119,173 +119,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If userspace posts TX descriptors and kicks a queue while the tap
-TX ring is full, the wakeup returns without consuming any descriptors.
-A reader can then drain the ring without triggering another XSK
-wakeup, leaving the descriptors queued until the next userspace kick.
+vhost_net batches entries from the tap TX ring into its private RX
+queue. Draining the tap ring alone therefore leaves vhost_net with
+pointers to descriptors that may outlive their backing XSK pool.
 
-Take inspiration from tun_net_xmit() - set tx_pending before rechecking
-ring space and pair the barrier with one on the consumer side.
+On NETDEV_XSK_POOL_DISABLE, ask tun which ring is being drained via
+tun_xsk_get_teardown_ring(). Recheck the ring under the mutex in case the
+backend changed, then remove cached XDP descriptors while preserving
+the order of the remaining entries.
 
-Retry after tun or vhost_net consumes entries and after a ring resize.
-Also mark TX pending at batch completion since dropping the last
-descriptor can bypass the normal reader's refill path.
+Keep each instance on the list until its queues have been stopped,
+as stopping a queue may return descriptors to the tap ring.
 
 Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 ---
- drivers/net/tun.c      | 47 ++++++++++++++++++++++++++++++++++++++++--
- drivers/vhost/net.c    |  2 ++
- include/linux/if_tun.h |  3 +++
- 3 files changed, 50 insertions(+), 2 deletions(-)
+ drivers/vhost/net.c | 74 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 73 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 0f6ba89b2623..0fee4f027010 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -125,6 +125,7 @@ struct tun_xsk_pool {
- 	struct tun_xdp_desc *descs;
- 	spinlock_t lock; /* Protects XSK pool state (this struct's members). */
- 	bool tearing_down;
-+	bool tx_pending;
- 	u32 nb_descs;
- 	atomic_t descs_rem;
- 	u32 readers;
-@@ -586,6 +587,7 @@ static void tun_xsk_finish_batch(struct tun_file *tfile)
- 	if (xsk_uses_need_wakeup(pool))
- 		xsk_set_tx_need_wakeup(pool);
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 16c708fc0618..d86354a80115 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -147,8 +147,13 @@ struct vhost_net {
+ 	bool tx_flush;
+ 	/* Private page frag cache */
+ 	struct page_frag_cache pf_cache;
++	/* Entry in vhost_net_list */
++	struct list_head node;
+ };
  
-+	WRITE_ONCE(tfile->xsk_pool.tx_pending, true);
- 	tfile->xsk_pool.nb_descs = 0;
- }
- 
-@@ -635,7 +637,10 @@ static void tun_xsk_pool_set(struct tun_file *tfile, struct xsk_buff_pool *pool)
- 	spin_lock_bh(&tfile->xsk_pool.lock);
- 	tfile->xsk_pool.nb_descs = 0;
- 	tfile->xsk_pool.readers = 0;
--	tfile->xsk_pool.pool = pool;
-+	/* Serialize enabling retries with consumers that skip the barrier */
-+	spin_lock(&tfile->tx_ring.consumer_lock);
-+	WRITE_ONCE(tfile->xsk_pool.pool, pool);
-+	spin_unlock(&tfile->tx_ring.consumer_lock);
- 	tfile->xsk_pool.tearing_down = false;
- 	spin_unlock_bh(&tfile->xsk_pool.lock);
- }
-@@ -713,7 +718,8 @@ static void tun_xsk_pool_cleanup(struct tun_file *tfile)
- 	if (tfile->xsk_pool.nb_descs)
- 		tun_xsk_finish_batch(tfile);
- 
--	tfile->xsk_pool.pool = NULL;
-+	WRITE_ONCE(tfile->xsk_pool.pool, NULL);
-+	WRITE_ONCE(tfile->xsk_pool.tx_pending, false);
- 	spin_unlock_bh(&tfile->xsk_pool.lock);
- }
- 
-@@ -1638,6 +1644,17 @@ static int __tun_xsk_wakeup(struct tun_file *tfile)
- 		xsk_set_tx_need_wakeup(pool);
- 
- 	budget = tun_ptr_ring_produce_budget(&tfile->tx_ring, TUN_XSK_BATCH);
-+	if (unlikely(!budget)) {
-+		/* Publish the retry before rechecking space. Pairs with tun_xsk_retry() */
-+		smp_store_mb(tfile->xsk_pool.tx_pending, true);
-+		budget = tun_ptr_ring_produce_budget(&tfile->tx_ring, TUN_XSK_BATCH);
-+		if (!budget) {
-+			spin_unlock_bh(&tfile->tx_ring.producer_lock);
-+			return 0;
-+		}
-+	}
++static LIST_HEAD(vhost_net_list);
++static DEFINE_MUTEX(vhost_net_list_lock);
 +
-+	WRITE_ONCE(tfile->xsk_pool.tx_pending, false);
- 	produced = tun_xsk_produce(tfile, budget);
- 	if (produced && xsk_uses_need_wakeup(pool))
- 		xsk_clear_tx_need_wakeup(pool);
-@@ -1650,6 +1667,22 @@ static int __tun_xsk_wakeup(struct tun_file *tfile)
+ static unsigned vhost_net_zcopy_mask __read_mostly;
+ 
+ static void *vhost_net_buf_get_ptr(struct vhost_net_buf *rxq)
+@@ -1401,6 +1406,10 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+ 	f->private_data = n;
+ 	page_frag_cache_init(&n->pf_cache);
+ 
++	mutex_lock(&vhost_net_list_lock);
++	list_add(&n->node, &vhost_net_list);
++	mutex_unlock(&vhost_net_list_lock);
++
  	return 0;
  }
  
-+static void tun_xsk_retry(struct tun_file *tfile)
+@@ -1451,6 +1460,10 @@ static int vhost_net_release(struct inode *inode, struct file *f)
+ 	struct socket *rx_sock;
+ 
+ 	vhost_net_stop(n, &tx_sock, &rx_sock);
++	/* Only after the stop, which can put descriptors back into the ring */
++	mutex_lock(&vhost_net_list_lock);
++	list_del(&n->node);
++	mutex_unlock(&vhost_net_list_lock);
+ 	vhost_net_flush(n);
+ 	vhost_dev_stop(&n->dev);
+ 	vhost_dev_cleanup(&n->dev, true);
+@@ -1894,6 +1907,54 @@ static struct miscdevice vhost_net_misc = {
+ 	.fops = &vhost_net_fops,
+ };
+ 
++static void vhost_net_drop_xdp_descs(struct vhost_net_virtqueue *nvq,
++				     struct ptr_ring *ring)
 +{
-+	if (!READ_ONCE(tfile->xsk_pool.pool))
-+		return;
++	struct vhost_net_buf *rxq = &nvq->rxq;
++	int i, tail;
 +
-+	/* Publish freed slots before testing the producer's retry request */
-+	smp_mb();
-+	if (!READ_ONCE(tfile->xsk_pool.tx_pending))
-+		return;
-+
-+	spin_lock_bh(&tfile->xsk_pool.lock);
-+	if (READ_ONCE(tfile->xsk_pool.tx_pending))
-+		__tun_xsk_wakeup(tfile);
-+	spin_unlock_bh(&tfile->xsk_pool.lock);
++	mutex_lock(&nvq->vq.mutex);
++	/* The backend may have changed since the lockless check */
++	if (nvq->rx_ring == ring) {
++		tail = rxq->head;
++		for (i = rxq->head; i < rxq->tail; i++)
++			if (!tun_is_xdp_desc(rxq->queue[i]))
++				rxq->queue[tail++] = rxq->queue[i];
++		rxq->tail = tail;
++	}
++	mutex_unlock(&nvq->vq.mutex);
 +}
 +
- static int tun_xsk_wakeup(struct net_device *dev, u32 queue_id, u32 flags)
- {
- 	struct tun_struct *tun = netdev_priv(dev);
-@@ -2632,6 +2665,8 @@ static void *tun_ring_consume(struct tun_struct *tun, struct tun_file *tfile)
- 		__tun_wake_queue(tun, tfile, 1);
- 
- 	spin_unlock(&tfile->tx_ring.consumer_lock);
-+	if (ptr)
-+		tun_xsk_retry(tfile);
- 	return ptr;
- }
- 
-@@ -4234,6 +4269,7 @@ static int tun_queue_resize(struct tun_struct *tun)
- 		for (i = 0; i < tun->numqueues; i++) {
- 			tfile = rtnl_dereference(tun->tfiles[i]);
- 			tun_force_wake_queue(tun, tfile);
-+			tun_xsk_retry(tfile);
- 		}
- 	}
- 
-@@ -4371,6 +4407,13 @@ void tun_wake_queue(struct file *file, int consumed)
- }
- EXPORT_SYMBOL_GPL(tun_wake_queue);
- 
-+void tun_xsk_retry_tx(struct file *file)
++static int vhost_net_netdev_event(struct notifier_block *nb,
++				  unsigned long event, void *ptr)
 +{
-+	if (file->f_op == &tun_fops)
-+		tun_xsk_retry(file->private_data);
-+}
-+EXPORT_SYMBOL_GPL(tun_xsk_retry_tx);
++	struct ptr_ring *target_ring;
++	struct vhost_net *n;
 +
- /* For NETDEV_XSK_POOL_DISABLE handlers, which run under RTNL */
- struct ptr_ring *tun_xsk_get_teardown_ring(struct net_device *dev)
++	if (event != NETDEV_XSK_POOL_DISABLE)
++		return NOTIFY_DONE;
++
++	target_ring = tun_xsk_get_teardown_ring(netdev_notifier_info_to_dev(ptr));
++	if (!target_ring)
++		return NOTIFY_DONE;
++
++	mutex_lock(&vhost_net_list_lock);
++	list_for_each_entry(n, &vhost_net_list, node) {
++		struct vhost_net_virtqueue *nvq;
++
++		nvq = &n->vqs[VHOST_NET_VQ_RX];
++		if (nvq->rx_ring == target_ring)
++			vhost_net_drop_xdp_descs(nvq, target_ring);
++	}
++	mutex_unlock(&vhost_net_list_lock);
++
++	return NOTIFY_DONE;
++}
++
++static struct notifier_block vhost_net_notifier = {
++	.notifier_call = vhost_net_netdev_event,
++};
++
+ static int __init vhost_net_init(void)
  {
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index b8e2ef4661f4..16c708fc0618 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -191,6 +191,8 @@ static int vhost_net_buf_produce(struct sock *sk,
- 		tun_wake_queue(file, rxq->tail);
+ 	int rc;
+@@ -1903,10 +1964,20 @@ static int __init vhost_net_init(void)
  
- 	spin_unlock(&nvq->rx_ring->consumer_lock);
-+	if (rxq->tail)
-+		tun_xsk_retry_tx(file);
- 	return rxq->tail;
+ 	net_zcopy_register(UBUF_TYPE_VHOST, vhost_zerocopy_complete);
+ 
++	rc = register_netdevice_notifier(&vhost_net_notifier);
++	if (rc)
++		goto err_zcopy;
++
+ 	rc = misc_register(&vhost_net_misc);
+ 	if (rc)
+-		net_zcopy_register(UBUF_TYPE_VHOST, NULL);
++		goto err_notifier;
+ 
++	return 0;
++
++err_notifier:
++	unregister_netdevice_notifier(&vhost_net_notifier);
++err_zcopy:
++	net_zcopy_register(UBUF_TYPE_VHOST, NULL);
+ 	return rc;
  }
- 
-diff --git a/include/linux/if_tun.h b/include/linux/if_tun.h
-index db6619023f12..75befc0a4533 100644
---- a/include/linux/if_tun.h
-+++ b/include/linux/if_tun.h
-@@ -31,6 +31,8 @@ struct socket *tun_get_socket(struct file *);
- struct ptr_ring *tun_get_tx_ring(struct file *file);
- /* Callers must hold the consumer_lock of the ring of file */
- void tun_wake_queue(struct file *file, int consumed);
-+/* Call after releasing the ring's consumer_lock. */
-+void tun_xsk_retry_tx(struct file *file);
- struct ptr_ring *tun_xsk_get_teardown_ring(struct net_device *dev);
- 
- static inline bool tun_is_xdp_frame(void *ptr)
-@@ -82,6 +84,7 @@ static inline struct ptr_ring *tun_get_tx_ring(struct file *f)
- }
- 
- static inline void tun_wake_queue(struct file *f, int consumed) {}
-+static inline void tun_xsk_retry_tx(struct file *f) {}
- 
- static inline struct ptr_ring *tun_xsk_get_teardown_ring(struct net_device *dev)
+ module_init(vhost_net_init);
+@@ -1914,6 +1985,7 @@ module_init(vhost_net_init);
+ static void __exit vhost_net_exit(void)
  {
+ 	misc_deregister(&vhost_net_misc);
++	unregister_netdevice_notifier(&vhost_net_notifier);
+ 	net_zcopy_register(UBUF_TYPE_VHOST, NULL);
+ }
+ module_exit(vhost_net_exit);
 -- 
 2.43.0
 
