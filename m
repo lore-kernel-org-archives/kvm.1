@@ -1,90 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809366;
-	b=3mNQQXG0RzrZCmT80y0zTRL61MXKIooqQePzUMMFTahqGJNdGbI1e7JhkweUVfS2STZf
-	 Xd2t+WuDCrY+bNP3CDfQvLN4AwOw6hx1bfqNzdlDqI5LmL7MlTTOA2uHUupLlWP5SCGdh
-	 FqxyA/1C42LJ0OTOkZS2190YpZw+IUwk2jFI/EB6+q3/afV8ka8Snv8TOHS0q+w6fXwj2
-	 qS6U13j0yzuRgIPrqS2XTrLG9sKEx9OT7feUNlOAvNTkKt2pZq1fWN4go14VT7SfL7Er+
-	 cQAoHfZzpBZV+LsyvQNXVrqUYs8xLRuJCmtTbfWNHziEbhasPXs6bnz/w6KfKutDCNg==
+	t=1798810799;
+	b=D3uI6zZuSHgcyfVGxT14jQts62melRLMBZbnKXU8cIS7LnuzzZeATc6jB0V0dUC6kGVM
+	 5LW5rLw2HOr7PaMSmhOBv9LKzdH1o5SOBJe6/5Gjhh2f20VqG+RctVmGI//DG/p3WFzk0
+	 i+RP4Pg/9j9jSZlbC1VPArZQ4yvRISyxu/XvLoI1pBFVvym1V1twMLFvbxKddac93prFt
+	 IC3758QLjjSKIMueZZ5ppaXZnhRR3eycxEI1Lum17azEo2BIw1g6SfaiTplsMPk1O3k9n
+	 jU3aHZ2cgoX2slfeH2Uku/Y2GL638frsjpE1DAPcX3G/TXLAC280g+I9hP2nS9k7rvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809366;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VjOBbHWkSlJhBU9Cwmi1qI0FP9JzbK47uoJHfWMc7nE=;
-	b=GMIUcP/TUqUxbqxPFyf5fBqTuFyde+nHXYK5qi3gyVk+gHFa0BHKLuZc0SUc3HazaBKC
-	 v1p+UJX2svN0PxxhIR9NfDetSDFYDp5fiKTAYfYXRlaaShOESJZ8f7kRLEDkOaOa4Ooi0
-	 FqC+Q+F20fOFg4C+yQoJd0kHAnZz+k7wOcvttOj1u1arEoxtbN05QRNJsZ1o1EUJxSJJK
-	 ouE5AXPner0kW7EOOsLwZGpv0p1Vpp7849rv5Zo4+aFxqEszU6wbPxnsjdwCgPKEDsYzV
-	 /oD2L8AwQSPHnBWtkD9C43iB/Zd8Z1MvF2uHGOw350Eop14CH/l8/hbhNwsn7AzlqWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810799;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6RBL1CqLoEQoqTLJph0OospU3UndQMl4f+FrbuR/dd0=;
+	b=QkaA6e+85nZOYTTBE2XraHsRYdB6jlcM2i1Zu9Z2DzMPAQ92pz3b0A8WPwwevc1gOWur
+	 gx16F6bc0KNAQDkXW08xMYozavtOMABVnrbwgLjCcwl6xubYTHXS1fxkRAh0Pc9yZKiUJ
+	 Qfb/XGfNgn/yEtk0kF+doX0OKXEse73ECk8bT4LX7VDfAcy/fco0ZYNgGhxk9z/rysFCA
+	 1zO0PnO7FZLWhKWE86pyVWsydJZ3kZM+4yrJ0psELapAj0KVTwv9wIzTrS8L0hgzO62dL
+	 D+H0pNwu41AG/Km6iEpclCVpEFNfKHOkelf8wzNwTLAuvl4NT8yi2dmB8YVE15WZinw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K8IDArhM;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vuFCuBIx;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACED606A31F;
-	Fri,  1 Jan 2027 13:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACED606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15107606A685
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 13:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15107606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K8IDArhM
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0wvw2377192;
-	Fri, 1 Jan 2027 13:15:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=VjOBbHWkSlJhBU9Cw
-	mi1qI0FP9JzbK47uoJHfWMc7nE=; b=K8IDArhMBgtbxp4699NwyUymeB1kZ7/m9
-	fZvjwTT7MetmXnB4bY0aZBvz4aQo7NRX+N5PrAb1HV/bG7Jbqjxaz794/dFiF5mP
-	+BeYEQ3aT9g1q+rOVhrEpWiTTR5H9A1zfZBgNUrM+Rc6NBAF8ooe8ipT+lafAAiK
-	ynLPvdWhw7yVzRNeJuZoaK7xlfj48ScE/XCczzmiEzNp4XdHNzQjR49yso+L2RZ5
-	kKq7/jz2TVjN3+Iwbuy7JQZV/ZiGi6zfe1bkNQhEx6neESyyZl8rMX2u4JZXB8oe
-	rxXrp8ioV/yEMpg+RJnFFm/WqJabhW1sz1Rxx4EbNWd62aYMGZuJg==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ed06f-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 13:15:53 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AnHt53175629;
-	Fri, 1 Jan 2027 13:15:52 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7g9ruwm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 13:15:52 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701DFpS552298174
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 13:15:52 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9ACB85808F;
-	Fri,  1 Jan 2027 13:15:51 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AA48958086;
-	Fri,  1 Jan 2027 13:15:46 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.damusercontent.com (unknown [9.39.27.61])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  1 Jan 2027 13:15:46 +0000 (GMT)
-From: Gautam Menghani <gautam@linux.ibm.com>
-To: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-        chleroy@kernel.org, ritesh.list@gmail.com, atrajeev@linux.ibm.com,
-        amachhiw@linux.ibm.com, sshegde@linux.ibm.com
-Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: PPC: Book3S HV: Refcount VPA L2 latency counter enablement
-Date: Fri,  1 Jan 2027 18:45:02 +0530
-Message-ID: <20270101131508.215467-5-gautam@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101131508.215467-1-gautam@linux.ibm.com>
-References: <20270101131508.215467-1-gautam@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vuFCuBIx
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f775b08c86so47824145ad.0
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 05:39:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798810798; x=1799415598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6RBL1CqLoEQoqTLJph0OospU3UndQMl4f+FrbuR/dd0=;
+        b=vuFCuBIxIR/Bj+bkffxGFnz12IPmePteLWRC+V2LKkJ+nWP9vAIgIpXB3R2aPkf1EN
+         u/QFEa9xsJ7F+1WE1v5ew2IBMuhTfmzI51kTZltWkmg9CvGmQrtT58WGQvCZs2PsgiC5
+         VJX/o4M7QRgIhheug6L3NlqL1stYfjDl40HRCr6UItjOH/E5ncdnmvs6cqXgoD/1Us8A
+         mXDo9sTI+DOde8edVNHzw7u2ApWV8aHAOs0bAlUWugZp6qvIpiesEwgNbiVCOXW5AP8q
+         dufuVOGHjY0smgh1zWF81C/eP5SFBUvhg6hIO9y466FuQA2Qk/3ERkfEPO5qZh8kKo7u
+         7w8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798810798; x=1799415598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6RBL1CqLoEQoqTLJph0OospU3UndQMl4f+FrbuR/dd0=;
+        b=bLCGnWeEg1eFK7fXejTqvWz2MMtQY6fNiQuwP79FCn5gVNiW2vN/XlnnARHBgjhpzp
+         Kik1iuwADgVMxXEBJ5hBGyyAn9PjjWtFuu7fdOiiQVGtOp16+/eJ4/EdNZwyOrAqn/91
+         BFxgZf/G0lA3qO589LNFBCk37qDvTeny+oScuoUUnlzISGfZViuHQKVzx447MWOX7PMD
+         nQpee4Ga/SWCcvScVhh/5ArShCMSjTwa3mKka0Kbke9A3bu6713dX7kevvILP5k0Seo9
+         FQO36Jx+HWR3/mqyZgUpHOy2IQdoT7I8wDbiROywoNrNHTz5AnermzkqzCAxGUcWbfQT
+         sqtQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiqvqDCoAZHp1BwM6OQ8Njzz3Cs6PuHPmCHzo6ynIXFTFUWutfNxqy+t4jatCRjXoB0co=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBoMSKEH7QqVn0CA2GIPeq3IhlJICvcL116/ZdsWYMyry8wYpg
+	7BU4QDC4WcSAX+2nJxEq7b+F7wy7qJrQnYgIrsl+nhfJAhtsOpWZF8IV
+X-Gm-Gg: AZFdTZfElU8tfc9oVZIvRKfr2VtnGTOdtojqn9n+ixH5ClM75GKv0V1WgCk0hjiwpwi
+	kv/WyVgGF+z09e+1gs5Y28jGRj5DxSAHzgaxKHbqnKt+gX3ynylr6+Pw05cNoz5TuhypIUqMnaT
+	3ChDgL13FK0GmMJGBf7OjA2vCdtMmzgSSyMoM3ys8mmGbb+QDmSKIsYXGYc425qsayg0KZ9Sf77
+	ZkORyvwuvqKaMfNDz7kGdHSaFzlTbMPahbLTjil6qinH8TMrqoMIcMenKJ3aoAFo2DFvS5ZfB+/
+	b8PpdylFVkN2o7hglrxvZdMQwMXDYyKXf7hD9cNwNgZIvNg1pGu0Gn8kDxk9M1On6tPrHd/wEef
+	j3fmm4yWxcTVM23tJ/eLY1yvDPlEL5hLZ3nwj8quUYj0iB9treJQ6Axeu7S//FtVd0vsA9hbn8v
+	VID8kxqW5tpQ2YKYYtgqhXBAc8nR4/OW+jLVCGcE2RnLqpT8Y0BIIRBYf5Ik8dMdkEd7FFsxZ1O
+	8YmsBlDTfeeaNkPMana/nxGuBevuuDW0qsSWEbI1raRlI332nrUC2YofsxbQFAAfK3HdUjb7u1I
+	tYuDksqW/sFOH1vNwQmaNJ8LAqPpyHgLC4La4hFBT8iNUV8=
+X-Received: by 2002:a17:903:2284:b0:2f7:3736:6c7b with SMTP id d9443c01a7336-2f772110c91mr242515675ad.7.1798810798105;
+        Fri, 01 Jan 2027 05:39:58 -0800 (PST)
+Received: from dbg-srv ([188.253.12.30])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm237252865ad.56.2027.01.01.05.39.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:39:57 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Stefano Garzarella <sgarzare@osdev.it>,
+	Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH net] vsock/virtio: set socket owner on collapsed RX skbs
+Date: Fri,  1 Jan 2027 13:39:21 +0000
+Message-ID: <20270101133921.45540-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,103 +109,85 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfX59TzN2Sa2qEb
- r4EZwYkeY7mKx/6vwQyBw6g2WbXiTx2oW2YtZAxIH2MgaeADHX2R0VIvoCcKV6WF/t/5rfdz01s
- B5eQ1tL3XjJNr8GdWPWZfaM4FGz7PQc=
-X-Proofpoint-ORIG-GUID: u8tdW5XWK6J0auLE8QfsJs0n58f5ERVp
-X-Proofpoint-GUID: mbERhidv_jMxRaiwqsS81oH75JdF5ykH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfXw9nWj1TOhm+W
- gH9NqPQxYDO1gRcfqCXv8wzsPlHWFL/YgNLox2WLpFsQQjPhxN7aWQW/jICR5pU0pjF8VUqVV9P
- DOaPBtE0xgIc1IOMDq515gbZhPBIJApTUtQeX2cJHIoc7PyK/NoW/TcJK8GDAhjcXqfZYbeSDLP
- 0h/D7pykZrzMdxBPSYJikWbOb5IotrQZD8ucoNqSBJF4DZmWCarDVqWi7b3lcu/OAfvEZdW5V+7
- xZR68CsvwE8bp5nfhkAmNGQ8/rEbFF2gy3g8YGAU+SjWlr3DZRx3cU46Tzw7wdD9iQCHGvnTkRI
- IU7my+/FYYYe17cKCjgE193dqO1he/jiPDnbYytdCZdqnr+mNZ1hXmDhmhSQgobSlcnB86CZZTC
- FVQG4A6pcDJyMTOIvrkQ7NyZz3hkEN9ZgEU0rRiJQnOhEzvrHX3rSoQt0hly8LfieUEAwbcvjn0
- N8QTocmxUu6vyHq4cIg==
-X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b37a70a cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=f4v6RthTjv56RzkSuCIA:9 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010051
 
-The kvmppc_vcpu_stats tracepoint and the vpa-pmu driver can independently
-enable and disable the VPA L2 latency counters via
-kvmhv_set_l2_counters_status(). Currently, any caller disabling the
-counters unconditionally clears lppaca->l2_counters_enable, prematurely
-stopping counter accumulation for other active users.
+virtio_transport_recv_pkt() attaches every received skb to the target
+socket with skb_set_owner_sk_safe() before queuing it on vvs->rx_queue.
+When virtio_transport_collapse_rx_queue() merges small queued skbs into
+a freshly allocated linear skb, however, it leaves new_skb->sk as NULL.
 
-Maintain a per-CPU reference count protected by a per-CPU raw spinlock,
-and only toggle lppaca_of(cpu).l2_counters_enable between 0 and 1 on
-0 <-> 1 transitions. Using a per-CPU lock avoids cross-CPU contention on
-task context switches, and keeping the refcount in kernel memory avoids
-u8 overflow when more than 255 users enable the counters concurrently.
+When the socket is attached to a BPF sockmap/sockhash with an SK_SKB
+verdict program, sk_psock_verdict_data_ready() invokes
+virtio_transport_read_skb(), which dequeues the collapsed skb and passes
+it directly to sk_psock_verdict_recv(). The BPF program runs before
+sk_psock_verdict_apply() calls skb_set_owner_r(), so skb->sk must already
+be set by the transport.
 
-Fixes: 176cda0619b6 ("powerpc/perf: Add perf interface to expose vpa counters")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+bpf_convert_ctx_access() turns reads of ctx->family into instructions
+that dereference skb->sk without a NULL check. A verdict program reading
+this field on a collapsed skb therefore causes a kernel NULL pointer
+dereference:
+
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ RIP: 0010:bpf_prog_484684d8cbd6e0dc+0x10/0x28
+ Call Trace:
+  bpf_prog_run_pin_on_cpu
+  sk_psock_verdict_recv
+  virtio_transport_read_skb
+  vsock_read_skb
+  sk_psock_verdict_data_ready
+  vsock_data_ready
+  virtio_transport_recv_pkt
+  vhost_vsock_handle_tx_kick
+
+Attach the receiving socket to each collapsed skb with
+skb_set_owner_sk_safe() so collapsed skbs preserve the same ownership
+invariant as non-collapsed skbs on vvs->rx_queue.
+
+Fixes: 2a12c05aef21 ("vsock/virtio: collapse receive queue under memory pressure")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 ---
- arch/powerpc/kvm/book3s_hv.c | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+Hi Bobby, Stefano,
 
-diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-index 42848ddefb56..fbda3434b3cd 100644
---- a/arch/powerpc/kvm/book3s_hv.c
-+++ b/arch/powerpc/kvm/book3s_hv.c
-@@ -4143,20 +4143,39 @@ static DEFINE_PER_CPU(u64, l1_to_l2_cs);
- static DEFINE_PER_CPU(u64, l2_to_l1_cs);
- static DEFINE_PER_CPU(u64, l2_runtime_agg);
- 
-+struct l2_counters_ctrl {
-+	raw_spinlock_t lock;
-+	unsigned int refcnt;
-+};
-+
-+static DEFINE_PER_CPU(struct l2_counters_ctrl, l2_counters_ctrl) = {
-+	.lock = __RAW_SPIN_LOCK_UNLOCKED(l2_counters_ctrl.lock),
-+};
-+
- int kvmhv_get_l2_counters_status(void)
+While looking into some follow-up optimizations, I came across your
+discussion about skb ownership in [1].
+
+I traced the receive path and reproduced the NULL pointer dereference
+through /dev/vhost-vsock, using a BPF_SK_SKB_VERDICT program that reads
+ctx->family. sk_psock_verdict_recv() runs the program before the
+skb_set_owner_r() call, so reading ctx->family dereferences skb->sk
+while it is still NULL.
+
+This patch adds the skb_set_owner_sk_safe() call Bobby suggested.
+
+[1] https://lore.kernel.org/all/20260626134823.206676-1-sgarzare@redhat.com/
+
+ net/vmw_vsock/virtio_transport_common.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 1e762a4..6e477ad 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -483,6 +483,7 @@ virtio_transport_collapse_rx_queue(struct virtio_vsock_sock *vvs,
+ 				   u32 min_to_free)
  {
- 	return firmware_has_feature(FW_FEATURE_LPAR) &&
--		get_lppaca()->l2_counters_enable;
-+		READ_ONCE(get_lppaca()->l2_counters_enable);
- }
+ 	struct sk_buff *skb, *next_skb, *new_skb = NULL;
++	struct sock *sk = sk_vsock(vvs->vsk);
+ 	struct sk_buff_head new_queue;
+ 	u32 saved = 0;
  
- void kvmhv_set_l2_counters_status(int cpu, bool status)
- {
-+	struct l2_counters_ctrl *ctrl;
-+	unsigned long flags;
-+
- 	if (!firmware_has_feature(FW_FEATURE_LPAR))
- 		return;
--	if (status)
--		lppaca_of(cpu).l2_counters_enable = 1;
--	else
--		lppaca_of(cpu).l2_counters_enable = 0;
-+
-+	ctrl = per_cpu_ptr(&l2_counters_ctrl, cpu);
-+	raw_spin_lock_irqsave(&ctrl->lock, flags);
-+	if (status) {
-+		if (ctrl->refcnt++ == 0)
-+			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 1);
-+	} else {
-+		if (ctrl->refcnt > 0 && --ctrl->refcnt == 0)
-+			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 0);
-+	}
-+	raw_spin_unlock_irqrestore(&ctrl->lock, flags);
- }
- EXPORT_SYMBOL(kvmhv_set_l2_counters_status);
+@@ -541,6 +542,12 @@ virtio_transport_collapse_rx_queue(struct virtio_vsock_sock *vvs,
+ 			if (!new_skb)
+ 				break;
  
++			if (WARN_ON_ONCE(!skb_set_owner_sk_safe(new_skb, sk))) {
++				kfree_skb(new_skb);
++				new_skb = NULL;
++				break;
++			}
++
+ 			memcpy(virtio_vsock_hdr(new_skb), hdr,
+ 			       sizeof(struct virtio_vsock_hdr));
+ 			virtio_vsock_hdr(new_skb)->len = 0;
 -- 
-2.56.0
-
+2.34.1
