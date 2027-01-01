@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798812970;
-	b=Ai6nEu2fi7wjTKpGab36ML/co+AwVhrPTs84NZUW4SmfTKtIdpD+ab+7aQ+nc0Y7o2qf
-	 6NdCcP9QUGOHdg+6EjaQjBBH3X7gLV4q0bZnfM0qLljkPbJG4oE2pff7hXneoVK5tPFX7
-	 OenAtjdFDBZk/riMboed/+GPYnNqJ4WDmfjyTpaRMVzBGJLeylRXmWBpeP6mXxJRodS6T
-	 md4clkQS6ux0k8d5Qv/7Y9ypvgW7DKOQP20ze9F0h7lmcMMeES50wUNUsOxJ4agtdLsE9
-	 s3lQmqyv+1Bi7JSp+6vmVrMRXwuMSSY2WmFI0L3EUR3HDeVUm1qhqm7vXiK2cTNXT0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812970;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-	b=xcJcX9sgvZoErUkach6pdUQgyZE9n7S85HizbHKDKrjvWcmuiywKWoHSY9wqOwqlUY8O
-	 C5mWb4fj0N7bh7dxlRsvlONRG+tYkt4Jkfc3zYG6B6fhhFENJduaDPgSSBJDfhc2mUd9j
-	 Y7NR2uAOCHMk7QahFdfQccOFOFivscKPNZ1oMZWVWHSUlEqeHHPWLEgPc6t75otC1OfgB
-	 bQLRb1QYKbPAoGvw+tPq+6EwA65fV0h1Kk4aH2kLHcvjWDs+8ASQVM50KshoF+w4gZmg/
-	 GRH5DYsoxW73T/Xv1x10Ck8NLgQRPC7qjeDchcjxwvcRaJTg59w06aMiKOKBYxUIzNQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjmy1epC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798813016;
+	b=DEY2puEvvWHj5IdqLYyiuQn6JPve46RTBM0MztRuSahYtwFzCx+S+SPVBJubP1opDmoJ
+	 RSZRBbgPo66EcbMLP1qbqjNNXqnqKTw4s3AmYcWtczmZjr3V97Nq94eFM/EoVs9WCazA4
+	 1aS4IkUZyG37ecPVbqj4HAmcuioq4k4IWO/GU6gQQ8pT6/FXy2t/8trUxXFsrFYuJmBVL
+	 YpWX+V1yz19RHqe8Vz88zAecVoBqn0FALyMSOBZh7/WVGml5nJu2DFZdhqkagz+I6HZet
+	 7y8Gx4rTmJLGVJSnoWRIN6ZUl411Gmv21kDU9rEULfse5WzsEFfb7H0jAS5zzqk9Yzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813016;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Oh7vgpRzauopVN8xrNxEnRW+YU3aw84Z5XszgAkB3rA=;
+	b=J0usXLt4o2pP4XSzTnpiMYCaI16sV+7MxvZNC+2RuB0PuAeufA9rU9232KYDsaw4XlM8
+	 I2Lb/IkvN2VPzxtyhQdLKjHLQ5sQWLNI/jx8AiERhZhIsfWZsYr71yKxyRLd0HWBAypxc
+	 fUY3iKv9vFIYl2H2OBwQVqSfEnbX3+jtd8mWCu24IRbJ/mpfO9+pJaapwDtO1vF3YYPjk
+	 UyWcG6FLafTpZaH7qkwvYkzKpk63B2nlA8HB5NOKc2NZScNna+DSioKErrGOH01JDbenW
+	 yOVAX3P6CVfuvPfkeFLcj7oEdK2DGMnGid7WMoqdfxDO+ND0qKdtsh81eN+kcN96M9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BYr6lk7z;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA83606A687
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 14:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA83606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B257606A31F;
+	Fri,  1 Jan 2027 14:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B257606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjmy1epC
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-93a40a9a01aso1174315485a.0
-        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 06:16:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798812969; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I5nICf7le4t90fWXopzOCVuVLAiKwRT1N+y2OTGucJG3WfTVYfrn/6+rishcHhVAyL
-         KP1RodCdofShUy4ayGMgeBRB3iT04SuVl3npS9vewjERjRurBJHrMFE6SEK6eK9PUzGK
-         F3EbdpP+46Z15MH7Un/pSyvnLZs41sxBfgjKmmkhCnZcSgPgbhsleD0lXUSRhfU9qyG1
-         y4oyRhoNJMkom7PZrVpNLV5I0BNEYCOg0QHbFOUnpGAtaObKtgD/yG2j28FtsbKNTbVQ
-         CUv7tE1fHtUfepZ46bL42rwEcAorkE3n1+seZ9fGR6bv6OwbNaAnDUXVAo88HvCPqMvS
-         0sUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-        fh=ybDricjefMFr/v7VEFK+JEHZr3NvEbJM6teSgHY3r7M=;
-        b=l/fciqT+W47K3bmtmLytunlGpE3eLQwrg89fMMpe5qQZ752rks/L2M9/Zdka7Qobns
-         KI3gf6PWz/rfHEbAflY/yU/jZ8I7ROWIMFnc/RgojDDo2AkTByM1wBMMZbQUYEdJ2sa8
-         ZhR7EjloA60isTaEvMQ+JmaF5Lr46fWjpQusUSDutgPsOEl1czsHD2tEW47sSYC6exDo
-         cejZ+D4Xwi7QerDYpfD61Xvnl4GiCheVq9b+zgh7kUmPfuf2VrFq2j4LfR0qyY4LJDEa
-         /dJbiXCcA5SUdKkCiriXVyQA8nJVUQJqr1ejTfoSuviGEsjFuuNgtpJcrAyT/fiGC+Y+
-         11ow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798812969; x=1799417769; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-        b=Zjmy1epCR4PjO16S/HKobV7UDOq3429jDtGdUPqWCbazeGaGTr9xussRVadz2hqvpN
-         P5NFh2kjWarhIF3+zd1nk6plUVaybpBktC1Mt1rE3jn7NmegnwAKAv0OUxkEDVzHzFw0
-         wNlqom0trOQxG6QSjQ/s9/kKJvz1J9kQyI5OLspTomVnMXS2ElUNIgdkWPnUiHMIuCsI
-         RQIwbppKfWjH+eY5SYHThhJq9gKfouZeaFm4BzgzUAu1Kj3eNPtUjNWKeNokVeg8I4jb
-         ll0+UsFS+i9MbHQ1nbQLMshTV3/MDrcYwPowucsoUH44M+lF2NzeRNgvgOMxe0+rv1yS
-         UBdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798812969; x=1799417769;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TAc1hrfxurT/od5MkmzaJC0XW9EM1gc+8jkconJsSwc=;
-        b=T7zP0RUs/jt8xNr3oG/p/BE97RoLJRMBDq05iSFmnbeYBH6pkUseCwUKUkbRGsxUqO
-         aG8SHJhgbb8NVaDKBWDVCKJZ08sDM5GdGvShh4CgMjjzgX7HfYb68gIyLYqhPbQvvO0k
-         9LNOxxiXpEGPiCGgkST0xvsol/y6O0pJe7IcN+P22rCnBVC/vUEQzxOoy7HeYP9ZpmXV
-         XiU+isZn0Klre3RiENSVjLAR3qx99HpIHDWPVTWX9FRql3zrcb/4Z8cBtVnS1JlaQTsw
-         +umOYu9ZTwTpzako4u57WNaOgNFuythyYB9reY45BlxVgKpkYqES8V3tbmoAsa4jRT9f
-         miRg==
-X-Forwarded-Encrypted: i=1; AL+hErEDSYJVMyAlw91UsJEsDWL9ljehu5/Qa20NSiPBuOo3HSapxZzNTrEUNmnvBpD4GSa5Z1o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0DBKi9ah/8tuJYTucrxKFQp6tnkuf3ea2vTWEbuJwZr9SN6dk
-	uLwJlwfbQEIh7sAhPfI/j6I+59sTpqEnSUYSki+5ORzwGwOESG2qLrpPIuJjtuXtyyDoRgMwM1E
-	JBlDqYWbQR8yYa/UTLSk/iyB5aSyUiSA=
-X-Gm-Gg: AZFdTZc2Pyrx3obZotrI8RvzN8nzPDKxQRjm3wws6kMNycCnFtNq0Sp/Ec0QhPz0FYY
-	C28qoGyfc7z4CLTZAWkBtE/LYy6GgltmogQSetmxMrp7Uh/8lVpkoW95gdmqBP0kYNg8mAxfNcy
-	PaVzdg3XF2EJw4Cx/soFI+RC3FkwS6wnrOUvjRm7PBdmZAcZS2oFKyt4WciY+zeattvMXzgUTi2
-	t3fEJHSyR7wJX/ib8Nl0xrQqlj2b6i8kc07km+o8FgdxKwM3d5PWDNMYM1cWF9JLfUVPShQH+dK
-	AsUGm4xJTIvG4VtFQBakuScXs5r4vWr4XaJrS1jQ8FF1DhOIuU+NS90ocfgmUaXk397p2K7B/Y8
-	KP572HRy0BTNLPk3GUbwJvHZQW8GndoGWRtQuplaESGuujSzKYTXEk4ov6w==
-X-Received: by 2002:a05:620a:458a:b0:94a:9a16:e3e6 with SMTP id
- af79cd13be357-9562bf080bemr5972194285a.26.1798812969296; Fri, 01 Jan 2027
- 06:16:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BYr6lk7z
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0EOa2080066;
+	Fri, 1 Jan 2027 14:16:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=Oh7vgpRzauopVN8xrNxEnRW+YU3aw8
+	4Z5XszgAkB3rA=; b=BYr6lk7zPb/fo2rkBql3uoL0/Ad86E7anu6y/vt6zwousE
+	OVXhyqdFxBimvs62B0/TPjvYkUiDXTpHFTRkLnc66br5q62vqEF8PmTvLE1i2dco
+	qhhbecPsmI3YDVy85VrDx5F0SLH61GytX0EBVaWKYsNRr4Tlh91A07pep8LlC5sp
+	XZp93gpJUYPX2iC/OtheVm8C1smRh9rhkO5Fi2xQEhwy6VLpIX8wXUfbm0oTOyV6
+	s9cnp6b/ygSo+g2UD0mSnwb+L+3/FDB5fYW/lEA0BXI5/m+EYPtHG1KW56RrsyxB
+	uVCVocrzxzms8d6LEi4Jp/v9McYz/h4eA23kU8kg==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58rdahf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 14:16:43 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AnIYj3175648;
+	Fri, 1 Jan 2027 14:16:43 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7g9s0yt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 14:16:43 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701EGfag38076864
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 14:16:41 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5F1645805B;
+	Fri,  1 Jan 2027 14:16:41 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ED83958059;
+	Fri,  1 Jan 2027 14:16:36 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  1 Jan 2027 14:16:36 +0000 (GMT)
+Date: Fri, 1 Jan 2027 19:46:32 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, atrajeev@linux.ibm.com,
+        amachhiw@linux.ibm.com, sshegde@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/4] Revert "powerpc/kvm: Add vpa latency counters to
+ kvm_vcpu_arch"
+Message-ID: <aze0yeLY-PEfpOzp@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20270101131508.215467-1-gautam@linux.ibm.com>
+ <20270101131508.215467-3-gautam@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,51 +94,48 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101134009.45637-1-physicalmtea@gmail.com> <179881116186.3287.4729949477106795643@kernel.org>
-In-Reply-To: <179881116186.3287.4729949477106795643@kernel.org>
-From: Jia Jia <physicalmtea@gmail.com>
-Date: Fri, 1 Jan 2027 22:15:33 +0800
-X-Gm-Features: Aa3M54qVqlpUgPdqbYR9Rgb5H8J-hK5FVOOxspiqrjxeWyAUtAOPUng2IXtADDc
-Message-ID: <CAJwVaMJDQ-UkRCi1nbviJS8H8JTO-+3rQxzh9DQoAcpAY1m97A@mail.gmail.com>
-Subject: Re: [PATCH net] vsock/virtio: trim consumed offset bytes in read_skb()
-To: netdev-bot+sinfo@kernel.org
-Cc: Stefano Garzarella <sgarzare@osdev.it>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101131508.215467-3-gautam@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfX7jDWP2GF6J6Q
+ h8yG3O+ZJ+muGDGEwQeSkPNFxwYqfbOny0qAp3e0dYJZ8V3okBisKVRuUhz4Y0lW8ELELkqUA7C
+ EWmlzop/79c7TE2CsRRfe2fLD/YWxrBKUiLbzgJKCNCnGoqgJS03vKaYP1EwQdaFbqGxtGvRxM3
+ hr8fj0eIfZ09hAskd7nh8/0BykYyDP7td9lvTyBx34irKShwpP0d4GsKDqlbEm4aCOCQCKSauCW
+ 7crBxKQN6AtBrHxYN0DHAJOgLoP1Xe9aivkK6YN/BYZdLRXblHlDh8QKBrhQApc5izhuCR5DM1B
+ oqLtAJosf11oSDVCYbhzJjMvVjZ7fwL8TVa9PSQN0VPkb7DHjDOC42sbvlvcY2sW8/Pas6oeYHZ
+ Siyu6pFFaMG459OOjapwJy2AJ3SKutX4LteOev2J5oO5tiwJBqKg32KZcCJv9OZvVh+vVF/w1JV
+ yCC7CFnTSjMOFQFcRNw==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b37b54c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
+ a=VnNF1IyMAAAA:8 a=JQ4jFZ65FENJkhqXtSUA:9 a=CjuIK1q_8ugA:10
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-GUID: yvMrzpQ7bo-6E996vsBmhLrkxoA_1eCI
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfXzSi3j3LSiLqH
+ EqcdYePO3o9l4nuh0VsPktYqNXWfpRIqhcZWGGOVTLF9b7S2sTAn4Jakv5rY+jNmv0veZVliAOd
+ GiFFAQaydSZyMDxzU/qbZigrK7qtmIY=
+X-Proofpoint-ORIG-GUID: bNUmfYG0vSPrveMuOkkmlWEPKUvvoOqz
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010055
 
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+On Fri, Jan 01, 2027 at 06:45:00PM +0530, Gautam Menghani wrote:
+> This reverts commit 5f0b48c6a168994cc09d02888c2d939eba2af193.
+> 
+> The counters introduced for storing latency values in struct
+> kvm_vcpu_arch are no longer needed since the code using them has been
+> removed.
+> 
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+> ---
 
-Yes, I reproduced this via /dev/vhost-vsock on next-20260925.
- (KASAN doesn't detect this kind of data duplication)
-
-As described in the commit message, I sent 100 bytes, read 40, then
-added the receiving socket to a sockmap with an SK_PASS verdict
-program. After sending one more byte to trigger the callback, I
-received 101 bytes instead of 61. The 40 bytes already read were
-delivered again.
-
-Thanks
+I missed adding the Fixes and Cc: stable tags, will wait for review
+comments before sending a new version.
