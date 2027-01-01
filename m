@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835400;
-	b=ifh3ezGyk9VFPF1ggME9jg+n/W8BY2ApfwsXh3yuB1RQNeKM+X1/y0Fh3fOmz8CQ4uL7
-	 mSHZrPGLQ0F3m4gY5ZJexxyBThDnCjW49Km3nkEeFg07+NkC4495SyOoMq/BaFWr//nC2
-	 0hhUedJpvD5E3KNl9HVLxtth2zSv8Szy63ea74LF/sQpQn4BMJxsZeHIntNYQdEHFv76/
-	 6nsTm0+9k6J8WzHPwYOY0bxxkhqxdxGY7gjhefPYwh8HEfspvptYG66XAAQ528tWLwjjk
-	 HyKdFwcqtf9j/+ewwu+vQ2EBL03RZ6E+PtlV3NA/WItWDX+Nn0xD0YSotbUTxEhDI2w==
+	t=1798835402;
+	b=J9J7RsXPucRz3kGfw+PQMS3p/3YsrihQPjBaU+BoeCkK9EbjYKcAUsVdvQxKIZpq0x+l
+	 cp52eQC2QyYJpJCCSxI2ZSMSu54Q6NScKA/Css2LWJoyobXFDjaGG9laX793LPdW/Ocla
+	 yTdGbjNegULSwa3yul9Fie0V1/S9escdS7pcg9+mIxVxIbCGq33HEX8cCb8GpFwS2S/6N
+	 N8DGoBJajuX/bMw22AsoIUKmz1emqDVqlwK8q2+qf4Ex+HeSPh7s6Z5uDom4n1QRjk5ae
+	 YghpAS3BbBvoOBKfPyMZdv/hYBeWNIyMdZunSV6Sa5PYHYkytnavEA9JvcQ4jXJVF6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835402;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=ys9rJK7zYvBjnYzNIJ+RTFdVfHsxVjKyVhKMLUiIzl4=;
-	b=YA50hZ5jF8TqkVQIgkUF3JMzg5to3+hQpAsDks4VwSGicLbOLp+yCLDynPPlEeEcbUvc
-	 isRdGIsbWas8NfdxU/01cmMqzePjTnAu9EyuR/hG6N116IY7cF4incK/moEhEIcdxD3xp
-	 1QePhQZS1B9ku4DAxYuC13lCy2lD8yNmNcAeXjCLzezOKnBff2xqpi1qDIxxNSw9bQ3s4
-	 PNTX1jZdaRnk0FaEQhn4JAOcxRaoUUMbBkHj5mAzdUrDHLoJSeVfnRSHwZ/9QD2gVIJx9
-	 Tvc6m6eoopiFSzWCiH346Rlq2zFrkD+FPH1qromOF4L6+x+oryztnMxNde+/dB/BeIg==
+	bh=tsBosL3O38f3e/GYOYrcIUh+UilyYZ9/8NLx1Z9tH3U=;
+	b=rlXdOr9qd7LcYtrZPs/CFmKgFzpU4n1arDrXXD+qhn7QCjUSLcwwprwBf5JSVPQPEsAt
+	 agRdxksnHZAf67mwbZ0imiY32dJQRHCbJHYwlzFGboT9nOHLDxNBQvmTw+ybjgzeCeCDu
+	 YcwhkLeSn0AXqL8dLmCYQSIj7DyhWP+ghCUyB2fi4U8zYSstDcKAVtb5LAJyT3xWCKxZ7
+	 sb2FRNShpWeInlS8QGj8JdgfgQaJroLOg3CHpeevy7TO7kB7sFxV09q+ZPTapQ19alM18
+	 0wcxVnl8ZU/vv4Y3XjAP0Szxq3ZVTm5hqg4PtZEEIMUeK9/kCTTad1nqke46hT45eIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b="QA6TNI/4";
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=fD+e1m0p;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932F4606A68D;
-	Fri,  1 Jan 2027 20:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932F4606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB13B606A68D;
+	Fri,  1 Jan 2027 20:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB13B606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=QA6TNI/4
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=fD+e1m0p
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835396; x=1799094596;
-	bh=ys9rJK7zYvBjnYzNIJ+RTFdVfHsxVjKyVhKMLUiIzl4=;
+	s=protonmail3; t=1798835399; x=1799094599;
+	bh=tsBosL3O38f3e/GYOYrcIUh+UilyYZ9/8NLx1Z9tH3U=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=QA6TNI/48DvAOm/Fdulkhoovc1gz4IDu/zNs58hpGUKDLFAGE7mfGYC0YORJYbIu4
-	 8pVP7r5u0XSepqR9aVfYu+H3PvXp7mJ89gvAJvjr2qGqImcleC6YXN05XrmXMYipx4
-	 0caeV/so7eEtaw9uEU3BeWj8tkYoRAR6sJF9LSmdsY1U87bo3NeW0rB1h7WKTxz+ix
-	 oq0/G8ibg0Jgwp4gB/fs/gU9B4TGwvi21XNhi9YGnrEMQ4YVr7c1wEvR+ZQrLaiFtY
-	 1BLKgn0zjACz6GcRku8O31DLvgw+mxRrB2KqLf4xPFkFdamD0MwSfqcrtSSa5pgDtR
-	 yu+lYIbWwkMvg==
-X-Pm-Submission-Id: 4k1FmG5mXCz1DDKv
+	b=fD+e1m0pOVM/+juRq1eIz512169n3b0OHMItw6pcxJtg49Tq+lIllCSCoiYG5GSNp
+	 bGimHRoiNlcYsel643pbOa0vKxHphooduOjAybiydmtFy8f3Qoe6Ya0nKy7apMM9Kr
+	 /Fw/mJIUD6ZX34ezh8mP1AJzFmhvItFmcrBFRm5V2sEhYFHx4NZ7gvj5KBzVTLX9pa
+	 bhgxJizLOerwQKoKsDAjWq245NoiL9XhtKfwpzl6JiMGs4Bvtk1t2PRMMdwYaFZrCD
+	 +v+bbgd5AHNFy4g/U7JSOOJ9L6mNXvdjVoY7aA34p22FlsKVWu9qnUv7qx77XO7GO+
+	 007XtOF0iSdkQ==
+X-Pm-Submission-Id: 4k1FmN4xdjz1DDL0
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:00 +0100
-Subject: [PATCH v3 01/12] KVM: nVMX: Allow CET entry/exit controls with
- enlightened VMCS
+Date: Fri, 01 Jan 2027 21:29:02 +0100
+Subject: [PATCH v3 03/12] KVM: x86/mmu: Index the permission bitmasks with
+ KVM_PF_* flags
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-1-ec62e7267cd1@reusswig.codes>
+Message-Id: <20270101-nested-sss-v3-3-ec62e7267cd1@reusswig.codes>
 References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -79,198 +79,312 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nathan Sawyer <nathan@nathan2.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8022; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=T9LiE7GoVwVVN5qiE9BxcdzfYXW9bQxTWv1dEfO6zm4=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyvKRQFuoAW3XkaKIk3hIF1/ZhkySRctmubU
- 0YFK3fj2+KJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMrwAKCRBgbnKEZUxr
- ghOuD/4kP9Rmk6U8kqnaGS0Z8m36ghCx94SCAuxZV8LtjbjyInZ7rTyp6JgWhdYXBIfQuf+xCdS
- GAG+Z+BnUXFVFCTBo7zB3Awk9WA5i9h6bbIpMnewsENR7bPtMLZ20/DtC2KQleDpe1b/3tH2fnh
- dAGQS5KzYXoTJkpd5DZXXZjdaV4K7Rqx6rih2p2Nira0tYJFck+r0VlwC6ceo9DLK8YDSbCTEaR
- Oh6uppHqUXmfebXpXhoMif1mQ1Hs1u6VpMJLH7Wk4n5pzxY1SNazUGBCamza765X+Of+6S06mJ8
- IRqjhuIlB7NnYrJdoGTZoJaCDikCJPTWHzUEM2pK+Uz+tCuKleKJu17K6/HDkHiUC5NGehFnZCx
- AFTfR9QUTfYUHUh0aveu8oRWBA7zFsSg2ztMxB0yyiLikLLxIr/dkx9/fh/+hK7TF8aHj7fZV7J
- LtPbzAcMr08HzzoQuixDFXggQAeGoToKYC09fxs3k/tG2TD/CMp1kV26ENTi+CQjdkco3Mwphfi
- Fbad7U+ARPEm88GnvP3YvwFoSFuiiRMgIbyY6OAskHSE3wF6p1p/9ZosBM/QaN6rGzxMSnDxwMx
- KdEbvCnZXcgnkCpVEzmYNIfVMZMDoXVF1ffD6KASF+YDFANRuPp5XFFSl2l3edbWn2cRCHD7jfh
- cePF0LKSH9fy2Tg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11871;
+ i=dennis@reusswig.codes; h=from:subject:message-id;
+ bh=wNZ5dR9+FAZlUxhk1EmGODW2XWAMtBFcLpS/knIMgSw=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyyX2HnIyy7FlzaA3vEfvGopaQcOVQLZLr8H
+ 8b9isSPexiJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMsgAKCRBgbnKEZUxr
+ gnJED/4qgwCjG9QAku8pNeS8KW8LTbqRUmWR+B3ZOPKUbuAI+OPjp18VCYmcavmoJpCqlNtMloM
+ LhL33LyWMKYC0Cx9/Dnx+d2U2Znt+Jv8fdEHqQaegmwgC9j6ZX6/ZPqCpJ5U4aTtYDC4R3caDg2
+ oFjpULycoVU3BdTrOin8ccUICgATTWKJLOU4JzZraq9GUYzUXs0T57zekU0O86Axu+roETRv1u+
+ xs8NzxfD2ar4lEZxiepRNyMsXPxwA0FrQ8IjBZLmNh9Irgwk+BO3wkE1P8Y74YdZW9ip05ddPsp
+ bxxmSsHrFRnQY1E8lfBw4n/TomW8ZSBFLEEWXCeYnwHoVC9ZeVRJ3V3vcFSm8hjfDiLp6ojBsJg
+ hSzvwojSPeWy05aJIlTPoeMt8PZrRwRak+xtpKRzTzFGfuApdwLtJNIYmSYxdAkEpkJhR70xpE9
+ NRak8shVFxlJ7dNSZKD8trkzFIc8D24h5LT4x7kV0o0vBHbRyX2H+ox34f/UHf76q3rb2i901ex
+ gCyVnoxid118vXiJ6WkDXKdNlfwC/sI/bimc2w3XK6ZJBnID6dthFklb3H1CCKjiG9xa6J34hgs
+ Nu3PnJpHAm8BW8BYhbw3LyIx3KKI1q3MJ5cPaKylNthMHFqFJf9VDz3Q58H6jl7YEfiKc2VWFtZ
+ 0Gr3Bj9O2RyPOHA==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Since commit 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS"), L1 is
-offered mode-based execute control also when it uses the enlightened
-VMCS.  Windows Hyper-V then enables CET for its guests and needs the
-VM-entry and VM-exit controls that load CET state.  With eVMCS,
-nested_evmcs_filter_control_msr() hides them from L1, because they are
-missing from EVMCS1_SUPPORTED_VMENTRY_CTRL and
-EVMCS1_SUPPORTED_VMEXIT_CTRL, and the CET fields of the eVMCS are
-neither in vmcs_field_to_evmcs_1[] nor copied to and from vmcs12.
+permission_fault() finds the entry of kvm_page_format.permissions[] with
+bits 4:1 of the page fault error code.  It sets PFERR_RSVD_MASK in that
+index if SMAP does not apply to the access, because the bit is otherwise
+unused there.  Supervisor shadow-stack control for nested EPT needs one
+more bit in the index, and PFERR_SS_MASK is bit 6 of the error code, so
+it does not fit next to the others.
 
-Add the CET fields (GUEST_S_CET, GUEST_SSP, GUEST_INTR_SSP_TABLE,
-HOST_S_CET, HOST_SSP, HOST_INTR_SSP_TABLE) to the field table, using
-the clean-field groups of the entries that were commented out, copy
-them in copy_enlightened_to_vmcs12() and the guest fields back in
-copy_vmcs12_to_enlightened(), and allow the two controls.
+Give the index its own KVM_PF_* flags, and add kvm_pferr_to_pf() to
+convert the W, U and F bits of an error code to them.  The flags have
+the same values as the bits that they replace, so the content of
+permissions[] stays the same.
 
-This alone does not make Windows boot: Hyper-V also needs supervisor
-shadow-stack control for nested EPT, which is added later in this
-series.
+Each entry of permissions[] has one bit for every combination of the
+four ACC_* bits.  Supervisor shadow-stack control will add a fifth one,
+so switch the entries and the masks that they are built from to u32.
 
-Fixes: 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS")
-Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
-Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
-Tested-by: Panayotis Katsaloulis <panayotis@panayotis.com>
+update_pkru_bitmask() used the size of permissions[] as its loop bound.
+Calculate the bound from pkru_mask, which it fills, because the array
+will grow and pkru_mask will not.
+
+No functional change intended.
+
+Suggested-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- arch/x86/kvm/vmx/hyperv_evmcs.c | 24 ++++++++++++------------
- arch/x86/kvm/vmx/hyperv_evmcs.h |  6 ++++--
- arch/x86/kvm/vmx/nested.c       | 31 +++++++++++++------------------
- 3 files changed, 29 insertions(+), 32 deletions(-)
+ arch/x86/include/asm/kvm_host.h |  4 +-
+ arch/x86/kvm/mmu.h              | 24 ++++++++---
+ arch/x86/kvm/mmu/mmu.c          | 89 ++++++++++++++++++++++-------------------
+ arch/x86/kvm/mmu/spte.h         | 12 +++---
+ 4 files changed, 74 insertions(+), 55 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.c b/arch/x86/kvm/vmx/hyperv_evmcs.c
-index cc728c9a3de5..f00e4edf1e6c 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.c
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.c
-@@ -128,23 +128,23 @@ const struct evmcs_field vmcs_field_to_evmcs_1[] = {
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
- 	EVMCS1_FIELD(TSC_MULTIPLIER, tsc_multiplier,
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
-+	EVMCS1_FIELD(GUEST_S_CET, guest_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(GUEST_SSP, guest_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
-+	EVMCS1_FIELD(GUEST_INTR_SSP_TABLE, guest_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(HOST_S_CET, host_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_SSP, host_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_INTR_SSP_TABLE, host_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 0d94634abcb0..4f8808293e9c 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -452,10 +452,10 @@ struct kvm_page_format {
+ 
  	/*
- 	 * Not used by KVM:
- 	 *
--	 * EVMCS1_FIELD(0x00006828, guest_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x0000682A, guest_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
--	 * EVMCS1_FIELD(0x0000682C, guest_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
- 	 * EVMCS1_FIELD(0x00002816, guest_ia32_lbr_ctl,
- 	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x00006C18, host_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1A, host_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1C, host_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+ 	 * Bitmap; bit set = permission fault
+-	 * Array index: page fault error code [4:1]
++	 * Array index: kind of access as KVM_PF_* flags
+ 	 * Bit index: pte permissions in ACC_* format
  	 */
+-	u16 permissions[16];
++	u32 permissions[16];
+ };
  
- 	/* 64 bit read only */
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
-index 052b62b8ed8e..a6e9210e4fa5 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.h
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
-@@ -104,7 +104,8 @@
- 	 VM_EXIT_LOAD_IA32_EFER |					\
- 	 VM_EXIT_CLEAR_BNDCFGS |					\
- 	 VM_EXIT_PT_CONCEAL_PIP |					\
--	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
-+	 VM_EXIT_CLEAR_IA32_RTIT_CTL |					\
-+	 VM_EXIT_LOAD_CET_STATE)
+ struct kvm_mmu_root_info {
+diff --git a/arch/x86/kvm/mmu.h b/arch/x86/kvm/mmu.h
+index 2f0a6f2f5021..9575334c6b6d 100644
+--- a/arch/x86/kvm/mmu.h
++++ b/arch/x86/kvm/mmu.h
+@@ -263,6 +263,23 @@ static inline void kvm_mmu_refresh_passthrough_bits(struct kvm_vcpu *vcpu,
+ 	__kvm_mmu_refresh_passthrough_bits(vcpu, w);
+ }
  
- #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
- 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
-@@ -115,7 +116,8 @@
- 	 VM_ENTRY_LOAD_IA32_EFER |					\
- 	 VM_ENTRY_LOAD_BNDCFGS |					\
- 	 VM_ENTRY_PT_CONCEAL_PIP |					\
--	 VM_ENTRY_LOAD_IA32_RTIT_CTL)
-+	 VM_ENTRY_LOAD_IA32_RTIT_CTL |					\
-+	 VM_ENTRY_LOAD_CET_STATE)
- 
- #define EVMCS1_SUPPORTED_VMFUNC (0)
- 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c416..1a3a30608ea9 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -1730,10 +1730,7 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_rflags = evmcs->guest_rflags;
- 		vmcs12->guest_interruptibility_info =
- 			evmcs->guest_interruptibility_info;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ssp = evmcs->guest_ssp;
--		 */
-+		vmcs12->guest_ssp = evmcs->guest_ssp;
- 	}
- 
- 	if (unlikely(!(hv_clean_fields &
-@@ -1781,12 +1778,9 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->host_gs_selector = evmcs->host_gs_selector;
- 		vmcs12->host_tr_selector = evmcs->host_tr_selector;
- 		vmcs12->host_ia32_perf_global_ctrl = evmcs->host_ia32_perf_global_ctrl;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->host_ia32_s_cet = evmcs->host_ia32_s_cet;
--		 * vmcs12->host_ssp = evmcs->host_ssp;
--		 * vmcs12->host_ia32_int_ssp_table_addr = evmcs->host_ia32_int_ssp_table_addr;
--		 */
-+		vmcs12->host_s_cet = evmcs->host_ia32_s_cet;
-+		vmcs12->host_ssp = evmcs->host_ssp;
-+		vmcs12->host_ssp_tbl = evmcs->host_ia32_int_ssp_table_addr;
- 	}
- 
- 	if (unlikely(!(hv_clean_fields &
-@@ -1904,11 +1898,11 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_activity_state = evmcs->guest_activity_state;
- 		vmcs12->guest_sysenter_cs = evmcs->guest_sysenter_cs;
- 		vmcs12->guest_ia32_perf_global_ctrl = evmcs->guest_ia32_perf_global_ctrl;
-+		vmcs12->guest_s_cet = evmcs->guest_ia32_s_cet;
-+		vmcs12->guest_ssp_tbl = evmcs->guest_ia32_int_ssp_table_addr;
- 		/*
- 		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ia32_s_cet = evmcs->guest_ia32_s_cet;
- 		 * vmcs12->guest_ia32_lbr_ctl = evmcs->guest_ia32_lbr_ctl;
--		 * vmcs12->guest_ia32_int_ssp_table_addr = evmcs->guest_ia32_int_ssp_table_addr;
- 		 */
- 	}
- 
-@@ -2018,6 +2012,9 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->vm_entry_msr_load_count = vmcs12->vm_entry_msr_load_count;
- 	 * evmcs->guest_ia32_perf_global_ctrl = vmcs12->guest_ia32_perf_global_ctrl;
- 	 * evmcs->host_ia32_perf_global_ctrl = vmcs12->host_ia32_perf_global_ctrl;
-+	 * evmcs->host_ia32_s_cet = vmcs12->host_s_cet;
-+	 * evmcs->host_ssp = vmcs12->host_ssp;
-+	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ssp_tbl;
- 	 * evmcs->encls_exiting_bitmap = vmcs12->encls_exiting_bitmap;
- 	 * evmcs->tsc_multiplier = vmcs12->tsc_multiplier;
- 	 *
-@@ -2026,13 +2023,7 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->exit_io_instruction_esi = vmcs12->exit_io_instruction_esi;
- 	 * evmcs->exit_io_instruction_edi = vmcs12->exit_io_instruction_edi;
- 	 * evmcs->exit_io_instruction_eip = vmcs12->exit_io_instruction_eip;
--	 * evmcs->host_ia32_s_cet = vmcs12->host_ia32_s_cet;
--	 * evmcs->host_ssp = vmcs12->host_ssp;
--	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ia32_s_cet = vmcs12->guest_ia32_s_cet;
- 	 * evmcs->guest_ia32_lbr_ctl = vmcs12->guest_ia32_lbr_ctl;
--	 * evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ssp = vmcs12->guest_ssp;
- 	 */
- 
- 	evmcs->guest_es_selector = vmcs12->guest_es_selector;
-@@ -2126,6 +2117,10 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 
- 	evmcs->guest_bndcfgs = vmcs12->guest_bndcfgs;
- 
-+	evmcs->guest_ia32_s_cet = vmcs12->guest_s_cet;
-+	evmcs->guest_ssp = vmcs12->guest_ssp;
-+	evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ssp_tbl;
++/* The kind of access, used as the index into kvm_page_format.permissions[]. */
++#define KVM_PF_WRITE_MASK	BIT(0)
++#define KVM_PF_USER_MASK	BIT(1)
++/* SMAP does not apply to the access, see permission_fault(). */
++#define KVM_PF_NOT_SMAP_MASK	BIT(2)
++#define KVM_PF_FETCH_MASK	BIT(3)
 +
- 	return;
- #else /* CONFIG_KVM_HYPERV */
- 	KVM_BUG_ON(1, vmx->vcpu.kvm);
++/* Convert the W, U and F bits of a page fault error code to KVM_PF_* flags. */
++static inline unsigned int kvm_pferr_to_pf(u64 pfec)
++{
++	BUILD_BUG_ON((PFERR_WRITE_MASK >> 1) != KVM_PF_WRITE_MASK);
++	BUILD_BUG_ON((PFERR_USER_MASK >> 1) != KVM_PF_USER_MASK);
++	BUILD_BUG_ON((PFERR_FETCH_MASK >> 1) != KVM_PF_FETCH_MASK);
++
++	return (pfec & (PFERR_WRITE_MASK | PFERR_USER_MASK | PFERR_FETCH_MASK)) >> 1;
++}
++
+ /*
+  * Check if a given access (described through the I/D, W/R and U/S bits of a
+  * page fault error code pfec) causes a permission fault with the given PTE
+@@ -296,14 +313,11 @@ static inline u8 permission_fault(struct kvm_vcpu *vcpu, struct kvm_pagewalk *w,
+ 	 * SMAP works on supervisor accesses only, and not_smap can
+ 	 * be set or not set when user access with neither has any bearing
+ 	 * on the result.
+-	 *
+-	 * We put the SMAP checking bit in place of the PFERR_RSVD_MASK bit;
+-	 * this bit will always be zero in pfec, but it will be one in index
+-	 * if SMAP checks are being disabled.
+ 	 */
+ 	u64 implicit_access = access & PFERR_IMPLICIT_ACCESS;
+ 	bool not_smap = ((rflags & X86_EFLAGS_AC) | implicit_access) == X86_EFLAGS_AC;
+-	int index = (pfec | (not_smap ? PFERR_RSVD_MASK : 0)) >> 1;
++	unsigned int index = kvm_pferr_to_pf(pfec) |
++			     (not_smap ? KVM_PF_NOT_SMAP_MASK : 0);
+ 	struct kvm_page_format *fmt = &w->fmt;
+ 	u32 errcode = PFERR_PRESENT_MASK;
+ 	bool fault;
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index d2939eb4f50d..8055283abbfa 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -5773,8 +5773,8 @@ reset_ept_shadow_zero_bits_mask(struct kvm_mmu *context, bool execonly)
+  * By mixing and matching multiple masks returned by ACC_BITS_MASK,
+  * update_permission_bitmask() builds what is effectively a
+  * two-dimensional array of bools.  The second dimension is
+- * provided by individual bits of permissions[pfec >> 1], and
+- * logical &, | and ~ operations operate on all the 16 possible
++ * provided by individual bits of permissions[index], and
++ * logical &, | and ~ operations operate on all the 32 possible
+  * combinations of ACC_* bits.
+  */
+ #define ACC_BITS_MASK(access) \
+@@ -5792,7 +5792,23 @@ reset_ept_shadow_zero_bits_mask(struct kvm_mmu *context, bool execonly)
+ 	 (12 & (access) ? 1 << 12 : 0) | \
+ 	 (13 & (access) ? 1 << 13 : 0) | \
+ 	 (14 & (access) ? 1 << 14 : 0) | \
+-	 (15 & (access) ? 1 << 15 : 0))
++	 (15 & (access) ? 1 << 15 : 0) | \
++	 (16 & (access) ? 1 << 16 : 0) | \
++	 (17 & (access) ? 1 << 17 : 0) | \
++	 (18 & (access) ? 1 << 18 : 0) | \
++	 (19 & (access) ? 1 << 19 : 0) | \
++	 (20 & (access) ? 1 << 20 : 0) | \
++	 (21 & (access) ? 1 << 21 : 0) | \
++	 (22 & (access) ? 1 << 22 : 0) | \
++	 (23 & (access) ? 1 << 23 : 0) | \
++	 (24 & (access) ? 1 << 24 : 0) | \
++	 (25 & (access) ? 1 << 25 : 0) | \
++	 (26 & (access) ? 1 << 26 : 0) | \
++	 (27 & (access) ? 1 << 27 : 0) | \
++	 (28 & (access) ? 1 << 28 : 0) | \
++	 (29 & (access) ? 1 << 29 : 0) | \
++	 (30 & (access) ? 1 << 30 : 0) | \
++	 (31 & (access) ? 1u << 31 : 0))
+ 
+ static void __update_permission_bitmask(struct kvm_page_format *fmt, bool tdp,
+ 					bool ept, bool cr4_smep, bool cr4_smap,
+@@ -5800,75 +5816,65 @@ static void __update_permission_bitmask(struct kvm_page_format *fmt, bool tdp,
+ {
+ 	unsigned index;
+ 
+-	const u16 w = ACC_BITS_MASK(ACC_WRITE_MASK);
+-	const u16 r = ACC_BITS_MASK(ACC_READ_MASK);
++	const u32 w = ACC_BITS_MASK(ACC_WRITE_MASK);
++	const u32 r = ACC_BITS_MASK(ACC_READ_MASK);
+ 
+-	/*
+-	 * In hardware, page fault error codes are generated (as the name
+-	 * suggests) on any kind of page fault.  permission_fault() and
+-	 * paging_tmpl.h already use the same bits after a successful page
+-	 * table walk, to indicate the kind of access being performed.
+-	 *
+-	 * However, PFERR_PRESENT_MASK and PFERR_RSVD_MASK are never set here,
+-	 * exactly because the page walk is successful.  PFERR_PRESENT_MASK is
+-	 * removed by the shift, while PFERR_RSVD_MASK is repurposed in
+-	 * permission_fault() to indicate accesses that are *not* subject to
+-	 * SMAP restrictions.
+-	 */
+-	for (index = 0; index < ARRAY_SIZE(fmt->permissions); ++index) {
+-		unsigned pfec = index << 1;
++	BUILD_BUG_ON(ARRAY_SIZE(fmt->permissions) != 2 * KVM_PF_FETCH_MASK);
++	BUILD_BUG_ON(BITS_PER_TYPE(fmt->permissions[0]) <= ACC_ALL);
+ 
++	/* permission_fault() computes the index from the access, see KVM_PF_*_MASK. */
++	for (index = 0; index < ARRAY_SIZE(fmt->permissions); ++index) {
+ 		/*
+ 		 * Each "*f" variable has a 1 bit for each ACC_* combo
+-		 * that causes a fault with the given PFEC.
++		 * that causes a fault with the given kind of access.
+ 		 */
+ 
+ 		/* Faults from reads to non-readable pages */
+-		u16 rf = (pfec & (PFERR_WRITE_MASK|PFERR_FETCH_MASK)) ? 0 : (u16)~r;
++		u32 rf = (index & (KVM_PF_WRITE_MASK | KVM_PF_FETCH_MASK)) ? 0 : ~r;
+ 		/* Faults from writes to non-writable pages */
+-		u16 wf = (pfec & PFERR_WRITE_MASK) ? (u16)~w : 0;
++		u32 wf = (index & KVM_PF_WRITE_MASK) ? ~w : 0;
+ 		/* Faults from user mode accesses to supervisor pages */
+-		u16 uf = 0;
++		u32 uf = 0;
+ 		/* Faults from fetches of non-executable pages */
+-		u16 ff = 0;
++		u32 ff = 0;
+ 		/* Faults from kernel mode accesses of user pages */
+-		u16 smapf = 0;
++		u32 smapf = 0;
+ 
+ 		if (ept) {
+-			const u16 xs = ACC_BITS_MASK(ACC_EXEC_MASK);
+-			const u16 xu = ACC_BITS_MASK(ACC_USER_EXEC_MASK);
++			const u32 xs = ACC_BITS_MASK(ACC_EXEC_MASK);
++			const u32 xu = ACC_BITS_MASK(ACC_USER_EXEC_MASK);
+ 
+-			if (pfec & PFERR_FETCH_MASK) {
++			if (index & KVM_PF_FETCH_MASK) {
+ 				/* Ignore XU unless MBEC is enabled.  */
+ 				if (cr4_smep)
+-					ff = pfec & PFERR_USER_MASK ? (u16)~xu : (u16)~xs;
++					ff = index & KVM_PF_USER_MASK ? ~xu : ~xs;
+ 				else
+-					ff = (u16)~xs;
++					ff = ~xs;
+ 			}
+ 		} else {
+-			const u16 x = ACC_BITS_MASK(ACC_EXEC_MASK);
+-			const u16 u = ACC_BITS_MASK(ACC_USER_MASK);
++			const u32 x = ACC_BITS_MASK(ACC_EXEC_MASK);
++			const u32 u = ACC_BITS_MASK(ACC_USER_MASK);
+ 
+ 			/* Faults from kernel mode accesses to user pages */
+-			u16 kf = (pfec & PFERR_USER_MASK) ? 0 : u;
++			u32 kf = (index & KVM_PF_USER_MASK) ? 0 : u;
+ 
+ 			/*
+ 			 * For NPT GMET, U=0 does not affect reads and writes.  Fetches
+ 			 * are handled below via cr4_smep.
+ 			 */
+ 			if (!(tdp && cr4_smep))
+-				uf = (pfec & PFERR_USER_MASK) ? (u16)~u : 0;
++				uf = (index & KVM_PF_USER_MASK) ? ~u : 0;
+ 
+ 			if (efer_nx)
+-				ff |= (pfec & PFERR_FETCH_MASK) ? (u16)~x : 0;
++				ff |= (index & KVM_PF_FETCH_MASK) ? ~x : 0;
+ 
+ 			/* Allow supervisor writes if !cr0.wp */
+ 			if (!cr0_wp)
+-				wf = (pfec & PFERR_USER_MASK) ? wf : 0;
++				wf = (index & KVM_PF_USER_MASK) ? wf : 0;
+ 
+ 			/* Disallow supervisor fetches of user code if cr4.smep */
+ 			if (cr4_smep)
+-				ff |= (pfec & PFERR_FETCH_MASK) ? kf : 0;
++				ff |= (index & KVM_PF_FETCH_MASK) ? kf : 0;
+ 
+ 			/*
+ 			 * SMAP:kernel-mode data accesses from user-mode
+@@ -5883,10 +5889,10 @@ static void __update_permission_bitmask(struct kvm_page_format *fmt, bool tdp,
+ 			 *
+ 			 * Here, we cover the first four conditions.  The fifth
+ 			 * is computed dynamically in permission_fault() and
+-			 * communicated by setting PFERR_RSVD_MASK.
++			 * communicated by setting KVM_PF_NOT_SMAP_MASK.
+ 			 */
+-			if (cr4_smap)
+-				smapf = (pfec & (PFERR_RSVD_MASK|PFERR_FETCH_MASK)) ? 0 : kf;
++			if (cr4_smap && !(index & (KVM_PF_NOT_SMAP_MASK | KVM_PF_FETCH_MASK)))
++				smapf = kf;
+ 		}
+ 
+ 		fmt->permissions[index] = ff | uf | wf | rf | smapf;
+@@ -5942,7 +5948,8 @@ static void update_pkru_bitmask(struct kvm_pagewalk *w)
+ 
+ 	wp = is_cr0_wp(w);
+ 
+-	for (bit = 0; bit < ARRAY_SIZE(w->fmt.permissions); ++bit) {
++	/* pkru_mask has two bits for each of the 16 values of PFEC[4:1]. */
++	for (bit = 0; bit < BITS_PER_TYPE(w->fmt.pkru_mask) / 2; ++bit) {
+ 		unsigned pfec, pkey_bits;
+ 		bool check_pkey, check_write, ff, uf, wf, pte_user;
+ 
+diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
+index e730717824b3..a65bccb59c83 100644
+--- a/arch/x86/kvm/mmu/spte.h
++++ b/arch/x86/kvm/mmu/spte.h
+@@ -491,7 +491,7 @@ static inline bool is_mmu_writable_spte(u64 spte)
+ static inline bool spte_permission_fault(struct kvm_mmu *mmu, u64 spte,
+ 					 struct kvm_page_fault *fault)
+ {
+-	unsigned pfec, pte_access;
++	unsigned int pte_access;
+ 
+ 	if (!is_shadow_present_pte(spte))
+ 		return true;
+@@ -512,13 +512,11 @@ static inline bool spte_permission_fault(struct kvm_mmu *mmu, u64 spte,
+ 	}
+ 
+ 	/*
+-	 * RSVD is handled elsewhere, and is used for SMAP in the context
+-	 * of accessing fmt.permissions[].  SPTEs never use PK or SS, as
+-	 * they are not supported for shadow paging and irrelevant for TDP.
++	 * RSVD is handled elsewhere, and SMAP does not apply to SPTEs.
++	 * SPTEs never use PK or SS, as they are not supported for shadow
++	 * paging and irrelevant for TDP.
+ 	 */
+-	pfec = fault->error_code & (
+-		PFERR_WRITE_MASK | PFERR_USER_MASK | PFERR_FETCH_MASK);
+-	return (mmu->fmt.permissions[pfec >> 1] >> pte_access) & 1;
++	return (mmu->fmt.permissions[kvm_pferr_to_pf(fault->error_code)] >> pte_access) & 1;
+ }
+ 
+ /*
 
 -- 
 2.53.0
