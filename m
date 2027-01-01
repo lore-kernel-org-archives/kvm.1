@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798762454;
-	b=eTwWFm+Bx2Bf1OMJqR5fz3Z5097ZcQbtTwNrZhxsCgOZSSeyKmthpRQSewwy075HgDwB
-	 cxxayR40FpSif1BNB2tiEuz38pwCsnJXoval9Y9DE4iuVqtMpLEBn37/vXf0LT8yyiN5R
-	 TEjFBAnq+YSjBGXP4Xe2B4phh95XXj/n3JqX35T8lyLjxGz1hPNVCjoMJCTOcmnkieo9f
-	 QCILu4AKIeUQiE13wG6HY0wsTULWhBX1lgp0tr1bru9a1l3XgN0SrVZB8nnk6JsI2qpkp
-	 gB1/YMS652s/K0QszUvLJ8A3efUIYZEzDV/6f+MS29gKd8JPqxyENug46hHUGbzO6xw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762454;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798762772;
+	b=4CCf23rH/s9TbvRZaOuDVRs+XFYDT123AxeqJySByLZXT3iUuptOe1tj8GV0ROcL/tFS
+	 PgwfplWPqYCOsZuh4sNU8MUGKNNZk4syfMWGA/DX8u3R0pW7tNNl97ub35XOujq2C1bRq
+	 FogmHYhILn5sqc+sLxSfW13QOCVGdbtmrGOB5NAKtU3tmmpgDe0vLryzVL0tFrXtkR4lj
+	 qI+RS0TC6DJ6d3AMa43owsAXLcKW6S3GDqzT2DgiEd4T5JvUYgeCkNIK6dAz3ye/z++5R
+	 U+JN9/uAJA970SyWkCxbdNsCk2duJYrUa4+8RlilB0lTEd6G2exWNbKuyc8tohryiCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762772;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-	b=EfFsix7+Hd7K5/5M3m9OwXFHG40Tp5kvTcFpIpRSeY+yzzrDEXrkCw/3cEyWswaI9VQX
-	 3P2TRYDRm6nd3krxp84S44z8gnnCWpqFgS+UGXKfpNIopTNbQ7ywKwXUdJuBlMwW3/iPY
-	 VnZbGONwF7t2M3n3rfdK9sDRmoMCp1jPMpsttOPhMN18wa+Pz6lttbKhQZVEYpeCTQv/R
-	 j63D+/4yO5C3ax7zc52lUjGCF9uD3o0HSNDbPg7h26+nAKqIpndPcfLE496/q9yPQRbqQ
-	 6K9Qj67nM6OK4Rlb0+PbZU7zSk4fBlZWAKeMzV0jfnSuffu3zf5CFNpO2pZOCtk95Dw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flashbots.net;
-	spf=pass smtp.mailfrom=flashbots.net;
-	dkim=pass header.d=flashbots.net header.i=@flashbots.net header.a=rsa-sha256 header.s=google header.b=N1mL61IC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=V/u75PmFeO13dcDpzcygw5PxS0JvN3G9UFrd+ie9J5c=;
+	b=sjYPUrvslIZoNiQ6iQN+NUaUBDfrW5oaLXky6d+Eaawxf5lZRLE81b2Xy9XrWFCXj88J
+	 TLSk/y90o9AiLsgHHWnIFNAVx7y53WLBuLOjyTpWScRsjyeSPRmhSQ1/jKsAi6khlVilv
+	 ft593UB2XxgPIdTYT7IKStFgMlhb2tMzV0ds6Dg9o8/kDrGdpfqu5sqY2BqAktk7iw3xo
+	 wJluYsM3nTGqzb4cpmnHhkNNn8TJv0kLoL06DHUevvSWZ/1cp6LFbxCxb81+elKDYeepW
+	 INRKaayEcepEEocQjKgIEPRQ+FYCAF73dDOBeYW6gxU1QadCyNLZ0q0QYJFErNC9DWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyw71tj0;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99596606A684
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 00:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99596606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=flashbots.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flashbots.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17ED3606A683
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 00:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17ED3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flashbots.net header.i=@flashbots.net header.a=rsa-sha256 header.s=google header.b=N1mL61IC
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-86672d0af34so3573434a34.3
-        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 16:14:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798762452; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mna2H3XN4wFExgZhNtim3sWzVDdfH3nxMB1c+VZgdkfVP+t5T8WcEEOLItPVkoDUCM
-         x2xHx1uAqePIhCkHo9ZsmAp6BTwi8eqXm0ipF7xGWT4qHOwr1NFoZwqDgTFoi8iojWIl
-         fJ1snm3rrIrsEJmuPyzQSafHwvkjCnwaevPM0CQNyCqcnBv6yOhuZ2HUSq/UfRBtRF4l
-         66dbx7JR5guifh1knuj3UFPs9XCgvG0LpI98luVllw30O8bypCRNZ56KpilCigyBHJS1
-         SB3xeoiBZrIRo9N6Y3/5ml5+cFyelZCmv/mVEiecrBo3YYC6W1dFZcHIGPvtpv4DreM2
-         qMMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-        fh=ooXphQaVFihK+Lzpy188A4Hdiw+iYs4u5UurXcTMOlg=;
-        b=ikmiWzQlJVhc/bQ4tkaXINVGVFpqCMd3ZYUQmOd9K2hvov9mSFJnEk9WZYDBN17/BV
-         VFWGCcmN/3tOZmXnAjy9rXJ0/kEkda7JMmHMASiVevNGy8yoNZlBvwKS0mW/r1zA6LLX
-         fKuhkjhUvL2UCSE19++HY7ByYEdYzg6ocvdCMF9Ba28LJKAUOxvQ5+o5BpwDltNF3a9z
-         NqGV82xyv/7+pKnJ81Cif8QU7FUVU3Oa8sxV/cll7tp3fYImhyxtI+ySQuDmwnUdKVHS
-         3MpJqFxAXZNa8cAR2YK2Hz1d2v8fABcvFbrhi2lMHtmADzTeMyxb892lu464YsQzZsaX
-         GeTg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyw71tj0
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso64298565e9.1
+        for <kvm@vger.kernel.org>; Thu, 31 Dec 2026 16:19:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flashbots.net; s=google; t=1798762452; x=1799367252; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-        b=N1mL61ICsPKZD3Etq8cEeE2tUulkQadNnlQ05VC/uMHnSDjukkN/d/qvg2LTk4nSh6
-         cid9f4pbcZKnwky9yrCPGoEb/S/ytphwkYrAL5/avGY03DcFHY9Uyg4XVfD8nT7xn28T
-         R2hwMRUrKXdIAZnoGadYsiGz88r89R61dsu2szP146s9HcE0M1enBpAbWd+K4QAKJrRT
-         5dvVMX+dw5Po6mFeim1AJi+ISOcYOCLSeCayYKbHWr7CEZV0ru6ZQe6F8A0HWm5hI+X2
-         rSy6IQNXCUxzoCp8X6nVlcPtgBxq1rAJuDI3M+c1Azvxh0lhbVZAm6ps0VTe3y0ZGivH
-         85SA==
+        d=gmail.com; s=20260707; t=1798762770; x=1799367570; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=V/u75PmFeO13dcDpzcygw5PxS0JvN3G9UFrd+ie9J5c=;
+        b=jyw71tj0iTCjYRFwPlzTfKHDoYUoIHWaYMgIW7Q7KUTN65vxSmsq2smWJyXq/ccHuS
+         V99XcZ7E6PYJ3BPvecj/4ddOD8EU4ZpkYM8t5UmQjJDv6/BocmqIR4vthhzV8s0hYPmn
+         zQGhMwhz2l/EkqZLS1u4oS677hxfU/exDKo2tUhHVYu9ZMCRU5IpoQ8e6gkitXYbNtFd
+         TXc+4UjwQJGLW9KJhse3azbMsXP5JjWl3hk1ABx+MzAvWx21qFEKgYyHAYFeb+kD5FFE
+         eisPDM4Sf98F7r4tqUoO969Ov18nJwLtZJXuapJpwWZIrDDKoy7l5wruAGU53MjciVml
+         9sRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762452; x=1799367252;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QtzUFYex++dGIMhmmJYKQduqyTSmbZK8p7G8zqQXarI=;
-        b=sDrM6M6RiEWFl0ML8D9gPs2GVsUEsWNKnFmA3VZA1EK0Cylk2B48WxHaf8IuDPt5O4
-         oDGcYgRib0ldUNUT30obqEf+uwAQflnFdp7w5VBjBRlpAh7Y9wEDDLoGmfcVpEjJsLlR
-         38RZ5lW+ris2owhttPvolTJQ8SNyR0TkAJRXzy+yIcTqgiZdNnIC55Cr91TE06F/8/R3
-         qtXSrk6vlr7m0JQkO/oWKXMt/P8r9+cLpSHk/MYU/RGaAKSvez5fauF2hSA3l7hCmpcH
-         WFgOzWnyLxcFnkuc2+jL3Ywk7KjeOa0qK0s8hlh2A/s1yuDCQefuTd1YXpc6i5pP4uzj
-         9V3w==
-X-Forwarded-Encrypted: i=1; AL+hErG8M27TwA1yL3Voc4Z2LRBUNklD1E2ToqIJvecHHeWJb6YfaX/zTXdNRUefSuPCXGcNg4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAO3VpKZgjx+m3TRsDgBIUbE25jl+jNyOmGPSNZaDAuzV9Ff+b
-	TB9YAoL/3v8ekODB9XXODGvdRqbtQqV/D2yH3vzAW09qUCTPaYGPlKW++IdI10C3hTQs/hmvK3d
-	AE7v2Ry1BS+R1+4uf9PAjICr8muydPuayErB34GiWGw==
-X-Gm-Gg: AZFdTZdixxolS1hAveMcVTzJNem3mjwJ1S/WgaHBaPm9vXdeYN8LzoPJu6VBxnaliQB
-	fjavNOqGnwTRYE7gY+EZXk3IgtJBh1YEzRn9MnzlvlwhmjeRMT839qdq2aoZD6PbR+2VPTa7l72
-	oUnstlwZdyQW0//rb0gNyld1X74LzDeHxPlydpp8TpavdQQtKET9Gqb2oOE/8w60Hyls3CrfkPI
-	kuwsfYFiicsyoejHqiERugYCcoOKIwqd+HbE0GVKcCfPggFMSCRzmFL2+axRLsw2SllBPI2Joid
-	UbDolQ8pYm7GRitcu2bT1PndfFaiw71aQsK1r1fVxTLDcoO9xPt4bDqOOpCBrlylP6521q8b5Ku
-	4bM/DLTIgXnKFDtfvWP6qK8Kt1WGn8aLkVkMlds4ejJC287xj+obz6jwzjyaHI1TC4fXPA7MT1M
-	28rrokP7FCNKluXOFprP1U7ELJhw2N8djUapXY5rm6WNS6SIRV53zkcZsP6gN9WNUaYVPjhSvu4
-	cyNNKPP8TRawJF8aqxoFJ8K7g9ON7DK5ksStz2djVpf/70jvvcBXY/TLmYq+B2njFhQJMT6+cgt
-X-Received: by 2002:a05:6808:5395:b0:588:2177:92aa with SMTP id
- 5614622812f47-5899d4b95b0mr21917310b6e.10.1798762452440; Thu, 31 Dec 2026
- 16:14:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762770; x=1799367570;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=V/u75PmFeO13dcDpzcygw5PxS0JvN3G9UFrd+ie9J5c=;
+        b=a73VbN7ZV00tNj64vTyAjsDKk4N3pBTDNkR5CYZ8qiFmoC8HdFccGv6tYo643vR5ap
+         n9hGfrt0wSUVscNTa/eZR8WuYGAROwHheAaEbRs9AwaPCdk3B/cBHhWERwybTu2IZ6gk
+         RzE6V3+XBlsBJzlU3B5tYfEUIqXRoqOQ+1XpIyU9y9DUSDoULi0xnwYRZ5syLxyp4Ur2
+         4FPzK3PkTLsnhCBrvVeTmjCmDzRYb5MdP7oJv1u7umoGkL54PVXStGAps3IrdLLirFMC
+         ScDvUU23ir6nu59FCey9FoNkzG851V1qfNA6/izY1dbgaMjp4lQgh9a+oM0//sS70CEN
+         MiaA==
+X-Forwarded-Encrypted: i=1; AL+hErHCdd33DgIADR2VHK8yDXv5/R1HGIIZ9cc2ZP4XKZ6sSH8ME71c1eST2jg8ficwxsIZ99A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEe3VZnhYN4jrZFk6ulJhRH6WF+U7sy3NVzV1eWMfAtlI6Au32f
+	lZwor/OfGM53wTVA0lH4MxK8XJAerc9Zaz2ye1/WJlOTHROW2XUaReOJ
+X-Gm-Gg: AZFdTZdiyhNa/XnURfu749fuUnspYRup5lf8BdXWUjiNIAIFg4UsGuTnsHTiUMwJc28
+	aFiadNkPVXFLCJN90qvSzw7rxJ/owHZOsHIVHQgzZrM1UANpZ+QRzYwmNjySHaF7n6BGTZcYBJ0
+	BxnezbTeuT66DIjqGLhyWWpsERYn6PGCx4HuD3YwdPmnSk1hFN/V7wepF4vRdjifk/cCfVEpc7z
+	lu64fLXJoZ4QsJ6PYQZ8LKH2y/H9Nvw+CTReyAr7DNfeMwGlDtRFeJuJsqj5ZMLFw2n1zonGvtf
+	jjWHb3fBJHuCUqZ0xatUe3CjHXEvwPtREFQEb5TUOYss1S4L+R7bRqe2DbH4hIN9AVIsQFndB5b
+	zHhgBR66uK95FUfyGrrBJ6AG2C+gfBoSkCgtFrk+F3sk0LxBVWe7WPaiPDlKNpWHw3DKC6ljol7
+	y5tl7jVUy7X2yRYp2BxDYLQZuEsL7qqJosqY7WmAP8ot2zCZRHsbfGoAbhQQNYX+dSQyh6pifGI
+	W8SozCiE0bFw90q6APG0IINDMdR/nRwIBfqawtVgbSAaqOqkZ/gr1Yu/NoPXFwuBm1wEYED/NhV
+	HTydznnMKYx1K4LLtuomdhr4cWmTtBzJUfhpOQ/FxXNgEK+lMrBo8L1y+A==
+X-Received: by 2002:a05:600c:4e53:b0:4bd:8449:790b with SMTP id 5b1f17b1804b1-4bdcf8be8c4mr474855265e9.5.1798762770465;
+        Thu, 31 Dec 2026 16:19:30 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm826375655e9.12.2026.12.31.16.19.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:19:30 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:19:24 +0300
+Subject: [PATCH] KVM: nSVM: Derive L2's EFER.LMA from EFER.LME and CR0.PG
+ on VMRUN
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,53 +92,104 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
- <20261125-tdx-guest-quote-poll-v4-2-d89f26854b88@flashbots.net> <ayzPZIXS3fYjISHE@intel.com>
-In-Reply-To: <ayzPZIXS3fYjISHE@intel.com>
-From: Moe Mahhouk <moe@flashbots.net>
-Date: Fri, 1 Jan 2027 00:14:00 +0000
-X-Gm-Features: Aa3M54pD6D-65NeUCEm3su0MCgoJC14X8FYzhVcU2_qxCWd3JPhfRTO15VJMYbA
-Message-ID: <CAKV3HMMQmX-uU3ufp7YzktcvrNP9Es=Qh1Kkr0kMU64Yt8=ARQ@mail.gmail.com>
-Subject: =?UTF-8?Q?Re=3A_=5B=F0=9F=9A=A8ext=5D_Re=3A_=5BPATCH_v4_2=2F2=5D_virt=3A_tdx=2Dguest=3A_Po?=
-	=?UTF-8?Q?ll_Quote_status_every_10_ms?=
-To: Peter Fang <peter.fang@intel.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Erdem Aktas <erdemaktas@google.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Dan Williams <djbw@kernel.org>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
-	Xiaoyao Li <xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, x86@kernel.org, 
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-kvm-nsvm-efer-lma-v1-1-870b3b577980@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI2ND3eyyXN28YiCRmpZapJuTm6ibamJsbm6ZYmyckpyoBNRXUJSallk
+ BNjM6FsIvLk3KSk0uARmkVFsLACWjeIt1AAAA
+X-Change-ID: 20261231-kvm-nsvm-efer-lma-e43779d33dca
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, kvm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762769; l=3461;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=omOlPUPIxUjWvRkmWxaOune0QRhWqmIpAQfUCvhg/rU=;
+ b=HX1x37ePfwqKltfKH8QupGngUtqLySt8YPxiQxci6Dkh/BpvmQzHaK2OKCqqYGNlERWQ5rWra
+ sf+KSzQnP8lDS7CWkuugEc4+LLd0BpdfCygk1WhZ+sAMbeYHk5GFWGN
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-On Wed, 2026-12-23 at 23:53 -0800, Peter Fang wrote:
-> "every Quote request takes at least one second" is inaccurate, since
-> some requests could be processed before the buffer status is checked. I
-> feel that this whole paragraph could be written in plainer language.
+VMRUN ignores EFER.LMA in the VMCB save area, and nested_vmcb_check_save()
+accordingly doesn't check it against EFER.LME and CR0.PG.
+nested_vmcb02_prepare_save() only clears EFER.LMA when EFER.LME is clear
+and otherwise relies on svm_set_cr0() to fix it up. But svm_set_cr0() only
+updates EFER.LMA when CR0.PG changes, and L1 is always paging when it
+executes VMRUN. So if vmcb12 has EFER.LME=1, EFER.LMA=0, CR0.PG=1 and
+CR4.PAE=1, vcpu->arch.efer ends up with EFER.LMA clear even though
+EFER.LME, CR0.PG and CR4.PAE are all set.
 
-Agreed. v5 will say:
+Since commit a9ec87610ccf ("KVM: x86: Recompute EFER.LMA instead of
+inheriting the current value on EFER writes"), the next EFER write that
+KVM handles for L2, e.g. a WRMSR to EFER that L1 doesn't intercept or
+KVM_SET_MSRS from userspace, recomputes EFER.LMA and hits the
+WARN_ON_ONCE() in set_efer(). The stale value also feeds is_long_mode()
+and the MMU role until then.
 
-  The driver checks the status of a GetQuote request immediately and
-  then once per second. If the Quote is not ready at the first check,
-  the request takes at least one second, even if the host needs only a
-  few milliseconds.
+Do what VMRUN does and derive EFER.LMA from EFER.LME and CR0.PG instead.
+nested_vmcb_check_save() already guarantees CR4.PAE when both are set.
+This also covers the opposite case of a stale EFER.LMA=1 with CR0.PG=0
+in vmcb12.
 
-> I don't find this paragraph very useful. Not sure why it is describing
-> the behavior of msleep_interruptible(). Plus, the "and adds one" seems
-> wrong?
+Fixes: a9ec87610ccf ("KVM: x86: Recompute EFER.LMA instead of inheriting the current value on EFER writes")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-182134@kernel.org/
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+---
+Sashiko flagged this path in its review of the EFER.LMA series. On v1
+Sean replied that this looks like a KVM bug and that the WARN should stay
+and the underlying bug be fixed; on v2 he doubted the reports were
+reachable. As far as I can tell L1 only needs to run L2 with
+EFER.LME=1, EFER.LMA=0, CR0.PG=1, CR4.PAE=1 in vmcb12, which
+nested_vmcb_check_save() accepts, and not intercept EFER writes. I
+didn't find a fix on the list or in kvm-x86/next, so here is one for
+the VMRUN path.
 
-It is wrong. Commit 4381b895f544 ("timers: Remove historical extra
-jiffie for timeout in msleep()") removed the extra jiffy from
-msleep_interruptible(). The extra tick in my measurements comes from the
-timer wheel, which rounds up. I will remove this explanation from the
-changelog and from the code comment.
+The same reports also describe L1's EFER restored from vmcb01 on
 
-> Please mention why READ_ONCE() is used here when the existing code uses
-> a raw read. This is a separate change.
+"KVM: nSVM: Check validity of vmcs01 save area copied from SMRAM on RSM"
+series touches the RSM side.
 
-The VMM can write the status while the guest reads it, and READ_ONCE()
-marks that read. It does not change the behavior, because the loop
-already reads the status again after each sleep. I will add this to the
-changelog. I can also drop READ_ONCE() from this patch if you prefer.
+Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
+x86_64. Not tested on AMD hardware, and no reproducer was run.
+---
+ arch/x86/kvm/svm/nested.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-The driver moved to drivers/attestation/intel/ in this merge window. I
-will rebase and send v5 after 7.5-rc1.
+diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+index 81d768ec82..c161bb84c7 100644
+--- a/arch/x86/kvm/svm/nested.c
++++ b/arch/x86/kvm/svm/nested.c
+@@ -784,8 +784,15 @@ static void nested_vmcb02_prepare_save(struct vcpu_svm *svm)
+ 
+ 	kvm_set_rflags(vcpu, save->rflags | X86_EFLAGS_FIXED);
+ 
+-	/* SVM ignores EFER.LMA if EFER.LME=0 (instead of failing VMRUN). */
+-	if (!(svm->nested.save.efer & EFER_LME))
++	/*
++	 * VMRUN ignores EFER.LMA in the VMCB and derives it from EFER.LME and
++	 * CR0.PG.  Do the same here: svm_set_cr0() only updates EFER.LMA when
++	 * CR0.PG changes, and L1 is already paging when it executes VMRUN.
++	 */
++	if ((svm->nested.save.efer & EFER_LME) &&
++	    (svm->nested.save.cr0 & X86_CR0_PG))
++		svm->nested.save.efer |= EFER_LMA;
++	else
+ 		svm->nested.save.efer &= ~EFER_LMA;
+ 
+ 	svm_set_efer(vcpu, svm->nested.save.efer);
+
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-kvm-nsvm-efer-lma-e43779d33dca
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
