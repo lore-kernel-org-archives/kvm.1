@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835420;
-	b=OXxTD3sQTwWX2f/e7V2w/xqyG4pd0aBwmSxN6Arxpneh/wNhKKuf2JHD4qmDJJZcEMQe
-	 U6G9ls9jERkRIj3l765+TrVmWoy7sICjui4h7jfqUDFVpzEJWc8bl7pWO9D7//E7QgjBg
-	 MRzmUiakiyCu/Hiz+WvPqK9L4C6xfYzNzVHHQlRAD6I5cTJIVczl2imaA1V/MlPGvSmgH
-	 e88dlN1zovMIqF3Vlib46fNsGmetWrTB0K+O2dXkC7WoHCJkq9ADBr8gKKGL25eeH0ITu
-	 fNc/ar0V6CIiiMREVkOzH55/hclcwQhbWbyDiS/wks1yiYN/CHOCzYReX+/rsYMcEYA==
+	t=1798835424;
+	b=zQ8PPB98RtxJ4EGDs5qWfGcMyKUl7acKeNVveFG+VS7unPapsRI2qjR5FTIw218mF2zz
+	 7iulskkbIxQ6RXA4z4SKpXJHqq8bSrpEjZ4bP/SLBSShTcy3i6gXravfjdkj47TEBwLGH
+	 zyvRwC40yTTk/RbyVx8HLlc+EdHqfYlIEyi+XNV3Khd32fsI183pteEB++vcLCZBkmAnr
+	 jvia1lRQksxQ49+KjCIgWIyaoWkpqB9kn6udRZIkpHMsNZfSMaMCeKdsCRxn7fxmAdNUH
+	 2f3rLrz4qRfNlpRYhHirnyQYTYfogsLBMEVOIDCeG50Z7LUzQ9cHG0gx1iDkVC5Sp0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835424;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=C/y3gMkipZknCp2r4lJdmE20obXRd0AHVyMwGtK+B4g=;
-	b=TbtuetK9mDhzyRzHLY7kt/BzaE9HY5xIR/TPP4b0Indzk1pzayouvr3j+GrJD0Ei1GFe
-	 Sgnn2eBBG64nS6TZhUDXNqy360YrtyXzjPDkLxyfaMl5axjxDY7qUC0MSsh+3/G8s3aXz
-	 uyThFN36eN7NpyahDDFjvTVtK3OnYaF5L6PM8Vjs2Ak2PZRJatZ0cGlrkWpYZz0vkLK4U
-	 z5V9QAReVW+kVnn6wFkqN9cfa6wD08Aial5drZ8TTYv+cvV3R2xJjhQxUdSOt8g67O0LM
-	 D1zE11uc+HGB8vJa/W1xB7X25RFkwcEFdtalpqSdEmlHwhFu63YtHwYaeA7C77/xe5A==
+	bh=dmhy/KjCbcDmMDS6/N++XYG3pzuY8YT3ENFG2GfURsk=;
+	b=MSH80QXFTAup4dDpvwMMG5AOa/bzI3e521IbF8bbGd4yzAZ5LE7EllD/oy3PuE3kx21c
+	 HwWU8SiVjbWMqrfuKJV5PQIj6ps83PFGJUgVHnuR2TjQhz8UJGLKOIMPkPSybmDYgnHEn
+	 i5T6DfYzSCX3IcEQdHV/e+2OmfFZx0Rj3ZA4DGKsqYgnfHB2bU87LazNLCqMp+tD9yelT
+	 2zzQbvZfzjGJ9+SDqpdtL2jJ4wRZZwOPxCCUvyZNO9ZtfIzSDroCYaAZdbHTGsiaF0/dg
+	 mGQ9qa50PZ4LMLezxMBTU/nJB0dUQFH043WX9l2DIZYB7amwMZY76IRAC8V0v52watw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Qvhf62iC;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=gcdijaun;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4502A606A693;
-	Fri,  1 Jan 2027 20:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4502A606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35ED606A685
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 20:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35ED606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Qvhf62iC
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=gcdijaun
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835417; x=1799094617;
-	bh=C/y3gMkipZknCp2r4lJdmE20obXRd0AHVyMwGtK+B4g=;
+	s=protonmail3; t=1798835421; x=1799094621;
+	bh=dmhy/KjCbcDmMDS6/N++XYG3pzuY8YT3ENFG2GfURsk=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Qvhf62iCooMVwFRkyRBYHQPjsK1CLFJXBRloCbHBGGSRlNLb82pETymRWshYc+TTt
-	 qh/5fwswyY+MqIim+5xJ6oFOTnSp7JVi4tVC9GU8TiMaSZb5lEdaMyvVYMJTPN1EUM
-	 MVN0d/8NTFD2lPekLmTcgb3ACm9pgidkTBVDhS3vQNoqwQ1FE9a96+FOSW1kcY48uV
-	 Z/aCAcJ/F2T72H3ReXp3cSZ5ZbGO0XFCk67n+7L9ZrM0lE/Vxrc9q5tvz+Hs7LfEvs
-	 SkpDycC/ks5cTbi4nYUJ170KhZgnp6huclY8MTnVQDAxcQZ37XkAftFRqBQRiKEDFl
-	 10ipwAFqRqMKg==
-X-Pm-Submission-Id: 4k1Fmk3yMNz1DDKv
+	b=gcdijaunV63CvQgpFseER7Fiz4h/t63LSB8YA6hhTtSvikKvrCZJDEt383/lHRuXr
+	 Tmn3hHVSPeCQM3AEztInRtIquujvb3eQIPifTxakwchnKH7fuEL0XhIIqpahvEtDVv
+	 7ykxinn3iCLVwflF7kW12PW5g/bw3smj+ulnAeXG2s9xOsHRJPJuu5BrAbXpHbRfe+
+	 OQOwUsw2bgrTTgqhGSbrGPyj17HZM2eqInYHFbKQtbR0DzzYwvwPfm4HdMR1btcjpA
+	 AF4b7hpkmNtPPhC1UhObpyoXrX602MO9nk96lZKKaodxcPgfIxdRI+qAWqqb1aLOVS
+	 LsexPZsJ2hQOg==
+X-Pm-Submission-Id: 4k1Fmn03W3z1DDLP
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:07 +0100
-Subject: [PATCH v3 08/12] KVM: nVMX: Advertise supervisor shadow-stack
- control for nested EPT
+Date: Fri, 01 Jan 2027 21:29:08 +0100
+Subject: [PATCH v3 09/12] KVM: selftests: Add helpers for nested EPT
+ shadow-stack and MBEC tests
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-8-ec62e7267cd1@reusswig.codes>
+Message-Id: <20270101-nested-sss-v3-9-ec62e7267cd1@reusswig.codes>
 References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -79,99 +79,170 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nathan Sawyer <nathan@nathan2.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3245; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=xWeFmliMO7F/s15vwf6unx0s6LxiyMwgRv7B33gz8BU=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy4FekzXWbQDOisdR7XC8a6ov5yyxbDrROj3
- 3ZypAy1JGuJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMuAAKCRBgbnKEZUxr
- gsQ2D/9RxIH1tdIEct6F+Di2uVe+4WTqQa10K+7RvUR0617vHtHxhagl+/QKHU4lVPyMOMrrUmn
- ZztWC1L9GUs/Ql7h14gwxCEGqiatKacJJL7fKSVjLT1rNyv/dWzmFb07xz6RWnFO6Mzti4QI/DB
- yubiiLA2K/nvW+Catuajgr5JtkEjUydwqutTPdRC8mzex6WLbDodfQ2Ruz+sablm5oEw/x6xm72
- hj8on+g3NjCTSCjgUfWCy1b10R12Ec8A36MmF3Bfx/MBbTeBmHZ+hf0Ux7iMwmQIoj8tJuvSskj
- 4k0xPsgqJ33mf3o2cYJU6/PR54fjKUjNycO9IbGc/z9Mihn8c1OxUd2WhNcEnCm8AKOF+N2ixAR
- ionzd8qAxKOHdhkbH8EJCqXrELs4ZUcaNH8rqQlCMD5l+Wnxrr+9CSMfuwOkf5dV4NDzTWocAJe
- 1bMVN5WCg8S0KaPOi7HwHIi3X7fMc+rrXjGA8O5p/nlEboj36UvBrlnGNcK89YrDDS80CDbu4BZ
- qL18GZgfJBEJxj7xOMrxwTr4vKmFZs9LBsLn/UJUTaqm2WB8zaxeLE+NK6CqvMnI72h8ZaBVi24
- dPGdg+xcsKPF7HTSvu0JS3thyWIW2ymAsj4c5MmGvmVTHur8qMsY+/Pzt+LKyJ48vXIdH3izPka
- sWXQoPJxt9OYG1g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5757; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=Rk08c5LWllzjQEvqk0bj4g1zq2722Q95uOFe5ARjZrY=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy5QZZ2kwLdbXnvh5PALGmKvLuOk5fnZp3VQ
+ cNSGTiE3iqJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMuQAKCRBgbnKEZUxr
+ gtg8D/4ldVxWm94BFJKBktOTzJOnU6SnuyXUMeHbRW1nDI+qxQh2eKHEax7aLnki7VPthMqVmxJ
+ LGKxaLh+iO1IMNUj/J0yFFpxz8JVvukGCgsK6skklra5O3TBa+6cDvMdXNrx1qkwihIoXUJ3VdM
+ PMWVVwaQ/P0Dn3/PcD7NJ+NKI1KgqpnVrdsPzn8BE/vHAKlcrJ4J47Rlg6X7mFxJickUCL/mMji
+ B2fPAMXGETI9nKDi6d3ojKx17rDvngF0a4Z+EmdpwK2VAAhyRcFFqqyguQhApSkAv3bMgrCEeAG
+ 9tkVuwYgAcNESLNTjQWi0P98TMrXWSIU/lA7FXjqla5wC03Jon3VPR3nPo3XCSL30drBPRzkdL1
+ C2uzzYgZytMZDo4fQfRJpPRZDGU6r/mRXqiNJQ60wyN20WYezXXYIPyeQvvg/0M3c2CqeMSt0rj
+ dltuUuA0a1ptdG1ZV5LAgtR5yJiRr4K4STUFcdZ1iuqo8x/jwt4qKSZrUZq7Rs/H80pgzvb84nF
+ Mx+c9JLmm9FzlxTK/LoEu6xXRVbnYN0xwtMau0Wmzy5+qGlQvjCFzGq3Pz67R/OEmh2m7j8Rldy
+ doVoBZJhj81FyPERC52FBwSozapPHOPCszdfp4NrqmlPdVp/tMFCM+gvlGq+0IRPr5PiXtmRDHU
+ HaUOXfAifZIgQOg==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Since commit 606ddbfb4c02 ("KVM: nVMX: advertise MBEC to nested
-guests"), Windows Hyper-V is offered MBEC and then enables CET for its
-guests.  It requires supervisor shadow-stack control for EPT
-(IA32_VMX_EPT_VPID_CAP bit 23), which KVM never advertised, and Windows
-with virtualization-based security stops booting (Automatic Repair).
+Add __tdp_get_pte() and __vm_get_pte() to look up the EPT entry of an
+L2 GPA and the page-table entry of a GVA at a given level, declare
+__tdp_map() to map with huge pages, and add the VMX definitions the
+following tests use: the CET VMCS fields and VM-entry and VM-exit
+controls, mode-based execute control, the EPT capabilities for advanced
+VM-exit information and supervisor shadow-stack control, X86_CR4_CET
+and the EPT violation exit qualification bits for user execute,
+shadow-stack access and supervisor shadow-stack page.
 
-Advertise the capability if the CPU supports it, KVM supports shadow
-stacks and advanced VM-exit information is offered, which is needed to
-tell supervisor from user shadow-stack accesses.  Accept EPTP bit 7 in
-nested_vmx_check_eptp() only if the capability is offered; bits 11:8
-stay reserved.
-
-The VMM must also expose bit 23 to L1; QEMU names it separately.
-
-Fixes: 606ddbfb4c02 ("KVM: nVMX: advertise MBEC to nested guests")
-Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
-Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
-Tested-by: Panayotis Katsaloulis <panayotis@panayotis.com>
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- arch/x86/include/asm/vmx.h |  1 +
- arch/x86/kvm/vmx/nested.c  | 20 ++++++++++++++++++--
- 2 files changed, 19 insertions(+), 2 deletions(-)
+ tools/testing/selftests/kvm/include/x86/processor.h |  7 +++++++
+ tools/testing/selftests/kvm/include/x86/vmx.h       | 11 +++++++++++
+ tools/testing/selftests/kvm/lib/x86/processor.c     | 14 +++++++++++---
+ 3 files changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/include/asm/vmx.h b/arch/x86/include/asm/vmx.h
-index df6feba112f7..22e890f35435 100644
---- a/arch/x86/include/asm/vmx.h
-+++ b/arch/x86/include/asm/vmx.h
-@@ -545,6 +545,7 @@ enum vmcs_field {
- #define VMX_EPT_INVEPT_BIT			(1ull << 20)
- #define VMX_EPT_AD_BIT				    (1ull << 21)
- #define VMX_EPT_ADVANCED_VMEXIT_INFO_BIT	(1ull << 22)
-+#define VMX_EPT_SSS_BIT				(1ull << 23)
- #define VMX_EPT_EXTENT_CONTEXT_BIT		(1ull << 25)
- #define VMX_EPT_EXTENT_GLOBAL_BIT		(1ull << 26)
+diff --git a/tools/testing/selftests/kvm/include/x86/processor.h b/tools/testing/selftests/kvm/include/x86/processor.h
+index 8b3a2f12698a..897cf7351819 100644
+--- a/tools/testing/selftests/kvm/include/x86/processor.h
++++ b/tools/testing/selftests/kvm/include/x86/processor.h
+@@ -93,6 +93,7 @@ const char *ex_str(int vector);
+ #define X86_CR4_SMEP		(1ul << 20)
+ #define X86_CR4_SMAP		(1ul << 21)
+ #define X86_CR4_PKE		(1ul << 22)
++#define X86_CR4_CET		(1ul << 23)
+ #define X86_CR4_LASS		(1ul << 27)
  
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 1a3a30608ea9..492cc7ccdb4d 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -2901,7 +2901,12 @@ static bool nested_vmx_check_eptp(struct kvm_vcpu *vcpu, u64 new_eptp)
- 	}
+ struct xstate_header {
+@@ -1639,10 +1640,13 @@ void virt_map_level(struct kvm_vm *vm, gva_t gva, gpa_t gpa,
  
- 	/* Reserved bits should not be set */
--	if (CC(!kvm_vcpu_is_legal_gpa(vcpu, new_eptp) || ((new_eptp >> 7) & 0x1f)))
-+	if (CC(!kvm_vcpu_is_legal_gpa(vcpu, new_eptp) || ((new_eptp >> 8) & 0xf)))
-+		return false;
+ void vm_enable_tdp(struct kvm_vm *vm);
+ bool kvm_cpu_has_tdp(void);
++void __tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size, int level);
+ void tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size);
+ void tdp_identity_map_default_memslots(struct kvm_vm *vm);
+ void tdp_identity_map_1g(struct kvm_vm *vm,  u64 addr, u64 size);
+ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
++u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level);
++u64 *__vm_get_pte(struct kvm_vm *vm, gva_t gva, int level);
+ 
+ /*
+  * Basic CPU control in CR0
+@@ -1687,8 +1691,11 @@ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
+ #define EPT_VIOLATION_PROT_READ		BIT(3)
+ #define EPT_VIOLATION_PROT_WRITE	BIT(4)
+ #define EPT_VIOLATION_PROT_EXEC		BIT(5)
++#define EPT_VIOLATION_PROT_USER_EXEC	BIT(6)
+ #define EPT_VIOLATION_GVA_IS_VALID	BIT(7)
+ #define EPT_VIOLATION_GVA_TRANSLATED	BIT(8)
++#define EPT_VIOLATION_SHADOW_STACK	BIT(13)
++#define EPT_VIOLATION_SSS_PAGE		BIT(14)
+ 
+ bool sys_clocksource_is_based_on_tsc(void);
+ 
+diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
+index 8fd97434eee5..cdedee8aa37a 100644
+--- a/tools/testing/selftests/kvm/include/x86/vmx.h
++++ b/tools/testing/selftests/kvm/include/x86/vmx.h
+@@ -61,6 +61,7 @@
+ #define SECONDARY_EXEC_ENABLE_PML		0x00020000
+ #define SECONDARY_EPT_VE			0x00040000
+ #define SECONDARY_ENABLE_XSAV_RESTORE		0x00100000
++#define SECONDARY_EXEC_MODE_BASED_EPT_EXEC	0x00400000
+ #define SECONDARY_EXEC_TSC_SCALING		0x02000000
+ 
+ #define PIN_BASED_EXT_INTR_MASK			0x00000001
+@@ -80,6 +81,7 @@
+ #define VM_EXIT_SAVE_IA32_EFER			0x00100000
+ #define VM_EXIT_LOAD_IA32_EFER			0x00200000
+ #define VM_EXIT_SAVE_VMX_PREEMPTION_TIMER	0x00400000
++#define VM_EXIT_LOAD_CET_STATE			0x10000000
+ 
+ #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
+ 
+@@ -90,6 +92,7 @@
+ #define VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL	0x00002000
+ #define VM_ENTRY_LOAD_IA32_PAT			0x00004000
+ #define VM_ENTRY_LOAD_IA32_EFER			0x00008000
++#define VM_ENTRY_LOAD_CET_STATE			0x00100000
+ 
+ #define VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR	0x000011ff
+ 
+@@ -98,6 +101,8 @@
+ 
+ #define VMX_EPT_VPID_CAP_1G_PAGES		0x00020000
+ #define VMX_EPT_VPID_CAP_AD_BITS		0x00200000
++#define VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO	0x00400000
++#define VMX_EPT_VPID_CAP_SSS			0x00800000
+ 
+ #define EXIT_REASON_FAILED_VMENTRY	0x80000000
+ 
+@@ -270,6 +275,9 @@ enum vmcs_field {
+ 	GUEST_PENDING_DBG_EXCEPTIONS	= 0x00006822,
+ 	GUEST_SYSENTER_ESP		= 0x00006824,
+ 	GUEST_SYSENTER_EIP		= 0x00006826,
++	GUEST_S_CET			= 0x00006828,
++	GUEST_SSP			= 0x0000682a,
++	GUEST_INTR_SSP_TABLE		= 0x0000682c,
+ 	HOST_CR0			= 0x00006c00,
+ 	HOST_CR3			= 0x00006c02,
+ 	HOST_CR4			= 0x00006c04,
+@@ -282,6 +290,9 @@ enum vmcs_field {
+ 	HOST_IA32_SYSENTER_EIP		= 0x00006c12,
+ 	HOST_RSP			= 0x00006c14,
+ 	HOST_RIP			= 0x00006c16,
++	HOST_S_CET			= 0x00006c18,
++	HOST_SSP			= 0x00006c1a,
++	HOST_INTR_SSP_TABLE		= 0x00006c1c,
+ };
+ 
+ struct vmx_msr_entry {
+diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
+index ee8a1715d844..1f136c137eba 100644
+--- a/tools/testing/selftests/kvm/lib/x86/processor.c
++++ b/tools/testing/selftests/kvm/lib/x86/processor.c
+@@ -389,13 +389,16 @@ static u64 *__vm_get_page_table_entry(struct kvm_vm *vm,
+ 	return virt_get_pte(vm, mmu, pte, gva, PG_LEVEL_4K);
+ }
+ 
+-u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
++u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level)
+ {
+-	int level = PG_LEVEL_4K;
+-
+ 	return __vm_get_page_table_entry(vm, &vm->stage2_mmu, l2_gpa, &level);
+ }
+ 
++u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
++{
++	return __tdp_get_pte(vm, l2_gpa, PG_LEVEL_4K);
++}
 +
-+	/* Supervisor shadow-stack control, if set, should be supported */
-+	if (CC((new_eptp & VMX_EPTP_SSS_BIT) &&
-+	       !(vmx->nested.msrs.ept_caps & VMX_EPT_SSS_BIT)))
- 		return false;
+ u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
+ {
+ 	int level = PG_LEVEL_4K;
+@@ -403,6 +406,11 @@ u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
+ 	return __vm_get_page_table_entry(vm, &vm->mmu, gva, &level);
+ }
  
- 	/* AD, if set, should be supported */
-@@ -7222,9 +7227,20 @@ static void nested_vmx_setup_secondary_ctls(u32 ept_caps,
- 			VMX_EPTP_WB_BIT |
- 			VMX_EPT_INVEPT_BIT |
- 			VMX_EPT_EXECUTE_ONLY_BIT |
--			VMX_EPT_ADVANCED_VMEXIT_INFO_BIT;
-+			VMX_EPT_ADVANCED_VMEXIT_INFO_BIT |
-+			VMX_EPT_SSS_BIT;
- 
- 		msrs->ept_caps &= ept_caps;
++u64 *__vm_get_pte(struct kvm_vm *vm, gva_t gva, int level)
++{
++	return __vm_get_page_table_entry(vm, &vm->mmu, gva, &level);
++}
 +
-+		/*
-+		 * Supervisor shadow-stack control needs shadow stacks for the
-+		 * guest, and advanced VM-exit information to tell supervisor
-+		 * from user shadow-stack accesses in EPT violations.
-+		 */
-+		if (!kvm_cpu_cap_has(X86_FEATURE_SHSTK) ||
-+		    !(msrs->ept_caps & VMX_EPT_ADVANCED_VMEXIT_INFO_BIT))
-+			msrs->ept_caps &= ~VMX_EPT_SSS_BIT;
-+
- 		msrs->ept_caps |= VMX_EPT_EXTENT_GLOBAL_BIT |
- 			VMX_EPT_EXTENT_CONTEXT_BIT | VMX_EPT_2MB_PAGE_BIT |
- 			VMX_EPT_1GB_PAGE_BIT;
+ void virt_arch_dump(FILE *stream, struct kvm_vm *vm, u8 indent)
+ {
+ 	struct kvm_mmu *mmu = &vm->mmu;
 
 -- 
 2.53.0
