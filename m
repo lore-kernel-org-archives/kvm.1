@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832813;
-	b=GvL1t9VwR0334YOdMG4OPe0FfuSvVNVOq1BOQ3KXO+J+M+79Q2rsIOSEfwliNkQyyDwn
-	 ptltKjYMQpMaWX3mny9bmlhQHCmDHIN0EhDQSS5Yat4m56/0MDU85Utq/K+o4/1yEcE5E
-	 4b4e39uwxG/04NE3PU78dTuy8fisOUSm6N+ZJXZ+GuMhrmyIE4g05ojhjtMsAOTOga2S8
-	 ackhohBdHXvd1KJmmEYqlnOz/Z8sRXP4WOEgQ6Hl6ZHRvTCkgxpaVpGvpnJkq/5LVDI2X
-	 BGy1vaA+o+E7edUp0H4YmbQ25zFPqnU0RQn+QKwwkoOEQ5IMqUkTtHJsqlx9ITdHRzw==
+	t=1798832816;
+	b=v+ce/z6YP6TpGGYKrsyh+8GlHR8W2esGFRheDdg/3pOctyu+QaaIhL8PjDncT5ZDRJ3P
+	 CoasUvVtfWyM05Q+eeR9c0N9Q0ObrJzxZgi2RADtN/W9kd946hL5Q1SxLPh7foUgbE+SY
+	 Vidcvu4plEnnyJog9Y9amhIc5jjK51EeD/bCbJ300/PjszA/zpWsVGoBrkAuon2+1h6Bf
+	 DUqPp5EmX3OHX0lyC9KBbS8i8kqYj+DNCn9Xi1ZicUyjGKen7Rgr/GXOkqoXPZBV3t2SN
+	 ey+TfY4d0nx1Lf/bqK9tHxFBOmFmk3e+4fUaZ9N5XHLvylC9FbZ3RzwWkvNdwKtWgHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832816;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cj8RVelNpfzdwQXoWzh34nzNMBGWSf8uJjukmJFqYiM=;
-	b=S+/iSMQIx4i4IyXkImQby82lNTFW2gqNDY5SJlDCx6qlY+s8ARz2pqHoHKzc10bo219Y
-	 Bu+6TeS+uy9NkIG4DnJdBAQnAOOwfW264Iv/NJhbZilvfbtJjmx8AG5TVZH5HbpQkH307
-	 KxiWqN1QjDNtOoRq08/PplaY/g05DmYO95P7Aeo0JvcQAQjNArcltIqjA525wrKQpFInX
-	 ceBg5DcXlTbRkFBPrqEmA+nR6Yox2tHhEyN6UVMatCJ5goU33lcub23mZbYr5JGxfGduy
-	 /K778JgTuvR3YuFpk0JEiaEE3Lx5+JYXkjzX+Cgi2xb83c39Rb3hanuPX6nNfbdMT7Q==
+	bh=9KDC/GPyzuPMH/dR8w+KMP/qUE9KE4le/QS4t0JTARc=;
+	b=qme3bbZzHPKmoGOHeYUc8D+mPkl6GlG8vF0Ba0PrCnIDluFOgD/fXUkSgq1Lit9zqOpG
+	 rDrjQSfGS3Gu/LPT7C1+qvp17mWm/aler6UtTNy3n5Q7sc4nV9YNGgT1JtyyKwzr8symc
+	 +zxTfWmzyNIG+obvJC3kGhJ5uzjCdNMcMZRrcTMRRjF2Z+jwhqcC1hCe/qSbqOfkxuN2I
+	 lsD5VJUeFSnsfeNivDoJtLUbUDumrhPMP6ocLN6qhjR7pwLj0mlprQjr5RFIs4QORospD
+	 /9ogc19JzrbydK8A9cHyJir+DdMuRN1hEx6/07Q2husi+eCtPBAZnsERw4Wcty+EO+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xCS4An//";
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zd4yw+bt;
+	arc=none smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C039B606A31F
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C039B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD68606A685
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD68606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCS4An//
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c3a4fd22deso69617301fa.3
-        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:46:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zd4yw+bt
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c3cd0337c5so55253851fa.2
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:46:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832811; x=1799437611; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798832814; x=1799437614; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cj8RVelNpfzdwQXoWzh34nzNMBGWSf8uJjukmJFqYiM=;
-        b=xCS4An//sjac9bEL3LcCR34k86aeaHJgut9ZGAaSbxVuOY820oGHxjGLkwTpxDGrIP
-         h1QJMgHz2jSZqlf6rlhlV3VetM26eRmaPX4SQWMFjaz32aqwuqWcmpozK2LjVi5wRSN7
-         c2S0CJ+eu8aoVPiyxKmBhJztpLLXS6i3HR7yLnVqEp8aiN6ixqLozlNJm4S8FdgVX7va
-         EuIWe7cf34KPGzvKviyJeXdUtORYwbKQRYCMTiiKRJpGwE+4znn11ll0pdmQtOb4CJx8
-         S4AXsdj24VcmKk4DwR/ftidP1juu1CkN+xJaCY7vzuUZmabLUberw85eM26YM0/GslU8
-         dl6Q==
+        bh=9KDC/GPyzuPMH/dR8w+KMP/qUE9KE4le/QS4t0JTARc=;
+        b=zd4yw+btshAJnEMglMDUfnq0BnY8OMUlKfK2fB79lB5Xf7X7hh722+06NpnN/3ngdJ
+         ZILllXDkG7Go+F/RZplTGny0/UuEEoLgY0EvR3L80OR8s6XxgBj+9iwjfeRSCUrNhbh3
+         UNhBG0pq0YsTmRYuDBrfdLoQx1f6yijAQ6vT8thjOmmm3braE/fUehE+LtMrs8wQiJoa
+         AvnAQSJp3vjofZ3i/53jB/Wr7sw5ydKax0Unm2Ph07/d1WG90UCU3d6W5RLKwzbjyuF3
+         yMfp+HRrPbTTceKjZtGD0gTv1jIyBTiSoRLeF7Ei4rZqo4asCjU9cwtS0869DsufEUYE
+         OPEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832811; x=1799437611;
+        d=1e100.net; s=20260707; t=1798832814; x=1799437614;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cj8RVelNpfzdwQXoWzh34nzNMBGWSf8uJjukmJFqYiM=;
-        b=Ud7v/dijBplDBJcxEOITlQF6BQSZ1Pct+xf4t7hGeDsULRE3qNo5eq0N526AIrXPp1
-         yEa8AMAKLip8h2fjYlvP6VaIjbaIX8ux6saq3wZubqY9YKt11+itnwrJVVRagjXY3EuR
-         /4z5AemqTbFqPDzwjHOKE1tjL9BWwvAXI8fJAgQgJckUeNVXm8wz8vhoNXu7MmWuWKQx
-         JXlSbxBnmgMnTUasz4IVIWarQOhgvXcKbeeUQ4mQER0VKRxlGETsvPFWtP5xmDzDzjoJ
-         //3TdOzCMhmv2rCAYA3EyLW1I6M20OG5h2LqM5iwjYLGcezYTiI4Nau+LopPO391PQGe
-         YukQ==
-X-Forwarded-Encrypted: i=1; AL+hErGS+d+ZJMCtTysfM0qdrUdEb6j8V8hv9SLbgQTK91GYvT7xieqs1p07+PDda9exw8+jvhk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDb6mPu4uORb7LVfK8RsqtaV+L8S9ZmuSgxdh03RcNfoE7f61J
-	HHP23ibO7efj6yM+7UJhnl/w/tnuySrXeFT2PYV31LAygxcfHxGQbOpP
-X-Gm-Gg: AZFdTZc0a6//WLSuHhqYYUdMtEAMTOnEZJ+dhFy5SkBMCWN9TT7qF4V+2MpfhrIyDSG
-	sRpUZPB7XhKV7weJGd244A23l6fDx+jU9/ZabzmuSS+lPH2y8EdyHQVKl2otSoJ8yhRgzmcfcDp
-	hrgSnwar+mN9g/R60OoK5yCBb25xAI+k9HgaGYUDt4tgSkKYVbjzLJ6YZEvebyrVIweOeuyVnAp
-	wyCHSwnlAzAdlPlK2RYjAAqr+sU1C8JezlDnk/Y5L5dzkTzINpsBNdh4Lymy/8bZzOA7U0L2TsT
-	mhTOfdTDiJOpBze464ixsBAZgPQ9RhnyX2eWUn7TkbqqpDmC+iIkheRHU1KLUJXXd2sD8UIc7yq
-	1d+ugBv/3lqW/j5h31B+3LDzQ9U0wEUbZnz2xO4O9y+y3Kc1vGondW7gCSm8TnHlcQp94kYS3gA
-	l1JV8is0rrjYn1RM9BBBKu2D8d8MntNIilOoFG3+WIyIYccAKG3x6rpmvjYVPO9rR9ZSLjCB6nf
-	TBuzIMuiF/GE4kMcCyrWncwyG1h9yj/OaoJThfReMaSp8R75Mry7llk1hdSYV6G5jol9m9rwq+6
-	LkdU5caJgwqIUkPP3Y0ENmKDJYhQOmqzmVwQ9ilKBF5273r9iQU5x6BVNDEHzEpyVX49BFrIHG5
-	gWQa1u6GMRJzuROo2mRBk+domPm2+QtviTaKoaYn/Wt0hsBkQhaFflHP3sOh/VTNKRyw=
-X-Received: by 2002:ac2:51d6:0:b0:5c5:7a60:92ae with SMTP id 2adb3069b0e04-5c5a3d2fc3fmr6467953e87.43.1798832810846;
-        Fri, 01 Jan 2027 11:46:50 -0800 (PST)
+        bh=9KDC/GPyzuPMH/dR8w+KMP/qUE9KE4le/QS4t0JTARc=;
+        b=kHX570mk0aRvmz8c/a3XB5/vcLag2vuk6M3GCQgXg2Q/kKknGXIgTtSdQ/1UJnzm2Y
+         uZVGxgYr0nU/5wjT7wQeRHXsHZK8YAeO9Jwg+sc9x9uN5nbNDOHa6+ofZKQG1ib3IU8Y
+         C4dCAuoBTcf1MI/3D6RM1+0d97/KWxC8sO67rg8bGivVyAOIjYFnn3gMLZbH1sfnulP1
+         T90+33R+rJ1Fyk1HOFwtVmuu9zxYckOVOmJRW3gSNJn6b8wvHVQpjG+VfHGqlJBjSPzN
+         s4IdnF8NRjoSQIxBmoc2MOBE12WG0ndSqW3HgutnUQPpyPGLV3IMkvVxQw29CyR1Tu/M
+         NlVw==
+X-Forwarded-Encrypted: i=1; AL+hErG5V3VacY3NtqkcEAtJ2OaAOBoTZPt1eU4pN7/+YHh8r1qFb94wnZlx/kIsNmtaIzM84h8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYx+mgSq3s5HowYBoe4Msi0Jj+AQ7MLpgBMvKQ/OwhSLiUMb+u
+	7bNqiobOPA1XD5D9P/OoniA+nfbletOhdLgrw62+QG2hCF4x8tvhq54d
+X-Gm-Gg: AZFdTZeBUFxeXEJVcR0XomoCQ/uD1dSoO/m/F54obo7SFnNF0DL8nd2sXweaQoTTJ3i
+	JD3lwF4q78biS1Do8ACsbAeNgipvG5t1XtNnFs3bWLTgF7z/eN6k09cE22Y2sx/k7/2J6RspB6D
+	nD3wDh6ND6pGtIzTpNTDbIbF5/IE4kFlIKF3kicPaSn/dkeEIoylTXIl5k6Cr1sJ3ELGOUp2VBi
+	zie1nnpkDRkO8znxSaTaLEmapYz/7xVlU48l1vcNyv4FPAyxVY8SGD+RWs2avCTt3j5HB9casHB
+	x3ikZcdoZ5CaW3IOYTUAAzfnE+VQFrURcI6HrZyNlUQNsZuVqjRjGYOICak0euPmkLxEE6fr+qZ
+	9vL089t6TiG83qqxbqSOAmwEMfMPgEelbC4ZzHXfO5xqYYsK9l7gAEDSxJQ52oirG4o/CmnwDgj
+	ldCrKLkF6qsWOBp/XEODGB4f4rm4z//tUy+ZFblFHedz359wgzDsyVIgGumvrLeLGAmYfUTNUku
+	2gDBU2JkshiaO3fsE0PI7bHiD/a/ht27sxPuaGXXtWN5cbYq6QreNdbXv5JUKdtFel3KTWvjdAQ
+	QB9g96aGCd6HELDg1lz9cfz3alZ9ylH/ynZbTwKETA0ogSYBm8cDfS4JnZfvHiRDN8VyFikNnPM
+	cX1/5+GBSSAhgCpaHSxaBhzHEsZlC5Iixs9ofQMJqNb06XgL169JGnjKCVIATxTOprzg=
+X-Received: by 2002:a05:6512:61ac:b0:5c3:1d67:4091 with SMTP id 2adb3069b0e04-5c5a3d075f0mr7309607e87.29.1798832813670;
+        Fri, 01 Jan 2027 11:46:53 -0800 (PST)
 Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.46
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:46:49 -0800 (PST)
+        Fri, 01 Jan 2027 11:46:53 -0800 (PST)
 From: Janis Edvarts Lacis <janislacis06@gmail.com>
 To: netdev@vger.kernel.org
 Cc: willemdebruijn.kernel@gmail.com,
@@ -102,9 +102,9 @@ Cc: willemdebruijn.kernel@gmail.com,
 	kvm@vger.kernel.org,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org
-Subject: [RFC PATCH net-next 1/8] xsk: remove DMA requirement on xsk_pool
-Date: Fri,  1 Jan 2027 21:45:31 +0200
-Message-ID: <20270101194538.934666-2-janislacis06@gmail.com>
+Subject: [RFC PATCH net-next 2/8] net: add NETDEV_XSK_POOL_DISABLE notification
+Date: Fri,  1 Jan 2027 21:45:32 +0200
+Message-ID: <20270101194538.934666-3-janislacis06@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101194538.934666-1-janislacis06@gmail.com>
 References: <20270101194538.934666-1-janislacis06@gmail.com>
@@ -119,48 +119,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Software devices like tun access UMEM without any DMA mappings.
-pool->dma_pages requirement prevents such devices from supporting AF_XDP
-zerocopy mode.
+Consumers of driver's (tun in this case) XSK descriptors (vhost for
+example) can retain references to them outside of the driver's own
+queues. These references need to be removed before the pool itself
+can be removed.
 
-Remove this check and leave DMA mapping to the driver.
+Add a NETDEV_XSK_POOL_DISABLE notification that will notify consumers
+that pool is being torn down.
 
 Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 ---
+ include/linux/netdevice.h | 1 +
+ net/core/dev.c            | 2 +-
+ net/core/lock_debug.c     | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
 
-Instead of having an exception for software devices, to me it seems like
-having DMA setup is the driver's responsibility and this check is
-redundant. But I may be missing something, if so - please let me know.
-
-There also was a conversation about this on the 2024 thread but it was
-left undecided. Link:
-    https://lore.kernel.org/netdev/75b6f7686c03519a1aaeb461618070747890143b.camel@redhat.com/
----
- net/xdp/xsk_buff_pool.c | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index a1951582e5f7..36e5985f25a0 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -262,17 +262,10 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 	if (err)
- 		goto err_unreg_pool;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index eb88ffa82033..7db4be61e3d3 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3303,6 +3303,7 @@ enum netdev_cmd {
+ 	NETDEV_OFFLOAD_XSTATS_REPORT_USED,
+ 	NETDEV_OFFLOAD_XSTATS_REPORT_DELTA,
+ 	NETDEV_XDP_FEAT_CHANGE,
++	NETDEV_XSK_POOL_DISABLE,
+ };
+ const char *netdev_cmd_to_name(enum netdev_cmd cmd);
  
--	if (!pool->dma_pages) {
--		WARN(1, "Driver did not DMA map zero-copy buffers");
--		err = -EINVAL;
--		goto err_unreg_xsk;
--	}
- 	pool->umem->zc = true;
- 	pool->xdp_zc_max_segs = netdev->xdp_zc_max_segs;
- 	return 0;
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 9d08c3a33600..cde80cda62d2 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -1938,7 +1938,7 @@ const char *netdev_cmd_to_name(enum netdev_cmd cmd)
+ 	N(SVLAN_FILTER_PUSH_INFO) N(SVLAN_FILTER_DROP_INFO)
+ 	N(PRE_CHANGEADDR) N(OFFLOAD_XSTATS_ENABLE) N(OFFLOAD_XSTATS_DISABLE)
+ 	N(OFFLOAD_XSTATS_REPORT_USED) N(OFFLOAD_XSTATS_REPORT_DELTA)
+-	N(XDP_FEAT_CHANGE)
++	N(XDP_FEAT_CHANGE) N(XSK_POOL_DISABLE)
+ 	}
+ #undef N
+ 	return "UNKNOWN_NETDEV_EVENT";
+diff --git a/net/core/lock_debug.c b/net/core/lock_debug.c
+index abc4c00728b1..eff647e23904 100644
+--- a/net/core/lock_debug.c
++++ b/net/core/lock_debug.c
+@@ -61,6 +61,7 @@ int netdev_debug_event(struct notifier_block *nb, unsigned long event,
+ 	case NETDEV_OFFLOAD_XSTATS_DISABLE:
+ 	case NETDEV_OFFLOAD_XSTATS_REPORT_USED:
+ 	case NETDEV_OFFLOAD_XSTATS_REPORT_DELTA:
++	case NETDEV_XSK_POOL_DISABLE:
+ 		ASSERT_RTNL();
+ 		break;
  
--err_unreg_xsk:
--	xp_disable_drv_zc(pool);
- err_unreg_pool:
- 	if (!force_zc)
- 		err = 0; /* fallback to copy mode */
 -- 
 2.43.0
 
