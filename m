@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832819;
-	b=vmOTdQTmmDF9q36W6Z1hESsKYrhnh21IViNGZOl5SAzPC304R2aQsIovnha225Q3Zmr+
-	 fGFbbK6uM3dmMVoqkI50WXpDQpcWWyb7pOpODsB6ubfmfwT2SdQlPKmqcY+8KQKh3drtc
-	 b0o7tGjVjVu9o2Td6kgyUITGhZVA62M8I6G7LXGDEmAiV+jd9I+NOYomvO4o/jnpdlt3f
-	 SgcvGvWjB7PR7afpWaEl1gvO5V1rUuvIBgHdeP36S1VWNgy1309KMXfv10oxUXiTIkncl
-	 JoY4VEP3iIZ3UEJwtq1CSJ1soQSDv24z3GFWy/QJV+d3SuiGoXxcVSPkO38VHKHdmHw==
+	t=1798832823;
+	b=c3mv1Xs/FeX11Wi/mH+oDW9UfQ136jXQTQyHw15XYYXq11+lcydAke/uEz4WEtl+F1tQ
+	 ggQp6clzqfQzVnIMD71rOpI6Viws84Hyqh9gyWrKPFTkyCTzD65fWYAawV08wY9GchGI5
+	 a20XnkLquTmbS85G5cZ4N7TMgsCgV+SMoYyHHrOYi8ZNX5ENtU7DycWXrICkYSUl9gqyl
+	 wab59daLL/kO7NTNYmpSaWCp93qPw27NyFOjKvX91d71iAbfExcFFDbRv3f32WBA4EpBT
+	 +Gnlb1gP48ES6oC15tttfuINKwAifK/Jdd82m1GSRkNlH/E56lq+IndYMC6DthH/zIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832823;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sufRtX2G0BntZBvret6GGSSZuDElGkaDnIgJ0+eaOpw=;
-	b=notAL4pvdwhMz/yy+qD12DqEValxQg6x0wImUVP8jr0dinqyEFYgfqk3ZvqG0qH0LH/F
-	 ae2O1Z8N2GvZX2z2T1290gVT7hsiQgWaCKrX5Qy+mQLZJB4fPFCOn0Ik+QxcuSA3BzIlm
-	 cVohH4vgAcVaestEVOoTDI2LWLVOrPYtXuSMSWLiqkPdHnj+Xq73TcFMv0ZTL0pJZCc/K
-	 69bSlYW9gN3fFZXdZTjzvb8hLGHEeTJ98t9F5xiYJaUJo6i1kX02W9Hm3MFkYKVWfx9QP
-	 IrNnrWF+vZWj/Nque/QyZ0WBCzjODF1036l4n/1kjwfSWe1EIqZAKemwmqvy5ow0tIw==
+	bh=n72ianYZSjlW8+ezJpICyCBNehqbgfgetzUBp3jAe64=;
+	b=4aiHFsVOkBrnftDeXV3yFzh5YCqCQEv6XBKCkFfscbaYsK5w5NdLMbL7oyWvwBJEG5AN
+	 zYP3RaAbA1xKXFJsCNEacdS2piMG+GW+8siGZvI+2Dl/zAt33FNK2HaB1NtMc5ssb3XPI
+	 9/2BgYKNNuZacTmvqo8rb6NfeaMcV5q/roYEJAM1p6vWWMyTrJrjyQWxWXbatRwyOz7n1
+	 1nft82/5r0n1mZ5CC73RYmF8ouaEZVCHzKCZWdmaWAxGintTLiORFlpZYzwdBFs/QyaQK
+	 6Z0uz+/2nqkglfWlh5XTmocUx4mMrdVtrSslYF3SmdpcmWo21pzP0Dxey4ZuRABcEew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEaJNSge;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rY9bGS0R;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6856606A688
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6856606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5271A606A688
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5271A606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEaJNSge
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3c29300ebadso72771751fa.3
-        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:46:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rY9bGS0R
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c5c708750fso5694795e87.1
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:47:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832817; x=1799437617; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798832820; x=1799437620; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sufRtX2G0BntZBvret6GGSSZuDElGkaDnIgJ0+eaOpw=;
-        b=KEaJNSgeEJCJlx2BU+WQDPc4M6GKJgZHUryokuN+VYbzwUDwbZlN/yX42v6myJdHnR
-         egYryGm6UZtPNKuGFMKTjWCsNhgceccOmG3+XfoYXcWalZJ+h/JKMoBChFMrT+z871DF
-         OPCf4fAdycngYpY4w5uwxtHirq8DvspJGTDTvXX/LLKJvzcEwzJVzHBONY43Lse22Hso
-         R8PFMSHHDlyn17LCY9um1bzoOvAJHzl36RPu7iAvN68Nv4DvvLBa1ce+z/RNPXHfq/lo
-         t1Q9OQpIxpBU37HKp8FBp+nCDqflzAvpr21XlZBaa/j4z4LWwOqr9PWwGuRaQ6JHZBQM
-         VI1A==
+        bh=n72ianYZSjlW8+ezJpICyCBNehqbgfgetzUBp3jAe64=;
+        b=rY9bGS0RLpRS2/5x4Pp2Qy45iTQgHCIv3TrX4SvyPrvjyCVqHe70EESLmJk3IPbO2A
+         e7Hewi9JDDsWYpKfK7/He4WgHzasD+IDvHhn/ltjh8lrceVWc6rRFM8026zySStsGISg
+         H3hxkUCxTincwbeUYIGfpsvYvpl1w4Q7DRkjJzLMawABNg0wlJd5P81IX4Zpi8iq2j/Q
+         P4VAVuieMqgu5wmmEsOnUX6J1LFoXVcp+vgvv9HFQ93kjkwqlfJ9xR0bNV+EcQukdZmz
+         7rnRjiVDRMUTMeOQ1x8mNG70EPMf9V26TPTWzS9nMsUfosjYyDhFxtyM/CbSc3G+FMoC
+         nxSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832817; x=1799437617;
+        d=1e100.net; s=20260707; t=1798832820; x=1799437620;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sufRtX2G0BntZBvret6GGSSZuDElGkaDnIgJ0+eaOpw=;
-        b=mb3IZdWmnrpIMYThpa33OYWKvtUd1G1y/Sfsdwa0DyaMO7rhMAijNMUbh2LU7JGrLK
-         vEDA974kh7Wf5fA+anwYjHCyWsEPu8b42TsA5SAcCM20IvCPAY65FuO7R0MkCaMi1Twp
-         CnRw1/XNUYP7dXMH+VBBWzxqaj8+i8EA8V4DNIAfzegNmuqiaP2UCBSP1kBw2y6A8GyV
-         U2Nvju8ubms3gFWv3GC8TPJWCsDJw3Z+c0x5dohwr7KOJV9ZZjlRexSDTMP9KxGJbEH5
-         C0zBV9Ao//YpI0uc3zxNqQy+q9q3SLY3r2sggTUaj/GC14dHRWGwu0xornf3JIfCyBYD
-         +tXw==
-X-Forwarded-Encrypted: i=1; AL+hErFsQBnc2jrLW7UdKyB5ghwP0gX6Gse0aG9IQ7oFoiZYH4hvDxkylG/Yu8NZ+fHHxztCBqc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsKK0tf9rhRbkkhykHeZbs57g0pM5BT1URgxzxRd1j2hyPB+/7
-	zpZmua97yEf97EQPuh8fHW75sXNwAxdb9FRJg/JJm5hrCqg2pVufgWpp
-X-Gm-Gg: AZFdTZctakZBE+iFsJsYZF17Xmti5XgC/0oJmpC4eUsnQTr9kmqQlTvwCPPYXtRcgUd
-	79n6dsJepkgyQun9ehyIf8RVBj/miNE+1nH9S7FtvnFrB9lZBwYImTH7SediBiNPt9InmRszVhu
-	KOHZq9zYt+j1ZpAa7YmNEV62uQnFVbrDFr3JcsF1adtiV/jKskZeYo+fZb3EKzUPL2l9RkbjnN4
-	as0G+RauLZmmhw5LCvL2TjlGOWs8PmO1i5bhMWb14jgFXZdXP9rgpndLR4IM15OSWFfryRt+LW7
-	ReNoRUTFuf0x/j9fKtJem4p3uzbgcZ0aDHqL6MSwmBmSOx5QE73J/6lneKqIdE4d1oKB23LUXxw
-	MCuLaUITv0BgEyELuCvBn4LvLYxxh5g6tMMXE1NnCTyHNo16hic5yJRS38ord4CXtwhPRPD8hL6
-	IziGcvSF0iEFNTiKGvtvTgPo046xaPcmMBFqi1mZ2FAw7dQ7+a/F5by3iQp8jVhGj/3gFsbAnjd
-	jFu439gtQa8xl/5OMXCHt/gtMLhM6Duz8LPGt2vtsZbUhRJ4WOj/TKs9RvH3dI3pZoWuS10LlT1
-	Z9AhrsmUfc+lFPWsS+yJZwqgV1IF24RH0PgQWbl8+jfES+NVLf6ptXTg8vOHRf2ftUb5+sH/DR8
-	KqLbSfBWoBE+0rGePQ5tNP8jaxfkC4eTKDbdB9rvcXkCNsmn5yoyaXnA2JefXyHGoyLY=
-X-Received: by 2002:a05:6512:12c5:b0:5c5:c6f5:b603 with SMTP id 2adb3069b0e04-5c5c704fd24mr6180501e87.21.1798832816717;
-        Fri, 01 Jan 2027 11:46:56 -0800 (PST)
+        bh=n72ianYZSjlW8+ezJpICyCBNehqbgfgetzUBp3jAe64=;
+        b=grOTaj5NrNyFjeUWBiI4uFqnbdmB+IFaJxx0Nrc3fMp18q5CuykDYXNIb8g/E/dT98
+         pbB14SD2hqBNuw8Ic8M7wgMBO+1PPUDEjM2wPaVJco65IuJAuYrfq8lXCb6w6Su63h3i
+         oMikZIgPaweX6z7rK9Or5a58STQrbPYYXsoMnu+7DZ5VjY4iHJMr1+kvqdYjYVyEB+Yp
+         pOsY40r0ZTrD3Q4ap1t9FZLmBPCyTmjlQJu5aev1Br0TO+7RdynD6hwB8bTPP+po5Rog
+         XFzrASD7+xP7IAlXu9VcF4yU64aa95ePjktCCdqpMC09azsIMDw1jPh8zhGZqaX5Ucon
+         Kebg==
+X-Forwarded-Encrypted: i=1; AL+hErHhlAAG4KIy7gV6XG4hU+iMxSYSRYFUglv7GUjDaY2t4X4ZMY4cwdoZ+umr8bgxCXHxEYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCPtQ0wWruSF7o0GW7coFkrxj8gPdPzS81ROD0lD6Eo1LZsmpD
+	bgmNwRzmYrndQf4jy1viTleCSbGCJQ5SqrMQy5sdEyupaJAhcBdVa2Mn
+X-Gm-Gg: AZFdTZd4P3DR9acxYv66bxT+AZSUBY8MecP3fFsSdZjbINuCSpcCyWitkqG8Lcv5FsU
+	w74ulCoz07/j4+7LF490OTuf43Os4osazDNTmOOZliKCzYQH/2GbtZL0cu2E/EgSI49A4KdgWLp
+	FLJ9V650qjPukiw6qu78A49RyLh2t4EbBvpllaV6E1gHBo1xDW6AOEy6q1lZHjqcYiRnJrBFtIt
+	ix+vyezkDHyL9qHxRMsYiE2Ta6oQK45U8I0nrCQkVyYDjfsiUuU2qI4EEXDwYurFt5bOtFxbUvc
+	0xmHqeSDN8kyF4382vjowHvbImwtov0hvboUcqXofUQ3fDnsANq3S8cKp/Q5/qr/DEdpFufI2/P
+	ybSJEBvPYmi6GuraeTvwxwgn1sWDdNq4pJKfu8wFMSdVZI8KyKkk4j578xrKigH6CLIYgby7VWW
+	/6AxIASxMdxUYecjw+u9+TGMkV4vhvZ2tt8cNTLSGUkXdSKlrkoKXUIM3qPHOWvOAvtFb/onVu1
+	wE5HSsFsuYDZ2j7CqKnjfDSIb6tDlP7tMh0OswMnVzLvClBMeAOQRQEwGmssuqmr+r9z+c/Now7
+	DFz/c9IvzigXzhmzzKrG8suY3nhMuVePxd721vbCDpXMOxEhYbns/UPsXgX6zl6V4jo94bR+UmO
+	7dD2dmr9xYy533zvUA93CXx5wSRvLlwGwT2SVIf6bNk7I1zDK6DSC0gIcn7NMVdJBru4=
+X-Received: by 2002:a05:6512:108d:b0:5c1:4a5d:6ae1 with SMTP id 2adb3069b0e04-5c5a3d020e3mr7474425e87.14.1798832820369;
+        Fri, 01 Jan 2027 11:47:00 -0800 (PST)
 Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.53
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:46:56 -0800 (PST)
+        Fri, 01 Jan 2027 11:46:58 -0800 (PST)
 From: Janis Edvarts Lacis <janislacis06@gmail.com>
 To: netdev@vger.kernel.org
 Cc: willemdebruijn.kernel@gmail.com,
@@ -102,9 +102,9 @@ Cc: willemdebruijn.kernel@gmail.com,
 	kvm@vger.kernel.org,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org
-Subject: [RFC PATCH net-next 3/8] tun: prepare for xdp descriptors in the ring
-Date: Fri,  1 Jan 2027 21:45:33 +0200
-Message-ID: <20270101194538.934666-4-janislacis06@gmail.com>
+Subject: [RFC PATCH net-next 4/8] tun: add XSK descriptor consumption and completion
+Date: Fri,  1 Jan 2027 21:45:34 +0200
+Message-ID: <20270101194538.934666-5-janislacis06@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101194538.934666-1-janislacis06@gmail.com>
 References: <20270101194538.934666-1-janislacis06@gmail.com>
@@ -119,181 +119,226 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Right now tun supports 2 types of pointers in it's ptr_ring - xdp frames
-and regular SKB pointers. This commit introduces the 3rd type -
-xdp descriptor.
+Introduce tun_xsk_pool struct and xdp_desc processing functions.
+tun_xsk_pool contains the pointer to xsk_buff_pool and necessary data
+to manage its state.
 
-Introduce TUN_XDP_DESC_FLAG and the xdp_frame equivalent helpers for
-xdp_desc.
+tun_xsk_process_desc() takes data from XSK pool, copies it to reader's
+iterator and marks it completed in tun_xsk_pool. tun_ptr_free() marks the
+descriptor completed without processing it further - data in this
+descriptor is dropped. Only when the whole batch is completed are the
+descriptors marked finished via tun_xsk_finish_batch().
 
-Add struct that holds xdp_desc together with tfile that owns the queue
-where this descriptor is located. This is needed for tun_ptr_free()
-function to be able to return the descriptor. xdp_desc branch in
-tun_ptr_free() is introduced in a later patch.
-
-Update tun_put_user_xdp() to take data pointer and the size of data
-instead of the xdp_frame for reuse on xdp_desc's. Update peek helpers
-in tun and vhost to support the new pointer type.
+Optimization in tun_put_user_xdp() removes a redundant check in
+copy_to_iter by using _copy_to_iter() as xsk core has already done the
+necessary checks.
 
 Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 ---
- drivers/net/tun.c      | 11 +++++++----
- drivers/vhost/net.c    |  5 ++++-
- include/linux/if_tun.h | 40 +++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 50 insertions(+), 6 deletions(-)
+
+I measured the same benchmark as in the cover letter when both paths used
+copy_to_iter(), the results were substancialy worse:
++-------+------+------+-------+------+------+-------+------+------+-------+
+|       |         64 B        |        512 B        |        1024 B       |
++-------+------+------+-------+------+------+-------+------+------+-------+
+| batch | copy |  zc  | delta | copy |  zc  | delta | copy |  zc  | delta |
++-------+------+------+-------+------+------+-------+------+------+-------+
+|     1 | 0.82 | 1.96 | +139% | 0.79 | 1.87 | +138% | 0.76 | 1.83 | +139% |
+|     8 | 1.98 | 1.94 |   -2% | 1.88 | 1.85 |   -2% | 1.79 | 1.81 |   +1% |
+|    16 | 2.09 | 1.85 |  -11% | 2.06 | 1.88 |   -9% | 1.92 | 1.83 |   -5% |
+|    32 | 2.24 | 1.90 |  -15% | 2.14 | 1.87 |  -13% | 2.02 | 1.84 |   -9% |
+|    64 | 2.17 | 1.75 |  -19% | 2.14 | 1.87 |  -12% | 2.01 | 1.83 |   -9% |
+|   128 | 2.17 | 1.79 |  -17% | 2.15 | 1.86 |  -13% | 2.01 | 1.83 |   -9% |
+|   256 | 2.18 | 1.86 |  -14% | 2.15 | 1.87 |  -13% | 2.01 | 1.81 |  -10% |
++-------+------+------+-------+------+------+-------+------+------+-------+
+
+For experimental purposes, I made copy path use _copy_to_iter() instead,
+the results were like this:
++-------+------+------+-------+------+------+-------+------+------+-------+
+|       |         64 B        |        512 B        |        1024 B       |
++-------+------+------+-------+------+------+-------+------+------+-------+
+| batch | copy |  zc  | delta | copy |  zc  | delta | copy |  zc  | delta |
++-------+------+------+-------+------+------+-------+------+------+-------+
+|     1 | 0.83 | 3.05 | +268% | 0.79 | 2.95 | +272% | 0.77 | 2.85 | +272% |
+|     8 | 2.11 | 3.04 |  +44% | 1.92 | 2.98 |  +55% | 1.77 | 2.89 |  +63% |
+|    16 | 2.10 | 3.01 |  +44% | 2.07 | 2.98 |  +44% | 1.92 | 2.85 |  +49% |
+|    32 | 2.21 | 2.96 |  +34% | 2.12 | 2.96 |  +40% | 2.01 | 2.85 |  +42% |
+|    64 | 2.26 | 2.98 |  +32% | 2.13 | 2.94 |  +38% | 2.00 | 2.84 |  +42% |
+|   128 | 2.25 | 2.98 |  +32% | 2.13 | 2.96 |  +39% | 2.01 | 2.84 |  +41% |
+|   256 | 2.29 | 2.99 |  +30% | 2.12 | 2.96 |  +40% | 2.00 | 2.84 |  +42% |
++-------+------+------+-------+------+------+-------+------+------+-------+
+
+Therefore, the _copy_to_iter() is needed here for performance benefit to
+be reasonable on zerocopy path. At the same time, the performance
+benefit is not only from the _copy_to_iter() change as can be seen in
+the second table.
+---
+ drivers/net/tun.c | 88 +++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 85 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index a177a35eeb49..304adb21c6ca 100644
+index 304adb21c6ca..661ad2341530 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -2168,11 +2168,10 @@ static ssize_t tun_chr_write_iter(struct kiocb *iocb, struct iov_iter *from)
+@@ -64,6 +64,7 @@
+ #include <net/rtnetlink.h>
+ #include <net/sock.h>
+ #include <net/xdp.h>
++#include <net/xdp_sock_drv.h>
+ #include <net/ip_tunnels.h>
+ #include <linux/seq_file.h>
+ #include <linux/uio.h>
+@@ -118,6 +119,16 @@ struct tap_filter {
  
+ #define TUN_FLOW_EXPIRE (3 * HZ)
+ 
++struct tun_xsk_pool {
++	struct xsk_buff_pool *pool;
++	spinlock_t lock; /* Protects XSK pool state (this struct's members). */
++	bool tearing_down;
++	u32 nb_descs;
++	atomic_t descs_rem;
++	u32 readers;
++	struct completion cpy_done;
++};
++
+ /* A tun_file connects an open character device to a tuntap netdevice. It
+  * also contains all socket related structures (except sock_fprog and tap_filter)
+  * to serve as one transmit queue for tuntap device. The sock_fprog and
+@@ -151,6 +162,7 @@ struct tun_file {
+ 	/* Protected by tx_ring.consumer_lock */
+ 	int cons_cnt;
+ 	struct xdp_rxq_info xdp_rxq;
++	struct tun_xsk_pool xsk_pool;
+ };
+ 
+ struct tun_page {
+@@ -564,6 +576,23 @@ static struct tun_struct *tun_enable_queue(struct tun_file *tfile)
+ 	return tun;
+ }
+ 
++static void tun_xsk_finish_batch(struct tun_file *tfile)
++{
++	struct xsk_buff_pool *pool = tfile->xsk_pool.pool;
++
++	xsk_tx_completed(pool, tfile->xsk_pool.nb_descs);
++	if (xsk_uses_need_wakeup(pool))
++		xsk_set_tx_need_wakeup(pool);
++
++	tfile->xsk_pool.nb_descs = 0;
++}
++
++static void tun_xsk_complete_n_descs(struct tun_file *tfile, u32 n)
++{
++	if (atomic_sub_and_test(n, &tfile->xsk_pool.descs_rem))
++		tun_xsk_finish_batch(tfile);
++}
++
+ void tun_ptr_free(void *ptr)
+ {
+ 	if (!ptr)
+@@ -572,6 +601,11 @@ void tun_ptr_free(void *ptr)
+ 		struct xdp_frame *xdpf = tun_ptr_to_xdp(ptr);
+ 
+ 		xdp_return_frame(xdpf);
++	} else if (tun_is_xdp_desc(ptr)) {
++		struct tun_xdp_desc *desc = tun_ptr_to_xdp_desc(ptr);
++		struct tun_file *tfile = desc->tfile;
++
++		tun_xsk_complete_n_descs(tfile, 1);
+ 	} else {
+ 		__skb_array_destroy_skb(ptr);
+ 	}
+@@ -2169,7 +2203,7 @@ static ssize_t tun_chr_write_iter(struct kiocb *iocb, struct iov_iter *from)
  static ssize_t tun_put_user_xdp(struct tun_struct *tun,
  				struct tun_file *tfile,
--				struct xdp_frame *xdp_frame,
-+				void *data, size_t size,
- 				struct iov_iter *iter)
+ 				void *data, size_t size,
+-				struct iov_iter *iter)
++				struct iov_iter *iter, bool umem)
  {
  	int vnet_hdr_sz = 0;
--	size_t size = xdp_frame->len;
  	ssize_t ret;
- 
- 	if (tun->flags & IFF_VNET_HDR) {
-@@ -2184,7 +2183,7 @@ static ssize_t tun_put_user_xdp(struct tun_struct *tun,
+@@ -2183,7 +2217,16 @@ static ssize_t tun_put_user_xdp(struct tun_struct *tun,
  			return ret;
  	}
  
--	ret = copy_to_iter(xdp_frame->data, size, iter) + vnet_hdr_sz;
-+	ret = copy_to_iter(data, size, iter) + vnet_hdr_sz;
+-	ret = copy_to_iter(data, size, iter) + vnet_hdr_sz;
++	/*
++	 * The xsk core has already checked that the descriptor lies within
++	 * the umem. The umem is vmapped therefore copy_to_iter() does an
++	 * unnecessary and expensive vmap area lookup for each packet
++	 */
++	if (umem)
++		ret = _copy_to_iter(data, size, iter);
++	else
++		ret = copy_to_iter(data, size, iter);
++	ret += vnet_hdr_sz;
  
  	preempt_disable();
  	dev_sw_netstats_tx_add(tun->dev, 1, ret);
-@@ -2389,7 +2388,7 @@ static ssize_t tun_do_read(struct tun_struct *tun, struct tun_file *tfile,
+@@ -2366,6 +2409,39 @@ static void *tun_ring_recv(struct tun_struct *tun, struct tun_file *tfile,
+ 	return ptr;
+ }
+ 
++static ssize_t tun_xsk_process_desc(struct tun_struct *tun, struct tun_file *tfile,
++				    struct iov_iter *to, struct xdp_desc *desc)
++{
++	struct xsk_buff_pool *pool;
++	int ret = -EAGAIN;
++	void *data;
++
++	spin_lock_bh(&tfile->xsk_pool.lock);
++	if (tfile->xsk_pool.tearing_down)
++		goto unlock;
++
++	pool = tfile->xsk_pool.pool;
++	if (!pool)
++		goto unlock;
++
++	tfile->xsk_pool.readers++;
++	spin_unlock_bh(&tfile->xsk_pool.lock);
++
++	data = xsk_buff_raw_get_data(pool, desc->addr);
++	ret = tun_put_user_xdp(tun, tfile, data, desc->len, to, true);
++
++	spin_lock_bh(&tfile->xsk_pool.lock);
++	tfile->xsk_pool.readers--;
++	if (!tfile->xsk_pool.readers && tfile->xsk_pool.tearing_down)
++		complete(&tfile->xsk_pool.cpy_done);
++
++	tun_xsk_complete_n_descs(tfile, 1);
++
++unlock:
++	spin_unlock_bh(&tfile->xsk_pool.lock);
++	return ret;
++}
++
+ static ssize_t tun_do_read(struct tun_struct *tun, struct tun_file *tfile,
+ 			   struct iov_iter *to,
+ 			   int noblock, void *ptr)
+@@ -2388,8 +2464,12 @@ static ssize_t tun_do_read(struct tun_struct *tun, struct tun_file *tfile,
  	if (tun_is_xdp_frame(ptr)) {
  		struct xdp_frame *xdpf = tun_ptr_to_xdp(ptr);
  
--		ret = tun_put_user_xdp(tun, tfile, xdpf, to);
-+		ret = tun_put_user_xdp(tun, tfile, xdpf->data, xdpf->len, to);
+-		ret = tun_put_user_xdp(tun, tfile, xdpf->data, xdpf->len, to);
++		ret = tun_put_user_xdp(tun, tfile, xdpf->data, xdpf->len, to, false);
  		xdp_return_frame(xdpf);
- 	} else {
- 		struct sk_buff *skb = ptr;
-@@ -2850,6 +2849,10 @@ static int tun_ptr_peek_len(void *ptr)
- 			struct xdp_frame *xdpf = tun_ptr_to_xdp(ptr);
- 
- 			return xdpf->len;
-+		} else if (tun_is_xdp_desc(ptr)) {
-+			struct tun_xdp_desc *entry = tun_ptr_to_xdp_desc(ptr);
-+
-+			return entry->desc.len;
- 		}
- 		return __skb_array_len_with_tag(ptr);
- 	} else {
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 2adfe3678f76..b8e2ef4661f4 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -212,8 +212,11 @@ static int vhost_net_buf_peek_len(void *ptr)
- 		struct xdp_frame *xdpf = tun_ptr_to_xdp(ptr);
- 
- 		return xdpf->len;
--	}
 +	} else if (tun_is_xdp_desc(ptr)) {
 +		struct tun_xdp_desc *entry = tun_ptr_to_xdp_desc(ptr);
- 
-+		return entry->desc.len;
-+	}
- 	return __skb_array_len_with_tag(ptr);
- }
- 
-diff --git a/include/linux/if_tun.h b/include/linux/if_tun.h
-index eeb9ed3c5a23..d11345e0b431 100644
---- a/include/linux/if_tun.h
-+++ b/include/linux/if_tun.h
-@@ -7,9 +7,16 @@
- #define __IF_TUN_H
- 
- #include <uapi/linux/if_tun.h>
-+#include <uapi/linux/if_xdp.h>
- #include <uapi/linux/virtio_net.h>
- 
--#define TUN_XDP_FLAG 0x1UL
-+#define TUN_XDP_FLAG      0x1UL
-+#define TUN_XDP_DESC_FLAG 0x2UL
 +
-+struct tun_xdp_desc {
-+	struct tun_file *tfile;
-+	struct xdp_desc desc;
-+};
++		ret = tun_xsk_process_desc(tun, tfile, to, &entry->desc);
+ 	} else {
+ 		struct sk_buff *skb = ptr;
  
- #define TUN_MSG_UBUF 1
- #define TUN_MSG_PTR  2
-@@ -30,16 +37,31 @@ static inline bool tun_is_xdp_frame(void *ptr)
- 	return (unsigned long)ptr & TUN_XDP_FLAG;
- }
+@@ -3661,6 +3741,8 @@ static int tun_chr_open(struct inode *inode, struct file * file)
+ 		return -ENOMEM;
+ 	}
  
-+static inline bool tun_is_xdp_desc(void *ptr)
-+{
-+	return (unsigned long)ptr & TUN_XDP_DESC_FLAG;
-+}
-+
- static inline void *tun_xdp_to_ptr(struct xdp_frame *xdp)
- {
- 	return (void *)((unsigned long)xdp | TUN_XDP_FLAG);
- }
- 
-+static inline void *tun_xdp_desc_to_ptr(struct tun_xdp_desc *desc)
-+{
-+	return (void *)((unsigned long)desc | TUN_XDP_DESC_FLAG);
-+}
-+
- static inline struct xdp_frame *tun_ptr_to_xdp(void *ptr)
- {
- 	return (void *)((unsigned long)ptr & ~TUN_XDP_FLAG);
- }
- 
-+static inline struct tun_xdp_desc *tun_ptr_to_xdp_desc(void *ptr)
-+{
-+	return (void *)((unsigned long)ptr & ~TUN_XDP_DESC_FLAG);
-+}
-+
- void tun_ptr_free(void *ptr);
- #else
- #include <linux/err.h>
-@@ -64,18 +86,34 @@ static inline bool tun_is_xdp_frame(void *ptr)
- 	return false;
- }
- 
-+static inline bool tun_is_xdp_desc(void *ptr)
-+{
-+	return false;
-+}
-+
- static inline void *tun_xdp_to_ptr(struct xdp_frame *xdp)
- {
- 	return NULL;
- }
- 
-+static inline void *tun_xdp_desc_to_ptr(struct tun_xdp_desc *desc)
-+{
-+	return NULL;
-+}
-+
- static inline struct xdp_frame *tun_ptr_to_xdp(void *ptr)
- {
- 	return NULL;
- }
- 
-+static inline struct tun_xdp_desc *tun_ptr_to_xdp_desc(void *ptr)
-+{
-+	return NULL;
-+}
-+
- static inline void tun_ptr_free(void *ptr)
- {
- }
- #endif /* CONFIG_TUN */
- #endif /* __IF_TUN_H */
-+
++	spin_lock_init(&tfile->xsk_pool.lock);
++	init_completion(&tfile->xsk_pool.cpy_done);
+ 	mutex_init(&tfile->napi_mutex);
+ 	RCU_INIT_POINTER(tfile->tun, NULL);
+ 	tfile->flags = 0;
 -- 
 2.43.0
 
