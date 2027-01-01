@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798840599;
-	b=M3/zUFz8bQUJUJd20wL8rPP8aBt4sRp7NOwnU2hBQPqfiExzlDmjXVqde7oYZ4F7Xg4L
-	 728yI/YDHrhSvpvS5GFuT2KGaU4XEmirxbltPdAtnJ0kuhIFioc9Dj03itE2LzYRBqqqO
-	 6V/S8sasIUCCu1zFMw89dhQyuhPYeOeskneocAIEPKBWI4Bq6hn3ZvrLTwmv8CQW5Xx2D
-	 LRRxl+YoUtOYlxkg4MbasT442lxT9M2iN6NsZDrUGFgoIcSdhZgG4/ty2yvHHZ2l0LhV8
-	 hFftPTWD9i3jbxZh5wOXvwAIYKb/fAH5KLoz8kiT0aiqK9Hvcq0K/KiiTeeWYnZj5ew==
+	t=1798841385;
+	b=VWK8BvL/sUa55xv+/7MX7SNiouBAMQ4jwCGmfTkOQzkrgL1YUOovdK7rnNXxnkVVbnAu
+	 vKV9+SFbK0HHYGQojyYsgmVd12SbwKJ950iTJhlN67ixbjIbj3noFz+wjbXgkftcrObUH
+	 RVdDSZKc07qs9nnkFY83Bo5ZP2p4Hcp9faVXvNBZWjtNk/3Yl+J2oKjwJv7qF2HCErsv6
+	 4CkhXSrSLWT8hOfIgNDqdK+vhAq4sYKjfsJxDyMPaxeB24ZHIneUwtPZxNB4FlA1nFcIl
+	 Zla7fDoVjvSfiwEz1zJinK01NWIJGYYKOS/azPWUsPTKquMOoNEB1DmGrW9Rn8Wjmcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841385;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hoYKAxojTuirCqO/HmOqIc4F4e414jP1Y96xWVZeWdA=;
-	b=tNIplz97Er7rSU4GObt9Ze6cxvHSHFpzpqFQ3Eva1DkXrDzKPMhaqPdQreoX0ZnvN2DU
-	 sZKE+JtC9/klzRIl+D9UqsnCN6AFv5cdQNZy1YZlmbr95EeelkMXLW3OPHysRCa46PpoX
-	 F+E4231K1ymWSonYTHpoj772IqVpm/YsMfXyfVtRpEwnBqjrP+qzEG7NYGEGDkwtospFs
-	 mDzIWiduyIjpQA4xobryJJ/CPHWljHFv0ZoaoPzl1j5nNCVsiHZCqkCMlK4WCxVYj+Ns5
-	 K0PSADpGHFUB88RA0TCHiws+79Nn5UbTomGzGyHOZ+t8G3YZP57JmSr4JEIgE4QRMlQ==
+	bh=LjLe6a/a8iFkw76qVuyh/9kbmtTYiyOuN9qzIEYeg/4=;
+	b=qXMt+UT0mSumiBcIlj0JIx1Hg6BC6yq5fha/fXHIppTXvt9hjl7vpmgNX5zsylb6dxKW
+	 ULvTSOieafT6u3tY5KSlurENs0EQ3wGLV3qjVYiV4BBqvJf3304VcY5RCa1Oy18Qf44mR
+	 t127L/lnvkWoCSqQQTOWNsV3EZvOWfxkJJ/N1ta7pAES8e+M5KA7fkzSLXM60+3qTeXmz
+	 0wl/YduRnVwgmNn40aHFJkQkVOCLkoCpsrV1VF78+DErLWB9kEDT+Aef6REgHAUbvboZj
+	 KkvBrwwnzSUkW1S/t76v08YXhyL6x0LkXmzaRy30cL9ZC7I4VfDUo4xAiEsfBovjx2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqZyhL1B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/mvUs5R";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B441F606A31F
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 21:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC47606A683
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 22:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqZyhL1B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E5251F000CA;
-	Fri,  1 Jan 2027 21:56:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/mvUs5R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FC8F1F000C4;
+	Fri,  1 Jan 2027 22:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798840599;
-	bh=hoYKAxojTuirCqO/HmOqIc4F4e414jP1Y96xWVZeWdA=;
+	s=k20260515; t=1798841385;
+	bh=LjLe6a/a8iFkw76qVuyh/9kbmtTYiyOuN9qzIEYeg/4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jqZyhL1BWIIHBoJ2oVHj1UrOg3dKsxilBZ4wxFpyrePCOO+mqsuO/5zNhHZ8ms/Ya
-	 YT6b7RqH+MWG8Q20RLqLMllWbGU7S5Yc86nSLXlbAkPlj0cI8i0zZqdlOeoX+zEhWw
-	 KgTJtqJzH9v7s+FOL1MPT9sSGkmnVl/Rd43oB97owqpRt+i4VvLPLSClBdSiIxZhK5
-	 aRT7Vj9X5zwy5XQuxTdS0lq8d0Sjmh/q0YjcuVyQ78U0SSg/K1xUSCLcyHZJt3lgKw
-	 WC2vrI58EJIdz2K4p89HBhb+gSTdnL0hzDWgWp4PW9PXND3L1km4hq/XA+HK6IiPTU
-	 h6ME1N9Hc72dg==
-Message-ID: <sashiko-outbox-295038@kernel.org>
+	b=C/mvUs5RNgW9Ik3XUA2CvGpmfuKLwW3vitVLQEnKUFE/eVvCh3ZKNUWL5aKP265EJ
+	 Z8x0BtVPCGWmAWYS0JBN0C7e1svfySa+nIjvjBJJvlkVMOS08h5zPio1UvWRHKBOds
+	 O4tfineVZAumrGAFsDlB02I7esDtlAHJIu1WbN4JdwfZMj55IwWripVKdK/Pk5dqae
+	 s2+CBUhbNYx9F91aW3bNWhv8QB336uofujHgBsYoyxuKiEr5zotGqTS1jsb4DTHBqi
+	 UVoUpshlSgLIs0NydLXQiS+DBQVpagGTuadv/FgxmhQOIs28Mtc6qzmCpT49mUYpqa
+	 9gYYv50zIGSsQ==
+Message-ID: <sashiko-outbox-295055@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] KVM: nVMX: Expose Pause-Loop Exiting to L1
- hypervisors
+Subject: Re: [PATCH v2] x86/kvm/i8254: Fix kvm pit one-shot mode
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chenrui Zhang" <zzhou5797@gmail.com>, x86@kernel.org
+To: "Damien Zammit" <damien@zamaudio.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20270101-s2-send-v1-1-2622d92a7641@gmail.com>
-References: <20270101-s2-send-v1-0-2622d92a7641@gmail.com>
- <20270101-s2-send-v1-1-2622d92a7641@gmail.com>
+In-Reply-To: <20270101215357.283295-1-damien@zamaudio.com>
+References: <20261229073325.230206-1-damien@zamaudio.com>
+ <20270101215357.283295-1-damien@zamaudio.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,59 +60,161 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 21:56:38 +0000
+Date: Fri, 01 Jan 2027 22:09:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: nVMX: omitting PLE_WINDOW from SHADOW_FIELD_RW forces
-  VMWRITE slow path
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] x86/kvm: overloading count_load_time =3D 0 breaks PIT restore
+  and reads
+- [Medium] x86/kvm: pit_load_count() aborts active Mode 1 one-shot on
+  count reload
+- [Medium] x86/kvm: pit_ioport_write() leaves OUT low on Mode 1 control
+  word write
+- [Low] x86/kvm: inaccurate Mode 5 comment in pit_load_count()
+- [Low] x86/kvm: missing Fixes trailer for commit 7837699fa6d7
+- [Low] KVM: x86: pit_get_out() returns LOW for channel 0 mode 1 when
+  period is zero
 --
 
-commit 2e9dfbb3f49a560241020b3c941aaea2977570bf
-Author: Chenrui Zhang <zzhou5797@gmail.com>
+commit 5130c213d9c3a57dbcf1f7b564de41c840bcc6df
+Author: Damien Zammit <damien@zamaudio.com>
 
-KVM: nVMX: Expose Pause-Loop Exiting to L1 hypervisors
+> x86/kvm/i8254: Fix kvm pit one-shot mode
+>
+> According to the original 8254 spec (1987), the one-shot
+> output transitions from low to high at the end of the countdown.
+> That is, while counting, the output should be low.
+> This output logic is the same as for mode 0, so should be computed as suc=
+h.
+>
+> Also, in one-shot mode, loading the timer value should not initiate the
+> countdown until the gate has a rising edge.  Therefore, in mode 1,
+> setting the .count_load_time to the start of boot (0) during pit_load_cou=
+nt()
+> has the desired effect of computing output for a pre-expired timer until =
+gate
+> triggers a countdown to start.
+>
+> Signed-off-by: Damien Zammit <damien@zamaudio.com>
 
-This patch exposes SECONDARY_EXEC_PAUSE_LOOP_EXITING and the PLE_GAP and
-PLE_WINDOW vmcs12 fields to L1 hypervisors when hardware PLE is supported,
-and restricts L0's ple_window_dirty writeback in vmx_vcpu_run() to non-guest
-mode.
+[Severity: Low]
+This is a bug fix for the in-kernel PIT one-shot mode.  Should it include:
 
-> diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-> index d0e09d59c416f..9187f92a311a3 100644
-> --- a/arch/x86/kvm/vmx/nested.c
-> +++ b/arch/x86/kvm/vmx/nested.c
+  Fixes: 7837699fa6d7 ("KVM: In kernel PIT model")
+
+> diff --git a/arch/x86/kvm/i8254.c b/arch/x86/kvm/i8254.c
+> index 1982b0077ddda..332850ebaeecf 100644
+> --- a/arch/x86/kvm/i8254.c
+> +++ b/arch/x86/kvm/i8254.c
+> @@ -151,10 +151,8 @@ static int pit_get_out(struct kvm_pit *pit, int chan=
+nel)
+>  	switch (c->mode) {
+>  	default:
+>  	case 0:
+> -		out =3D (d >=3D c->count);
+> -		break;
+>  	case 1:
+> -		out =3D (d < c->count);
+> +		out =3D (d >=3D c->count);
+>  		break;
+
+[Severity: Medium]
+Can flipping case 1 here leave the output low after a mode 1 control word
+write?
+
+Per the 8254 spec, writing a mode 1 control word to port 0x43 must drive the
+output high immediately, before the count bytes are written.  In
+pit_ioport_write(), switching s->mode to 1 leaves s->count_load_time
+untouched, and pit_load_count() is not called until the full count write
+completes.  Right after kvm_pit_reset() (which sets count =3D 0x10000 and
+count_load_time =3D ktime_get()) or a recent timer run, polling the output =
+via
+port 0x61 bit 5 or Read-Back status in that window now sees d < c->count and
+returns 0 instead of 1.
+
+[Severity: Low]
+What happens for channel 0 in mode 1 when ps->period is zero?
+
+For channel 0, kpit_elapsed() calls __kpit_elapsed() instead of reading
+count_load_time, and __kpit_elapsed() returns 0 whenever !ps->period (such =
+as
+after reset before a channel 0 timer is armed, or when
+KVM_PIT_FLAGS_HPET_LEGACY makes create_pit_timer() return early).  Because
+c->count is at least 1, pit_get_out(pit, 0) now evaluates 0 >=3D c->count a=
+nd
+returns 0 (low) instead of 1 (high) on Read-Back status.
 
 [ ... ]
 
-> @@ -2473,6 +2474,11 @@ static void prepare_vmcs02_early(struct vcpu_vmx *=
-vmx, struct loaded_vmcs *vmcs0
->  		/* VMCS shadowing for L2 is emulated for now */
->  		exec_control &=3D ~SECONDARY_EXEC_SHADOW_VMCS;
+> @@ -378,7 +376,19 @@ static void pit_load_count(struct kvm_pit *pit, int =
+channel, u32 val)
+>  	ps->channels[channel].count =3D val;
 > =20
-> +		if (exec_control & SECONDARY_EXEC_PAUSE_LOOP_EXITING) {
-> +			vmcs_write32(PLE_GAP, vmcs12->ple_gap);
-> +			vmcs_write32(PLE_WINDOW, vmcs12->ple_window);
-> +		}
+>  	if (channel !=3D 0) {
+> -		ps->channels[channel].count_load_time =3D ktime_get();
+> +		if (ps->channels[channel].mode =3D=3D 1) {
+> +			/*
+> +			 * Don't start counting immediately for one-shot.
+> +			 * Set the initial count_load_time to 0 so the output is computed on
+> +			 * a pre-expired timer until the gate triggers it to start counting.
+> +			 */
+> +			ps->channels[channel].count_load_time =3D 0;
 
 [Severity: Medium]
-Should PLE_WINDOW also be added to SHADOW_FIELD_RW in
-arch/x86/kvm/vmx/vmcs_shadow_fields.h?
+Does overloading count_load_time =3D 0 break PIT state restoration and coun=
+ter
+reads?
 
-When L1 KVM enables PLE for L2, grow_ple_window() and shrink_ple_window()
-trigger VMWRITE(PLE_WINDOW) in vmx_vcpu_run().  Without PLE_WINDOW in
-SHADOW_FIELD_RW, each write traps to handle_vmwrite() even with VMCS
-shadowing enabled.
+kvm_vm_ioctl_set_pit() and kvm_vm_ioctl_set_pit2() unconditionally call
+kvm_pit_load_count() for all three channels.  Restoring a VM while channel 1
+or 2 has an active mode 1 countdown now resets count_load_time to 0 and
+immediately expires the timer, flipping the output high since gate is alrea=
+dy
+high.
 
-Each trapped write runs copy_vmcs02_to_vmcs12_rare() and sets
-dirty_vmcs12 =3D true, forcing prepare_vmcs02_early_rare() and
-prepare_vmcs02_rare() on the next L2 entry.
+There are three related issues with using 0 as a sentinel in count_load_tim=
+e:
 
-Since prepare_vmcs02_early() already syncs PLE_WINDOW unconditionally when
-PLE is enabled and init_vmcs_shadow_fields() skips unsupported fields,
-adding SHADOW_FIELD_RW(PLE_WINDOW, ple_window) avoids both the VMWRITE trap
-and the dirty_vmcs12 slow path.
+- kvm_vm_ioctl_get_pit() and kvm_vm_ioctl_get_pit2() copy count_load_time
+  directly to userspace, where a synthetic 0 breaks VMMs expecting a
+  CLOCK_MONOTONIC timestamp.
+- kpit_elapsed() subtracts count_load_time from ktime_get() without checking
+  for 0, so pit_get_out() returns 0 instead of 1 when host uptime is shorter
+  than the programmed count (the first ~55 ms after boot for 0x10000, or up
+  to ~1 hour for an unclamped u32 count from KVM_SET_PIT2).
+- pit_get_count() uses the same kpit_elapsed(), so an untriggered mode 1
+  channel appears to count down from host boot time and exposes the low 16
+  bits of host monotonic PIT ticks to the guest.
+
+Tracking whether a mode 1 channel is awaiting a gate trigger in separate
+internal state, while preserving active countdowns across state restore,
+would avoid these problems.
+
+[Severity: Medium]
+Will writing a new count while a mode 1 one-shot is running abort the active
+pulse?
+
+Per the 8254 spec, loading a new count during an active mode 1 countdown
+must not disturb the current low pulse; the new count takes effect on the
+next rising edge of gate.  Here, a guest write to port 0x41 or 0x42 reaches
+pit_ioport_write() -> pit_load_count(), which overwrites count and zeroes
+count_load_time, causing pit_get_out() to immediately flip the output high.
+
+> +		} else {
+> +			/*
+> +			 * All other timer modes start counting immediately.
+> +			 */
+> +			ps->channels[channel].count_load_time =3D ktime_get();
+> +		}
+
+[Severity: Low]
+This comment is inaccurate for mode 5 (hardware-triggered strobe), which al=
+so
+waits for a rising edge on gate per the 8254 spec and is already grouped wi=
+th
+mode 1 in pit_set_gate().  Modes 0, 2, 3, and 4 likewise only count while
+gate is high.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-s2-send-v1=
--0-2622d92a7641@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101215357.2832=
+95-1-damien@zamaudio.com?part=3D1
