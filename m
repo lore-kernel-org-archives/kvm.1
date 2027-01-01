@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791180;
-	b=gF7cuWIso5K9F8qeFuY89vwJrsYY7dOCrJ74ahdFUVGbv3YaQrdx9gD/I19ZIVou/LY8
-	 EvaA0N7tKIIoxJ4EZ0k0YFuEy+T7bzXYlJa1BqtaeDxQl5JSBPKAwFcwTIf99oCElBGYp
-	 nkSew5AVmXQ8fSC2TMe4c97Ljo3DfGyFcPuyd1TwOALbl1avY6oCVV4xqWHG7pXAh+CDm
-	 CeAv0RwmhMkXlW1h6jpQLY6H8jrgr0ITgVh+0sd84mYT1PvjTPJtCTLWbGHvZ83U/O2l7
-	 VdOPUTp2VDSvcEBgs1R9v7U/X1vD+4kzi/xVhWIBNhDt0mqw/aWhSFdSWlEvi0EUitw==
+	t=1798795759;
+	b=1Qw6QTEy65MHS9xm9cA0qDvTbf84KPuqKpwpVhW0oU4b84R1vTCutWvm+OfBDcWa2LG7
+	 Pt3Wiw47raMHANadZ/JOO9OM5+UeU/0EhW4G+l/QapZcTuCEvVNCUbvU1biPr0y5guxsT
+	 g06VxOcEbbWSwboRs0rCEx9RyumLh19LCyI/c1smvN0VfNu+FPOqKWFxHsTxAgVOnG2NT
+	 gb3J6nucsrBj9jJBKsrmQl+ScvWfN+Cp+hOWnIiOIN80hCuuLqGT/uVtxbeAh7C0aUxwt
+	 Fs5OWLb7nA9kZIj4faVB+q/zQpaxpH9662aTI2yCEDeGf/rG1UeZG0eKJBtMr+20fhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791180;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=naVM7ghvXrg5O5W9HN490tVnkftFoKMqnPvsXiTIZGE=;
-	b=cgod2iwD5ZW7oAb0lWGypE6fbKICAyRn6cguhf4o/IJckSpzo1Z4a5Ge9OeXkPFRyxEW
-	 8WqzVRz71aOav/OV+45NYI2y2U0V0Z0K5NicFGt1sr8Q3m6r1qQgzMnIvrDW+e+3kP43G
-	 TEtz8DLK1AMtOgVu576ErnTrpRRrmbQENy0sLCG+a9CJrtL+xDS0AZvNwKlv2atvHItME
-	 hbAB6mIbR5V9849SNRH+6otzLH9fXNPOi4i9nERC+cdmizYPVOkw1/ydmBMwykLG8fBk8
-	 Gb2uM6usvMjTVqvU7uCfmAoxk8r+W+Bgyg1zTGyEBpPn3iFRy/95rEeXPZ70ebWFtaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795759;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
+	b=suLlIDR88xFMZSx7ENwgJfSucYvKyaj+BdqnLOIYGu6MUWLDAbuxM3mgwcm/X70zymbR
+	 xTPx1IG7tJhEZ8jA91CawT7PUaYu1vgNVD6CyZ/nXPkp8uRfmzathPSXPSkXUI3e8nLjE
+	 +dDOE9Abx/INMpnyBmRqSt3DnRQaI3yyvKTZ3bordTNdHvb1BSSBk4ZrJJzIARFAoXhhf
+	 iJPGWXPRkU2Otdw8G6Mm3iJKJejhy8K1iUwImUFRdZHLqJtYq5YTEJ53Ko2xQcbMvaIdD
+	 kDZUZCuZWBMGAwy/0MactRQhRllQYqKuid9/39tBg2rNemYGjFeoUsFWUMdYYoewkrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XxzfcjEe;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C37606A31F;
-	Fri,  1 Jan 2027 08:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C37606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4824606A31F
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XxzfcjEe
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170Tg33246151;
-	Fri, 1 Jan 2027 08:12:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=naVM7ghvXrg5O5W9HN490tVnkftFoK
-	MqnPvsXiTIZGE=; b=XxzfcjEezsitlnAKxz26DKhv1axeWE6mtPnk9h+jD7vqYm
-	5gcu8sX8aJxeXCG9xfz3C6x1Fv2Hu2yGWC3kCpoSVKG3axpafAEnZBbU7RGXNn2u
-	dQTti728Z/PBzY07sGt8LLZrI8FpwoqhRvQbaVcc2e5RqlRGUjtx1HxmnZWH1fL/
-	2lhVblyVKnkOKutoDsng7TovG9mkMjeVNiNAo4q2HEBEL6LKZMdYsU8eyosPFhI3
-	tPWaeh6cAdCTJ2xVcYCNFvc9Q/TQzTVXOsRM9LvSc718wtCa2/ECQIdWtNfBQbRh
-	zKbZWuEJuYPtEuRwj619JITXYxdAVj9yO0N3Q76g==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30j4k0t-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 08:12:58 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nO9Y295873;
-	Fri, 1 Jan 2027 08:12:58 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jx4yr8hus-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 08:12:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7018CvPV19857968
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 08:12:57 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3497858056;
-	Fri,  1 Jan 2027 08:12:57 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D69D458052;
-	Fri,  1 Jan 2027 08:12:55 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  1 Jan 2027 08:12:55 +0000 (GMT)
-Date: Fri, 1 Jan 2027 13:42:52 +0530
-From: Gautam Menghani <gautam@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] KVM: PPC: Book3s HV: Ensure reliable usage of
- latency counters
-Message-ID: <azdfoAfiQHewcMxA@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
-References: <20261106153136.330165-1-gautam@linux.ibm.com>
- <20261106153136.330165-4-gautam@linux.ibm.com>
- <sashiko-outbox-201736@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51FD41F000C4
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798795759;
+	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Uwr5dcMQ7Fp6yTTyi4DZ/SXcHLiAN5ceuoKIU2O2Ubvo6K6PEbzPsOtlGDAIK6PSW
+	 GwhYaYUA1sZ1Gb9vRtCMqpFjJhcw9SwZWSVSc3T8U1JlXRUqn4fK2TK6u4KJ5GJDgJ
+	 JrcjJFusZAI8g2J0TAi0PnZHMmsg/Q+qWTkAR8lhcKM6Xc9bk4qpv4POKP/9nrZSdq
+	 2QLDuedIc1A5HBg9aeN91JZ1P+cd11UID7rc34U2zFxoeyXnhgrF+yM1v0sld02Qpd
+	 D/UoZS6sChmmHCXuTyvgJO3zGaHkRSumSrbsUuF8j/0Eok7p6drSAe8rkVouZ4xlCQ
+	 0oMdixehTs28Q==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59f8a10782so992886766b.2
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 01:29:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErElBGaC53FXEZZksOqUKCTnybg/3MUOy3YMAiKPvpn0FlaGtHD2Vs/dzzZEWjyBSN+Fjos=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnENqw/ED9rEgrva46MDNITV1iVn6aj9yioUZeg534RgnZVAaB
+	KIo6hiXpRQVF7KeOq7FeDXAMUEXSHKqdClPKhFedMYZuZ+/A+ffPBFs/URl/5rkN6tOlRCBczIb
+	YmI27ZC39ZVpo4mbKiFB0zCFuXeKjQrs=
+X-Received: by 2002:a05:6402:a6c2:10b0:6da:7d63:98f2 with SMTP id
+ 4fb4d7f45d1cf-6da7d63a208mr6014369a12.29.1798795758054; Fri, 01 Jan 2027
+ 01:29:18 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,119 +59,81 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-201736@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfXy0yg/BKPBfH2
- IRwHZqUHF4cvlNQKhC3nNl9BU7DHaLxctVcr6jJsPtgFY6olTMJYPt3aSZa6BjpR5CU2SeCtzox
- d1KvvXVXCJ6ZZXvr3MxeAzipnZWpC70=
-X-Proofpoint-GUID: 73D-mdo8Lk7z0sX0Sfca6ZWCNtv3oR5L
-X-Proofpoint-ORIG-GUID: 73D-mdo8Lk7z0sX0Sfca6ZWCNtv3oR5L
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfX6JEV0FHBNzOJ
- JR0aebBRp+npaPuBz6SHGwParZk6iOYqQOQGUTE3MZwQBv72KOAZdNyjWxbe8FFqwkHj906DVxt
- /ZcxD/cJk5CbDG3PjRBrawAREq/t7teD+IzL+p4CyzRm/BSn8LsCykMNfUt+5OTcjSAuyOxlhiX
- ENDGDm1gpgPcNLuIk2FvxL/vaRAAL3r9H5TE28NttNpNO4AOZb0kmDJ9qredoxbEzlqVRyinqky
- kpH/mpgJ1JKj7mMAO5PwjKp4la7sONKPgDGruU35grMqYizz04Tu1VIZ0V4De5pjkgd757S6DR8
- i8bZAQCOkPGpTZrSKnfE8Mzq2wZG2a8XadaqGepT7+bUG8IgWc9OGjWbMajFgvT1a9aBNiG2xDd
- YmfMyUJBklDAXsRwwb5a4ISrh4aC53wrCiPhOr/TCRDmpimEgrJKHE92fR4+K9BgOiOpdM9lMnR
- EIXR5C2ld/TNP4k7G2g==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b37600a cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=6Ty1A5fuvr88wd2YzMgA:9 a=CjuIK1q_8ugA:10
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010031
+References: <20261229081811.3406003-1-maobibo@loongson.cn> <20261229081811.3406003-3-maobibo@loongson.cn>
+In-Reply-To: <20261229081811.3406003-3-maobibo@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 17:29:06 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
+X-Gm-Features: Aa3M54oLQdM7_zteTsAmNor2nkWm8WUhpY1LElG72_BmXfhWR7jK8xS-766Aqp8
+Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/5] LoongArch: KVM: Open-code kvm_flush_range() in kvm_arch_flush_shadow_all()
+To: Bibo Mao <maobibo@loongson.cn>
+Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, cui.tao@linux.dev, Tao Cui <cuitao@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 06, 2026 at 03:50:26PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] KVM: PPC: Book3S HV: u8 overflow in
->   kvmhv_set_l2_counters_status()
-> - [Medium] KVM: PPC: Book3S HV: l2_counters_enable underflow across CPU
->   hotplug
+Hi, Bibo,
+
+On Tue, Dec 29, 2026 at 4:18=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
+e:
+>
+> Open-code kvm_flush_range() in kvm_arch_flush_shadow_all(), this is a
+> pure code movement with no functional change, in preparation for
+> subsequent improvements.
+kvm_flush_range() has two callers: kvm_arch_flush_shadow_all() and
+kvm_arch_flush_shadow_memslot(). You open-code
+kvm_arch_flush_shadow_all() and then both kvm_arch_flush_shadow_all()
+and kvm_flush_range() are improved later. So why not also open-code
+kvm_arch_flush_shadow_memslot()?
+
+Huacai
+
+>
+> Signed-off-by: Bibo Mao <maobibo@loongson.cn>
+> Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+> ---
+>  arch/loongarch/kvm/mmu.c | 26 +++++++++++++++++++++++++-
+>  1 file changed, 25 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+> index c79db04718d2..9432d0b2d6b6 100644
+> --- a/arch/loongarch/kvm/mmu.c
+> +++ b/arch/loongarch/kvm/mmu.c
+> @@ -491,7 +491,31 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+>
+>  void kvm_arch_flush_shadow_all(struct kvm *kvm)
+>  {
+> -       kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
+> +       int ret;
+> +       kvm_ptw_ctx ctx;
+> +       struct list_head *pos, *temp;
+> +
+> +       ctx.ops =3D kvm_flush_pte;
+> +       ctx.flag =3D _KVM_FLUSH_PGTABLE;
+> +       kvm_ptw_prepare(kvm, &ctx);
+> +       INIT_LIST_HEAD(&ctx.list);
+> +
+> +       spin_lock(&kvm->mmu_lock);
+> +       ret =3D kvm_ptw_top(kvm->arch.pgd, 0, kvm->arch.gpa_size, &ctx);
+> +
+> +       /* Flush vpid for each vCPU individually */
+> +       if (ret)
+> +               kvm_flush_remote_tlbs(kvm);
+> +       spin_unlock(&kvm->mmu_lock);
+> +
+> +       /*
+> +        * free pte table page after mmu_lock
+> +        * the pte table page is linked together with ctx.list
+> +        */
+> +       list_for_each_safe(pos, temp, &ctx.list) {
+> +               list_del(pos);
+> +               free_page((unsigned long)pos);
+> +       }
+>  }
+>
+>  void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_sl=
+ot *slot)
 > --
-> 
-> commit c5caaeddc35ba638841a3b81b1767bed8f97a3e3
-> Author: Gautam Menghani <gautam@linux.ibm.com>
-> 
-> KVM: PPC: Book3s HV: Ensure reliable usage of latency counters
-> 
-> This commit replaces the boolean assignment of l2_counters_enable in
-> kvmhv_set_l2_counters_status() with spinlock-protected increments and
-> decrements so the kvmppc_vcpu_stats tracepoint and vpa-pmu driver can
-> enable VPA latency counters concurrently.
-> 
-> > diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-> > index 5fa6f93548add..e1bde3c6b0c4e 100644
-> > --- a/arch/powerpc/kvm/book3s_hv.c
-> > +++ b/arch/powerpc/kvm/book3s_hv.c
-> > @@ -4142,14 +4142,19 @@ int kvmhv_get_l2_counters_status(void)
-> >  		get_lppaca()->l2_counters_enable;
-> >  }
-> >  
-> > +static DEFINE_RAW_SPINLOCK(l2_counters_lock);
-> >  void kvmhv_set_l2_counters_status(int cpu, bool status)
-> >  {
-> > +	unsigned long flags;
-> > +
-> >  	if (!firmware_has_feature(FW_FEATURE_LPAR))
-> >  		return;
-> > +	raw_spin_lock_irqsave(&l2_counters_lock, flags);
-> >  	if (status)
-> > -		lppaca_of(cpu).l2_counters_enable = 1;
-> > +		lppaca_of(cpu).l2_counters_enable++;
-> 
-> [Severity: Medium]
-> Can lppaca_of(cpu).l2_counters_enable overflow here?
-> 
-> In struct lppaca, l2_counters_enable is a u8, while vpa_pmu_event_init()
-> places no upper bound on how many perf_sw_context events can be opened and
-> scheduled on the same CPU via vpa_pmu_add().  When 256 consumers enable
-> the counters on one CPU, l2_counters_enable wraps to 0, causing the
-> hypervisor to stop accumulating VPA latency counters and
-> kvmhv_get_l2_counters_status() to return 0 while active consumers are
-> running.
-
-Yes, this is an edge case. Will fix in v4.
-
-> 
-> >  	else
-> > -		lppaca_of(cpu).l2_counters_enable = 0;
-> > +		lppaca_of(cpu).l2_counters_enable--;
-> > +	raw_spin_unlock_irqrestore(&l2_counters_lock, flags);
-> >  }
-> >  EXPORT_SYMBOL(kvmhv_set_l2_counters_status);
-> 
-> [Severity: Medium]
-> Could lppaca_of(cpu).l2_counters_enable underflow across CPU hotplug?
-> 
-> kvmhv_counters_tracepoint_regfunc() and
-> kvmhv_counters_tracepoint_unregfunc() both iterate over
-> for_each_present_cpu(cpu) without CPU hotplug callbacks:
-> 
-> arch/powerpc/kvm/book3s_hv.c:kvmhv_counters_tracepoint_regfunc() {
-> 	for_each_present_cpu(cpu) {
-> 		kvmhv_set_l2_counters_status(cpu, true);
-> 	}
-> 	return 0;
-> }
-> 
-> If a CPU is hot-added via pseries_add_processor() while the
-> kvmppc_vcpu_stats tracepoint is enabled, disabling the tracepoint
-> decrements l2_counters_enable on that CPU from 0 to 255 (or drops an
-> active vpa_pmu event's reference), leaving the VPA counters enabled after
-> all users exit.  Conversely, hot-removing a CPU while the tracepoint is
-> active skips the decrement on that CPU when the tracepoint is later
-> disabled.
-
-No, cpus cannot be hotplugged / hotunplugged in the host if an LPAR has KVM enabled.
-So this scenario will never arise.
+> 2.39.3
+>
