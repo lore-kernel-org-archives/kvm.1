@@ -1,87 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816872;
-	b=s6SUxfROd52caW8KO2gfwxP12z0vzRcDRQh7iwtxNo6VwCbXxJd+kyU8oWl8xdQY+qOW
-	 KrKvpkjSlh1nvyx4tlWGVNZL9ubYjOK4OIeQvd/nlMdh2mvw9d+Pcbd/K3774ZznyIRMY
-	 fpGSrvS/7M3QOsMoc8JrDa5+iWb2b2Uc/xrOKvrJHsESGGLA0FaNHyafDXwxHZXwHu3M9
-	 KiP/9U42DxGTU520CYdmmGO4OWlsr8a6zJb4VnuCy897cHq1PVLsKtAsqBaEhq2y1uSUE
-	 +E44GjZw6ObcppVDVhag4KqXiaES7b8vkVBw0GryGf7AuwoCpcP1OkarR/7GVIj8h7w==
+	t=1798832804;
+	b=Uo1Xl6yj6+ttbmNAcsE4MntkfJE1LmfbI/5Ys9mGu4aQQnSLUOVVvt1sm6ttFG/RDPNK
+	 2aGMr8bRkdTlaGtVNA8OWti6FGdJ7tkL8wptudEiXrsXKUmNGf9+0xWG9n8asJFHSEPG0
+	 5QL4ZxF9j0fc+YEwOZWOLd+O6LmnBvcbXRkpKT0CetaMbzux4oyzfsNSnRzkHZ4PtWwdo
+	 uEGjjtis99ze5Nuy+LfWlmFs6emezYn6p7eLBH1bxa0om3HEbVXB50ReE5r6r3Qo3q6Tk
+	 xlafzRboKuPRq4kywVwh927H5aaNGPiFCtpjAMt19Byc2/mE6eNnK/Hszl2vwqJJbaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816872;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
-	b=LkMtBkswL87IOaOkZrsJlIdxh8bI6qk7z095zET96BwNVTiR9feb3tEN1uUuzC8dk+gE
-	 bTiTI8/XIxSpoFW8mtnDs8x5onhPWwNmYN4bih8QtMbl7UvknbRhkiQR8w7QditPkQcNL
-	 JjAZdMRsa4LxvNicvXOindj8C001/Y9FoikQq561nUorlTrRF5xM67HjXyz3vCV1aUZS3
-	 n5GdYrwhJFZWce3TBfXL/6JxOmynXFRXOZfqiB+ZpzTm8L4LWNIVofXj99d665b/DIxKk
-	 vQ02vpGdINjL8fqUmgRuHzcZ24FY2OEeo++ffuRni6pTObQOVQJs2mqBvpm43YE3Z5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832804;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
+	b=F+sgCx5dmcTiNwRHd2fVRPAbbL+5KKl0jY0vBsCdZfJikfOVixMQ0OMab2Ur3R5Lgrx7
+	 dBbzxRxSaa9lpi86qidu/dwpr0YaIRPPYqopEtLUYdusHCcnZD+AvNLycwQ7G4mj5NZgW
+	 pX2UuaayPSyjS+mT8l9nli46CkwoR6E+dBxmIdVfnPWfRUunvG3/Vku0/iWr8WpZmue03
+	 2G/Mc1TGswOuxa/KCxc74sz9oWD6bJawnuTw5gmdG0YIlNixcXOMakTG8wQowbta9xRDQ
+	 jB0UgYO8ZwB6JLP7bZYQPKBQRnaleJCypb9hcytbk0GH1/iaHeuk2kxpQX3cijS8STg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdklXVUo;
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C3606A31F;
-	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA949606A683
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 19:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA949606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAD61F000C4;
-	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798816872;
-	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZzoW75xLluKlCAfoUDuvCHYNFB1ELMtrZtNRwY2s/6H3UZmk9UNB441Zm742nlryq
-	 lU2VFlCQUf7fv6BdpmLKfySjdREqfko7m/mCjAuWJvSNhCvEdV1nZj26P26vYhIhu/
-	 yiQP55k/uhXl6Xxe9TfCY+PUQhbVzKZB25P6NjS0Uw+VbQAnWBVeeRUhepyPLNxfbn
-	 axPiLvljVnkhWiJoEylN0ut1Elipi4GaAH5E1mx2rCppF+oNwdiWbrH2aMlRbwP3TG
-	 PPrDPWIgbCNZoY/v6qhQXHHwaoqDBtV7WlGwxze02YueIX+7XZl1c5V6pvHKFD5XNG
-	 4/Rcni+K4rJkQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xjeRJ-0000000GssJ-2n5G;
-	Fri, 01 Jan 2027 15:21:09 +0000
-Date: Fri, 01 Jan 2027 15:23:26 +0000
-Message-ID: <87h5fsf95d.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdklXVUo
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c5c9d325d1so6461409e87.1
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 11:46:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798832802; x=1799437602; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
+        b=rdklXVUoc0XRY7Lbi7TxbS8fRHm7Nuh3BXg1tLEHNciI4+esOxi9mvFprxgEZdE9hA
+         NT4M7l+hwEsUUspOlf+PaJDWKyhSJUuXfph9pakFdNzxI/YOCCuBr5U1ssJIZnMv+4/Q
+         k4X32SK+6XMQC6mvXsu/uyoxFNPIZR7JaMMk2Fl5U4LqL6jL/VO4KYuxV/Avi5pa/3T6
+         xtmR/niNTSJarZfUagFSZEd4NJMh7l6X+zRWum1U+jeQH0HPI369sJ6L8D4h2fC+YF1C
+         uoejfrAc+tE8vGQRpAVdHMGsd3lsq87/gRjtvU0ag0jsa5IpO4ZWo+SHVfL9GvKECtCh
+         /YZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798832802; x=1799437602;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
+        b=Nh2Ia9N80IWtcohZJ7KvyLefFBclAc4/XwSwRAOFbjsK2WV6hwVvFRrjCTWroaHq8x
+         aN4XvdiQIVO+m6DzF7RC9An5+HOEg8YKHNFjXtrwS9NpABd0GWImvL/c7v2hlLBIBiiS
+         A9jFSCSIIYaO/awziiH6MkFTMm0Z/qu55kfAQ/0O+oGnB9dzcapd5QZVigGSpD4txFrh
+         jH0RPXAyfXZ8C8Abj1RPmgz7uNCsAz853H9ch/WjNoDPWkeQhhwbaHvXl6HHgQSVea2R
+         VgM/spb3zClbFENK7tF6rNvKKqeiEq9FatZjgO56CDNccUw+0YfWNivMPilc0laQYdeB
+         wJGw==
+X-Forwarded-Encrypted: i=1; AL+hErFauYA+1PDMZbHhfJBIiagOf8zyvw7Q70Hnyw9Amsdy5ZKnOindlzZ7IbyRVLiHWUxmRd8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMNsVOiHfNTLg34XPCTZJl0MnFF1Mah2byD8mK1XR18QJQYA3c
+	UqRSl9M4naiXTWZ6ik1992OhuU6rvsINrG6vogdE19CkKJNMY1CH7OtW
+X-Gm-Gg: AZFdTZeeDmYqwZrDl6ltFIV53Qfrtl0ElRbcUoqxplrZ3I8i8Bn2E+1nPKoUPCoamvF
+	qr7CMNM+VGa434YQCf1ZGdAhdjTMQjWOPcVVckmFQuv2WFm49mKUi4mmIQ7wZbGJRL4LZu+qh4W
+	NoDBlK0MdbFn6d06PCOR7eb6FA6diclqGSlcR1Pdo32bGhD6lfe8JcktUFPs+9OZsSya54Bu+kg
+	g3ROtfE54HoKlAl3RROUb5a6P5eF3wkTnEbsyv3mU7e9lJ21PHuyA6Yp7joUWPDavAlz+/uN1bj
+	+JVEJyoxCnYnhDYJPgbqf0doVOnjUhhLlnoJhKJmJlG6E6NqaYcpD7GEGBWnN+thV5pW0f/Bty9
+	SUL45nbuVGAmQRS1z8d9Asy3jcLB3wiFJxV4st6McWnALGIbuftFoN9i+Q8Dncpq2ATfAUo3EgK
+	BsU2u+rLavRNFSf3WrG2IVYntWIyBQPnijXcGbMEVmr2dF6YW4YRyO1I7cjag4kecWFXB1/0IRI
+	bU5xPR4dAyksg4mWHFi029nSdVZ4vT/LUGUGpuBqLLRNWK0wfQYL3meUrC9dGq/5bvsjX4jtJnn
+	ZDnhCXLojmSU6mqQUmV4r4XTzWipS+p7UJ5dMxTBmE5aDbuAV/jP7p0efjDehb/+AFZD1X+UiHa
+	l6NWWAPw+vztakY3THjslOUhxc/GLierzbBGZT4rTwLV8aQjrPd4Jk65KhCf28NyJwUA=
+X-Received: by 2002:a05:6512:110f:b0:5c5:51ef:285b with SMTP id 2adb3069b0e04-5c5a3ae519cmr7253480e87.4.1798832801597;
+        Fri, 01 Jan 2027 11:46:41 -0800 (PST)
+Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 11:46:39 -0800 (PST)
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev@vger.kernel.org
+Cc: willemdebruijn.kernel@gmail.com,
+	jasowangio@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mst@redhat.com,
+	eperezma@redhat.com,
+	horms@kernel.org,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
 	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
-In-Reply-To: <20261230091347.346701-2-haseebashraf091@gmail.com>
-References: <20261230091347.346701-1-haseebashraf091@gmail.com>
-	<20261230091347.346701-2-haseebashraf091@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org
+Subject: [RFC PATCH net-next 0/8] tun: add AF_XDP TX zerocopy support for tap
+Date: Fri,  1 Jan 2027 21:45:30 +0200
+Message-ID: <20270101194538.934666-1-janislacis06@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -90,132 +113,67 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, linux-arm-kernel@lists.infradead.org, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 09:13:44 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
-> 
-> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> 
-> kvm_counter_compute_delta() returns the time left before a guest
-> deadline in ns, and 0 means that the timer has expired:
-> kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
-> ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
-> 
-> cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
-> the deadline is further than 2^(64 - shift) ns away (about 37 minutes
-> with a 1GHz counter), such as an all-ones CVAL, the product wraps and
-> the result is the remaining time modulo that period. This is only ever
-> too short, and the callers cope by checking the deadline again and
-> rearming the timer. But it is 0 when the distance is a multiple of the
-> period, and the timer is then taken for expired. With a 1GHz counter
-> and an all-ones CVAL this happens for one counter tick every 2^41
-> ticks.
-> 
-> Without a wrap, a distance of 2^32 cycles or more cannot convert to 0
-> ns, so a 0 for such a distance is a wrap. Return the longest delay
-> cyc2ns() can express instead. The timer then fires early, as it already
-> does for any other far away deadline, and the callers check again. Every
-> other result, and the fractional ns carried in ns_frac, is unchanged.
->
-> Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> ---
->  arch/arm64/kvm/arch_timer.c | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index b2c5ba4..f18c0f1 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
-> @@ -245,12 +245,27 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
->  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
->  
->  	if (now < val) {
-> +		u64 cycles = val - now;
->  		u64 ns;
->  
->  		ns = cyclecounter_cyc2ns(timecounter->cc,
-> -					 val - now,
-> +					 cycles,
->  					 timecounter->mask,
->  					 &timer_ctx->ns_frac);
-> +
-> +		/*
-> +		 * 0 means "expired", but cyc2ns() can also return 0 for a
-> +		 * timer that is far from its deadline: it multiplies in 64
-> +		 * bits, and the product wraps for a very distant deadline.
-> +		 *
-> +		 * A distance of 2^32 cycles or more cannot convert to 0 ns
-> +		 * otherwise, so 0 here is a wrap. Return the longest delay
-> +		 * cyc2ns() can express instead. It is shorter than needed,
-> +		 * but the callers check again when it expires.
-> +		 */
-> +		if (ns == 0 && (cycles >> 32))
-> +			ns = U64_MAX >> timecounter->cc->shift;
-> +
->  		return ns;
->  	}
->  
+This series implements AF_XDP zerocopy support for the tap driver. Some
+inspiration was taken from an old patch (and comments on it) by
+Yunjian Wang <wangyunjian@huawei.com>.
+Link to the patch:
+    https://lore.kernel.org/netdev/1709118356-133960-1-git-send-email-wangyunjian@huawei.com/
 
-If 64bit arithmetic is the issue, why can't we just use 128bit? It's
-not like it is a new thing, nor that it is so costly on any
-architecture from the past 20 years. Even the VDSO uses 128bit
-arithmetic for this exact purpose...
+Performance testing was done on an AMD Ryzen 5 5600X host running
+Linux 7.4.0-rc7+ and QEMU 8.2.2. The guest ran Linux 6.8.0-155-generic
+with two vCPUs and a single virtio_net queue pair.
 
-My intuition is that the following hack should solve this particular
-problem more elegantly.
+The host ran xdpsock with the following flags:
 
-	M.
+    `xdpsock --txonly -i <IFACE> -s {64|512|1024} -b <BATCH_SIZE>
+                -N {-z|-c} -d 13`
 
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index 93111161b7d39..82b2065110d95 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
-+/* Yes, this is a copy of cyclecounter_cyc2ns(), using 128bit math */
-+static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
-+				     u64 cycles, u64 mask, u64 *frac)
-+{
-+	u128 ns = cycles;
-+
-+	ns = (ns * cc->mult) + *frac;
-+	*frac = ns & mask;
-+	return ns >> cc->shift;
-+}
-+
- static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
- 				     u64 val)
- {
- 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
- 
- 	if (now < val) {
--		u64 ns;
-+		u128 ns;
-+
-+		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
-+					      val - now,
-+					      timecounter->mask,
-+					      &timer_ctx->ns_frac);
- 
--		ns = cyclecounter_cyc2ns(timecounter->cc,
--					 val - now,
--					 timecounter->mask,
--					 &timer_ctx->ns_frac);
--		return ns;
-+		/* Cap the delta to the largest ns range we handle */
-+		return (u64)min_t(u128, ns, S64_MAX);
- 	}
- 
- 	return 0;
+The guest ran `xdp-bench <IFACE> drop` to measure pure
+throughput.
+
+For single-packet batches, zerocopy improves throughput by up to 278%.
+For batch sizes of 32 and above, the improvement ranges from 28% to 44%.
+
+Zerocopy throughput remains relatively insensitive to batch size
+across all tested packet sizes.
+
+Full benchmark result table in Mpps:
++-------+------+------+-------+------+------+-------+------+------+-------+
+|       |         64 B        |        512 B        |        1024 B       |
++-------+------+------+-------+------+------+-------+------+------+-------+
+| batch | copy |  zc  | delta | copy |  zc  | delta | copy |  zc  | delta |
++-------+------+------+-------+------+------+-------+------+------+-------+
+|     1 | 0.82 | 3.02 | +266% | 0.79 | 2.97 | +278% | 0.76 | 2.86 | +277% |
+|     8 | 2.03 | 3.00 |  +48% | 1.88 | 2.96 |  +57% | 1.70 | 2.85 |  +67% |
+|    16 | 2.09 | 2.97 |  +42% | 2.06 | 2.96 |  +44% | 1.93 | 2.85 |  +48% |
+|    32 | 2.20 | 2.96 |  +35% | 2.13 | 2.95 |  +39% | 2.00 | 2.86 |  +43% |
+|    64 | 2.22 | 2.88 |  +30% | 2.12 | 2.96 |  +39% | 2.00 | 2.85 |  +43% |
+|   128 | 2.17 | 2.77 |  +28% | 2.13 | 2.96 |  +39% | 1.99 | 2.86 |  +44% |
+|   256 | 2.16 | 2.95 |  +36% | 2.13 | 2.97 |  +39% | 2.00 | 2.86 |  +43% |
++-------+------+------+-------+------+------+-------+------+------+-------+
+
+Janis Edvarts Lacis (8):
+  xsk: remove DMA requirement on xsk_pool
+  net: add NETDEV_XSK_POOL_DISABLE notification
+  tun: prepare for xdp descriptors in the ring
+  tun: add XSK descriptor consumption and completion
+  tun: add XSK pool management
+  tun: retry XSK TX when ring space becomes available
+  vhost_net: drop xdp descriptors on pool disable
+  tun: advertise XSK zerocopy
+
+ drivers/net/tun.c         | 434 +++++++++++++++++++++++++++++++++++++-
+ drivers/vhost/net.c       |  81 ++++++-
+ include/linux/if_tun.h    |  50 ++++-
+ include/linux/netdevice.h |   1 +
+ net/core/dev.c            |   2 +-
+ net/core/lock_debug.c     |   1 +
+ net/xdp/xsk_buff_pool.c   |   7 -
+ 7 files changed, 559 insertions(+), 17 deletions(-)
 
 -- 
-Jazz isn't dead. It just smells funny.
+2.43.0
+
