@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835528;
-	b=47HIPs5ruvhL3c7jr9HA7UGBHBhNESrBHuaGze4BKcsbDB0TFaQgnCxHP3osY/W8xOc9
-	 +ELfjWVDX4ESVvNp4xZ7VoKC/Bl/7+JXneMXTBkQiDWyxZ2sjon8nXL6oq5rzcD3wwkc2
-	 wxYdgCpTqGj1NMtPfzCjlDUnCG2MGhQ9zLKhgji8cqZt4dDqmy/muS0dEvDgxvGNiWtPg
-	 c/Gpn4Ji0eSCn1tlHTi8t2UGCHf73dXGgcZmqJCS499e9kdsY4PvGnBdvVdoDtM7HUKF6
-	 rnbTwxPRctHiToEol6AfDPvyCJ0gjv8ZIh9xATWQVYlcfnRAtp8HFi2PauwREB0/pOQ==
+	t=1798836194;
+	b=BIBPdzvgVdgbdZHn0VGsxi08za+a6c69osbKWba437nd2R/o5EceO0R1p4vJn6DiwNtm
+	 oF5ORBUw30bCBeFketA0AQpNi/1Lck7v9V4lfp+rzM/lyYjn/QLvGI+tjQl4MUAgYxzvF
+	 +9Z7xutyNklEdzNH6YhISys0xx1jbOK6zl8WIW3Wym0SgtMyLpu/3DV3DHsb28P9PZxpN
+	 qzVypsvHYsjPx8efKXdt1ByPY/vKpU6lASlQEosucZIS95Mq8Yxu88YSiL1bBiAzat1qb
+	 rkOrlTs8VIjVvhMV8E61Frsk9LXFi5isgbLmxugCzacvPybreSgJyA0G6fCV7KSzqKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836194;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TSD5DyYXJj3ZALatp9r7CyxQRRCFwSrR1pMPxsiCzXA=;
-	b=FhfoF3B18nhN54L9s38jasejS/ISCMOXQrT6KgaD/gI73PrDMj00oa3j60SQAkpqKLFW
-	 iv5qZ5uNZcrd7dpf3fvl2yzUW/6IXMYTyOVfDDSD/xoMB1R2WvgkcjEXyjAvyr9O3o089
-	 LsMhz4klfKom5s4t2J94ikCjUcdBxtZMQqbsUdrDqhCWySSPQelTr1GVPBejBVkaumyF4
-	 WwzxRGZG1G1cOPs9J3KeYFepGAQnZg/u5+GKVp5LqOtTqNOSZxNynYzgE/IoexG+LNGcl
-	 v4gnyGy4EPHjk9f7i/D0XmqscoAKV0JCwQtQ3HnHd4vd3ensrx5V4GXHjtgJy5pEZUw==
+	bh=NWouCOYSMprq9ODhqEjbd13FHjxz15I9kLqFkiswUzk=;
+	b=rfIH8C1CSw/AZcJyEPG77a2wKbrQCtQKQ046R30O9VW/PUK70KQk1aLe1sIESzu28C6x
+	 mLDVjl16XcnaCXq9YXo5Aw9ge0W7GQaT+WldIBdb4R4bLxb2h5RBjOuIThwCD2GfAOS68
+	 SnmMtoDC7nFkm/VOg4iKZcD6wyz3+xWlKIc0ngy7UXXk/5m5gvyRgJyD+lVhaSptxO1cK
+	 tyczmK22OfjyqCBwzIStV1PpNWJT29awwBGKPtJeH8nAuW6r6wHy9xV2D6uGWzj+IAbtB
+	 NYeWJvoyitWx4UHAGxXn79XB2MOXo4CJMd7et8STGb5lKv9aS8/pi/xZi7C5TamwHFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nC2caXfm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EP2loTD1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A559606A31F;
-	Fri,  1 Jan 2027 20:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADBB606A31F
+	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 20:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nC2caXfm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA1C1F000C4;
-	Fri,  1 Jan 2027 20:32:07 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EP2loTD1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65561F000CA;
+	Fri,  1 Jan 2027 20:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798835528;
-	bh=TSD5DyYXJj3ZALatp9r7CyxQRRCFwSrR1pMPxsiCzXA=;
+	s=k20260515; t=1798836193;
+	bh=NWouCOYSMprq9ODhqEjbd13FHjxz15I9kLqFkiswUzk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nC2caXfmraQCHGIj2XMdyTo8fgEgm+So5LcBHchpFdqIF+CfFyJODREVENyCZWxAe
-	 Y/JBLXTIqcavHNg6LanX2tK3kmUJzDLJzuWfSRvI46oEkoGwdqSpPDqDerzveTuaPL
-	 ePlP8/CNPAM7cajBqIjbMvsonkqymlZtIvh8l9sfbgJxu0rMMiOv8XgYHzKZsQy/uw
-	 d8/1wiZxO3WBDnRWwyY4zNziG5cxHefIpXL5Frj1ycK6+yMccqRzApiqd4FrTt1llA
-	 gBpHMtic7l0exlt+Nf9Zph5XBg3SKdFvv8J/QEI9zzcsg38iZY2C4qPgBom4jiJHe/
-	 xSfjC5nZ4Qayg==
-Message-ID: <sashiko-outbox-294993@kernel.org>
+	b=EP2loTD1pWIgJDqnwx/wn6yx6QbrG4xT7JQGokHaD1qYzEMNy5vYiKk/JLyalD4YO
+	 1pP5lI4gFtsr0FnhvzucDmcYTjfh1RxVDaoX6DwuMb9z9bbSzmDxXI5T2QcuNOVrkg
+	 FlJ+x7mld4ewjueDSFtFsWvJ6hAQ0odgoq7HkqdyyMlFHlRVqKoO+yo20T0R7ebkkM
+	 5i7a4TH7wnRJJLBLw/XwEP8x3BhVyhZct5RlmnklJXzLGi6da0rYJ6zVMMdJhs8L+w
+	 4MgKza1cfz+MUe3AFhtx3UAQWNWeKHhrbVvXYW9rEroin6jO7yVgmaipUslVGoh5T6
+	 jOzKf1UfN2Heg==
+Message-ID: <sashiko-outbox-295005@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vhost-scsi: sync RCU readers when freeing workers
+Subject: Re: [PATCH v3 11/12] KVM: selftests: Add nested EPT mode-based
+ execute control test
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuansheng Yang" <0xbeac@gmail.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261231203145.3228893-1-0xbeac@gmail.com>
-References: <20261231203145.3228893-1-0xbeac@gmail.com>
+To: =?utf-8?b?RGVubmlzIFJldcOfd2ln?= <dennis@reusswig.codes>, x86@kernel.org
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20270101-nested-sss-v3-11-ec62e7267cd1@reusswig.codes>
+References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
+ <20270101-nested-sss-v3-11-ec62e7267cd1@reusswig.codes>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,79 +61,72 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 20:32:07 +0000
+Date: Fri, 01 Jan 2027 20:43:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] vhost-scsi: unconditional synchronize_rcu() stall on every fd
-  close
-- [Low] vhost-scsi: Fixes trailer cites 5efd97e6f0c7 instead of
-  228a27cf78af
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: selftests: non-async-signal-safe TEST_FAIL() in
+  sigalrm_handler()
 --
 
-commit 0f66cd9a0a7f6e6e321258d8532717b733114dcb
-Author: Yuansheng Yang <0xbeac@gmail.com>
+commit 616fc384645de17b4e0f32da1ff667e26d5000da
+Author: Dennis Reu=C3=9Fwig <dennis@reusswig.codes>
 
-> vhost-scsi: sync RCU readers when freeing workers
->
-> vhost_scsi_release() calls vhost_dev_cleanup(&vs->dev, false), which
-> skips synchronize_rcu() before vhost_workers_free() destroys the vhost
-> workers.  A concurrent lockless vhost_vq_work_queue() caller can have
-> already fetched vq->worker under rcu_read_lock() and then queue work on
-> the freed worker.
->
-> Pass sync=3Dtrue so workers are only freed after RCU readers complete.
->
-> Fixes: 5efd97e6f0c7 ("vhost: synchronize with RCU readers when freeing wo=
-rkers")
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+KVM: selftests: Add nested EPT mode-based execute control test
+
+This commit adds a KVM x86 selftest for nested EPT mode-based execute
+control (MBEC), verifying supervisor and user instruction fetches under
+different L1 EPT execute permission combinations.
+
+> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c b/too=
+ls/testing/selftests/kvm/x86/vmx_nested_mbec_test.c
+> new file mode 100644
+> index 0000000000000..2a44d8194910c
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c
+> @@ -0,0 +1,233 @@
+
+[ ... ]
+
+> +static void sigalrm_handler(int sig)
+> +{
+> +	TEST_FAIL("L2's instruction fetch did not complete, KVM keeps faulting =
+it in");
+> +}
+
+[ ... ]
+
+> +	signal(SIGALRM, sigalrm_handler);
+> +	alarm(10);
+> +	vcpu_run(vcpu);
+> +	alarm(0);
 
 [Severity: Low]
-Should the Fixes tag point to 228a27cf78af ("vhost: Allow worker switching
-while work is queueing") instead?
+Is it safe to call TEST_FAIL() from sigalrm_handler()?
 
-Commit 5efd97e6f0c7 ("vhost: synchronize with RCU readers when freeing
-workers") only added the sync parameter and kept the existing
-non-synchronizing teardown in vhost_scsi_release().
+TEST_FAIL() calls test_assert(), which uses non-async-signal-safe routines
+such as fprintf(), strerror(), test_dump_stack() (backtrace()/system()),
+and exit().  Because alarm(10) stays armed across vcpu_run(), a guest
+assertion failure enters test_assert() before alarm(0) is reached:
 
-The RCU-protected vq->worker reads without synchronize_rcu() in
-vhost_workers_free() were introduced by 228a27cf78af ("vhost: Allow worker
-switching while work is queueing"), so the current tag omits older stable
-kernels from backport tracking.
+run_test()
+  alarm(10)
+  vcpu_run() -> _vcpu_run()
+    assert_on_unhandled_exception()
+      test_assert()
+      <SIGALRM>
+        sigalrm_handler()
+          TEST_FAIL() -> test_assert()  <-- re-enters libc locks
 
-> diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-> index 8beeff06a7a72..62c4a0edffff0 100644
-> --- a/drivers/vhost/scsi.c
-> +++ b/drivers/vhost/scsi.c
-> @@ -2448,7 +2448,7 @@ static int vhost_scsi_release(struct inode *inode, =
-struct file *f)
->  	mutex_unlock(&vs->dev.mutex);
->  	vhost_scsi_clear_endpoint(vs, &t);
->  	vhost_dev_stop(&vs->dev);
-> -	vhost_dev_cleanup(&vs->dev, false);
-> +	vhost_dev_cleanup(&vs->dev, true);
->  	kfree(vs->dev.vqs);
->  	kvfree(vs->vqs);
->  	kfree(vs->old_inflight);
+If SIGALRM fires while test_assert() is running (for instance while
+addr2line runs in test_dump_stack()), re-entering test_assert() can
+corrupt stderr output or deadlock on non-recursive glibc locks.
 
-[Severity: Medium]
-Does passing sync=3Dtrue here add an unconditional synchronize_rcu() stall
-and an extra vhost_dev_flush() pass to every /dev/vhost-scsi close?
-
-vhost_scsi_open() sets dev->use_worker =3D true before VHOST_SET_OWNER, and
-vhost_workers_free() does not check xa_empty(&dev->worker_xa).  Even an
-open/close that never created any workers now blocks for a full RCU grace
-period.
-
-For active devices, vhost_scsi_release() already flushes all workers in
-vhost_scsi_clear_endpoint() and vhost_dev_stop().  Adding synchronize_rcu()
-and another serial vhost_dev_flush() over dev->worker_xa regresses
-teardown latency linearly across multi-device or multi-VM shutdowns.
-
-At minimum, skipping the sync block in vhost_workers_free() when
-xa_empty(&dev->worker_xa) is true would avoid stalling closes that never
-created workers.
+Using sigaction() without SA_RESTART to set a volatile sig_atomic_t flag,
+looping __vcpu_run() on EINTR while the flag is clear, calling alarm(0),
+and checking the flag in normal context would avoid calling TEST_FAIL()
+from signal context.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231203145.3228=
-893-1-0xbeac@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-nested-sss=
+-v3-0-ec62e7267cd1@reusswig.codes?part=3D11
