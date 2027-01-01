@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835424;
-	b=zQ8PPB98RtxJ4EGDs5qWfGcMyKUl7acKeNVveFG+VS7unPapsRI2qjR5FTIw218mF2zz
-	 7iulskkbIxQ6RXA4z4SKpXJHqq8bSrpEjZ4bP/SLBSShTcy3i6gXravfjdkj47TEBwLGH
-	 zyvRwC40yTTk/RbyVx8HLlc+EdHqfYlIEyi+XNV3Khd32fsI183pteEB++vcLCZBkmAnr
-	 jvia1lRQksxQ49+KjCIgWIyaoWkpqB9kn6udRZIkpHMsNZfSMaMCeKdsCRxn7fxmAdNUH
-	 2f3rLrz4qRfNlpRYhHirnyQYTYfogsLBMEVOIDCeG50Z7LUzQ9cHG0gx1iDkVC5Sp0g==
+	t=1798835430;
+	b=QqXSLaduZ488jbnY7O0GiYw44F6N6MInyx6zFSI/J7IKYLlRID5bd0kCyaViGFLiCRAD
+	 BPQTegJ1HsaPl9Xqe6QuTgFsYKxySgJFuUHR1dyBcU6N5cRMZi9v+J1tzRDQeWvdqIRWH
+	 duLYr9BG9nsgAQF864kMSnNyt4RrIhalp8QWXhsUP0GYtKeGkL9gn6xc/XxdjVWrix1Nd
+	 NepTaWePzIDLq6/z3837hs0sq42Npq6nbvPdAzl1CfgzbGS0QodE+A073eMoyn+11i1Se
+	 Pv1dHJ9yTjnVf97Bhxcl7A71ay93YpkEinIf6kLpNBKBaroNKOfjIvorI9e36iKwNvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835430;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=dmhy/KjCbcDmMDS6/N++XYG3pzuY8YT3ENFG2GfURsk=;
-	b=MSH80QXFTAup4dDpvwMMG5AOa/bzI3e521IbF8bbGd4yzAZ5LE7EllD/oy3PuE3kx21c
-	 HwWU8SiVjbWMqrfuKJV5PQIj6ps83PFGJUgVHnuR2TjQhz8UJGLKOIMPkPSybmDYgnHEn
-	 i5T6DfYzSCX3IcEQdHV/e+2OmfFZx0Rj3ZA4DGKsqYgnfHB2bU87LazNLCqMp+tD9yelT
-	 2zzQbvZfzjGJ9+SDqpdtL2jJ4wRZZwOPxCCUvyZNO9ZtfIzSDroCYaAZdbHTGsiaF0/dg
-	 mGQ9qa50PZ4LMLezxMBTU/nJB0dUQFH043WX9l2DIZYB7amwMZY76IRAC8V0v52watw==
+	bh=TTKbRXIfEWAiMOWoSTRX/LyBVE897+JncyACaOeLjaY=;
+	b=PeKQogHZI7iXjuFF4Q4w/y7HSDUgHVyt6XAJbY4+R/hPuKmSe/GpbISP/ku9+GdbUs8j
+	 HuupVUQxKxxqcaGHtxlJ01DrgTRHdcptr9f9/FovPRL2PVa33Y6i4bdaotljfGKyIK7V+
+	 QkuBg3POxXobLW99OPsXg8F8fGt0FNVnkEs+TCHf5OTi5zMz5fiEYgdhZt44CGrjpATOc
+	 h3tRmmhMZqV0ABZaWEvKTb4BNQqjNqva+eoqV+1O38YjwT0DFFJW/Bb4ofo3IoHeHbcDE
+	 rAuNv+QIwOwtCV/QwNIdhwg6ocWv2yO5rNshbdR9lEIxLChg3XXCj1KBRvPLYy0KDlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=gcdijaun;
-	arc=none smtp.remote-ip=79.135.106.111
-Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b="YsQ+/UbT";
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35ED606A685
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 20:30:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35ED606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B07F606A688;
+	Fri,  1 Jan 2027 20:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B07F606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=gcdijaun
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=YsQ+/UbT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835421; x=1799094621;
-	bh=dmhy/KjCbcDmMDS6/N++XYG3pzuY8YT3ENFG2GfURsk=;
+	s=protonmail3; t=1798835427; x=1799094627;
+	bh=TTKbRXIfEWAiMOWoSTRX/LyBVE897+JncyACaOeLjaY=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=gcdijaunV63CvQgpFseER7Fiz4h/t63LSB8YA6hhTtSvikKvrCZJDEt383/lHRuXr
-	 Tmn3hHVSPeCQM3AEztInRtIquujvb3eQIPifTxakwchnKH7fuEL0XhIIqpahvEtDVv
-	 7ykxinn3iCLVwflF7kW12PW5g/bw3smj+ulnAeXG2s9xOsHRJPJuu5BrAbXpHbRfe+
-	 OQOwUsw2bgrTTgqhGSbrGPyj17HZM2eqInYHFbKQtbR0DzzYwvwPfm4HdMR1btcjpA
-	 AF4b7hpkmNtPPhC1UhObpyoXrX602MO9nk96lZKKaodxcPgfIxdRI+qAWqqb1aLOVS
-	 LsexPZsJ2hQOg==
-X-Pm-Submission-Id: 4k1Fmn03W3z1DDLP
+	b=YsQ+/UbTon8uFprx6chzKjUfMBGKsxT68/cWBUtWgjuCF6UgFnPLr3MKjmyWYHtzH
+	 AAjQANJEYgJCaGfs/ZB9kORowEtZSSAGr+KBzWOQ926EFarbFXucT9TgarI42muJg8
+	 vLD9t1GUF06TI1sE0jDceCD7uSPTry4LLgDRvaPWHn7a566cqK2c+ZrWjxJHcJBqU/
+	 M9QbdMdlz+c0L75LzKwVV7qD2sAyhP/d4ibp4x53HCfiNcqp+PnVxl2Dyi9FV+V7Uy
+	 uj8L72s1YLod2KI6mGqM+zEDHmhnsg3HilDtWckVugrLFj/Mrm+DvS5bb9TxC0MNzi
+	 PFVBvLwZnsG4Q==
+X-Pm-Submission-Id: 4k1Fmw1yr6z1DDL0
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:08 +0100
-Subject: [PATCH v3 09/12] KVM: selftests: Add helpers for nested EPT
- shadow-stack and MBEC tests
+Date: Fri, 01 Jan 2027 21:29:10 +0100
+Subject: [PATCH v3 11/12] KVM: selftests: Add nested EPT mode-based execute
+ control test
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-9-ec62e7267cd1@reusswig.codes>
+Message-Id: <20270101-nested-sss-v3-11-ec62e7267cd1@reusswig.codes>
 References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -79,170 +79,291 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nathan Sawyer <nathan@nathan2.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5757; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=Rk08c5LWllzjQEvqk0bj4g1zq2722Q95uOFe5ARjZrY=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy5QZZ2kwLdbXnvh5PALGmKvLuOk5fnZp3VQ
- cNSGTiE3iqJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMuQAKCRBgbnKEZUxr
- gtg8D/4ldVxWm94BFJKBktOTzJOnU6SnuyXUMeHbRW1nDI+qxQh2eKHEax7aLnki7VPthMqVmxJ
- LGKxaLh+iO1IMNUj/J0yFFpxz8JVvukGCgsK6skklra5O3TBa+6cDvMdXNrx1qkwihIoXUJ3VdM
- PMWVVwaQ/P0Dn3/PcD7NJ+NKI1KgqpnVrdsPzn8BE/vHAKlcrJ4J47Rlg6X7mFxJickUCL/mMji
- B2fPAMXGETI9nKDi6d3ojKx17rDvngF0a4Z+EmdpwK2VAAhyRcFFqqyguQhApSkAv3bMgrCEeAG
- 9tkVuwYgAcNESLNTjQWi0P98TMrXWSIU/lA7FXjqla5wC03Jon3VPR3nPo3XCSL30drBPRzkdL1
- C2uzzYgZytMZDo4fQfRJpPRZDGU6r/mRXqiNJQ60wyN20WYezXXYIPyeQvvg/0M3c2CqeMSt0rj
- dltuUuA0a1ptdG1ZV5LAgtR5yJiRr4K4STUFcdZ1iuqo8x/jwt4qKSZrUZq7Rs/H80pgzvb84nF
- Mx+c9JLmm9FzlxTK/LoEu6xXRVbnYN0xwtMau0Wmzy5+qGlQvjCFzGq3Pz67R/OEmh2m7j8Rldy
- doVoBZJhj81FyPERC52FBwSozapPHOPCszdfp4NrqmlPdVp/tMFCM+gvlGq+0IRPr5PiXtmRDHU
- HaUOXfAifZIgQOg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9124; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=vwvNTdDsRgGW/ie/Am1qBAcfENmh9hHq+Wr4wj3UAMc=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy8eWtuY49xHDSdhrQWyHNzH5t6oFnAP4lZ3
+ 55XDEmtZ1mJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMvAAKCRBgbnKEZUxr
+ giKeD/wPxN3AyuZcxlLpesZlEBW5nlTPeG8PhGB2D/5VU9WBsbgKwsSvBQLAxJ+bhUFusTc9Pux
+ q9eLlTCbpCeaUpOq/uuSb9y5787OUUiM+Ba+xJn4nMrikRZIU/0VRRZZbSTFQTSFjLLPeAImv9T
+ nVF//fxIIvYLESIPv8NvowArPMqgzPVglqyT8aZeDApy0QG2DDEVudVt3+Lx9GYQmeGEJ23VOTk
+ PWo6y05YxVrNp3PTLIayJr1ZLCZspbjredxilxww9bp7oV0CDGtyaucWSHRVZuymiPVpOBLGARk
+ Ui8RnXC4NAMvHwKNPKNo543JFh+il+lwlB+75UKO5C90YgNyKegST4V3tQl+ZhgDpA/KYhqJ+mN
+ 9d5T1etEt3BNY/pn6u6vL1y8vH3OvvmfRyIIWd8cF2EGZdedaX3hK0bBex+hYv+maFrshoIbuqi
+ 8NZ3vq+rUhYa4CGbz0wrfX8C56AKID7EMVMbvaSFlfdfVgZW4a4z1OKXfLSaeItH/8L3UaFIQ1s
+ cR1taatK80JS8+BAM9NBLXg+NFnCLR6VpUM0ivm05nBNRYoDATjvA04U0NpfMlAe2y7RxpXxeca
+ v8Qbd8NF2cS1sH/XjvdxNyWnnHxJk7isYlU+HTmFHWS4vRmcnzPRcP7T0m37+4U6+JnfDrilhlv
+ CY2UmyZ7ekfgQsA==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Add __tdp_get_pte() and __vm_get_pte() to look up the EPT entry of an
-L2 GPA and the page-table entry of a GVA at a given level, declare
-__tdp_map() to map with huge pages, and add the VMX definitions the
-following tests use: the CET VMCS fields and VM-entry and VM-exit
-controls, mode-based execute control, the EPT capabilities for advanced
-VM-exit information and supervisor shadow-stack control, X86_CR4_CET
-and the EPT violation exit qualification bits for user execute,
-shadow-stack access and supervisor shadow-stack page.
+L1 runs L2 with L1 EPT entries that vary the supervisor and user
+execute bits, with and without mode-based execute control, and checks
+that instruction fetches of L2 from supervisor-mode and user-mode
+linear addresses succeed or cause EPT violations with the expected
+exit qualification.  The user-mode cases also fail if MBEC is not
+enabled in vmcs02.
+
+L2 reads the code page before it fetches from it.  KVM then already has
+an SPTE for the page, so the CPU checks the fetch with the MBEC setting
+of vmcs02.  A timeout ends the test if the fetch never completes.
 
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- tools/testing/selftests/kvm/include/x86/processor.h |  7 +++++++
- tools/testing/selftests/kvm/include/x86/vmx.h       | 11 +++++++++++
- tools/testing/selftests/kvm/lib/x86/processor.c     | 14 +++++++++++---
- 3 files changed, 29 insertions(+), 3 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/x86/vmx_nested_mbec_test.c       | 233 +++++++++++++++++++++
+ 2 files changed, 234 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/include/x86/processor.h b/tools/testing/selftests/kvm/include/x86/processor.h
-index 8b3a2f12698a..897cf7351819 100644
---- a/tools/testing/selftests/kvm/include/x86/processor.h
-+++ b/tools/testing/selftests/kvm/include/x86/processor.h
-@@ -93,6 +93,7 @@ const char *ex_str(int vector);
- #define X86_CR4_SMEP		(1ul << 20)
- #define X86_CR4_SMAP		(1ul << 21)
- #define X86_CR4_PKE		(1ul << 22)
-+#define X86_CR4_CET		(1ul << 23)
- #define X86_CR4_LASS		(1ul << 27)
- 
- struct xstate_header {
-@@ -1639,10 +1640,13 @@ void virt_map_level(struct kvm_vm *vm, gva_t gva, gpa_t gpa,
- 
- void vm_enable_tdp(struct kvm_vm *vm);
- bool kvm_cpu_has_tdp(void);
-+void __tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size, int level);
- void tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size);
- void tdp_identity_map_default_memslots(struct kvm_vm *vm);
- void tdp_identity_map_1g(struct kvm_vm *vm,  u64 addr, u64 size);
- u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
-+u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level);
-+u64 *__vm_get_pte(struct kvm_vm *vm, gva_t gva, int level);
- 
- /*
-  * Basic CPU control in CR0
-@@ -1687,8 +1691,11 @@ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
- #define EPT_VIOLATION_PROT_READ		BIT(3)
- #define EPT_VIOLATION_PROT_WRITE	BIT(4)
- #define EPT_VIOLATION_PROT_EXEC		BIT(5)
-+#define EPT_VIOLATION_PROT_USER_EXEC	BIT(6)
- #define EPT_VIOLATION_GVA_IS_VALID	BIT(7)
- #define EPT_VIOLATION_GVA_TRANSLATED	BIT(8)
-+#define EPT_VIOLATION_SHADOW_STACK	BIT(13)
-+#define EPT_VIOLATION_SSS_PAGE		BIT(14)
- 
- bool sys_clocksource_is_based_on_tsc(void);
- 
-diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
-index 8fd97434eee5..cdedee8aa37a 100644
---- a/tools/testing/selftests/kvm/include/x86/vmx.h
-+++ b/tools/testing/selftests/kvm/include/x86/vmx.h
-@@ -61,6 +61,7 @@
- #define SECONDARY_EXEC_ENABLE_PML		0x00020000
- #define SECONDARY_EPT_VE			0x00040000
- #define SECONDARY_ENABLE_XSAV_RESTORE		0x00100000
-+#define SECONDARY_EXEC_MODE_BASED_EPT_EXEC	0x00400000
- #define SECONDARY_EXEC_TSC_SCALING		0x02000000
- 
- #define PIN_BASED_EXT_INTR_MASK			0x00000001
-@@ -80,6 +81,7 @@
- #define VM_EXIT_SAVE_IA32_EFER			0x00100000
- #define VM_EXIT_LOAD_IA32_EFER			0x00200000
- #define VM_EXIT_SAVE_VMX_PREEMPTION_TIMER	0x00400000
-+#define VM_EXIT_LOAD_CET_STATE			0x10000000
- 
- #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
- 
-@@ -90,6 +92,7 @@
- #define VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL	0x00002000
- #define VM_ENTRY_LOAD_IA32_PAT			0x00004000
- #define VM_ENTRY_LOAD_IA32_EFER			0x00008000
-+#define VM_ENTRY_LOAD_CET_STATE			0x00100000
- 
- #define VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR	0x000011ff
- 
-@@ -98,6 +101,8 @@
- 
- #define VMX_EPT_VPID_CAP_1G_PAGES		0x00020000
- #define VMX_EPT_VPID_CAP_AD_BITS		0x00200000
-+#define VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO	0x00400000
-+#define VMX_EPT_VPID_CAP_SSS			0x00800000
- 
- #define EXIT_REASON_FAILED_VMENTRY	0x80000000
- 
-@@ -270,6 +275,9 @@ enum vmcs_field {
- 	GUEST_PENDING_DBG_EXCEPTIONS	= 0x00006822,
- 	GUEST_SYSENTER_ESP		= 0x00006824,
- 	GUEST_SYSENTER_EIP		= 0x00006826,
-+	GUEST_S_CET			= 0x00006828,
-+	GUEST_SSP			= 0x0000682a,
-+	GUEST_INTR_SSP_TABLE		= 0x0000682c,
- 	HOST_CR0			= 0x00006c00,
- 	HOST_CR3			= 0x00006c02,
- 	HOST_CR4			= 0x00006c04,
-@@ -282,6 +290,9 @@ enum vmcs_field {
- 	HOST_IA32_SYSENTER_EIP		= 0x00006c12,
- 	HOST_RSP			= 0x00006c14,
- 	HOST_RIP			= 0x00006c16,
-+	HOST_S_CET			= 0x00006c18,
-+	HOST_SSP			= 0x00006c1a,
-+	HOST_INTR_SSP_TABLE		= 0x00006c1c,
- };
- 
- struct vmx_msr_entry {
-diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
-index ee8a1715d844..1f136c137eba 100644
---- a/tools/testing/selftests/kvm/lib/x86/processor.c
-+++ b/tools/testing/selftests/kvm/lib/x86/processor.c
-@@ -389,13 +389,16 @@ static u64 *__vm_get_page_table_entry(struct kvm_vm *vm,
- 	return virt_get_pte(vm, mmu, pte, gva, PG_LEVEL_4K);
- }
- 
--u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
-+u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level)
- {
--	int level = PG_LEVEL_4K;
--
- 	return __vm_get_page_table_entry(vm, &vm->stage2_mmu, l2_gpa, &level);
- }
- 
-+u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 250a1042e757..05b92a086670 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -148,6 +148,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_exception_with_invalid_guest_state
+ TEST_GEN_PROGS_x86 += x86/vmx_msrs_test
+ TEST_GEN_PROGS_x86 += x86/vmx_invalid_nested_guest_state
+ TEST_GEN_PROGS_x86 += x86/vmx_nested_la57_state_test
++TEST_GEN_PROGS_x86 += x86/vmx_nested_mbec_test
+ TEST_GEN_PROGS_x86 += x86/vmx_nested_sss_test
+ TEST_GEN_PROGS_x86 += x86/apic_bus_clock_test
+ TEST_GEN_PROGS_x86 += x86/apic_id_routing_test
+diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c b/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c
+new file mode 100644
+index 000000000000..2a44d8194910
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c
+@@ -0,0 +1,233 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Nested EPT mode-based execute control (MBEC).
++ *
++ * L1 runs L2, which calls a one-byte RET at a fixed linear address, mapped
++ * as a supervisor-mode or a user-mode address depending on the test; L2 runs
++ * at CPL 0 without SMEP, so it may fetch from either.  L1's EPT entries for
++ * that page vary per test: XS (bit 2, supervisor-executable) and XU (bit 10,
++ * user-executable), with and without MBEC enabled in vmcs12.  With MBEC, a
++ * supervisor fetch is allowed iff XS is set and a user fetch iff XU is set.
++ * Without MBEC, bit 2 alone decides and bit 10 is ignored.  L2 reads the
++ * page before the fetch, so that KVM has installed the shadow EPT entry and
++ * the fetch is checked by the CPU with the MBEC setting of vmcs02.  A denied
++ * fetch must reach L1 as an EPT violation for the code page, with the exit
++ * qualification describing the fetch and L1's permissions.
++ */
++#include <signal.h>
++
++#include "test_util.h"
++#include "kvm_util.h"
++#include "processor.h"
++#include "vmx.h"
++
++#define CODE_GVA 0x38000000ULL
++/* Alone in its 1G region, so the non-leaf EPT entries below the PML4E are its own. */
++#define CODE_L2_GPA 0x80000000ULL
++
++#define EPT_XS BIT_ULL(2)
++#define EPT_XU BIT_ULL(10)
++
++/* Paging attributes of L2's linear address, not under test. */
++#define QUAL_IGNORE (BIT_ULL(9) | BIT_ULL(10) | BIT_ULL(11))
++
++#define QUAL_FETCH (EPT_VIOLATION_ACC_INSTR | EPT_VIOLATION_PROT_READ | \
++		    EPT_VIOLATION_GVA_IS_VALID | EPT_VIOLATION_GVA_TRANSLATED)
++
++struct mbec_test {
++	const char *name;
++	bool mbec;
++	bool xs;
++	bool xu;
++	/* Map the code at a user-mode linear address. */
++	bool user;
++	/* 0 if L2 must reach its VMCALL. */
++	u64 qual;
++	u64 qual_ignore;
++};
++
++static const struct mbec_test tests[] = {
++	{
++		.name = "MBEC, user-executable only: supervisor fetch denied",
++		.mbec = true, .xs = false, .xu = true,
++		.qual = QUAL_FETCH | EPT_VIOLATION_PROT_USER_EXEC,
++	},
++	{
++		.name = "MBEC, supervisor-executable only: supervisor fetch allowed",
++		.mbec = true, .xs = true, .xu = false,
++	},
++	{
++		.name = "MBEC, executable for both: supervisor fetch allowed",
++		.mbec = true, .xs = true, .xu = true,
++	},
++	{
++		.name = "MBEC, not executable: supervisor fetch denied",
++		.mbec = true, .xs = false, .xu = false,
++		.qual = QUAL_FETCH,
++	},
++	{
++		.name = "no MBEC, bit 10 only: fetch denied",
++		.mbec = false, .xs = false, .xu = true,
++		.qual = QUAL_FETCH,
++		/* Bit 6 is undefined without MBEC. */
++		.qual_ignore = EPT_VIOLATION_PROT_USER_EXEC,
++	},
++	{
++		.name = "no MBEC, bit 2 only: fetch allowed",
++		.mbec = false, .xs = true, .xu = false,
++	},
++	{
++		.name = "MBEC, user-executable only: user fetch allowed",
++		.mbec = true, .xs = false, .xu = true, .user = true,
++	},
++	{
++		.name = "MBEC, supervisor-executable only: user fetch denied",
++		.mbec = true, .xs = true, .xu = false, .user = true,
++		.qual = QUAL_FETCH | EPT_VIOLATION_PROT_EXEC,
++	},
++	{
++		.name = "no MBEC, bit 10 only: user fetch denied",
++		.mbec = false, .xs = false, .xu = true, .user = true,
++		.qual = QUAL_FETCH,
++		/* Bit 6 is undefined without MBEC. */
++		.qual_ignore = EPT_VIOLATION_PROT_USER_EXEC,
++	},
++	{
++		.name = "no MBEC, bit 2 only: user fetch allowed",
++		.mbec = false, .xs = true, .xu = false, .user = true,
++	},
++};
++
++static void l2_guest_code(void)
 +{
-+	return __tdp_get_pte(vm, l2_gpa, PG_LEVEL_4K);
++	READ_ONCE(*(u8 *)CODE_GVA);
++	((void (*)(void))CODE_GVA)();
++	vmcall();
 +}
 +
- u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
- {
- 	int level = PG_LEVEL_4K;
-@@ -403,6 +406,11 @@ u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
- 	return __vm_get_page_table_entry(vm, &vm->mmu, gva, &level);
- }
- 
-+u64 *__vm_get_pte(struct kvm_vm *vm, gva_t gva, int level)
++static void l1_guest_code(struct vmx_pages *vmx, u64 mbec, u64 qual, u64 qual_ignore)
 +{
-+	return __vm_get_page_table_entry(vm, &vm->mmu, gva, &level);
++	u64 actual;
++
++	prepare_for_vmx_operation(vmx);
++	load_vmcs(vmx);
++	prepare_vmcs(vmx, l2_guest_code);
++
++	if (mbec)
++		vmwrite(SECONDARY_VM_EXEC_CONTROL,
++			vmread(SECONDARY_VM_EXEC_CONTROL) | SECONDARY_EXEC_MODE_BASED_EPT_EXEC);
++
++	vmlaunch();
++
++	if (!qual) {
++		__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_VMCALL,
++			       "Expected VMCALL, got exit reason 0x%lx, qualification 0x%lx",
++			       vmread(VM_EXIT_REASON), vmread(EXIT_QUALIFICATION));
++		GUEST_DONE();
++	}
++
++	__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_EPT_VIOLATION,
++		       "Expected EPT violation, got exit reason 0x%lx",
++		       vmread(VM_EXIT_REASON));
++	__GUEST_ASSERT(vmread(GUEST_PHYSICAL_ADDRESS) == CODE_L2_GPA,
++		       "Expected GPA 0x%llx, got 0x%lx", CODE_L2_GPA,
++		       vmread(GUEST_PHYSICAL_ADDRESS));
++	__GUEST_ASSERT(vmread(GUEST_LINEAR_ADDRESS) == CODE_GVA,
++		       "Expected linear address 0x%llx, got 0x%lx", CODE_GVA,
++		       vmread(GUEST_LINEAR_ADDRESS));
++
++	actual = vmread(EXIT_QUALIFICATION) & ~(QUAL_IGNORE | qual_ignore);
++	__GUEST_ASSERT(actual == qual, "Expected qualification 0x%lx, got 0x%lx",
++		       qual, actual);
++	GUEST_DONE();
 +}
 +
- void virt_arch_dump(FILE *stream, struct kvm_vm *vm, u8 indent)
- {
- 	struct kvm_mmu *mmu = &vm->mmu;
++static void sigalrm_handler(int sig)
++{
++	TEST_FAIL("L2's instruction fetch did not complete, KVM keeps faulting it in");
++}
++
++static void run_test(const struct mbec_test *t)
++{
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	gva_t vmx_gva;
++	struct ucall uc;
++	gpa_t code_gpa;
++	u64 *pte;
++	int level;
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_guest_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	/* An executable mapping of the code page in L2's page tables. */
++	code_gpa = vm_phy_page_alloc(vm, MEM_REGION_DATA);
++	*(u8 *)addr_gpa2hva(vm, code_gpa) = 0xc3;	/* RET */
++	virt_pg_map(vm, CODE_GVA, CODE_L2_GPA);
++
++	tdp_identity_map_default_memslots(vm);
++	tdp_map(vm, CODE_L2_GPA, code_gpa, PAGE_SIZE);
++
++	/* Leaf: readable, never writable, XS and XU per test. */
++	pte = tdp_get_pte(vm, CODE_L2_GPA);
++	*pte &= ~(PTE_WRITABLE_MASK(ept) | EPT_XS);
++	if (t->xs)
++		*pte |= EPT_XS;
++	if (t->xu)
++		*pte |= EPT_XU;
++
++	/* XU counts only if set at every level; the library leaves it clear in non-leaf entries. */
++	for (level = PG_LEVEL_2M; level <= PG_LEVEL_512G; level++)
++		*__tdp_get_pte(vm, CODE_L2_GPA, level) |= EPT_XU;
++
++	/* A user-mode address needs U/S set at every level of L2's paging. */
++	if (t->user)
++		for (level = PG_LEVEL_4K; level <= vm->mmu.pgtable_levels; level++)
++			*__vm_get_pte(vm, CODE_GVA, level) |= PTE_USER_MASK(&vm->mmu);
++
++	vcpu_args_set(vcpu, 4, vmx_gva, (u64)t->mbec, t->qual, t->qual_ignore);
++	signal(SIGALRM, sigalrm_handler);
++	alarm(10);
++	vcpu_run(vcpu);
++	alarm(0);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++
++	switch (get_ucall(vcpu, &uc)) {
++	case UCALL_DONE:
++		break;
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++	default:
++		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
++	}
++
++	kvm_vm_free(vm);
++}
++
++int main(int argc, char *argv[])
++{
++	bool has_mbec;
++	int i;
++
++	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
++	TEST_REQUIRE(kvm_cpu_has_ept());
++
++	has_mbec = kvm_cpu_has_secondary_exec_control(SECONDARY_EXEC_MODE_BASED_EPT_EXEC);
++
++	ksft_print_header();
++	ksft_set_plan(ARRAY_SIZE(tests));
++
++	for (i = 0; i < ARRAY_SIZE(tests); i++) {
++		if (tests[i].mbec && !has_mbec) {
++			ksft_test_result_skip("%s: MBEC not offered to L1\n", tests[i].name);
++			continue;
++		}
++		run_test(&tests[i]);
++		ksft_test_result_pass("%s\n", tests[i].name);
++	}
++
++	ksft_finished();
++}
 
 -- 
 2.53.0
