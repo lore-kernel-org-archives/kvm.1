@@ -1,55 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795759;
-	b=1Qw6QTEy65MHS9xm9cA0qDvTbf84KPuqKpwpVhW0oU4b84R1vTCutWvm+OfBDcWa2LG7
-	 Pt3Wiw47raMHANadZ/JOO9OM5+UeU/0EhW4G+l/QapZcTuCEvVNCUbvU1biPr0y5guxsT
-	 g06VxOcEbbWSwboRs0rCEx9RyumLh19LCyI/c1smvN0VfNu+FPOqKWFxHsTxAgVOnG2NT
-	 gb3J6nucsrBj9jJBKsrmQl+ScvWfN+Cp+hOWnIiOIN80hCuuLqGT/uVtxbeAh7C0aUxwt
-	 Fs5OWLb7nA9kZIj4faVB+q/zQpaxpH9662aTI2yCEDeGf/rG1UeZG0eKJBtMr+20fhQ==
+	t=1798800143;
+	b=5CWdCPwEnUQEPuUfJQbtk1tTySCcB2HZUdINnDdhNhkBVvgMLb4fqD2J7/1HZJ7SxEmG
+	 6YAzqUNyQEpTah1ou2TaQL8hwM7jog6Pl5La5wkhTt+xjNEHIbat8FZ0/t3BUciOp6ZZs
+	 6l2lNw1PSg8/hvyhigWzW10YEwSi64PaiOsLJZEb1F9W1feb1WqkCKxXXQoPqxYe3Up7+
+	 YqbNAdbMvfqwj44bdqCpXqdgS8Tl2UKnX/sT1IhShLSnkajqmYcMqeMafRJOJr602awuF
+	 ub9FVNVW6ZFCUR3SUbdCUSDJjdQi4Suvlin1NK52UfZs4qktlzRCUwouML7ZxWbJikg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795759;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
-	b=suLlIDR88xFMZSx7ENwgJfSucYvKyaj+BdqnLOIYGu6MUWLDAbuxM3mgwcm/X70zymbR
-	 xTPx1IG7tJhEZ8jA91CawT7PUaYu1vgNVD6CyZ/nXPkp8uRfmzathPSXPSkXUI3e8nLjE
-	 +dDOE9Abx/INMpnyBmRqSt3DnRQaI3yyvKTZ3bordTNdHvb1BSSBk4ZrJJzIARFAoXhhf
-	 iJPGWXPRkU2Otdw8G6Mm3iJKJejhy8K1iUwImUFRdZHLqJtYq5YTEJ53Ko2xQcbMvaIdD
-	 kDZUZCuZWBMGAwy/0MactRQhRllQYqKuid9/39tBg2rNemYGjFeoUsFWUMdYYoewkrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800143;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=wK1Mkc7CXh3DCKcJ+Mndbqfayj0uT1Ut/ZhFVY4nGm4=;
+	b=1+J6y7kGNjR8pJzueoBWot8Du4wunyRmybUsZs2tnP3BwDLrp61OeNo4ogcGGbBWeGnE
+	 FRzWT4Lgu+uAPfWAuxp8GBq2Xgm4RrvHBYdVucAM3FTrM7OP1RF7/19bEW5dVCXW+qzct
+	 W20da6G7u0/LiPEv+HSA6Me6WMyFKqXpS9AQCFv5QTjfLwQtoe8QaAcFx0XpNI2bYxeO3
+	 MsnSwzXV0iQj9xGoOkwZWR2DRqC4dLFlWMYqqPSe2QnlFvs6LxgTAQa9KURH1Grab+c59
+	 6YBwD8vl+H6Pq5b0mVYky9OE/XNVPRWbCpPVHusmuxA8JBfOfOjy5N0FJW+MLyWYA6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XInK0/o6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4824606A31F
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08662606A31F;
+	Fri,  1 Jan 2027 10:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwr5dcMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51FD41F000C4
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 09:29:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XInK0/o6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71AB91F000C4;
+	Fri,  1 Jan 2027 10:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798795759;
-	bh=fsehkeEuAC5e5jclO2MlNGkfzKSq43sAyHp1q7zqsL8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Uwr5dcMQ7Fp6yTTyi4DZ/SXcHLiAN5ceuoKIU2O2Ubvo6K6PEbzPsOtlGDAIK6PSW
-	 GwhYaYUA1sZ1Gb9vRtCMqpFjJhcw9SwZWSVSc3T8U1JlXRUqn4fK2TK6u4KJ5GJDgJ
-	 JrcjJFusZAI8g2J0TAi0PnZHMmsg/Q+qWTkAR8lhcKM6Xc9bk4qpv4POKP/9nrZSdq
-	 2QLDuedIc1A5HBg9aeN91JZ1P+cd11UID7rc34U2zFxoeyXnhgrF+yM1v0sld02Qpd
-	 D/UoZS6sChmmHCXuTyvgJO3zGaHkRSumSrbsUuF8j/0Eok7p6drSAe8rkVouZ4xlCQ
-	 0oMdixehTs28Q==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59f8a10782so992886766b.2
-        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 01:29:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErElBGaC53FXEZZksOqUKCTnybg/3MUOy3YMAiKPvpn0FlaGtHD2Vs/dzzZEWjyBSN+Fjos=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnENqw/ED9rEgrva46MDNITV1iVn6aj9yioUZeg534RgnZVAaB
-	KIo6hiXpRQVF7KeOq7FeDXAMUEXSHKqdClPKhFedMYZuZ+/A+ffPBFs/URl/5rkN6tOlRCBczIb
-	YmI27ZC39ZVpo4mbKiFB0zCFuXeKjQrs=
-X-Received: by 2002:a05:6402:a6c2:10b0:6da:7d63:98f2 with SMTP id
- 4fb4d7f45d1cf-6da7d63a208mr6014369a12.29.1798795758054; Fri, 01 Jan 2027
- 01:29:18 -0800 (PST)
+	s=k20260515; t=1798800142;
+	bh=wK1Mkc7CXh3DCKcJ+Mndbqfayj0uT1Ut/ZhFVY4nGm4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XInK0/o6N51xPN7MFXbdtdKOlx9uzTZrdcAz+7vSN7IJpwg0DUrXX5e0P5svJ0tGn
+	 l+Ka8G750PwkqL8Hz1NkD5FKiw0eZlaq951IF3lDO+rVnE5CMROa19BNofwe1SJeje
+	 UHaq1hzqlAjHBVeUdAeM3kpc1GFF2vZfoegnKAlM9EQUTG84ApxKCzM1eEEJrcl97R
+	 WiJp2lQOf5Ky3CgOgW2LwL/XUSxWa+pLKbvlgrc6pta0uyhuLxNfR604Aehxk+tTnp
+	 VKkbq/xjSHbxUh+czo6s189R6JfoISl5QhTqzCwL3PdUadEHyKth51pQXUrhVjIGJI
+	 fSQ9emQBh/J1A==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xja5P-0000000GqzG-486C;
+	Fri, 01 Jan 2027 10:42:20 +0000
+Date: Fri, 01 Jan 2027 10:44:15 +0000
+Message-ID: <87ld54fm2o.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Wei-Lin Chang <weilin.chang@arm.com>
+Cc: kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Jia He <justin.he@arm.com>
+Subject: Re: [PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
+In-Reply-To: <lrt2v23tr2xexbo2gwdie5pturoi3fols75diqbppom4wlypid@fqmg45esztqh>
+References: <20261218145455.3631025-1-maz@kernel.org>
+	<20261218145455.3631025-2-maz@kernel.org>
+	<lrt2v23tr2xexbo2gwdie5pturoi3fols75diqbppom4wlypid@fqmg45esztqh>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,82 +78,165 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261229081811.3406003-1-maobibo@loongson.cn> <20261229081811.3406003-3-maobibo@loongson.cn>
-In-Reply-To: <20261229081811.3406003-3-maobibo@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 1 Jan 2027 17:29:06 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
-X-Gm-Features: Aa3M54oLQdM7_zteTsAmNor2nkWm8WUhpY1LElG72_BmXfhWR7jK8xS-766Aqp8
-Message-ID: <CAAhV-H7Li0OKvgOqD21wk_vEqrjCQAqH85SWU25mONZyjaVqxA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/5] LoongArch: KVM: Open-code kvm_flush_range() in kvm_arch_flush_shadow_all()
-To: Bibo Mao <maobibo@loongson.cn>
-Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, cui.tao@linux.dev, Tao Cui <cuitao@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: weilin.chang@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, sascha.bischoff@arm.com, justin.he@arm.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hi, Bibo,
+On Mon, 28 Dec 2026 23:19:38 +0000,
+Wei-Lin Chang <weilin.chang@arm.com> wrote:
+> 
+> Hi Marc and Sascha,
+> 
+> On Fri, Dec 18, 2026 at 02:54:47PM +0000, Marc Zyngier wrote:
+> > From: Sascha Bischoff <sascha.bischoff@arm.com>
+> > 
+> > KVM masks host delivery of the timer PPIs when it loads a vCPU on a
+> > vGICv5 platform so that the timers can signal the guest directly using
+> > DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
+> > descriptor lock while the scheduler holds the runqueue lock. Lockdep
+> > can combine this with the opposite dependency from a device IRQ's
+> > affinity notifier because the two descriptors share a lock class.
+> > 
+> > The guest's hardware timers are already disabled in timer_save_state()
+> > and the host uses a separate PPI for its timer. Therefore, we can
+> > leave the guest timer PPIs masked on vGICv5 put.
+> > 
+> > A GICv3 guest on the same host needs its timer PPIs enabled for host
+> > delivery, and thus we unmask them again when entering a vGICv3-based
+> > guest. The existing Active update leaves the Enable bit alone, so
+> > unmask each PPI after restoring its Active state on GICv3 vCPU load.
+> > This removes the timer descriptor lock acquisition from schedule-out.
+> > 
+> > Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
+> > Reported-by: Jia He <justin.he@arm.com>
+> > Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
+> > Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+> > Signed-off-by: Marc Zyngier <maz@kernel.org>
+> > ---
+> >  arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
+> >  1 file changed, 24 insertions(+), 12 deletions(-)
+> > 
+> > diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> > index b2c5ba499aa5a..93111161b7d39 100644
+> > --- a/arch/arm64/kvm/arch_timer.c
+> > +++ b/arch/arm64/kvm/arch_timer.c
+> > @@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
+> >  
+> >  	if (kvm_vcpu_is_blocking(vcpu))
+> >  		kvm_timer_blocking(vcpu);
+> > -
+> > -	if (vgic_is_v5(vcpu->kvm)) {
+> > -		set_timer_irq_phys_active(map.direct_vtimer, false);
+> > -		if (map.direct_ptimer)
+> > -			set_timer_irq_phys_active(map.direct_ptimer, false);
+> > -	}
+> >  }
+> >  
+> >  void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
+> > @@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
+> >  static int timer_irq_set_irqchip_state(struct irq_data *d,
+> >  				       enum irqchip_irq_state which, bool val)
+> >  {
+> > -	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
+> > -		!irqd_is_forwarded_to_vcpu(d) ||
+> > -		(kvm_vgic_global_state.type == VGIC_V5 &&
+> > -		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
+> > -
+> > -	if (passthrough)
+> > +	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
+> >  		return irq_chip_set_parent_state(d, which, val);
+> >  
+> > +	if (kvm_vgic_global_state.type == VGIC_V5 &&
+> > +	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
+> > +		int ret;
+> > +
+> > +		/*
+> > +		 * A GICv5 guest may have left the PPI disabled on
+> > +		 * this CPU. Set its Active bit to val before setting
+> > +		 * the enable bit (unmask) so the host can receive
+> > +		 * timer interrupts for the GICv3 guest.
+> > +		 */
+> > +		ret = irq_chip_set_parent_state(d, which, val);
+> > +		if (ret)
+> > +			return ret;
+> > +
+> > +		irq_chip_unmask_parent(d);
+> > +		return 0;
+> > +	}
+> > +
+> > +	/*
+> > +	 * Use the IRQ mask to emulate Active for the remaining
+> > +	 * forwarded timers. This also suppresses host delivery for
+> > +	 * timers using DVI on GICv5.
+> > +	 */
+> >  	if (val)
+> >  		irq_chip_mask_parent(d);
+> >  	else
+> 
+> As a person new to this part of the code, it took me a very long time
+> to understand this change. In particular I saw:
+> 
+> phys_active |= vgic_is_v5(vcpu->kvm);
+> 
+> And wondered why we would want to unconditionally set active when doing
+> vGICv5. Only to find out later it's for masking physical DVI'd PPI.
+> 
+> Like this comment describes, while it's the same piece of code, its
+> meaning changes base on the calling context (sw active state emulation
+> vs GICv5), and this patch is adding more complexity.
+> 
+> You already know all the above :), but IIUC the original idea of the
+> extra timer domain is to hide the active state emulation from other
+> parts of KVM, whereas disabling physical DVI'd PPIs before entering the
+> guest is what KVM explicity wants to do. So I'm wondering if this could
+> be a good opportunity to reconsider the original proposal ([1]) of
+> having a set_timer_irq_phys_masked(), and leave the extra timer domain
+> solely for sw active state emulation. If that's done this fix can become
+> very straightforward.
 
-On Tue, Dec 29, 2026 at 4:18=E2=80=AFPM Bibo Mao <maobibo@loongson.cn> wrot=
-e:
->
-> Open-code kvm_flush_range() in kvm_arch_flush_shadow_all(), this is a
-> pure code movement with no functional change, in preparation for
-> subsequent improvements.
-kvm_flush_range() has two callers: kvm_arch_flush_shadow_all() and
-kvm_arch_flush_shadow_memslot(). You open-code
-kvm_arch_flush_shadow_all() and then both kvm_arch_flush_shadow_all()
-and kvm_flush_range() are improved later. So why not also open-code
-kvm_arch_flush_shadow_memslot()?
+I really don't think reusing the old design is the right thing to do.
 
-Huacai
+The whole point of using irq domains is to introduce an abstraction
+that allows the overall handling of the timer state machine to be the
+same irrespective of the underlying irqchip.
 
 >
-> Signed-off-by: Bibo Mao <maobibo@loongson.cn>
-> Reviewed-by: Tao Cui <cuitao@kylinos.cn>
-> ---
->  arch/loongarch/kvm/mmu.c | 26 +++++++++++++++++++++++++-
->  1 file changed, 25 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-> index c79db04718d2..9432d0b2d6b6 100644
-> --- a/arch/loongarch/kvm/mmu.c
-> +++ b/arch/loongarch/kvm/mmu.c
-> @@ -491,7 +491,31 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
->
->  void kvm_arch_flush_shadow_all(struct kvm *kvm)
->  {
-> -       kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
-> +       int ret;
-> +       kvm_ptw_ctx ctx;
-> +       struct list_head *pos, *temp;
-> +
-> +       ctx.ops =3D kvm_flush_pte;
-> +       ctx.flag =3D _KVM_FLUSH_PGTABLE;
-> +       kvm_ptw_prepare(kvm, &ctx);
-> +       INIT_LIST_HEAD(&ctx.list);
-> +
-> +       spin_lock(&kvm->mmu_lock);
-> +       ret =3D kvm_ptw_top(kvm->arch.pgd, 0, kvm->arch.gpa_size, &ctx);
-> +
-> +       /* Flush vpid for each vCPU individually */
-> +       if (ret)
-> +               kvm_flush_remote_tlbs(kvm);
-> +       spin_unlock(&kvm->mmu_lock);
-> +
-> +       /*
-> +        * free pte table page after mmu_lock
-> +        * the pte table page is linked together with ctx.list
-> +        */
-> +       list_for_each_safe(pos, temp, &ctx.list) {
-> +               list_del(pos);
-> +               free_page((unsigned long)pos);
-> +       }
->  }
->
->  void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_sl=
-ot *slot)
-> --
-> 2.39.3
->
+> If you think this is worth doing, I'm happy to do the work.
+
+If you think the abstraction isn't the correct one, I'm more than
+happy to entertain something else. But something that peppers GICv5
+checks all over the place like [1] did is not something I'm prepared
+to entertain.
+
+> 
+> (PS: besides the original enable/disable_percpu_irq() implementation, I
+> find implementing IRQCHIP_STATE_MASKED for
+> gicv5_ppi_irq_set_irqchip_state() and using that pretty clean too.)
+
+The problem is that we have multiple ways of masking the host
+interrupt. MASKED and ACTIVE both "mask" the physical interrupt, but
+ACTIVE also deals with HW deactivation, something that we heavily rely
+on for v2/v3.
+
+In any case, if you want to see something different, please post a
+patch.  Just be aware that this is both complex and fragile.
+
+Thanks,
+
+	M.
+
+> Thanks,
+> Wei-Lin Chang
+> 
+> [1]: https://lore.kernel.org/all/20260317113949.2548118-30-sascha.bischoff@arm.com/
+> 
+> > -- 
+> > 2.47.3
+> > 
+> 
+
+-- 
+Jazz isn't dead. It just smells funny.
