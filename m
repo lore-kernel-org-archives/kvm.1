@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836250;
-	b=P5sVEHJ6GjOmnyV9K0U3OV5nXO63mGpZqZeXoZksbRtvAZ5IoZC9cJC45Vl9c1xzKkhl
-	 LV52O9a7OlLo46VHcWJGrEEWbk7BBOn13Jk/D77203abT6y5cxmhlvrn10QNv+Wyokicd
-	 2P4ndS6tJZm2Io59G+wYftsOya4HiIt05PsN+yZvQIc1DdjUI+sdJOmJvdffhbMKsD68c
-	 PJJKCUgdwzGjcQwvl4qXjpSdQcMsuHODDSuAZJz2wAvHBUlJP0owdiDcq5WjMzJUiT/i6
-	 oLeM+Yqgxyabwn2QGeZpZ49hsSUHk2lxDrkae6aAsnJcRXQAK6iHl1jSVvM3W7NRVug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836250;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BZKLgFosuSd7MXAwbhNFwGLtPulCxef6CveWlfvoaxg=;
-	b=cl2RLrCaq/St0UfHuYWaismwSqc6RZCi3m05YbxNfH+yg7j1bsUxPfvBvaRvt7TxcAUY
-	 2d9JmE1GQyvqsXHxXdQLhZeUa9as13vd6e80aPSDqvVwMN4IHxkvcVRngqCtfocNEnfJl
-	 5evwRvEPQt1l3LhnAd9L9JZh0e4iR6RyB+83W2NI6iR4sSfd82SsG4zjLfrXqC0RVfl4s
-	 qVahzpPO6BL70SasptB61Pb73Ppk+EZuy/+/t229uE3H3IK8gmin3IkHrCLRwy/cx+SGX
-	 ps6QUifT5FFqybrhbdGgolWXM+bBupxLR0B/121EJTgz0whxPhnELYi3ySeJEiOwIUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyhUokox;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798840096;
+	b=Id+WvckN2o8jOMpRl8U4W/jRTVEYSDCLPGB9zeiANOYDbGeqyYkNgj5UpllG9LX5SmHE
+	 xiZjPWunsZYV32087LlDFwxIWZ1ejicvacvy14vEhziln+wd+jCgduVZtIgVXC6kti3NN
+	 j4cFKta1uHpCPSTY4BdZFBFnBDiJa1fZ2tPeVjXCQ674LTmblu21LUCvdsXaaLIKuZl6x
+	 dIsx6RDemkblyxN9kzsrtJWo8i1NBUfvuWSHpMhZsskxbT6ELxweDt/nCCpOVazXL0TNx
+	 42IUbffq8hOYX7xRuxRJIsWpTIIeeqTbnAszXKtx5xX9HLIGVTvkF4MRtMBN+896qJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798840096;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DQ0S4L9ySP/vATnfZcqJbVhCxxWIcgVwITMa5JVndSw=;
+	b=yo5ffC7a2t+btCJhZGAQDkCabZ681f/pI+E0zsWtTKCrzN51hdoLVg+E1kI0G2L0fqcf
+	 PQjJYMCKcOgU/ZMk9x+FAJ4i0sCIzoUqCkw+kzXUw0mbiE0vzQlOs/Yp8cZU44YDYpENL
+	 n5zS3JTcUA3Fa2QP5WHasWiuxTijoT17O5hT6rr5bEshVWimQ0ZBZnzu1APMAhMAXaF7A
+	 Klxqdd1EWngHI2bV+OpYwEKD81cfYePG22GNEA+6RshjJnfAQSlnKzwO7gc6S2th9xsf4
+	 IiU/hcHdUq1oT1SNQOhLYV7vmIZ7GvDZFBBikB9n8RQRMkzc9qCIO+VdtANUVZdzw7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoCHoEOE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77272606A31F
-	for <kvm@vger.kernel.org>; Fri,  1 Jan 2027 20:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7002B606A31F;
+	Fri,  1 Jan 2027 21:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyhUokox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2851F000C4;
-	Fri,  1 Jan 2027 20:44:09 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoCHoEOE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798840096;
+	b=Pl5FYomFEMGtAO/lzkgaFTLFucL0JhfreZypc7Yr+teM9lLcE74qD/jZ+nTgJMc5wUBf
+	 vet4ij+4UXrjzwHwp0qUno8UJQ8QiVeEaHhZdeHgKO2sSqvK8wjgEaxSMyQPWTPqYWX2n
+	 8oY82yE0BpKxu59KIFWWBi6hvqtTh5JdBdITzvea9RmEuQwt+eBZdjOZ9QwzhF+GE8u+B
+	 h/WR2pyH46scq2yikEThBGndSuP2JhxstKPDSiemGn4w7g1PzKQoI3leQGSQ1kbgL4GFR
+	 cBj6lOkxVm3ptfUxLh39OwQHc++ctzKhjrcbTvRBSuD0N0Dm0rp2pYxeuXK5k2cPB6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798840096;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DQ0S4L9ySP/vATnfZcqJbVhCxxWIcgVwITMa5JVndSw=;
+	b=dakpkG8XTIx990cVTiOu7hEntiXE8o3muHFP6tY4nm2DtIGHujrOg/uZ9HDf9+d41IXb
+	 GqR2orizmO7pDNqArinhpRUDVIoQxvTHKnpJHpYJ6DIHykmfLQm1sUrsf5wpS8WKB2hn4
+	 +RyM5w+nuOgTTD41IQcD0ub5Ln7RZIbnWJd9k/d3yyTEZEeqZZeFX7nSpjRhtPwp8NJFu
+	 L4WFFX3plg4zjo8v31kwmoPtydrrswaWvdruooq9lDpeqnxLJVVAXkIHQTQl3XYT7QNHW
+	 UjukU57mwSR4PGvvw9aJUaQSNMkCbEH/f5BCGlw3mqe/6EmkUXCr2YdoyFvUE8LCypQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CD981F000C4;
+	Fri,  1 Jan 2027 21:48:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798836250;
-	bh=BZKLgFosuSd7MXAwbhNFwGLtPulCxef6CveWlfvoaxg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TyhUokoxhr3AwdsRt0RWR4uCmr/xmo33z+Fct3/py1S0g1L0ZAdAf30XG89g72J9q
-	 78HX1S1o9CuT2ygtcx94s4N7E5zWMlRpV329tsGQbrvdS9LdtfgclLYEKi19KHBYCF
-	 /jogkXPYJtOCZm+UmvC3DC4c8wInhUp+zU/VsVA0FaRltzszArcwUZZ03TKRnUZWUF
-	 ihNvHhkGCOxyVPjj1KGbCORjdcd6bP9kvt22tlpn4lObWG4RMOWg6tDNEE7pK97/9Z
-	 yzbTG47G5nE1ob0WrlrQTCD7hIyi0hyb/5qnNzab4leizZzApB2d8QqUt/gxyNfvY1
-	 vOoLAdwqgzg7A==
-Message-ID: <sashiko-outbox-295007@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/12] KVM: x86/mmu: Handle the EPT supervisor
- shadow-stack bit like a write bit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RGVubmlzIFJldcOfd2ln?= <dennis@reusswig.codes>, x86@kernel.org
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20270101-nested-sss-v3-6-ec62e7267cd1@reusswig.codes>
-References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
- <20270101-nested-sss-v3-6-ec62e7267cd1@reusswig.codes>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798840095;
+	bh=DQ0S4L9ySP/vATnfZcqJbVhCxxWIcgVwITMa5JVndSw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BoCHoEOEvPRlI+q38N74cZ4cgp9jpIWG2wApjLEa3k+ZpReKCsTRWtisB5far7/J+
+	 7KGEJg+7ddrnSo4gfhfZ2W8twWXYd1ZbZ+NuiMc4RCN/sT6Y6xPwIMsF7VaTS8/w9M
+	 SS484qVSrxTY/O/X8FVay/2LKRydj2re8gG2VpslIv6taS9yUeB/XWXT9JRuVMVAwq
+	 ZQJzqKY5L2vWoA3cYzK22BwqLubg9dSOyIcV/PWOBZkX2qgEqoVE6ZZZ0MXx0/CP++
+	 HtHpq7e9NB7xuMKsc+9bCMle1ViFSOwpl+Tdj3+jRQ3dtD3KkNYNM1LPRGAEaYIrbQ
+	 J8QZMtl4ExY8Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CB908551E6;
+	Fri,  1 Jan 2027 21:48:14 +0000 (UTC)
+From: Chenrui Zhang via B4 Relay <devnull+zzhou5797.gmail.com@kernel.org>
+Subject: [PATCH 0/2] KVM: nVMX: Expose Pause-Loop Exiting to L1 hypervisors
+Date: Fri, 01 Jan 2027 22:46:00 +0100
+Message-Id: <20270101-s2-send-v1-0-2622d92a7641@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,118 +83,85 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 20:44:09 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvCVNxeRSxKB2NR0kEk4t0Vy
+ y/5z7lAyDMJ1NEFng4WXlxAGkfQT8aNpNgGAyaYp4ilElRCzqouM7rKdGIL0hDq1dPA5/fUtL9
+ l72bqt3cO9/0A/xpct2sAAAA=
+X-Change-ID: 20261228-s2-send-b4a39430d7e3
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Chenrui Zhang <zzhou5797@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798839960; l=2708;
+ i=zzhou5797@gmail.com; h=from:subject:message-id;
+ bh=bHtk+Selcwf4WBoRppZ3nLjr12gjDBh+oUw69jZACQc=;
+ b=qtxm85Z9GVoJjbd6vS7Q1crEC61yAxTIadJfEm1ZSXKvuimeOPykzg94JGgLrqHLqHcaTQA8n
+ PtX7ongPGe1Ci0dI4EOcWvjiXbIDeT++a6N7/gSrZrdEot56EHH5t/o
+X-Developer-Key: i=zzhou5797@gmail.com; a=ed25519;
+ pk=lYObAy4s7Qrka8qQxVL+lip89k4vbt2ppKqA+L3XZYg=
+X-Endpoint-Received: by B4 Relay for zzhou5797@gmail.com/default with
+ auth_id=2022
+X-Original-From: Chenrui Zhang <zzhou5797@gmail.com>
+Reply-To: zzhou5797@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kvm: x86/mmu: torn 64-bit SPTE update in __rmap_clear_dirty()
-  on 32-bit x86
-- [Medium] KVM: x86/mmu: make_spte() misses is_sss_spte(old_spte) before
-  unsync check
---
+Expose Pause-Loop Exiting (PLE) to L1 hypervisors when hardware PLE is
+present, so that L1 hypervisors (e.g. KVM, or any hypervisor not using
+eVMCS) can detect and yield spinning L2 vCPUs under overcommit.
 
-commit 81b98576a885bae7e76c7e4c03bf3d1e00ecd050
-Author: Dennis Reu=C3=9Fwig <dennis@reusswig.codes>
+Patch 1 adds PLE_GAP/PLE_WINDOW to vmcs12 using existing padding (no
+layout/ABI change), gates the fields on hardware PLE, takes the PLE
+control solely from vmcs12, and keeps L0's adaptive PLE window updates
+from clobbering L1's PLE_WINDOW in vmcs02.
 
-KVM: x86/mmu: Handle the EPT supervisor shadow-stack bit like a write bit
+Note the one user-visible change for L2 guests whose L1 does NOT enable
+PLE: vmcs02 previously inherited L0's PLE control but with PLE_GAP=0
+(KVM never initialized it for vmcs02), so L0's PLE never generated
+VM-Exits for L2.  Dropping the inherited control loses no L0 PLE exits,
+but it does change PAUSE latency on at least some CPUs.  On an
+i9-13950HX, 50M PAUSE iterations in such an L2 took ~880ms with the
+inherited control vs. ~3040ms without it (bare metal: ~3040ms), i.e.
+L2 now gets native PAUSE latency.  Patch 1's changelog has the details.
 
-This commit updates KVM's x86 MMU to handle the EPT supervisor
-shadow-stack bit (VMX_EPT_SSS_MASK, bit 60) like a write bit during SPTE
-creation, write-protection, dirty-log clearing, access tracking, and
-prefetching.  It also adds ACC_SSS_MASK to propagate this permission from
-guest page walks.
+Patch 2 adds vmx_nested_ple_test, covering 32-bit PLE_GAP/PLE_WINDOW
+VMWRITE/VMREAD, PLE VM-Exits from an L2 PAUSE loop, preservation of the
+fields across KVM_GET/SET_NESTED_STATE both in L1 root mode and while L2
+is active, and no PAUSE VM-Exits being reflected once L1 disables PLE.
 
-[ ... ]
+Testing (kvm-x86/next 692aec42b449, as L1 kernel in QEMU on an
+i9-13950HX host; upstream KVM doesn't expose PLE to its own L1, so the
+L0 used for the PLE runs carries an equivalent PLE patch):
+- PLE-exposing L0: vmx_nested_ple_test SKIPs on unpatched next and
+  PASSES with this series; vmx_msrs_test, vmx_apic_access_test,
+  vmx_apicv_updates_test, vmx_invalid_nested_guest_state and
+  vmx_preemption_timer_test PASS.
+- Stock L0 (no PLE): vmx_nested_ple_test SKIPs; the above existing
+  tests PASS.
+- The PAUSE latency numbers above were measured on the bare-metal host
+  with an ad-hoc test (not part of this series).
 
-> diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-> index 8055283abbfab..3031f0bc60cb7 100644
-> --- a/arch/x86/kvm/mmu/mmu.c
-> +++ b/arch/x86/kvm/mmu/mmu.c
+---
+Chenrui Zhang (2):
+      KVM: nVMX: Expose Pause-Loop Exiting to L1 hypervisors
+      KVM: selftests: Add nested VMX Pause-Loop Exiting test
 
-[ ... ]
+ arch/x86/kvm/vmx/nested.c                          |   7 +
+ arch/x86/kvm/vmx/vmcs12.c                          |   5 +
+ arch/x86/kvm/vmx/vmcs12.h                          |   6 +-
+ arch/x86/kvm/vmx/vmx.c                             |   2 +-
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/x86/vmx_nested_ple_test.c        | 144 +++++++++++++++++++++
+ 6 files changed, 163 insertions(+), 2 deletions(-)
+---
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+change-id: 20261228-s2-send-b4a39430d7e3
 
-> @@ -1419,8 +1419,7 @@ static bool __rmap_clear_dirty(struct kvm *kvm, str=
-uct kvm_rmap_head *rmap_head,
-> =20
->  	for_each_rmap_spte(rmap_head, &iter, sptep) {
->  		if (spte_ad_need_write_protect(*sptep))
-> -			flush |=3D test_and_clear_bit(PT_WRITABLE_SHIFT,
-> -						    (unsigned long *)sptep);
-> +			flush |=3D spte_write_protect(sptep, false);
->  		else
->  			flush |=3D spte_clear_dirty(sptep);
->  	}
+Best regards,
+--  
+Chenrui Zhang <zzhou5797@gmail.com>
 
-[Severity: Medium]
-Can replacing test_and_clear_bit() with spte_write_protect() here cause a
-torn 64-bit SPTE update on 32-bit x86?
 
-On 32-bit x86 (!CONFIG_PREEMPT_RT), kvm_rmap_age_gfn_range() runs without
-kvm->mmu_lock and saves R/X/XU in spte_high via cmpxchg64().  Now
-__rmap_clear_dirty() calls __update_clear_spte_slow(), which splits the
-write into an xchg() of spte_low and a plain store to spte_high:
-
-CPU0                              CPU1
-__rmap_clear_dirty()
-  spte_write_protect()
-    __update_clear_spte_slow()
-      xchg(&ssptep->spte_low, ...)
-                                  kvm_rmap_age_gfn_range()
-                                    mark_spte_for_access_track()
-                                    cmpxchg64(sptep, ...)
-      ssptep->spte_high =3D ...      <-- clobbers saved R/X/XU bits
-
-CPU0's stale store zeroes the saved access-tracking bits.  For a direct
-EPT guest with eptad=3D0, the next write fault in fast_page_fault()
-restores saved_bits=3D0 with PT_WRITABLE_MASK set, installing an R=3D0, W=
-=3D1,
-X=3D0 EPT leaf that causes an EPT misconfiguration and kills the VM.
-
-[ ... ]
-
-> diff --git a/arch/x86/kvm/mmu/spte.c b/arch/x86/kvm/mmu/spte.c
-> index 5fc27e9733b38..6f4a838f20879 100644
-> --- a/arch/x86/kvm/mmu/spte.c
-> +++ b/arch/x86/kvm/mmu/spte.c
-
-[ ... ]
-
-> @@ -271,11 +272,16 @@ bool make_spte(struct kvm_vcpu *vcpu, struct kvm_mm=
-u_page *sp,
->  		 * guaranteed by both the shadow MMU and the TDP MMU.
->  		 */
->  		if ((!is_last_spte(old_spte, level) || !is_writable_pte(old_spte)) &&
-> -		    mmu_try_to_unsync_pages(vcpu->kvm, slot, gfn, synchronizing, prefe=
-tch))
-> +		    mmu_try_to_unsync_pages(vcpu->kvm, slot, gfn, synchronizing, prefe=
-tch)) {
->  			wrprot =3D true;
-> -		else
-> -			spte |=3D PT_WRITABLE_MASK | shadow_mmu_writable_mask |
-> -				shadow_dirty_mask;
-> +		} else {
-> +			if (pte_access & ACC_WRITE_MASK)
-> +				spte |=3D PT_WRITABLE_MASK;
-> +			if (pte_access & ACC_SSS_MASK)
-> +				spte |=3D VMX_EPT_SSS_MASK;
-> +
-> +			spte |=3D shadow_mmu_writable_mask | shadow_dirty_mask;
-> +		}
->  	}
-
-[Severity: Medium]
-Should this condition also check !is_sss_spte(old_spte) before calling
-mmu_try_to_unsync_pages()?
-
-When overwriting an existing SSS-only leaf SPTE (VMX_EPT_SSS_MASK set,
-PT_WRITABLE_MASK clear), !is_writable_pte(old_spte) is true even though
-reachable shadow pages were already unsynced when the SPTE was created.
-
-During FNAME(sync_spte)(), make_spte() is called with synchronizing set,
-so mmu_try_to_unsync_pages() returns -EPERM if gfn has any valid shadow
-page (even one already unsync).  That spuriously drops VMX_EPT_SSS_MASK
-and shadow_mmu_writable_mask, causing a remote TLB flush and extra exit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-nested-sss=
--v3-0-ec62e7267cd1@reusswig.codes?part=3D6
