@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872561;
-	b=iUmjXoB1+bKpec0daBbVgGJim5OZk8qjUSQykNE79fTANYOCVJSk5yy8wv/v3P2fSRn3
-	 /cdzDSh+jbgKfFX/ourEsaYIacf1dmkgoLI9MR15gsUyMTiFxP7Wau4GuY7T1uAgBtMkL
-	 EFPCOqOu1hnYVBMHWY4xoQANkA+gp3WH2FNe/h4s8bcCqxROoKVGP4XIMwTPeDAtOAycT
-	 jzMOfxtQlTUz6yuOU9JjQhC0WqYWLoCsL5YezIKQedUmIc3qLQNG3uSAjZ+oEPp0MpEPQ
-	 GrF5jpAIIgphsUgZ5VpZ8kmqv4XS/b00QxoPUCgYZ4AUshPjHOnKpBkvOQn6w+aQAFA==
+	t=1798873929;
+	b=KFCyGG7DLy8l+/Laj3w9ZZHG004l9uxxTb1Nt5V8vP01DJ4RsRswY21y+U96ZIciUj2e
+	 WMz22pwuSiERBx5tRAqohTdw7saIQjqPifXa3IAoMdk7JuOAbJDYWBGeXpF/diIUwbYEA
+	 ytVtV5sdhdME8NT3rk8gPrCm9GglT6tmRFFvyxmJtIr1Ye+3dTDkidpKUvBOFAUxW0ttc
+	 semr5u2CWlYxUdGVIZyTmTxN1vzdVn9E7PWDVgQ0AbE4vR1espQBORD/ip07xbqBd93kl
+	 EI8K0CD58RP9ohD1WfQXQMe2E/fbXSRMR30H5GsdFf+MhBMsmtMo9+Mrdo2nW081jpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872561;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9BK8o0YSgqJu+ty721q3K4jiGVl83XlGrzpx7uyDIqo=;
-	b=exKaf4jqh1yONqZXdhrPCvhwUXTUWk5I2R819EOEU0glbaVGAgf8Ue+RH0bFoKfkUZ5r
-	 uzSARvH+W4nsgtURAicIL4lDYV/d1oaPAa8BODEa9sBRGhu0rpKt1h2TXkh4Hw1IzRfz2
-	 BRCfu3BVSh4MV6srKc9yeF862JoQQ/H7j+DAq56QhOQc8Orxoc6vYKQdrivEYx46nl/tF
-	 bFMk9PChv+wEJknqYKQiXbMLgoJxOwJHnNaeYWoRZvDLpALF46rKetbhWbrd/L2joXhDj
-	 3Par9BXpNih0X+FIGZ9lXLTgxtcDt9uxU+m3AgsDYdS0fDfyoCecxPULjMb7tUZVpAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798873929;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aRn10yknUGFwt1eySlMJ2w/N6MwMKWgJZmWTOgcfLGg=;
+	b=mdJI46lgPerGX+tEbkDWOep0lhBbmGIJxJN6pEFUsYbFaDT3k3GefkKGooGmjKAi/1Ib
+	 eQ4Sf+YrySLEv5HaAS5ktoTkkUQEbQVsDQQ841aUI3spoAqJ6F2zopyl6+lV2tIR3THh1
+	 1FWrK9uYXFjumyLWfqcCAksCilaCqPYM5CSJsHpQXRUuLynuNrHL3S+LwZbH7DJsugX5c
+	 KiVp6gN6JaQFz80AvSwS3Md1koGz8GYJmCkLBp/hnynCWdKDJ7PiMAhWNJZs1KNFlqqyz
+	 0P+bEuTVVFKTzo44sJsaVV/YK8mpQ+MIDljwC8XGVJcNcTBZRQMvnRunEVSk0VsuCRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUn+7iT4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gF6gNzqZ;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CCD606A31F;
-	Sat,  2 Jan 2027 06:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45042606A684
+	for <kvm@vger.kernel.org>; Sat,  2 Jan 2027 07:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45042606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUn+7iT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63411F000C4;
-	Sat,  2 Jan 2027 06:49:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798872560;
-	bh=9BK8o0YSgqJu+ty721q3K4jiGVl83XlGrzpx7uyDIqo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kUn+7iT490uFUXu0WPoEdn4tnoYFYAqBu3XVTTZQdiWx7jbm+//Dt/HfeNYu45dkg
-	 7SojHAuQ6Leu/4uiYOisdh3jw68TXRIgkyS2t0uQT1V4AIkObmhcQKt8TldcpO2izk
-	 32B4QCtz8ETg3g2R9+nIhYFmmcp9zeszL0ytpLQYx/FDqnAsMpw2muWEQ5X158n1Tj
-	 sR8vgjLwTK/pY8yrJ9dL/bWrlYn8T5xY91jc4+ZKWu7bVBWlPoySEE5cnKKWDh8ufm
-	 h//eCD/M7Q7yaDRHSFsunQlDD4oq71zmMYqaIkY0iM8RCpuq9pbvVwQ2tz5Itu9erE
-	 Yt3kWMoHVP5QA==
-Message-ID: <sashiko-outbox-295225@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] vsock/virtio: don't wait for more data than the
- peer can send
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rahul Kumar Rai" <learn.rahul.rai@gmail.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20270101-gift-53-0101-121718-v1-1-3484b5297c75@gmail.com>
-References: <20270101-gift-53-0101-121718-v1-1-3484b5297c75@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gF6gNzqZ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso60268455e9.3
+        for <kvm@vger.kernel.org>; Fri, 01 Jan 2027 23:12:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798873928; x=1799478728; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aRn10yknUGFwt1eySlMJ2w/N6MwMKWgJZmWTOgcfLGg=;
+        b=gF6gNzqZ7wsPWIik5iMNZpYLrSGF4P0FcEwFG6QOzOi0YIn0HlsY6fjDK8zpXexzqj
+         7499YzG1oxDPV522fEfQE2YmYpF6nUxcyw48ZJY4b0imsl4y/3eMIoIogfq1cOI/RK/f
+         6/f6SvDxJj5QsItAHjrJUjKRF5N9zqZYjY43Tj3k2f/1XYob+sj6kz3KzOE2O6ciL7L2
+         G4eQk/2mkrZWuvMn3hAzFwftlQCHU/oNuF/Mob+N9Au2VqTdXih9ANOuzwxn6ea/c0kB
+         SKnBVXebVJa0AF4m/a+8oe6uGoUnseBHmFxUf2cjbV/YfHN+NBpCyea977O/F0/cCj4L
+         DDvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798873928; x=1799478728;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aRn10yknUGFwt1eySlMJ2w/N6MwMKWgJZmWTOgcfLGg=;
+        b=193g/VRxDk9CsI7NhGj1Q8Lh5L1XccTkaUGGs0YI6ApcNtvFjOHBLiUywGf8cPfPIj
+         3P44rOdlT209ytIB3ZLun7idhPqSfmsY3PQM288NjgHk6p1FeXOCsZR5FgBWLIpiJT9C
+         UI/vMZw5hbcHltUFNvR2y9L8zMRAsTi9b4KF6O150YrUFjwm4c5kotr83MspMtxcd1nU
+         lSwnSoO98J8zGdnHxDBh7T0nrzw2O5EPxlMvsOgWO539rgQwX7HkjXnftcHV3BNICr0v
+         OsI9kXAsyPhIKy4dVtp0FOQG7uSJ0ZNEpKT27qkcUuFzMc7j5xhmQIfg3L63eOt9Sx9n
+         z0Tw==
+X-Forwarded-Encrypted: i=1; AL+hErFe0QJ0UCrqtyk7qYwu5XA3hzz+wa5ZWMj16VKxXdN7AjJrSdpiqPUZTn6pJJBDD8Z9Ugc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWJDWeiT08+4gZv8kMdMgroM2FGsLSZ1Ky4Mrxf9bwufOnjBJ2
+	hcppkxOuwUgAvwp8n47PmIa8EIRdE24S2q+IqD92LH9hbC3dqH+NW6VF
+X-Gm-Gg: AZFdTZcUttjXIhyknx6ZHAKa4LPcS3D7EPUt3jrb0jFHaqtsNJc7k1g0bPF3pVIKCOw
+	iNJBExWNWRGcN6po6Vf0VDWVDsWJEWWhc7NBnuGsD/qXnI7yuWUMNk+WrjZ8N5Ixzg5t/vdd9KR
+	hnwX93TpmZhu6y0C+Xgf0twoOslCT4S2xrQeAk75bggO+/G4wJU5PdZflGprX2LyaZGIglyJSMi
+	HEVHx4jJ4FSdeypqLlwvCzglAWR3YsApLCcK8THawrUUvXl0W6ZKtmuKrvMYzkQtndv0KEoF3gu
+	9sFMhCtwIk4DkPf3IdrRzZyr5D61cM4zU6fi3KyMg41Yo+IPgE/pib6U2f6bgad+NMqNnupWQDE
+	2l+qvsJ5PccLwQfJW5+tjnIEflVVc6W/VLJBrFKxiFcsTggu1X7HmkeI8JtB05xT0knWBKbojD0
+	aG2rsD1Qt63RpyxZ0z0ZdoTnxCi8qNWz0wxKeTB6ykpK1gu/Ds94QOzOiMShe7zu43/qbjmaCt1
+	dnL8lL3hf76XHqG2wACZWZBC7XJNqWAoBWI6sCiXZbLNMtLU9I658tVc6E74e1/YIWG8ySY0tCz
+	W++LZ/cd/uI6eaWdVPgP9NfEsfa2UnHCpOhRlAyXwB2/iCnRpIpxO/emSqEBlIHWSzijhvzV+eA
+	2OGbM6R3JHGtRpA==
+X-Received: by 2002:a05:600c:34c6:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdcf8e36d6mr484609845e9.31.1798873927263;
+        Fri, 01 Jan 2027 23:12:07 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 23:12:06 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4 0/4] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Sat,  2 Jan 2027 12:11:54 +0500
+Message-ID: <20270102071158.347246-1-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,149 +117,143 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 06:49:20 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] vsock/virtio: blocking recv() hangs for non-multiple
-  SO_RCVLOWAT > window
-- [High] vsock/virtio: partial SKB read deadlocks poll() and send()
-- [Medium] vsock/virtio: missing sk_data_ready() wakeup when TX window
-  shrinks
-- [Medium] vsock/virtio: untrusted peer buf_alloc bypasses SO_RCVLOWAT
-  readiness
-- [Medium] vsock/virtio: unconditional tx_lock in
-  virtio_transport_is_readable() hot path
---
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-commit caf4c4b68b29d39f311a4a6a04c073ef52311193
-Author: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+AmpereOne AC04 and AC04_1 r0p0 are affected by erratum AC04_CPU_14:
+when a timer compare value is at least 2^63 counts away from the
+counter, the timer condition can be inverted. An enabled virtual timer
+with CVAL set to all ones can therefore assert ISTATUS and deliver an
+interrupt that does not clear, which can leave the guest stalled. Such
+a CVAL is a valid deadline that any guest may program, and the
+architecture requires that the timer does not fire before it.
 
-vsock/virtio: don't wait for more data than the peer can send
+KVM already emulates the timers for a broken CNTVOFF_EL2 and for a
+missing CNTPOFF_EL2: the registers trap, the vCPU holds the guest's
+CVAL, and the hardware gets a value derived from it. Patch 2 forces
+that emulation on the affected CPUs, with a zero offset too and for any
+host mode, and adds the only new logic: a limit on the distance between
+the CVAL given to the hardware and the counter, in timer_apply_offset().
+As for the broken CNTVOFF_EL2, a guest hypervisor leaves the erratum to
+L0.
 
-This commit adds virtio_transport_is_readable() to cap the readability
-threshold to the effective TX window, and uses it in
-virtio_transport_notify_poll_in() and virtio_transport_recv_connected().
+Patch 1 is a separate fix: kvm_counter_compute_delta() can return 0,
+which means expired, for a timer that is far from its deadline, and the
+workaround relies on it for every trapped CTL read. Patch 3 lets the
+host emulate the virtual timer registers of protected guests, as it
+does for the physical timer. Patch 4 adds a selftest for deadlines 2^63
+counts ahead.
 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
-io_transport_common.c
-> index bd2d43ff12138..9e0aa6abc9e2e 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -974,6 +974,22 @@ static u32 virtio_transport_tx_buf_size(struct virti=
-o_vsock_sock *vvs)
->  	return min(vvs->peer_buf_alloc, vvs->buf_alloc);
->  }
-> =20
-> +/* The peer may have a smaller buffer and stop before SO_RCVLOWAT is rea=
-ched.
-> + * Don't wait for more than it can send without a credit update.
-> + */
-> +static bool virtio_transport_is_readable(struct vsock_sock *vsk, size_t =
-target)
-> +{
-> +	struct virtio_vsock_sock *vvs =3D vsk->trans;
-> +	s64 data =3D vsock_stream_has_data(vsk);
-> +	size_t window;
-> +
-> +	spin_lock_bh(&vvs->tx_lock);
-> +	window =3D virtio_transport_tx_buf_size(vvs);
-> +	spin_unlock_bh(&vvs->tx_lock);
+Testing
+=======
 
-[Severity: Medium]
-Does virtio_transport_is_readable() need to acquire vvs->tx_lock before
-checking whether data <=3D 0 or data >=3D target?
+The problem was first seen on AmpereOne with QNX as an L1 guest
+hypervisor and as an L2 guest: both stalled on a timer interrupt that
+never cleared. Both stalls reproduce without this series and are
+resolved with it.
 
-As written, every VIRTIO_VSOCK_OP_RW packet in
-virtio_transport_recv_connected() and every vsock_poll() call acquires
-vvs->tx_lock even when the RX queue is empty or the default SO_RCVLOWAT
-of 1 is already met.  On full-duplex connections, that contends with
-virtio_transport_consume_skb_sent() taking vvs->tx_lock on TX completion.
+Under QEMU TCG, with a test-only CPU property that makes the generic
+timers compare signed, as the erratum does, and the AmpereOne MIDR (TCG
+checks the behaviour, not the timing or the performance):
 
-Returning early on data <=3D 0 and data >=3D target would avoid taking
-vvs->tx_lock on the common fast paths.
+ - Without the series, the existing arch_timer_edge_cases test fails in
+   VHE and protected nVHE mode, and the plain and protected WFI tests
+   reproduce the all-ones deadline failure.
+ - With the series, arch_timer, arch_timer_edge_cases (including the new
+   far-deadline check) and the WFI tests pass in VHE, nested (VHE+NV2),
+   nVHE, protected nVHE and protected hVHE. hello_el2 passes in nested
+   mode, and both protected modes pass the protected WFI test.
+ - With correct timers, the same tests pass in VHE and protected nVHE,
+   with the AmpereOne MIDR (workaround active) and with a stock CPU
+   (workaround inactive).
 
-> +
-> +	return data > 0 && data >=3D min(target, window);
-> +}
+The QEMU change and the protected-guest WFI test are available on
+request.
 
-[Severity: High]
-Can a partial skb read still deadlock poll() and send() here?
+Architecture details (trap priorities, register fields and encodings)
+were first confirmed with Arm's "The Architecture Speaks" chatbot
+(https://support.arm.com/architectures/tools/the-architecture-speaks)
+and then reviewed by me against the Arm ARM (DDI 0487 N.a).
 
-The sender stalls in virtio_transport_has_space() when unacknowledged
-bytes reach window, which on the receiver corresponds to vvs->buf_used +
-(u32)(vvs->fwd_cnt - vvs->last_fwd_cnt), not unread vvs->rx_bytes.
+The series applies on top of 87b69755cfd3.
 
-In virtio_transport_stream_do_dequeue(), a partial read of the head skb
-decrements vvs->rx_bytes without unlinking the skb or advancing
-vvs->fwd_cnt, so no credit update is sent.
+Changes since v3:
 
-With a 256 KiB window and SO_RCVLOWAT of 512 KiB, after the sender fills
-256 KiB and blocks, a 4 KiB read drops rx_bytes to 252 KiB while buf_used
-remains 256 KiB.  The next poll() sees data < window and blocks forever
-while the sender waits for credit.
+ - Patch 1: do the conversion in 128 bits so that it cannot wrap, as
+   suggested by Marc, instead of special-casing a zero result.
+ - Read each timer offset once in timer_set_traps() and
+   __timer_enable_traps(), so that the timer and counter trap bits come
+   from the same value.
+ - Fix the comments and the Kconfig help about what AC04_CPU_14 traps:
+   the counter is also trapped with a non-zero offset, as for a broken
+   CNTVOFF_EL2.
+ - Saturate the value given to the hardware to all ones when adding the
+   distance to the counter would wrap, as in the other path.
+ - Selftest: also run the far-deadline check in a VM whose counter
+   offsets are set to zero with KVM_ARM_SET_COUNTER_OFFSET. The virtual
+   offset is not zero by default.
+ - Selftest: skip the far-deadline check if CVAL is narrower than 64
+   bits, which the architecture permits for a narrower counter.
 
-Checking whether vvs->buf_used + (u32)(vvs->fwd_cnt - vvs->last_fwd_cnt)
-has reached window would match the condition that stalls the sender.
+Changes since v2:
 
-[Severity: Medium]
-Can an untrusted peer bypass SO_RCVLOWAT by advertising a tiny buf_alloc?
+ - Reuse the broken CNTVOFF_EL2 and missing CNTPOFF_EL2 emulation as it
+   is, forced on the affected CPUs and also with a zero offset, instead
+   of a separate code path. This is one patch, and has no host mode
+   restriction (nVHE is covered too). The counter is trapped with an
+   offset only, as before.
+ - Drop the handling of missing FEAT_ECV: these CPUs always have it.
+ - Do not apply the workaround in a guest hypervisor: only match CPUs
+   that implement both FEAT_VHE and FEAT_E2H0, so that L0 alone handles
+   the erratum.
+ - pKVM: do not emulate the registers in EL2, let the host do it as for
+   the physical timer. With the erratum, EL2 no longer writes its own
+   copy of the vtimer state back to the hardware.
+ - Drop the KUnit test and use counter values valid for any counter
+   width in the selftest.
+ - Replace the patch that made the cycles to ns conversion overflow safe
+   with a smaller one: do not return 0 when the conversion wraps for a
+   far away deadline.
 
-virtio_transport_space_update() copies hdr->buf_alloc into
-vvs->peer_buf_alloc with no lower bound.  A guest on vhost-vsock can set
-hdr->buf_alloc to 0 or 1 while sending data, collapsing window so any
-1-byte packet triggers sk_data_ready() and EPOLLIN.
+Changes since v1:
 
-That defeats SO_RCVLOWAT coalescing on the host, and if the receiver
-follows EPOLLIN with a blocking recvmsg(), __vsock_stream_recvmsg() still
-waits for the uncapped sock_rcvlowat() target and blocks.
+ - Add a Fixes tag to the cycle-to-nanosecond conversion fix.
+ - Remove the AArch32 virtual timer register additions and correct the
+   hardware CVAL translation when the CNTVOFF workaround is active.
+ - Handle the virtual timer accesses of protected guests in EL2 rather
+   than forwarding them to the host, in a separate patch.
+ - Require KUNIT=y and make the KUnit tests table-driven boundary
+   checks.
+ - Replace the far-deadline and nested selftests with one short check
+   in arch_timer_edge_cases that does not wait.
+ - Update the testing results.
 
-[ ... ]
+v3: https://lore.kernel.org/kvmarm/20261230091347.346701-1-haseebashraf091@gmail.com/
+v2: https://lore.kernel.org/kvmarm/cover.1798440271.git.haseeb.ashraf@siemens.com/
+v1: https://lore.kernel.org/kvmarm/cover.1796901286.git.haseeb.ashraf@siemens.com/
 
-> @@ -1602,7 +1618,9 @@ virtio_transport_recv_connected(struct sock *sk,
->  			vsock_remove_sock(vsk);
->  			break;
->  		}
-> -		vsock_data_ready(sk);
-> +		if (virtio_transport_is_readable(vsk, sk->sk_rcvlowat) ||
-> +		    sock_flag(sk, SOCK_DONE))
-> +			sk->sk_data_ready(sk);
->  		return err;
+Haseeb Ashraf (4):
+  KVM: arm64: timer: Don't report an unexpired timer as expired
+  KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+  KVM: arm64: pkvm: Let the host emulate the vtimer registers
+  KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
 
-[Severity: High]
-Does blocking recvmsg() still hang when SO_RCVLOWAT is larger than window
-and not an exact multiple of it?
+ Documentation/arch/arm64/silicon-errata.rst   |   2 +
+ arch/arm64/Kconfig                            |  21 ++++
+ arch/arm64/kernel/cpu_errata.c                |  34 ++++++
+ arch/arm64/kvm/arch_timer.c                   |  70 ++++++++---
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |   9 ++
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c            |   3 +
+ arch/arm64/kvm/hyp/nvhe/timer-sr.c            |  12 +-
+ arch/arm64/kvm/hyp/vhe/switch.c               |   8 +-
+ arch/arm64/tools/cpucaps                      |   1 +
+ include/kvm/arm_arch_timer.h                  |  62 +++++++++-
+ .../kvm/arm64/arch_timer_edge_cases.c         | 114 ++++++++++++++++--
+ 11 files changed, 302 insertions(+), 34 deletions(-)
 
-Suppose the receiver sets SO_RCVLOWAT to 300 KiB with a 256 KiB window,
-and the sender sends 300 KiB.  After the first 256 KiB arrive,
-__vsock_stream_recvmsg() drains them, triggers a credit update, reduces
-target to 44 KiB, and sleeps in vsock_connectible_wait_data().
 
-When the remaining 44 KiB arrive, virtio_transport_recv_connected()
-compares them against sk->sk_rcvlowat (300 KiB) capped to window (256
-KiB), sees 44 KiB < 256 KiB, and skips sk->sk_data_ready(sk).  The
-reader hangs forever even though all 300 KiB were delivered.
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.43.0
 
->  	case VIRTIO_VSOCK_OP_CREDIT_REQUEST:
->  		virtio_transport_send_credit_update(vsk);
-
-[Severity: Medium]
-Can shrinking the buffer size mid-connection leave a sleeping reader
-stuck without a wakeup?
-
-Suppose 256 KiB are queued with SO_RCVLOWAT of 512 KiB and a 1 MiB
-window, and the peer lowers SO_VM_SOCKETS_BUFFER_SIZE to 256 KiB,
-sending VIRTIO_VSOCK_OP_CREDIT_UPDATE and stalling at 0 TX credit.
-
-virtio_transport_space_update() shrinks vvs->peer_buf_alloc so
-virtio_transport_is_readable() becomes true, but neither
-VIRTIO_VSOCK_OP_CREDIT_UPDATE nor VIRTIO_VSOCK_OP_CREDIT_REQUEST calls
-sk->sk_data_ready(sk), leaving a sleeping poll() or recv() stuck.
-
-The same lost wakeup happens in virtio_transport_notify_buffer_size()
-when the receiver lowers its own vvs->buf_alloc while data is queued
-below SO_RCVLOWAT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-gift-53-01=
-01-121718-v1-1-3484b5297c75@gmail.com?part=3D1
