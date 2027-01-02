@@ -1,76 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798858342;
-	b=BW/Ktga8UgFXNifT5ff3sN9tana8z1uFeYHQq5LZ6PHlgZ4BmoYRhqelgeJzT6ICkJpu
-	 Xr1SXFo9UUWRk9nRMkufGrLpCnY9qlRPJaecyAIGhehvNWFdwBqKjjI65+ukV/pavV1QQ
-	 SKVQdbM5tX3+56ezXbFqPfjlvvOug2nLsWsvqwPO6eDEP/7oWArRvHEuqFdZxK3EMcoB9
-	 2fr3Qw3P2jQg6ZGc3KLdBGSNEkiNclw4E35dTEbSV5yTEPeBAm+F9jhE3b6Z8DccV5016
-	 1rJoBAcedFAp3ZujBGCe/pPpSGutD+J6YHVY5EkaRK7JzohR7varCeCdnk9er+ZquUw==
+	t=1798858343;
+	b=FcK47NgsbHy7hlm9tyhHg0xwK9T5VCh0vYBg5WGDZO9dE8cAVMt2xOpXTehwWmT5ZJHI
+	 w36kFXXZM0gZ9hf6lXy9DKfvD/95iGd8u7ijtnjGPpTu4e1ylyHEX0SiqPNW1S0XXtuKJ
+	 1COzwJOBtvX1sgs35Qhy5GvJh4MBjWYL2PxvKukkPA6vuoL5k/dQDQhBC3LNdeIQy5iej
+	 6JHws0C8aZ47F3OrmeNP1XkCt8K8SMiVFEIbjpG0rjfk11QCcZeonOn/TaIDZ7cWQ72HC
+	 gaS2DZMKLDXHt85WYr6Z6nCeL1EiA2Y7v5xbfi3UcEQ0tbj1Bt7KiDnVNDNe732/njQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798858343;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
 	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
 	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=dxaVWFTzcUbxR2wobLaCsewoQrUAsWc/f8lLOikE1us=;
-	b=A+/bLu6ee3cRILvAFq+zvXkzq61zbTt6Kg6U++Unnn/AkKGngh1UiZPwgjPQgifzDqFk
-	 frd18Z6DU6YQMxVSByz9yVsCtwXgdGFiQtLIK0Ee4EhahtYdMIa3a6Nh/6iMWnQzxhGzr
-	 vfRHeu9YqS2voX64LDif8xxDRkMzRIBooo6opnLRh+d/ermpjVOClTHGXfolNvoMp7kBt
-	 fDYLxR4aE2UkgaS0hPpgRtn8TLaX3uJDyI2RdVWbZsP3a5tMoWSGxS9deM8sdKzinBhLD
-	 jFxMw5Dr1Y2UmTouIn51WMifuk9OR0YvwAM6yZK9uUBs7umfqKDI613FzIPt7XIZgGg==
+	bh=OZ5e1sjk4Q8rmlUHWjbf0sWUm29N0dbIsRo4WOhcAiU=;
+	b=XNCaaE8SssFj4/niRCW4v6ywP29ad51vKVvNABeDaZTCk71ORJ/omg2MvvNTiRhPocxz
+	 /uXWt2+aZlLiRWE8YaYonvs8EU5cXZAyBAvMl36ouZmPnzF7oCiqWfR6ps00HzUwmnk/H
+	 DADpoLVRPx8PcS2hxVxW0i0EHXnFhWFXsu6Ss9EZRmaTjlTM70/GC4d8kGyu25JpnWgOn
+	 CqpHgIvZAN7rhqROxtOgj3V2OHsGTlqavK71fvQtkzkhaJpwKfazYdrhh2zW3L2YsW+ZR
+	 liK1f9u8ZcGQ/7XLLXEf0gGUnECFkTzdGSJ+MfB8Ay3bm4KO6B7IdtxZpAGNvWtTVcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ahmedabdelfattah.dev;
 	spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev;
-	dkim=pass header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=WuP2ZDvt;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=IsZv33+n;
-	arc=none smtp.remote-ip=54.240.11.34
-Received: from a11-34.smtp-out.amazonses.com (a11-34.smtp-out.amazonses.com [54.240.11.34])
+	dkim=pass header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b="cV/lyrQ0";
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=FYwLjvXh;
+	arc=none smtp.remote-ip=54.240.11.153
+Received: from a11-153.smtp-out.amazonses.com (a11-153.smtp-out.amazonses.com [54.240.11.153])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FA9606A683;
-	Sat,  2 Jan 2027 02:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FA9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2A9606A687;
+	Sat,  2 Jan 2027 02:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C2A9606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ahmedabdelfattah.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=WuP2ZDvt;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=IsZv33+n
+	dkim=pass (1024-bit key) header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=cV/lyrQ0;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=FYwLjvXh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=ahmedabdelfattah.dev; t=1798858340;
+	d=ahmedabdelfattah.dev; t=1798858342;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=dxaVWFTzcUbxR2wobLaCsewoQrUAsWc/f8lLOikE1us=;
-	b=WuP2ZDvtONTY6mBJ03mRtG9+S/wGqySwGbvyM36hkdxP6wRvEjYXRMA+UupsP9WW
-	PyyI8HFX/YZ1MjZAD1yclB0uqhynEzYIcuZjhM/WnEFSLh9JBAuSJFoQ/LIsFOlhsHO
-	ADQ8jBFtiqtKsv+jKmsBsydEqF7Q5CUehDeZmZUs=
+	bh=9gTkDhvSmd8tIgB9ZVGEOJszFjmoUlVOftK0F+nNFfM=;
+	b=cV/lyrQ0g/bMfgmpnUNH2XQYiySB5fXoIV+Mi+Tw71ltoAdfbSnGvcrNFmVdg/v1
+	fntYWu/sGIG3WLiZOJ1Z6/v8NDwjWjZSZNdJEhnQ7x0qoIQV2ZSuse5tsLsY9f6GPkw
+	bwnindhF/Uq0V8gPkg5itXREQA+WTkK5S3ip/8wc=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798858340;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798858342;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=dxaVWFTzcUbxR2wobLaCsewoQrUAsWc/f8lLOikE1us=;
-	b=IsZv33+n33epruCLGd5HCzweqVQAo6+zKw511gKKQo/08qJdDaFus1mDOu0SxAPR
-	S47ppILJpo6h1x5h/Xh0BcTcK1qW0tUYA/Zmky18aThHQd8E0pV1prjBXbMMccj/NrG
-	Qm51eQZAgrye2ZkcxNnaawKZjmVSWR/gsp25A/tY=
-In-Reply-To: <20270101134009.45637-1-physicalmtea@gmail.com>
-References: <20270101134009.45637-1-physicalmtea@gmail.com>
+	bh=9gTkDhvSmd8tIgB9ZVGEOJszFjmoUlVOftK0F+nNFfM=;
+	b=FYwLjvXhtXlcOgp4G8tJqmNKaWYoxYBc0TkyzWFWFm7TIjxE7o2+bBGVfRKqjvCw
+	KQTBDoT/oxmuHKeNi6tmu8PIpbFD4zXF164gvDUF1KG5fORCdeQCx4Om1k2TsCuMyee
+	QFBhgvkj76+joAmnusUBdhNVqG8npJ/Ms/+HeVJg=
+In-Reply-To: <20261231214027.3330766-1-0xbeac@gmail.com>
+References: <20261231203145.3228893-1-0xbeac@gmail.com>
+ <20261231214027.3330766-1-0xbeac@gmail.com>
 From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-To: Jia Jia <physicalmtea@gmail.com>
-Cc: Stefano Garzarella <sgarzare@osdev.it>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, 
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	Mike Christie <michael.christie@oracle.com>, 
 	=?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, 
 	Stefan Hajnoczi <stefanha@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net] vsock/virtio: trim consumed offset bytes in
- read_skb()
-Message-ID: <010001a2d44ff7c4-1539f6b1-1131-4d53-bd24-2f6d0b4d3956-000000@email.amazonses.com>
+	virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] vhost-scsi: sync RCU readers when freeing workers
+Message-ID: <010001a2d44ffeff-e9f60ba3-f042-4ff8-a87c-1acec0797527-000000@email.amazonses.com>
 Content-Transfer-Encoding: 7bit
-Date: Sat, 2 Jan 2027 02:52:20 +0000
+Date: Sat, 2 Jan 2027 02:52:22 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -82,29 +76,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Feedback-ID: :1.us-east-1.uCKvsN4fow5iTxhgdfCiLkD52dLS8e5zeZeNIHIyObThYgWj6io55JEpA9Lr59BibvMHOQwybONW0pi/CZ0koY1A1i17AG2yWEV8SeTaUDUkRN5zlcaoQEhviEafOoOqtPZhQs319GE3nsx7+JZeBdmAUyq6td6+kg0Qy2oXHvo=:1.us-east-1.pAEstvQcjyhQNKGKcgSlzI7SVR8ZSG5wSmKwiz/A8Dg=:AmazonSES
-X-SES-Outgoing: 2027.01.02-54.240.11.34
+X-SES-Outgoing: 2027.01.02-54.240.11.153
 
-On Fri, 01 Jan 2027 13:40:09 +0000, Jia Jia wrote:
-> A partial SOCK_STREAM read advances VIRTIO_VSOCK_SKB_CB(skb)->offset
-> without changing skb->data or skb->len. If the socket is then added to
-> a sockmap with an SK_SKB verdict program, a later data packet triggers
-> virtio_transport_read_skb(). It passes the full skb to
-> sk_psock_verdict_recv(), which ignores the vsock offset.
+On Fri, 1 Jan 2027 05:40:27 +0800, Yuansheng Yang wrote:
+> vhost_scsi_release() already stops its virtqueues in vhost_dev_stop()
+> before calling vhost_dev_cleanup(&vs->dev, false), so sync=false is
+> intentional and this race is not reachable.
 
-I can confirm this at runtime. I tested on mainline (4282ca8931bb) over
-loopback, with KASAN and lockdep, and with a verdict program that returns
-SK_PASS. The test reads a part of a packet, adds the socket to a sockmap,
-sends 10 more bytes and compares what arrives.
+I think your patch was right, and the race can be reached. Work for the
+vhost worker does not only come from the virtqueues. When a command
+completes, the target core calls vhost_scsi_release_cmd() from its own
+kworker, and that calls vhost_vq_work_queue().
 
-Without the patch, the bytes that were already read arrive again in all
-eight cases with a partial read. For example, with 400 of 1000 bytes
-read, 1010 bytes arrive instead of 610.
+vhost_scsi_clear_endpoint() waits for the running commands, but a
+command is done as soon as the vhost worker has run the completion work.
+If the worker is awake already, this can happen between llist_add() and
+the wakeup in vhost_worker_queue(). Then the kworker still uses the
+worker while vhost_dev_cleanup() frees it.
 
-With the patch, the data is right in all cases. This includes linear
-packets and MSG_ZEROCOPY packets with page fragments, cut inside of a
-page and at a page boundary.
+I can reproduce it in a VM with KASAN. To hit the window I added a delay
+of 300 ms between llist_add() and the wakeup for kworkers, and closed
+the device right after a READ had completed (on 4282ca8931bb):
 
-Tested-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+  BUG: KASAN: slab-use-after-free in vhost_worker_queue+0x147/0x1a0
+  Read of size 8 at addr ffff88800088d0b8 by task kworker/0:1/11
+  Workqueue: target_completion target_complete_ok_work
+  Call Trace:
+   vhost_worker_queue+0x147/0x1a0
+   vhost_vq_work_queue+0xdd/0xf0
+   vhost_scsi_release_cmd+0xbf/0x140
+   target_put_sess_cmd+0x752/0x7a0
+   vhost_scsi_check_stop_free+0xd/0x10
+   transport_cmd_check_stop_to_fabric.isra.0+0xd6/0xe0
+   target_complete_ok_work+0x85d/0x8c0
+
+With your patch the same test runs without a report.
+
+It is the same problem that 803b45f83129 ("vhost: synchronize worker
+freeing on vhost-net teardown") fixed for vhost-net. Would you like to
+send the patch again? Sashiko is right about the Fixes tag, I think: it
+should be 228a27cf78af, as 5efd97e6f0c7 only added the parameter.
 
 Thanks,
 Ahmed
