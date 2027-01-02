@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874996;
-	b=QN6GiYG7Ua43FWNA2CulrPwQhSRGgQGVvCXvV5Mmw3h5BeHp5g21bcpme3iCZNz1XBs2
-	 0tlRKoJEIQ3gxJy+IVISU8kPwsADQDIs4WW4BqghlW23Uys6LOfWzIREvw5yTLDwPCw97
-	 Xm0unyDQm5VdkWfDYTQXfkH9chfiW4GL7ubaXlyCg0IEhadM0XflngUDpAk4o24mpqRix
-	 ErQk4cltL1l/ykcQ+grDReeiCMd7Vlpxd97TFB9wdtNVlaKQTiwjEbJ4gB9hPd6C24xkb
-	 WCmGsOofOaAMBlmSZzSQS35E8Bzwnk7kQQl1PD6VfK7RlcomL5s+O5ZZ49qrzccd5lw==
+	t=1798875402;
+	b=u2iQQMxuYFYFnoj12TMM3FfjzOnR+nPhpJChVnEtM/7yrbDLSGwozHX7ez+zhr2K2IkQ
+	 zhxOpC7RCEEgwvlYdJtoyK7Z0CPhHqcWYKqm+2fOjPrw+boVJeslZg4uZlXzoo1Sz2kdU
+	 XqeEnl/jxCim9c1CgZxgse2VfLKuDAsQgiveGk1h/CBd76ZOwSZr00eZaEmVR8aMyafda
+	 +RueyFwF9iGTi3kX0YBn+1bnxhW+nu43mKPuZx7Syky/jBMD6K1OqnEdaR2TwX+DKtK3F
+	 D/dtWXOh47jFEyhYAlGXbk/9u5xH2Ud9sxbynwoo8hCQQnk6qVce2e8I1SLzgy5Gviw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798875402;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=B7Xbl3uHvf8ljC+KbfIU6e+LgW6QogvonDcT44OTDkg=;
-	b=A4hZ2Zrz8PlQZTUsu+W4TbE+a+MMzY6OiRODqYv+pXqFwtydmWVE3R1ITKORwVo9lMP9
-	 5Cb317POj1b3/CrAHbaRU7R3XDqSVn/uNeqDsAg80rFbR4uHv+NqQGFGjO7HWQXekB1/w
-	 gn1dr021ZCn2SWhlzFtFhxozy4ykCWfJF+ZPJNUG9nIEAjaPtPLGiJWtHNeFV4hMTXXZm
-	 OdqtnV/EJ9PgUw3APL99/+iole8LHCqFXT7eYgwqYc70p4VGWRQyHLauuE3WIDRV1+aIE
-	 KdZ+ODB+m4mbWwzdbYFcVsYvBEk8s1Mn+pUzZwkjAELzAyjkJCH61W0T3szS9e9nxQQ==
+	bh=YTLTZW036H/1n8CY+oJ5I1o5RRBh7+TZlAE13b39Glg=;
+	b=jKjkhq9QaI6s8xiHfUOHqwXCek7E46YKrPad2WzoIiyaxlezlOCiV0JqT9y+0zeU1VAP
+	 hk+xCj15tNZhc6zPol2+EvbyjhEXKcF4WvtDrX7bDoplmXmixoQxCEYeEDb9piw2obW9L
+	 6exqVI2/+2ZIbnTmH1rYUQa/Y5wqLCVvk2lKLMUA1oJQ3JX8yLHbANWTMidRzhjDGCvFg
+	 sxQ+yllgKq0OAtGOp8SteLXzl0qdThannKD1a4XOP4XiaE/t04mUtOykd7WUVznKfnKG+
+	 OqItqfAEai/QHyzDVAQmrXzXyo0E7tgjrTYqQcRK3wp4AW54r2GIL5fhz7nFXr5liQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CyX9/u+R";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfEpAXMu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C492606A684;
-	Sat,  2 Jan 2027 07:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF1E606A684;
+	Sat,  2 Jan 2027 07:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyX9/u+R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF901F000C4;
-	Sat,  2 Jan 2027 07:29:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfEpAXMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2CBB1F000CA;
+	Sat,  2 Jan 2027 07:36:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798874995;
-	bh=B7Xbl3uHvf8ljC+KbfIU6e+LgW6QogvonDcT44OTDkg=;
+	s=k20260515; t=1798875402;
+	bh=YTLTZW036H/1n8CY+oJ5I1o5RRBh7+TZlAE13b39Glg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CyX9/u+R68OiwT0sTT5OY7H6T97IAxob2LKXesiE61eheYm9WA6CTC46GA02g0PwW
-	 xEi2Rgg4kJdwcLvuBP1X5XRc6/MiGly0PiTusqGdmdpQR12/nMpg0UtFOOxjizMWqJ
-	 AQwOqFEtC0T1lQbYgaYx79XqQytzWflEHzomlVf/5rurDqwXV4xyz8yNGFCGWi65OI
-	 SitE6JpSNPgGct5S7wrZmfhydDXOiIHkaxy3wwXrUzHuyDi/ypoXJYM/zfRjKTjMHw
-	 ZAsxBJbDAfS2HGPh9+nRFk17X0vM0SsXYYZCuiEZZwYNWYfbAsxXv62oqI0EIiGJUO
-	 K/g8V2K8aPnoA==
-Message-ID: <sashiko-outbox-295239@kernel.org>
+	b=OfEpAXMuFSu8sEH3ENlFxcO+M1HrQbcaEshFsUd4/NJ6P6JC9ZWUcRjZetQIO9yZ7
+	 bBYkm3NSndXMOtU2sZTB/9P1lFa0Lud/agMA5C5n0z4NSYabcy0VPDtZ815NTnvdgO
+	 wU3TjKp9PXOdIj0IiFAgs0XW2CqbLxtoCu1nulo9SHuxDsIzFE1X0SvTLyTVGpIsBw
+	 Y8vzfAMX8qRnoz5iXUOHnOTb90+bS3ddqY5cwjdPlEr31/yPS2L2KBdMa4d6xLux23
+	 jLd/TNENRET1uEv3FHr0LSxKeVP+LhvpKLmygA5OyJoJyt3D4+Dv2jJEKCuORmOLoo
+	 Ty06XvyAgc4ag==
+Message-ID: <sashiko-outbox-295246@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] KVM: arm64: Work around AmpereOne timer erratum
- AC04_CPU_14
+Subject: Re: [PATCH] x86/cpu: Make AMD uarch detection better
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haseeb Ashraf" <haseebashraf091@gmail.com>, kvmarm@lists.linux.dev
-Cc: kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20270102071158.347246-3-haseebashraf091@gmail.com>
-References: <20270102071158.347246-1-haseebashraf091@gmail.com>
- <20270102071158.347246-3-haseebashraf091@gmail.com>
+To: "Borislav Petkov" <bp@alien8.de>, x86-ML <x86@kernel.org>
+Cc: "Sohil Mehta" <sohil.mehta@intel.com>, "Sean Christopherson" <seanjc@google.com>, "Dave
+ Hansen" <dave.hansen@linux.intel.com>, =?utf-8?b?THVjaywgVG9ueQ==?= <tony.luck@intel.com>, kvm@vger.kernel.org, linux-crypto@vger.kernel.org
+In-Reply-To: <20270102072055.GBazilVyz3GY5i8bBj@fat_crate.local>
+References: <20261022040047.GDatmKb9L_fwqBGQ0_@fat_crate.local>
+ <auDBUQQ9Ympsobkh@google.com>
+ <20261028044653.GBauF-PdTS6gsOOozC@fat_crate.local>
+ <auIBRhu4Zs3UgsQ7@google.com>
+ <20261028153458.GBauIWIhGKCYhaxl2_@fat_crate.local>
+ <20261029175611.GEauOIu-Xi9_DGVXKe@fat_crate.local>
+ <2a6f9c90-a6a3-4b4b-a77b-9a3b99d66d4a@intel.com>
+ <20261031015500.GGauVKdGNWuqeo0MG_@fat_crate.local>
+ <c9984c6e-9829-4e47-a1d1-50886ad9a83d@intel.com>
+ <20261031053259.GKauV9i_VyDoLdMlwl@fat_crate.local>
+ <20270102072055.GBazilVyz3GY5i8bBj@fat_crate.local>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,121 +70,203 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 07:29:55 +0000
+Date: Sat, 02 Jan 2027 07:36:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Low] KVM: arm64: AC04_CPU_14 sets CNTHCTL_EL1TVT/TVCT without E2H=3D1
-  or ECV check
-- [Low] KVM: arm64: Does CNTHCTL_EL1TVT trap EL0 vtimer access ahead of
-  EL1?
-- [Low] KVM: arm64: Does CNTHCTL_EL1TVT trap unhandled AArch32 CNTV_* on
-  AC04?
+- [High] iommu/amd: amd_iommu_force_max_dev_table() breaks
+  Hygon/unlisted AMD
+- [Medium] x86/sev: bsp_determine_snp() omits Zen4 cap and bypasses
+  RMPREAD
+- [Medium] KVM: SVM: avic_want_avic_enabled() drops family 0x1A+
+  fallback
+- [Medium] x86/cpu: x86_uarch in x86_vfm union corrupts x86_vfm on AMD
+  CPUs
+- [Low] perf/x86/amd: amd_pmu_event_map() drops family 0x19/0x1a
+  fallbacks
 --
 
-commit 03bd5e1c3a1bde4865da0fea2841214397c47691
-Author: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+commit ca4de9510e088a4a7e57339781fcd5136ee5ac13
+Author: Borislav Petkov <bp@alien8.de>
 
-KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+x86/cpu: Make AMD uarch detection better
 
-This commit works around AmpereOne erratum AC04_CPU_14 by forcing KVM to
-trap guest virtual and physical timer accesses and derive hardware
-compare values within 2^63 counts of the counter in timer_apply_offset().
+This commit replaces the synthetic X86_FEATURE_ZEN* feature flags with
+an ordered enum amd_uarch stored in struct cpuinfo_x86::x86_uarch and
+converts callers across x86, KVM, cpufreq, CCP, AMD IOMMU, and AMD PMC
+to use it.
 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index 942720e35b0bb..cff273f192dd2 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
+Link: https://lore.kernel.org/r/20261022040047.GDatmKb9L_fwqBGQ0_@fat_crate=
+.local
+
+> diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
+> index fc00cd6d8ea64..0f59f550edd46 100644
+> --- a/arch/x86/events/amd/core.c
+> +++ b/arch/x86/events/amd/core.c
+> @@ -291,13 +291,13 @@ static const u64 amd_zen4_perfmon_event_map[PERF_CO=
+UNT_HW_MAX] =3D
+> =20
+>  static u64 amd_pmu_event_map(int hw_event)
+>  {
+> -	if (cpu_feature_enabled(X86_FEATURE_ZEN4) || boot_cpu_data.x86 >=3D 0x1=
+a)
+> +	if (boot_cpu_data.x86_uarch >=3D AMD_UARCH_ZEN4)
+>  		return amd_zen4_perfmon_event_map[hw_event];
+> =20
+> -	if (cpu_feature_enabled(X86_FEATURE_ZEN2) || boot_cpu_data.x86 >=3D 0x1=
+9)
+> +	if (boot_cpu_data.x86_uarch >=3D AMD_UARCH_ZEN2)
+>  		return amd_zen2_perfmon_event_map[hw_event];
+> =20
+> -	if (cpu_feature_enabled(X86_FEATURE_ZEN1))
+> +	if (boot_cpu_data.x86_uarch >=3D AMD_UARCH_ZEN1)
+>  		return amd_zen1_perfmon_event_map[hw_event];
+> =20
+>  	return amd_perfmon_event_map[hw_event];
+
+[Severity: Low]
+Does dropping the family >=3D 0x1a and >=3D 0x19 fallbacks regress generic
+perf event mapping on unlisted or future AMD CPUs?
+
+On unlisted Family 0x19/0x1a models and future Family >=3D 0x1b CPUs,
+bsp_init_amd() leaves boot_cpu_data.x86_uarch at AMD_UARCH_UNKNOWN (0).
+All three uarch checks then evaluate to false and amd_pmu_event_map()
+falls back to the pre-Zen amd_perfmon_event_map instead of the Zen2 or
+Zen4 event maps.
 
 [ ... ]
 
-> @@ -838,16 +839,26 @@ static void timer_set_traps(struct kvm_vcpu *vcpu, =
-struct timer_map *map)
+> diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/proc=
+essor.h
+> index ba2e8b71a39a6..71331d8ab5ecc 100644
+> --- a/arch/x86/include/asm/processor.h
+> +++ b/arch/x86/include/asm/processor.h
 
 [ ... ]
 
+> @@ -145,7 +158,8 @@ struct cpuinfo_x86 {
+>  			__u8	x86;
+>  			/* CPU vendor */
+>  			__u8	x86_vendor;
+> -			__u8	x86_reserved;
+> +			/* AMD: CPU uarch number */
+> +			__u8	x86_uarch;
+>  		};
+>  		/* combined vendor, family, model */
+>  		__u32		x86_vfm;
+
+[Severity: Medium]
+Can placing x86_uarch inside the x86_vfm union corrupt x86_vfm on AMD
+Zen1..Zen6 CPUs?
+
+bsp_init_amd() writes non-zero enum amd_uarch values into c->x86_uarch,
+which populates bits 24..31 of c->x86_vfm.  Because VFM_MAKE() leaves
+those upper bits zero, c->x86_vfm no longer matches
+VFM_MAKE(X86_VENDOR_AMD, family, model), and relative model ordering
+within a family is inverted (for example, Family 0x17 Model 0x50 on
+Zen1 sorts below Model 0x30 on Zen2).
+
+Could x86_uarch use the existing amd_unused byte outside the x86_vfm
+union instead?
+
+[ ... ]
+
+> diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
+> index 9ce59bd940679..1ba328dfede80 100644
+> --- a/arch/x86/kernel/cpu/amd.c
+> +++ b/arch/x86/kernel/cpu/amd.c
+> @@ -366,8 +366,7 @@ static void bsp_determine_snp(struct cpuinfo_x86 *c)
+>  		 * instruction.
+>  		 */
+>  		if (!cpu_has(c, X86_FEATURE_HYPERVISOR) &&
+> -		    (cpu_feature_enabled(X86_FEATURE_ZEN3) ||
+> -		     cpu_feature_enabled(X86_FEATURE_ZEN4) ||
+> +		    (c->x86_uarch >=3D AMD_UARCH_ZEN3 ||
+>  		     cpu_feature_enabled(X86_FEATURE_RMPREAD)) &&
+>  		    snp_probe_rmptable_info()) {
+>  			cc_platform_set(CC_ATTR_HOST_SEV_SNP);
+
+[Severity: Medium]
+Should this also cap the range at c->x86_uarch <=3D AMD_UARCH_ZEN4?
+
+Without an upper bound, Zen5 and later CPUs satisfy
+c->x86_uarch >=3D AMD_UARCH_ZEN3 and bypass the X86_FEATURE_RMPREAD
+requirement.  If RMPREAD is absent or disabled (for example with
+clearcpuid=3Drmpread), bsp_determine_snp() still sets
+CC_ATTR_HOST_SEV_SNP and get_rmpentry() falls back to parsing raw RMP
+entries with the Zen3/Zen4-specific struct rmpentry_raw bitfields.
+
+[ ... ]
+
+> diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
+> index 1a184d167fb58..58c7396418862 100644
+> --- a/arch/x86/kvm/svm/avic.c
+> +++ b/arch/x86/kvm/svm/avic.c
+> @@ -1268,15 +1268,11 @@ static bool __init avic_want_avic_enabled(void)
+>  {
 >  	/*
->  	 * For the poor sods that could not correctly subtract one value
->  	 * from another, trap the full virtual timer and counter.
-> +	 * AC04_CPU_14 traps the timer registers with any offset, and the
-> +	 * counter with a non-zero one, as for a broken CNTVOFF_EL2.
+>  	 * In "auto" mode, enable AVIC by default for Zen4+ if x2AVIC is
+> -	 * supported (to avoid enabling partial support by default, and because
+> -	 * x2AVIC should be supported by all Zen4+ CPUs).  Explicitly check for
+> -	 * family 0x1A and later (Zen5+), as the kernel's synthetic ZenX flags
+> -	 * aren't inclusive of previous generations, i.e. the kernel will set
+> -	 * at most one ZenX feature flag.
+> +	 * supported (to avoid enabling partial support by default, and
+> +	 * because x2AVIC should be supported by all Zen4+ CPUs).
 >  	 */
-> -	if (has_broken_cntvoff() && timer_get_offset(map->direct_vtimer))
-> -		tvt =3D tvc =3D true;
-> +	voff =3D timer_get_offset(map->direct_vtimer);
-> +	if (vtimer_cval_translated(voff))
-> +		tvt =3D true;
-> +	if (has_broken_cntvoff() && voff)
-> +		tvc =3D true;
+>  	if (avic =3D=3D AVIC_AUTO_MODE)
+> -		avic =3D boot_cpu_has(X86_FEATURE_X2AVIC) &&
+> -		       (cpu_feature_enabled(X86_FEATURE_ZEN4) || boot_cpu_data.x86 >=
+=3D 0x1A);
+> +		avic =3D boot_cpu_has(X86_FEATURE_X2AVIC) && boot_cpu_data.x86_uarch >=
+=3D AMD_UARCH_ZEN4;
+> =20
+>  	if (!avic || !npt_enabled)
+>  		return false;
 
-[Severity: Low]
-Can an EL0 access to CNTV_TVAL_EL0, CNTV_CTL_EL0, or CNTV_CVAL_EL0 trap
-to EL2 under CNTHCTL_EL2.EL1TVT ahead of trapping to guest EL1 when
-guest CNTKCTL_EL1.EL0VTEN is 0?  This rests on an ARM64 trap-priority
-detail that the review could not confirm.
+[Severity: Medium]
+Will removing the boot_cpu_data.x86 >=3D 0x1A fallback silently disable
+AVIC in auto mode on unlisted Family 0x1A or future Family >=3D 0x1B CPUs?
 
-If so, this patch enables CNTHCTL_EL1TVT unconditionally for guests on
-AmpereOne AC04 and AC04_1 r0p0 (here and in __timer_enable_traps()),
-while access_arch_timer() emulates those accesses without checking
-vcpu_mode_priv() or CNTKCTL_EL1.EL0VTEN.
-
-Unprivileged guest EL0 userspace could then read or reprogram the guest
-kernel virtual timer instead of taking an undefined instruction
-exception at guest EL1.
-
-[Severity: Low]
-Does CNTHCTL_EL2.EL1TVT trap AArch32 CP15 accesses to CNTV_TVAL,
-CNTV_CTL, and CNTV_CVAL, and does AmpereOne AC04 or AC04_1 r0p0
-implement AArch32 at EL0 or EL1?  This rests on architecture and
-hardware details that the review could not confirm.
-
-If both are true, setting CNTHCTL_EL1TVT traps AArch32 virtual timer
-accesses into cp15_regs[] and cp15_64_regs[], which omit AArch32
-CNTV_TVAL, CNTV_CTL, and CNTV_CVAL, so unhandled_cp_access() injects an
-undefined instruction exception into the guest.
+On those CPUs, bsp_init_amd() leaves boot_cpu_data.x86_uarch at
+AMD_UARCH_UNKNOWN (0), so the check evaluates to false even when
+X86_FEATURE_X2AVIC is present.  svm_hardware_setup() then disables
+APICv, IPI virtualization, and AVIC hooks unless avic=3D1 is forced.
 
 [ ... ]
 
-> @@ -1452,6 +1463,19 @@ static void kvm_timer_handle_errata(void)
->  		static_branch_enable(&broken_cntvoff_key);
->  		kvm_info("Broken CNTVOFF_EL2, trapping virtual timer\n");
->  	}
-> +
-> +	/*
-> +	 * AC04_CPU_14 is mitigated with the same emulation, even though
-> +	 * CNTVOFF_EL2 works on these CPUs. The capability only matches where L0
-> +	 * has to mitigate it, so there is nothing else to check here.
-> +	 */
-> +	if (has_broken_timer_cval()) {
-> +		static_branch_enable(&broken_cntvoff_key);
-> +		kvm_info("AmpereOne AC04_CPU_14, trapping the timers\n");
-> +	} else if (IS_ENABLED(CONFIG_AMPERE_ERRATUM_AC04_CPU_14) &&
-> +		   cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC04_CPU_14)) {
-> +		kvm_err("AmpereOne AC04_CPU_14: workaround not available in protected =
-mode\n");
-> +	}
+> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+> index f2b5e8f5e1811..a090d511392cf 100644
+> --- a/drivers/iommu/amd/init.c
+> +++ b/drivers/iommu/amd/init.c
+> @@ -1763,13 +1763,8 @@ static int __init init_iommu_from_acpi(struct amd_=
+iommu *iommu,
+>   */
+>  static bool __init amd_iommu_force_max_dev_table(void)
+>  {
+> -	if (boot_cpu_data.x86 >=3D 0x17 && boot_cpu_data.x86 <=3D 0x1a) {
+> -		if (cpu_feature_enabled(X86_FEATURE_ZEN6))
+> -			return false;
+> -		else
+> -			return true;
+> -	}
+> -	return false;
+> +	return boot_cpu_data.x86_uarch >=3D AMD_UARCH_ZEN1 &&
+> +	       boot_cpu_data.x86_uarch <=3D AMD_UARCH_ZEN5;
 >  }
 
-[Severity: Low]
-Are CNTHCTL_EL2.EL1TVT and CNTHCTL_EL2.EL1TVCT RES0 or inactive when
-HCR_EL2.E2H is 0 or when ID_AA64MMFR0_EL1.ECV is 0 (and can a matching
-environment lack FEAT_ECV)?  This rests on architecture and silicon
-details that the review could not confirm.
+[Severity: High]
+Does switching amd_iommu_force_max_dev_table() to an x86_uarch range
+disable the CVE-2024-21963 mitigation on Hygon Family 0x18 and unlisted
+AMD Family 0x17..0x1a CPUs?
 
-Unlike the QCOM Oryon check above, has_ampere_ac04_cpu_14() reads raw
-SYS_ID_AA64MMFR1_EL1 without checking ID_AA64MMFR0_EL1.ECV, and this
-branch enables broken_cntvoff_key without checking has_vhe() ||
-has_hvhe().
-
-Booting an affected host with kvm_arm.mode=3Dnvhe runs EL2 with
-HCR_EL2.E2H =3D=3D 0 while has_broken_timer_cval() stays true, so
-__timer_enable_traps() still writes CNTHCTL_EL1TVT and CNTHCTL_EL1TVCT.
-
-If hardware does not trap virtual timer and counter accesses there,
-timer_restore_state() zeroes CNTVOFF_EL2 while timer_save_state() skips
-reading SYS_CNTV_CVAL back, silently losing guest CNTV_CVAL_EL0 and
-CNTV_TVAL_EL0 writes and exposing offset 0 on CNTVCT_EL0.
+bsp_init_hygon() never populates c->x86_uarch, and unlisted AMD models
+in families 0x17..0x1a also leave it at AMD_UARCH_UNKNOWN (0) in
+bsp_init_amd().  Those systems previously matched the 0x17..0x1a family
+check, but now return false here, so alloc_pci_segment() sizes the
+device table below SZ_2M and leaves the host exposed to out-of-bounds
+DTE fetches (as well as kdump device-table size mismatches).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102071158.3472=
-46-1-haseebashraf091@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102072055.GBaz=
+ilVyz3GY5i8bBj@fat_crate.local?part=3D1
